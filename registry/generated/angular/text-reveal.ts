@@ -2,12 +2,10 @@
 // Text that rises into place word by word (or letter by letter) when it scrolls into view, and again when it changes.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createTextReveal } from '@uispace/core/text-reveal'
 
 @Component({
   selector: 'us-text-reveal',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <span data-slot="text-reveal">

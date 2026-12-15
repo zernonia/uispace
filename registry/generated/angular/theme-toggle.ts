@@ -2,12 +2,10 @@
 // A sun that turns into a moon: rays tuck in and a bite slides across.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createThemeToggle } from '@uispace/core/theme-toggle'
 
 @Component({
   selector: 'us-theme-toggle',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <button type="button" data-slot="theme-toggle" [attr.aria-label]="state().label" [attr.aria-pressed]="state().dark ? 'true' : 'false'" (click)="controller.toggle()">

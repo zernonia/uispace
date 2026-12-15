@@ -2,12 +2,10 @@
 // Brand, links and a call to action; a soft pill follows the pointer across the links, and on narrow screens a menu button opens them.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createNavbar, type NavLink } from '@uispace/core/blocks/navbar'
 
 @Component({
   selector: 'us-navbar',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <header data-slot="navbar" data-block [attr.data-open]="state().open ? '' : undefined">

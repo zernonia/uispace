@@ -1,7 +1,6 @@
 // Generated from registry/team-grid/team-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // The people behind the product, as cards that turn over on hover or focus to show a line about each person.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createTeamGrid, type Member } from '@uispace/core/blocks/team-grid'
 
 export interface TeamGridProps {

@@ -1,7 +1,6 @@
 // Generated from registry/typewriter/typewriter.spec.mjs: edit the spec, then run `pnpm generate`.
 // Types a phrase, pauses, deletes it and types the next, with a blinking caret.
 import { createEffect, createSignal, onSettled } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createTypewriter } from '@uispace/core/typewriter'
 
 export interface TypewriterProps {

@@ -1,7 +1,6 @@
 // Generated from registry/image-zoom/image-zoom.spec.mjs: edit the spec, then run `pnpm generate`.
 // Hover an image and a lens magnifies what is under the pointer; scroll to change the zoom. Hold on touch.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createImageZoom } from '@uispace/core/image-zoom'
 
 export interface ImageZoomProps {

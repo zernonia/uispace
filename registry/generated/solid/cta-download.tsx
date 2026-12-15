@@ -1,7 +1,6 @@
 // Generated from registry/cta-download/cta-download.spec.mjs: edit the spec, then run `pnpm generate`.
 // A download call to action: choose the platform and the button fills like a progress bar before saying the download started, beside a floating app icon.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createCtaDownload, type Platform } from '@uispace/core/blocks/cta-download'
 
 export interface CtaDownloadProps {

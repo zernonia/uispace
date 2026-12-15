@@ -2,12 +2,10 @@
 // Features told as you scroll: steps pass on one side while a sticky panel on the other cross-fades to the one in the middle of the screen.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createFeaturesScroll, type ScrollFeature } from '@uispace/core/blocks/features-scroll'
 
 @Component({
   selector: 'us-features-scroll',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="features-scroll" data-block>

@@ -1,6 +1,5 @@
 // Generated from registry/tour/tour.spec.mjs: edit the spec, then run `pnpm generate`.
 // The step’s text.
-import type { JSX } from '@solidjs/web'
 import { useTourContext } from './tour-context'
 
 export interface TourDescriptionProps {

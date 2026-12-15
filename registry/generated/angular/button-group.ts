@@ -2,12 +2,10 @@
 // Buttons joined into one control, horizontal or vertical.
 // Content: children of <us-button-group>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createButtonGroup } from '@uispace/core/button-group'
 
 @Component({
   selector: 'us-button-group',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div role="group" data-slot="button-group" [attr.data-orientation]="state().orientation ?? 'horizontal'">

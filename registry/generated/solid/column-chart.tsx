@@ -1,7 +1,6 @@
 // Generated from registry/column-chart/column-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Columns for several series, grouped or stacked: they grow in turn, spring to new values, re-flow when a series is hidden, and show every value for the group under the pointer.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createColumnChart, type ChartSeries, type ChartRow } from '@uispace/core/column-chart'
 
 export interface ColumnChartProps {

@@ -1,7 +1,6 @@
 // Generated from registry/hero-app/hero-app.spec.mjs: edit the spec, then run `pnpm generate`.
 // A hero for a phone app: store buttons beside a phone whose screens slide by on their own, pausing under the pointer, with dots to choose one.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createHeroApp, type PhoneScreen } from '@uispace/core/blocks/hero-app'
 
 export interface HeroAppProps {

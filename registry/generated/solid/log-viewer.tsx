@@ -1,7 +1,6 @@
 // Generated from registry/log-viewer/log-viewer.spec.mjs: edit the spec, then run `pnpm generate`.
 // A log viewer that follows new lines as they stream in until you scroll up, filtered by level and search with the matches marked.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createLogViewer, type LogLine } from '@uispace/core/log-viewer'
 
 export interface LogViewerProps {

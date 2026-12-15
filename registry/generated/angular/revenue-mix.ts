@@ -2,7 +2,6 @@
 // Revenue mix: switch the view and the pie, the monthly columns and the total all redraw.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createRevenueMix, type MixView } from '@uispace/core/blocks/revenue-mix'
 import { NumberTicker } from './number-ticker'
 import { PillTabs } from './pill-tabs'
@@ -11,7 +10,7 @@ import { ColumnChart } from './column-chart'
 
 @Component({
   selector: 'us-revenue-mix',
-  imports: [NgTemplateOutlet, NumberTicker, PillTabs, PieChart, ColumnChart],
+  imports: [NumberTicker, PillTabs, PieChart, ColumnChart],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="revenue-mix" data-block [attr.data-visible]="state().visible ? '' : undefined">

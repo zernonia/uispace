@@ -1,7 +1,6 @@
 // Generated from registry/dashboard-uptime/dashboard-uptime.spec.mjs: edit the spec, then run `pnpm generate`.
 // Uptime at a glance: the overall status and figures, bars per service and a response-time chart.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createDashboardUptime, type Service, type ChartDatum, type StatusKind } from '@uispace/core/blocks/dashboard-uptime'
 import { Status } from './status'
 import { UptimeBars } from './uptime-bars'

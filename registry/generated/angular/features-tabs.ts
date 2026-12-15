@@ -2,12 +2,10 @@
 // Features as tabs with a preview beside them; it moves on by itself, a bar filling under the current tab, and pauses while you look.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createFeaturesTabs, type FeatureTab } from '@uispace/core/blocks/features-tabs'
 
 @Component({
   selector: 'us-features-tabs',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="features-tabs" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.data-paused]="state().paused ? '' : undefined" [attr.data-auto]="state().auto ? '' : undefined" [style.--duration]="state().duration">

@@ -1,7 +1,6 @@
 // Generated from registry/inbox-split/inbox-split.spec.mjs: edit the spec, then run `pnpm generate`.
 // A mail client in two panes: stars pop, archiving folds a message away, and on a narrow screen the message slides over the list.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createInboxSplit, type Mail } from '@uispace/core/blocks/inbox-split'
 
 export interface InboxSplitProps {

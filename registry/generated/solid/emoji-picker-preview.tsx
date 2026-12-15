@@ -1,6 +1,5 @@
 // Generated from registry/emoji-picker/emoji-picker.spec.mjs: edit the spec, then run `pnpm generate`.
 // The emoji under the pointer or focus, and its name.
-import type { JSX } from '@solidjs/web'
 import { useEmojiPickerContext } from './emoji-picker-context'
 
 export interface EmojiPickerPreviewProps {

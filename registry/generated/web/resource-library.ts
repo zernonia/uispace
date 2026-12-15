@@ -2,11 +2,10 @@
 // Guides, videos and templates under tabs with a sliding indicator; switching tabs lets the cards go and the new ones rise in.
 // <us-resource-library>: set `heading`, `subheading`, `resources` as properties, listen for "open" (the event's detail).
 import { createResourceLibrary, type Resource } from '@uispace/core/blocks/resource-library'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class ResourceLibraryElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createResourceLibrary({
     heading: undefined as unknown as string,
     subheading: undefined,
@@ -41,7 +40,6 @@ export class ResourceLibraryElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

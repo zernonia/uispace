@@ -2,7 +2,6 @@
 // A heatmap of where earthquakes cluster, on a globe, with a magnitude filter that thins the heat and the strongest of them listed beside it.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createQuakeWatch, type MapPoint } from '@uispace/core/blocks/quake-watch'
 import { ToggleGroup } from './toggle-group'
 import { HeatmapMap } from './heatmap-map'
@@ -10,7 +9,7 @@ import { BarList } from './bar-list'
 
 @Component({
   selector: 'us-quake-watch',
-  imports: [NgTemplateOutlet, ToggleGroup, HeatmapMap, BarList],
+  imports: [ToggleGroup, HeatmapMap, BarList],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="quake-watch" data-block [attr.data-visible]="state().visible ? '' : undefined">

@@ -86,7 +86,7 @@ export class SkeletonElement extends HTMLElement {
       n9.style.display = 'contents'
       const n9given = slotted(given, 'default')
       const n9render = n9given.length ? () => n9given : undefined
-      const n9fallback = n9render ? undefined : (() => {
+      if (!n9render) (() => {
 
         n9.append()
         return () => {

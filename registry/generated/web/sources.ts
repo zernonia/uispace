@@ -2,11 +2,10 @@
 // The links an AI answer drew on, folded into “Used 4 sources” with a stack of site badges; they slide in when opened.
 // <us-sources>: set `items`, `open` as properties, listen for  (the event's detail).
 import { createSources, type Source } from '@uispace/core/sources'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class SourcesElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createSources({
     items: [] as Source[],
     open: undefined,
@@ -32,7 +31,6 @@ export class SourcesElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

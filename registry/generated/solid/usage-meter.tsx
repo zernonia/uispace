@@ -1,7 +1,6 @@
 // Generated from registry/usage-meter/usage-meter.spec.mjs: edit the spec, then run `pnpm generate`.
 // Plan usage: a meter per limit that fills as it scrolls in, turning amber near the limit and red past it, with what is left and when it resets.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createUsageMeter, type Usage } from '@uispace/core/usage-meter'
 
 export interface UsageMeterProps {

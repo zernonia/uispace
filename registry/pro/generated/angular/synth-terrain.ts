@@ -2,12 +2,10 @@
 // An endless wireframe landscape rolling toward a striped sun; the pointer steers, holding speeds up.
 // Content: children of <us-synth-terrain>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSynthTerrain } from '@uispace/pro/synth-terrain'
 
 @Component({
   selector: 'us-synth-terrain',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="synth-terrain">

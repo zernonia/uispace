@@ -2,14 +2,13 @@
 // A revenue panel: switch the range and the total counts to its new value while the stacked area chart and the breakdown pie morph with it.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createDashboardRevenue, type RevenueRange, type ChartSeries } from '@uispace/core/blocks/dashboard-revenue'
 import { AreaChart } from './area-chart'
 import { PieChart } from './pie-chart'
 
 @Component({
   selector: 'us-dashboard-revenue',
-  imports: [NgTemplateOutlet, AreaChart, PieChart],
+  imports: [AreaChart, PieChart],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="dashboard-revenue" data-block [attr.data-visible]="state().visible ? '' : undefined">

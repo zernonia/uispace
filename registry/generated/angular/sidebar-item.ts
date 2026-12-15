@@ -3,12 +3,10 @@
 // Content: children of <us-sidebar-item>
 // Goes inside <us-sidebar-root>, which it shares the controller with.
 import { Component, inject, input } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { SidebarRoot } from './sidebar-root'
 
 @Component({
   selector: 'us-sidebar-item',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <li data-slot="sidebar-item">

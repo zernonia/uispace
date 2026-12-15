@@ -2,12 +2,10 @@
 // An order summary whose totals follow the quantities as they step up and down; lines can be removed, a promo code takes its discount off, and shipping turns free past a threshold.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createOrderSummary, type OrderLine } from '@uispace/core/order-summary'
 
 @Component({
   selector: 'us-order-summary',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="order-summary">

@@ -2,7 +2,7 @@
 // The emoji picker as parts: holds the controller, and the parts inside (search, tabs, grid, empty, preview) go in any order.
 // <us-emoji-picker-root>: set `categories`, `recent`, `columns`, `placeholder` as properties, listen for "pick" (the event's detail); children fill the content.
 import { createEmojiPicker, type EmojiCategory } from '@uispace/core/emoji-picker'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, slotted, text } from '@uispace/web/render'
 
 export class EmojiPickerRootElement extends HTMLElement {
 
@@ -62,7 +62,7 @@ export class EmojiPickerRootElement extends HTMLElement {
     n1.style.display = 'contents'
     const n1given = slotted(given, 'default')
     const n1render = n1given.length ? () => n1given : undefined
-    const n1fallback = n1render ? undefined : (() => {
+    if (!n1render) (() => {
 
       n1.append()
       return () => {

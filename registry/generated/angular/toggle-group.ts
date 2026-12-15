@@ -2,12 +2,10 @@
 // Options where one (or several) can be on; a pill springs to the chosen one. Arrow keys move between them.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createToggleGroup, type ToggleOption } from '@uispace/core/toggle-group'
 
 @Component({
   selector: 'us-toggle-group',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div role="group" data-slot="toggle-group" data-us [attr.data-multiple]="state().multiple ? '' : undefined">

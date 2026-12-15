@@ -2,12 +2,10 @@
 // A day agenda: events placed on an hour grid by their times, a line for now, and the chosen event lifted with its details.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createAgenda, type AgendaEvent } from '@uispace/core/agenda'
 
 @Component({
   selector: 'us-agenda',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="agenda">

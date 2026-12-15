@@ -2,14 +2,13 @@
 // A focus session: a timer beside today’s tasks; finished sessions are counted and ticked tasks fill the ring.
 // <us-focus-session>: set `heading`, `subheading`, `tasks`, `minutes` as properties, listen for "session" (the event's detail).
 import { createFocusSession, type Todo } from '@uispace/core/blocks/focus-session'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import { defineTimer } from './timer'
 import { defineProgressRing } from './progress-ring'
 import { defineTodoCheck } from './todo-check'
 
 export class FocusSessionElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createFocusSession({
     heading: undefined,
     subheading: undefined,
@@ -54,7 +53,6 @@ export class FocusSessionElement extends HTMLElement {
     defineTodoCheck()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')
@@ -92,7 +90,7 @@ export class FocusSessionElement extends HTMLElement {
     n9.append(n10)
     n8.append(n9)
     const n12 = document.createElement('us-timer') as any
-    n12.addEventListener('complete', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.complete() })
+    n12.addEventListener('complete', () => { controller.complete() })
     n8.append(n12)
     const n13 = document.createElement('div')
     n13.setAttribute('data-slot', "focus-session-dots")

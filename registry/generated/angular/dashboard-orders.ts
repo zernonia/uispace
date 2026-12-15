@@ -2,12 +2,10 @@
 // Recent orders: status tabs with counts, sortable totals and dates, and rows that open in place to show what was bought, with a refund.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createDashboardOrders, type Order } from '@uispace/core/blocks/dashboard-orders'
 
 @Component({
   selector: 'us-dashboard-orders',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="dashboard-orders" data-block [attr.data-visible]="state().visible ? '' : undefined">

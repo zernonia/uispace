@@ -2,14 +2,13 @@
 // A heatmap of where earthquakes cluster, on a globe, with a magnitude filter that thins the heat and the strongest of them listed beside it.
 // <us-quake-watch>: set `heading`, `subheading`, `points`, `label`, `thresholds`, `minimum` as properties, listen for "filter" (the event's detail).
 import { createQuakeWatch, type MapPoint } from '@uispace/core/blocks/quake-watch'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineToggleGroup } from './toggle-group'
 import { defineHeatmapMap } from './heatmap-map'
 import { defineBarList } from './bar-list'
 
 export class QuakeWatchElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createQuakeWatch({
     heading: undefined,
     subheading: undefined,
@@ -70,7 +69,6 @@ export class QuakeWatchElement extends HTMLElement {
     defineBarList()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

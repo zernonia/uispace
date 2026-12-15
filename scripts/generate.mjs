@@ -752,17 +752,28 @@ export function define${N}(tag = 'us-${spec.slug}') {
 /** Drop the blank lines empty lists leave behind (no events, no slots, …). */
 // Each emitter imports its framework's full toolkit; keep only what the file uses, so copied
 // files pass strict checks such as noUnusedLocals.
-const FRAMEWORK_MODULES = ['react', 'vue', 'svelte', 'solid-js', 'solid-js/web', '@angular/core']
-const pruneImports = (code) => code.replace(/^(\s*)import \{([^}]*)\} from '([^']+)'\n/gm, (line, pad, names, from) => {
+const FRAMEWORK_MODULES = ['react', 'vue', 'svelte', 'solid-js', 'solid-js/web', '@angular/core', '@uispace/web/render']
+// Whether generated code reads a name: not in a comment, not as a property (`controller.toggle()`),
+// not inside a string ("theme-toggle", 'toggle'). Solid's components (Show, For) only count as tags.
+const codeOnly = (code) => code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`\\])\/\/[^\n]*/g, '$1')
+const readsName = (code, id, tag = false, strings = false) => {
+  // Plain .ts (Web Components) keeps no code in quotes, so its strings can go too.
+  const c = strings ? codeOnly(code).replace(/'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"/g, "''") : codeOnly(code)
+  return tag ? new RegExp(`<${id}[\\s>/]`).test(c) : new RegExp(`(?<![\\w$.'"#-])${id.replace(/\$/g, '\\$')}(?![\\w$'"-])`).test(c)
+}
+
+const pruneImports = (code) => code.replace(/^(\s*)import (type )?\{([^}]*)\} from '([^']+)'\n/gm, (line, pad, typeOnly, names, from) => {
   const rest = code.replace(line, '')
   const framework = FRAMEWORK_MODULES.includes(from)
   // From a framework, any name; from elsewhere, only type imports (a value import may matter).
+  // An `import type { … }` is all types, so an unused one goes too (strict projects build with
+  // noUnusedLocals: Solid's JSX type, imported for slots, when there are none).
   const kept = names.split(',').map((n) => n.trim()).filter(Boolean).filter((n) => {
-    if (!framework && !/^type\s/.test(n)) return true
+    if (!framework && !typeOnly && !/^type\s/.test(n)) return true
     const id = n.replace(/^type\s+/, '').split(/\s+as\s+/).pop()
-    return new RegExp(`\\b${id}\\b`).test(rest)
+    return readsName(rest, id, from === 'solid-js' && /^[A-Z]/.test(id), from === '@uispace/web/render')
   })
-  return kept.length ? `${pad}import { ${kept.join(', ')} } from '${from}'\n` : ''
+  return kept.length ? `${pad}import ${typeOnly ?? ''}{ ${kept.join(', ')} } from '${from}'\n` : ''
 })
 
 // A component that never reads its state needs no subscription to it.
@@ -775,7 +786,37 @@ const pruneState = (code) => {
 // checkers (svelte-check), so the Svelte files call their snapshot `view`.
 const renameSvelteState = (code) => code.replace(/(?<![\w$.'"-])state(?=\s*(?:\.|\?\.|\[|=|\)))/g, 'view')
 
-const tidy = (code) => pruneImports(pruneState(code))
+// Web Components: what the template didn't need. A slot's fallback with no cleanup to call is
+// drawn without keeping it (`if (!render) (() => {…})()`), and the light DOM a component never
+// projects isn't captured: strict projects build with noUnusedLocals.
+const pruneWeb = (code) => {
+  let out = code.replace(/const (n\d+fallback) = (n\d+render) \? undefined : \(/g, (line, name, render) => (new RegExp(`\\b${name}\\b`).test(code.replace(line, '')) ? line : `if (!${render}) (`))
+  const given = /^[ \t]*const given = \(this\.#given \?\?= \[\.\.\.this\.childNodes\]\)\n/m
+  const line = out.match(given)?.[0]
+  if (line && !readsName(out.replace(line, ''), 'given')) out = out.replace(line, '').replace(/^[ \t]*#given\?: Node\[\]\n/m, '')
+  // A web component whose template reads no state keeps no snapshot of it.
+  const snap = /^[ \t]*(?:let )?state = controller\.getState\(\)\n/gm
+  if (/^[ \t]*let state = controller\.getState\(\)$/m.test(out) && !readsName(out.replace(snap, ''), 'state')) out = out.replace(snap, '')
+  // Solid: a component that never reads its state signal only keeps the setter.
+  if (/const \[state, setState\] = createSignal\(/.test(out) && !readsName(out.replace(/const \[state, setState\]/, ''), 'state')) out = out.replace('const [state, setState] = createSignal(', 'const [, setState] = createSignal(')
+  // A handler that ignores its event takes none (noUnusedParameters).
+  out = out.replace(/\(\$event\) => (?![^\n]*\$event)/g, '() => ')
+  out = out.replace(/\(ev: Event\) => \{ const \$event = \(ev as CustomEvent\)\.detail; (?![^\n]*\$event)/g, '() => { ')
+  return out
+}
+
+// Angular: a component lists NgTemplateOutlet only when its template projects a template with it
+// (otherwise the compiler warns NG8113 on every build).
+const pruneAngular = (code) => {
+  if (!/imports: \[[^\]]*\bNgTemplateOutlet\b/.test(code) || /ngTemplateOutlet/.test(code)) return code
+  return code
+    .replace(/(imports: \[)NgTemplateOutlet(?:, )?/, '$1')
+    .replace(/^[ \t]*imports: \[\],\n/m, '')
+    .replace(/^import \{ NgTemplateOutlet \} from '@angular\/common'\n/m, '')
+    .replace(/^import \{ NgTemplateOutlet, /m, 'import { ')
+}
+
+const tidy = (code) => pruneImports(pruneState(pruneWeb(pruneAngular(code))))
   .replace(/^[ \t]+$/gm, '')
   .replace(/\n\n+(?=[ \t]*[}\]])/g, '\n')
   .replace(/\n{3,}/g, '\n\n')

@@ -2,12 +2,10 @@
 // A dark pool where every click drops a stone; rings spread, cross and catch the light.
 // Content: children of <us-ripple-rings>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createRippleRings } from '@uispace/scenes/ripple-rings'
 
 @Component({
   selector: 'us-ripple-rings',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="ripple-rings">

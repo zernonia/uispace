@@ -2,13 +2,12 @@
 // A conversion funnel beside where sign-ups came from, with the conversion rate and the biggest drop worked out.
 // <us-dashboard-funnel>: set `heading`, `subheading`, `steps`, `sources`, `sourcesLabel` as properties, listen for  (the event's detail).
 import { createDashboardFunnel, type ChartDatum, type DonutDatum } from '@uispace/core/blocks/dashboard-funnel'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import { defineFunnelChart } from './funnel-chart'
 import { defineDonutChart } from './donut-chart'
 
 export class DashboardFunnelElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createDashboardFunnel({
     heading: undefined,
     subheading: undefined,
@@ -59,7 +58,6 @@ export class DashboardFunnelElement extends HTMLElement {
     defineDonutChart()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

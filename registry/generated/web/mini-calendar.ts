@@ -2,11 +2,10 @@
 // A week strip: step a week at a time with the days sliding across, pick a day; today is marked.
 // <us-mini-calendar>: set `value`, `locale` as properties, listen for "valuechange" (the event's detail).
 import { createMiniCalendar } from '@uispace/core/mini-calendar'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class MiniCalendarElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createMiniCalendar({
     value: undefined,
     locale: undefined,
@@ -33,7 +32,6 @@ export class MiniCalendarElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

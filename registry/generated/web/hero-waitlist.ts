@@ -2,11 +2,10 @@
 // A waitlist hero: the email field shakes on a bad address and turns into your place in the queue, counted up, beside the people who joined before you.
 // <us-hero-waitlist>: set `heading`, `subheading`, `badge`, `count`, `avatars`, `button` as properties, listen for "join" (the event's detail).
 import { createHeroWaitlist } from '@uispace/core/blocks/hero-waitlist'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class HeroWaitlistElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createHeroWaitlist({
     heading: undefined as unknown as string,
     subheading: undefined,
@@ -65,7 +64,6 @@ export class HeroWaitlistElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

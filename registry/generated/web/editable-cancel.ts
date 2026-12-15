@@ -1,7 +1,7 @@
 // Generated from registry/editable/editable.spec.mjs: edit the spec, then run `pnpm generate`.
 // A button that puts the text back, shown while editing.
 // <us-editable-cancel>: a part of <us-editable-root>, which it shares the controller with; children fill the content.
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { slotted, toggle } from '@uispace/web/render'
 import type { EditableRootElement } from './editable-root'
 
 export class EditableCancelElement extends HTMLElement {
@@ -27,7 +27,7 @@ export class EditableCancelElement extends HTMLElement {
       n2.style.display = 'contents'
       const n2given = slotted(given, 'default')
       const n2render = n2given.length ? () => n2given : undefined
-      const n2fallback = n2render ? undefined : (() => {
+      if (!n2render) (() => {
         const n3 = document.createTextNode("Cancel")
         n2.append(n3)
         return () => {

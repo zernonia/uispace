@@ -2,12 +2,10 @@
 // Plan usage: a meter per limit that fills as it scrolls in, turning amber near the limit and red past it, with what is left and when it resets.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createUsageMeter, type Usage } from '@uispace/core/usage-meter'
 
 @Component({
   selector: 'us-usage-meter',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="usage-meter" [attr.data-visible]="state().visible ? '' : undefined">

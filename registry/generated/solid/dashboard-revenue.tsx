@@ -1,7 +1,6 @@
 // Generated from registry/dashboard-revenue/dashboard-revenue.spec.mjs: edit the spec, then run `pnpm generate`.
 // A revenue panel: switch the range and the total counts to its new value while the stacked area chart and the breakdown pie morph with it.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createDashboardRevenue, type RevenueRange, type ChartSeries } from '@uispace/core/blocks/dashboard-revenue'
 import { AreaChart } from './area-chart'
 import { PieChart } from './pie-chart'

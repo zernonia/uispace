@@ -3,12 +3,10 @@
 // Content: children of <us-context-menu-content>
 // Goes inside <us-context-menu-root>, which it shares the controller with.
 import { Component, inject } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { ContextMenuRoot } from './context-menu-root'
 
 @Component({
   selector: 'us-context-menu-content',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     @if (state().open) {

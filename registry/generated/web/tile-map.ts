@@ -2,11 +2,10 @@
 // A real street map you can drag, pinch and turn (MapLibre on CARTO basemaps, light or dark with the page) with markers on it: choosing one flies to it and opens its card, and the buttons zoom, point north again and fit every marker in view.
 // <us-tile-map>: set `markers`, `center`, `zoom`, `selected`, `mapStyle` as properties, listen for "select", "viewportchange", "mapload" (the event's detail).
 import { createTileMap, type MapMarker, type LngLat } from '@uispace/core/tile-map'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 
 export class TileMapElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createTileMap({
     markers: undefined,
     center: undefined,
@@ -59,7 +58,6 @@ export class TileMapElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

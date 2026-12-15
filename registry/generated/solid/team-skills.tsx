@@ -1,7 +1,6 @@
 // Generated from registry/team-skills/team-skills.spec.mjs: edit the spec, then run `pnpm generate`.
 // Team skills: pick a person and the radar compares them with the team average.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createTeamSkills, type SkillPerson } from '@uispace/core/blocks/team-skills'
 import { RadarChart } from './radar-chart'
 

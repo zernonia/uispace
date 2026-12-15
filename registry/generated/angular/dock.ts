@@ -2,12 +2,10 @@
 // A macOS-style dock: icons swell as the pointer passes and push their neighbours aside; a click bounces.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createDock, type DockItem } from '@uispace/core/dock'
 
 @Component({
   selector: 'us-dock',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <nav data-slot="dock">

@@ -2,12 +2,10 @@
 // A bar of icon tabs with a lamp over the active one; the lamp and its cone of light glide to whichever you pick.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createLimelightNav, type LimelightItem } from '@uispace/core/limelight-nav'
 
 @Component({
   selector: 'us-limelight-nav',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <nav data-slot="limelight-nav">

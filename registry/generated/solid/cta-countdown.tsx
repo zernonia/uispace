@@ -1,7 +1,6 @@
 // Generated from registry/cta-countdown/cta-countdown.spec.mjs: edit the spec, then run `pnpm generate`.
 // A launch countdown whose digits roll as they change, with a button; when the time comes it turns into a "we’re live" line.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createCtaCountdown } from '@uispace/core/blocks/cta-countdown'
 
 export interface CtaCountdownProps {

@@ -2,11 +2,10 @@
 // A status page’s uptime: a bar per day per service that rises in one after another and tells its day and state on hover or focus.
 // <us-uptime-bars>: set `services`, `label` as properties, listen for  (the event's detail).
 import { createUptimeBars, type Service } from '@uispace/core/uptime-bars'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class UptimeBarsElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createUptimeBars({
     services: [] as Service[],
     label: undefined,
@@ -32,7 +31,6 @@ export class UptimeBarsElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

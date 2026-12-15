@@ -2,12 +2,10 @@
 // A code diff in one column or side by side: removed and added lines in red and green, long unchanged runs folded into a bar that opens in place.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createDiffViewer } from '@uispace/core/diff-viewer'
 
 @Component({
   selector: 'us-diff-viewer',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="diff-viewer" [attr.data-mode]="state().split ? 'split' : 'unified'">

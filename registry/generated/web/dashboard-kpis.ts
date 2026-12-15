@@ -2,12 +2,11 @@
 // A row of metric cards for a dashboard: numbers count up as it appears, each with its change and a sparkline of the trend.
 // <us-dashboard-kpis>: set `heading`, `items` as properties, listen for  (the event's detail).
 import { createDashboardKpis, type Kpi } from '@uispace/core/blocks/dashboard-kpis'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import { defineSparkline } from './sparkline'
 
 export class DashboardKpisElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createDashboardKpis({
     heading: undefined,
     items: [] as Kpi[],
@@ -33,7 +32,6 @@ export class DashboardKpisElement extends HTMLElement {
     defineSparkline()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

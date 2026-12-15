@@ -2,12 +2,10 @@
 // Columns of flickering glyphs falling, each led by a bright head; columns near the pointer glow, holding floods it.
 // Content: children of <us-code-rain>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createCodeRain } from '@uispace/pro/code-rain'
 
 @Component({
   selector: 'us-code-rain',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="code-rain">

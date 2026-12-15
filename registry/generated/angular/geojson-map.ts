@@ -2,12 +2,10 @@
 // Your own shapes on a street map: areas, lines and points from GeoJSON, coloured by kind, with a legend that shows or hides each kind. Pointing at a shape names it; clicking one fits the map to it and opens its card.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createGeojsonMap, type MapFeatureCollection, type MapKind, type LngLat, type MapInstance } from '@uispace/core/geojson-map'
 
 @Component({
   selector: 'us-geojson-map',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="geojson-map" role="group" [attr.aria-label]="state().summary" [attr.data-ready]="state().ready ? '' : undefined">

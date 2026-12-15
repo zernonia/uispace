@@ -2,11 +2,10 @@
 // Play and pause, a waveform you click or drag to seek that fills as it plays, and the time.
 // <us-audio-player>: set `src`, `track` as properties, listen for "playchange" (the event's detail).
 import { createAudioPlayer } from '@uispace/core/audio-player'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class AudioPlayerElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createAudioPlayer({
     src: undefined as unknown as string,
     track: undefined,
@@ -33,7 +32,6 @@ export class AudioPlayerElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

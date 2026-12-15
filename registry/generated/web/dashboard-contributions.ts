@@ -2,14 +2,13 @@
 // A year of activity: a heatmap, the total counting up, streaks, the best day and a breakdown by language.
 // <us-dashboard-contributions>: set `heading`, `subheading`, `days`, `languages`, `unit` as properties, listen for  (the event's detail).
 import { createDashboardContributions, type HeatDatum, type BarListItem } from '@uispace/core/blocks/dashboard-contributions'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import { defineNumberTicker } from './number-ticker'
 import { defineHeatmapChart } from './heatmap-chart'
 import { defineBarList } from './bar-list'
 
 export class DashboardContributionsElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createDashboardContributions({
     heading: undefined,
     subheading: undefined,
@@ -61,7 +60,6 @@ export class DashboardContributionsElement extends HTMLElement {
     defineBarList()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

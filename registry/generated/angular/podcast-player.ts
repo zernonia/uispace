@@ -2,13 +2,12 @@
 // A podcast player: the episode playing with its art and player, and the episodes to pick from.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createPodcastPlayer, type PlayerEpisode } from '@uispace/core/blocks/podcast-player'
 import { AudioPlayer } from './audio-player'
 
 @Component({
   selector: 'us-podcast-player',
-  imports: [NgTemplateOutlet, AudioPlayer],
+  imports: [AudioPlayer],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="podcast-player" data-block [attr.data-visible]="state().visible ? '' : undefined">

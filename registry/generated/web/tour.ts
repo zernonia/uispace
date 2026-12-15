@@ -2,7 +2,7 @@
 // A guided walk through an interface: a spotlight glides from target to target with a card explaining each.
 // <us-tour>: set `steps` as properties, listen for "finish" (the event's detail); children fill the content.
 import { createTour, type TourStep } from '@uispace/core/tour'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, slotted, text, toggle } from '@uispace/web/render'
 
 export class TourElement extends HTMLElement {
 
@@ -37,7 +37,7 @@ export class TourElement extends HTMLElement {
     n2.style.display = 'contents'
     const n2given = slotted(given, 'default')
     const n2render = n2given.length ? () => n2given : undefined
-    const n2fallback = n2render ? undefined : (() => {
+    if (!n2render) (() => {
 
       n2.append()
       return () => {

@@ -2,12 +2,10 @@
 // A WebGL background of slow, folded colour curtains that lean toward the pointer. Content sits on top.
 // Content: children of <us-aurora>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createAurora } from '@uispace/scenes/aurora'
 
 @Component({
   selector: 'us-aurora',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="aurora">

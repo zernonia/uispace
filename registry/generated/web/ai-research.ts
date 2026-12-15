@@ -2,14 +2,13 @@
 // Research with an assistant: ask, watch the reasoning stream, then read the answer and its sources.
 // <us-ai-research>: set `heading`, `subheading`, `thought`, `answer`, `sources`, `placeholder`, `models` as properties, listen for "ask" (the event's detail).
 import { createAiResearch, type Source, type PromptModel } from '@uispace/core/blocks/ai-research'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { definePromptInput } from './prompt-input'
 import { defineReasoning } from './reasoning'
 import { defineSources } from './sources'
 
 export class AiResearchElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createAiResearch({
     heading: undefined,
     subheading: undefined,
@@ -78,7 +77,6 @@ export class AiResearchElement extends HTMLElement {
     defineSources()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

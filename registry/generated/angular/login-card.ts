@@ -2,12 +2,10 @@
 // Sign in with email and password (with a show / hide toggle) or another provider; it shakes when the details are wrong.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createLoginCard } from '@uispace/core/blocks/login-card'
 
 @Component({
   selector: 'us-login-card',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <form data-slot="login-card" data-block novalidate>

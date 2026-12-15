@@ -2,12 +2,10 @@
 // A split hero: copy, a checklist and a call to action on one side; a stack of interface cards on the other that leans toward the pointer.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createHeroSplit } from '@uispace/core/blocks/hero-split'
 
 @Component({
   selector: 'us-hero-split',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="hero-split" data-block [attr.data-visible]="state().visible ? '' : undefined">

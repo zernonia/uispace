@@ -1,7 +1,6 @@
 // Generated from registry/audio-player/audio-player.spec.mjs: edit the spec, then run `pnpm generate`.
 // Play and pause, a waveform you click or drag to seek that fills as it plays, and the time.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createAudioPlayer } from '@uispace/core/audio-player'
 
 export interface AudioPlayerProps {

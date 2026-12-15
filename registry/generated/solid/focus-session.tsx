@@ -1,7 +1,6 @@
 // Generated from registry/focus-session/focus-session.spec.mjs: edit the spec, then run `pnpm generate`.
 // A focus session: a timer beside today’s tasks; finished sessions are counted and ticked tasks fill the ring.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createFocusSession, type Todo } from '@uispace/core/blocks/focus-session'
 import { Timer } from './timer'
 import { ProgressRing } from './progress-ring'
@@ -48,7 +47,7 @@ export function FocusSession(props: FocusSessionProps) {
       <div data-slot="focus-session-grid">
         <article data-slot="block-panel" data-panel="timer">
           <header data-slot="block-panel-head"><h3>Focus</h3></header>
-          <Timer duration={state().duration} onComplete={($event) => controller.complete()} />
+          <Timer duration={state().duration} onComplete={() => controller.complete()} />
           <div data-slot="focus-session-dots" aria-hidden="true">
             <For each={state().dots} keyed={(d: any) => d.id}>
               {(d$: () => any) => (

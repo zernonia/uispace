@@ -18,7 +18,7 @@ export function VoxelText(props: VoxelTextProps) {
     speed: props.speed,
     text: props.text,
   })
-  const [state, setState] = createSignal(controller.getState())
+  const [, setState] = createSignal(controller.getState())
   const unsubscribe = controller.subscribe(() => setState(controller.getState()))
   let root!: HTMLElementTagNameMap['div']
 

@@ -2,11 +2,10 @@
 // Team members with roles: press a role to cycle it and the badge flips to the new one; remove someone and undo it for a few seconds.
 // <us-member-list>: set `members` as properties, listen for "rolechange", "remove" (the event's detail).
 import { createMemberList, type Member } from '@uispace/core/member-list'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class MemberListElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createMemberList({
     members: [] as Member[],
     onRoleChange: (detail) => this.dispatchEvent(new CustomEvent('rolechange', { detail })),
@@ -26,7 +25,6 @@ export class MemberListElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

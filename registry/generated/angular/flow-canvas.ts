@@ -2,12 +2,10 @@
 // A node editor like React Flow: pan and zoom an infinite canvas, drag and box-select nodes, drag from a handle to connect them, with bezier, step and straight edges, a minimap and controls.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createFlowCanvas, type FlowNode, type FlowEdge } from '@uispace/core/flow-canvas'
 
 @Component({
   selector: 'us-flow-canvas',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="flow-canvas" tabindex="0" role="application" aria-roledescription="flow editor" [attr.aria-label]="state().summary" [attr.data-dragging]="state().dragging || undefined" [attr.data-connecting]="state().connecting ? '' : undefined" [attr.data-locked]="state().locked ? '' : undefined">

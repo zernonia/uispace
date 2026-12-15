@@ -15,7 +15,7 @@ export interface EmptyProps {
 export function Empty(props: EmptyProps) {
   const controller = createEmpty({
   })
-  const [state, setState] = createSignal(controller.getState())
+  const [, setState] = createSignal(controller.getState())
   const unsubscribe = controller.subscribe(() => setState(controller.getState()))
   let root!: HTMLElementTagNameMap['div']
 

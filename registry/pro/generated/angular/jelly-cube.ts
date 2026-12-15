@@ -2,12 +2,10 @@
 // A translucent gummy cube that dents where pressed and jiggles back into shape when let go.
 // Content: children of <us-jelly-cube>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createJellyCube } from '@uispace/pro/jelly-cube'
 
 @Component({
   selector: 'us-jelly-cube',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="jelly-cube">

@@ -1,7 +1,6 @@
 // Generated from registry/signup-steps/signup-steps.spec.mjs: edit the spec, then run `pnpm generate`.
 // Sign-up in three steps (account, profile, plan): each checks its fields, the panels slide the way you are going and the bar fills to match.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createSignupSteps, type SignupPlan, type SignupDone } from '@uispace/core/blocks/signup-steps'
 
 export interface SignupStepsProps {

@@ -1,7 +1,7 @@
 // Generated from registry/context-menu/context-menu.spec.mjs: edit the spec, then run `pnpm generate`.
 // The menu, drawn at the pointer while open. Holds items and separators; arrows move between them.
 // <us-context-menu-content>: a part of <us-context-menu-root>, which it shares the controller with; children fill the content.
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { slotted, text, toggle } from '@uispace/web/render'
 import type { ContextMenuRootElement } from './context-menu-root'
 
 export class ContextMenuContentElement extends HTMLElement {
@@ -27,7 +27,7 @@ export class ContextMenuContentElement extends HTMLElement {
       n2.style.display = 'contents'
       const n2given = slotted(given, 'default')
       const n2render = n2given.length ? () => n2given : undefined
-      const n2fallback = n2render ? undefined : (() => {
+      if (!n2render) (() => {
 
         n2.append()
         return () => {

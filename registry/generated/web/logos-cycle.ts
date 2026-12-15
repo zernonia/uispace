@@ -2,11 +2,10 @@
 // A wall of customer names where, every few seconds, one tile flips over to a name that wasn’t showing.
 // <us-logos-cycle>: set `heading`, `logos`, `visible` as properties, listen for  (the event's detail).
 import { createLogosCycle } from '@uispace/core/blocks/logos-cycle'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { keyed, text } from '@uispace/web/render'
 
 export class LogosCycleElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createLogosCycle({
     heading: undefined,
     logos: [] as string[],
@@ -40,7 +39,6 @@ export class LogosCycleElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

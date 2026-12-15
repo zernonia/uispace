@@ -2,14 +2,13 @@
 // Pricing on a dial: turn it to set the seats, flip monthly or yearly, and the price counts to the total.
 // <us-pricing-dial>: set `heading`, `subheading`, `perSeat`, `maxSeats`, `discount`, `currency` as properties, listen for "change" (the event's detail).
 import { createPricingDial } from '@uispace/core/blocks/pricing-dial'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineAngleSlider } from './angle-slider'
 import { defineToggleGroup } from './toggle-group'
 import { defineNumberTicker } from './number-ticker'
 
 export class PricingDialElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createPricingDial({
     heading: undefined,
     subheading: undefined,
@@ -70,7 +69,6 @@ export class PricingDialElement extends HTMLElement {
     defineNumberTicker()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

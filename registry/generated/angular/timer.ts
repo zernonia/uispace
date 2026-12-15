@@ -2,12 +2,10 @@
 // A countdown with a draining ring, start, pause and reset, and a pulse when time is up.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createTimer } from '@uispace/core/timer'
 
 @Component({
   selector: 'us-timer',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="timer" [attr.data-running]="state().running ? '' : undefined" [attr.data-done]="state().done ? '' : undefined" [style.--timer-progress]="state().progress">

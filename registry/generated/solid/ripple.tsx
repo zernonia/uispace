@@ -12,7 +12,7 @@ export interface RippleProps {
 export function Ripple(props: RippleProps) {
   const controller = createRipple({
   })
-  const [state, setState] = createSignal(controller.getState())
+  const [, setState] = createSignal(controller.getState())
   const unsubscribe = controller.subscribe(() => setState(controller.getState()))
   let root!: HTMLElementTagNameMap['span']
 

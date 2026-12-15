@@ -2,11 +2,10 @@
 // Options where one (or several) can be on; a pill springs to the chosen one. Arrow keys move between them.
 // <us-toggle-group>: set `items`, `value`, `multiple` as properties, listen for "valuechange" (the event's detail).
 import { createToggleGroup, type ToggleOption } from '@uispace/core/toggle-group'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class ToggleGroupElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createToggleGroup({
     items: [] as ToggleOption[],
     value: undefined,
@@ -41,7 +40,6 @@ export class ToggleGroupElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

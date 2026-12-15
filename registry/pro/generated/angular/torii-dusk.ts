@@ -2,12 +2,10 @@
 // A vermilion shrine gate standing in still water at dusk, mist on the surface and lanterns drifting past; the pointer swings the view and a click brightens the lanterns.
 // Content: children of <us-torii-dusk>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createToriiDusk } from '@uispace/pro/torii-dusk'
 
 @Component({
   selector: 'us-torii-dusk',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="torii-dusk">

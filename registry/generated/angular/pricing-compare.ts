@@ -2,12 +2,10 @@
 // A plan comparison table: plans across the top, features down the side, ticks and values in the cells; the column under the pointer lights up.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createPricingCompare, type CompareRow } from '@uispace/core/blocks/pricing-compare'
 
 @Component({
   selector: 'us-pricing-compare',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="pricing-compare" data-block>

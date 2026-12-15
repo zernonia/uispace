@@ -2,14 +2,13 @@
 // A budget planner: two ratio sliders split income into spending and saving, and spending into needs and wants; the donut follows.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createBudgetPlanner } from '@uispace/core/blocks/budget-planner'
 import { RatioSlider } from './ratio-slider'
 import { DonutChart } from './donut-chart'
 
 @Component({
   selector: 'us-budget-planner',
-  imports: [NgTemplateOutlet, RatioSlider, DonutChart],
+  imports: [RatioSlider, DonutChart],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="budget-planner" data-block [attr.data-visible]="state().visible ? '' : undefined">

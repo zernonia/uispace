@@ -2,12 +2,10 @@
 // Soft lights drifting and blinking in the dark; they swarm around the pointer and flare while held.
 // Content: children of <us-fireflies>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createFireflies } from '@uispace/scenes/fireflies'
 
 @Component({
   selector: 'us-fireflies',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="fireflies">

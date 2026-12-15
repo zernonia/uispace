@@ -2,11 +2,10 @@
 // A blog front page: one post featured large beside the next few; choosing a side post brings it to the front with a cross-fade.
 // <us-blog-featured>: set `heading`, `subheading`, `posts` as properties, listen for "open" (the event's detail).
 import { createBlogFeatured, type FeaturedPost } from '@uispace/core/blocks/blog-featured'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class BlogFeaturedElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createBlogFeatured({
     heading: undefined as unknown as string,
     subheading: undefined,
@@ -41,7 +40,6 @@ export class BlogFeaturedElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

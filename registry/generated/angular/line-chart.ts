@@ -2,12 +2,10 @@
 // A line that draws itself in over a soft area, with a crosshair and value that follow the pointer or the arrow keys.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createLineChart, type ChartDatum } from '@uispace/core/line-chart'
 
 @Component({
   selector: 'us-line-chart',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="line-chart">

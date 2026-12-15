@@ -2,11 +2,10 @@
 // Upcoming events by month with date tiles; chips filter online from in person, and RSVP turns to Going while the seats left count down.
 // <us-events-list>: set `heading`, `subheading`, `events` as properties, listen for "rsvp" (the event's detail).
 import { createEventsList, type EventItem } from '@uispace/core/blocks/events-list'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class EventsListElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createEventsList({
     heading: undefined as unknown as string,
     subheading: undefined,
@@ -41,7 +40,6 @@ export class EventsListElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

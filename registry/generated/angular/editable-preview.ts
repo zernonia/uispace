@@ -3,12 +3,10 @@
 // Content: children of <us-editable-preview>
 // Goes inside <us-editable-root>, which it shares the controller with.
 import { Component, inject } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { EditableRoot } from './editable-root'
 
 @Component({
   selector: 'us-editable-preview',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     @if (!state().editing) {

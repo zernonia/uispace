@@ -2,11 +2,10 @@
 // A comment thread with avatars, likes that pop and count up, and replies that unfold under their comment.
 // <us-comment-thread>: set `comments` as properties, listen for "like" (the event's detail).
 import { createCommentThread, type ThreadComment } from '@uispace/core/comment-thread'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class CommentThreadElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createCommentThread({
     comments: [] as ThreadComment[],
     onLike: (detail) => this.dispatchEvent(new CustomEvent('like', { detail })),
@@ -25,7 +24,6 @@ export class CommentThreadElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('ul')

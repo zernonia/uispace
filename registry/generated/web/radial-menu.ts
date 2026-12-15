@@ -2,11 +2,10 @@
 // A round button that fans its actions out in an arc, one after another.
 // <us-radial-menu>: set `items` as properties, listen for "select" (the event's detail).
 import { createRadialMenu, type RadialItem } from '@uispace/core/radial-menu'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class RadialMenuElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createRadialMenu({
     items: [] as RadialItem[],
     onSelect: (detail) => this.dispatchEvent(new CustomEvent('select', { detail })),
@@ -25,7 +24,6 @@ export class RadialMenuElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

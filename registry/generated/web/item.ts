@@ -2,7 +2,7 @@
 // A row with media, a title and description, and actions, for lists, settings and results.
 // <us-item>: set `variant` as properties, listen for  (the event's detail); children fill slot="media", slot="title", the content, slot="actions".
 import { createItem } from '@uispace/core/item'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, slotted } from '@uispace/web/render'
 
 export class ItemElement extends HTMLElement {
 
@@ -36,7 +36,7 @@ export class ItemElement extends HTMLElement {
     n2.style.display = 'contents'
     const n2given = slotted(given, 'media')
     const n2render = n2given.length ? () => n2given : undefined
-    const n2fallback = n2render ? undefined : (() => {
+    if (!n2render) (() => {
 
       n2.append()
       return () => {
@@ -53,7 +53,7 @@ export class ItemElement extends HTMLElement {
     n5.style.display = 'contents'
     const n5given = slotted(given, 'title')
     const n5render = n5given.length ? () => n5given : undefined
-    const n5fallback = n5render ? undefined : (() => {
+    if (!n5render) (() => {
 
       n5.append()
       return () => {
@@ -68,7 +68,7 @@ export class ItemElement extends HTMLElement {
     n7.style.display = 'contents'
     const n7given = slotted(given, 'default')
     const n7render = n7given.length ? () => n7given : undefined
-    const n7fallback = n7render ? undefined : (() => {
+    if (!n7render) (() => {
 
       n7.append()
       return () => {
@@ -84,7 +84,7 @@ export class ItemElement extends HTMLElement {
     n9.style.display = 'contents'
     const n9given = slotted(given, 'actions')
     const n9render = n9given.length ? () => n9given : undefined
-    const n9fallback = n9render ? undefined : (() => {
+    if (!n9render) (() => {
 
       n9.append()
       return () => {

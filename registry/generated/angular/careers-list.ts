@@ -2,12 +2,10 @@
 // Open roles with team chips and a search that filter as you type, a count that follows, and rows whose arrow slides on hover.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createCareersList, type Job } from '@uispace/core/blocks/careers-list'
 
 @Component({
   selector: 'us-careers-list',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="careers-list" data-block [attr.data-visible]="state().visible ? '' : undefined">

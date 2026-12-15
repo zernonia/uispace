@@ -2,12 +2,10 @@
 // A glass globe of lightning tendrils; one reaches for the pointer and holding makes them crackle.
 // Content: children of <us-plasma-ball>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createPlasmaBall } from '@uispace/pro/plasma-ball'
 
 @Component({
   selector: 'us-plasma-ball',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="plasma-ball">

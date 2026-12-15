@@ -2,12 +2,10 @@
 // A 3×3 twisty cube turning one layer at a time on its own; the pointer turns the cube and a click twists faster.
 // Content: children of <us-puzzle-cube>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createPuzzleCube } from '@uispace/pro/puzzle-cube'
 
 @Component({
   selector: 'us-puzzle-cube',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="puzzle-cube">

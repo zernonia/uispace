@@ -1,7 +1,6 @@
 // Generated from registry/hero-search/hero-search.spec.mjs: edit the spec, then run `pnpm generate`.
 // A search-first hero whose placeholder types out example searches until you focus it, with popular searches below that fill it in.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createHeroSearch } from '@uispace/core/blocks/hero-search'
 
 export interface HeroSearchProps {

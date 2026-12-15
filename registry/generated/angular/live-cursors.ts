@@ -2,12 +2,10 @@
 // Live cursors: teammates’ pointers drift over a shared canvas with their names, gliding on springs to wherever they look next; yours gets a label when you move in.
 // Content: children of <us-live-cursors>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createLiveCursors, type Peer } from '@uispace/core/live-cursors'
 
 @Component({
   selector: 'us-live-cursors',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="live-cursors">

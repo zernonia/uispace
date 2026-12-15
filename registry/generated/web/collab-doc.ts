@@ -2,7 +2,7 @@
 // A shared document: rename it in place (it saves), see who is editing, react, and read the comments beside it.
 // <us-collab-doc>: set `heading`, `subheading`, `title`, `editors`, `reactions`, `comments`, `body` as properties, listen for "rename" (the event's detail).
 import { createCollabDoc, type Avatar, type Reaction, type ThreadComment } from '@uispace/core/blocks/collab-doc'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import { defineEditable } from './editable'
 import { defineStatus } from './status'
 import { defineAvatarStack } from './avatar-stack'
@@ -11,7 +11,6 @@ import { defineCommentThread } from './comment-thread'
 
 export class CollabDocElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createCollabDoc({
     heading: undefined,
     subheading: undefined,
@@ -82,7 +81,6 @@ export class CollabDocElement extends HTMLElement {
     defineCommentThread()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

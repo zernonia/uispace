@@ -2,14 +2,13 @@
 // Find a store: search the list, pick one in the list or on the map and both follow, and see which are open now.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createStoreLocator, type StoreLocation } from '@uispace/core/blocks/store-locator'
 import { InputGroup } from './input-group'
 import { TileMap } from './tile-map'
 
 @Component({
   selector: 'us-store-locator',
-  imports: [NgTemplateOutlet, InputGroup, TileMap],
+  imports: [InputGroup, TileMap],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="store-locator" data-block [attr.data-visible]="state().visible ? '' : undefined">

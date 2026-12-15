@@ -2,12 +2,10 @@
 // Slices open like a fan as the chart appears and re-divide smoothly on new data; pointing at a slice or its entry pulls it out and shows its share.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createPieChart, type PieDatum } from '@uispace/core/pie-chart'
 
 @Component({
   selector: 'us-pie-chart',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="pie-chart">

@@ -2,7 +2,7 @@
 // The prompt input as parts: a form that holds the text, files and model, and reports `send`, `stop` and the changes. Put a Textarea and a Submit inside, and the rest where you like.
 // <us-prompt-input-root>: set `value`, `placeholder`, `loading`, `models`, `model` as properties, listen for "send", "stop", "valuechange", "modelchange" (the event's detail); children fill the content.
 import { createPromptInput, type PromptModel } from '@uispace/core/prompt-input'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, slotted } from '@uispace/web/render'
 
 export class PromptInputRootElement extends HTMLElement {
 
@@ -73,7 +73,7 @@ export class PromptInputRootElement extends HTMLElement {
     n1.style.display = 'contents'
     const n1given = slotted(given, 'default')
     const n1render = n1given.length ? () => n1given : undefined
-    const n1fallback = n1render ? undefined : (() => {
+    if (!n1render) (() => {
 
       n1.append()
       return () => {

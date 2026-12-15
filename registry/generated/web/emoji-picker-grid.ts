@@ -1,7 +1,7 @@
 // Generated from registry/emoji-picker/emoji-picker.spec.mjs: edit the spec, then run `pnpm generate`.
 // The scrolling emoji grid, in sections: arrow keys move, Enter or a click picks. Its children (an Empty) sit inside it.
 // <us-emoji-picker-grid>: a part of <us-emoji-picker-root>, which it shares the controller with; children fill the content.
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, slotted, text } from '@uispace/web/render'
 import type { EmojiPickerRootElement } from './emoji-picker-root'
 
 export class EmojiPickerGridElement extends HTMLElement {
@@ -68,7 +68,7 @@ export class EmojiPickerGridElement extends HTMLElement {
     n9.style.display = 'contents'
     const n9given = slotted(given, 'default')
     const n9render = n9given.length ? () => n9given : undefined
-    const n9fallback = n9render ? undefined : (() => {
+    if (!n9render) (() => {
 
       n9.append()
       return () => {

@@ -1,7 +1,6 @@
 // Generated from registry/coverflow/coverflow.spec.mjs: edit the spec, then run `pnpm generate`.
 // Covers in 3D: drag or flick to browse and it lands on the cover the throw carries it to; click one or use the arrow keys.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createCoverflow, type CoverflowItem } from '@uispace/core/coverflow'
 
 export interface CoverflowProps {

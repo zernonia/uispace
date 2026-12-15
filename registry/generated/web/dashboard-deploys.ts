@@ -2,14 +2,13 @@
 // Deploys: run the pipeline, see the commits going out, and watch the result land in the build log.
 // <us-dashboard-deploys>: set `heading`, `subheading`, `stages`, `commits`, `lines`, `branch` as properties, listen for "finish" (the event's detail).
 import { createDashboardDeploys, type Stage, type Commit, type LogLine } from '@uispace/core/blocks/dashboard-deploys'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineDeployPipeline } from './deploy-pipeline'
 import { defineCommitList } from './commit-list'
 import { defineLogViewer } from './log-viewer'
 
 export class DashboardDeploysElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createDashboardDeploys({
     heading: undefined,
     subheading: undefined,
@@ -70,7 +69,6 @@ export class DashboardDeploysElement extends HTMLElement {
     defineLogViewer()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

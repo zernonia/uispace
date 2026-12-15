@@ -2,13 +2,12 @@
 // An integration hub: switch integrations on and beams draw from them into your app.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createIntegrationHub, type Integration, type BeamNode } from '@uispace/core/blocks/integration-hub'
 import { AnimatedBeam } from './animated-beam'
 
 @Component({
   selector: 'us-integration-hub',
-  imports: [NgTemplateOutlet, AnimatedBeam],
+  imports: [AnimatedBeam],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="integration-hub" data-block [attr.data-visible]="state().visible ? '' : undefined">

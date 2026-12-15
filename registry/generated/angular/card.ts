@@ -6,12 +6,10 @@
 // Content: children of <us-card>
 // Slot "footer": an element with slot="footer"
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createCard } from '@uispace/core/card'
 
 @Component({
   selector: 'us-card',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="card">

@@ -2,11 +2,10 @@
 // A search button that springs open into a field; Escape or leaving it empty closes it, Enter searches.
 // <us-expanding-search>: set  as properties, listen for "query" (the event's detail).
 import { createExpandingSearch } from '@uispace/core/expanding-search'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr } from '@uispace/web/render'
 
 export class ExpandingSearchElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createExpandingSearch({
 
     onSearch: (detail) => this.dispatchEvent(new CustomEvent('query', { detail })),
@@ -18,7 +17,6 @@ export class ExpandingSearchElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

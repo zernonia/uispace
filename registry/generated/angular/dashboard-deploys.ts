@@ -2,7 +2,6 @@
 // Deploys: run the pipeline, see the commits going out, and watch the result land in the build log.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createDashboardDeploys, type Stage, type Commit, type LogLine } from '@uispace/core/blocks/dashboard-deploys'
 import { DeployPipeline } from './deploy-pipeline'
 import { CommitList } from './commit-list'
@@ -10,7 +9,7 @@ import { LogViewer } from './log-viewer'
 
 @Component({
   selector: 'us-dashboard-deploys',
-  imports: [NgTemplateOutlet, DeployPipeline, CommitList, LogViewer],
+  imports: [DeployPipeline, CommitList, LogViewer],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="dashboard-deploys" data-block [attr.data-visible]="state().visible ? '' : undefined">

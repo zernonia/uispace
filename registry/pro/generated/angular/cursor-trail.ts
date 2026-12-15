@@ -2,12 +2,10 @@
 // A glowing ribbon of light that follows the pointer and fades behind it.
 // Content: children of <us-cursor-trail>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createCursorTrail } from '@uispace/pro/cursor-trail'
 
 @Component({
   selector: 'us-cursor-trail',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="cursor-trail">

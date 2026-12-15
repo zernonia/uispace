@@ -1,7 +1,6 @@
 // Generated from registry/features-showcase/features-showcase.spec.mjs: edit the spec, then run `pnpm generate`.
 // Features beside the product: pick one and the app’s screen for it slides in. It moves on by itself, a bar filling under the current feature, and pauses while you look.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createFeaturesShowcase, type ShowcaseItem } from '@uispace/core/blocks/features-showcase'
 
 export interface FeaturesShowcaseProps {

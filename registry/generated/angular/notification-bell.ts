@@ -2,12 +2,10 @@
 // A notification bell that swings and bumps its badge when something new arrives; it opens to the latest, and the count clears once they are seen.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createNotificationBell, type Notice } from '@uispace/core/notification-bell'
 
 @Component({
   selector: 'us-notification-bell',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="notification-bell" [attr.data-open]="state().open ? '' : undefined">

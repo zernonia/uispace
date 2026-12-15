@@ -2,12 +2,10 @@
 // One big quote at a time, sliding in from the side you are heading; it moves on by itself and pauses while you read.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createTestimonialsCarousel, type Quote } from '@uispace/core/blocks/testimonials-carousel'
 
 @Component({
   selector: 'us-testimonials-carousel',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="testimonials-carousel" data-block aria-roledescription="carousel" aria-label="Testimonials" [attr.data-direction]="state().direction">

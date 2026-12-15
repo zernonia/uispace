@@ -2,11 +2,10 @@
 // Two sides compared row by row on one scale, like a population pyramid: bars grow out from a centre column of labels, the row under the pointer lights with both values and the gap, and a side heading toggles it.
 // <us-pyramid-chart>: set `data`, `left`, `right`, `format` as properties, listen for  (the event's detail).
 import { createPyramidChart, type PyramidRow } from '@uispace/core/pyramid-chart'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class PyramidChartElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createPyramidChart({
     data: [] as PyramidRow[],
     left: undefined,
@@ -48,7 +47,6 @@ export class PyramidChartElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('figure')

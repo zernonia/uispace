@@ -1,7 +1,6 @@
 // Generated from registry/navbar-mega/navbar-mega.spec.mjs: edit the spec, then run `pnpm generate`.
 // A navigation bar whose menus share one panel: moving between them slides the content and resizes the panel; on narrow screens it folds into a menu button.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createNavbarMega, type MegaMenu } from '@uispace/core/blocks/navbar-mega'
 
 export interface NavbarMegaProps {

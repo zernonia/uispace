@@ -2,12 +2,10 @@
 // A colour palette whose swatches widen under the pointer to show their name and value, copied with a click.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createColorPalette, type Swatch } from '@uispace/core/color-palette'
 
 @Component({
   selector: 'us-color-palette',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="color-palette">

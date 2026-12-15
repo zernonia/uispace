@@ -2,13 +2,12 @@
 // A budget planner: two ratio sliders split income into spending and saving, and spending into needs and wants; the donut follows.
 // <us-budget-planner>: set `heading`, `subheading`, `income`, `save`, `needs`, `currency` as properties, listen for "change" (the event's detail).
 import { createBudgetPlanner } from '@uispace/core/blocks/budget-planner'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import { defineRatioSlider } from './ratio-slider'
 import { defineDonutChart } from './donut-chart'
 
 export class BudgetPlannerElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createBudgetPlanner({
     heading: undefined,
     subheading: undefined,
@@ -68,7 +67,6 @@ export class BudgetPlannerElement extends HTMLElement {
     defineDonutChart()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

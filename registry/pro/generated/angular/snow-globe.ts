@@ -2,12 +2,10 @@
 // A glass globe around a tiny winter forest with snow drifting down; click to shake it and watch the snow settle.
 // Content: children of <us-snow-globe>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSnowGlobe } from '@uispace/pro/snow-globe'
 
 @Component({
   selector: 'us-snow-globe',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="snow-globe">

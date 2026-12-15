@@ -2,14 +2,13 @@
 // Ticket checkout: the card fills in as you type and turns over for the security code; paying swaps it for your ticket.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createTicketCheckout } from '@uispace/core/blocks/ticket-checkout'
 import { EventTicket } from './event-ticket'
 import { CreditCard } from './credit-card'
 
 @Component({
   selector: 'us-ticket-checkout',
-  imports: [NgTemplateOutlet, EventTicket, CreditCard],
+  imports: [EventTicket, CreditCard],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="ticket-checkout" data-block [attr.data-visible]="state().visible ? '' : undefined">

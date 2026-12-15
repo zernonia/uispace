@@ -2,12 +2,10 @@
 // A stat card: a figure, its change against the last period coloured by whether up is good, and a sparkline that draws itself in.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createStatCard } from '@uispace/core/stat-card'
 
 @Component({
   selector: 'us-stat-card',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <article data-slot="stat-card" [attr.data-visible]="state().visible ? '' : undefined" [attr.data-tone]="state().tone">

@@ -2,12 +2,10 @@
 // An announcement bar for the top of a page: a tag with a sheen, a line and a link; closing it folds the bar away.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createBannerAnnouncement } from '@uispace/core/blocks/banner-announcement'
 
 @Component({
   selector: 'us-banner-announcement',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="banner-announcement" data-block aria-label="Announcement" [attr.data-closing]="state().closing ? '' : undefined" [attr.data-closed]="state().closed ? '' : undefined">

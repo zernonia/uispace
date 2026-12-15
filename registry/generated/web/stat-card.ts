@@ -2,11 +2,10 @@
 // A stat card: a figure, its change against the last period coloured by whether up is good, and a sparkline that draws itself in.
 // <us-stat-card>: set `label`, `value`, `previous`, `format`, `currency`, `points`, `better`, `period` as properties, listen for  (the event's detail).
 import { createStatCard } from '@uispace/core/stat-card'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text } from '@uispace/web/render'
 
 export class StatCardElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createStatCard({
     label: undefined as unknown as string,
     value: undefined as unknown as number,
@@ -80,7 +79,6 @@ export class StatCardElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('article')

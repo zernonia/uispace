@@ -2,12 +2,10 @@
 // A hero with the product in it: a tight headline with one phrase underlined by hand, then a window of the real app that rises and un-tilts as it scrolls in, its rows arriving one by one.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createHeroProduct, type HeroAction, type AppScreen } from '@uispace/core/blocks/hero-product'
 
 @Component({
   selector: 'us-hero-product',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="hero-product" data-block [attr.data-visible]="state().visible ? '' : undefined">

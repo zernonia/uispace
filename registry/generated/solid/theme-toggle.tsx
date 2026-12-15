@@ -1,7 +1,6 @@
 // Generated from registry/theme-toggle/theme-toggle.spec.mjs: edit the spec, then run `pnpm generate`.
 // A sun that turns into a moon: rays tuck in and a bite slides across.
 import { createEffect, createSignal, onSettled } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createThemeToggle } from '@uispace/core/theme-toggle'
 
 export interface ThemeToggleProps {

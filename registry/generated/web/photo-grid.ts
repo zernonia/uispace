@@ -2,13 +2,12 @@
 // A photo story: a cover to zoom into and the rest as a grid that opens in a lightbox.
 // <us-photo-grid>: set `heading`, `subheading`, `cover`, `coverAlt`, `photos`, `story` as properties, listen for "open" (the event's detail).
 import { createPhotoGrid, type LightboxItem } from '@uispace/core/blocks/photo-grid'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineImageZoom } from './image-zoom'
 import { defineLightbox } from './lightbox'
 
 export class PhotoGridElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createPhotoGrid({
     heading: undefined,
     subheading: undefined,
@@ -68,7 +67,6 @@ export class PhotoGridElement extends HTMLElement {
     defineLightbox()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

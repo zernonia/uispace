@@ -1,11 +1,10 @@
 // Generated from registry/emoji-picker/emoji-picker.spec.mjs: edit the spec, then run `pnpm generate`.
 // The category tabs: one jumps to its category, and the marker follows your scroll.
 // <us-emoji-picker-tabs>: a part of <us-emoji-picker-root>, which it shares the controller with.
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 import type { EmojiPickerRootElement } from './emoji-picker-root'
 
 export class EmojiPickerTabsElement extends HTMLElement {
-  #given?: Node[]
   #unsubscribe?: () => void
 
   connectedCallback() {
@@ -15,7 +14,6 @@ export class EmojiPickerTabsElement extends HTMLElement {
     if (!controller) return
     // Lays out as if only its content were there, like the other frameworks' parts.
     this.style.display = 'contents'
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     const n0 = document.createElement('nav')
     n0.setAttribute('data-slot', "emoji-picker-tabs")

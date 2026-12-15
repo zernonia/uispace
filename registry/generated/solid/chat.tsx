@@ -1,7 +1,6 @@
 // Generated from registry/chat/chat.spec.mjs: edit the spec, then run `pnpm generate`.
 // Message bubbles grouped by sender, a typing indicator, and new messages that spring in from their side.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createChat, type ChatMessage } from '@uispace/core/chat'
 
 export interface ChatProps {

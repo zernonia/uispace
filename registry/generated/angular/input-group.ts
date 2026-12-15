@@ -3,12 +3,10 @@
 // Slot "prefix": an element with slot="prefix"
 // Slot "suffix": an element with slot="suffix"
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createInputGroup } from '@uispace/core/input-group'
 
 @Component({
   selector: 'us-input-group',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <label data-slot="input-group">

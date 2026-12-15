@@ -2,12 +2,10 @@
 // A 404 page with big digits that lean toward the pointer, a search field and a few places to go instead.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createNotFound, type PageLink } from '@uispace/core/blocks/not-found'
 
 @Component({
   selector: 'us-not-found',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="not-found" data-block>

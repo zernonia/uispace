@@ -2,12 +2,10 @@
 // A loading indicator, announced to screen readers by its label.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSpinner } from '@uispace/core/spinner'
 
 @Component({
   selector: 'us-spinner',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <span role="status" data-slot="spinner" [attr.data-size]="state().size ?? 'md'">

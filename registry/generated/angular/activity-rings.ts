@@ -2,7 +2,6 @@
 // Activity rings for move, exercise and stand, a sparkline of each over the week, and the day to look at.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createActivityRings, type RingDay } from '@uispace/core/blocks/activity-rings'
 import { PillTabs } from './pill-tabs'
 import { RadialBarChart } from './radial-bar-chart'
@@ -10,7 +9,7 @@ import { Sparkline } from './sparkline'
 
 @Component({
   selector: 'us-activity-rings',
-  imports: [NgTemplateOutlet, PillTabs, RadialBarChart, Sparkline],
+  imports: [PillTabs, RadialBarChart, Sparkline],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="activity-rings" data-block [attr.data-visible]="state().visible ? '' : undefined">

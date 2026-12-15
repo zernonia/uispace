@@ -2,14 +2,13 @@
 // Orders: a sortable table narrowed by a status filter and a search, with counts per status.
 // <us-orders-table>: set `heading`, `subheading`, `orders`, `currency` as properties, listen for  (the event's detail).
 import { createOrdersTable, type OrderRow } from '@uispace/core/blocks/orders-table'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import { defineExpandingSearch } from './expanding-search'
 import { defineNativeSelect } from './native-select'
 import { defineDataTable } from './data-table'
 
 export class OrdersTableElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createOrdersTable({
     heading: undefined,
     subheading: undefined,
@@ -53,7 +52,6 @@ export class OrdersTableElement extends HTMLElement {
     defineDataTable()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

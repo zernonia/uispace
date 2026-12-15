@@ -2,11 +2,10 @@
 // Stat cards whose numbers count up as they come into view, with a sparkline that draws itself and the change in a coloured pill.
 // <us-stats-cards>: set `heading`, `items` as properties, listen for  (the event's detail).
 import { createStatsCards, type StatCard } from '@uispace/core/blocks/stats-cards'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class StatsCardsElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createStatsCards({
     heading: undefined,
     items: [] as StatCard[],
@@ -32,7 +31,6 @@ export class StatsCardsElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

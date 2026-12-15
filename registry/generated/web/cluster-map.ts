@@ -2,11 +2,10 @@
 // Thousands of points on a street map, gathered into counted bubbles that split apart as you zoom: click a bubble to zoom to where it splits, click a point for its card; points are coloured by value in three steps.
 // <us-cluster-map>: set `points`, `center`, `zoom`, `radius`, `label`, `format`, `mapStyle` as properties, listen for "select", "viewportchange", "mapload" (the event's detail).
 import { createClusterMap, type MapPoint, type LngLat } from '@uispace/core/cluster-map'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class ClusterMapElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createClusterMap({
     points: [] as MapPoint[],
     center: undefined,
@@ -75,7 +74,6 @@ export class ClusterMapElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

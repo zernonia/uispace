@@ -2,12 +2,10 @@
 // A table of contents that follows your scroll: the current section lights up and a pill slides behind it.
 // Content: children of <us-toc>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createToc, type TocEntry } from '@uispace/core/toc'
 
 @Component({
   selector: 'us-toc',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="toc">

@@ -2,7 +2,7 @@
 // A bottom sheet with snap points: drag or flick it between them, it rubber-bands past the ends, and its content scrolls only once it is fully open.
 // <us-sheet>: set `snaps`, `snap` as properties, listen for "snapchange" (the event's detail); children fill the content.
 import { createSheet } from '@uispace/core/sheet'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, slotted } from '@uispace/web/render'
 
 export class SheetElement extends HTMLElement {
 
@@ -58,7 +58,7 @@ export class SheetElement extends HTMLElement {
     n5.style.display = 'contents'
     const n5given = slotted(given, 'default')
     const n5render = n5given.length ? () => n5given : undefined
-    const n5fallback = n5render ? undefined : (() => {
+    if (!n5render) (() => {
 
       n5.append()
       return () => {

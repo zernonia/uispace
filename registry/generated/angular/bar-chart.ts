@@ -2,12 +2,10 @@
 // Bars that grow in one after another on a rounded scale, with the value over the bar you point at.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createBarChart, type ChartDatum } from '@uispace/core/bar-chart'
 
 @Component({
   selector: 'us-bar-chart',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="bar-chart">

@@ -2,14 +2,13 @@
 // Appearance settings: light or dark, an accent from the blossom picker, and a preview that takes both.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSettingsAppearance } from '@uispace/core/blocks/settings-appearance'
 import { ThemeToggle } from './theme-toggle'
 import { BlossomPicker } from './blossom-picker'
 
 @Component({
   selector: 'us-settings-appearance',
-  imports: [NgTemplateOutlet, ThemeToggle, BlossomPicker],
+  imports: [ThemeToggle, BlossomPicker],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="settings-appearance" data-block [attr.data-visible]="state().visible ? '' : undefined">

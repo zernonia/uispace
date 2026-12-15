@@ -2,12 +2,10 @@
 // How it works, in numbered steps joined by a line that draws from one to the next as the section comes into view.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createFeaturesSteps, type Step } from '@uispace/core/blocks/features-steps'
 
 @Component({
   selector: 'us-features-steps',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="features-steps" data-block [attr.data-visible]="state().visible ? '' : undefined" [style.--count]="state().count">

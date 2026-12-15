@@ -2,12 +2,10 @@
 // A band from low to high with a line through the typical value: the band opens out from its middle, morphs to new data, and the point under the pointer shows its range.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createRangeAreaChart, type RangePoint } from '@uispace/core/range-area-chart'
 
 @Component({
   selector: 'us-range-area-chart',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="range-area-chart">

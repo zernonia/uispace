@@ -2,12 +2,11 @@
 // A feedback form: five faces for how it felt, topics, a note and Send; it thanks you once sent.
 // <us-feedback-form>: set `heading`, `subheading`, `topics` as properties, listen for "send" (the event's detail).
 import { createFeedbackForm, type ToggleOption } from '@uispace/core/blocks/feedback-form'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import { defineToggleGroup } from './toggle-group'
 
 export class FeedbackFormElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createFeedbackForm({
     heading: undefined,
     subheading: undefined,
@@ -42,7 +41,6 @@ export class FeedbackFormElement extends HTMLElement {
     defineToggleGroup()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

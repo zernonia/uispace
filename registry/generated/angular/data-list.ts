@@ -2,12 +2,10 @@
 // Label and value pairs for details panels, with a copy button on values marked copyable.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createDataList, type DataEntry } from '@uispace/core/data-list'
 
 @Component({
   selector: 'us-data-list',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <dl data-slot="data-list" [attr.data-orientation]="state().orientation">

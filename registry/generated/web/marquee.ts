@@ -2,11 +2,10 @@
 // An endless row that drifts sideways and eases to a crawl while hovered.
 // <us-marquee>: set `items`, `speed` as properties, listen for  (the event's detail).
 import { createMarquee } from '@uispace/core/marquee'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class MarqueeElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createMarquee({
     items: [] as string[],
     speed: undefined,
@@ -32,7 +31,6 @@ export class MarqueeElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

@@ -1,7 +1,6 @@
 // Generated from registry/video-player/video-player.spec.mjs: edit the spec, then run `pnpm generate`.
 // A video player with its own controls: a big play button that shrinks away, a scrubber to click or drag, time, mute and full screen.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createVideoPlayer } from '@uispace/core/video-player'
 
 export interface VideoPlayerProps {

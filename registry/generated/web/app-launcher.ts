@@ -2,13 +2,12 @@
 // A desktop: apps in a dock open their window, and a radial menu holds quick actions.
 // <us-app-launcher>: set `heading`, `subheading`, `apps`, `actions` as properties, listen for "open" (the event's detail).
 import { createAppLauncher, type DockItem, type RadialItem } from '@uispace/core/blocks/app-launcher'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineRadialMenu } from './radial-menu'
 import { defineDock } from './dock'
 
 export class AppLauncherElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createAppLauncher({
     heading: undefined,
     subheading: undefined,
@@ -52,7 +51,6 @@ export class AppLauncherElement extends HTMLElement {
     defineDock()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

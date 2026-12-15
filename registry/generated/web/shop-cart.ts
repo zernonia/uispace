@@ -2,13 +2,12 @@
 // A product card beside the cart: Add to cart puts the chosen colour and size in the order summary.
 // <us-shop-cart>: set `heading`, `subheading`, `name`, `price`, `compareAt`, `colors`, `sizes`, `rating`, `reviews`, `badge`, `lines`, `freeOver` as properties, listen for "add", "checkout" (the event's detail).
 import { createShopCart, type ProductColor, type OrderLine } from '@uispace/core/blocks/shop-cart'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineProductCard } from './product-card'
 import { defineOrderSummary } from './order-summary'
 
 export class ShopCartElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createShopCart({
     heading: undefined,
     subheading: undefined,
@@ -117,7 +116,6 @@ export class ShopCartElement extends HTMLElement {
     defineOrderSummary()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

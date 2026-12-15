@@ -2,11 +2,10 @@
 // Text that becomes a field when clicked: Enter or leaving saves, Escape cancels.
 // <us-editable>: set `value`, `placeholder` as properties, listen for "valuechange" (the event's detail).
 import { createEditable } from '@uispace/core/editable'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 
 export class EditableElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createEditable({
     value: undefined as unknown as string,
     placeholder: undefined,
@@ -33,7 +32,6 @@ export class EditableElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

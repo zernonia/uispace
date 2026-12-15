@@ -2,13 +2,12 @@
 // A feedback form: five faces for how it felt, topics, a note and Send; it thanks you once sent.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createFeedbackForm, type ToggleOption } from '@uispace/core/blocks/feedback-form'
 import { ToggleGroup } from './toggle-group'
 
 @Component({
   selector: 'us-feedback-form',
-  imports: [NgTemplateOutlet, ToggleGroup],
+  imports: [ToggleGroup],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="feedback-form" data-block [attr.data-visible]="state().visible ? '' : undefined">

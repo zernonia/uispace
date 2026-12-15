@@ -2,11 +2,10 @@
 // An orthographic Earth that turns slowly by itself: drag to spin it and fling to let it coast, places breathe on its face, arcs follow great circles with a light running along them, and choosing a place turns the globe to face it.
 // <us-globe-map>: set `geo`, `markers`, `arcs`, `object`, `still`, `speed`, `format`, `selected`, `list` as properties, listen for "select" (the event's detail).
 import { createGlobeMap, type MapPoint, type GlobeArc, type GeoInput } from '@uispace/core/globe-map'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class GlobeMapElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createGlobeMap({
     geo: undefined as unknown as GeoInput,
     markers: undefined,
@@ -89,7 +88,6 @@ export class GlobeMapElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('figure')

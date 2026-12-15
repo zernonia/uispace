@@ -2,11 +2,10 @@
 // A bento grid of feature tiles in different sizes that rise in one after another as the section comes into view.
 // <us-features-bento>: set `title`, `subtitle`, `items` as properties, listen for  (the event's detail).
 import { createFeaturesBento, type BentoTile } from '@uispace/core/blocks/features-bento'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class FeaturesBentoElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createFeaturesBento({
     title: undefined as unknown as string,
     subtitle: undefined,
@@ -40,7 +39,6 @@ export class FeaturesBentoElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

@@ -2,11 +2,10 @@
 // A launch countdown whose digits roll as they change, with a button; when the time comes it turns into a "we’re live" line.
 // <us-cta-countdown>: set `title`, `subtitle`, `until`, `button`, `live` as properties, listen for "action" (the event's detail).
 import { createCtaCountdown } from '@uispace/core/blocks/cta-countdown'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class CtaCountdownElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createCtaCountdown({
     title: undefined as unknown as string,
     subtitle: undefined,
@@ -57,7 +56,6 @@ export class CtaCountdownElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

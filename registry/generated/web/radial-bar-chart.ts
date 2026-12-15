@@ -2,11 +2,10 @@
 // Each value an arc on its own ring: the arcs sweep round as the chart appears and ease to new values; pointing at an entry lifts its ring and shows it in the middle.
 // <us-radial-bar-chart>: set `data`, `max`, `label`, `format` as properties, listen for  (the event's detail).
 import { createRadialBarChart, type RadialDatum } from '@uispace/core/radial-bar-chart'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class RadialBarChartElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createRadialBarChart({
     data: [] as RadialDatum[],
     max: undefined,
@@ -48,7 +47,6 @@ export class RadialBarChartElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('figure')

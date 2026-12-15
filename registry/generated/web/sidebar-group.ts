@@ -1,7 +1,7 @@
 // Generated from registry/sidebar/sidebar.spec.mjs: edit the spec, then run `pnpm generate`.
 // A labelled group of items.
 // <us-sidebar-group>: a part of <us-sidebar-root>, which it shares the controller with; children fill the content.
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { slotted, text } from '@uispace/web/render'
 import type { SidebarRootElement } from './sidebar-root'
 
 export class SidebarGroupElement extends HTMLElement {
@@ -29,7 +29,6 @@ export class SidebarGroupElement extends HTMLElement {
     // Lays out as if only its content were there, like the other frameworks' parts.
     this.style.display = 'contents'
     const given = (this.#given ??= [...this.childNodes])
-    let state = controller.getState()
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "sidebar-group")
     const n1 = document.createElement('p')
@@ -42,7 +41,7 @@ export class SidebarGroupElement extends HTMLElement {
     n4.style.display = 'contents'
     const n4given = slotted(given, 'default')
     const n4render = n4given.length ? () => n4given : undefined
-    const n4fallback = n4render ? undefined : (() => {
+    if (!n4render) (() => {
 
       n4.append()
       return () => {
@@ -52,7 +51,6 @@ export class SidebarGroupElement extends HTMLElement {
     n3.append(n4)
     n0.append(n3)
     const update = () => {
-      state = controller.getState()
       n2.data = text(this.label)
     }
     // Placed first, so a part that is only a condition (shown while open) has a parent to draw into.

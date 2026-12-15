@@ -2,12 +2,10 @@
 // A faceted little world with seas, peaks, clouds and an atmosphere; the pointer turns it, holding spins it.
 // Content: children of <us-low-poly-planet>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createLowPolyPlanet } from '@uispace/pro/low-poly-planet'
 
 @Component({
   selector: 'us-low-poly-planet',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="low-poly-planet">

@@ -2,12 +2,10 @@
 // The message box of an AI chat: it grows as you write, Enter sends, files show as chips, a model picker, and Stop while a reply streams.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createPromptInput, type PromptModel } from '@uispace/core/prompt-input'
 
 @Component({
   selector: 'us-prompt-input',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <form data-slot="prompt-input" [attr.data-loading]="state().loading ? '' : undefined">

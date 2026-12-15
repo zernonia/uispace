@@ -2,12 +2,10 @@
 // A list whose rows show a preview card that trails the pointer and leans with its speed.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createHoverPreview, type PreviewItem } from '@uispace/core/hover-preview'
 
 @Component({
   selector: 'us-hover-preview',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="hover-preview">

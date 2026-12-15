@@ -2,11 +2,10 @@
 // Ranked rows (pages, sources, countries) with a bar behind each label: bars grow in one after another and ease to new widths, with a button for the rest.
 // <us-bar-list>: set `data`, `limit`, `valueLabel`, `format` as properties, listen for  (the event's detail).
 import { createBarList, type BarListItem } from '@uispace/core/bar-list'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class BarListElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createBarList({
     data: [] as BarListItem[],
     limit: undefined,
@@ -48,7 +47,6 @@ export class BarListElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('figure')

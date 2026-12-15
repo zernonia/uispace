@@ -2,7 +2,6 @@
 // A sales leaderboard: reps ranked, a bar chart and the total; switch the period to re-rank.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSalesLeaderboard, type Rep } from '@uispace/core/blocks/sales-leaderboard'
 import { NumberTicker } from './number-ticker'
 import { PillTabs } from './pill-tabs'
@@ -10,7 +9,7 @@ import { BarChart } from './bar-chart'
 
 @Component({
   selector: 'us-sales-leaderboard',
-  imports: [NgTemplateOutlet, NumberTicker, PillTabs, BarChart],
+  imports: [NumberTicker, PillTabs, BarChart],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="sales-leaderboard" data-block [attr.data-visible]="state().visible ? '' : undefined">

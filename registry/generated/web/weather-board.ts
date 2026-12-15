@@ -2,14 +2,13 @@
 // Weather for a few cities: pick one for its weather card and a chart of the hours ahead.
 // <us-weather-board>: set `heading`, `subheading`, `cities`, `unit`, `city` as properties, listen for "citychange" (the event's detail).
 import { createWeatherBoard, type CityWeather } from '@uispace/core/blocks/weather-board'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { definePillTabs } from './pill-tabs'
 import { defineWeatherCard } from './weather-card'
 import { defineLineChart } from './line-chart'
 
 export class WeatherBoardElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createWeatherBoard({
     heading: undefined,
     subheading: undefined,
@@ -62,7 +61,6 @@ export class WeatherBoardElement extends HTMLElement {
     defineLineChart()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

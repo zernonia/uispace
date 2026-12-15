@@ -1,11 +1,10 @@
 // Generated from registry/prompt-input/prompt-input.spec.mjs: edit the spec, then run `pnpm generate`.
 // The model picker, when `models` are given.
 // <us-prompt-input-model-select>: a part of <us-prompt-input-root>, which it shares the controller with.
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import type { PromptInputRootElement } from './prompt-input-root'
 
 export class PromptInputModelSelectElement extends HTMLElement {
-  #given?: Node[]
   #unsubscribe?: () => void
 
   connectedCallback() {
@@ -15,7 +14,6 @@ export class PromptInputModelSelectElement extends HTMLElement {
     if (!controller) return
     // Lays out as if only its content were there, like the other frameworks' parts.
     this.style.display = 'contents'
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     const n0 = document.createComment('if')
     const n0show = toggle(n0, () => {

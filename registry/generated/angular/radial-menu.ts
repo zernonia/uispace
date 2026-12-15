@@ -2,12 +2,10 @@
 // A round button that fans its actions out in an arc, one after another.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createRadialMenu, type RadialItem } from '@uispace/core/radial-menu'
 
 @Component({
   selector: 'us-radial-menu',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="radial-menu" [attr.data-open]="state().open ? '' : undefined">

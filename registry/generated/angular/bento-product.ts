@@ -2,12 +2,10 @@
 // A bento of product moments: each card carries a fragment of real interface — a number counting up, bars growing, a command palette typing, a list and a feed filling in — as the grid scrolls into view.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createBentoProduct, type BentoCard } from '@uispace/core/blocks/bento-product'
 
 @Component({
   selector: 'us-bento-product',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="bento-product" data-block [attr.data-visible]="state().visible ? '' : undefined">

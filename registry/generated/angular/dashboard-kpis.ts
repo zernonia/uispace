@@ -2,13 +2,12 @@
 // A row of metric cards for a dashboard: numbers count up as it appears, each with its change and a sparkline of the trend.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createDashboardKpis, type Kpi } from '@uispace/core/blocks/dashboard-kpis'
 import { Sparkline } from './sparkline'
 
 @Component({
   selector: 'us-dashboard-kpis',
-  imports: [NgTemplateOutlet, Sparkline],
+  imports: [Sparkline],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="dashboard-kpis" data-block [attr.data-visible]="state().visible ? '' : undefined">

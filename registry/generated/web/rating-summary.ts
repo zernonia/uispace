@@ -2,11 +2,10 @@
 // A ratings summary: the average with partly filled stars and a bar per star that grows in; choosing a bar filters the reviews by it.
 // <us-rating-summary>: set `counts`, `label` as properties, listen for "filter" (the event's detail).
 import { createRatingSummary } from '@uispace/core/rating-summary'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class RatingSummaryElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createRatingSummary({
     counts: [] as number[],
     label: undefined,
@@ -33,7 +32,6 @@ export class RatingSummaryElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

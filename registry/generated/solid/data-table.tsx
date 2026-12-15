@@ -1,7 +1,6 @@
 // Generated from registry/data-table/data-table.spec.mjs: edit the spec, then run `pnpm generate`.
 // A table sortable by any column (again to reverse, again to clear); rows glide to their new places.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createDataTable, type TableColumn, type TableRow } from '@uispace/core/data-table'
 
 export interface DataTableProps {

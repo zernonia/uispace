@@ -2,7 +2,6 @@
 // Team settings: invite people (they join the list at once), change roles, remove people, and see the seats used.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSettingsTeam, type Member } from '@uispace/core/blocks/settings-team'
 import { AvatarStack } from './avatar-stack'
 import { InviteForm } from './invite-form'
@@ -10,7 +9,7 @@ import { MemberList } from './member-list'
 
 @Component({
   selector: 'us-settings-team',
-  imports: [NgTemplateOutlet, AvatarStack, InviteForm, MemberList],
+  imports: [AvatarStack, InviteForm, MemberList],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="settings-team" data-block [attr.data-visible]="state().visible ? '' : undefined">

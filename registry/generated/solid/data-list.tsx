@@ -1,7 +1,6 @@
 // Generated from registry/data-list/data-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Label and value pairs for details panels, with a copy button on values marked copyable.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createDataList, type DataEntry } from '@uispace/core/data-list'
 
 export interface DataListProps {

@@ -2,11 +2,10 @@
 // One big quote at a time, sliding in from the side you are heading; it moves on by itself and pauses while you read.
 // <us-testimonials-carousel>: set `heading`, `items`, `interval` as properties, listen for  (the event's detail).
 import { createTestimonialsCarousel, type Quote } from '@uispace/core/blocks/testimonials-carousel'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class TestimonialsCarouselElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createTestimonialsCarousel({
     heading: undefined,
     items: [] as Quote[],
@@ -40,7 +39,6 @@ export class TestimonialsCarouselElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

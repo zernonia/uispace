@@ -2,12 +2,10 @@
 // A colour picker that opens like a flower: pick a petal, then shade it lighter or darker on the arc beside it.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createBlossomPicker } from '@uispace/core/blossom-picker'
 
 @Component({
   selector: 'us-blossom-picker',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="blossom-picker" [attr.data-closed]="state().open ? undefined : ''" [style.--blossom]="state().color" [style.--blossom-base]="state().base" [style.--blossom-light]="state().light" [style.--blossom-dark]="state().dark" [style.--blossom-thumb]="state().thumb">

@@ -2,12 +2,10 @@
 // A silk banner pinned to its pole, rippling in a wind the pointer sets; holding down gusts.
 // Content: children of <us-cloth-flag>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createClothFlag } from '@uispace/pro/cloth-flag'
 
 @Component({
   selector: 'us-cloth-flag',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="cloth-flag">

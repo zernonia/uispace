@@ -2,12 +2,10 @@
 // Columns for several series, grouped or stacked: they grow in turn, spring to new values, re-flow when a series is hidden, and show every value for the group under the pointer.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createColumnChart, type ChartSeries, type ChartRow } from '@uispace/core/column-chart'
 
 @Component({
   selector: 'us-column-chart',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="column-chart" [attr.data-stacked]="state().stacked ? '' : undefined">

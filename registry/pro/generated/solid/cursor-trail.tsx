@@ -14,7 +14,7 @@ export function CursorTrail(props: CursorTrailProps) {
   const controller = createCursorTrail({
     color: props.color,
   })
-  const [state, setState] = createSignal(controller.getState())
+  const [, setState] = createSignal(controller.getState())
   const unsubscribe = controller.subscribe(() => setState(controller.getState()))
   let root!: HTMLElementTagNameMap['div']
 

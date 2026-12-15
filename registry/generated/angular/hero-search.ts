@@ -2,12 +2,10 @@
 // A search-first hero whose placeholder types out example searches until you focus it, with popular searches below that fill it in.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createHeroSearch } from '@uispace/core/blocks/hero-search'
 
 @Component({
   selector: 'us-hero-search',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="hero-search" data-block [attr.data-visible]="state().visible ? '' : undefined">

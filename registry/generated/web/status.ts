@@ -2,11 +2,10 @@
 // A live dot and label for operational, degraded, down and maintenance states.
 // <us-status>: set `status`, `label` as properties, listen for  (the event's detail).
 import { createStatus, type StatusKind } from '@uispace/core/status'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text } from '@uispace/web/render'
 
 export class StatusElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createStatus({
     status: undefined,
     label: undefined,
@@ -32,7 +31,6 @@ export class StatusElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('span')

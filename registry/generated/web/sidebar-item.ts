@@ -1,7 +1,7 @@
 // Generated from registry/sidebar/sidebar.spec.mjs: edit the spec, then run `pnpm generate`.
 // A page: `value` names it, `icon` shows when collapsed, `badge` counts. Its children are the label.
 // <us-sidebar-item>: a part of <us-sidebar-root>, which it shares the controller with; children fill the content.
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, slotted, text, toggle } from '@uispace/web/render'
 import type { SidebarRootElement } from './sidebar-root'
 
 export class SidebarItemElement extends HTMLElement {
@@ -62,7 +62,7 @@ export class SidebarItemElement extends HTMLElement {
     n5.style.display = 'contents'
     const n5given = slotted(given, 'default')
     const n5render = n5given.length ? () => n5given : undefined
-    const n5fallback = n5render ? undefined : (() => {
+    if (!n5render) (() => {
 
       n5.append()
       return () => {

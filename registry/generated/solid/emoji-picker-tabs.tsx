@@ -1,7 +1,6 @@
 // Generated from registry/emoji-picker/emoji-picker.spec.mjs: edit the spec, then run `pnpm generate`.
 // The category tabs: one jumps to its category, and the marker follows your scroll.
 import { For } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { useEmojiPickerContext } from './emoji-picker-context'
 
 export interface EmojiPickerTabsProps {

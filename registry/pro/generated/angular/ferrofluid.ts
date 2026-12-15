@@ -2,12 +2,10 @@
 // A glossy drop of magnetic fluid growing spikes toward the pointer; holding pulls harder.
 // Content: children of <us-ferrofluid>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createFerrofluid } from '@uispace/pro/ferrofluid'
 
 @Component({
   selector: 'us-ferrofluid',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="ferrofluid">

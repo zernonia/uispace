@@ -2,14 +2,13 @@
 // An order on its way: play the courier’s trip on the route map while the panel shows the order’s steps, the courier and what is in the bag, and marks it delivered when they arrive.
 // <us-delivery-tracker>: set `heading`, `subheading`, `route`, `stops`, `order` as properties, listen for "delivered" (the event's detail).
 import { createDeliveryTracker, type MapRoute, type MapMarker, type DeliveryOrder } from '@uispace/core/blocks/delivery-tracker'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineRouteMap } from './route-map'
 import { defineSteps } from './steps'
 import { defineDataList } from './data-list'
 
 export class DeliveryTrackerElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createDeliveryTracker({
     heading: undefined,
     subheading: undefined,
@@ -62,7 +61,6 @@ export class DeliveryTrackerElement extends HTMLElement {
     defineDataList()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')
@@ -92,7 +90,7 @@ export class DeliveryTrackerElement extends HTMLElement {
     const n8 = document.createElement('div')
     n8.setAttribute('data-slot', "delivery-tracker-map")
     const n9 = document.createElement('us-route-map') as any
-    n9.addEventListener('arrive', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.arrive() })
+    n9.addEventListener('arrive', () => { controller.arrive() })
     n8.append(n9)
     n7.append(n8)
     const n10 = document.createElement('article')

@@ -2,12 +2,10 @@
 // Keeps its content at a ratio (16 / 9 by default) at any width.
 // Content: children of <us-aspect-ratio>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createAspectRatio } from '@uispace/core/aspect-ratio'
 
 @Component({
   selector: 'us-aspect-ratio',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="aspect-ratio" [style.--aspect-ratio]="state().ratio ?? 16 / 9">

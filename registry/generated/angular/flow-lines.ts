@@ -2,12 +2,10 @@
 // Fine streaks combed along a slowly turning current; the pointer stirs a vortex into the flow.
 // Content: children of <us-flow-lines>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createFlowLines } from '@uispace/scenes/flow-lines'
 
 @Component({
   selector: 'us-flow-lines',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="flow-lines">

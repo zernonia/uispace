@@ -2,12 +2,10 @@
 // A footer with the brand and a line about it, columns of links, and a bottom row with the legal line and social links.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createFooterColumns, type FooterColumn } from '@uispace/core/blocks/footer-columns'
 
 @Component({
   selector: 'us-footer-columns',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <footer data-slot="footer-columns" data-block>

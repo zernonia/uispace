@@ -1,7 +1,6 @@
 // Generated from registry/candlestick-chart/candlestick-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Open, high, low and close per period with volume underneath: candles grow out of their opening price in turn, and a crosshair tags the close on the axis with all four prices and the change.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createCandlestickChart, type Candle } from '@uispace/core/candlestick-chart'
 
 export interface CandlestickChartProps {

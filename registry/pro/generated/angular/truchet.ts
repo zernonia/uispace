@@ -2,12 +2,10 @@
 // A woven maze of arcs whose tiles keep turning to rewire the paths; tiles turn as the pointer passes.
 // Content: children of <us-truchet>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createTruchet } from '@uispace/pro/truchet'
 
 @Component({
   selector: 'us-truchet',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="truchet">

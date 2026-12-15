@@ -1,7 +1,6 @@
 // Generated from registry/line-chart/line-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // A line that draws itself in over a soft area, with a crosshair and value that follow the pointer or the arrow keys.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createLineChart, type ChartDatum } from '@uispace/core/line-chart'
 
 export interface LineChartProps {

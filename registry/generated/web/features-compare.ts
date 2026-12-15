@@ -2,11 +2,10 @@
 // You against the usual way: a two-column comparison whose ticks and crosses land row by row, with a switch for only the rows that differ.
 // <us-features-compare>: set `heading`, `subheading`, `us`, `them`, `rows` as properties, listen for  (the event's detail).
 import { createFeaturesCompare, type CompareRow } from '@uispace/core/blocks/features-compare'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class FeaturesCompareElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createFeaturesCompare({
     heading: undefined as unknown as string,
     subheading: undefined,
@@ -56,7 +55,6 @@ export class FeaturesCompareElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

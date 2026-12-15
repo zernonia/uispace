@@ -2,12 +2,10 @@
 // An animated contour map with heavier index lines; the pointer raises a hill, holding raises it higher.
 // Content: children of <us-topography>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createTopography } from '@uispace/scenes/topography'
 
 @Component({
   selector: 'us-topography',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="topography">

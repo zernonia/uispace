@@ -2,12 +2,10 @@
 // The links an AI answer drew on, folded into “Used 4 sources” with a stack of site badges; they slide in when opened.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSources, type Source } from '@uispace/core/sources'
 
 @Component({
   selector: 'us-sources',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="sources" [attr.data-open]="state().open ? '' : undefined">

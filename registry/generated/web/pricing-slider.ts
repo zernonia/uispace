@@ -2,11 +2,10 @@
 // Usage-based pricing: drag the slider to your volume and the price counts to match.
 // <us-pricing-slider>: set `title`, `subtitle`, `unit`, `stops`, `index`, `currency`, `cta`, `features` as properties, listen for "select" (the event's detail).
 import { createPricingSlider, type PriceStop } from '@uispace/core/blocks/pricing-slider'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class PricingSliderElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createPricingSlider({
     title: undefined as unknown as string,
     subtitle: undefined,
@@ -81,7 +80,6 @@ export class PricingSliderElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

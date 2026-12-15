@@ -1,7 +1,6 @@
 // Generated from registry/features-limelight/features-limelight.spec.mjs: edit the spec, then run `pnpm generate`.
 // Features under a limelight nav: pick one and its card swaps in, its line revealed word by word.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createFeaturesLimelight, type LimelightFeature } from '@uispace/core/blocks/features-limelight'
 import { LimelightNav } from './limelight-nav'
 import { TextReveal } from './text-reveal'

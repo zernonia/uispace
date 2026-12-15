@@ -2,11 +2,10 @@
 // A word-sized trend line for tables and stat cards: it draws itself in, ends on a dot that breathes, and colours itself by direction.
 // <us-sparkline>: set `data`, `label`, `tone`, `format` as properties, listen for  (the event's detail).
 import { createSparkline } from '@uispace/core/sparkline'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text } from '@uispace/web/render'
 
 export class SparklineElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createSparkline({
     data: [] as number[],
     label: undefined,
@@ -48,7 +47,6 @@ export class SparklineElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('span')

@@ -2,11 +2,10 @@
 // Emoji reactions: pills with counts that pop when you add yours, and a picker that springs open to add a new one.
 // <us-reaction-bar>: set `reactions`, `palette` as properties, listen for "react" (the event's detail).
 import { createReactionBar, type Reaction } from '@uispace/core/reaction-bar'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class ReactionBarElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createReactionBar({
     reactions: [] as Reaction[],
     palette: undefined,
@@ -33,7 +32,6 @@ export class ReactionBarElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

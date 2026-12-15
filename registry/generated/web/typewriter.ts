@@ -2,11 +2,10 @@
 // Types a phrase, pauses, deletes it and types the next, with a blinking caret.
 // <us-typewriter>: set `words` as properties, listen for  (the event's detail).
 import { createTypewriter } from '@uispace/core/typewriter'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text } from '@uispace/web/render'
 
 export class TypewriterElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createTypewriter({
     words: [] as string[],
   })
@@ -24,7 +23,6 @@ export class TypewriterElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('span')

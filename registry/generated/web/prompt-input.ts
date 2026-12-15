@@ -2,11 +2,10 @@
 // The message box of an AI chat: it grows as you write, Enter sends, files show as chips, a model picker, and Stop while a reply streams.
 // <us-prompt-input>: set `value`, `placeholder`, `loading`, `models`, `model` as properties, listen for "send", "stop", "valuechange", "modelchange" (the event's detail).
 import { createPromptInput, type PromptModel } from '@uispace/core/prompt-input'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class PromptInputElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createPromptInput({
     value: undefined,
     placeholder: undefined,
@@ -60,7 +59,6 @@ export class PromptInputElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('form')

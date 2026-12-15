@@ -1,7 +1,6 @@
 // Generated from registry/breadcrumb/breadcrumb.spec.mjs: edit the spec, then run `pnpm generate`.
 // A trail of links to the current page; long trails fold their middle into an ellipsis.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createBreadcrumb, type Crumb } from '@uispace/core/breadcrumb'
 
 export interface BreadcrumbProps {

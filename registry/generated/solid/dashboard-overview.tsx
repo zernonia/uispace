@@ -1,7 +1,6 @@
 // Generated from registry/dashboard-overview/dashboard-overview.spec.mjs: edit the spec, then run `pnpm generate`.
 // A dashboard overview: switch the range and the stat cards, the traffic chart and the top pages all redraw.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createDashboardOverview, type OverviewRange } from '@uispace/core/blocks/dashboard-overview'
 import { PillTabs } from './pill-tabs'
 import { StatCard } from './stat-card'

@@ -2,14 +2,13 @@
 // A planner: a week calendar beside the day’s agenda; picking a day shows its events.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createCalendarPlanner, type AgendaEvent } from '@uispace/core/blocks/calendar-planner'
 import { MiniCalendar } from './mini-calendar'
 import { Agenda } from './agenda'
 
 @Component({
   selector: 'us-calendar-planner',
-  imports: [NgTemplateOutlet, MiniCalendar, Agenda],
+  imports: [MiniCalendar, Agenda],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="calendar-planner" data-block [attr.data-visible]="state().visible ? '' : undefined">

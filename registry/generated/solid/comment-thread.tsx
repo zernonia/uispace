@@ -1,7 +1,6 @@
 // Generated from registry/comment-thread/comment-thread.spec.mjs: edit the spec, then run `pnpm generate`.
 // A comment thread with avatars, likes that pop and count up, and replies that unfold under their comment.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createCommentThread, type ThreadComment } from '@uispace/core/comment-thread'
 
 export interface CommentThreadProps {

@@ -2,12 +2,10 @@
 // Paper sky lanterns rising through the night over a dark hill; they drift with the pointer’s breeze and a click lets more go.
 // Content: children of <us-lanterns>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createLanterns } from '@uispace/scenes/lanterns'
 
 @Component({
   selector: 'us-lanterns',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="lanterns">

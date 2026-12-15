@@ -2,11 +2,10 @@
 // A long series with a brush: an overview underneath holds a window you drag, resize or draw to choose the range above, the y axis rescales to what is in view, and bands shade a forecast’s bounds.
 // <us-brush-area-chart>: set `series`, `data`, `range`, `format` as properties, listen for "rangechange" (the event's detail).
 import { createBrushAreaChart, type BrushSeries, type ChartRow } from '@uispace/core/brush-area-chart'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class BrushAreaChartElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createBrushAreaChart({
     series: [] as BrushSeries[],
     data: [] as ChartRow[],
@@ -49,7 +48,6 @@ export class BrushAreaChartElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('figure')

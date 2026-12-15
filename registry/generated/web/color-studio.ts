@@ -2,13 +2,12 @@
 // A colour studio: pick and shade a colour on the blossom, add it to the palette, copy any swatch.
 // <us-color-studio>: set `heading`, `subheading`, `colors`, `max` as properties, listen for "add" (the event's detail).
 import { createColorStudio, type Swatch } from '@uispace/core/blocks/color-studio'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineBlossomPicker } from './blossom-picker'
 import { defineColorPalette } from './color-palette'
 
 export class ColorStudioElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createColorStudio({
     heading: undefined,
     subheading: undefined,
@@ -52,7 +51,6 @@ export class ColorStudioElement extends HTMLElement {
     defineColorPalette()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

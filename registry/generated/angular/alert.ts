@@ -4,12 +4,10 @@
 // Slot "title": an element with slot="title"
 // Content: children of <us-alert>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createAlert, type AlertVariant } from '@uispace/core/alert'
 
 @Component({
   selector: 'us-alert',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div role="alert" data-slot="alert" [attr.data-variant]="state().variant ?? 'default'">

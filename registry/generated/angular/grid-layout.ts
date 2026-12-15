@@ -2,12 +2,10 @@
 // Draggable, resizable tiles on a column grid after react-grid-layout: a placeholder shows where a tile lands, others move aside and float up, and the tile springs into place.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createGridLayout, type GridItem } from '@uispace/core/grid-layout'
 
 @Component({
   selector: 'us-grid-layout',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="grid-layout" [attr.data-dragging]="state().dragging || undefined">

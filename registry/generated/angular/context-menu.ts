@@ -2,12 +2,10 @@
 // Right-click, long-press or Shift+F10 on an area for a menu at the pointer; arrows, Enter and Escape work.
 // Content: children of <us-context-menu>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createContextMenu, type MenuEntry } from '@uispace/core/context-menu'
 
 @Component({
   selector: 'us-context-menu',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="context-menu">

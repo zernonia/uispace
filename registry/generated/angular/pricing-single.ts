@@ -2,12 +2,10 @@
 // One plan priced per seat: a monthly or yearly switch, a seat stepper and a total that follows, with what is included ticking in.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createPricingSingle } from '@uispace/core/blocks/pricing-single'
 
 @Component({
   selector: 'us-pricing-single',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="pricing-single" data-block [attr.data-visible]="state().visible ? '' : undefined">

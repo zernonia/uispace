@@ -2,12 +2,10 @@
 // A three-step welcome: what you do, what you are here for, then a ready screen; steps slide sideways under a progress bar and the end bursts into dots.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createOnboardingWelcome, type Choice } from '@uispace/core/blocks/onboarding-welcome'
 
 @Component({
   selector: 'us-onboarding-welcome',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="onboarding-welcome" data-block [attr.data-visible]="state().visible ? '' : undefined">

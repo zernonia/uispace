@@ -2,12 +2,10 @@
 // A hero with a terminal: the install command types itself out as the section comes into view, and a button copies it.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createHeroTerminal } from '@uispace/core/blocks/hero-terminal'
 
 @Component({
   selector: 'us-hero-terminal',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="hero-terminal" data-block [attr.data-visible]="state().visible ? '' : undefined">

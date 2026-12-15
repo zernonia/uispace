@@ -2,12 +2,10 @@
 // A row of pendulums of slightly different lengths drifting in and out of step into snakes, waves and chaos; a click lets them all go again.
 // Content: children of <us-pendulum-wave>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createPendulumWave } from '@uispace/pro/pendulum-wave'
 
 @Component({
   selector: 'us-pendulum-wave',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="pendulum-wave">

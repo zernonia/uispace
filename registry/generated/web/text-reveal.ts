@@ -2,11 +2,10 @@
 // Text that rises into place word by word (or letter by letter) when it scrolls into view, and again when it changes.
 // <us-text-reveal>: set `text`, `by` as properties, listen for  (the event's detail).
 import { createTextReveal } from '@uispace/core/text-reveal'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { keyed, text } from '@uispace/web/render'
 
 export class TextRevealElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createTextReveal({
     text: undefined as unknown as string,
     by: undefined,
@@ -32,7 +31,6 @@ export class TextRevealElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('span')

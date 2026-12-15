@@ -2,7 +2,7 @@
 // Your word built from glossy blocks that tumble in and lock into place; the pointer pushes blocks aside and a click blows the word apart.
 // <us-voxel-text>: set `colors`, `speed`, `text` as properties, listen for  (the event's detail); children fill the content.
 import { createVoxelText } from '@uispace/pro/voxel-text'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { slotted, text } from '@uispace/web/render'
 
 export class VoxelTextElement extends HTMLElement {
 
@@ -41,7 +41,6 @@ export class VoxelTextElement extends HTMLElement {
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
-    let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "voxel-text")
@@ -56,7 +55,7 @@ export class VoxelTextElement extends HTMLElement {
     n3.style.display = 'contents'
     const n3given = slotted(given, 'default')
     const n3render = n3given.length ? () => n3given : undefined
-    const n3fallback = n3render ? undefined : (() => {
+    if (!n3render) (() => {
 
       n3.append()
       return () => {
@@ -66,7 +65,6 @@ export class VoxelTextElement extends HTMLElement {
     n2.append(n3)
     n0.append(n2)
     const update = () => {
-      state = controller.getState()
     }
     update()
     this.replaceChildren(n0)

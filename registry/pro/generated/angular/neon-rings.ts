@@ -2,12 +2,10 @@
 // Glowing rings receding like a tunnel of light; the tunnel bends toward the pointer and a click sends a pulse down it.
 // Content: children of <us-neon-rings>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createNeonRings } from '@uispace/pro/neon-rings'
 
 @Component({
   selector: 'us-neon-rings',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="neon-rings">

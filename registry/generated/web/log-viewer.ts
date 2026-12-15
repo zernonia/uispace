@@ -2,11 +2,10 @@
 // A log viewer that follows new lines as they stream in until you scroll up, filtered by level and search with the matches marked.
 // <us-log-viewer>: set `lines`, `heading` as properties, listen for  (the event's detail).
 import { createLogViewer, type LogLine } from '@uispace/core/log-viewer'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class LogViewerElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createLogViewer({
     lines: [] as LogLine[],
     heading: undefined,
@@ -32,7 +31,6 @@ export class LogViewerElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

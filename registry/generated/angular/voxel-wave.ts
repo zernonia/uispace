@@ -2,12 +2,10 @@
 // A field of little cubes rising and falling in a wave; cubes jump under the pointer and a click rolls a ripple outward.
 // Content: children of <us-voxel-wave>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createVoxelWave } from '@uispace/scenes/voxel-wave'
 
 @Component({
   selector: 'us-voxel-wave',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="voxel-wave">

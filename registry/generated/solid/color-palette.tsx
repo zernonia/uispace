@@ -1,7 +1,6 @@
 // Generated from registry/color-palette/color-palette.spec.mjs: edit the spec, then run `pnpm generate`.
 // A colour palette whose swatches widen under the pointer to show their name and value, copied with a click.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createColorPalette, type Swatch } from '@uispace/core/color-palette'
 
 export interface ColorPaletteProps {

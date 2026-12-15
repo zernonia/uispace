@@ -2,7 +2,7 @@
 // The editable as parts: holds the value and reports a saved change (`valueChange`). Put a Preview and an Input inside, and buttons if you want them.
 // <us-editable-root>: set `value`, `placeholder` as properties, listen for "valuechange" (the event's detail); children fill the content.
 import { createEditable } from '@uispace/core/editable'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, slotted } from '@uispace/web/render'
 
 export class EditableRootElement extends HTMLElement {
 
@@ -46,7 +46,7 @@ export class EditableRootElement extends HTMLElement {
     n1.style.display = 'contents'
     const n1given = slotted(given, 'default')
     const n1render = n1given.length ? () => n1given : undefined
-    const n1fallback = n1render ? undefined : (() => {
+    if (!n1render) (() => {
 
       n1.append()
       return () => {

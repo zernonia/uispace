@@ -2,12 +2,10 @@
 // The sidebar as parts: holds the current page, the open sub-menus and the collapse, and reports `valueChange` and `collapsedChange`. Write the groups and items out inside a Nav.
 // Content: children of <us-sidebar-root>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSidebar, type SidebarGroup } from '@uispace/core/sidebar'
 
 @Component({
   selector: 'us-sidebar-root',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <aside data-slot="sidebar" [attr.data-collapsed]="state().collapsed ? '' : undefined">

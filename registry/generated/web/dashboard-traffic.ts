@@ -2,13 +2,12 @@
 // A traffic panel: visitors by day as stacked columns, beside a ranked list with tabs for pages, sources and countries whose bars ease to each list.
 // <us-dashboard-traffic>: set `heading`, `subtitle`, `series`, `days`, `lists` as properties, listen for  (the event's detail).
 import { createDashboardTraffic, type TrafficList, type ChartSeries, type ChartRow } from '@uispace/core/blocks/dashboard-traffic'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 import { defineColumnChart } from './column-chart'
 import { defineBarList } from './bar-list'
 
 export class DashboardTrafficElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createDashboardTraffic({
     heading: undefined as unknown as string,
     subtitle: undefined,
@@ -59,7 +58,6 @@ export class DashboardTrafficElement extends HTMLElement {
     defineBarList()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

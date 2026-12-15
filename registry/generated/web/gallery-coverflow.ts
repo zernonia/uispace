@@ -2,12 +2,11 @@
 // A gallery: covers to flick through, with the one in front described below.
 // <us-gallery-coverflow>: set `heading`, `subheading`, `items` as properties, listen for "change" (the event's detail).
 import { createGalleryCoverflow, type GalleryItem } from '@uispace/core/blocks/gallery-coverflow'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineCoverflow } from './coverflow'
 
 export class GalleryCoverflowElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createGalleryCoverflow({
     heading: undefined,
     subheading: undefined,
@@ -42,7 +41,6 @@ export class GalleryCoverflowElement extends HTMLElement {
     defineCoverflow()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

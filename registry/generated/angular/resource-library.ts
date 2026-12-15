@@ -2,12 +2,10 @@
 // Guides, videos and templates under tabs with a sliding indicator; switching tabs lets the cards go and the new ones rise in.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createResourceLibrary, type Resource } from '@uispace/core/blocks/resource-library'
 
 @Component({
   selector: 'us-resource-library',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="resource-library" data-block [attr.data-visible]="state().visible ? '' : undefined">

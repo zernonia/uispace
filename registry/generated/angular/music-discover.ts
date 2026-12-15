@@ -2,14 +2,13 @@
 // Discover music: swipe albums right to keep them, left to skip; kept ones pile up in a list you can pin.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createMusicDiscover, type SwipeDeckItem } from '@uispace/core/blocks/music-discover'
 import { SwipeDeck } from './swipe-deck'
 import { PinList } from './pin-list'
 
 @Component({
   selector: 'us-music-discover',
-  imports: [NgTemplateOutlet, SwipeDeck, PinList],
+  imports: [SwipeDeck, PinList],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="music-discover" data-block [attr.data-visible]="state().visible ? '' : undefined">

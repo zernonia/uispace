@@ -2,12 +2,10 @@
 // Stars drifting in depth, linked by faint lines when close; stars near the pointer light up and a click sends a pulse.
 // Content: children of <us-constellation>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createConstellation } from '@uispace/scenes/constellation'
 
 @Component({
   selector: 'us-constellation',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="constellation">

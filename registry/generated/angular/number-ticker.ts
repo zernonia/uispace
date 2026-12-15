@@ -2,12 +2,10 @@
 // A number whose digits roll to their new value on a spring, place by place.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createNumberTicker } from '@uispace/core/number-ticker'
 
 @Component({
   selector: 'us-number-ticker',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <span data-slot="number-ticker" role="img" [attr.aria-label]="state().label">

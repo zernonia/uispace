@@ -2,11 +2,10 @@
 // A hero with a terminal: the install command types itself out as the section comes into view, and a button copies it.
 // <us-hero-terminal>: set `badge`, `title`, `subtitle`, `command`, `primary` as properties, listen for "copy", "start" (the event's detail).
 import { createHeroTerminal } from '@uispace/core/blocks/hero-terminal'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 
 export class HeroTerminalElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createHeroTerminal({
     badge: undefined,
     title: undefined as unknown as string,
@@ -58,7 +57,6 @@ export class HeroTerminalElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

@@ -1,7 +1,6 @@
 // Generated from registry/gallery-coverflow/gallery-coverflow.spec.mjs: edit the spec, then run `pnpm generate`.
 // A gallery: covers to flick through, with the one in front described below.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createGalleryCoverflow, type GalleryItem } from '@uispace/core/blocks/gallery-coverflow'
 import { Coverflow } from './coverflow'
 

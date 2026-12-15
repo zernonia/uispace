@@ -1,7 +1,6 @@
 // Generated from registry/changelog-timeline/changelog-timeline.spec.mjs: edit the spec, then run `pnpm generate`.
 // Releases on a timeline whose line fills as you scroll down it, lighting each release as it passes; older ones load in below.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createChangelogTimeline, type Release } from '@uispace/core/blocks/changelog-timeline'
 
 export interface ChangelogTimelineProps {

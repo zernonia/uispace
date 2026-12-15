@@ -2,11 +2,10 @@
 // A deploy pipeline whose stages run one after another, each with a spinner and a clock and the connector filling as it finishes; a failed stage can be retried.
 // <us-deploy-pipeline>: set `stages`, `speed` as properties, listen for "finish" (the event's detail).
 import { createDeployPipeline, type Stage } from '@uispace/core/deploy-pipeline'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class DeployPipelineElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createDeployPipeline({
     stages: [] as Stage[],
     speed: undefined,
@@ -33,7 +32,6 @@ export class DeployPipelineElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

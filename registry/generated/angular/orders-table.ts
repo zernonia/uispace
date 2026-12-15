@@ -2,7 +2,6 @@
 // Orders: a sortable table narrowed by a status filter and a search, with counts per status.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createOrdersTable, type OrderRow } from '@uispace/core/blocks/orders-table'
 import { ExpandingSearch } from './expanding-search'
 import { NativeSelect } from './native-select'
@@ -10,7 +9,7 @@ import { DataTable } from './data-table'
 
 @Component({
   selector: 'us-orders-table',
-  imports: [NgTemplateOutlet, ExpandingSearch, NativeSelect, DataTable],
+  imports: [ExpandingSearch, NativeSelect, DataTable],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="orders-table" data-block [attr.data-visible]="state().visible ? '' : undefined">

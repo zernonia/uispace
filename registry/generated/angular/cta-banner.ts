@@ -2,12 +2,10 @@
 // A bold call-to-action panel with a glow that follows the pointer, a line of copy and two buttons.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createCtaBanner } from '@uispace/core/blocks/cta-banner'
 
 @Component({
   selector: 'us-cta-banner',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="cta-banner" data-block [attr.data-visible]="state().visible ? '' : undefined">

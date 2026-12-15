@@ -1,7 +1,6 @@
 // Generated from registry/file-upload/file-upload.spec.mjs: edit the spec, then run `pnpm generate`.
 // The files, each with its progress, its status and a remove button.
 import { For, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { useFileUploadContext } from './file-upload-context'
 
 export interface FileUploadListProps {

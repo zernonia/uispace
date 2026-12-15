@@ -49,7 +49,7 @@
   {/if}
   <div data-slot="delivery-tracker-grid">
     <div data-slot="delivery-tracker-map">
-      <RouteMap routes={view.routes} stops={view.stops} onarrive={($event) => controller.arrive()} />
+      <RouteMap routes={view.routes} stops={view.stops} onarrive={() => controller.arrive()} />
     </div>
     <article data-slot="block-panel" data-panel="order">
       <header data-slot="block-panel-head"><h3>{view.orderId}</h3></header>

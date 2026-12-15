@@ -2,12 +2,10 @@
 // An AI model’s thinking, folded away: a shimmering “Thinking…” while it streams, then “Thought for 4 seconds” and it folds itself closed.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createReasoning } from '@uispace/core/reasoning'
 
 @Component({
   selector: 'us-reasoning',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="reasoning" [attr.data-open]="state().open ? '' : undefined" [attr.data-streaming]="state().streaming ? '' : undefined">

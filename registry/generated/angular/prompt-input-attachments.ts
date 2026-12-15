@@ -2,13 +2,11 @@
 // The attached files, as chips with a remove button; hidden while there are none.
 
 // Goes inside <us-prompt-input-root>, which it shares the controller with.
-import { Component, inject, input } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
+import { Component, inject } from '@angular/core'
 import { PromptInputRoot } from './prompt-input-root'
 
 @Component({
   selector: 'us-prompt-input-attachments',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     @if (state().files.length > 0) {

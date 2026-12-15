@@ -2,7 +2,6 @@
 // A release checklist: tick the steps, and Release opens up once every one is done.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createReleaseChecklist, type Todo } from '@uispace/core/blocks/release-checklist'
 import { ProgressRing } from './progress-ring'
 import { RelativeTime } from './relative-time'
@@ -10,7 +9,7 @@ import { TodoCheck } from './todo-check'
 
 @Component({
   selector: 'us-release-checklist',
-  imports: [NgTemplateOutlet, ProgressRing, RelativeTime, TodoCheck],
+  imports: [ProgressRing, RelativeTime, TodoCheck],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="release-checklist" data-block [attr.data-visible]="state().visible ? '' : undefined">

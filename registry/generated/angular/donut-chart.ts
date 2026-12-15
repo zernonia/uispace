@@ -2,12 +2,10 @@
 // Segments that sweep in around a ring; point at one, or its legend entry, to lift it and see its share in the middle.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createDonutChart, type DonutDatum } from '@uispace/core/donut-chart'
 
 @Component({
   selector: 'us-donut-chart',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="donut-chart">

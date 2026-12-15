@@ -2,12 +2,10 @@
 // Sources, a hub and targets joined by curved paths that pulses of light run along, for “how it connects” diagrams.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createAnimatedBeam, type BeamNode } from '@uispace/core/animated-beam'
 
 @Component({
   selector: 'us-animated-beam',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="animated-beam">

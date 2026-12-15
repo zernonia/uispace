@@ -2,7 +2,6 @@
 // A code explorer: a file tree beside the open file, with its path as a breadcrumb.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createDevExplorer, type FileNode } from '@uispace/core/blocks/dev-explorer'
 import { FileTree } from './file-tree'
 import { Breadcrumb } from './breadcrumb'
@@ -10,7 +9,7 @@ import { CodeBlock } from './code-block'
 
 @Component({
   selector: 'us-dev-explorer',
-  imports: [NgTemplateOutlet, FileTree, Breadcrumb, CodeBlock],
+  imports: [FileTree, Breadcrumb, CodeBlock],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="dev-explorer" data-block [attr.data-visible]="state().visible ? '' : undefined">

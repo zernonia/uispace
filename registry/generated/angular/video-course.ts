@@ -2,14 +2,13 @@
 // A video course: the lesson playing, the lesson list with progress, Mark complete and a course ring.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createVideoCourse, type Lesson } from '@uispace/core/blocks/video-course'
 import { VideoPlayer } from './video-player'
 import { ProgressRing } from './progress-ring'
 
 @Component({
   selector: 'us-video-course',
-  imports: [NgTemplateOutlet, VideoPlayer, ProgressRing],
+  imports: [VideoPlayer, ProgressRing],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="video-course" data-block [attr.data-visible]="state().visible ? '' : undefined">

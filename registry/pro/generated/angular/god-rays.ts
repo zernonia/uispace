@@ -2,12 +2,10 @@
 // Shafts of light breaking through a drifting canopy with dust in the beams; the pointer moves the light.
 // Content: children of <us-god-rays>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createGodRays } from '@uispace/pro/god-rays'
 
 @Component({
   selector: 'us-god-rays',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="god-rays">

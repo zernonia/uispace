@@ -2,11 +2,10 @@
 // A product page: thumbnails slide the gallery, colours retint it, sizes are required, and Add to bag sends a dot flying to the bag count.
 // <us-product-detail>: set `name`, `price`, `compareAt`, `currency`, `description`, `colors`, `sizes`, `details`, `rating`, `reviews` as properties, listen for "add" (the event's detail).
 import { createProductDetail, type ProductInfo, type ProductShade } from '@uispace/core/blocks/product-detail'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class ProductDetailElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createProductDetail({
     name: undefined as unknown as string,
     price: undefined as unknown as number,
@@ -97,7 +96,6 @@ export class ProductDetailElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

@@ -2,12 +2,10 @@
 // Rounded glass cubes tumbling in studio light; they drift away from the pointer and scatter on a click.
 // Content: children of <us-glass-cubes>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createGlassCubes } from '@uispace/pro/glass-cubes'
 
 @Component({
   selector: 'us-glass-cubes',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="glass-cubes">

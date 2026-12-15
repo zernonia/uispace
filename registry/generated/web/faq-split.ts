@@ -2,11 +2,10 @@
 // A heading on one side and questions on the other; one answer opens at a time, its height easing open.
 // <us-faq-split>: set `title`, `subtitle`, `items`, `open` as properties, listen for  (the event's detail).
 import { createFaqSplit, type Faq } from '@uispace/core/blocks/faq-split'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class FaqSplitElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createFaqSplit({
     title: undefined as unknown as string,
     subtitle: undefined,
@@ -48,7 +47,6 @@ export class FaqSplitElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

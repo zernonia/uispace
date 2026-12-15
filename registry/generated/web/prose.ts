@@ -2,7 +2,7 @@
 // Readable typography for rich text you don't control: headings, lists, quotes, code and tables.
 // <us-prose>: set  as properties, listen for  (the event's detail); children fill the content.
 import { createProse } from '@uispace/core/prose'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { slotted } from '@uispace/web/render'
 
 export class ProseElement extends HTMLElement {
 
@@ -17,7 +17,6 @@ export class ProseElement extends HTMLElement {
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
-    let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "prose")
@@ -26,7 +25,7 @@ export class ProseElement extends HTMLElement {
     n1.style.display = 'contents'
     const n1given = slotted(given, 'default')
     const n1render = n1given.length ? () => n1given : undefined
-    const n1fallback = n1render ? undefined : (() => {
+    if (!n1render) (() => {
 
       n1.append()
       return () => {
@@ -35,7 +34,6 @@ export class ProseElement extends HTMLElement {
     if (n1render) n1.append(...[n1render()].flat())
     n0.append(n1)
     const update = () => {
-      state = controller.getState()
     }
     update()
     this.replaceChildren(n0)

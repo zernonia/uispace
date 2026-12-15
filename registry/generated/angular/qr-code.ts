@@ -2,12 +2,10 @@
 // Any text or link as a scannable QR code, crisp at any size and in the theme colour; it ripples in on change.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createQrCode, type QrLevel } from '@uispace/core/qr-code'
 
 @Component({
   selector: 'us-qr-code',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="qr-code" role="img" [attr.aria-label]="state().label">

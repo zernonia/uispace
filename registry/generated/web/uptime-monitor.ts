@@ -2,14 +2,13 @@
 // A status map of edge locations, each pin coloured by its health, beside a list of every location with its latency and uptime; choosing one on the map or in the list opens it in both, with its last 90 days.
 // <us-uptime-monitor>: set `heading`, `subheading`, `regions`, `selected` as properties, listen for "select" (the event's detail).
 import { createUptimeMonitor, type EdgeRegion } from '@uispace/core/blocks/uptime-monitor'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import { defineStatus } from './status'
 import { defineTileMap } from './tile-map'
 import { defineUptimeBars } from './uptime-bars'
 
 export class UptimeMonitorElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createUptimeMonitor({
     heading: undefined,
     subheading: undefined,
@@ -54,7 +53,6 @@ export class UptimeMonitorElement extends HTMLElement {
     defineUptimeBars()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

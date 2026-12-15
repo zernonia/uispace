@@ -1,7 +1,6 @@
 // Generated from registry/sidebar/sidebar.spec.mjs: edit the spec, then run `pnpm generate`.
 // App navigation in labelled groups, with nested items that unfold, an active pill that glides to the current page, and a collapse to icons.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createSidebar, type SidebarGroup } from '@uispace/core/sidebar'
 
 export interface SidebarProps {

@@ -2,14 +2,13 @@
 // Sign a contract: read the terms, sign the pad (Sign waits for a signature) and it is marked signed.
 // <us-sign-contract>: set `heading`, `subheading`, `title`, `terms`, `signer` as properties, listen for "sign" (the event's detail).
 import { createSignContract } from '@uispace/core/blocks/sign-contract'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import { defineStatus } from './status'
 import { defineSteps } from './steps'
 import { defineSignaturePad } from './signature-pad'
 
 export class SignContractElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createSignContract({
     heading: undefined,
     subheading: undefined,
@@ -62,7 +61,6 @@ export class SignContractElement extends HTMLElement {
     defineSignaturePad()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

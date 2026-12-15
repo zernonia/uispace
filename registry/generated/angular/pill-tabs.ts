@@ -2,12 +2,10 @@
 // Tabs with a raised pill that springs to the chosen one, and a faint pill that follows the pointer.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createPillTabs, type PillTab } from '@uispace/core/pill-tabs'
 
 @Component({
   selector: 'us-pill-tabs',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="pill-tabs" role="tablist">

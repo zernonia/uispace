@@ -2,14 +2,13 @@
 // A photo story: a cover to zoom into and the rest as a grid that opens in a lightbox.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createPhotoGrid, type LightboxItem } from '@uispace/core/blocks/photo-grid'
 import { ImageZoom } from './image-zoom'
 import { Lightbox } from './lightbox'
 
 @Component({
   selector: 'us-photo-grid',
-  imports: [NgTemplateOutlet, ImageZoom, Lightbox],
+  imports: [ImageZoom, Lightbox],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="photo-grid" data-block [attr.data-visible]="state().visible ? '' : undefined">

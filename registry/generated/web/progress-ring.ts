@@ -2,11 +2,10 @@
 // A circular meter whose arc springs to the value while the number counts along.
 // <us-progress-ring>: set `value`, `max` as properties, listen for  (the event's detail).
 import { createProgressRing } from '@uispace/core/progress-ring'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text } from '@uispace/web/render'
 
 export class ProgressRingElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createProgressRing({
     value: undefined as unknown as number,
     max: undefined,
@@ -32,7 +31,6 @@ export class ProgressRingElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

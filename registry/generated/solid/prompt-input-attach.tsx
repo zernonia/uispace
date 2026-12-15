@@ -1,6 +1,5 @@
 // Generated from registry/prompt-input/prompt-input.spec.mjs: edit the spec, then run `pnpm generate`.
 // A button that opens the file chooser.
-import type { JSX } from '@solidjs/web'
 import { usePromptInputContext } from './prompt-input-context'
 
 export interface PromptInputAttachProps {

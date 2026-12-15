@@ -2,7 +2,6 @@
 // Docs: the sidebar picks a page; the breadcrumb, title, text and last updated follow.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createDocsNavigator, type DocPage, type SidebarGroup } from '@uispace/core/blocks/docs-navigator'
 import { Sidebar } from './sidebar'
 import { Breadcrumb } from './breadcrumb'
@@ -10,7 +9,7 @@ import { RelativeTime } from './relative-time'
 
 @Component({
   selector: 'us-docs-navigator',
-  imports: [NgTemplateOutlet, Sidebar, Breadcrumb, RelativeTime],
+  imports: [Sidebar, Breadcrumb, RelativeTime],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="docs-navigator" data-block [attr.data-visible]="state().visible ? '' : undefined">

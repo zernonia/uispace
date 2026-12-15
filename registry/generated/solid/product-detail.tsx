@@ -1,7 +1,6 @@
 // Generated from registry/product-detail/product-detail.spec.mjs: edit the spec, then run `pnpm generate`.
 // A product page: thumbnails slide the gallery, colours retint it, sizes are required, and Add to bag sends a dot flying to the bag count.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createProductDetail, type ProductInfo, type ProductShade } from '@uispace/core/blocks/product-detail'
 
 export interface ProductDetailProps {

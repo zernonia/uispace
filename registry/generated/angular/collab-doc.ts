@@ -2,7 +2,6 @@
 // A shared document: rename it in place (it saves), see who is editing, react, and read the comments beside it.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createCollabDoc, type Avatar, type Reaction, type ThreadComment } from '@uispace/core/blocks/collab-doc'
 import { Editable } from './editable'
 import { Status } from './status'
@@ -12,7 +11,7 @@ import { CommentThread } from './comment-thread'
 
 @Component({
   selector: 'us-collab-doc',
-  imports: [NgTemplateOutlet, Editable, Status, AvatarStack, ReactionBar, CommentThread],
+  imports: [Editable, Status, AvatarStack, ReactionBar, CommentThread],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="collab-doc" data-block [attr.data-visible]="state().visible ? '' : undefined">

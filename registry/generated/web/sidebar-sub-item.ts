@@ -1,7 +1,7 @@
 // Generated from registry/sidebar/sidebar.spec.mjs: edit the spec, then run `pnpm generate`.
 // A page inside a Sub. Its children are the label.
 // <us-sidebar-sub-item>: a part of <us-sidebar-root>, which it shares the controller with; children fill the content.
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, slotted } from '@uispace/web/render'
 import type { SidebarRootElement } from './sidebar-root'
 
 export class SidebarSubItemElement extends HTMLElement {
@@ -39,7 +39,7 @@ export class SidebarSubItemElement extends HTMLElement {
     n2.style.display = 'contents'
     const n2given = slotted(given, 'default')
     const n2render = n2given.length ? () => n2given : undefined
-    const n2fallback = n2render ? undefined : (() => {
+    if (!n2render) (() => {
 
       n2.append()
       return () => {

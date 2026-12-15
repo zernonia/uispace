@@ -1,7 +1,6 @@
 // Generated from registry/api-explorer/api-explorer.spec.mjs: edit the spec, then run `pnpm generate`.
 // An API explorer: pick an endpoint, Send, and see the request and the JSON that comes back.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createApiExplorer, type Endpoint } from '@uispace/core/blocks/api-explorer'
 import { NativeSelect } from './native-select'
 import { Spinner } from './spinner'

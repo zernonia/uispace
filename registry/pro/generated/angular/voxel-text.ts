@@ -2,12 +2,10 @@
 // Your word built from glossy blocks that tumble in and lock into place; the pointer pushes blocks aside and a click blows the word apart.
 // Content: children of <us-voxel-text>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createVoxelText } from '@uispace/pro/voxel-text'
 
 @Component({
   selector: 'us-voxel-text',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="voxel-text">

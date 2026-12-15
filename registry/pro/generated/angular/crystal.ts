@@ -2,12 +2,10 @@
 // A faceted gem splitting light into the theme colours inside a cage of glowing edges.
 // Content: children of <us-crystal>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createCrystal } from '@uispace/pro/crystal'
 
 @Component({
   selector: 'us-crystal',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="crystal">

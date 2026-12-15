@@ -2,11 +2,10 @@
 // A card preview that tilts toward the pointer with a sheen, shows the brand, and flips to show the security code.
 // <us-credit-card>: set `number`, `name`, `expiry`, `cvc`, `flipped` as properties, listen for  (the event's detail).
 import { createCreditCard } from '@uispace/core/credit-card'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text } from '@uispace/web/render'
 
 export class CreditCardElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createCreditCard({
     number: undefined,
     name: undefined,
@@ -56,7 +55,6 @@ export class CreditCardElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

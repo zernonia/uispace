@@ -1,7 +1,6 @@
 // Generated from registry/dev-incident/dev-incident.spec.mjs: edit the spec, then run `pnpm generate`.
 // An incident in progress: status and stage, responders, and a timeline; Post update moves it on until it is resolved.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createDevIncident, type Step, type LogLine, type Avatar } from '@uispace/core/blocks/dev-incident'
 import { Status } from './status'
 import { AvatarStack } from './avatar-stack'

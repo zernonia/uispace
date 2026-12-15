@@ -2,11 +2,10 @@
 // An AI model’s thinking, folded away: a shimmering “Thinking…” while it streams, then “Thought for 4 seconds” and it folds itself closed.
 // <us-reasoning>: set `text`, `streaming`, `duration` as properties, listen for  (the event's detail).
 import { createReasoning } from '@uispace/core/reasoning'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text } from '@uispace/web/render'
 
 export class ReasoningElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createReasoning({
     text: undefined as unknown as string,
     streaming: undefined,
@@ -40,7 +39,6 @@ export class ReasoningElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

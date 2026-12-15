@@ -2,11 +2,10 @@
 // Stages as bars as wide as their share of the first, growing out from the centre one after another, with the conversion between each pair.
 // <us-funnel-chart>: set `data`, `format` as properties, listen for  (the event's detail).
 import { createFunnelChart, type ChartDatum } from '@uispace/core/funnel-chart'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { keyed, text, toggle } from '@uispace/web/render'
 
 export class FunnelChartElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createFunnelChart({
     data: [] as ChartDatum[],
     format: undefined,
@@ -32,7 +31,6 @@ export class FunnelChartElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('figure')

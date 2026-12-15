@@ -2,11 +2,10 @@
 // Select, move, resize and rotate items on a board, after react-moveable: eight resize handles and a rotate handle, snapping guides to the other items and the board, and a live size and angle badge.
 // <us-transform-box>: set `items`, `disableSnap` as properties, listen for "change", "select" (the event's detail).
 import { createTransformBox, type BoardItem } from '@uispace/core/transform-box'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class TransformBoxElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createTransformBox({
     items: [] as BoardItem[],
     disableSnap: undefined,
@@ -34,7 +33,6 @@ export class TransformBoxElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

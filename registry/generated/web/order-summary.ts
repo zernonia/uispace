@@ -2,11 +2,10 @@
 // An order summary whose totals follow the quantities as they step up and down; lines can be removed, a promo code takes its discount off, and shipping turns free past a threshold.
 // <us-order-summary>: set `lines`, `currency`, `freeOver`, `shipping`, `codes` as properties, listen for "checkout" (the event's detail).
 import { createOrderSummary, type OrderLine } from '@uispace/core/order-summary'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class OrderSummaryElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createOrderSummary({
     lines: [] as OrderLine[],
     currency: undefined,
@@ -57,7 +56,6 @@ export class OrderSummaryElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

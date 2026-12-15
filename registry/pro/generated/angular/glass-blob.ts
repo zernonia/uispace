@@ -2,12 +2,10 @@
 // A liquid glass blob in iridescent colours; it swells toward the pointer and churns while held.
 // Content: children of <us-glass-blob>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createGlassBlob } from '@uispace/pro/glass-blob'
 
 @Component({
   selector: 'us-glass-blob',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="glass-blob">

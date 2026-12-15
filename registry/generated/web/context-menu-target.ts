@@ -1,7 +1,7 @@
 // Generated from registry/context-menu/context-menu.spec.mjs: edit the spec, then run `pnpm generate`.
 // The area that opens the menu: right-click, long-press, Shift+F10 or the menu key. Its children are the area.
 // <us-context-menu-target>: a part of <us-context-menu-root>, which it shares the controller with; children fill the content.
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { slotted } from '@uispace/web/render'
 import type { ContextMenuRootElement } from './context-menu-root'
 
 export class ContextMenuTargetElement extends HTMLElement {
@@ -16,7 +16,6 @@ export class ContextMenuTargetElement extends HTMLElement {
     // Lays out as if only its content were there, like the other frameworks' parts.
     this.style.display = 'contents'
     const given = (this.#given ??= [...this.childNodes])
-    let state = controller.getState()
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "context-menu-target")
     n0.setAttribute('tabindex', "0")
@@ -25,7 +24,7 @@ export class ContextMenuTargetElement extends HTMLElement {
     n1.style.display = 'contents'
     const n1given = slotted(given, 'default')
     const n1render = n1given.length ? () => n1given : undefined
-    const n1fallback = n1render ? undefined : (() => {
+    if (!n1render) (() => {
 
       n1.append()
       return () => {
@@ -34,7 +33,6 @@ export class ContextMenuTargetElement extends HTMLElement {
     if (n1render) n1.append(...[n1render()].flat())
     n0.append(n1)
     const update = () => {
-      state = controller.getState()
     }
     // Placed first, so a part that is only a condition (shown while open) has a parent to draw into.
     this.replaceChildren(n0)

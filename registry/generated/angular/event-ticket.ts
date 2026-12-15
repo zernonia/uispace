@@ -2,12 +2,10 @@
 // An event ticket with a perforated stub that tears off and swings away, a scannable-looking pattern from its code and a gentle tilt under the pointer.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createEventTicket } from '@uispace/core/event-ticket'
 
 @Component({
   selector: 'us-event-ticket',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="event-ticket" [attr.data-torn]="state().torn ? '' : undefined" [style.--hue]="state().hue">

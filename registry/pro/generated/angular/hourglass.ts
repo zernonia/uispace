@@ -2,12 +2,10 @@
 // Sand pouring in a thin stream from one bulb to the other as a pile grows below; a click flips the glass with a spin.
 // Content: children of <us-hourglass>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createHourglass } from '@uispace/pro/hourglass'
 
 @Component({
   selector: 'us-hourglass',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="hourglass">

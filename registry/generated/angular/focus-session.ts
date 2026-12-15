@@ -2,7 +2,6 @@
 // A focus session: a timer beside today’s tasks; finished sessions are counted and ticked tasks fill the ring.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createFocusSession, type Todo } from '@uispace/core/blocks/focus-session'
 import { Timer } from './timer'
 import { ProgressRing } from './progress-ring'
@@ -10,7 +9,7 @@ import { TodoCheck } from './todo-check'
 
 @Component({
   selector: 'us-focus-session',
-  imports: [NgTemplateOutlet, Timer, ProgressRing, TodoCheck],
+  imports: [Timer, ProgressRing, TodoCheck],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="focus-session" data-block [attr.data-visible]="state().visible ? '' : undefined">

@@ -2,12 +2,10 @@
 // An emoji picker: search, category tabs that follow your scroll, arrow-key navigation, a live preview and your recent picks on top.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createEmojiPicker, type EmojiCategory } from '@uispace/core/emoji-picker'
 
 @Component({
   selector: 'us-emoji-picker',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="emoji-picker" [attr.data-searching]="state().searching ? '' : undefined" [style.--cols]="state().columns" [style.--tab]="state().tab" [style.--tabs]="state().tabs.length">

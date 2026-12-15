@@ -2,12 +2,10 @@
 // A double helix of glossy beads and rungs; the pointer tilts it and holding unwinds it.
 // Content: children of <us-dna-helix>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createDnaHelix } from '@uispace/pro/dna-helix'
 
 @Component({
   selector: 'us-dna-helix',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="dna-helix">

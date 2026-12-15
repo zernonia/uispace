@@ -2,7 +2,7 @@
 // The state shown when there is nothing yet: an icon, a title, a line and actions.
 // <us-empty>: set  as properties, listen for  (the event's detail); children fill slot="icon", slot="title", the content, slot="actions".
 import { createEmpty } from '@uispace/core/empty'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { slotted } from '@uispace/web/render'
 
 export class EmptyElement extends HTMLElement {
 
@@ -17,7 +17,6 @@ export class EmptyElement extends HTMLElement {
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
-    let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "empty")
@@ -29,7 +28,7 @@ export class EmptyElement extends HTMLElement {
     n2.style.display = 'contents'
     const n2given = slotted(given, 'icon')
     const n2render = n2given.length ? () => n2given : undefined
-    const n2fallback = n2render ? undefined : (() => {
+    if (!n2render) (() => {
 
       n2.append()
       return () => {
@@ -44,7 +43,7 @@ export class EmptyElement extends HTMLElement {
     n4.style.display = 'contents'
     const n4given = slotted(given, 'title')
     const n4render = n4given.length ? () => n4given : undefined
-    const n4fallback = n4render ? undefined : (() => {
+    if (!n4render) (() => {
 
       n4.append()
       return () => {
@@ -59,7 +58,7 @@ export class EmptyElement extends HTMLElement {
     n6.style.display = 'contents'
     const n6given = slotted(given, 'default')
     const n6render = n6given.length ? () => n6given : undefined
-    const n6fallback = n6render ? undefined : (() => {
+    if (!n6render) (() => {
 
       n6.append()
       return () => {
@@ -74,7 +73,7 @@ export class EmptyElement extends HTMLElement {
     n8.style.display = 'contents'
     const n8given = slotted(given, 'actions')
     const n8render = n8given.length ? () => n8given : undefined
-    const n8fallback = n8render ? undefined : (() => {
+    if (!n8render) (() => {
 
       n8.append()
       return () => {
@@ -84,7 +83,6 @@ export class EmptyElement extends HTMLElement {
     n7.append(n8)
     n0.append(n7)
     const update = () => {
-      state = controller.getState()
     }
     update()
     this.replaceChildren(n0)

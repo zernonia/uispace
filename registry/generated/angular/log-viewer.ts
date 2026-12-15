@@ -2,12 +2,10 @@
 // A log viewer that follows new lines as they stream in until you scroll up, filtered by level and search with the matches marked.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createLogViewer, type LogLine } from '@uispace/core/log-viewer'
 
 @Component({
   selector: 'us-log-viewer',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="log-viewer">

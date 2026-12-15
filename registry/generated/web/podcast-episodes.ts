@@ -2,11 +2,10 @@
 // A podcast’s episodes: the latest leads large, and playing one lights an equaliser on its cover while its progress bar runs.
 // <us-podcast-episodes>: set `show`, `heading`, `episodes` as properties, listen for "play" (the event's detail).
 import { createPodcastEpisodes, type Episode } from '@uispace/core/blocks/podcast-episodes'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class PodcastEpisodesElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createPodcastEpisodes({
     show: undefined as unknown as string,
     heading: undefined,
@@ -41,7 +40,6 @@ export class PodcastEpisodesElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

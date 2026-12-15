@@ -2,7 +2,6 @@
 // An API explorer: pick an endpoint, Send, and see the request and the JSON that comes back.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createApiExplorer, type Endpoint } from '@uispace/core/blocks/api-explorer'
 import { NativeSelect } from './native-select'
 import { Spinner } from './spinner'
@@ -11,7 +10,7 @@ import { JsonViewer } from './json-viewer'
 
 @Component({
   selector: 'us-api-explorer',
-  imports: [NgTemplateOutlet, NativeSelect, Spinner, CodeBlock, JsonViewer],
+  imports: [NativeSelect, Spinner, CodeBlock, JsonViewer],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="api-explorer" data-block [attr.data-visible]="state().visible ? '' : undefined">

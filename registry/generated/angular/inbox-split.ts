@@ -2,12 +2,10 @@
 // A mail client in two panes: stars pop, archiving folds a message away, and on a narrow screen the message slides over the list.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createInboxSplit, type Mail } from '@uispace/core/blocks/inbox-split'
 
 @Component({
   selector: 'us-inbox-split',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="inbox-split" data-block [attr.data-visible]="state().visible ? '' : undefined">

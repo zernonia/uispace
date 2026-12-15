@@ -2,12 +2,10 @@
 // A waitlist hero: the email field shakes on a bad address and turns into your place in the queue, counted up, beside the people who joined before you.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createHeroWaitlist } from '@uispace/core/blocks/hero-waitlist'
 
 @Component({
   selector: 'us-hero-waitlist',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="hero-waitlist" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.data-joined]="state().joined ? '' : undefined">

@@ -2,13 +2,12 @@
 // Team skills: pick a person and the radar compares them with the team average.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createTeamSkills, type SkillPerson } from '@uispace/core/blocks/team-skills'
 import { RadarChart } from './radar-chart'
 
 @Component({
   selector: 'us-team-skills',
-  imports: [NgTemplateOutlet, RadarChart],
+  imports: [RadarChart],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="team-skills" data-block [attr.data-visible]="state().visible ? '' : undefined">

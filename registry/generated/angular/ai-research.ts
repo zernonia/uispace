@@ -2,7 +2,6 @@
 // Research with an assistant: ask, watch the reasoning stream, then read the answer and its sources.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createAiResearch, type Source, type PromptModel } from '@uispace/core/blocks/ai-research'
 import { PromptInput } from './prompt-input'
 import { Reasoning } from './reasoning'
@@ -10,7 +9,7 @@ import { Sources } from './sources'
 
 @Component({
   selector: 'us-ai-research',
-  imports: [NgTemplateOutlet, PromptInput, Reasoning, Sources],
+  imports: [PromptInput, Reasoning, Sources],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="ai-research" data-block [attr.data-visible]="state().visible ? '' : undefined">

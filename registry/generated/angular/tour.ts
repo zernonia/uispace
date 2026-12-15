@@ -2,12 +2,10 @@
 // A guided walk through an interface: a spotlight glides from target to target with a card explaining each.
 // Content: children of <us-tour>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createTour, type TourStep } from '@uispace/core/tour'
 
 @Component({
   selector: 'us-tour',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="tour" [attr.data-open]="state().open ? '' : undefined">

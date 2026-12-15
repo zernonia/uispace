@@ -2,12 +2,10 @@
 // A molten chrome surface reflecting the theme colours; the pointer dents it, holding ripples it.
 // Content: children of <us-liquid-chrome>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createLiquidChrome } from '@uispace/pro/liquid-chrome'
 
 @Component({
   selector: 'us-liquid-chrome',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="liquid-chrome">

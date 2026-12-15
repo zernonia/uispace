@@ -1,11 +1,10 @@
 // Generated from registry/emoji-picker/emoji-picker.spec.mjs: edit the spec, then run `pnpm generate`.
 // The search field: typing filters every category; Down moves into the grid, Enter picks the first match.
 // <us-emoji-picker-search>: a part of <us-emoji-picker-root>, which it shares the controller with.
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr } from '@uispace/web/render'
 import type { EmojiPickerRootElement } from './emoji-picker-root'
 
 export class EmojiPickerSearchElement extends HTMLElement {
-  #given?: Node[]
   #unsubscribe?: () => void
 
   connectedCallback() {
@@ -15,7 +14,6 @@ export class EmojiPickerSearchElement extends HTMLElement {
     if (!controller) return
     // Lays out as if only its content were there, like the other frameworks' parts.
     this.style.display = 'contents'
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     const n0 = document.createElement('input')
     n0.setAttribute('type', "search")

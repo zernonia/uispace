@@ -2,12 +2,10 @@
 // Pin an item and it flies up into the pinned group (unpin sends it back), with the rest making room.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createPinList, type PinItem } from '@uispace/core/pin-list'
 
 @Component({
   selector: 'us-pin-list',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="pin-list">

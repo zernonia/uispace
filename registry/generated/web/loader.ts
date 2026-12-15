@@ -2,11 +2,10 @@
 // A loading indicator in 130-odd styles: dots, bars, rings, spinners, morphing shapes, Apple-style and text loaders. Pure CSS, announced once by its label.
 // <us-loader>: set `variant`, `label`, `text`, `size` as properties, listen for  (the event's detail).
 import { createLoader, type LoaderVariant } from '@uispace/core/loader'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class LoaderElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createLoader({
     variant: undefined,
     label: undefined,
@@ -48,7 +47,6 @@ export class LoaderElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('span')

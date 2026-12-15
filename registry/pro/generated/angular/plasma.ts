@@ -2,12 +2,10 @@
 // Interfering sine fields in the theme colours; the pointer adds its own wave source.
 // Content: children of <us-plasma>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createPlasma } from '@uispace/pro/plasma'
 
 @Component({
   selector: 'us-plasma',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="plasma">

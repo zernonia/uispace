@@ -2,12 +2,10 @@
 // A card preview that tilts toward the pointer with a sheen, shows the brand, and flips to show the security code.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createCreditCard } from '@uispace/core/credit-card'
 
 @Component({
   selector: 'us-credit-card',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="credit-card" [attr.data-flipped]="state().flipped ? '' : undefined" [attr.data-brand]="state().brand">

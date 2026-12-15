@@ -3,12 +3,10 @@
 
 // Goes inside <us-editable-root>, which it shares the controller with.
 import { Component, inject, input } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { EditableRoot } from './editable-root'
 
 @Component({
   selector: 'us-editable-input',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     @if (state().editing) {

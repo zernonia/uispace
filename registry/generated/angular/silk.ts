@@ -2,12 +2,10 @@
 // A sheet of silk rippling in slow folds with a sliding sheen; the pointer dents it, holding sends a wave.
 // Content: children of <us-silk>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSilk } from '@uispace/scenes/silk'
 
 @Component({
   selector: 'us-silk',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="silk">

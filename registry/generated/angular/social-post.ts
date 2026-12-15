@@ -2,7 +2,6 @@
 // A social post: author, text and image, reactions, a link to copy, Follow, and the comments under it.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSocialPost, type Reaction, type ThreadComment } from '@uispace/core/blocks/social-post'
 import { ReactionBar } from './reaction-bar'
 import { Clipboard } from './clipboard'
@@ -10,7 +9,7 @@ import { CommentThread } from './comment-thread'
 
 @Component({
   selector: 'us-social-post',
-  imports: [NgTemplateOutlet, ReactionBar, Clipboard, CommentThread],
+  imports: [ReactionBar, Clipboard, CommentThread],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="social-post" data-block [attr.data-visible]="state().visible ? '' : undefined">

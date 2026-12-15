@@ -2,14 +2,13 @@
 // A code explorer: a file tree beside the open file, with its path as a breadcrumb.
 // <us-dev-explorer>: set `heading`, `subheading`, `files`, `contents`, `open` as properties, listen for "select" (the event's detail).
 import { createDevExplorer, type FileNode } from '@uispace/core/blocks/dev-explorer'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineFileTree } from './file-tree'
 import { defineBreadcrumb } from './breadcrumb'
 import { defineCodeBlock } from './code-block'
 
 export class DevExplorerElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createDevExplorer({
     heading: undefined,
     subheading: undefined,
@@ -62,7 +61,6 @@ export class DevExplorerElement extends HTMLElement {
     defineCodeBlock()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

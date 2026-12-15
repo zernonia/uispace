@@ -2,11 +2,10 @@
 // A word drawn in WebGL particles that spring into place, scatter from the pointer, and fly into the next word when the text changes.
 // <us-particle-text>: set `text`, `color` as properties, listen for  (the event's detail).
 import { createParticleText } from '@uispace/pro/particle-text'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text } from '@uispace/web/render'
 
 export class ParticleTextElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createParticleText({
     text: undefined as unknown as string,
     color: undefined,
@@ -32,7 +31,6 @@ export class ParticleTextElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

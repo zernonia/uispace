@@ -2,12 +2,10 @@
 // A browser’s tab strip: tabs squeeze in and out as they open and close, the active one joins the toolbar below, and the address follows it.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createBrowserTabs, type BrowserTab } from '@uispace/core/browser-tabs'
 
 @Component({
   selector: 'us-browser-tabs',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="browser-tabs">

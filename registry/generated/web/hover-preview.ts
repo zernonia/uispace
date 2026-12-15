@@ -2,11 +2,10 @@
 // A list whose rows show a preview card that trails the pointer and leans with its speed.
 // <us-hover-preview>: set `items` as properties, listen for  (the event's detail).
 import { createHoverPreview, type PreviewItem } from '@uispace/core/hover-preview'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class HoverPreviewElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createHoverPreview({
     items: [] as PreviewItem[],
   })
@@ -24,7 +23,6 @@ export class HoverPreviewElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

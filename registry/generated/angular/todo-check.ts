@@ -2,12 +2,10 @@
 // A checklist: ticks draw themselves and a line sweeps through finished items.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createTodoCheck, type Todo } from '@uispace/core/todo-check'
 
 @Component({
   selector: 'us-todo-check',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="todo-check">

@@ -2,12 +2,10 @@
 // A glossy, slowly churning sphere that turns to face the pointer.
 // Content: children of <us-orb>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createOrb } from '@uispace/pro/orb'
 
 @Component({
   selector: 'us-orb',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="orb">

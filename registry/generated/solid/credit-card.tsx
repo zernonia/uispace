@@ -1,7 +1,6 @@
 // Generated from registry/credit-card/credit-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A card preview that tilts toward the pointer with a sheen, shows the brand, and flips to show the security code.
-import { createEffect, createSignal, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import { createCreditCard } from '@uispace/core/credit-card'
 
 export interface CreditCardProps {

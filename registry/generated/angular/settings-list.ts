@@ -2,12 +2,10 @@
 // A settings list of switches and choices in groups, each change confirmed with a small “Saved” that fades in beside it.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSettingsList, type SettingsGroup } from '@uispace/core/settings-list'
 
 @Component({
   selector: 'us-settings-list',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="settings-list">

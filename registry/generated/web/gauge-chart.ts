@@ -2,11 +2,10 @@
 // A half dial with coloured zones: the needle springs to the value, overshooting a touch like a real one, and the number counts to match.
 // <us-gauge-chart>: set `value`, `min`, `max`, `label`, `zones`, `format` as properties, listen for  (the event's detail).
 import { createGaugeChart, type GaugeZone } from '@uispace/core/gauge-chart'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class GaugeChartElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createGaugeChart({
     value: undefined as unknown as number,
     min: undefined,
@@ -64,7 +63,6 @@ export class GaugeChartElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('figure')

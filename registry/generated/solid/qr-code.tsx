@@ -1,7 +1,6 @@
 // Generated from registry/qr-code/qr-code.spec.mjs: edit the spec, then run `pnpm generate`.
 // Any text or link as a scannable QR code, crisp at any size and in the theme colour; it ripples in on change.
 import { createEffect, createSignal, onSettled } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createQrCode, type QrLevel } from '@uispace/core/qr-code'
 
 export interface QrCodeProps {

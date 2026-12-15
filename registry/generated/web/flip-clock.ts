@@ -2,11 +2,10 @@
 // Split-flap digits for the time (or a countdown); each digit flips down when it changes.
 // <us-flip-clock>: set `to` as properties, listen for  (the event's detail).
 import { createFlipClock } from '@uispace/core/flip-clock'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class FlipClockElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createFlipClock({
     to: undefined,
   })
@@ -24,7 +23,6 @@ export class FlipClockElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

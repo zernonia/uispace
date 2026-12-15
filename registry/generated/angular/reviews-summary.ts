@@ -2,12 +2,10 @@
 // Product reviews: the average and a bar per star count that grow in and filter the reviews when chosen, each review with a Helpful count.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createReviewsSummary, type Review } from '@uispace/core/blocks/reviews-summary'
 
 @Component({
   selector: 'us-reviews-summary',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="reviews-summary" data-block [attr.data-visible]="state().visible ? '' : undefined">

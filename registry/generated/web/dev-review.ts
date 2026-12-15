@@ -2,13 +2,12 @@
 // A code review: the diff, the commits in the change, and Approve or Request changes.
 // <us-dev-review>: set `heading`, `subheading`, `original`, `changed`, `file`, `commits` as properties, listen for "review" (the event's detail).
 import { createDevReview, type Commit } from '@uispace/core/blocks/dev-review'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineDiffViewer } from './diff-viewer'
 import { defineCommitList } from './commit-list'
 
 export class DevReviewElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createDevReview({
     heading: undefined,
     subheading: undefined,
@@ -68,7 +67,6 @@ export class DevReviewElement extends HTMLElement {
     defineCommitList()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

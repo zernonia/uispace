@@ -2,12 +2,11 @@
 // A podcast player: the episode playing with its art and player, and the episodes to pick from.
 // <us-podcast-player>: set `heading`, `subheading`, `show`, `src`, `episodes`, `current` as properties, listen for "pick" (the event's detail).
 import { createPodcastPlayer, type PlayerEpisode } from '@uispace/core/blocks/podcast-player'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import { defineAudioPlayer } from './audio-player'
 
 export class PodcastPlayerElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createPodcastPlayer({
     heading: undefined,
     subheading: undefined,
@@ -66,7 +65,6 @@ export class PodcastPlayerElement extends HTMLElement {
     defineAudioPlayer()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

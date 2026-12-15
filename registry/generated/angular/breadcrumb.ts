@@ -2,12 +2,10 @@
 // A trail of links to the current page; long trails fold their middle into an ellipsis.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createBreadcrumb, type Crumb } from '@uispace/core/breadcrumb'
 
 @Component({
   selector: 'us-breadcrumb',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <nav aria-label="Breadcrumb" data-slot="breadcrumb-nav">

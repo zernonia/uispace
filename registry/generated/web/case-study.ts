@@ -2,11 +2,10 @@
 // A customer story: the quote and who said it beside the results, as figures that count up when the section scrolls in.
 // <us-case-study>: set `company`, `quote`, `author`, `byline`, `metrics`, `hue`, `link` as properties, listen for "read" (the event's detail).
 import { createCaseStudy, type CaseMetric } from '@uispace/core/blocks/case-study'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class CaseStudyElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createCaseStudy({
     company: undefined as unknown as string,
     quote: undefined as unknown as string,
@@ -73,7 +72,6 @@ export class CaseStudyElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

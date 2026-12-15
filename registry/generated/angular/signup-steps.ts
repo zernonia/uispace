@@ -2,12 +2,10 @@
 // Sign-up in three steps (account, profile, plan): each checks its fields, the panels slide the way you are going and the bar fills to match.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSignupSteps, type SignupPlan, type SignupDone } from '@uispace/core/blocks/signup-steps'
 
 @Component({
   selector: 'us-signup-steps',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="signup-steps" data-block [attr.data-direction]="state().direction">

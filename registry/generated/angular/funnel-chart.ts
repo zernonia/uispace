@@ -2,12 +2,10 @@
 // Stages as bars as wide as their share of the first, growing out from the centre one after another, with the conversion between each pair.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createFunnelChart, type ChartDatum } from '@uispace/core/funnel-chart'
 
 @Component({
   selector: 'us-funnel-chart',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="funnel-chart">

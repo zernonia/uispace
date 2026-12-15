@@ -2,12 +2,10 @@
 // Notifications with unread dots that shrink away as they are read, one at a time or all at once, and items that fold out when dismissed.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createNotificationList, type Notice } from '@uispace/core/notification-list'
 
 @Component({
   selector: 'us-notification-list',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="notification-list" aria-label="Notifications">

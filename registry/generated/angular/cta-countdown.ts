@@ -2,12 +2,10 @@
 // A launch countdown whose digits roll as they change, with a button; when the time comes it turns into a "we’re live" line.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createCtaCountdown } from '@uispace/core/blocks/cta-countdown'
 
 @Component({
   selector: 'us-cta-countdown',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="cta-countdown" data-block [attr.data-done]="state().done ? '' : undefined">

@@ -2,7 +2,7 @@
 // Wrap a button: clicking it bursts confetti from the click, tumbling and falling around it.
 // <us-confetti>: set `colors` as properties, listen for  (the event's detail); children fill the content.
 import { createConfetti } from '@uispace/core/confetti'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { slotted } from '@uispace/web/render'
 
 export class ConfettiElement extends HTMLElement {
 
@@ -25,7 +25,6 @@ export class ConfettiElement extends HTMLElement {
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
-    let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('span')
     n0.setAttribute('data-slot', "confetti")
@@ -38,7 +37,7 @@ export class ConfettiElement extends HTMLElement {
     n2.style.display = 'contents'
     const n2given = slotted(given, 'default')
     const n2render = n2given.length ? () => n2given : undefined
-    const n2fallback = n2render ? undefined : (() => {
+    if (!n2render) (() => {
 
       n2.append()
       return () => {
@@ -47,7 +46,6 @@ export class ConfettiElement extends HTMLElement {
     if (n2render) n2.append(...[n2render()].flat())
     n0.append(n2)
     const update = () => {
-      state = controller.getState()
     }
     update()
     this.replaceChildren(n0)

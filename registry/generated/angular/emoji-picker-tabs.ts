@@ -3,12 +3,10 @@
 
 // Goes inside <us-emoji-picker-root>, which it shares the controller with.
 import { Component, inject } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { EmojiPickerRoot } from './emoji-picker-root'
 
 @Component({
   selector: 'us-emoji-picker-tabs',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <nav data-slot="emoji-picker-tabs" aria-label="Categories">

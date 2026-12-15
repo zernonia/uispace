@@ -2,12 +2,10 @@
 // The file upload as parts: holds the files and their uploads, and reports each one done (`upload`). Without a Dropzone, files can be dropped anywhere inside it.
 // Content: children of <us-file-upload-root>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createFileUpload } from '@uispace/core/file-upload'
 
 @Component({
   selector: 'us-file-upload-root',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="file-upload">

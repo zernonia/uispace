@@ -2,14 +2,13 @@
 // A code playground: the file beside a terminal; Run plays the output into the terminal.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createDevPlayground, type TerminalLine } from '@uispace/core/blocks/dev-playground'
 import { CodeBlock } from './code-block'
 import { Terminal } from './terminal'
 
 @Component({
   selector: 'us-dev-playground',
-  imports: [NgTemplateOutlet, CodeBlock, Terminal],
+  imports: [CodeBlock, Terminal],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="dev-playground" data-block [attr.data-visible]="state().visible ? '' : undefined">

@@ -2,12 +2,11 @@
 // Product reviews: the rating summary (pick a row of stars to filter) beside the reviews.
 // <us-product-reviews>: set `heading`, `subheading`, `reviews` as properties, listen for "filter" (the event's detail).
 import { createProductReviews, type ReviewItem } from '@uispace/core/blocks/product-reviews'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import { defineRatingSummary } from './rating-summary'
 
 export class ProductReviewsElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createProductReviews({
     heading: undefined,
     subheading: undefined,
@@ -42,7 +41,6 @@ export class ProductReviewsElement extends HTMLElement {
     defineRatingSummary()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

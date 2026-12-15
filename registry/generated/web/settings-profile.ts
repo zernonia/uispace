@@ -2,11 +2,10 @@
 // A profile form: any edit brings up a bar from the bottom with Reset and Save, saving flashes a tick, and the avatar’s colour comes from swatches.
 // <us-settings-profile>: set `profile`, `hues` as properties, listen for "save" (the event's detail).
 import { createSettingsProfile, type Profile } from '@uispace/core/blocks/settings-profile'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class SettingsProfileElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createSettingsProfile({
     profile: undefined as unknown as Profile,
     hues: undefined,
@@ -33,7 +32,6 @@ export class SettingsProfileElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

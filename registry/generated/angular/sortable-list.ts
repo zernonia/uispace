@@ -2,12 +2,10 @@
 // Drag a row by its handle; the others slide aside, and everything springs into its new place. Alt+Arrow moves a row too.
 
 import { afterNextRender, ChangeDetectorRef, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSortableList, type SortableItem } from '@uispace/core/sortable-list'
 
 @Component({
   selector: 'us-sortable-list',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <ul data-slot="sortable-list">

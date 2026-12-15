@@ -1,7 +1,6 @@
 // Generated from registry/ai-research/ai-research.spec.mjs: edit the spec, then run `pnpm generate`.
 // Research with an assistant: ask, watch the reasoning stream, then read the answer and its sources.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createAiResearch, type Source, type PromptModel } from '@uispace/core/blocks/ai-research'
 import { PromptInput } from './prompt-input'
 import { Reasoning } from './reasoning'

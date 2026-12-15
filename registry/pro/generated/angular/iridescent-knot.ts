@@ -2,12 +2,10 @@
 // A torus knot in thin-film colours, like oil on chrome; the pointer tilts it and holding winds it up.
 // Content: children of <us-iridescent-knot>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createIridescentKnot } from '@uispace/pro/iridescent-knot'
 
 @Component({
   selector: 'us-iridescent-knot',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="iridescent-knot">

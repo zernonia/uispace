@@ -2,12 +2,10 @@
 // A word-sized trend line for tables and stat cards: it draws itself in, ends on a dot that breathes, and colours itself by direction.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSparkline } from '@uispace/core/sparkline'
 
 @Component({
   selector: 'us-sparkline',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <span data-slot="sparkline" role="img" [attr.aria-label]="state().aria" [attr.data-tone]="state().tone">

@@ -2,12 +2,10 @@
 // The spread of each group: quartile boxes open out from the median, whiskers reach the furthest points within range, outliers sit as dots, and the group under the pointer lists its five numbers.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createBoxPlotChart, type BoxGroup } from '@uispace/core/box-plot-chart'
 
 @Component({
   selector: 'us-box-plot-chart',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="box-plot-chart">

@@ -2,12 +2,11 @@
 // A site preview: browser tabs over a page; picking a tab shows that page.
 // <us-site-preview>: set `heading`, `subheading`, `pages` as properties, listen for "open" (the event's detail).
 import { createSitePreview, type PreviewPage } from '@uispace/core/blocks/site-preview'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineBrowserTabs } from './browser-tabs'
 
 export class SitePreviewElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createSitePreview({
     heading: undefined,
     subheading: undefined,
@@ -42,7 +41,6 @@ export class SitePreviewElement extends HTMLElement {
     defineBrowserTabs()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

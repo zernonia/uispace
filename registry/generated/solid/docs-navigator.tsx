@@ -1,7 +1,6 @@
 // Generated from registry/docs-navigator/docs-navigator.spec.mjs: edit the spec, then run `pnpm generate`.
 // Docs: the sidebar picks a page; the breadcrumb, title, text and last updated follow.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createDocsNavigator, type DocPage, type SidebarGroup } from '@uispace/core/blocks/docs-navigator'
 import { Sidebar } from './sidebar'
 import { Breadcrumb } from './breadcrumb'

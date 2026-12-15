@@ -2,13 +2,12 @@
 // A launch countdown: a flip clock to the date, the people waiting, and an email form that adds you.
 // <us-launch-countdown>: set `heading`, `subheading`, `to`, `days`, `people`, `count`, `button` as properties, listen for "join" (the event's detail).
 import { createLaunchCountdown, type Avatar } from '@uispace/core/blocks/launch-countdown'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineFlipClock } from './flip-clock'
 import { defineAvatarStack } from './avatar-stack'
 
 export class LaunchCountdownElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createLaunchCountdown({
     heading: undefined,
     subheading: undefined,
@@ -76,7 +75,6 @@ export class LaunchCountdownElement extends HTMLElement {
     defineAvatarStack()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

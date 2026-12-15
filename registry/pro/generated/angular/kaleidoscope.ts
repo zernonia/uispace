@@ -2,12 +2,10 @@
 // A pattern folded into mirrored wedges, always turning; the pointer zooms and turns, holding adds wedges.
 // Content: children of <us-kaleidoscope>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createKaleidoscope } from '@uispace/pro/kaleidoscope'
 
 @Component({
   selector: 'us-kaleidoscope',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="kaleidoscope">

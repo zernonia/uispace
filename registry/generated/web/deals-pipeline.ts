@@ -2,14 +2,13 @@
 // Deals by size and days open on a scatter, the biggest in a table, and an owner filter that narrows both.
 // <us-deals-pipeline>: set `heading`, `subheading`, `deals`, `currency` as properties, listen for "filter" (the event's detail).
 import { createDealsPipeline, type Deal } from '@uispace/core/blocks/deals-pipeline'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import { defineNativeSelect } from './native-select'
 import { defineScatterChart } from './scatter-chart'
 import { defineDataTable } from './data-table'
 
 export class DealsPipelineElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createDealsPipeline({
     heading: undefined,
     subheading: undefined,
@@ -54,7 +53,6 @@ export class DealsPipelineElement extends HTMLElement {
     defineDataTable()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

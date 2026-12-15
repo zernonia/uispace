@@ -2,12 +2,10 @@
 // Blog posts in a grid with category chips: choosing one lets the other posts go and the rest settle in.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createBlogGrid, type Post } from '@uispace/core/blocks/blog-grid'
 
 @Component({
   selector: 'us-blog-grid',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="blog-grid" data-block [attr.data-visible]="state().visible ? '' : undefined">

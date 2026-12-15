@@ -2,14 +2,13 @@
 // A release checklist: tick the steps, and Release opens up once every one is done.
 // <us-release-checklist>: set `heading`, `subheading`, `version`, `items`, `last` as properties, listen for "release" (the event's detail).
 import { createReleaseChecklist, type Todo } from '@uispace/core/blocks/release-checklist'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineProgressRing } from './progress-ring'
 import { defineRelativeTime } from './relative-time'
 import { defineTodoCheck } from './todo-check'
 
 export class ReleaseChecklistElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createReleaseChecklist({
     heading: undefined,
     subheading: undefined,
@@ -62,7 +61,6 @@ export class ReleaseChecklistElement extends HTMLElement {
     defineTodoCheck()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

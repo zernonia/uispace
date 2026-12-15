@@ -2,7 +2,7 @@
 // An API explorer: pick an endpoint, Send, and see the request and the JSON that comes back.
 // <us-api-explorer>: set `heading`, `subheading`, `endpoints`, `base` as properties, listen for "send" (the event's detail).
 import { createApiExplorer, type Endpoint } from '@uispace/core/blocks/api-explorer'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineNativeSelect } from './native-select'
 import { defineSpinner } from './spinner'
 import { defineCodeBlock } from './code-block'
@@ -10,7 +10,6 @@ import { defineJsonViewer } from './json-viewer'
 
 export class ApiExplorerElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createApiExplorer({
     heading: undefined,
     subheading: undefined,
@@ -56,7 +55,6 @@ export class ApiExplorerElement extends HTMLElement {
     defineJsonViewer()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

@@ -2,14 +2,13 @@
 // A product card beside the cart: Add to cart puts the chosen colour and size in the order summary.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createShopCart, type ProductColor, type OrderLine } from '@uispace/core/blocks/shop-cart'
 import { ProductCard } from './product-card'
 import { OrderSummary } from './order-summary'
 
 @Component({
   selector: 'us-shop-cart',
-  imports: [NgTemplateOutlet, ProductCard, OrderSummary],
+  imports: [ProductCard, OrderSummary],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="shop-cart" data-block [attr.data-visible]="state().visible ? '' : undefined">

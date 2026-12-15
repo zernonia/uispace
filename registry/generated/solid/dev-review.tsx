@@ -1,7 +1,6 @@
 // Generated from registry/dev-review/dev-review.spec.mjs: edit the spec, then run `pnpm generate`.
 // A code review: the diff, the commits in the change, and Approve or Request changes.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createDevReview, type Commit } from '@uispace/core/blocks/dev-review'
 import { DiffViewer } from './diff-viewer'
 import { CommitList } from './commit-list'

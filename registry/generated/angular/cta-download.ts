@@ -2,12 +2,10 @@
 // A download call to action: choose the platform and the button fills like a progress bar before saying the download started, beside a floating app icon.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createCtaDownload, type Platform } from '@uispace/core/blocks/cta-download'
 
 @Component({
   selector: 'us-cta-download',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="cta-download" data-block [attr.data-visible]="state().visible ? '' : undefined">

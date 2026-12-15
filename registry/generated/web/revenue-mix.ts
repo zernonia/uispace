@@ -2,7 +2,7 @@
 // Revenue mix: switch the view and the pie, the monthly columns and the total all redraw.
 // <us-revenue-mix>: set `heading`, `subheading`, `views`, `current` as properties, listen for "viewchange" (the event's detail).
 import { createRevenueMix, type MixView } from '@uispace/core/blocks/revenue-mix'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineNumberTicker } from './number-ticker'
 import { definePillTabs } from './pill-tabs'
 import { definePieChart } from './pie-chart'
@@ -10,7 +10,6 @@ import { defineColumnChart } from './column-chart'
 
 export class RevenueMixElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createRevenueMix({
     heading: undefined,
     subheading: undefined,
@@ -56,7 +55,6 @@ export class RevenueMixElement extends HTMLElement {
     defineColumnChart()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

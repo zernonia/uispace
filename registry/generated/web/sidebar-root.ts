@@ -2,7 +2,7 @@
 // The sidebar as parts: holds the current page, the open sub-menus and the collapse, and reports `valueChange` and `collapsedChange`. Write the groups and items out inside a Nav.
 // <us-sidebar-root>: set `groups`, `value`, `collapsed` as properties, listen for "valuechange", "collapsedchange" (the event's detail); children fill the content.
 import { createSidebar, type SidebarGroup } from '@uispace/core/sidebar'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, slotted } from '@uispace/web/render'
 
 export class SidebarRootElement extends HTMLElement {
 
@@ -55,7 +55,7 @@ export class SidebarRootElement extends HTMLElement {
     n1.style.display = 'contents'
     const n1given = slotted(given, 'default')
     const n1render = n1given.length ? () => n1given : undefined
-    const n1fallback = n1render ? undefined : (() => {
+    if (!n1render) (() => {
 
       n1.append()
       return () => {

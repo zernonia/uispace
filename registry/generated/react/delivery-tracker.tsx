@@ -43,7 +43,7 @@ export function DeliveryTracker(props: DeliveryTrackerProps) {
       ) : null}
       <div data-slot="delivery-tracker-grid">
         <div data-slot="delivery-tracker-map">
-          <RouteMap routes={state.routes} stops={state.stops} onArrive={($event) => controller.arrive()} />
+          <RouteMap routes={state.routes} stops={state.stops} onArrive={() => controller.arrive()} />
         </div>
         <article data-slot="block-panel" data-panel="order">
           <header data-slot="block-panel-head"><h3>{state.orderId}</h3></header>

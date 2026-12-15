@@ -1,7 +1,6 @@
 // Generated from registry/settings-list/settings-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // A settings list of switches and choices in groups, each change confirmed with a small “Saved” that fades in beside it.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createSettingsList, type SettingsGroup } from '@uispace/core/settings-list'
 
 export interface SettingsListProps {

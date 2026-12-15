@@ -2,12 +2,10 @@
 // A banded gas giant with a wide ring of dust and ice; the pointer tilts the view and holding spins the rings faster.
 // Content: children of <us-ringed-planet>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createRingedPlanet } from '@uispace/pro/ringed-planet'
 
 @Component({
   selector: 'us-ringed-planet',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="ringed-planet">

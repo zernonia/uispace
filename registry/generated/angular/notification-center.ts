@@ -2,7 +2,6 @@
 // A notification centre: All and Unread tabs with counts, the list (open marks read, dismiss removes), Mark all read, and preferences.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createNotificationCenter, type Notice, type SettingsGroup } from '@uispace/core/blocks/notification-center'
 import { PillTabs } from './pill-tabs'
 import { NotificationList } from './notification-list'
@@ -10,7 +9,7 @@ import { SettingsList } from './settings-list'
 
 @Component({
   selector: 'us-notification-center',
-  imports: [NgTemplateOutlet, PillTabs, NotificationList, SettingsList],
+  imports: [PillTabs, NotificationList, SettingsList],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="notification-center" data-block [attr.data-visible]="state().visible ? '' : undefined">

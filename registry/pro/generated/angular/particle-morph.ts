@@ -2,12 +2,10 @@
 // Thousands of particles flowing between a sphere, torus, helix and cube; click for the next shape.
 // Content: children of <us-particle-morph>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createParticleMorph } from '@uispace/pro/particle-morph'
 
 @Component({
   selector: 'us-particle-morph',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="particle-morph">

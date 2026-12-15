@@ -2,12 +2,10 @@
 // A podcast’s episodes: the latest leads large, and playing one lights an equaliser on its cover while its progress bar runs.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createPodcastEpisodes, type Episode } from '@uispace/core/blocks/podcast-episodes'
 
 @Component({
   selector: 'us-podcast-episodes',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="podcast-episodes" data-block [attr.data-visible]="state().visible ? '' : undefined">

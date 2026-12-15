@@ -2,13 +2,12 @@
 // A code playground: the file beside a terminal; Run plays the output into the terminal.
 // <us-dev-playground>: set `heading`, `subheading`, `code`, `filename`, `output` as properties, listen for "run" (the event's detail).
 import { createDevPlayground, type TerminalLine } from '@uispace/core/blocks/dev-playground'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineCodeBlock } from './code-block'
 import { defineTerminal } from './terminal'
 
 export class DevPlaygroundElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createDevPlayground({
     heading: undefined,
     subheading: undefined,
@@ -60,7 +59,6 @@ export class DevPlaygroundElement extends HTMLElement {
     defineTerminal()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

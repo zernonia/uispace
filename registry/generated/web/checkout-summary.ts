@@ -2,11 +2,10 @@
 // Checkout on one screen: delivery choices beside the order, a total that includes the chosen delivery, and Place order turning into a drawn tick.
 // <us-checkout-summary>: set `lines`, `deliveries`, `currency`, `tax` as properties, listen for "place" (the event's detail).
 import { createCheckoutSummary, type CheckoutLine, type Delivery } from '@uispace/core/blocks/checkout-summary'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class CheckoutSummaryElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createCheckoutSummary({
     lines: [] as CheckoutLine[],
     deliveries: [] as Delivery[],
@@ -49,7 +48,6 @@ export class CheckoutSummaryElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

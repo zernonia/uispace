@@ -2,12 +2,10 @@
 // A folded paper crane gliding in slow circles against a paper sky; the pointer tilts its flight and holding makes it climb.
 // Content: children of <us-origami-crane>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createOrigamiCrane } from '@uispace/pro/origami-crane'
 
 @Component({
   selector: 'us-origami-crane',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="origami-crane">

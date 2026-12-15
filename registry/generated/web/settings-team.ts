@@ -2,14 +2,13 @@
 // Team settings: invite people (they join the list at once), change roles, remove people, and see the seats used.
 // <us-settings-team>: set `heading`, `subheading`, `members`, `seats`, `domain` as properties, listen for "invite", "remove" (the event's detail).
 import { createSettingsTeam, type Member } from '@uispace/core/blocks/settings-team'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineAvatarStack } from './avatar-stack'
 import { defineInviteForm } from './invite-form'
 import { defineMemberList } from './member-list'
 
 export class SettingsTeamElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createSettingsTeam({
     heading: undefined,
     subheading: undefined,
@@ -63,7 +62,6 @@ export class SettingsTeamElement extends HTMLElement {
     defineMemberList()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

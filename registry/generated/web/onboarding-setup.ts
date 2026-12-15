@@ -2,13 +2,12 @@
 // Onboarding: a ring of how far setup has got and what comes next, beside the checklist.
 // <us-onboarding-setup>: set `heading`, `subheading`, `tasks`, `listHeading` as properties, listen for "complete" (the event's detail).
 import { createOnboardingSetup, type OnboardingTask } from '@uispace/core/blocks/onboarding-setup'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineProgressRing } from './progress-ring'
 import { defineOnboardingChecklist } from './onboarding-checklist'
 
 export class OnboardingSetupElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createOnboardingSetup({
     heading: undefined,
     subheading: undefined,
@@ -52,7 +51,6 @@ export class OnboardingSetupElement extends HTMLElement {
     defineOnboardingChecklist()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

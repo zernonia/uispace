@@ -1,7 +1,6 @@
 // Generated from registry/photo-grid/photo-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // A photo story: a cover to zoom into and the rest as a grid that opens in a lightbox.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createPhotoGrid, type LightboxItem } from '@uispace/core/blocks/photo-grid'
 import { ImageZoom } from './image-zoom'
 import { Lightbox } from './lightbox'

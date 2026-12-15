@@ -2,14 +2,13 @@
 // A hero whose headline types its last word, with a scrambled badge and logos scrolling underneath.
 // <us-hero-typewriter>: set `heading`, `subheading`, `lead`, `words`, `badge`, `logos`, `primary`, `secondary` as properties, listen for "action" (the event's detail).
 import { createHeroTypewriter } from '@uispace/core/blocks/hero-typewriter'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineScrambleText } from './scramble-text'
 import { defineTypewriter } from './typewriter'
 import { defineMarquee } from './marquee'
 
 export class HeroTypewriterElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createHeroTypewriter({
     heading: undefined,
     subheading: undefined,
@@ -86,7 +85,6 @@ export class HeroTypewriterElement extends HTMLElement {
     defineMarquee()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

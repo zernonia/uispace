@@ -2,14 +2,13 @@
 // A conversion funnel beside where sign-ups came from, with the conversion rate and the biggest drop worked out.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createDashboardFunnel, type ChartDatum, type DonutDatum } from '@uispace/core/blocks/dashboard-funnel'
 import { FunnelChart } from './funnel-chart'
 import { DonutChart } from './donut-chart'
 
 @Component({
   selector: 'us-dashboard-funnel',
-  imports: [NgTemplateOutlet, FunnelChart, DonutChart],
+  imports: [FunnelChart, DonutChart],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="dashboard-funnel" data-block [attr.data-visible]="state().visible ? '' : undefined">

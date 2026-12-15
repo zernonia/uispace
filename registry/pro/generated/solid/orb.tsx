@@ -14,7 +14,7 @@ export function Orb(props: OrbProps) {
   const controller = createOrb({
     color: props.color,
   })
-  const [state, setState] = createSignal(controller.getState())
+  const [, setState] = createSignal(controller.getState())
   const unsubscribe = controller.subscribe(() => setState(controller.getState()))
   let root!: HTMLElementTagNameMap['div']
 

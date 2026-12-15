@@ -2,11 +2,10 @@
 // A keyboard shortcut as keycaps ("mod+k" shows ⌘ K on a Mac); the keys press down when it is typed.
 // <us-kbd>: set `keys` as properties, listen for  (the event's detail).
 import { createKbd } from '@uispace/core/kbd'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class KbdElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createKbd({
     keys: undefined as unknown as string[] | string,
   })
@@ -24,7 +23,6 @@ export class KbdElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('span')

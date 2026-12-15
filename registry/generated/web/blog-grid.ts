@@ -2,11 +2,10 @@
 // Blog posts in a grid with category chips: choosing one lets the other posts go and the rest settle in.
 // <us-blog-grid>: set `title`, `subtitle`, `posts`, `all` as properties, listen for "open" (the event's detail).
 import { createBlogGrid, type Post } from '@uispace/core/blocks/blog-grid'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class BlogGridElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createBlogGrid({
     title: undefined as unknown as string,
     subtitle: undefined,
@@ -49,7 +48,6 @@ export class BlogGridElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

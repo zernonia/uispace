@@ -3,12 +3,10 @@
 
 // Goes inside <us-file-upload-root>, which it shares the controller with.
 import { Component, inject } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { FileUploadRoot } from './file-upload-root'
 
 @Component({
   selector: 'us-file-upload-list',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     @if (state().any) {

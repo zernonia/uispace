@@ -2,13 +2,12 @@
 // Goals as rings that fill to how far along each is, and an overall score on a gauge.
 // <us-dashboard-goals>: set `heading`, `subheading`, `goals`, `score`, `scoreLabel`, `zones` as properties, listen for  (the event's detail).
 import { createDashboardGoals, type GoalItem, type GaugeZone } from '@uispace/core/blocks/dashboard-goals'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import { defineGaugeChart } from './gauge-chart'
 import { defineProgressRing } from './progress-ring'
 
 export class DashboardGoalsElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createDashboardGoals({
     heading: undefined,
     subheading: undefined,
@@ -67,7 +66,6 @@ export class DashboardGoalsElement extends HTMLElement {
     defineProgressRing()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

@@ -1,7 +1,6 @@
 // Generated from registry/code-block/code-block.spec.mjs: edit the spec, then run `pnpm generate`.
 // Code with a file name, line numbers, highlighted lines and a copy button; long blocks fold with Show more.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createCodeBlock } from '@uispace/core/code-block'
 
 export interface CodeBlockProps {

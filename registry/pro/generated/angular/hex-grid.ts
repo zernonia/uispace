@@ -2,12 +2,10 @@
 // A honeycomb lighting up in slow waves; cells glow near the pointer and a click sends a shockwave.
 // Content: children of <us-hex-grid>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createHexGrid } from '@uispace/pro/hex-grid'
 
 @Component({
   selector: 'us-hex-grid',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="hex-grid">

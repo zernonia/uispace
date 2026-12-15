@@ -1,7 +1,6 @@
 // Generated from registry/sales-leaderboard/sales-leaderboard.spec.mjs: edit the spec, then run `pnpm generate`.
 // A sales leaderboard: reps ranked, a bar chart and the total; switch the period to re-rank.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createSalesLeaderboard, type Rep } from '@uispace/core/blocks/sales-leaderboard'
 import { NumberTicker } from './number-ticker'
 import { PillTabs } from './pill-tabs'

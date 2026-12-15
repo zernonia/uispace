@@ -2,7 +2,7 @@
 // Open water at dusk with long swells and foam under a low sun; the pointer moves the sun, holding whips up the sea.
 // <us-ocean>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createOcean } from '@uispace/pro/ocean'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { slotted } from '@uispace/web/render'
 
 export class OceanElement extends HTMLElement {
 
@@ -33,7 +33,6 @@ export class OceanElement extends HTMLElement {
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
-    let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "ocean")
@@ -48,7 +47,7 @@ export class OceanElement extends HTMLElement {
     n3.style.display = 'contents'
     const n3given = slotted(given, 'default')
     const n3render = n3given.length ? () => n3given : undefined
-    const n3fallback = n3render ? undefined : (() => {
+    if (!n3render) (() => {
 
       n3.append()
       return () => {
@@ -58,7 +57,6 @@ export class OceanElement extends HTMLElement {
     n2.append(n3)
     n0.append(n2)
     const update = () => {
-      state = controller.getState()
     }
     update()
     this.replaceChildren(n0)

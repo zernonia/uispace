@@ -2,13 +2,12 @@
 // Ticket checkout: the card fills in as you type and turns over for the security code; paying swaps it for your ticket.
 // <us-ticket-checkout>: set `heading`, `subheading`, `event`, `date`, `venue`, `price`, `currency`, `seat` as properties, listen for "pay" (the event's detail).
 import { createTicketCheckout } from '@uispace/core/blocks/ticket-checkout'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineEventTicket } from './event-ticket'
 import { defineCreditCard } from './credit-card'
 
 export class TicketCheckoutElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createTicketCheckout({
     heading: undefined,
     subheading: undefined,
@@ -84,7 +83,6 @@ export class TicketCheckoutElement extends HTMLElement {
     defineCreditCard()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

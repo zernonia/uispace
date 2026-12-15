@@ -2,12 +2,10 @@
 // Commits grouped by day on a branch line, each with its check status, a copyable short hash and a body that unfolds.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createCommitList, type Commit } from '@uispace/core/commit-list'
 
 @Component({
   selector: 'us-commit-list',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="commit-list">

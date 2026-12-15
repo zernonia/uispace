@@ -2,12 +2,10 @@
 // A shimmering placeholder shaped like what is loading; the real content fades in when it arrives.
 // Content: children of <us-skeleton>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSkeleton } from '@uispace/core/skeleton'
 
 @Component({
   selector: 'us-skeleton',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="skeleton-block" [attr.aria-busy]="state().loading ? 'true' : 'false'">

@@ -2,12 +2,10 @@
 // Team members with roles: press a role to cycle it and the badge flips to the new one; remove someone and undo it for a few seconds.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createMemberList, type Member } from '@uispace/core/member-list'
 
 @Component({
   selector: 'us-member-list',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="member-list">

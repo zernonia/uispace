@@ -2,11 +2,10 @@
 // A plan comparison table: plans across the top, features down the side, ticks and values in the cells; the column under the pointer lights up.
 // <us-pricing-compare>: set `title`, `plans`, `rows` as properties, listen for  (the event's detail).
 import { createPricingCompare, type CompareRow } from '@uispace/core/blocks/pricing-compare'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class PricingCompareElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createPricingCompare({
     title: undefined as unknown as string,
     plans: [] as string[],
@@ -40,7 +39,6 @@ export class PricingCompareElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

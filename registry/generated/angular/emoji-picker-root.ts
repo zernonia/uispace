@@ -2,12 +2,10 @@
 // The emoji picker as parts: holds the controller, and the parts inside (search, tabs, grid, empty, preview) go in any order.
 // Content: children of <us-emoji-picker-root>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createEmojiPicker, type EmojiCategory } from '@uispace/core/emoji-picker'
 
 @Component({
   selector: 'us-emoji-picker-root',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="emoji-picker" [attr.data-searching]="state().searching ? '' : undefined" [style.--cols]="state().columns" [style.--tab]="state().tab" [style.--tabs]="state().tabs.length">

@@ -2,14 +2,13 @@
 // Security settings: a new password (Save waits for a strong one), an authenticator QR code and sign-in preferences.
 // <us-settings-security>: set `heading`, `subheading`, `groups`, `issuer`, `account` as properties, listen for "save" (the event's detail).
 import { createSettingsSecurity, type SettingsGroup } from '@uispace/core/blocks/settings-security'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { definePasswordStrength } from './password-strength'
 import { defineQrCode } from './qr-code'
 import { defineSettingsList } from './settings-list'
 
 export class SettingsSecurityElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createSettingsSecurity({
     heading: undefined,
     subheading: undefined,
@@ -62,7 +61,6 @@ export class SettingsSecurityElement extends HTMLElement {
     defineSettingsList()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

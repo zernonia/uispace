@@ -2,11 +2,10 @@
 // A grid of feature cards with icons; a soft light follows the pointer across them, lighting each border as it passes.
 // <us-features-grid>: set `title`, `subtitle`, `items` as properties, listen for  (the event's detail).
 import { createFeaturesGrid, type Feature } from '@uispace/core/blocks/features-grid'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class FeaturesGridElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createFeaturesGrid({
     title: undefined as unknown as string,
     subtitle: undefined,
@@ -40,7 +39,6 @@ export class FeaturesGridElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

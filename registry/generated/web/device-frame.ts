@@ -2,7 +2,7 @@
 // An iPhone, an Android phone or a browser window around whatever you put inside, for screenshots and live demos.
 // <us-device-frame>: set `device`, `url` as properties, listen for  (the event's detail); children fill the content.
 import { createDeviceFrame, type Device } from '@uispace/core/device-frame'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, slotted, text, toggle } from '@uispace/web/render'
 
 export class DeviceFrameElement extends HTMLElement {
 
@@ -68,7 +68,7 @@ export class DeviceFrameElement extends HTMLElement {
     n8.style.display = 'contents'
     const n8given = slotted(given, 'default')
     const n8render = n8given.length ? () => n8given : undefined
-    const n8fallback = n8render ? undefined : (() => {
+    if (!n8render) (() => {
 
       n8.append()
       return () => {

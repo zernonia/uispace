@@ -2,12 +2,10 @@
 // A live dot and label for operational, degraded, down and maintenance states.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createStatus, type StatusKind } from '@uispace/core/status'
 
 @Component({
   selector: 'us-status',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <span data-slot="status" [attr.data-status]="state().status">

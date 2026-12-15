@@ -1,7 +1,6 @@
 // Generated from registry/deals-pipeline/deals-pipeline.spec.mjs: edit the spec, then run `pnpm generate`.
 // Deals by size and days open on a scatter, the biggest in a table, and an owner filter that narrows both.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createDealsPipeline, type Deal } from '@uispace/core/blocks/deals-pipeline'
 import { NativeSelect } from './native-select'
 import { ScatterChart } from './scatter-chart'

@@ -2,12 +2,10 @@
 // A bottom sheet with snap points: drag or flick it between them, it rubber-bands past the ends, and its content scrolls only once it is fully open.
 // Content: children of <us-sheet>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSheet } from '@uispace/core/sheet'
 
 @Component({
   selector: 'us-sheet',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="sheet" [attr.data-snap]="state().snap">

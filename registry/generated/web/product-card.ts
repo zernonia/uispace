@@ -2,11 +2,10 @@
 // A product card: choosing a colour slides the picture to it, sizes are chips, the heart pops when saved, and Add to cart turns into a tick.
 // <us-product-card>: set `name`, `price`, `compareAt`, `currency`, `colors`, `sizes`, `rating`, `reviews`, `badge` as properties, listen for "add" (the event's detail).
 import { createProductCard, type ProductColor } from '@uispace/core/product-card'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class ProductCardElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createProductCard({
     name: undefined as unknown as string,
     price: undefined as unknown as number,
@@ -89,7 +88,6 @@ export class ProductCardElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('article')

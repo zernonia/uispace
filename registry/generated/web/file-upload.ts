@@ -2,11 +2,10 @@
 // A drop zone that lifts and glows as files are dragged over it; each dropped or chosen file uploads with its own progress bar and ends in a tick.
 // <us-file-upload>: set `accept`, `maxMb`, `hint` as properties, listen for "upload" (the event's detail).
 import { createFileUpload } from '@uispace/core/file-upload'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class FileUploadElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createFileUpload({
     accept: undefined,
     maxMb: undefined,
@@ -41,7 +40,6 @@ export class FileUploadElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

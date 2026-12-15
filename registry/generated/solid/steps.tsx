@@ -1,7 +1,6 @@
 // Generated from registry/steps/steps.spec.mjs: edit the spec, then run `pnpm generate`.
 // Numbered steps; the line fills toward the current one and finished steps pop a check.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createSteps, type Step } from '@uispace/core/steps'
 
 export interface StepsProps {

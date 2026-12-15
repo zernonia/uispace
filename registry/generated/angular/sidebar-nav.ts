@@ -3,12 +3,10 @@
 // Content: children of <us-sidebar-nav>
 // Goes inside <us-sidebar-root>, which it shares the controller with.
 import { Component } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { SidebarRoot } from './sidebar-root'
 
 @Component({
   selector: 'us-sidebar-nav',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <nav data-slot="sidebar-nav" aria-label="Main">

@@ -1,7 +1,6 @@
 // Generated from registry/prompt-input/prompt-input.spec.mjs: edit the spec, then run `pnpm generate`.
 // The model picker, when `models` are given.
 import { For, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { usePromptInputContext } from './prompt-input-context'
 
 export interface PromptInputModelSelectProps {

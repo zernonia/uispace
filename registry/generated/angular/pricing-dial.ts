@@ -2,7 +2,6 @@
 // Pricing on a dial: turn it to set the seats, flip monthly or yearly, and the price counts to the total.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createPricingDial } from '@uispace/core/blocks/pricing-dial'
 import { AngleSlider } from './angle-slider'
 import { ToggleGroup } from './toggle-group'
@@ -10,7 +9,7 @@ import { NumberTicker } from './number-ticker'
 
 @Component({
   selector: 'us-pricing-dial',
-  imports: [NgTemplateOutlet, AngleSlider, ToggleGroup, NumberTicker],
+  imports: [AngleSlider, ToggleGroup, NumberTicker],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="pricing-dial" data-block [attr.data-visible]="state().visible ? '' : undefined">

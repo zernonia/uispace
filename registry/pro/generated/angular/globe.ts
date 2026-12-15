@@ -2,12 +2,10 @@
 // A WebGL globe of dots that turns on its own; drag to spin it and it keeps your spin before easing back.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createGlobe } from '@uispace/pro/globe'
 
 @Component({
   selector: 'us-globe',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="globe" role="img" aria-label="A spinning globe">

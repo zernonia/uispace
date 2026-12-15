@@ -1,7 +1,6 @@
 // Generated from registry/features-list/features-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // A heading beside a numbered list of features; the row under the pointer or focus opens to its detail while the rest close.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createFeaturesList, type ListFeature } from '@uispace/core/blocks/features-list'
 
 export interface FeaturesListProps {

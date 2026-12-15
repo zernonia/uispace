@@ -2,14 +2,13 @@
 // A roadmap you rank: drag features into your order, see where each stands, and save your vote.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createRoadmapVote, type SortableItem, type Step } from '@uispace/core/blocks/roadmap-vote'
 import { SortableList } from './sortable-list'
 import { Steps } from './steps'
 
 @Component({
   selector: 'us-roadmap-vote',
-  imports: [NgTemplateOutlet, SortableList, Steps],
+  imports: [SortableList, Steps],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="roadmap-vote" data-block [attr.data-visible]="state().visible ? '' : undefined">

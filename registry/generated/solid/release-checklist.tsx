@@ -1,7 +1,6 @@
 // Generated from registry/release-checklist/release-checklist.spec.mjs: edit the spec, then run `pnpm generate`.
 // A release checklist: tick the steps, and Release opens up once every one is done.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createReleaseChecklist, type Todo } from '@uispace/core/blocks/release-checklist'
 import { ProgressRing } from './progress-ring'
 import { RelativeTime } from './relative-time'

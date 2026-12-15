@@ -2,12 +2,10 @@
 // Silky ribbons of light weaving and twisting; they bend toward the pointer and dance while held.
 // Content: children of <us-light-ribbons>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createLightRibbons } from '@uispace/pro/light-ribbons'
 
 @Component({
   selector: 'us-light-ribbons',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="light-ribbons">

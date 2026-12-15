@@ -2,11 +2,10 @@
 // Customer names in a strip that scrolls on its own, fading at both edges and pausing under the pointer.
 // <us-logos-marquee>: set `heading`, `logos`, `duration` as properties, listen for  (the event's detail).
 import { createLogosMarquee } from '@uispace/core/blocks/logos-marquee'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class LogosMarqueeElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createLogosMarquee({
     heading: undefined,
     logos: [] as string[],
@@ -40,7 +39,6 @@ export class LogosMarqueeElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

@@ -2,12 +2,11 @@
 // Columns of cards you drag within and between columns; the others make room with a spring. Space and arrows work too.
 // <us-kanban>: set `columns` as properties, listen for "move" (the event's detail).
 import { createKanban, type KanbanColumn, type KanbanCard } from '@uispace/core/kanban'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class KanbanElement extends HTMLElement {
   renderCard?: (card: KanbanCard) => Node | string
   renderHeader?: (column: KanbanColumn) => Node | string
-  #given?: Node[]
   #controller = createKanban({
     columns: [] as KanbanColumn[],
     onMove: (detail) => this.dispatchEvent(new CustomEvent('move', { detail })),
@@ -26,7 +25,6 @@ export class KanbanElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

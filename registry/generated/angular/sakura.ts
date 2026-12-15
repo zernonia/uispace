@@ -2,12 +2,10 @@
 // Cherry blossom petals tumbling down through soft light; the pointer’s breeze blows them aside and a click sends a gust.
 // Content: children of <us-sakura>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSakura } from '@uispace/scenes/sakura'
 
 @Component({
   selector: 'us-sakura',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="sakura">

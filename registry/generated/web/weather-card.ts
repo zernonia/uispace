@@ -2,11 +2,10 @@
 // A weather card with an animated sky (turning sun, falling rain, drifting snow), the temperature in °C or °F, and the next hours with a bar for how warm each is.
 // <us-weather-card>: set `city`, `temp`, `sky`, `high`, `low`, `hours`, `unit` as properties, listen for  (the event's detail).
 import { createWeatherCard, type Sky, type WeatherHour } from '@uispace/core/weather-card'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class WeatherCardElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createWeatherCard({
     city: undefined as unknown as string,
     temp: undefined as unknown as number,
@@ -72,7 +71,6 @@ export class WeatherCardElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('article')

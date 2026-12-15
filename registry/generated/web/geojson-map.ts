@@ -2,11 +2,10 @@
 // Your own shapes on a street map: areas, lines and points from GeoJSON, coloured by kind, with a legend that shows or hides each kind. Pointing at a shape names it; clicking one fits the map to it and opens its card.
 // <us-geojson-map>: set `data`, `kinds`, `center`, `zoom`, `selected`, `mapStyle` as properties, listen for "select", "viewportchange", "mapload" (the event's detail).
 import { createGeojsonMap, type MapFeatureCollection, type MapKind, type LngLat } from '@uispace/core/geojson-map'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class GeojsonMapElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createGeojsonMap({
     data: undefined as unknown as MapFeatureCollection,
     kinds: undefined,
@@ -67,7 +66,6 @@ export class GeojsonMapElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

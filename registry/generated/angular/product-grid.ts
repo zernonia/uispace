@@ -2,12 +2,10 @@
 // A shop grid with category chips and a sort; cards lift with a quick-add sliding up and a heart to save, and settle into place when sorted.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createProductGrid, type ShopItem } from '@uispace/core/blocks/product-grid'
 
 @Component({
   selector: 'us-product-grid',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="product-grid" data-block [attr.data-visible]="state().visible ? '' : undefined">

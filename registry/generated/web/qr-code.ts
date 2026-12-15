@@ -2,11 +2,10 @@
 // Any text or link as a scannable QR code, crisp at any size and in the theme colour; it ripples in on change.
 // <us-qr-code>: set `value`, `level`, `label` as properties, listen for  (the event's detail).
 import { createQrCode, type QrLevel } from '@uispace/core/qr-code'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr } from '@uispace/web/render'
 
 export class QrCodeElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createQrCode({
     value: undefined as unknown as string,
     level: undefined,
@@ -40,7 +39,6 @@ export class QrCodeElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

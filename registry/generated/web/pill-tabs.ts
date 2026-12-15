@@ -2,11 +2,10 @@
 // Tabs with a raised pill that springs to the chosen one, and a faint pill that follows the pointer.
 // <us-pill-tabs>: set `items`, `value` as properties, listen for "change" (the event's detail).
 import { createPillTabs, type PillTab } from '@uispace/core/pill-tabs'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class PillTabsElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createPillTabs({
     items: [] as PillTab[],
     value: undefined,
@@ -33,7 +32,6 @@ export class PillTabsElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

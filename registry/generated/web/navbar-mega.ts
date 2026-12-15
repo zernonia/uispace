@@ -2,11 +2,10 @@
 // A navigation bar whose menus share one panel: moving between them slides the content and resizes the panel; on narrow screens it folds into a menu button.
 // <us-navbar-mega>: set `brand`, `menus`, `links`, `cta` as properties, listen for "navigate" (the event's detail).
 import { createNavbarMega, type MegaMenu } from '@uispace/core/blocks/navbar-mega'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class NavbarMegaElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createNavbarMega({
     brand: undefined as unknown as string,
     menus: [] as MegaMenu[],
@@ -49,7 +48,6 @@ export class NavbarMegaElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

@@ -2,12 +2,10 @@
 // Stacked toasts: older ones tuck behind the newest, hovering fans them out and pauses their timers, and each swipes away sideways. Call toast({ title }) from anywhere.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createToaster, type ToastStore } from '@uispace/core/toaster'
 
 @Component({
   selector: 'us-toaster',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="toaster" aria-label="Notifications" aria-live="polite" [attr.data-expanded]="state().expanded ? '' : undefined">

@@ -1,7 +1,6 @@
 // Generated from registry/status/status.spec.mjs: edit the spec, then run `pnpm generate`.
 // A live dot and label for operational, degraded, down and maintenance states.
 import { createEffect, createSignal, onSettled } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createStatus, type StatusKind } from '@uispace/core/status'
 
 export interface StatusProps {

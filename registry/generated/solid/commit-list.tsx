@@ -1,7 +1,6 @@
 // Generated from registry/commit-list/commit-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Commits grouped by day on a branch line, each with its check status, a copyable short hash and a body that unfolds.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createCommitList, type Commit } from '@uispace/core/commit-list'
 
 export interface CommitListProps {

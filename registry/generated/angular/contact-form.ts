@@ -2,12 +2,10 @@
 // Contact details beside a form that checks each field on submit, shows what to fix, and thanks the sender when it is sent.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createContactForm, type ContactDetail } from '@uispace/core/blocks/contact-form'
 
 @Component({
   selector: 'us-contact-form',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="contact-form" data-block>

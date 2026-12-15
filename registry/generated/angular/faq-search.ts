@@ -2,12 +2,10 @@
 // Questions with a search field: typing filters them and marks the words that matched; answers ease open and shut.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createFaqSearch, type FaqEntry } from '@uispace/core/blocks/faq-search'
 
 @Component({
   selector: 'us-faq-search',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="faq-search" data-block>

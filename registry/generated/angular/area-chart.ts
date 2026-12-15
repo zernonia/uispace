@@ -2,12 +2,10 @@
 // Series as soft areas, stacked or overlapping: they grow from the baseline, morph to new data, hide from the legend, and a crosshair glides between points.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createAreaChart, type ChartSeries, type ChartRow } from '@uispace/core/area-chart'
 
 @Component({
   selector: 'us-area-chart',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="area-chart">

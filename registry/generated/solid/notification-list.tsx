@@ -1,7 +1,6 @@
 // Generated from registry/notification-list/notification-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Notifications with unread dots that shrink away as they are read, one at a time or all at once, and items that fold out when dismissed.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createNotificationList, type Notice } from '@uispace/core/notification-list'
 
 export interface NotificationListProps {

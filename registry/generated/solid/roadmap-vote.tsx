@@ -1,7 +1,6 @@
 // Generated from registry/roadmap-vote/roadmap-vote.spec.mjs: edit the spec, then run `pnpm generate`.
 // A roadmap you rank: drag features into your order, see where each stands, and save your vote.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createRoadmapVote, type SortableItem, type Step } from '@uispace/core/blocks/roadmap-vote'
 import { SortableList } from './sortable-list'
 import { Steps } from './steps'

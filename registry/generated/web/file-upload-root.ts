@@ -2,7 +2,7 @@
 // The file upload as parts: holds the files and their uploads, and reports each one done (`upload`). Without a Dropzone, files can be dropped anywhere inside it.
 // <us-file-upload-root>: set `accept`, `maxMb`, `hint` as properties, listen for "upload" (the event's detail); children fill the content.
 import { createFileUpload } from '@uispace/core/file-upload'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, slotted } from '@uispace/web/render'
 
 export class FileUploadRootElement extends HTMLElement {
 
@@ -54,7 +54,7 @@ export class FileUploadRootElement extends HTMLElement {
     n1.style.display = 'contents'
     const n1given = slotted(given, 'default')
     const n1render = n1given.length ? () => n1given : undefined
-    const n1fallback = n1render ? undefined : (() => {
+    if (!n1render) (() => {
 
       n1.append()
       return () => {

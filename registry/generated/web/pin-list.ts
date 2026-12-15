@@ -2,11 +2,10 @@
 // Pin an item and it flies up into the pinned group (unpin sends it back), with the rest making room.
 // <us-pin-list>: set `items` as properties, listen for "pinchange" (the event's detail).
 import { createPinList, type PinItem } from '@uispace/core/pin-list'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class PinListElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createPinList({
     items: [] as PinItem[],
     onPinChange: (detail) => this.dispatchEvent(new CustomEvent('pinchange', { detail })),
@@ -25,7 +24,6 @@ export class PinListElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

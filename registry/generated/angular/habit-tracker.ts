@@ -2,14 +2,13 @@
 // Habits for the week: tick each day, see streaks, the week’s ring and a trend per habit.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createHabitTracker, type Habit } from '@uispace/core/blocks/habit-tracker'
 import { ProgressRing } from './progress-ring'
 import { Sparkline } from './sparkline'
 
 @Component({
   selector: 'us-habit-tracker',
-  imports: [NgTemplateOutlet, ProgressRing, Sparkline],
+  imports: [ProgressRing, Sparkline],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="habit-tracker" data-block [attr.data-visible]="state().visible ? '' : undefined">

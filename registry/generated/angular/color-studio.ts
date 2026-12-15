@@ -2,14 +2,13 @@
 // A colour studio: pick and shade a colour on the blossom, add it to the palette, copy any swatch.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createColorStudio, type Swatch } from '@uispace/core/blocks/color-studio'
 import { BlossomPicker } from './blossom-picker'
 import { ColorPalette } from './color-palette'
 
 @Component({
   selector: 'us-color-studio',
-  imports: [NgTemplateOutlet, BlossomPicker, ColorPalette],
+  imports: [BlossomPicker, ColorPalette],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="color-studio" data-block [attr.data-visible]="state().visible ? '' : undefined">

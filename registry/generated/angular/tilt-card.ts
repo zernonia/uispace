@@ -2,12 +2,10 @@
 // A card that turns toward the pointer in 3D, with glare where the light catches it.
 // Content: children of <us-tilt-card>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createTiltCard } from '@uispace/core/tilt-card'
 
 @Component({
   selector: 'us-tilt-card',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="tilt-card">

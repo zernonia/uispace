@@ -2,14 +2,13 @@
 // Goals as rings that fill to how far along each is, and an overall score on a gauge.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createDashboardGoals, type GoalItem, type GaugeZone } from '@uispace/core/blocks/dashboard-goals'
 import { GaugeChart } from './gauge-chart'
 import { ProgressRing } from './progress-ring'
 
 @Component({
   selector: 'us-dashboard-goals',
-  imports: [NgTemplateOutlet, GaugeChart, ProgressRing],
+  imports: [GaugeChart, ProgressRing],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="dashboard-goals" data-block [attr.data-visible]="state().visible ? '' : undefined">

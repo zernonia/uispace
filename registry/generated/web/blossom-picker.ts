@@ -2,11 +2,10 @@
 // A colour picker that opens like a flower: pick a petal, then shade it lighter or darker on the arc beside it.
 // <us-blossom-picker>: set `hues`, `pastels`, `selected`, `shade`, `closed` as properties, listen for "change", "openchange" (the event's detail).
 import { createBlossomPicker } from '@uispace/core/blossom-picker'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class BlossomPickerElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createBlossomPicker({
     hues: undefined,
     pastels: undefined,
@@ -58,7 +57,6 @@ export class BlossomPickerElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

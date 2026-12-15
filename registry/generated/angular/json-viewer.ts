@@ -2,12 +2,10 @@
 // A JSON tree whose objects and arrays fold and unfold with a turning caret, values coloured by type and folded nodes previewing their size.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createJsonViewer } from '@uispace/core/json-viewer'
 
 @Component({
   selector: 'us-json-viewer',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="json-viewer" role="tree" aria-label="JSON">

@@ -2,12 +2,10 @@
 // A slice of a mechanical keyboard whose keys sink under the pointer and spring back with glowing legends; a click ripples keypresses across it.
 // Content: children of <us-keycaps>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createKeycaps } from '@uispace/pro/keycaps'
 
 @Component({
   selector: 'us-keycaps',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="keycaps">

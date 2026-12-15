@@ -2,12 +2,10 @@
 // Contact in two halves: ways to reach the team over a map with a bouncing pin, and a form with topic chips that turns into a thank-you once sent.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createContactSplit, type ContactWay } from '@uispace/core/blocks/contact-split'
 
 @Component({
   selector: 'us-contact-split',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="contact-split" data-block [attr.data-visible]="state().visible ? '' : undefined">

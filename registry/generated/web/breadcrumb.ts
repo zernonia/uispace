@@ -2,11 +2,10 @@
 // A trail of links to the current page; long trails fold their middle into an ellipsis.
 // <us-breadcrumb>: set `items`, `max` as properties, listen for  (the event's detail).
 import { createBreadcrumb, type Crumb } from '@uispace/core/breadcrumb'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class BreadcrumbElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createBreadcrumb({
     items: [] as Crumb[],
     max: undefined,
@@ -32,7 +31,6 @@ export class BreadcrumbElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('nav')

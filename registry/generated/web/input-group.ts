@@ -2,7 +2,7 @@
 // A text field with addons inside its border: an icon, a prefix like https://, a unit or a button.
 // <us-input-group>: set `value`, `placeholder`, `type` as properties, listen for "valuechange" (the event's detail); children fill slot="prefix", slot="suffix".
 import { createInputGroup } from '@uispace/core/input-group'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, slotted } from '@uispace/web/render'
 
 export class InputGroupElement extends HTMLElement {
 
@@ -54,7 +54,7 @@ export class InputGroupElement extends HTMLElement {
     n2.style.display = 'contents'
     const n2given = slotted(given, 'prefix')
     const n2render = n2given.length ? () => n2given : undefined
-    const n2fallback = n2render ? undefined : (() => {
+    if (!n2render) (() => {
 
       n2.append()
       return () => {
@@ -73,7 +73,7 @@ export class InputGroupElement extends HTMLElement {
     n5.style.display = 'contents'
     const n5given = slotted(given, 'suffix')
     const n5render = n5given.length ? () => n5given : undefined
-    const n5fallback = n5render ? undefined : (() => {
+    if (!n5render) (() => {
 
       n5.append()
       return () => {

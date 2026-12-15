@@ -2,12 +2,10 @@
 // Brass and steel gears meshing on a dark plate, each turning at the speed its teeth demand; the pointer drives them and a click reverses the train.
 // Content: children of <us-gear-train>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createGearTrain } from '@uispace/pro/gear-train'
 
 @Component({
   selector: 'us-gear-train',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="gear-train">

@@ -2,14 +2,13 @@
 // A desktop: apps in a dock open their window, and a radial menu holds quick actions.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createAppLauncher, type DockItem, type RadialItem } from '@uispace/core/blocks/app-launcher'
 import { RadialMenu } from './radial-menu'
 import { Dock } from './dock'
 
 @Component({
   selector: 'us-app-launcher',
-  imports: [NgTemplateOutlet, RadialMenu, Dock],
+  imports: [RadialMenu, Dock],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="app-launcher" data-block [attr.data-visible]="state().visible ? '' : undefined">

@@ -1,7 +1,7 @@
 // Generated from registry/tour/tour.spec.mjs: edit the spec, then run `pnpm generate`.
 // The spotlight and the card that glide from step to step, while the tour runs. Its children are the card.
 // <us-tour-popup>: a part of <us-tour-root>, which it shares the controller with; children fill the content.
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, slotted, toggle } from '@uispace/web/render'
 import type { TourRootElement } from './tour-root'
 
 export class TourPopupElement extends HTMLElement {
@@ -34,7 +34,7 @@ export class TourPopupElement extends HTMLElement {
       n4.style.display = 'contents'
       const n4given = slotted(given, 'default')
       const n4render = n4given.length ? () => n4given : undefined
-      const n4fallback = n4render ? undefined : (() => {
+      if (!n4render) (() => {
 
         n4.append()
         return () => {

@@ -2,12 +2,10 @@
 // A hand of glossy cards fanned out in 3D; the card under the pointer rises toward you and a click riffles them into a new order.
 // Content: children of <us-card-fan>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createCardFan } from '@uispace/pro/card-fan'
 
 @Component({
   selector: 'us-card-fan',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="card-fan">

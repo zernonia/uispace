@@ -2,12 +2,10 @@
 // Print-style dots whose size follows a slow gradient and swells into a lens around the pointer.
 // Content: children of <us-halftone>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createHalftone } from '@uispace/scenes/halftone'
 
 @Component({
   selector: 'us-halftone',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="halftone">

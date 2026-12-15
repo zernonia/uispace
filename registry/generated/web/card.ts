@@ -2,7 +2,7 @@
 // A surface with a header (title, description, action), content and a footer.
 // <us-card>: set  as properties, listen for  (the event's detail); children fill slot="title", slot="description", slot="action", the content, slot="footer".
 import { createCard } from '@uispace/core/card'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { slotted } from '@uispace/web/render'
 
 export class CardElement extends HTMLElement {
 
@@ -17,7 +17,6 @@ export class CardElement extends HTMLElement {
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
-    let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "card")
@@ -30,7 +29,7 @@ export class CardElement extends HTMLElement {
     n3.style.display = 'contents'
     const n3given = slotted(given, 'title')
     const n3render = n3given.length ? () => n3given : undefined
-    const n3fallback = n3render ? undefined : (() => {
+    if (!n3render) (() => {
 
       n3.append()
       return () => {
@@ -45,7 +44,7 @@ export class CardElement extends HTMLElement {
     n5.style.display = 'contents'
     const n5given = slotted(given, 'description')
     const n5render = n5given.length ? () => n5given : undefined
-    const n5fallback = n5render ? undefined : (() => {
+    if (!n5render) (() => {
 
       n5.append()
       return () => {
@@ -60,7 +59,7 @@ export class CardElement extends HTMLElement {
     n7.style.display = 'contents'
     const n7given = slotted(given, 'action')
     const n7render = n7given.length ? () => n7given : undefined
-    const n7fallback = n7render ? undefined : (() => {
+    if (!n7render) (() => {
 
       n7.append()
       return () => {
@@ -76,7 +75,7 @@ export class CardElement extends HTMLElement {
     n9.style.display = 'contents'
     const n9given = slotted(given, 'default')
     const n9render = n9given.length ? () => n9given : undefined
-    const n9fallback = n9render ? undefined : (() => {
+    if (!n9render) (() => {
 
       n9.append()
       return () => {
@@ -91,7 +90,7 @@ export class CardElement extends HTMLElement {
     n11.style.display = 'contents'
     const n11given = slotted(given, 'footer')
     const n11render = n11given.length ? () => n11given : undefined
-    const n11fallback = n11render ? undefined : (() => {
+    if (!n11render) (() => {
 
       n11.append()
       return () => {
@@ -101,7 +100,6 @@ export class CardElement extends HTMLElement {
     n10.append(n11)
     n0.append(n10)
     const update = () => {
-      state = controller.getState()
     }
     update()
     this.replaceChildren(n0)

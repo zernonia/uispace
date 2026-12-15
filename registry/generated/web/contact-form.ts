@@ -2,11 +2,10 @@
 // Contact details beside a form that checks each field on submit, shows what to fix, and thanks the sender when it is sent.
 // <us-contact-form>: set `title`, `subtitle`, `details` as properties, listen for "send" (the event's detail).
 import { createContactForm, type ContactDetail } from '@uispace/core/blocks/contact-form'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class ContactFormElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createContactForm({
     title: undefined as unknown as string,
     subtitle: undefined,
@@ -41,7 +40,6 @@ export class ContactFormElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

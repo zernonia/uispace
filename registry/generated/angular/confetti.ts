@@ -2,12 +2,10 @@
 // Wrap a button: clicking it bursts confetti from the click, tumbling and falling around it.
 // Content: children of <us-confetti>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createConfetti } from '@uispace/core/confetti'
 
 @Component({
   selector: 'us-confetti',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <span data-slot="confetti">

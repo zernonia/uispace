@@ -2,13 +2,12 @@
 // A project board: the people on it, a count per column and how much is done, and the kanban itself.
 // <us-kanban-board>: set `heading`, `subheading`, `columns`, `people` as properties, listen for "move" (the event's detail).
 import { createKanbanBoard, type KanbanColumn, type Avatar } from '@uispace/core/blocks/kanban-board'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import { defineAvatarStack } from './avatar-stack'
 import { defineKanban } from './kanban'
 
 export class KanbanBoardElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createKanbanBoard({
     heading: undefined,
     subheading: undefined,
@@ -52,7 +51,6 @@ export class KanbanBoardElement extends HTMLElement {
     defineKanban()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

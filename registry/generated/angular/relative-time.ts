@@ -2,12 +2,10 @@
 // "3 minutes ago" that stays true: it updates only when the wording changes, and the new words slide in.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createRelativeTime } from '@uispace/core/relative-time'
 
 @Component({
   selector: 'us-relative-time',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <time data-slot="relative-time" [attr.datetime]="state().iso" [attr.title]="state().title">{{ state().text }}</time>

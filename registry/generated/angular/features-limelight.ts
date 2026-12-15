@@ -2,14 +2,13 @@
 // Features under a limelight nav: pick one and its card swaps in, its line revealed word by word.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createFeaturesLimelight, type LimelightFeature } from '@uispace/core/blocks/features-limelight'
 import { LimelightNav } from './limelight-nav'
 import { TextReveal } from './text-reveal'
 
 @Component({
   selector: 'us-features-limelight',
-  imports: [NgTemplateOutlet, LimelightNav, TextReveal],
+  imports: [LimelightNav, TextReveal],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="features-limelight" data-block [attr.data-visible]="state().visible ? '' : undefined">

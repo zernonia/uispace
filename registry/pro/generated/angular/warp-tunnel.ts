@@ -2,12 +2,10 @@
 // A ribbed tunnel of light rushing toward the viewer; the pointer bends it, holding goes to warp.
 // Content: children of <us-warp-tunnel>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createWarpTunnel } from '@uispace/pro/warp-tunnel'
 
 @Component({
   selector: 'us-warp-tunnel',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="warp-tunnel">

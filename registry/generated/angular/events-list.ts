@@ -2,12 +2,10 @@
 // Upcoming events by month with date tiles; chips filter online from in person, and RSVP turns to Going while the seats left count down.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createEventsList, type EventItem } from '@uispace/core/blocks/events-list'
 
 @Component({
   selector: 'us-events-list',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="events-list" data-block [attr.data-visible]="state().visible ? '' : undefined">

@@ -2,12 +2,10 @@
 // A big glossy arcade button in a metal bezel that lifts toward the pointer, sinks on a click and sends a ring of light across the floor.
 // Content: children of <us-arcade-button>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createArcadeButton } from '@uispace/pro/arcade-button'
 
 @Component({
   selector: 'us-arcade-button',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="arcade-button">

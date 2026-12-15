@@ -2,14 +2,13 @@
 // A sales leaderboard: reps ranked, a bar chart and the total; switch the period to re-rank.
 // <us-sales-leaderboard>: set `heading`, `subheading`, `reps`, `periods`, `period`, `currency` as properties, listen for "periodchange" (the event's detail).
 import { createSalesLeaderboard, type Rep } from '@uispace/core/blocks/sales-leaderboard'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import { defineNumberTicker } from './number-ticker'
 import { definePillTabs } from './pill-tabs'
 import { defineBarChart } from './bar-chart'
 
 export class SalesLeaderboardElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createSalesLeaderboard({
     heading: undefined,
     subheading: undefined,
@@ -70,7 +69,6 @@ export class SalesLeaderboardElement extends HTMLElement {
     defineBarChart()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

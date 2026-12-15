@@ -2,11 +2,10 @@
 // An emoji picker: search, category tabs that follow your scroll, arrow-key navigation, a live preview and your recent picks on top.
 // <us-emoji-picker>: set `categories`, `recent`, `columns`, `placeholder` as properties, listen for "pick" (the event's detail).
 import { createEmojiPicker, type EmojiCategory } from '@uispace/core/emoji-picker'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class EmojiPickerElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createEmojiPicker({
     categories: undefined,
     recent: undefined,
@@ -49,7 +48,6 @@ export class EmojiPickerElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

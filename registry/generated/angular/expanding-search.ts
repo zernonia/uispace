@@ -2,12 +2,10 @@
 // A search button that springs open into a field; Escape or leaving it empty closes it, Enter searches.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createExpandingSearch } from '@uispace/core/expanding-search'
 
 @Component({
   selector: 'us-expanding-search',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="expanding-search" role="search" [attr.data-open]="state().open ? '' : undefined">

@@ -2,11 +2,10 @@
 // A hero with the product in it: a tight headline with one phrase underlined by hand, then a window of the real app that rises and un-tilts as it scrolls in, its rows arriving one by one.
 // <us-hero-product>: set `badge`, `title`, `highlight`, `subtitle`, `primary`, `secondary`, `note`, `app` as properties, listen for "action" (the event's detail).
 import { createHeroProduct, type AppScreen } from '@uispace/core/blocks/hero-product'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class HeroProductElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createHeroProduct({
     badge: undefined,
     title: undefined as unknown as string,
@@ -81,7 +80,6 @@ export class HeroProductElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

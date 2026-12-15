@@ -2,11 +2,10 @@
 // Pricing plans with a monthly / yearly switch: the pill slides, prices count to their new amounts and the featured plan stands forward.
 // <us-pricing-toggle>: set `title`, `subtitle`, `plans`, `yearly`, `currency` as properties, listen for "select" (the event's detail).
 import { createPricingToggle, type Plan } from '@uispace/core/blocks/pricing-toggle'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class PricingToggleElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createPricingToggle({
     title: undefined as unknown as string,
     subtitle: undefined,
@@ -57,7 +56,6 @@ export class PricingToggleElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

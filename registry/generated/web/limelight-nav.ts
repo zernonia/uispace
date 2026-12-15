@@ -2,11 +2,10 @@
 // A bar of icon tabs with a lamp over the active one; the lamp and its cone of light glide to whichever you pick.
 // <us-limelight-nav>: set `items`, `value` as properties, listen for "valuechange" (the event's detail).
 import { createLimelightNav, type LimelightItem } from '@uispace/core/limelight-nav'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class LimelightNavElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createLimelightNav({
     items: [] as LimelightItem[],
     value: undefined,
@@ -33,7 +32,6 @@ export class LimelightNavElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('nav')

@@ -2,12 +2,10 @@
 // A grid of photos; one opens by growing out of its tile, and drags away to shrink back into it.
 
 import { afterNextRender, ChangeDetectorRef, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createLightbox, type LightboxItem } from '@uispace/core/lightbox'
 
 @Component({
   selector: 'us-lightbox',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="lightbox">

@@ -3,12 +3,10 @@
 // Content: children of <us-sidebar-group>
 // Goes inside <us-sidebar-root>, which it shares the controller with.
 import { Component, input } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { SidebarRoot } from './sidebar-root'
 
 @Component({
   selector: 'us-sidebar-group',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="sidebar-group">

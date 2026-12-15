@@ -2,12 +2,10 @@
 // A call to action with an email field that checks the address, shakes when it is wrong and turns into a thank-you with a drawn check.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createCtaEmail } from '@uispace/core/blocks/cta-email'
 
 @Component({
   selector: 'us-cta-email',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="cta-email" data-block [attr.data-done]="state().done ? '' : undefined">

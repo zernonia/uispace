@@ -2,12 +2,10 @@
 // A circular meter whose arc springs to the value while the number counts along.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createProgressRing } from '@uispace/core/progress-ring'
 
 @Component({
   selector: 'us-progress-ring',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="progress-ring" role="progressbar" aria-label="Progress" aria-valuemin="0" [attr.aria-valuemax]="state().max" [attr.aria-valuenow]="state().value">

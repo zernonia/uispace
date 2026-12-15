@@ -2,12 +2,10 @@
 // A small label for status, counts and tags.
 // Content: children of <us-badge>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createBadge, type BadgeVariant } from '@uispace/core/badge'
 
 @Component({
   selector: 'us-badge',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <span data-slot="badge" [attr.data-variant]="state().variant ?? 'default'">

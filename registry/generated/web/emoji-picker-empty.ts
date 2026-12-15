@@ -1,7 +1,7 @@
 // Generated from registry/emoji-picker/emoji-picker.spec.mjs: edit the spec, then run `pnpm generate`.
 // Shown when a search finds nothing; its children replace the default message.
 // <us-emoji-picker-empty>: a part of <us-emoji-picker-root>, which it shares the controller with; children fill the content.
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { slotted, text, toggle } from '@uispace/web/render'
 import type { EmojiPickerRootElement } from './emoji-picker-root'
 
 export class EmojiPickerEmptyElement extends HTMLElement {

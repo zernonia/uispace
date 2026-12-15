@@ -2,11 +2,10 @@
 // The spread of each group: quartile boxes open out from the median, whiskers reach the furthest points within range, outliers sit as dots, and the group under the pointer lists its five numbers.
 // <us-box-plot-chart>: set `data`, `label`, `format` as properties, listen for  (the event's detail).
 import { createBoxPlotChart, type BoxGroup } from '@uispace/core/box-plot-chart'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class BoxPlotChartElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createBoxPlotChart({
     data: [] as BoxGroup[],
     label: undefined,
@@ -40,7 +39,6 @@ export class BoxPlotChartElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('figure')

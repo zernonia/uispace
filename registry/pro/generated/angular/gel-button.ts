@@ -2,12 +2,10 @@
 // A glossy pill of coloured gel with light swirling inside, swelling toward the pointer and squashing when pressed.
 // Content: children of <us-gel-button>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createGelButton } from '@uispace/pro/gel-button'
 
 @Component({
   selector: 'us-gel-button',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="gel-button">

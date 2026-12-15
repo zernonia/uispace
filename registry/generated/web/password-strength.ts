@@ -2,11 +2,10 @@
 // A new-password field scored as it is typed: a four-part meter fills and changes colour, and each rule ticks off once met.
 // <us-password-strength>: set `label`, `minLength` as properties, listen for "score" (the event's detail).
 import { createPasswordStrength } from '@uispace/core/password-strength'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class PasswordStrengthElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createPasswordStrength({
     label: undefined,
     minLength: undefined,
@@ -33,7 +32,6 @@ export class PasswordStrengthElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

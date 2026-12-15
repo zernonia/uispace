@@ -2,7 +2,7 @@
 // A table of contents that follows your scroll: the current section lights up and a pill slides behind it.
 // <us-toc>: set `items` as properties, listen for "navigate" (the event's detail); children fill the content.
 import { createToc, type TocEntry } from '@uispace/core/toc'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, slotted, text } from '@uispace/web/render'
 
 export class TocElement extends HTMLElement {
 
@@ -38,7 +38,7 @@ export class TocElement extends HTMLElement {
     n2.style.display = 'contents'
     const n2given = slotted(given, 'default')
     const n2render = n2given.length ? () => n2given : undefined
-    const n2fallback = n2render ? undefined : (() => {
+    if (!n2render) (() => {
 
       n2.append()
       return () => {

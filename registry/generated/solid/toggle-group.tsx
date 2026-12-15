@@ -1,7 +1,6 @@
 // Generated from registry/toggle-group/toggle-group.spec.mjs: edit the spec, then run `pnpm generate`.
 // Options where one (or several) can be on; a pill springs to the chosen one. Arrow keys move between them.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createToggleGroup, type ToggleOption } from '@uispace/core/toggle-group'
 
 export interface ToggleGroupProps {

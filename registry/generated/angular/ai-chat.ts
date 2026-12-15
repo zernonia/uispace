@@ -2,14 +2,13 @@
 // An assistant chat: send a message and it answers after a moment of typing, with its sources listed beside the conversation.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createAiChat, type ChatMessage, type Source } from '@uispace/core/blocks/ai-chat'
 import { Chat } from './chat'
 import { Sources } from './sources'
 
 @Component({
   selector: 'us-ai-chat',
-  imports: [NgTemplateOutlet, Chat, Sources],
+  imports: [Chat, Sources],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="ai-chat" data-block [attr.data-visible]="state().visible ? '' : undefined">

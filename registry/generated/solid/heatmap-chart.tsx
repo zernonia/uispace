@@ -1,7 +1,6 @@
 // Generated from registry/heatmap-chart/heatmap-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Days as a grid of weeks shaded by value, like a contribution graph: columns ripple in, and the day under the pointer or the arrow keys shows its date and value.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createHeatmapChart, type HeatDatum } from '@uispace/core/heatmap-chart'
 
 export interface HeatmapChartProps {

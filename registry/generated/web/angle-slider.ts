@@ -2,11 +2,10 @@
 // A dial you turn by dragging around it (or with the arrow keys) to pick an angle; the arc fills as it turns.
 // <us-angle-slider>: set `value`, `step` as properties, listen for "valuechange" (the event's detail).
 import { createAngleSlider } from '@uispace/core/angle-slider'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text } from '@uispace/web/render'
 
 export class AngleSliderElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createAngleSlider({
     value: undefined,
     step: undefined,
@@ -33,7 +32,6 @@ export class AngleSliderElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

@@ -1,7 +1,6 @@
 // Generated from registry/podcast-player/podcast-player.spec.mjs: edit the spec, then run `pnpm generate`.
 // A podcast player: the episode playing with its art and player, and the episodes to pick from.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createPodcastPlayer, type PlayerEpisode } from '@uispace/core/blocks/podcast-player'
 import { AudioPlayer } from './audio-player'
 

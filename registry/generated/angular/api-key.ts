@@ -2,12 +2,10 @@
 // An API key field: masked until revealed, copied with a tick, and rolled into a new key whose characters scramble into place.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createApiKey } from '@uispace/core/api-key'
 
 @Component({
   selector: 'us-api-key',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="api-key" [attr.data-rolling]="state().rolling ? '' : undefined">

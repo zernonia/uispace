@@ -2,7 +2,7 @@
 // A hand of glossy cards fanned out in 3D; the card under the pointer rises toward you and a click riffles them into a new order.
 // <us-card-fan>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createCardFan } from '@uispace/pro/card-fan'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { slotted } from '@uispace/web/render'
 
 export class CardFanElement extends HTMLElement {
 
@@ -33,7 +33,6 @@ export class CardFanElement extends HTMLElement {
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
-    let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "card-fan")
@@ -48,7 +47,7 @@ export class CardFanElement extends HTMLElement {
     n3.style.display = 'contents'
     const n3given = slotted(given, 'default')
     const n3render = n3given.length ? () => n3given : undefined
-    const n3fallback = n3render ? undefined : (() => {
+    if (!n3render) (() => {
 
       n3.append()
       return () => {
@@ -58,7 +57,6 @@ export class CardFanElement extends HTMLElement {
     n2.append(n3)
     n0.append(n2)
     const update = () => {
-      state = controller.getState()
     }
     update()
     this.replaceChildren(n0)

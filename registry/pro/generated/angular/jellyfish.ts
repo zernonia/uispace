@@ -2,12 +2,10 @@
 // Translucent jellyfish pulsing through deep water with long tentacles trailing; they drift toward the pointer and all pulse at once on a click.
 // Content: children of <us-jellyfish>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createJellyfish } from '@uispace/pro/jellyfish'
 
 @Component({
   selector: 'us-jellyfish',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="jellyfish">

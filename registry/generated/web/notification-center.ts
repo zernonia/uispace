@@ -2,14 +2,13 @@
 // A notification centre: All and Unread tabs with counts, the list (open marks read, dismiss removes), Mark all read, and preferences.
 // <us-notification-center>: set `heading`, `subheading`, `items`, `groups` as properties, listen for "open" (the event's detail).
 import { createNotificationCenter, type Notice, type SettingsGroup } from '@uispace/core/blocks/notification-center'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { definePillTabs } from './pill-tabs'
 import { defineNotificationList } from './notification-list'
 import { defineSettingsList } from './settings-list'
 
 export class NotificationCenterElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createNotificationCenter({
     heading: undefined,
     subheading: undefined,
@@ -54,7 +53,6 @@ export class NotificationCenterElement extends HTMLElement {
     defineSettingsList()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

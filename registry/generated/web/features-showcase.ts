@@ -2,11 +2,10 @@
 // Features beside the product: pick one and the app’s screen for it slides in. It moves on by itself, a bar filling under the current feature, and pauses while you look.
 // <us-features-showcase>: set `eyebrow`, `title`, `subtitle`, `items`, `interval` as properties, listen for  (the event's detail).
 import { createFeaturesShowcase, type ShowcaseItem } from '@uispace/core/blocks/features-showcase'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class FeaturesShowcaseElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createFeaturesShowcase({
     eyebrow: undefined,
     title: undefined as unknown as string,
@@ -56,7 +55,6 @@ export class FeaturesShowcaseElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

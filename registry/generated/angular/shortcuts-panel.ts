@@ -2,7 +2,6 @@
 // Keyboard shortcuts, searchable, with a macOS / Windows switch that rewrites the keys.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createShortcutsPanel, type ShortcutGroup } from '@uispace/core/blocks/shortcuts-panel'
 import { Kbd } from './kbd'
 import { ToggleGroup } from './toggle-group'
@@ -10,7 +9,7 @@ import { ShortcutList } from './shortcut-list'
 
 @Component({
   selector: 'us-shortcuts-panel',
-  imports: [NgTemplateOutlet, Kbd, ToggleGroup, ShortcutList],
+  imports: [Kbd, ToggleGroup, ShortcutList],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="shortcuts-panel" data-block [attr.data-visible]="state().visible ? '' : undefined">

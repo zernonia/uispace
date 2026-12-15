@@ -94,7 +94,7 @@ export class SwipeDeckElement extends HTMLElement {
       n13.style.display = 'contents'
       const n13given = slotted(given, 'empty')
       const n13render = n13given.length ? () => n13given : undefined
-      const n13fallback = n13render ? undefined : (() => {
+      if (!n13render) (() => {
         const n14 = document.createTextNode("That’s every card.")
         n13.append(n14)
         return () => {

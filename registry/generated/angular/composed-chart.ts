@@ -2,12 +2,10 @@
 // Bars, lines and areas on one axis: everything grows from the baseline and morphs to new data, hiding a series re-flows the rest, and the column under the pointer lists every value.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createComposedChart, type ComposedSeries, type ChartRow } from '@uispace/core/composed-chart'
 
 @Component({
   selector: 'us-composed-chart',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="composed-chart">

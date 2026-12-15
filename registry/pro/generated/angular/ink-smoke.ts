@@ -2,12 +2,10 @@
 // Coloured ink curling through water from folded noise; the pointer stirs it, holding pours more.
 // Content: children of <us-ink-smoke>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createInkSmoke } from '@uispace/pro/ink-smoke'
 
 @Component({
   selector: 'us-ink-smoke',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="ink-smoke">

@@ -2,12 +2,10 @@
 // An orthographic Earth that turns slowly by itself: drag to spin it and fling to let it coast, places breathe on its face, arcs follow great circles with a light running along them, and choosing a place turns the globe to face it.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createGlobeMap, type MapPoint, type GlobeArc, type GeoInput } from '@uispace/core/globe-map'
 
 @Component({
   selector: 'us-globe-map',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="globe-map" [attr.data-dragging]="state().dragging ? '' : undefined">

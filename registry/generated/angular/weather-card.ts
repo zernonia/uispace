@@ -2,12 +2,10 @@
 // A weather card with an animated sky (turning sun, falling rain, drifting snow), the temperature in °C or °F, and the next hours with a bar for how warm each is.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createWeatherCard, type Sky, type WeatherHour } from '@uispace/core/weather-card'
 
 @Component({
   selector: 'us-weather-card',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <article data-slot="weather-card" [attr.data-sky]="state().sky">

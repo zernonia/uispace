@@ -2,7 +2,7 @@
 // Live cursors: teammates’ pointers drift over a shared canvas with their names, gliding on springs to wherever they look next; yours gets a label when you move in.
 // <us-live-cursors>: set `peers`, `you` as properties, listen for  (the event's detail); children fill the content.
 import { createLiveCursors, type Peer } from '@uispace/core/live-cursors'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, slotted, text } from '@uispace/web/render'
 
 export class LiveCursorsElement extends HTMLElement {
 
@@ -44,7 +44,7 @@ export class LiveCursorsElement extends HTMLElement {
     n2.style.display = 'contents'
     const n2given = slotted(given, 'default')
     const n2render = n2given.length ? () => n2given : undefined
-    const n2fallback = n2render ? undefined : (() => {
+    if (!n2render) (() => {
 
       n2.append()
       return () => {

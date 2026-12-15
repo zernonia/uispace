@@ -1,11 +1,10 @@
 // Generated from registry/file-upload/file-upload.spec.mjs: edit the spec, then run `pnpm generate`.
 // The files, each with its progress, its status and a remove button.
 // <us-file-upload-list>: a part of <us-file-upload-root>, which it shares the controller with.
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import type { FileUploadRootElement } from './file-upload-root'
 
 export class FileUploadListElement extends HTMLElement {
-  #given?: Node[]
   #unsubscribe?: () => void
 
   connectedCallback() {
@@ -15,7 +14,6 @@ export class FileUploadListElement extends HTMLElement {
     if (!controller) return
     // Lays out as if only its content were there, like the other frameworks' parts.
     this.style.display = 'contents'
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     const n0 = document.createComment('if')
     const n0show = toggle(n0, () => {

@@ -2,7 +2,6 @@
 // An incident in progress: status and stage, responders, and a timeline; Post update moves it on until it is resolved.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createDevIncident, type Step, type LogLine, type Avatar } from '@uispace/core/blocks/dev-incident'
 import { Status } from './status'
 import { AvatarStack } from './avatar-stack'
@@ -11,7 +10,7 @@ import { LogViewer } from './log-viewer'
 
 @Component({
   selector: 'us-dev-incident',
-  imports: [NgTemplateOutlet, Status, AvatarStack, Steps, LogViewer],
+  imports: [Status, AvatarStack, Steps, LogViewer],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="dev-incident" data-block [attr.data-visible]="state().visible ? '' : undefined">

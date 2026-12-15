@@ -1,7 +1,6 @@
 // Generated from registry/budget-planner/budget-planner.spec.mjs: edit the spec, then run `pnpm generate`.
 // A budget planner: two ratio sliders split income into spending and saving, and spending into needs and wants; the donut follows.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createBudgetPlanner } from '@uispace/core/blocks/budget-planner'
 import { RatioSlider } from './ratio-slider'
 import { DonutChart } from './donut-chart'

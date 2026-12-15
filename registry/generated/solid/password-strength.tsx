@@ -1,7 +1,6 @@
 // Generated from registry/password-strength/password-strength.spec.mjs: edit the spec, then run `pnpm generate`.
 // A new-password field scored as it is typed: a four-part meter fills and changes colour, and each rule ticks off once met.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
+import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import { createPasswordStrength } from '@uispace/core/password-strength'
 
 export interface PasswordStrengthProps {

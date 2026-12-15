@@ -1,13 +1,11 @@
 // Generated from registry/terminal/terminal.spec.mjs: edit the spec, then run `pnpm generate`.
 // A terminal window that types out commands and prints their output line by line, with a blinking cursor.
 
-import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { createTerminal, type TerminalLine } from '@uispace/core/terminal'
 
 @Component({
   selector: 'us-terminal',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="terminal" [attr.data-done]="state().done ? '' : undefined">

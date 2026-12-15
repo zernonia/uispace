@@ -2,12 +2,10 @@
 // A comment thread with avatars, likes that pop and count up, and replies that unfold under their comment.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createCommentThread, type ThreadComment } from '@uispace/core/comment-thread'
 
 @Component({
   selector: 'us-comment-thread',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <ul data-slot="comment-thread">

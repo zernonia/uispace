@@ -2,12 +2,10 @@
 // Stat cards whose numbers count up as they come into view, with a sparkline that draws itself and the change in a coloured pill.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createStatsCards, type StatCard } from '@uispace/core/blocks/stats-cards'
 
 @Component({
   selector: 'us-stats-cards',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="stats-cards" data-block [attr.data-visible]="state().visible ? '' : undefined">

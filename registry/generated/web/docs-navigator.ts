@@ -2,14 +2,13 @@
 // Docs: the sidebar picks a page; the breadcrumb, title, text and last updated follow.
 // <us-docs-navigator>: set `heading`, `subheading`, `groups`, `pages`, `page` as properties, listen for "navigate" (the event's detail).
 import { createDocsNavigator, type DocPage, type SidebarGroup } from '@uispace/core/blocks/docs-navigator'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import { defineSidebar } from './sidebar'
 import { defineBreadcrumb } from './breadcrumb'
 import { defineRelativeTime } from './relative-time'
 
 export class DocsNavigatorElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createDocsNavigator({
     heading: undefined,
     subheading: undefined,
@@ -62,7 +61,6 @@ export class DocsNavigatorElement extends HTMLElement {
     defineRelativeTime()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

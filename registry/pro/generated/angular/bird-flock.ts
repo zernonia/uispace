@@ -2,12 +2,10 @@
 // A murmuration of paper birds wheeling across a dusk sky; the flock chases the pointer and startles on a click.
 // Content: children of <us-bird-flock>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createBirdFlock } from '@uispace/pro/bird-flock'
 
 @Component({
   selector: 'us-bird-flock',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="bird-flock">

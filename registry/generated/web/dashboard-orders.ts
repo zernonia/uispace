@@ -2,11 +2,10 @@
 // Recent orders: status tabs with counts, sortable totals and dates, and rows that open in place to show what was bought, with a refund.
 // <us-dashboard-orders>: set `heading`, `orders`, `currency` as properties, listen for "refund" (the event's detail).
 import { createDashboardOrders, type Order } from '@uispace/core/blocks/dashboard-orders'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class DashboardOrdersElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createDashboardOrders({
     heading: undefined,
     orders: [] as Order[],
@@ -41,7 +40,6 @@ export class DashboardOrdersElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

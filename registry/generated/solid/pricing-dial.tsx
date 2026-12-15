@@ -1,7 +1,6 @@
 // Generated from registry/pricing-dial/pricing-dial.spec.mjs: edit the spec, then run `pnpm generate`.
 // Pricing on a dial: turn it to set the seats, flip monthly or yearly, and the price counts to the total.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createPricingDial } from '@uispace/core/blocks/pricing-dial'
 import { AngleSlider } from './angle-slider'
 import { ToggleGroup } from './toggle-group'

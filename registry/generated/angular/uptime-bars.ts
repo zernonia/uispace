@@ -2,12 +2,10 @@
 // A status page’s uptime: a bar per day per service that rises in one after another and tells its day and state on hover or focus.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createUptimeBars, type Service } from '@uispace/core/uptime-bars'
 
 @Component({
   selector: 'us-uptime-bars',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="uptime-bars" [attr.data-visible]="state().visible ? '' : undefined" [attr.data-warm]="state().warm ? '' : undefined">

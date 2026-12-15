@@ -1,7 +1,6 @@
 // Generated from registry/sign-contract/sign-contract.spec.mjs: edit the spec, then run `pnpm generate`.
 // Sign a contract: read the terms, sign the pad (Sign waits for a signature) and it is marked signed.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createSignContract } from '@uispace/core/blocks/sign-contract'
 import { Status } from './status'
 import { Steps } from './steps'

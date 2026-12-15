@@ -2,12 +2,10 @@
 // Whatever you put inside leans toward a nearby pointer and springs back when it leaves.
 // Content: children of <us-magnetic>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createMagnetic } from '@uispace/core/magnetic'
 
 @Component({
   selector: 'us-magnetic',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <span data-slot="magnetic">

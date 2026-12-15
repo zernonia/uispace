@@ -1,7 +1,6 @@
 // Generated from registry/dashboard-deploys/dashboard-deploys.spec.mjs: edit the spec, then run `pnpm generate`.
 // Deploys: run the pipeline, see the commits going out, and watch the result land in the build log.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createDashboardDeploys, type Stage, type Commit, type LogLine } from '@uispace/core/blocks/dashboard-deploys'
 import { DeployPipeline } from './deploy-pipeline'
 import { CommitList } from './commit-list'

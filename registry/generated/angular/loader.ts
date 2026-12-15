@@ -2,12 +2,10 @@
 // A loading indicator in 130-odd styles: dots, bars, rings, spinners, morphing shapes, Apple-style and text loaders. Pure CSS, announced once by its label.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createLoader, type LoaderVariant } from '@uispace/core/loader'
 
 @Component({
   selector: 'us-loader',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <span role="status" data-slot="loader" [attr.data-size]="state().size">

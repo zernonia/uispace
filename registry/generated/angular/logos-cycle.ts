@@ -2,12 +2,10 @@
 // A wall of customer names where, every few seconds, one tile flips over to a name that wasn’t showing.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createLogosCycle } from '@uispace/core/blocks/logos-cycle'
 
 @Component({
   selector: 'us-logos-cycle',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="logos-cycle" data-block>

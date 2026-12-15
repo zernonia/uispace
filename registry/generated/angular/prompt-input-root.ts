@@ -2,12 +2,10 @@
 // The prompt input as parts: a form that holds the text, files and model, and reports `send`, `stop` and the changes. Put a Textarea and a Submit inside, and the rest where you like.
 // Content: children of <us-prompt-input-root>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createPromptInput, type PromptModel } from '@uispace/core/prompt-input'
 
 @Component({
   selector: 'us-prompt-input-root',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <form data-slot="prompt-input" [attr.data-loading]="state().loading ? '' : undefined">

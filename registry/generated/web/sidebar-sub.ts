@@ -1,7 +1,7 @@
 // Generated from registry/sidebar/sidebar.spec.mjs: edit the spec, then run `pnpm generate`.
 // An item that unfolds to SubItems: `value` names it, `label` and `icon` show on its row.
 // <us-sidebar-sub>: a part of <us-sidebar-root>, which it shares the controller with; children fill the content.
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, slotted, text } from '@uispace/web/render'
 import type { SidebarRootElement } from './sidebar-root'
 
 export class SidebarSubElement extends HTMLElement {
@@ -73,7 +73,7 @@ export class SidebarSubElement extends HTMLElement {
     n9.style.display = 'contents'
     const n9given = slotted(given, 'default')
     const n9render = n9given.length ? () => n9given : undefined
-    const n9fallback = n9render ? undefined : (() => {
+    if (!n9render) (() => {
 
       n9.append()
       return () => {

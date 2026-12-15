@@ -2,12 +2,10 @@
 // App navigation in labelled groups, with nested items that unfold, an active pill that glides to the current page, and a collapse to icons.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSidebar, type SidebarGroup } from '@uispace/core/sidebar'
 
 @Component({
   selector: 'us-sidebar',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <aside data-slot="sidebar" [attr.data-collapsed]="state().collapsed ? '' : undefined">

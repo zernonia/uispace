@@ -2,12 +2,10 @@
 // The team as cards dealt in one after another; each flips over to say what the person does and where they are.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createTeamMembers, type Person } from '@uispace/core/blocks/team-members'
 
 @Component({
   selector: 'us-team-members',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="team-members" data-block [attr.data-visible]="state().visible ? '' : undefined">

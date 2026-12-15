@@ -2,12 +2,10 @@
 // An onboarding checklist: a ring fills as steps are done, the open step shows its detail and action, and finishing everything swaps in a well-done note.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createOnboardingChecklist, type OnboardingTask } from '@uispace/core/onboarding-checklist'
 
 @Component({
   selector: 'us-onboarding-checklist',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="onboarding-checklist" [attr.data-finished]="state().finished ? '' : undefined">

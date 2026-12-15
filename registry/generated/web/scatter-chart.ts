@@ -2,11 +2,10 @@
 // Points on two value axes, sized by a third: they pop in one by one, glide to new positions, fade when their series is hidden, and the nearest one shows its values.
 // <us-scatter-chart>: set `series`, `points`, `xLabel`, `yLabel`, `format` as properties, listen for  (the event's detail).
 import { createScatterChart, type ChartSeries, type ScatterPoint } from '@uispace/core/scatter-chart'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class ScatterChartElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createScatterChart({
     series: [] as ChartSeries[],
     points: [] as ScatterPoint[],
@@ -56,7 +55,6 @@ export class ScatterChartElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('figure')

@@ -2,7 +2,6 @@
 // An invoice: the lines and totals, a link and QR code to pay, and Mark paid.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createInvoiceCard, type InvoiceLine } from '@uispace/core/blocks/invoice-card'
 import { Status } from './status'
 import { DataTable } from './data-table'
@@ -11,7 +10,7 @@ import { Clipboard } from './clipboard'
 
 @Component({
   selector: 'us-invoice-card',
-  imports: [NgTemplateOutlet, Status, DataTable, QrCode, Clipboard],
+  imports: [Status, DataTable, QrCode, Clipboard],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="invoice-card" data-block [attr.data-visible]="state().visible ? '' : undefined">

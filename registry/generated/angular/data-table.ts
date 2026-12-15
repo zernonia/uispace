@@ -2,12 +2,10 @@
 // A table sortable by any column (again to reverse, again to clear); rows glide to their new places.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createDataTable, type TableColumn, type TableRow } from '@uispace/core/data-table'
 
 @Component({
   selector: 'us-data-table',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="data-table">

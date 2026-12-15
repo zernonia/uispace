@@ -2,7 +2,7 @@
 // An incident in progress: status and stage, responders, and a timeline; Post update moves it on until it is resolved.
 // <us-dev-incident>: set `heading`, `subheading`, `title`, `steps`, `current`, `lines`, `responders`, `updates` as properties, listen for "resolve" (the event's detail).
 import { createDevIncident, type Step, type LogLine, type Avatar } from '@uispace/core/blocks/dev-incident'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineStatus } from './status'
 import { defineAvatarStack } from './avatar-stack'
 import { defineSteps } from './steps'
@@ -10,7 +10,6 @@ import { defineLogViewer } from './log-viewer'
 
 export class DevIncidentElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createDevIncident({
     heading: undefined,
     subheading: undefined,
@@ -88,7 +87,6 @@ export class DevIncidentElement extends HTMLElement {
     defineLogViewer()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

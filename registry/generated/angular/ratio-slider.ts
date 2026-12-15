@@ -2,12 +2,10 @@
 // One bar split in two: drag the divider, press the bar or use the arrow keys to set the ratio; labels step off the bar when their side gets narrow.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createRatioSlider } from '@uispace/core/ratio-slider'
 
 @Component({
   selector: 'us-ratio-slider',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="ratio-slider" [attr.data-disabled]="state().disabled ? '' : undefined" [attr.data-compact-left]="state().compactLeft ? '' : undefined" [attr.data-compact-right]="state().compactRight ? '' : undefined">

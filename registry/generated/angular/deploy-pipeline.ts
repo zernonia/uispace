@@ -2,12 +2,10 @@
 // A deploy pipeline whose stages run one after another, each with a spinner and a clock and the connector filling as it finishes; a failed stage can be retried.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createDeployPipeline, type Stage } from '@uispace/core/deploy-pipeline'
 
 @Component({
   selector: 'us-deploy-pipeline',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="deploy-pipeline" [attr.data-running]="state().running ? '' : undefined" [attr.data-failed]="state().failed ? '' : undefined" [attr.data-done]="state().done ? '' : undefined">

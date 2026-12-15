@@ -1,7 +1,6 @@
 // Generated from registry/transform-box/transform-box.spec.mjs: edit the spec, then run `pnpm generate`.
 // Select, move, resize and rotate items on a board, after react-moveable: eight resize handles and a rotate handle, snapping guides to the other items and the board, and a live size and angle badge.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createTransformBox, type BoardItem } from '@uispace/core/transform-box'
 
 export interface TransformBoxProps {

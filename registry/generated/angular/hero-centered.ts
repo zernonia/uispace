@@ -2,12 +2,10 @@
 // A centred hero: an announcement pill, a headline whose words rise in one after another, a line of copy and two buttons over a soft grid.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createHeroCentered, type HeroAction } from '@uispace/core/blocks/hero-centered'
 
 @Component({
   selector: 'us-hero-centered',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="hero-centered" data-block [attr.data-visible]="state().visible ? '' : undefined">

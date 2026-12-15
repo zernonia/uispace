@@ -2,11 +2,10 @@
 // Days as a grid of weeks shaded by value, like a contribution graph: columns ripple in, and the day under the pointer or the arrow keys shows its date and value.
 // <us-heatmap-chart>: set `data`, `unit`, `levels`, `format` as properties, listen for  (the event's detail).
 import { createHeatmapChart, type HeatDatum } from '@uispace/core/heatmap-chart'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class HeatmapChartElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createHeatmapChart({
     data: [] as HeatDatum[],
     unit: undefined,
@@ -48,7 +47,6 @@ export class HeatmapChartElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('figure')

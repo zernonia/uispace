@@ -1,7 +1,6 @@
 // Generated from registry/marquee/marquee.spec.mjs: edit the spec, then run `pnpm generate`.
 // An endless row that drifts sideways and eases to a crawl while hovered.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createMarquee } from '@uispace/core/marquee'
 
 export interface MarqueeProps {

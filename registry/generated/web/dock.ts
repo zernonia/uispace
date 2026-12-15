@@ -2,11 +2,10 @@
 // A macOS-style dock: icons swell as the pointer passes and push their neighbours aside; a click bounces.
 // <us-dock>: set `items` as properties, listen for "select" (the event's detail).
 import { createDock, type DockItem } from '@uispace/core/dock'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class DockElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createDock({
     items: [] as DockItem[],
     onSelect: (detail) => this.dispatchEvent(new CustomEvent('select', { detail })),
@@ -25,7 +24,6 @@ export class DockElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('nav')

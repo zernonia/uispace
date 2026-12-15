@@ -2,12 +2,10 @@
 // Big numbers that count up from zero when the section scrolls into view, each with a label.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createStatsCounters, type Stat } from '@uispace/core/blocks/stats-counters'
 
 @Component({
   selector: 'us-stats-counters',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="stats-counters" data-block>

@@ -2,11 +2,10 @@
 // A node editor like React Flow: pan and zoom an infinite canvas, drag and box-select nodes, drag from a handle to connect them, with bezier, step and straight edges, a minimap and controls.
 // <us-flow-canvas>: set `nodes`, `edges`, `fitView`, `background`, `gap`, `snapToGrid`, `minimap`, `controls`, `connectionType`, `panOnScroll`, `minZoom`, `maxZoom` as properties, listen for "nodeschange", "edgeschange", "connect", "selectionchange" (the event's detail).
 import { createFlowCanvas, type FlowNode, type FlowEdge } from '@uispace/core/flow-canvas'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class FlowCanvasElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createFlowCanvas({
     nodes: [] as FlowNode[],
     edges: [] as FlowEdge[],
@@ -116,7 +115,6 @@ export class FlowCanvasElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

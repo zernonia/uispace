@@ -2,11 +2,10 @@
 // A row of avatars; hovering one springs up a name card that swings with the pointer like it hangs from a thread.
 // <us-animated-tooltip>: set `items` as properties, listen for  (the event's detail).
 import { createAnimatedTooltip, type TooltipPerson } from '@uispace/core/animated-tooltip'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class AnimatedTooltipElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createAnimatedTooltip({
     items: [] as TooltipPerson[],
   })
@@ -24,7 +23,6 @@ export class AnimatedTooltipElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

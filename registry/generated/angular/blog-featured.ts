@@ -2,12 +2,10 @@
 // A blog front page: one post featured large beside the next few; choosing a side post brings it to the front with a cross-fade.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createBlogFeatured, type FeaturedPost } from '@uispace/core/blocks/blog-featured'
 
 @Component({
   selector: 'us-blog-featured',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="blog-featured" data-block [attr.data-visible]="state().visible ? '' : undefined">

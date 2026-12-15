@@ -2,12 +2,10 @@
 // Features in rows that swap sides, words on one side and a chart on the other, each row sliding in from its own side.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createFeaturesAlternating, type FeatureRow } from '@uispace/core/blocks/features-alternating'
 
 @Component({
   selector: 'us-features-alternating',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="features-alternating" data-block>

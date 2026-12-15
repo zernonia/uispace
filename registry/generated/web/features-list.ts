@@ -2,11 +2,10 @@
 // A heading beside a numbered list of features; the row under the pointer or focus opens to its detail while the rest close.
 // <us-features-list>: set `heading`, `subheading`, `eyebrow`, `items`, `button` as properties, listen for "action" (the event's detail).
 import { createFeaturesList, type ListFeature } from '@uispace/core/blocks/features-list'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class FeaturesListElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createFeaturesList({
     heading: undefined as unknown as string,
     subheading: undefined,
@@ -57,7 +56,6 @@ export class FeaturesListElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

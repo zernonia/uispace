@@ -2,14 +2,13 @@
 // Activity rings for move, exercise and stand, a sparkline of each over the week, and the day to look at.
 // <us-activity-rings>: set `heading`, `subheading`, `days`, `day` as properties, listen for "daychange" (the event's detail).
 import { createActivityRings, type RingDay } from '@uispace/core/blocks/activity-rings'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import { definePillTabs } from './pill-tabs'
 import { defineRadialBarChart } from './radial-bar-chart'
 import { defineSparkline } from './sparkline'
 
 export class ActivityRingsElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createActivityRings({
     heading: undefined,
     subheading: undefined,
@@ -54,7 +53,6 @@ export class ActivityRingsElement extends HTMLElement {
     defineSparkline()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

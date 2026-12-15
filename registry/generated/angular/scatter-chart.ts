@@ -2,12 +2,10 @@
 // Points on two value axes, sized by a third: they pop in one by one, glide to new positions, fade when their series is hidden, and the nearest one shows its values.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createScatterChart, type ChartSeries, type ScatterPoint } from '@uispace/core/scatter-chart'
 
 @Component({
   selector: 'us-scatter-chart',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="scatter-chart">

@@ -2,7 +2,6 @@
 // A hero whose headline types its last word, with a scrambled badge and logos scrolling underneath.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createHeroTypewriter } from '@uispace/core/blocks/hero-typewriter'
 import { ScrambleText } from './scramble-text'
 import { Typewriter } from './typewriter'
@@ -10,7 +9,7 @@ import { Marquee } from './marquee'
 
 @Component({
   selector: 'us-hero-typewriter',
-  imports: [NgTemplateOutlet, ScrambleText, Typewriter, Marquee],
+  imports: [ScrambleText, Typewriter, Marquee],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="hero-typewriter" data-block [attr.data-visible]="state().visible ? '' : undefined">

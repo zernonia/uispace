@@ -2,12 +2,10 @@
 // Letters churn through random glyphs and settle into the text, on show, on change and on hover.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createScrambleText } from '@uispace/core/scramble-text'
 
 @Component({
   selector: 'us-scramble-text',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <span data-slot="scramble-text">

@@ -3,12 +3,10 @@
 // Content: children of <us-context-menu-target>
 // Goes inside <us-context-menu-root>, which it shares the controller with.
 import { Component } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { ContextMenuRoot } from './context-menu-root'
 
 @Component({
   selector: 'us-context-menu-target',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="context-menu-target" tabindex="0" aria-haspopup="menu">

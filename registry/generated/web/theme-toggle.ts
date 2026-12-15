@@ -2,11 +2,10 @@
 // A sun that turns into a moon: rays tuck in and a bite slides across.
 // <us-theme-toggle>: set `dark` as properties, listen for "change" (the event's detail).
 import { createThemeToggle } from '@uispace/core/theme-toggle'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr } from '@uispace/web/render'
 
 export class ThemeToggleElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createThemeToggle({
     dark: undefined,
     onChange: (detail) => this.dispatchEvent(new CustomEvent('change', { detail })),
@@ -25,7 +24,6 @@ export class ThemeToggleElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('button')

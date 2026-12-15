@@ -2,12 +2,11 @@
 // Where the members of a community are, on a turning globe, beside a list with each one’s local time; “Awake now” keeps only those in daytime, and choosing a member turns the globe to them.
 // <us-community-globe>: set `heading`, `subheading`, `geo`, `members`, `awakeOnly` as properties, listen for "select" (the event's detail).
 import { createCommunityGlobe, type GeoInput, type CommunityMember } from '@uispace/core/blocks/community-globe'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import { defineGlobeMap } from './globe-map'
 
 export class CommunityGlobeElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createCommunityGlobe({
     heading: undefined,
     subheading: undefined,
@@ -58,7 +57,6 @@ export class CommunityGlobeElement extends HTMLElement {
     defineGlobeMap()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

@@ -2,12 +2,10 @@
 // A folded paper boat bobbing on a rainy puddle with rings spreading where drops land; rain falls under the pointer and a click rocks the boat.
 // Content: children of <us-paper-boat>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createPaperBoat } from '@uispace/pro/paper-boat'
 
 @Component({
   selector: 'us-paper-boat',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="paper-boat">

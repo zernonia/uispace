@@ -2,7 +2,6 @@
 // Deals by size and days open on a scatter, the biggest in a table, and an owner filter that narrows both.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createDealsPipeline, type Deal } from '@uispace/core/blocks/deals-pipeline'
 import { NativeSelect } from './native-select'
 import { ScatterChart } from './scatter-chart'
@@ -10,7 +9,7 @@ import { DataTable } from './data-table'
 
 @Component({
   selector: 'us-deals-pipeline',
-  imports: [NgTemplateOutlet, NativeSelect, ScatterChart, DataTable],
+  imports: [NativeSelect, ScatterChart, DataTable],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="deals-pipeline" data-block [attr.data-visible]="state().visible ? '' : undefined">

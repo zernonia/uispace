@@ -1,7 +1,6 @@
 // Generated from registry/integrations-grid/integrations-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // A searchable grid of integrations filtered by category; each Connect button turns into a ticked "Connected".
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createIntegrationsGrid, type Integration } from '@uispace/core/blocks/integrations-grid'
 
 export interface IntegrationsGridProps {

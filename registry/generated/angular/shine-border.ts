@@ -2,12 +2,10 @@
 // A light that runs around the border of whatever is inside.
 // Content: children of <us-shine-border>
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createShineBorder } from '@uispace/core/shine-border'
 
 @Component({
   selector: 'us-shine-border',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="shine-border">

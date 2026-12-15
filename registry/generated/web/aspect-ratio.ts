@@ -2,7 +2,7 @@
 // Keeps its content at a ratio (16 / 9 by default) at any width.
 // <us-aspect-ratio>: set `ratio` as properties, listen for  (the event's detail); children fill the content.
 import { createAspectRatio } from '@uispace/core/aspect-ratio'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { slotted, text } from '@uispace/web/render'
 
 export class AspectRatioElement extends HTMLElement {
 
@@ -34,7 +34,7 @@ export class AspectRatioElement extends HTMLElement {
     n1.style.display = 'contents'
     const n1given = slotted(given, 'default')
     const n1render = n1given.length ? () => n1given : undefined
-    const n1fallback = n1render ? undefined : (() => {
+    if (!n1render) (() => {
 
       n1.append()
       return () => {

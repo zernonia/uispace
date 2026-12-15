@@ -2,12 +2,10 @@
 // An endlessly shifting Julia set; the pointer sets its constant and holding zooms in.
 // Content: children of <us-julia-fractal>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createJuliaFractal } from '@uispace/pro/julia-fractal'
 
 @Component({
   selector: 'us-julia-fractal',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="julia-fractal">

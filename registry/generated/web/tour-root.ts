@@ -2,7 +2,7 @@
 // The tour as parts: holds the steps (`steps`, each with a `target` selector inside it) and reports `finish`. Its children are your interface, with a Start and a Popup among them.
 // <us-tour-root>: set `steps` as properties, listen for "finish" (the event's detail); children fill the content.
 import { createTour, type TourStep } from '@uispace/core/tour'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, slotted } from '@uispace/web/render'
 
 export class TourRootElement extends HTMLElement {
 
@@ -40,7 +40,7 @@ export class TourRootElement extends HTMLElement {
     n2.style.display = 'contents'
     const n2given = slotted(given, 'default')
     const n2render = n2given.length ? () => n2given : undefined
-    const n2fallback = n2render ? undefined : (() => {
+    if (!n2render) (() => {
 
       n2.append()
       return () => {

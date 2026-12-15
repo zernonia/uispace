@@ -2,11 +2,10 @@
 // A loading indicator, announced to screen readers by its label.
 // <us-spinner>: set `size`, `label` as properties, listen for  (the event's detail).
 import { createSpinner } from '@uispace/core/spinner'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text } from '@uispace/web/render'
 
 export class SpinnerElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createSpinner({
     size: undefined,
     label: undefined,
@@ -32,7 +31,6 @@ export class SpinnerElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('span')

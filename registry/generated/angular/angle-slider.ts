@@ -2,12 +2,10 @@
 // A dial you turn by dragging around it (or with the arrow keys) to pick an angle; the arc fills as it turns.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createAngleSlider } from '@uispace/core/angle-slider'
 
 @Component({
   selector: 'us-angle-slider',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="angle-slider" [attr.data-dragging]="state().dragging ? '' : undefined" [style.--angle]="state().value + 'deg'">

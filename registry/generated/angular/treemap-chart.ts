@@ -2,12 +2,10 @@
 // Rectangles sized by value in a squarified layout: a tile with children opens into them as the tiles fly to their new places, a breadcrumb leads back up, and the tile under the pointer shows its share.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createTreemapChart, type TreemapNode } from '@uispace/core/treemap-chart'
 
 @Component({
   selector: 'us-treemap-chart',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="treemap-chart" [attr.data-shown]="state().shown ? '' : undefined">

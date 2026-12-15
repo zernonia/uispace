@@ -1,7 +1,6 @@
 // Generated from registry/range-area-chart/range-area-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // A band from low to high with a line through the typical value: the band opens out from its middle, morphs to new data, and the point under the pointer shows its range.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createRangeAreaChart, type RangePoint } from '@uispace/core/range-area-chart'
 
 export interface RangeAreaChartProps {

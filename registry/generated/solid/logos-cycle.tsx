@@ -1,7 +1,6 @@
 // Generated from registry/logos-cycle/logos-cycle.spec.mjs: edit the spec, then run `pnpm generate`.
 // A wall of customer names where, every few seconds, one tile flips over to a name that wasn’t showing.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createLogosCycle } from '@uispace/core/blocks/logos-cycle'
 
 export interface LogosCycleProps {

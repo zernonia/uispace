@@ -2,12 +2,10 @@
 // Usage-based pricing: drag the slider to your volume and the price counts to match.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createPricingSlider, type PriceStop } from '@uispace/core/blocks/pricing-slider'
 
 @Component({
   selector: 'us-pricing-slider',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="pricing-slider" data-block>

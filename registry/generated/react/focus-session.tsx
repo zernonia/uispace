@@ -42,7 +42,7 @@ export function FocusSession(props: FocusSessionProps) {
       <div data-slot="focus-session-grid">
         <article data-slot="block-panel" data-panel="timer">
           <header data-slot="block-panel-head"><h3>Focus</h3></header>
-          <Timer duration={state.duration} onComplete={($event) => controller.complete()} />
+          <Timer duration={state.duration} onComplete={() => controller.complete()} />
           <div data-slot="focus-session-dots" aria-hidden="true">
             {state.dots.map((d) => (
               <i key={d.id} data-on={d.on ? '' : undefined}></i>

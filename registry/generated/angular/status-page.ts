@@ -2,12 +2,10 @@
 // A public status page: the overall state, each component with uptime bars that rise in, and incidents whose earlier updates unfold as a timeline.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createStatusPage, type StatusComponent, type Incident } from '@uispace/core/blocks/status-page'
 
 @Component({
   selector: 'us-status-page',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="status-page" data-block [attr.data-visible]="state().visible ? '' : undefined">

@@ -2,12 +2,10 @@
 // Rows of fine lines that undulate and bunch up around the pointer.
 // Content: children of <us-wave-lines>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createWaveLines } from '@uispace/scenes/wave-lines'
 
 @Component({
   selector: 'us-wave-lines',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="wave-lines">

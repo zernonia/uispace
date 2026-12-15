@@ -2,12 +2,10 @@
 // Layered clouds of glowing gas over a star field with pointer parallax; holding lights a new star.
 // Content: children of <us-nebula>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createNebula } from '@uispace/scenes/nebula'
 
 @Component({
   selector: 'us-nebula',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="nebula">

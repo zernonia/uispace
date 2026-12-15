@@ -2,11 +2,10 @@
 // A 404 page with big digits that lean toward the pointer, a search field and a few places to go instead.
 // <us-not-found>: set `code`, `title`, `subtitle`, `links`, `placeholder` as properties, listen for "find", "navigate" (the event's detail).
 import { createNotFound, type PageLink } from '@uispace/core/blocks/not-found'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class NotFoundElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createNotFound({
     code: undefined,
     title: undefined as unknown as string,
@@ -58,7 +57,6 @@ export class NotFoundElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

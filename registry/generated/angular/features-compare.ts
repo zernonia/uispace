@@ -2,12 +2,10 @@
 // You against the usual way: a two-column comparison whose ticks and crosses land row by row, with a switch for only the rows that differ.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createFeaturesCompare, type CompareRow } from '@uispace/core/blocks/features-compare'
 
 @Component({
   selector: 'us-features-compare',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="features-compare" data-block [attr.data-visible]="state().visible ? '' : undefined">

@@ -2,14 +2,13 @@
 // A project board: the people on it, a count per column and how much is done, and the kanban itself.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createKanbanBoard, type KanbanColumn, type Avatar } from '@uispace/core/blocks/kanban-board'
 import { AvatarStack } from './avatar-stack'
 import { Kanban } from './kanban'
 
 @Component({
   selector: 'us-kanban-board',
-  imports: [NgTemplateOutlet, AvatarStack, Kanban],
+  imports: [AvatarStack, Kanban],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="kanban-board" data-block [attr.data-visible]="state().visible ? '' : undefined">

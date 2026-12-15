@@ -1,7 +1,6 @@
 // Generated from registry/pricing-toggle/pricing-toggle.spec.mjs: edit the spec, then run `pnpm generate`.
 // Pricing plans with a monthly / yearly switch: the pill slides, prices count to their new amounts and the featured plan stands forward.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createPricingToggle, type Plan } from '@uispace/core/blocks/pricing-toggle'
 
 export interface PricingToggleProps {

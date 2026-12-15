@@ -2,11 +2,10 @@
 // Features in rows that swap sides, words on one side and a chart on the other, each row sliding in from its own side.
 // <us-features-alternating>: set `heading`, `items` as properties, listen for  (the event's detail).
 import { createFeaturesAlternating, type FeatureRow } from '@uispace/core/blocks/features-alternating'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class FeaturesAlternatingElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createFeaturesAlternating({
     heading: undefined,
     items: [] as FeatureRow[],
@@ -32,7 +31,6 @@ export class FeaturesAlternatingElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

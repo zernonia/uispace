@@ -2,13 +2,12 @@
 // Appearance settings: light or dark, an accent from the blossom picker, and a preview that takes both.
 // <us-settings-appearance>: set `heading`, `subheading`, `dark`, `selected` as properties, listen for "change" (the event's detail).
 import { createSettingsAppearance } from '@uispace/core/blocks/settings-appearance'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineThemeToggle } from './theme-toggle'
 import { defineBlossomPicker } from './blossom-picker'
 
 export class SettingsAppearanceElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createSettingsAppearance({
     heading: undefined,
     subheading: undefined,
@@ -52,7 +51,6 @@ export class SettingsAppearanceElement extends HTMLElement {
     defineBlossomPicker()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

@@ -2,12 +2,10 @@
 // The context menu as parts: holds the menu, and reports the item picked (`select`). Put a Target and a Content inside.
 // Content: children of <us-context-menu-root>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createContextMenu, type MenuEntry } from '@uispace/core/context-menu'
 
 @Component({
   selector: 'us-context-menu-root',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="context-menu">

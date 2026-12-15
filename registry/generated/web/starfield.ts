@@ -2,7 +2,7 @@
 // Stars rushing past; the pointer steers, and holding it down engages warp.
 // <us-starfield>: set `color` as properties, listen for  (the event's detail); children fill the content.
 import { createStarfield } from '@uispace/scenes/starfield'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { slotted } from '@uispace/web/render'
 
 export class StarfieldElement extends HTMLElement {
 
@@ -25,7 +25,6 @@ export class StarfieldElement extends HTMLElement {
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
-    let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "starfield")
@@ -40,7 +39,7 @@ export class StarfieldElement extends HTMLElement {
     n3.style.display = 'contents'
     const n3given = slotted(given, 'default')
     const n3render = n3given.length ? () => n3given : undefined
-    const n3fallback = n3render ? undefined : (() => {
+    if (!n3render) (() => {
 
       n3.append()
       return () => {
@@ -50,7 +49,6 @@ export class StarfieldElement extends HTMLElement {
     n2.append(n3)
     n0.append(n2)
     const update = () => {
-      state = controller.getState()
     }
     update()
     this.replaceChildren(n0)

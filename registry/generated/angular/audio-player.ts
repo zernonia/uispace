@@ -2,12 +2,10 @@
 // Play and pause, a waveform you click or drag to seek that fills as it plays, and the time.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createAudioPlayer } from '@uispace/core/audio-player'
 
 @Component({
   selector: 'us-audio-player',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="audio-player" [attr.data-playing]="state().playing ? '' : undefined">

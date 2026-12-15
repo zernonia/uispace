@@ -1,7 +1,6 @@
 // Generated from registry/dashboard-contributions/dashboard-contributions.spec.mjs: edit the spec, then run `pnpm generate`.
 // A year of activity: a heatmap, the total counting up, streaks, the best day and a breakdown by language.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createDashboardContributions, type HeatDatum, type BarListItem } from '@uispace/core/blocks/dashboard-contributions'
 import { NumberTicker } from './number-ticker'
 import { HeatmapChart } from './heatmap-chart'

@@ -2,12 +2,10 @@
 // Series as shapes over shared axes: they grow out from the centre, morph to new data, hide from the legend, and the axis under the pointer shows each value.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createRadarChart, type ChartSeries, type ChartRow } from '@uispace/core/radar-chart'
 
 @Component({
   selector: 'us-radar-chart',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="radar-chart">

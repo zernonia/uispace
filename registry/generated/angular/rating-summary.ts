@@ -2,12 +2,10 @@
 // A ratings summary: the average with partly filled stars and a bar per star that grows in; choosing a bar filters the reviews by it.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createRatingSummary } from '@uispace/core/rating-summary'
 
 @Component({
   selector: 'us-rating-summary',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="rating-summary" [attr.data-visible]="state().visible ? '' : undefined">

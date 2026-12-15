@@ -3,12 +3,10 @@
 // Slot "tag": an element with slot="tag"
 // Content: children of <us-announcement>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createAnnouncement } from '@uispace/core/announcement'
 
 @Component({
   selector: 'us-announcement',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <a data-slot="announcement" [attr.href]="state().href ?? '#'">

@@ -2,11 +2,10 @@
 // Freehand drawing after react-sketch-canvas: pen, highlighter and eraser, colours and sizes, smoothed strokes that follow pen pressure, undo and redo, clear, and download as PNG.
 // <us-sketch-canvas>: set `strokes`, `colors`, `sizes`, `background` as properties, listen for "change" (the event's detail).
 import { createSketchCanvas, type SketchStroke } from '@uispace/core/sketch-canvas'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class SketchCanvasElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createSketchCanvas({
     strokes: undefined,
     colors: undefined,
@@ -49,7 +48,6 @@ export class SketchCanvasElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('figure')

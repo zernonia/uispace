@@ -1,7 +1,6 @@
 // Generated from registry/choropleth-map/choropleth-map.spec.mjs: edit the spec, then run `pnpm generate`.
 // Regions filled by value in stepped shades of one colour, with a legend of the steps: the region under the pointer shows its value, a click zooms in on it, and the arrows walk the map west to east.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createChoroplethMap, type MapValue, type GeoInput, type MapProjection } from '@uispace/core/choropleth-map'
 
 export interface ChoroplethMapProps {

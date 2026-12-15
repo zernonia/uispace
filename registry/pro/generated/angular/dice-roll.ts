@@ -2,12 +2,10 @@
 // Two dice on a felt tray; a click throws them tumbling across the felt to bounce off the rim and settle on a face.
 // Content: children of <us-dice-roll>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createDiceRoll } from '@uispace/pro/dice-roll'
 
 @Component({
   selector: 'us-dice-roll',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="dice-roll">

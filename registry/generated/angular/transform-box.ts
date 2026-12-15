@@ -2,12 +2,10 @@
 // Select, move, resize and rotate items on a board, after react-moveable: eight resize handles and a rotate handle, snapping guides to the other items and the board, and a live size and angle badge.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createTransformBox, type BoardItem } from '@uispace/core/transform-box'
 
 @Component({
   selector: 'us-transform-box',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="transform-box" [attr.data-mode]="state().mode || undefined">

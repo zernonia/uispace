@@ -2,11 +2,10 @@
 // Invite teammates: addresses become chips as you type (bad ones turn red and shake), pick a role, send, and the invites slide into the pending list.
 // <us-invite-form>: set `roles`, `domain` as properties, listen for "invite" (the event's detail).
 import { createInviteForm } from '@uispace/core/invite-form'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class InviteFormElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createInviteForm({
     roles: undefined,
     domain: undefined,
@@ -33,7 +32,6 @@ export class InviteFormElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

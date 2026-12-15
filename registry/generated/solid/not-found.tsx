@@ -1,7 +1,6 @@
 // Generated from registry/not-found/not-found.spec.mjs: edit the spec, then run `pnpm generate`.
 // A 404 page with big digits that lean toward the pointer, a search field and a few places to go instead.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createNotFound, type PageLink } from '@uispace/core/blocks/not-found'
 
 export interface NotFoundProps {

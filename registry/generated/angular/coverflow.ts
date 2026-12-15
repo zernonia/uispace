@@ -2,12 +2,10 @@
 // Covers in 3D: drag or flick to browse and it lands on the cover the throw carries it to; click one or use the arrow keys.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createCoverflow, type CoverflowItem } from '@uispace/core/coverflow'
 
 @Component({
   selector: 'us-coverflow',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="coverflow" tabindex="0" role="group" aria-roledescription="carousel">

@@ -2,11 +2,10 @@
 // A shop grid with category chips and a sort; cards lift with a quick-add sliding up and a heart to save, and settle into place when sorted.
 // <us-product-grid>: set `heading`, `subheading`, `items`, `currency` as properties, listen for "add" (the event's detail).
 import { createProductGrid, type ShopItem } from '@uispace/core/blocks/product-grid'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class ProductGridElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createProductGrid({
     heading: undefined as unknown as string,
     subheading: undefined,
@@ -49,7 +48,6 @@ export class ProductGridElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

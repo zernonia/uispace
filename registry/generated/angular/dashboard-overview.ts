@@ -2,7 +2,6 @@
 // A dashboard overview: switch the range and the stat cards, the traffic chart and the top pages all redraw.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createDashboardOverview, type OverviewRange } from '@uispace/core/blocks/dashboard-overview'
 import { PillTabs } from './pill-tabs'
 import { StatCard } from './stat-card'
@@ -11,7 +10,7 @@ import { BarList } from './bar-list'
 
 @Component({
   selector: 'us-dashboard-overview',
-  imports: [NgTemplateOutlet, PillTabs, StatCard, AreaChart, BarList],
+  imports: [PillTabs, StatCard, AreaChart, BarList],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="dashboard-overview" data-block [attr.data-visible]="state().visible ? '' : undefined">

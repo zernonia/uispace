@@ -2,12 +2,10 @@
 // A striped lighthouse on a rock at night, its beam sweeping through sea spray over a rolling sea; the pointer turns the view and a click flashes the lamp.
 // Content: children of <us-lighthouse>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createLighthouse } from '@uispace/pro/lighthouse'
 
 @Component({
   selector: 'us-lighthouse',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="lighthouse">

@@ -2,12 +2,10 @@
 // A value (a command, a key, a link) with a copy button whose icon morphs into a check.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createClipboard } from '@uispace/core/clipboard'
 
 @Component({
   selector: 'us-clipboard',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="clipboard" [attr.data-copied]="state().copied ? '' : undefined">

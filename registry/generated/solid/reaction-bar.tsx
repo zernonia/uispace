@@ -1,7 +1,6 @@
 // Generated from registry/reaction-bar/reaction-bar.spec.mjs: edit the spec, then run `pnpm generate`.
 // Emoji reactions: pills with counts that pop when you add yours, and a picker that springs open to add a new one.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createReactionBar, type Reaction } from '@uispace/core/reaction-bar'
 
 export interface ReactionBarProps {

@@ -2,12 +2,10 @@
 // A footer led by a newsletter sign-up that shakes on a bad address and thanks you on a good one, then link columns and a back-to-top button.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createFooterNewsletter, type FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 
 @Component({
   selector: 'us-footer-newsletter',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <footer data-slot="footer-newsletter" data-block [attr.data-visible]="state().visible ? '' : undefined">

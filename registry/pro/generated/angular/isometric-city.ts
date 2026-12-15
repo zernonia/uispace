@@ -2,12 +2,10 @@
 // A block of towers whose windows light up at dusk, turning slowly; the pointer turns it and a click sends a wave of lights.
 // Content: children of <us-isometric-city>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createIsometricCity } from '@uispace/pro/isometric-city'
 
 @Component({
   selector: 'us-isometric-city',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="isometric-city">

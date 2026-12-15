@@ -1,7 +1,6 @@
 // Generated from registry/uptime-bars/uptime-bars.spec.mjs: edit the spec, then run `pnpm generate`.
 // A status page’s uptime: a bar per day per service that rises in one after another and tells its day and state on hover or focus.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createUptimeBars, type Service } from '@uispace/core/uptime-bars'
 
 export interface UptimeBarsProps {

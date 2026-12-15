@@ -2,11 +2,10 @@
 // "3 minutes ago" that stays true: it updates only when the wording changes, and the new words slide in.
 // <us-relative-time>: set `date`, `locale` as properties, listen for  (the event's detail).
 import { createRelativeTime } from '@uispace/core/relative-time'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text } from '@uispace/web/render'
 
 export class RelativeTimeElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createRelativeTime({
     date: undefined as unknown as string | number | Date,
     locale: undefined,
@@ -32,7 +31,6 @@ export class RelativeTimeElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('time')

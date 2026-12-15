@@ -1,7 +1,6 @@
 // Generated from registry/calendar-planner/calendar-planner.spec.mjs: edit the spec, then run `pnpm generate`.
 // A planner: a week calendar beside the day’s agenda; picking a day shows its events.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createCalendarPlanner, type AgendaEvent } from '@uispace/core/blocks/calendar-planner'
 import { MiniCalendar } from './mini-calendar'
 import { Agenda } from './agenda'

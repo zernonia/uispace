@@ -2,11 +2,10 @@
 // Drag a row by its handle; the others slide aside, and everything springs into its new place. Alt+Arrow moves a row too.
 // <us-sortable-list>: set `items` as properties, listen for "reorder" (the event's detail).
 import { createSortableList, type SortableItem } from '@uispace/core/sortable-list'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class SortableListElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createSortableList({
     items: [] as SortableItem[],
     onReorder: (detail) => this.dispatchEvent(new CustomEvent('reorder', { detail })),
@@ -25,7 +24,6 @@ export class SortableListElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('ul')

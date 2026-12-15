@@ -2,12 +2,10 @@
 // Code with a file name, line numbers, highlighted lines and a copy button; long blocks fold with Show more.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createCodeBlock } from '@uispace/core/code-block'
 
 @Component({
   selector: 'us-code-block',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="code-block" [attr.data-clipped]="state().clipped ? '' : undefined">

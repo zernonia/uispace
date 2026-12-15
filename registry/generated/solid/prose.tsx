@@ -12,7 +12,7 @@ export interface ProseProps {
 export function Prose(props: ProseProps) {
   const controller = createProse({
   })
-  const [state, setState] = createSignal(controller.getState())
+  const [, setState] = createSignal(controller.getState())
   const unsubscribe = controller.subscribe(() => setState(controller.getState()))
   let root!: HTMLElementTagNameMap['div']
 

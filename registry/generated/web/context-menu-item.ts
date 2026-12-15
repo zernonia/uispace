@@ -1,7 +1,7 @@
 // Generated from registry/context-menu/context-menu.spec.mjs: edit the spec, then run `pnpm generate`.
 // One choice. `value` is what `select` reports; `disabled` skips it, `danger` colours it.
 // <us-context-menu-item>: a part of <us-context-menu-root>, which it shares the controller with; children fill the content.
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, slotted } from '@uispace/web/render'
 import type { ContextMenuRootElement } from './context-menu-root'
 
 export class ContextMenuItemElement extends HTMLElement {
@@ -55,7 +55,7 @@ export class ContextMenuItemElement extends HTMLElement {
     n1.style.display = 'contents'
     const n1given = slotted(given, 'default')
     const n1render = n1given.length ? () => n1given : undefined
-    const n1fallback = n1render ? undefined : (() => {
+    if (!n1render) (() => {
 
       n1.append()
       return () => {

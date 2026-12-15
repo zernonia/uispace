@@ -1,7 +1,7 @@
 // Generated from registry/file-upload/file-upload.spec.mjs: edit the spec, then run `pnpm generate`.
 // The area files are dropped on; it lifts while they are dragged over. Its children replace the prompt.
 // <us-file-upload-dropzone>: a part of <us-file-upload-root>, which it shares the controller with; children fill the content.
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, slotted, text } from '@uispace/web/render'
 import type { FileUploadRootElement } from './file-upload-root'
 
 export class FileUploadDropzoneElement extends HTMLElement {

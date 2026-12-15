@@ -2,12 +2,10 @@
 // A product card: choosing a colour slides the picture to it, sizes are chips, the heart pops when saved, and Add to cart turns into a tick.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createProductCard, type ProductColor } from '@uispace/core/product-card'
 
 @Component({
   selector: 'us-product-card',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <article data-slot="product-card" [style.--hue]="state().hue">

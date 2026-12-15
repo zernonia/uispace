@@ -1,7 +1,6 @@
 // Generated from registry/shortcut-list/shortcut-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // A keyboard shortcut sheet in groups, filtered as you type with the matching words marked.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createShortcutList, type ShortcutGroup } from '@uispace/core/shortcut-list'
 
 export interface ShortcutListProps {

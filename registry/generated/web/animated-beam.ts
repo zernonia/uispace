@@ -2,11 +2,10 @@
 // Sources, a hub and targets joined by curved paths that pulses of light run along, for “how it connects” diagrams.
 // <us-animated-beam>: set `from`, `to`, `hub` as properties, listen for  (the event's detail).
 import { createAnimatedBeam, type BeamNode } from '@uispace/core/animated-beam'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class AnimatedBeamElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createAnimatedBeam({
     from: [] as BeamNode[],
     to: [] as BeamNode[],
@@ -40,7 +39,6 @@ export class AnimatedBeamElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

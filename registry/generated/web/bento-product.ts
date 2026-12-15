@@ -2,11 +2,10 @@
 // A bento of product moments: each card carries a fragment of real interface — a number counting up, bars growing, a command palette typing, a list and a feed filling in — as the grid scrolls into view.
 // <us-bento-product>: set `eyebrow`, `title`, `subtitle`, `cards` as properties, listen for  (the event's detail).
 import { createBentoProduct, type BentoCard } from '@uispace/core/blocks/bento-product'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class BentoProductElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createBentoProduct({
     eyebrow: undefined,
     title: undefined as unknown as string,
@@ -48,7 +47,6 @@ export class BentoProductElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

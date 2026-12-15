@@ -2,11 +2,10 @@
 // A mail client in two panes: stars pop, archiving folds a message away, and on a narrow screen the message slides over the list.
 // <us-inbox-split>: set `mails` as properties, listen for "archive", "reply" (the event's detail).
 import { createInboxSplit, type Mail } from '@uispace/core/blocks/inbox-split'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class InboxSplitElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createInboxSplit({
     mails: [] as Mail[],
     onArchive: (detail) => this.dispatchEvent(new CustomEvent('archive', { detail })),
@@ -26,7 +25,6 @@ export class InboxSplitElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

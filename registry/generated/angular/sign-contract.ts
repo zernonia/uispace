@@ -2,7 +2,6 @@
 // Sign a contract: read the terms, sign the pad (Sign waits for a signature) and it is marked signed.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSignContract } from '@uispace/core/blocks/sign-contract'
 import { Status } from './status'
 import { Steps } from './steps'
@@ -10,7 +9,7 @@ import { SignaturePad } from './signature-pad'
 
 @Component({
   selector: 'us-sign-contract',
-  imports: [NgTemplateOutlet, Status, Steps, SignaturePad],
+  imports: [Status, Steps, SignaturePad],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="sign-contract" data-block [attr.data-visible]="state().visible ? '' : undefined">

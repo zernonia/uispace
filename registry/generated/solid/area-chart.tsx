@@ -1,7 +1,6 @@
 // Generated from registry/area-chart/area-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Series as soft areas, stacked or overlapping: they grow from the baseline, morph to new data, hide from the legend, and a crosshair glides between points.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createAreaChart, type ChartSeries, type ChartRow } from '@uispace/core/area-chart'
 
 export interface AreaChartProps {

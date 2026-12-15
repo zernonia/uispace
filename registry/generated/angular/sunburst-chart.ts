@@ -2,12 +2,10 @@
 // A hierarchy as rings that sweep open: pointing at a segment lights its path to the centre and shows its share, and a segment with children opens to fill the circle while the rest morph away.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSunburstChart, type SunburstNode } from '@uispace/core/sunburst-chart'
 
 @Component({
   selector: 'us-sunburst-chart',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="sunburst-chart" [attr.data-focused]="state().focused ? '' : undefined">

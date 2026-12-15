@@ -1,7 +1,6 @@
 // Generated from registry/settings-developer/settings-developer.spec.mjs: edit the spec, then run `pnpm generate`.
 // Developer settings: the API key (rotating it updates the example request), usage on the plan and a first request to copy.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createSettingsDeveloper, type Usage } from '@uispace/core/blocks/settings-developer'
 import { ApiKey } from './api-key'
 import { CodeBlock } from './code-block'

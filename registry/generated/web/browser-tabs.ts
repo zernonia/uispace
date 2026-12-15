@@ -2,11 +2,10 @@
 // A browser’s tab strip: tabs squeeze in and out as they open and close, the active one joins the toolbar below, and the address follows it.
 // <us-browser-tabs>: set `tabs` as properties, listen for "select" (the event's detail).
 import { createBrowserTabs, type BrowserTab } from '@uispace/core/browser-tabs'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class BrowserTabsElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createBrowserTabs({
     tabs: [] as BrowserTab[],
     onSelect: (detail) => this.dispatchEvent(new CustomEvent('select', { detail })),
@@ -25,7 +24,6 @@ export class BrowserTabsElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

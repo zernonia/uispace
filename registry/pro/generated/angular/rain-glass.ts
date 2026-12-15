@@ -2,12 +2,10 @@
 // Raindrops sliding down a misted window over blurred city lights; the pointer wipes the mist away.
 // Content: children of <us-rain-glass>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createRainGlass } from '@uispace/pro/rain-glass'
 
 @Component({
   selector: 'us-rain-glass',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="rain-glass">

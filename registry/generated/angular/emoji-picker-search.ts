@@ -3,12 +3,10 @@
 
 // Goes inside <us-emoji-picker-root>, which it shares the controller with.
 import { Component, inject, input } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { EmojiPickerRoot } from './emoji-picker-root'
 
 @Component({
   selector: 'us-emoji-picker-search',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <input type="search" data-slot="emoji-picker-search" autocomplete="off" [attr.placeholder]="state().placeholder" [attr.aria-label]="state().placeholder" />

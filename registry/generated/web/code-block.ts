@@ -2,11 +2,10 @@
 // Code with a file name, line numbers, highlighted lines and a copy button; long blocks fold with Show more.
 // <us-code-block>: set `code`, `filename`, `highlight` as properties, listen for "copied" (the event's detail).
 import { createCodeBlock } from '@uispace/core/code-block'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class CodeBlockElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createCodeBlock({
     code: undefined as unknown as string,
     filename: undefined,
@@ -41,7 +40,6 @@ export class CodeBlockElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('figure')

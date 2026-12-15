@@ -2,7 +2,6 @@
 // Weather for a few cities: pick one for its weather card and a chart of the hours ahead.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createWeatherBoard, type CityWeather } from '@uispace/core/blocks/weather-board'
 import { PillTabs } from './pill-tabs'
 import { WeatherCard } from './weather-card'
@@ -10,7 +9,7 @@ import { LineChart } from './line-chart'
 
 @Component({
   selector: 'us-weather-board',
-  imports: [NgTemplateOutlet, PillTabs, WeatherCard, LineChart],
+  imports: [PillTabs, WeatherCard, LineChart],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="weather-board" data-block [attr.data-visible]="state().visible ? '' : undefined">

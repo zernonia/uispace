@@ -2,11 +2,10 @@
 // A terminal window that types out commands and prints their output line by line, with a blinking cursor.
 // <us-terminal>: set `lines`, `heading` as properties, listen for  (the event's detail).
 import { createTerminal, type TerminalLine } from '@uispace/core/terminal'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class TerminalElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createTerminal({
     lines: [] as TerminalLine[],
     heading: undefined,
@@ -32,7 +31,6 @@ export class TerminalElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

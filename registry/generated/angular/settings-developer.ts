@@ -2,7 +2,6 @@
 // Developer settings: the API key (rotating it updates the example request), usage on the plan and a first request to copy.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSettingsDeveloper, type Usage } from '@uispace/core/blocks/settings-developer'
 import { ApiKey } from './api-key'
 import { CodeBlock } from './code-block'
@@ -10,7 +9,7 @@ import { UsageMeter } from './usage-meter'
 
 @Component({
   selector: 'us-settings-developer',
-  imports: [NgTemplateOutlet, ApiKey, CodeBlock, UsageMeter],
+  imports: [ApiKey, CodeBlock, UsageMeter],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="settings-developer" data-block [attr.data-visible]="state().visible ? '' : undefined">

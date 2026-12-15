@@ -2,12 +2,10 @@
 // Where points crowd together, as heat on a street map or a globe: far out they melt into density weighted by value; zoom in and the heat gives way to the points themselves, and a click opens a point’s card.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createHeatmapMap, type MapPoint, type LngLat, type MapInstance } from '@uispace/core/heatmap-map'
 
 @Component({
   selector: 'us-heatmap-map',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="heatmap-map" role="group" [attr.aria-label]="state().summary" [attr.data-ready]="state().ready ? '' : undefined" [attr.data-globe]="state().globe ? '' : undefined">

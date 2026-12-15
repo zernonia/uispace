@@ -2,12 +2,10 @@
 // A floating holographic card with foil, scanlines and glitches; it tilts toward the pointer.
 // Content: children of <us-hologram-card>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createHologramCard } from '@uispace/pro/hologram-card'
 
 @Component({
   selector: 'us-hologram-card',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="hologram-card">

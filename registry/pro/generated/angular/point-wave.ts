@@ -2,12 +2,10 @@
 // A sea of glowing points rolling in waves; a swell rises under the pointer and each click drops a spreading ring.
 // Content: children of <us-point-wave>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createPointWave } from '@uispace/pro/point-wave'
 
 @Component({
   selector: 'us-point-wave',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="point-wave">

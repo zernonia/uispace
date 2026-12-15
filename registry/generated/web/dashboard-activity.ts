@@ -2,11 +2,10 @@
 // A live activity feed: while Live is on, new events slide in at the top and the counters tick up; pausing holds it still.
 // <us-dashboard-activity>: set `heading`, `items`, `incoming`, `interval` as properties, listen for  (the event's detail).
 import { createDashboardActivity, type Activity } from '@uispace/core/blocks/dashboard-activity'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class DashboardActivityElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createDashboardActivity({
     heading: undefined,
     items: [] as Activity[],
@@ -48,7 +47,6 @@ export class DashboardActivityElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

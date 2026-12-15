@@ -2,11 +2,10 @@
 // A hierarchy as rings that sweep open: pointing at a segment lights its path to the centre and shows its share, and a segment with children opens to fill the circle while the rest morph away.
 // <us-sunburst-chart>: set `data`, `label`, `format` as properties, listen for  (the event's detail).
 import { createSunburstChart, type SunburstNode } from '@uispace/core/sunburst-chart'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class SunburstChartElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createSunburstChart({
     data: [] as SunburstNode[],
     label: undefined,
@@ -40,7 +39,6 @@ export class SunburstChartElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('figure')

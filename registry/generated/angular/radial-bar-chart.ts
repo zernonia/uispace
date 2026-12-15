@@ -2,12 +2,10 @@
 // Each value an arc on its own ring: the arcs sweep round as the chart appears and ease to new values; pointing at an entry lifts its ring and shows it in the middle.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createRadialBarChart, type RadialDatum } from '@uispace/core/radial-bar-chart'
 
 @Component({
   selector: 'us-radial-bar-chart',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="radial-bar-chart">

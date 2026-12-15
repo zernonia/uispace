@@ -2,14 +2,13 @@
 // A social post: author, text and image, reactions, a link to copy, Follow, and the comments under it.
 // <us-social-post>: set `heading`, `subheading`, `author`, `avatar`, `byline`, `time`, `text`, `image`, `reactions`, `comments`, `link` as properties, listen for "follow" (the event's detail).
 import { createSocialPost, type Reaction, type ThreadComment } from '@uispace/core/blocks/social-post'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineReactionBar } from './reaction-bar'
 import { defineClipboard } from './clipboard'
 import { defineCommentThread } from './comment-thread'
 
 export class SocialPostElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createSocialPost({
     heading: undefined,
     subheading: undefined,
@@ -110,7 +109,6 @@ export class SocialPostElement extends HTMLElement {
     defineCommentThread()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

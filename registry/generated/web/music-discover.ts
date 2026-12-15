@@ -2,13 +2,12 @@
 // Discover music: swipe albums right to keep them, left to skip; kept ones pile up in a list you can pin.
 // <us-music-discover>: set `heading`, `subheading`, `albums` as properties, listen for "keep" (the event's detail).
 import { createMusicDiscover, type SwipeDeckItem } from '@uispace/core/blocks/music-discover'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineSwipeDeck } from './swipe-deck'
 import { definePinList } from './pin-list'
 
 export class MusicDiscoverElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createMusicDiscover({
     heading: undefined,
     subheading: undefined,
@@ -44,7 +43,6 @@ export class MusicDiscoverElement extends HTMLElement {
     definePinList()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

@@ -2,13 +2,12 @@
 // Product reviews: the rating summary (pick a row of stars to filter) beside the reviews.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createProductReviews, type ReviewItem } from '@uispace/core/blocks/product-reviews'
 import { RatingSummary } from './rating-summary'
 
 @Component({
   selector: 'us-product-reviews',
-  imports: [NgTemplateOutlet, RatingSummary],
+  imports: [RatingSummary],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="product-reviews" data-block [attr.data-visible]="state().visible ? '' : undefined">

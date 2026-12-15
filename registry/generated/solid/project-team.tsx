@@ -1,7 +1,6 @@
 // Generated from registry/project-team/project-team.spec.mjs: edit the spec, then run `pnpm generate`.
 // A project and its people: hover the work for a preview and the faces for who they are.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createProjectTeam, type PreviewItem, type TooltipPerson } from '@uispace/core/blocks/project-team'
 import { HoverPreview } from './hover-preview'
 import { AnimatedTooltip } from './animated-tooltip'

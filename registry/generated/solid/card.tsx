@@ -16,7 +16,7 @@ export interface CardProps {
 export function Card(props: CardProps) {
   const controller = createCard({
   })
-  const [state, setState] = createSignal(controller.getState())
+  const [, setState] = createSignal(controller.getState())
   const unsubscribe = controller.subscribe(() => setState(controller.getState()))
   let root!: HTMLElementTagNameMap['div']
 

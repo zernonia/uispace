@@ -2,12 +2,10 @@
 // Numbered steps; the line fills toward the current one and finished steps pop a check.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSteps, type Step } from '@uispace/core/steps'
 
 @Component({
   selector: 'us-steps',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <ol data-slot="steps">

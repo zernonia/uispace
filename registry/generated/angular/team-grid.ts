@@ -2,12 +2,10 @@
 // The people behind the product, as cards that turn over on hover or focus to show a line about each person.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createTeamGrid, type Member } from '@uispace/core/blocks/team-grid'
 
 @Component({
   selector: 'us-team-grid',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="team-grid" data-block>

@@ -2,11 +2,10 @@
 // Slices open like a fan as the chart appears and re-divide smoothly on new data; pointing at a slice or its entry pulls it out and shows its share.
 // <us-pie-chart>: set `data`, `format` as properties, listen for  (the event's detail).
 import { createPieChart, type PieDatum } from '@uispace/core/pie-chart'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class PieChartElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createPieChart({
     data: [] as PieDatum[],
     format: undefined,
@@ -32,7 +31,6 @@ export class PieChartElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('figure')

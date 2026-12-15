@@ -2,12 +2,10 @@
 // A live activity feed: while Live is on, new events slide in at the top and the counters tick up; pausing holds it still.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createDashboardActivity, type Activity } from '@uispace/core/blocks/dashboard-activity'
 
 @Component({
   selector: 'us-dashboard-activity',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="dashboard-activity" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.data-live]="state().live ? '' : undefined">

@@ -2,12 +2,10 @@
 // Soap bubbles rising and swaying, their films swirling with colour; click one to pop it.
 // Content: children of <us-bubbles>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createBubbles } from '@uispace/scenes/bubbles'
 
 @Component({
   selector: 'us-bubbles',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="bubbles">

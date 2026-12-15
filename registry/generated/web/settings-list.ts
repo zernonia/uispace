@@ -2,11 +2,10 @@
 // A settings list of switches and choices in groups, each change confirmed with a small “Saved” that fades in beside it.
 // <us-settings-list>: set `groups` as properties, listen for "change" (the event's detail).
 import { createSettingsList, type SettingsGroup } from '@uispace/core/settings-list'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class SettingsListElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createSettingsList({
     groups: [] as SettingsGroup[],
     onChange: (detail) => this.dispatchEvent(new CustomEvent('change', { detail })),
@@ -25,7 +24,6 @@ export class SettingsListElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

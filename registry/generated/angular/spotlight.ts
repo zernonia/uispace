@@ -2,12 +2,10 @@
 // A grid of cards a soft light follows across, lighting borders and surfaces as it passes.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSpotlight, type SpotlightItem } from '@uispace/core/spotlight'
 
 @Component({
   selector: 'us-spotlight',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="spotlight">

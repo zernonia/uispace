@@ -2,12 +2,10 @@
 // A grid of feature cards with icons; a soft light follows the pointer across them, lighting each border as it passes.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createFeaturesGrid, type Feature } from '@uispace/core/blocks/features-grid'
 
 @Component({
   selector: 'us-features-grid',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="features-grid" data-block [attr.data-visible]="state().visible ? '' : undefined">

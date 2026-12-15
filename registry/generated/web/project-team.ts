@@ -2,13 +2,12 @@
 // A project and its people: hover the work for a preview and the faces for who they are.
 // <us-project-team>: set `heading`, `subheading`, `projects`, `people`, `note` as properties, listen for  (the event's detail).
 import { createProjectTeam, type PreviewItem, type TooltipPerson } from '@uispace/core/blocks/project-team'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineHoverPreview } from './hover-preview'
 import { defineAnimatedTooltip } from './animated-tooltip'
 
 export class ProjectTeamElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createProjectTeam({
     heading: undefined,
     subheading: undefined,
@@ -59,7 +58,6 @@ export class ProjectTeamElement extends HTMLElement {
     defineAnimatedTooltip()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

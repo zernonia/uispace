@@ -2,11 +2,10 @@
 // A footer with the brand and a line about it, columns of links, and a bottom row with the legal line and social links.
 // <us-footer-columns>: set `brand`, `tagline`, `columns`, `legal` as properties, listen for  (the event's detail).
 import { createFooterColumns, type FooterColumn } from '@uispace/core/blocks/footer-columns'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class FooterColumnsElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createFooterColumns({
     brand: undefined as unknown as string,
     tagline: undefined,
@@ -48,7 +47,6 @@ export class FooterColumnsElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('footer')

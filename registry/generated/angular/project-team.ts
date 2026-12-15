@@ -2,14 +2,13 @@
 // A project and its people: hover the work for a preview and the faces for who they are.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createProjectTeam, type PreviewItem, type TooltipPerson } from '@uispace/core/blocks/project-team'
 import { HoverPreview } from './hover-preview'
 import { AnimatedTooltip } from './animated-tooltip'
 
 @Component({
   selector: 'us-project-team',
-  imports: [NgTemplateOutlet, HoverPreview, AnimatedTooltip],
+  imports: [HoverPreview, AnimatedTooltip],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="project-team" data-block [attr.data-visible]="state().visible ? '' : undefined">

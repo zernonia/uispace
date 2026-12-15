@@ -2,7 +2,6 @@
 // A year of activity: a heatmap, the total counting up, streaks, the best day and a breakdown by language.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createDashboardContributions, type HeatDatum, type BarListItem } from '@uispace/core/blocks/dashboard-contributions'
 import { NumberTicker } from './number-ticker'
 import { HeatmapChart } from './heatmap-chart'
@@ -10,7 +9,7 @@ import { BarList } from './bar-list'
 
 @Component({
   selector: 'us-dashboard-contributions',
-  imports: [NgTemplateOutlet, NumberTicker, HeatmapChart, BarList],
+  imports: [NumberTicker, HeatmapChart, BarList],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="dashboard-contributions" data-block [attr.data-visible]="state().visible ? '' : undefined">

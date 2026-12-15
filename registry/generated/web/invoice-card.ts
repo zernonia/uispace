@@ -2,7 +2,7 @@
 // An invoice: the lines and totals, a link and QR code to pay, and Mark paid.
 // <us-invoice-card>: set `heading`, `subheading`, `number`, `client`, `due`, `lines`, `tax`, `currency`, `link` as properties, listen for "paid" (the event's detail).
 import { createInvoiceCard, type InvoiceLine } from '@uispace/core/blocks/invoice-card'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import { defineStatus } from './status'
 import { defineDataTable } from './data-table'
 import { defineQrCode } from './qr-code'
@@ -10,7 +10,6 @@ import { defineClipboard } from './clipboard'
 
 export class InvoiceCardElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createInvoiceCard({
     heading: undefined,
     subheading: undefined,
@@ -96,7 +95,6 @@ export class InvoiceCardElement extends HTMLElement {
     defineClipboard()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

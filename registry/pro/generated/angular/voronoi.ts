@@ -2,12 +2,10 @@
 // Living cells with glowing seams; the cell under the pointer lights up, holding makes them shiver.
 // Content: children of <us-voronoi>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createVoronoi } from '@uispace/pro/voronoi'
 
 @Component({
   selector: 'us-voronoi',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="voronoi">

@@ -1,6 +1,5 @@
 // Generated from registry/sidebar/sidebar.spec.mjs: edit the spec, then run `pnpm generate`.
 // Collapses the sidebar to icons, and back.
-import type { JSX } from '@solidjs/web'
 import { useSidebarContext } from './sidebar-context'
 
 export interface SidebarTriggerProps {

@@ -2,11 +2,10 @@
 // A value (a command, a key, a link) with a copy button whose icon morphs into a check.
 // <us-clipboard>: set `value` as properties, listen for "copied" (the event's detail).
 import { createClipboard } from '@uispace/core/clipboard'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text } from '@uispace/web/render'
 
 export class ClipboardElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createClipboard({
     value: undefined as unknown as string,
     onCopy: (detail) => this.dispatchEvent(new CustomEvent('copied', { detail })),
@@ -25,7 +24,6 @@ export class ClipboardElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

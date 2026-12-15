@@ -16,7 +16,7 @@ export function ArcadeButton(props: ArcadeButtonProps) {
     colors: props.colors,
     speed: props.speed,
   })
-  const [state, setState] = createSignal(controller.getState())
+  const [, setState] = createSignal(controller.getState())
   const unsubscribe = controller.subscribe(() => setState(controller.getState()))
   let root!: HTMLElementTagNameMap['div']
 

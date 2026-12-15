@@ -2,13 +2,12 @@
 // A compact card with one headline number and its change, over a small dot map of where it comes from.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createAnalyticsCard, type MapPoint, type GeoInput } from '@uispace/core/blocks/analytics-card'
 import { DotMap } from './dot-map'
 
 @Component({
   selector: 'us-analytics-card',
-  imports: [NgTemplateOutlet, DotMap],
+  imports: [DotMap],
   host: { style: 'display: contents' },
   template: `
     <article data-slot="analytics-card">

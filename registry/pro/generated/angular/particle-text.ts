@@ -2,12 +2,10 @@
 // A word drawn in WebGL particles that spring into place, scatter from the pointer, and fly into the next word when the text changes.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createParticleText } from '@uispace/pro/particle-text'
 
 @Component({
   selector: 'us-particle-text',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="particle-text" role="img" [attr.aria-label]="state().text">

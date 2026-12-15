@@ -2,12 +2,10 @@
 // A faceted sphere that cracks into turning shards on a click and pulls itself back together; shards lift toward the pointer.
 // Content: children of <us-shatter-sphere>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createShatterSphere } from '@uispace/pro/shatter-sphere'
 
 @Component({
   selector: 'us-shatter-sphere',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="shatter-sphere">

@@ -2,11 +2,10 @@
 // Testimonials in two rows drifting in opposite directions; hovering a row eases it to a stop so a quote can be read.
 // <us-testimonials-marquee>: set `title`, `items` as properties, listen for  (the event's detail).
 import { createTestimonialsMarquee, type Testimonial } from '@uispace/core/blocks/testimonials-marquee'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class TestimonialsMarqueeElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createTestimonialsMarquee({
     title: undefined as unknown as string,
     items: [] as Testimonial[],
@@ -32,7 +31,6 @@ export class TestimonialsMarqueeElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

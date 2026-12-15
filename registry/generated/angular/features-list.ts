@@ -2,12 +2,10 @@
 // A heading beside a numbered list of features; the row under the pointer or focus opens to its detail while the rest close.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createFeaturesList, type ListFeature } from '@uispace/core/blocks/features-list'
 
 @Component({
   selector: 'us-features-list',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="features-list" data-block [attr.data-visible]="state().visible ? '' : undefined">

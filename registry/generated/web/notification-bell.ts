@@ -2,11 +2,10 @@
 // A notification bell that swings and bumps its badge when something new arrives; it opens to the latest, and the count clears once they are seen.
 // <us-notification-bell>: set `items` as properties, listen for "open" (the event's detail).
 import { createNotificationBell, type Notice } from '@uispace/core/notification-bell'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class NotificationBellElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createNotificationBell({
     items: [] as Notice[],
     onOpen: (detail) => this.dispatchEvent(new CustomEvent('open', { detail })),
@@ -25,7 +24,6 @@ export class NotificationBellElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

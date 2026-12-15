@@ -2,12 +2,10 @@
 // The tour as parts: holds the steps (`steps`, each with a `target` selector inside it) and reports `finish`. Its children are your interface, with a Start and a Popup among them.
 // Content: children of <us-tour-root>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createTour, type TourStep } from '@uispace/core/tour'
 
 @Component({
   selector: 'us-tour-root',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="tour" [attr.data-open]="state().open ? '' : undefined">

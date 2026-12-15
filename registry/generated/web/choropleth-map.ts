@@ -2,11 +2,10 @@
 // Regions filled by value in stepped shades of one colour, with a legend of the steps: the region under the pointer shows its value, a click zooms in on it, and the arrows walk the map west to east.
 // <us-choropleth-map>: set `geo`, `data`, `object`, `projection`, `steps`, `label`, `format`, `tint` as properties, listen for  (the event's detail).
 import { createChoroplethMap, type MapValue, type GeoInput, type MapProjection } from '@uispace/core/choropleth-map'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class ChoroplethMapElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createChoroplethMap({
     geo: undefined as unknown as GeoInput,
     data: undefined,
@@ -80,7 +79,6 @@ export class ChoroplethMapElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('figure')

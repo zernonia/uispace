@@ -2,12 +2,10 @@
 // A heading on one side and questions on the other; one answer opens at a time, its height easing open.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createFaqSplit, type Faq } from '@uispace/core/blocks/faq-split'
 
 @Component({
   selector: 'us-faq-split',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="faq-split" data-block>

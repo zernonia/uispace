@@ -2,7 +2,7 @@
 // Two layers, before and after: drag anywhere (or use the arrow keys) to wipe between them.
 // <us-compare-slider>: set `position` as properties, listen for "change" (the event's detail); children fill slot="before", slot="after".
 import { createCompareSlider } from '@uispace/core/compare-slider'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, slotted } from '@uispace/web/render'
 
 export class CompareSliderElement extends HTMLElement {
 
@@ -42,7 +42,7 @@ export class CompareSliderElement extends HTMLElement {
     n2.style.display = 'contents'
     const n2given = slotted(given, 'after')
     const n2render = n2given.length ? () => n2given : undefined
-    const n2fallback = n2render ? undefined : (() => {
+    if (!n2render) (() => {
 
       n2.append()
       return () => {
@@ -57,7 +57,7 @@ export class CompareSliderElement extends HTMLElement {
     n4.style.display = 'contents'
     const n4given = slotted(given, 'before')
     const n4render = n4given.length ? () => n4given : undefined
-    const n4fallback = n4render ? undefined : (() => {
+    if (!n4render) (() => {
 
       n4.append()
       return () => {

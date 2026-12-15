@@ -2,12 +2,10 @@
 // Readable typography for rich text you don't control: headings, lists, quotes, code and tables.
 // Content: children of <us-prose>
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createProse } from '@uispace/core/prose'
 
 @Component({
   selector: 'us-prose',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="prose">

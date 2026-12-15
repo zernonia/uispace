@@ -2,11 +2,10 @@
 // Sign in with email and password (with a show / hide toggle) or another provider; it shakes when the details are wrong.
 // <us-login-card>: set `heading`, `subtitle`, `providers`, `error`, `loading` as properties, listen for "login", "provider", "link" (the event's detail).
 import { createLoginCard } from '@uispace/core/blocks/login-card'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class LoginCardElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createLoginCard({
     heading: undefined,
     subtitle: undefined,
@@ -59,7 +58,6 @@ export class LoginCardElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('form')

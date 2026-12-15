@@ -1,7 +1,6 @@
 // Generated from registry/social-post/social-post.spec.mjs: edit the spec, then run `pnpm generate`.
 // A social post: author, text and image, reactions, a link to copy, Follow, and the comments under it.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createSocialPost, type Reaction, type ThreadComment } from '@uispace/core/blocks/social-post'
 import { ReactionBar } from './reaction-bar'
 import { Clipboard } from './clipboard'

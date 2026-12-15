@@ -2,13 +2,12 @@
 // Find a store: search the list, pick one in the list or on the map and both follow, and see which are open now.
 // <us-store-locator>: set `heading`, `subheading`, `stores`, `query`, `selected` as properties, listen for "select" (the event's detail).
 import { createStoreLocator, type StoreLocation } from '@uispace/core/blocks/store-locator'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import { defineInputGroup } from './input-group'
 import { defineTileMap } from './tile-map'
 
 export class StoreLocatorElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createStoreLocator({
     heading: undefined,
     subheading: undefined,
@@ -60,7 +59,6 @@ export class StoreLocatorElement extends HTMLElement {
     defineTileMap()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

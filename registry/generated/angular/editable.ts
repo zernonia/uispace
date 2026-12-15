@@ -2,12 +2,10 @@
 // Text that becomes a field when clicked: Enter or leaving saves, Escape cancels.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createEditable } from '@uispace/core/editable'
 
 @Component({
   selector: 'us-editable',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="editable" [attr.data-editing]="state().editing ? '' : undefined">

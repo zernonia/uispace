@@ -2,14 +2,13 @@
 // A code review: the diff, the commits in the change, and Approve or Request changes.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createDevReview, type Commit } from '@uispace/core/blocks/dev-review'
 import { DiffViewer } from './diff-viewer'
 import { CommitList } from './commit-list'
 
 @Component({
   selector: 'us-dev-review',
-  imports: [NgTemplateOutlet, DiffViewer, CommitList],
+  imports: [DiffViewer, CommitList],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="dev-review" data-block [attr.data-visible]="state().visible ? '' : undefined">

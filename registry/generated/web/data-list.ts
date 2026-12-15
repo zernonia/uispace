@@ -2,11 +2,10 @@
 // Label and value pairs for details panels, with a copy button on values marked copyable.
 // <us-data-list>: set `items`, `orientation` as properties, listen for  (the event's detail).
 import { createDataList, type DataEntry } from '@uispace/core/data-list'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class DataListElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createDataList({
     items: [] as DataEntry[],
     orientation: undefined,
@@ -32,7 +31,6 @@ export class DataListElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('dl')

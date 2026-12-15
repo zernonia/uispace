@@ -3,12 +3,10 @@
 // Content: children of <us-tour-popup>
 // Goes inside <us-tour-root>, which it shares the controller with.
 import { Component, inject } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { TourRoot } from './tour-root'
 
 @Component({
   selector: 'us-tour-popup',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     @if (state().open) {

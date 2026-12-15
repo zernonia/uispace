@@ -2,11 +2,10 @@
 // A public status page: the overall state, each component with uptime bars that rise in, and incidents whose earlier updates unfold as a timeline.
 // <us-status-page>: set `brand`, `components`, `incidents` as properties, listen for "subscribe" (the event's detail).
 import { createStatusPage, type StatusComponent, type Incident } from '@uispace/core/blocks/status-page'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class StatusPageElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createStatusPage({
     brand: undefined as unknown as string,
     components: [] as StatusComponent[],
@@ -41,7 +40,6 @@ export class StatusPageElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

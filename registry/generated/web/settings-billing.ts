@@ -2,11 +2,10 @@
 // Billing settings: the current plan with a switcher whose highlight slides across the plans, the card on file, and invoices to download.
 // <us-settings-billing>: set `plans`, `plan`, `card`, `invoices`, `renews`, `currency` as properties, listen for "changeplan", "download" (the event's detail).
 import { createSettingsBilling, type BillingPlan, type Invoice } from '@uispace/core/blocks/settings-billing'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class SettingsBillingElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createSettingsBilling({
     plans: [] as BillingPlan[],
     plan: undefined as unknown as string,
@@ -66,7 +65,6 @@ export class SettingsBillingElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

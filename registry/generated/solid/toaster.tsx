@@ -1,7 +1,6 @@
 // Generated from registry/toaster/toaster.spec.mjs: edit the spec, then run `pnpm generate`.
 // Stacked toasts: older ones tuck behind the newest, hovering fans them out and pauses their timers, and each swipes away sideways. Call toast({ title }) from anywhere.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createToaster, type ToastStore } from '@uispace/core/toaster'
 
 export interface ToasterProps {

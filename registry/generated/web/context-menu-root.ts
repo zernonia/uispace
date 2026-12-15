@@ -2,7 +2,7 @@
 // The context menu as parts: holds the menu, and reports the item picked (`select`). Put a Target and a Content inside.
 // <us-context-menu-root>: set `items` as properties, listen for "select" (the event's detail); children fill the content.
 import { createContextMenu, type MenuEntry } from '@uispace/core/context-menu'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { slotted } from '@uispace/web/render'
 
 export class ContextMenuRootElement extends HTMLElement {
 
@@ -29,7 +29,6 @@ export class ContextMenuRootElement extends HTMLElement {
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
-    let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "context-menu")
@@ -38,7 +37,7 @@ export class ContextMenuRootElement extends HTMLElement {
     n1.style.display = 'contents'
     const n1given = slotted(given, 'default')
     const n1render = n1given.length ? () => n1given : undefined
-    const n1fallback = n1render ? undefined : (() => {
+    if (!n1render) (() => {
 
       n1.append()
       return () => {
@@ -47,7 +46,6 @@ export class ContextMenuRootElement extends HTMLElement {
     if (n1render) n1.append(...[n1render()].flat())
     n0.append(n1)
     const update = () => {
-      state = controller.getState()
     }
     update()
     this.replaceChildren(n0)

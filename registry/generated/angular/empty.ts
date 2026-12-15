@@ -5,12 +5,10 @@
 // Content: children of <us-empty>
 // Slot "actions": an element with slot="actions"
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createEmpty } from '@uispace/core/empty'
 
 @Component({
   selector: 'us-empty',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="empty">

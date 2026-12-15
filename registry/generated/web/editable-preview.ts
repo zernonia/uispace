@@ -1,7 +1,7 @@
 // Generated from registry/editable/editable.spec.mjs: edit the spec, then run `pnpm generate`.
 // The text, shown until it is edited; a click edits it. Its children replace the text.
 // <us-editable-preview>: a part of <us-editable-root>, which it shares the controller with; children fill the content.
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, slotted, text, toggle } from '@uispace/web/render'
 import type { EditableRootElement } from './editable-root'
 
 export class EditablePreviewElement extends HTMLElement {

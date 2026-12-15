@@ -2,11 +2,10 @@
 // A countdown with a draining ring, start, pause and reset, and a pulse when time is up.
 // <us-timer>: set `duration` as properties, listen for "complete" (the event's detail).
 import { createTimer } from '@uispace/core/timer'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text } from '@uispace/web/render'
 
 export class TimerElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createTimer({
     duration: undefined as unknown as number,
     onComplete: (detail) => this.dispatchEvent(new CustomEvent('complete', { detail })),
@@ -25,7 +24,6 @@ export class TimerElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

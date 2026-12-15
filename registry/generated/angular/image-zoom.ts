@@ -2,12 +2,10 @@
 // Hover an image and a lens magnifies what is under the pointer; scroll to change the zoom. Hold on touch.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createImageZoom } from '@uispace/core/image-zoom'
 
 @Component({
   selector: 'us-image-zoom',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="image-zoom" [attr.data-active]="state().active ? '' : undefined">

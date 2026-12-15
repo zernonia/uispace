@@ -2,12 +2,10 @@
 // A sphere pulsing to an unheard beat, its surface rippling in rings; it leans toward the pointer and kicks on a click.
 // Content: children of <us-sound-sphere>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSoundSphere } from '@uispace/pro/sound-sphere'
 
 @Component({
   selector: 'us-sound-sphere',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="sound-sphere">

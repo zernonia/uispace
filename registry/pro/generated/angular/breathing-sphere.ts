@@ -2,12 +2,10 @@
 // A sphere of dots that slowly breathes; dots rise toward the pointer, holding makes it hold its breath.
 // Content: children of <us-breathing-sphere>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createBreathingSphere } from '@uispace/pro/breathing-sphere'
 
 @Component({
   selector: 'us-breathing-sphere',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="breathing-sphere">

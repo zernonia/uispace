@@ -2,11 +2,10 @@
 // The land as a grid of dots with places glowing on it, each sized by its value and breathing: pointing at one shows its value, the busiest are listed beside the map, and a place that grows flashes.
 // <us-dot-map>: set `geo`, `points`, `object`, `projection`, `spacing`, `top`, `label`, `format` as properties, listen for  (the event's detail).
 import { createDotMap, type MapPoint, type GeoInput, type MapProjection } from '@uispace/core/dot-map'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class DotMapElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createDotMap({
     geo: undefined as unknown as GeoInput,
     points: undefined,
@@ -80,7 +79,6 @@ export class DotMapElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('figure')

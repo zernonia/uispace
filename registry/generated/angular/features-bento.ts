@@ -2,12 +2,10 @@
 // A bento grid of feature tiles in different sizes that rise in one after another as the section comes into view.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createFeaturesBento, type BentoTile } from '@uispace/core/blocks/features-bento'
 
 @Component({
   selector: 'us-features-bento',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="features-bento" data-block [attr.data-visible]="state().visible ? '' : undefined">

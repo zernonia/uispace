@@ -2,11 +2,10 @@
 // A footer led by a newsletter sign-up that shakes on a bad address and thanks you on a good one, then link columns and a back-to-top button.
 // <us-footer-newsletter>: set `brand`, `tagline`, `columns`, `note` as properties, listen for "subscribe", "navigate" (the event's detail).
 import { createFooterNewsletter, type FooterColumn } from '@uispace/core/blocks/footer-newsletter'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class FooterNewsletterElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createFooterNewsletter({
     brand: undefined as unknown as string,
     tagline: undefined,
@@ -50,7 +49,6 @@ export class FooterNewsletterElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('footer')

@@ -1,7 +1,6 @@
 // Generated from registry/spinner/spinner.spec.mjs: edit the spec, then run `pnpm generate`.
 // A loading indicator, announced to screen readers by its label.
 import { createEffect, createSignal, onSettled } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createSpinner } from '@uispace/core/spinner'
 
 export interface SpinnerProps {

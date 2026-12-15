@@ -2,11 +2,10 @@
 // A colour palette whose swatches widen under the pointer to show their name and value, copied with a click.
 // <us-color-palette>: set `colors`, `heading` as properties, listen for "copy" (the event's detail).
 import { createColorPalette, type Swatch } from '@uispace/core/color-palette'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class ColorPaletteElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createColorPalette({
     colors: [] as Swatch[],
     heading: undefined,
@@ -33,7 +32,6 @@ export class ColorPaletteElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

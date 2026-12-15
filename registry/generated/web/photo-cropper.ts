@@ -2,11 +2,10 @@
 // Crop an image after react-easy-crop: drag the image under a fixed frame, zoom with the wheel, a pinch or the slider, turn it in quarter turns, pick an aspect, and get the crop in pixels.
 // <us-photo-cropper>: set `image`, `alt`, `aspect`, `aspects`, `shape`, `maxZoom` as properties, listen for "cropchange" (the event's detail).
 import { createPhotoCropper, type CropAspect } from '@uispace/core/photo-cropper'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class PhotoCropperElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createPhotoCropper({
     image: undefined as unknown as string,
     alt: undefined,
@@ -65,7 +64,6 @@ export class PhotoCropperElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('figure')

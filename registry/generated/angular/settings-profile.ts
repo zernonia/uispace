@@ -2,12 +2,10 @@
 // A profile form: any edit brings up a bar from the bottom with Reset and Save, saving flashes a tick, and the avatar’s colour comes from swatches.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSettingsProfile, type Profile } from '@uispace/core/blocks/settings-profile'
 
 @Component({
   selector: 'us-settings-profile',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="settings-profile" data-block [attr.data-visible]="state().visible ? '' : undefined">

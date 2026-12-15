@@ -2,11 +2,10 @@
 // Features told as you scroll: steps pass on one side while a sticky panel on the other cross-fades to the one in the middle of the screen.
 // <us-features-scroll>: set `heading`, `subheading`, `items` as properties, listen for  (the event's detail).
 import { createFeaturesScroll, type ScrollFeature } from '@uispace/core/blocks/features-scroll'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class FeaturesScrollElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createFeaturesScroll({
     heading: undefined as unknown as string,
     subheading: undefined,
@@ -40,7 +39,6 @@ export class FeaturesScrollElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

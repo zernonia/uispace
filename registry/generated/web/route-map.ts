@@ -2,11 +2,10 @@
 // A trip on a street map with its alternatives: choose a route on the map or in the list, then play to send a vehicle along it while the part behind it fades and the time and distance left count down.
 // <us-route-map>: set `routes`, `stops`, `selected`, `mapStyle`, `playback` as properties, listen for "select", "arrive", "viewportchange", "mapload" (the event's detail).
 import { createRouteMap, type MapRoute, type MapMarker } from '@uispace/core/route-map'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class RouteMapElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createRouteMap({
     routes: [] as MapRoute[],
     stops: undefined,
@@ -60,7 +59,6 @@ export class RouteMapElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

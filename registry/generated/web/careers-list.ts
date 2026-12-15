@@ -2,11 +2,10 @@
 // Open roles with team chips and a search that filter as you type, a count that follows, and rows whose arrow slides on hover.
 // <us-careers-list>: set `heading`, `subheading`, `jobs` as properties, listen for "apply" (the event's detail).
 import { createCareersList, type Job } from '@uispace/core/blocks/careers-list'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class CareersListElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createCareersList({
     heading: undefined as unknown as string,
     subheading: undefined,
@@ -41,7 +40,6 @@ export class CareersListElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

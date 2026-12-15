@@ -2,14 +2,13 @@
 // An activity feed: it loads, then shows who did what with reactions; Load more fetches the next page.
 // <us-activity-feed>: set `heading`, `subheading`, `items`, `pageSize`, `delay` as properties, listen for "more" (the event's detail).
 import { createActivityFeed, type FeedItem } from '@uispace/core/blocks/activity-feed'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import { defineRelativeTime } from './relative-time'
 import { defineReactionBar } from './reaction-bar'
 import { defineLoader } from './loader'
 
 export class ActivityFeedElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createActivityFeed({
     heading: undefined,
     subheading: undefined,
@@ -62,7 +61,6 @@ export class ActivityFeedElement extends HTMLElement {
     defineLoader()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

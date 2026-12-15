@@ -2,12 +2,10 @@
 // Days as a grid of weeks shaded by value, like a contribution graph: columns ripple in, and the day under the pointer or the arrow keys shows its date and value.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createHeatmapChart, type HeatDatum } from '@uispace/core/heatmap-chart'
 
 @Component({
   selector: 'us-heatmap-chart',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="heatmap-chart" [attr.data-shown]="state().shown ? '' : undefined" [style.--weeks]="state().weeks">

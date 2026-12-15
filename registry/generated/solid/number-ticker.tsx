@@ -1,7 +1,6 @@
 // Generated from registry/number-ticker/number-ticker.spec.mjs: edit the spec, then run `pnpm generate`.
 // A number whose digits roll to their new value on a spring, place by place.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createNumberTicker } from '@uispace/core/number-ticker'
 
 export interface NumberTickerProps {

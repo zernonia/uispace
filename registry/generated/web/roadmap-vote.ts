@@ -2,13 +2,12 @@
 // A roadmap you rank: drag features into your order, see where each stands, and save your vote.
 // <us-roadmap-vote>: set `heading`, `subheading`, `items`, `stages`, `stage` as properties, listen for "reorder" (the event's detail).
 import { createRoadmapVote, type SortableItem, type Step } from '@uispace/core/blocks/roadmap-vote'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineSortableList } from './sortable-list'
 import { defineSteps } from './steps'
 
 export class RoadmapVoteElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createRoadmapVote({
     heading: undefined,
     subheading: undefined,
@@ -60,7 +59,6 @@ export class RoadmapVoteElement extends HTMLElement {
     defineSteps()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

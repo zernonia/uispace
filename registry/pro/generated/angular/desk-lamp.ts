@@ -2,12 +2,10 @@
 // An articulated desk lamp that turns its head to watch the pointer, casting a warm pool of light on the desk; a click switches it off and on.
 // Content: children of <us-desk-lamp>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createDeskLamp } from '@uispace/pro/desk-lamp'
 
 @Component({
   selector: 'us-desk-lamp',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="desk-lamp">

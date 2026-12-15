@@ -2,11 +2,10 @@
 // Series as soft areas, stacked or overlapping: they grow from the baseline, morph to new data, hide from the legend, and a crosshair glides between points.
 // <us-area-chart>: set `series`, `data`, `stacked`, `curve`, `format` as properties, listen for  (the event's detail).
 import { createAreaChart, type ChartSeries, type ChartRow } from '@uispace/core/area-chart'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class AreaChartElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createAreaChart({
     series: [] as ChartSeries[],
     data: [] as ChartRow[],
@@ -56,7 +55,6 @@ export class AreaChartElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('figure')

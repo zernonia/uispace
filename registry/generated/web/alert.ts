@@ -2,7 +2,7 @@
 // A callout with an optional icon, a title and a description, in five tones.
 // <us-alert>: set `variant` as properties, listen for  (the event's detail); children fill slot="icon", slot="title", the content.
 import { createAlert, type AlertVariant } from '@uispace/core/alert'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, slotted } from '@uispace/web/render'
 
 export class AlertElement extends HTMLElement {
 
@@ -38,7 +38,7 @@ export class AlertElement extends HTMLElement {
     n2.style.display = 'contents'
     const n2given = slotted(given, 'icon')
     const n2render = n2given.length ? () => n2given : undefined
-    const n2fallback = n2render ? undefined : (() => {
+    if (!n2render) (() => {
 
       n2.append()
       return () => {
@@ -53,7 +53,7 @@ export class AlertElement extends HTMLElement {
     n4.style.display = 'contents'
     const n4given = slotted(given, 'title')
     const n4render = n4given.length ? () => n4given : undefined
-    const n4fallback = n4render ? undefined : (() => {
+    if (!n4render) (() => {
 
       n4.append()
       return () => {
@@ -68,7 +68,7 @@ export class AlertElement extends HTMLElement {
     n6.style.display = 'contents'
     const n6given = slotted(given, 'default')
     const n6render = n6given.length ? () => n6given : undefined
-    const n6fallback = n6render ? undefined : (() => {
+    if (!n6render) (() => {
 
       n6.append()
       return () => {

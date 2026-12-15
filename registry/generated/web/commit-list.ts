@@ -2,11 +2,10 @@
 // Commits grouped by day on a branch line, each with its check status, a copyable short hash and a body that unfolds.
 // <us-commit-list>: set `commits`, `branch` as properties, listen for "copy" (the event's detail).
 import { createCommitList, type Commit } from '@uispace/core/commit-list'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class CommitListElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createCommitList({
     commits: [] as Commit[],
     branch: undefined,
@@ -33,7 +32,6 @@ export class CommitListElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

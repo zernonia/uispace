@@ -2,11 +2,10 @@
 // Where points crowd together, as heat on a street map or a globe: far out they melt into density weighted by value; zoom in and the heat gives way to the points themselves, and a click opens a point’s card.
 // <us-heatmap-map>: set `points`, `center`, `zoom`, `globe`, `radius`, `label`, `format`, `mapStyle` as properties, listen for "select", "viewportchange", "mapload" (the event's detail).
 import { createHeatmapMap, type MapPoint, type LngLat } from '@uispace/core/heatmap-map'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class HeatmapMapElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createHeatmapMap({
     points: [] as MapPoint[],
     center: undefined,
@@ -83,7 +82,6 @@ export class HeatmapMapElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

@@ -2,12 +2,10 @@
 // A keyboard shortcut sheet in groups, filtered as you type with the matching words marked.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createShortcutList, type ShortcutGroup } from '@uispace/core/shortcut-list'
 
 @Component({
   selector: 'us-shortcut-list',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="shortcut-list">

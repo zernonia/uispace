@@ -2,11 +2,10 @@
 // A checklist: ticks draw themselves and a line sweeps through finished items.
 // <us-todo-check>: set `items` as properties, listen for "toggle" (the event's detail).
 import { createTodoCheck, type Todo } from '@uispace/core/todo-check'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class TodoCheckElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createTodoCheck({
     items: [] as Todo[],
     onToggle: (detail) => this.dispatchEvent(new CustomEvent('toggle', { detail })),
@@ -25,7 +24,6 @@ export class TodoCheckElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

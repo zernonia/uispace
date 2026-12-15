@@ -2,13 +2,12 @@
 // A gallery: covers to flick through, with the one in front described below.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createGalleryCoverflow, type GalleryItem } from '@uispace/core/blocks/gallery-coverflow'
 import { Coverflow } from './coverflow'
 
 @Component({
   selector: 'us-gallery-coverflow',
-  imports: [NgTemplateOutlet, Coverflow],
+  imports: [Coverflow],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="gallery-coverflow" data-block [attr.data-visible]="state().visible ? '' : undefined">

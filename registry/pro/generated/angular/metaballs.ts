@@ -2,12 +2,10 @@
 // A WebGL background of liquid blobs that drift and merge; one follows the pointer and pulls the rest in.
 // Content: children of <us-metaballs>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createMetaballs } from '@uispace/pro/metaballs'
 
 @Component({
   selector: 'us-metaballs',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="metaballs">

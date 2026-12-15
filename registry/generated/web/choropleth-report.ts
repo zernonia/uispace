@@ -2,14 +2,13 @@
 // A metric by country on a choropleth, with tabs that switch the metric and the leading countries ranked beside the map.
 // <us-choropleth-report>: set `heading`, `subheading`, `geo`, `metrics`, `metric`, `top` as properties, listen for "metricchange" (the event's detail).
 import { createChoroplethReport, type GeoInput, type MapMetric } from '@uispace/core/blocks/choropleth-report'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { definePillTabs } from './pill-tabs'
 import { defineChoroplethMap } from './choropleth-map'
 import { defineBarList } from './bar-list'
 
 export class ChoroplethReportElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createChoroplethReport({
     heading: undefined,
     subheading: undefined,
@@ -70,7 +69,6 @@ export class ChoroplethReportElement extends HTMLElement {
     defineBarList()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

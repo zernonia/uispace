@@ -2,12 +2,10 @@
 // A week strip: step a week at a time with the days sliding across, pick a day; today is marked.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createMiniCalendar } from '@uispace/core/mini-calendar'
 
 @Component({
   selector: 'us-mini-calendar',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="mini-calendar">

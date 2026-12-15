@@ -2,12 +2,10 @@
 // A customer story: the quote and who said it beside the results, as figures that count up when the section scrolls in.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createCaseStudy, type CaseMetric } from '@uispace/core/blocks/case-study'
 
 @Component({
   selector: 'us-case-study',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="case-study" data-block [attr.data-visible]="state().visible ? '' : undefined" [style.--hue]="state().hue">

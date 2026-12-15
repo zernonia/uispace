@@ -2,11 +2,10 @@
 // Plan usage: a meter per limit that fills as it scrolls in, turning amber near the limit and red past it, with what is left and when it resets.
 // <us-usage-meter>: set `items`, `plan`, `resets` as properties, listen for "upgrade" (the event's detail).
 import { createUsageMeter, type Usage } from '@uispace/core/usage-meter'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class UsageMeterElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createUsageMeter({
     items: [] as Usage[],
     plan: undefined,
@@ -41,7 +40,6 @@ export class UsageMeterElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

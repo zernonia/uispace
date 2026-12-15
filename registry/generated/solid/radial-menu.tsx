@@ -1,7 +1,6 @@
 // Generated from registry/radial-menu/radial-menu.spec.mjs: edit the spec, then run `pnpm generate`.
 // A round button that fans its actions out in an arc, one after another.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createRadialMenu, type RadialItem } from '@uispace/core/radial-menu'
 
 export interface RadialMenuProps {

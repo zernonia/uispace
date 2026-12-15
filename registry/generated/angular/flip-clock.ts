@@ -2,12 +2,10 @@
 // Split-flap digits for the time (or a countdown); each digit flips down when it changes.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createFlipClock } from '@uispace/core/flip-clock'
 
 @Component({
   selector: 'us-flip-clock',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="flip-clock" role="timer" [attr.aria-label]="state().label">

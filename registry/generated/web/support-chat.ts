@@ -2,14 +2,13 @@
 // Support chat: who is online, the conversation, and quick replies that send themselves.
 // <us-support-chat>: set `heading`, `subheading`, `messages`, `agents`, `quick`, `answers` as properties, listen for "send" (the event's detail).
 import { createSupportChat, type ChatMessage, type Avatar } from '@uispace/core/blocks/support-chat'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import { defineAvatarStack } from './avatar-stack'
 import { defineStatus } from './status'
 import { defineChat } from './chat'
 
 export class SupportChatElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createSupportChat({
     heading: undefined,
     subheading: undefined,
@@ -70,7 +69,6 @@ export class SupportChatElement extends HTMLElement {
     defineChat()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

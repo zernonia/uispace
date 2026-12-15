@@ -2,7 +2,6 @@
 // A metric by country on a choropleth, with tabs that switch the metric and the leading countries ranked beside the map.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createChoroplethReport, type GeoInput, type MapMetric } from '@uispace/core/blocks/choropleth-report'
 import { PillTabs } from './pill-tabs'
 import { ChoroplethMap } from './choropleth-map'
@@ -10,7 +9,7 @@ import { BarList } from './bar-list'
 
 @Component({
   selector: 'us-choropleth-report',
-  imports: [NgTemplateOutlet, PillTabs, ChoroplethMap, BarList],
+  imports: [PillTabs, ChoroplethMap, BarList],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="choropleth-report" data-block [attr.data-visible]="state().visible ? '' : undefined">

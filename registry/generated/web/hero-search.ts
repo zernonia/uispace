@@ -2,11 +2,10 @@
 // A search-first hero whose placeholder types out example searches until you focus it, with popular searches below that fill it in.
 // <us-hero-search>: set `heading`, `subheading`, `examples`, `popular`, `button` as properties, listen for "search" (the event's detail).
 import { createHeroSearch } from '@uispace/core/blocks/hero-search'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class HeroSearchElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createHeroSearch({
     heading: undefined as unknown as string,
     subheading: undefined,
@@ -57,7 +56,6 @@ export class HeroSearchElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

@@ -2,7 +2,7 @@
 // A card that turns toward the pointer in 3D, with glare where the light catches it.
 // <us-tilt-card>: set `max` as properties, listen for  (the event's detail); children fill the content.
 import { createTiltCard } from '@uispace/core/tilt-card'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { slotted } from '@uispace/web/render'
 
 export class TiltCardElement extends HTMLElement {
 
@@ -25,7 +25,6 @@ export class TiltCardElement extends HTMLElement {
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
-    let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "tilt-card")
@@ -36,7 +35,7 @@ export class TiltCardElement extends HTMLElement {
     n2.style.display = 'contents'
     const n2given = slotted(given, 'default')
     const n2render = n2given.length ? () => n2given : undefined
-    const n2fallback = n2render ? undefined : (() => {
+    if (!n2render) (() => {
 
       n2.append()
       return () => {
@@ -50,7 +49,6 @@ export class TiltCardElement extends HTMLElement {
     n1.append(n3)
     n0.append(n1)
     const update = () => {
-      state = controller.getState()
     }
     update()
     this.replaceChildren(n0)

@@ -2,12 +2,10 @@
 // Freehand drawing after react-sketch-canvas: pen, highlighter and eraser, colours and sizes, smoothed strokes that follow pen pressure, undo and redo, clear, and download as PNG.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSketchCanvas, type SketchStroke } from '@uispace/core/sketch-canvas'
 
 @Component({
   selector: 'us-sketch-canvas',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="sketch-canvas" [attr.data-tool]="state().tool">

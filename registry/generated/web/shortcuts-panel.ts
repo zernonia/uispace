@@ -2,14 +2,13 @@
 // Keyboard shortcuts, searchable, with a macOS / Windows switch that rewrites the keys.
 // <us-shortcuts-panel>: set `heading`, `subheading`, `groups`, `platform` as properties, listen for "platformchange" (the event's detail).
 import { createShortcutsPanel, type ShortcutGroup } from '@uispace/core/blocks/shortcuts-panel'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineKbd } from './kbd'
 import { defineToggleGroup } from './toggle-group'
 import { defineShortcutList } from './shortcut-list'
 
 export class ShortcutsPanelElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createShortcutsPanel({
     heading: undefined,
     subheading: undefined,
@@ -54,7 +53,6 @@ export class ShortcutsPanelElement extends HTMLElement {
     defineShortcutList()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

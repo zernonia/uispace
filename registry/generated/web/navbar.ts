@@ -2,11 +2,10 @@
 // Brand, links and a call to action; a soft pill follows the pointer across the links, and on narrow screens a menu button opens them.
 // <us-navbar>: set `brand`, `links`, `cta`, `value` as properties, listen for "navigate" (the event's detail).
 import { createNavbar, type NavLink } from '@uispace/core/blocks/navbar'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class NavbarElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createNavbar({
     brand: undefined as unknown as string,
     links: [] as NavLink[],
@@ -49,7 +48,6 @@ export class NavbarElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('header')

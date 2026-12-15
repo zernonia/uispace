@@ -2,12 +2,10 @@
 // Pricing plans with a monthly / yearly switch: the pill slides, prices count to their new amounts and the featured plan stands forward.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createPricingToggle, type Plan } from '@uispace/core/blocks/pricing-toggle'
 
 @Component({
   selector: 'us-pricing-toggle',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="pricing-toggle" data-block>

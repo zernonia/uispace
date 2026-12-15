@@ -2,11 +2,10 @@
 // Stacked toasts: older ones tuck behind the newest, hovering fans them out and pauses their timers, and each swipes away sideways. Call toast({ title }) from anywhere.
 // <us-toaster>: set `store` as properties, listen for  (the event's detail).
 import { createToaster, type ToastStore } from '@uispace/core/toaster'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class ToasterElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createToaster({
     store: undefined,
   })
@@ -24,7 +23,6 @@ export class ToasterElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

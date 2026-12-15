@@ -2,11 +2,10 @@
 // A searchable grid of integrations filtered by category; each Connect button turns into a ticked "Connected".
 // <us-integrations-grid>: set `title`, `subtitle`, `items` as properties, listen for "connect" (the event's detail).
 import { createIntegrationsGrid, type Integration } from '@uispace/core/blocks/integrations-grid'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class IntegrationsGridElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createIntegrationsGrid({
     title: undefined as unknown as string,
     subtitle: undefined,
@@ -41,7 +40,6 @@ export class IntegrationsGridElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

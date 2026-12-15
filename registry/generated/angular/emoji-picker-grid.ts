@@ -3,12 +3,10 @@
 // Content: children of <us-emoji-picker-grid>
 // Goes inside <us-emoji-picker-root>, which it shares the controller with.
 import { Component, inject } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { EmojiPickerRoot } from './emoji-picker-root'
 
 @Component({
   selector: 'us-emoji-picker-grid',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="emoji-picker-grid" role="group" aria-label="Emoji">

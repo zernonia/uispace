@@ -1,7 +1,6 @@
 // Generated from registry/support-chat/support-chat.spec.mjs: edit the spec, then run `pnpm generate`.
 // Support chat: who is online, the conversation, and quick replies that send themselves.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createSupportChat, type ChatMessage, type Avatar } from '@uispace/core/blocks/support-chat'
 import { AvatarStack } from './avatar-stack'
 import { Status } from './status'

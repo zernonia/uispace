@@ -2,12 +2,10 @@
 // A brass clockwork solar system with planets on arms turning around a glowing sun; the pointer tilts it and a click winds it up.
 // Content: children of <us-orrery>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createOrrery } from '@uispace/pro/orrery'
 
 @Component({
   selector: 'us-orrery',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="orrery">

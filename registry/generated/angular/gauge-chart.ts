@@ -2,12 +2,10 @@
 // A half dial with coloured zones: the needle springs to the value, overshooting a touch like a real one, and the number counts to match.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createGaugeChart, type GaugeZone } from '@uispace/core/gauge-chart'
 
 @Component({
   selector: 'us-gauge-chart',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="gauge-chart" role="meter" [attr.aria-label]="state().label || 'Gauge'" [attr.aria-valuenow]="state().valueNow" [attr.aria-valuemin]="state().valueMin" [attr.aria-valuemax]="state().valueMax" [attr.aria-valuetext]="state().valueText" [attr.data-tone]="state().tone">

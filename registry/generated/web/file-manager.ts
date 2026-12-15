@@ -2,14 +2,13 @@
 // A file manager: the tree, details of the file picked, and an upload area whose files join an Uploads folder.
 // <us-file-manager>: set `heading`, `subheading`, `files` as properties, listen for "upload", "open" (the event's detail).
 import { createFileManager, type FileNode } from '@uispace/core/blocks/file-manager'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineFileTree } from './file-tree'
 import { defineDataList } from './data-list'
 import { defineFileUpload } from './file-upload'
 
 export class FileManagerElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createFileManager({
     heading: undefined,
     subheading: undefined,
@@ -47,7 +46,6 @@ export class FileManagerElement extends HTMLElement {
     defineFileUpload()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

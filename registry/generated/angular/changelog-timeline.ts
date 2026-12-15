@@ -2,12 +2,10 @@
 // Releases on a timeline whose line fills as you scroll down it, lighting each release as it passes; older ones load in below.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createChangelogTimeline, type Release } from '@uispace/core/blocks/changelog-timeline'
 
 @Component({
   selector: 'us-changelog-timeline',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="changelog-timeline" data-block [style.--progress]="state().progress">

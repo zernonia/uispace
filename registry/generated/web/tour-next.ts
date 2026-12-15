@@ -1,7 +1,7 @@
 // Generated from registry/tour/tour.spec.mjs: edit the spec, then run `pnpm generate`.
 // On to the next step, or Done on the last. Its children replace the label.
 // <us-tour-next>: a part of <us-tour-root>, which it shares the controller with; children fill the content.
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { slotted, text } from '@uispace/web/render'
 import type { TourRootElement } from './tour-root'
 
 export class TourNextElement extends HTMLElement {

@@ -2,13 +2,12 @@
 // A site preview: browser tabs over a page; picking a tab shows that page.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSitePreview, type PreviewPage } from '@uispace/core/blocks/site-preview'
 import { BrowserTabs } from './browser-tabs'
 
 @Component({
   selector: 'us-site-preview',
-  imports: [NgTemplateOutlet, BrowserTabs],
+  imports: [BrowserTabs],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="site-preview" data-block [attr.data-visible]="state().visible ? '' : undefined">

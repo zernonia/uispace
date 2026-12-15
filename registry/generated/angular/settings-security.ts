@@ -2,7 +2,6 @@
 // Security settings: a new password (Save waits for a strong one), an authenticator QR code and sign-in preferences.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSettingsSecurity, type SettingsGroup } from '@uispace/core/blocks/settings-security'
 import { PasswordStrength } from './password-strength'
 import { QrCode } from './qr-code'
@@ -10,7 +9,7 @@ import { SettingsList } from './settings-list'
 
 @Component({
   selector: 'us-settings-security',
-  imports: [NgTemplateOutlet, PasswordStrength, QrCode, SettingsList],
+  imports: [PasswordStrength, QrCode, SettingsList],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="settings-security" data-block [attr.data-visible]="state().visible ? '' : undefined">

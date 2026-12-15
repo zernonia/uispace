@@ -1,7 +1,6 @@
 // Generated from registry/product-reviews/product-reviews.spec.mjs: edit the spec, then run `pnpm generate`.
 // Product reviews: the rating summary (pick a row of stars to filter) beside the reviews.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createProductReviews, type ReviewItem } from '@uispace/core/blocks/product-reviews'
 import { RatingSummary } from './rating-summary'
 

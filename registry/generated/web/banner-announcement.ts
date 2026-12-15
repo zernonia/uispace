@@ -2,11 +2,10 @@
 // An announcement bar for the top of a page: a tag with a sheen, a line and a link; closing it folds the bar away.
 // <us-banner-announcement>: set `tag`, `text`, `link`, `persistent` as properties, listen for "action", "dismiss" (the event's detail).
 import { createBannerAnnouncement } from '@uispace/core/blocks/banner-announcement'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 
 export class BannerAnnouncementElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createBannerAnnouncement({
     tag: undefined,
     text: undefined as unknown as string,
@@ -50,7 +49,6 @@ export class BannerAnnouncementElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

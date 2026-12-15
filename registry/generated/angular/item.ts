@@ -5,12 +5,10 @@
 // Content: children of <us-item>
 // Slot "actions": an element with slot="actions"
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createItem } from '@uispace/core/item'
 
 @Component({
   selector: 'us-item',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="item" [attr.data-variant]="state().variant ?? 'outline'">

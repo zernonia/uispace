@@ -3,12 +3,10 @@
 // Slot "before": an element with slot="before"
 // Slot "after": an element with slot="after"
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createCompareSlider } from '@uispace/core/compare-slider'
 
 @Component({
   selector: 'us-compare-slider',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="compare-slider" tabindex="0" role="slider" aria-label="Before and after" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="state().rounded" [attr.aria-valuetext]="state().label">

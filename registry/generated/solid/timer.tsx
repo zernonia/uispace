@@ -1,7 +1,6 @@
 // Generated from registry/timer/timer.spec.mjs: edit the spec, then run `pnpm generate`.
 // A countdown with a draining ring, start, pause and reset, and a pulse when time is up.
 import { createEffect, createSignal, onSettled } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createTimer } from '@uispace/core/timer'
 
 export interface TimerProps {

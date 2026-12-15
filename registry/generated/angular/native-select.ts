@@ -2,12 +2,10 @@
 // The platform's own select, styled to match: best for forms and phones.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createNativeSelect, type SelectOption } from '@uispace/core/native-select'
 
 @Component({
   selector: 'us-native-select',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="native-select">

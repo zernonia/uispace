@@ -2,11 +2,10 @@
 // Folders and files; folders open with a smooth reveal, arrow keys move and open, Enter picks a file.
 // <us-file-tree>: set `items` as properties, listen for "select" (the event's detail).
 import { createFileTree, type FileNode } from '@uispace/core/file-tree'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class FileTreeElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createFileTree({
     items: [] as FileNode[],
     onSelect: (detail) => this.dispatchEvent(new CustomEvent('select', { detail })),
@@ -25,7 +24,6 @@ export class FileTreeElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

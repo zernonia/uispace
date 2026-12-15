@@ -2,11 +2,10 @@
 // A download call to action: choose the platform and the button fills like a progress bar before saying the download started, beside a floating app icon.
 // <us-cta-download>: set `heading`, `subheading`, `app`, `version`, `platforms` as properties, listen for "download" (the event's detail).
 import { createCtaDownload, type Platform } from '@uispace/core/blocks/cta-download'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class CtaDownloadElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createCtaDownload({
     heading: undefined as unknown as string,
     subheading: undefined,
@@ -57,7 +56,6 @@ export class CtaDownloadElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

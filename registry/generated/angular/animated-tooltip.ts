@@ -2,12 +2,10 @@
 // A row of avatars; hovering one springs up a name card that swings with the pointer like it hangs from a thread.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createAnimatedTooltip, type TooltipPerson } from '@uispace/core/animated-tooltip'
 
 @Component({
   selector: 'us-animated-tooltip',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="animated-tooltip">

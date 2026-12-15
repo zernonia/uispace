@@ -2,7 +2,6 @@
 // Uptime at a glance: the overall status and figures, bars per service and a response-time chart.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createDashboardUptime, type Service, type ChartDatum, type StatusKind } from '@uispace/core/blocks/dashboard-uptime'
 import { Status } from './status'
 import { UptimeBars } from './uptime-bars'
@@ -10,7 +9,7 @@ import { LineChart } from './line-chart'
 
 @Component({
   selector: 'us-dashboard-uptime',
-  imports: [NgTemplateOutlet, Status, UptimeBars, LineChart],
+  imports: [Status, UptimeBars, LineChart],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="dashboard-uptime" data-block [attr.data-visible]="state().visible ? '' : undefined">

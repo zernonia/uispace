@@ -1,7 +1,6 @@
 // Generated from registry/settings-profile/settings-profile.spec.mjs: edit the spec, then run `pnpm generate`.
 // A profile form: any edit brings up a bar from the bottom with Reset and Save, saving flashes a tick, and the avatar’s colour comes from swatches.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createSettingsProfile, type Profile } from '@uispace/core/blocks/settings-profile'
 
 export interface SettingsProfileProps {

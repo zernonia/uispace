@@ -2,12 +2,10 @@
 // A glowing floor grid to the horizon; it lights up near the pointer and a click sends a ring across it.
 // Content: children of <us-neon-grid>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createNeonGrid } from '@uispace/scenes/neon-grid'
 
 @Component({
   selector: 'us-neon-grid',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="neon-grid">

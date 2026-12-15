@@ -2,11 +2,10 @@
 // The platform's own select, styled to match: best for forms and phones.
 // <us-native-select>: set `options`, `value`, `placeholder` as properties, listen for "valuechange" (the event's detail).
 import { createNativeSelect, type SelectOption } from '@uispace/core/native-select'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class NativeSelectElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createNativeSelect({
     options: [] as SelectOption[],
     value: undefined,
@@ -41,7 +40,6 @@ export class NativeSelectElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

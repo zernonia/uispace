@@ -2,13 +2,12 @@
 // A revenue panel: switch the range and the total counts to its new value while the stacked area chart and the breakdown pie morph with it.
 // <us-dashboard-revenue>: set `heading`, `series`, `ranges`, `range`, `currency` as properties, listen for "rangechange" (the event's detail).
 import { createDashboardRevenue, type RevenueRange, type ChartSeries } from '@uispace/core/blocks/dashboard-revenue'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 import { defineAreaChart } from './area-chart'
 import { definePieChart } from './pie-chart'
 
 export class DashboardRevenueElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createDashboardRevenue({
     heading: undefined as unknown as string,
     series: [] as ChartSeries[],
@@ -60,7 +59,6 @@ export class DashboardRevenueElement extends HTMLElement {
     definePieChart()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

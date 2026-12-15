@@ -1,7 +1,6 @@
 // Generated from registry/integration-hub/integration-hub.spec.mjs: edit the spec, then run `pnpm generate`.
 // An integration hub: switch integrations on and beams draw from them into your app.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createIntegrationHub, type Integration, type BeamNode } from '@uispace/core/blocks/integration-hub'
 import { AnimatedBeam } from './animated-beam'
 

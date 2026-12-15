@@ -2,12 +2,11 @@
 // An integration hub: switch integrations on and beams draw from them into your app.
 // <us-integration-hub>: set `heading`, `subheading`, `integrations`, `hub`, `outputs` as properties, listen for "toggle" (the event's detail).
 import { createIntegrationHub, type Integration, type BeamNode } from '@uispace/core/blocks/integration-hub'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import { defineAnimatedBeam } from './animated-beam'
 
 export class IntegrationHubElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createIntegrationHub({
     heading: undefined,
     subheading: undefined,
@@ -58,7 +57,6 @@ export class IntegrationHubElement extends HTMLElement {
     defineAnimatedBeam()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

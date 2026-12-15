@@ -2,14 +2,13 @@
 // A traffic panel: visitors by day as stacked columns, beside a ranked list with tabs for pages, sources and countries whose bars ease to each list.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createDashboardTraffic, type TrafficList, type ChartSeries, type ChartRow } from '@uispace/core/blocks/dashboard-traffic'
 import { ColumnChart } from './column-chart'
 import { BarList } from './bar-list'
 
 @Component({
   selector: 'us-dashboard-traffic',
-  imports: [NgTemplateOutlet, ColumnChart, BarList],
+  imports: [ColumnChart, BarList],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="dashboard-traffic" data-block>

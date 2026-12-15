@@ -2,12 +2,10 @@
 // A chunky old television on a side table, its curved screen flickering with colour bars and scanlines; a click changes the channel through static.
 // Content: children of <us-retro-tv>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createRetroTv } from '@uispace/pro/retro-tv'
 
 @Component({
   selector: 'us-retro-tv',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="retro-tv">

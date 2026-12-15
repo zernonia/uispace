@@ -2,11 +2,10 @@
 // A wall of reviews in staggered columns, each with its stars; a button brings in the rest, rising into place one by one.
 // <us-testimonials-grid>: set `title`, `subtitle`, `items`, `limit` as properties, listen for  (the event's detail).
 import { createTestimonialsGrid, type Review } from '@uispace/core/blocks/testimonials-grid'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class TestimonialsGridElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createTestimonialsGrid({
     title: undefined as unknown as string,
     subtitle: undefined,
@@ -48,7 +47,6 @@ export class TestimonialsGridElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

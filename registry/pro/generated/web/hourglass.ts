@@ -2,7 +2,7 @@
 // Sand pouring in a thin stream from one bulb to the other as a pile grows below; a click flips the glass with a spin.
 // <us-hourglass>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createHourglass } from '@uispace/pro/hourglass'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { slotted } from '@uispace/web/render'
 
 export class HourglassElement extends HTMLElement {
 
@@ -33,7 +33,6 @@ export class HourglassElement extends HTMLElement {
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
-    let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "hourglass")
@@ -48,7 +47,7 @@ export class HourglassElement extends HTMLElement {
     n3.style.display = 'contents'
     const n3given = slotted(given, 'default')
     const n3render = n3given.length ? () => n3given : undefined
-    const n3fallback = n3render ? undefined : (() => {
+    if (!n3render) (() => {
 
       n3.append()
       return () => {
@@ -58,7 +57,6 @@ export class HourglassElement extends HTMLElement {
     n2.append(n3)
     n0.append(n2)
     const update = () => {
-      state = controller.getState()
     }
     update()
     this.replaceChildren(n0)

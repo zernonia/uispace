@@ -1,7 +1,6 @@
 // Generated from registry/orders-table/orders-table.spec.mjs: edit the spec, then run `pnpm generate`.
 // Orders: a sortable table narrowed by a status filter and a search, with counts per status.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createOrdersTable, type OrderRow } from '@uispace/core/blocks/orders-table'
 import { ExpandingSearch } from './expanding-search'
 import { NativeSelect } from './native-select'

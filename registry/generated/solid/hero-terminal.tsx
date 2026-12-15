@@ -1,7 +1,6 @@
 // Generated from registry/hero-terminal/hero-terminal.spec.mjs: edit the spec, then run `pnpm generate`.
 // A hero with a terminal: the install command types itself out as the section comes into view, and a button copies it.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createHeroTerminal } from '@uispace/core/blocks/hero-terminal'
 
 export interface HeroTerminalProps {

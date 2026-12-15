@@ -2,11 +2,10 @@
 // Covers in 3D: drag or flick to browse and it lands on the cover the throw carries it to; click one or use the arrow keys.
 // <us-coverflow>: set `items` as properties, listen for "change" (the event's detail).
 import { createCoverflow, type CoverflowItem } from '@uispace/core/coverflow'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class CoverflowElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createCoverflow({
     items: [] as CoverflowItem[],
     onChange: (detail) => this.dispatchEvent(new CustomEvent('change', { detail })),
@@ -25,7 +24,6 @@ export class CoverflowElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

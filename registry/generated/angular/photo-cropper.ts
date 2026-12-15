@@ -2,12 +2,10 @@
 // Crop an image after react-easy-crop: drag the image under a fixed frame, zoom with the wheel, a pinch or the slider, turn it in quarter turns, pick an aspect, and get the crop in pixels.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createPhotoCropper, type CropArea, type CropAspect } from '@uispace/core/photo-cropper'
 
 @Component({
   selector: 'us-photo-cropper',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="photo-cropper" [attr.data-moving]="state().moving ? '' : undefined" [attr.data-round]="state().round ? '' : undefined" [attr.data-ready]="state().ready ? '' : undefined">

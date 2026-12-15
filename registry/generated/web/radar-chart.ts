@@ -2,11 +2,10 @@
 // Series as shapes over shared axes: they grow out from the centre, morph to new data, hide from the legend, and the axis under the pointer shows each value.
 // <us-radar-chart>: set `series`, `data`, `max`, `format` as properties, listen for  (the event's detail).
 import { createRadarChart, type ChartSeries, type ChartRow } from '@uispace/core/radar-chart'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class RadarChartElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createRadarChart({
     series: [] as ChartSeries[],
     data: [] as ChartRow[],
@@ -48,7 +47,6 @@ export class RadarChartElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('figure')

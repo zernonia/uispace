@@ -2,13 +2,12 @@
 // An assistant chat: send a message and it answers after a moment of typing, with its sources listed beside the conversation.
 // <us-ai-chat>: set `heading`, `subheading`, `messages`, `replies`, `sources` as properties, listen for "send" (the event's detail).
 import { createAiChat, type ChatMessage, type Source } from '@uispace/core/blocks/ai-chat'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineChat } from './chat'
 import { defineSources } from './sources'
 
 export class AiChatElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createAiChat({
     heading: undefined,
     subheading: undefined,
@@ -60,7 +59,6 @@ export class AiChatElement extends HTMLElement {
     defineSources()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

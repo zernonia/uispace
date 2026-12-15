@@ -2,7 +2,6 @@
 // A file manager: the tree, details of the file picked, and an upload area whose files join an Uploads folder.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createFileManager, type FileNode } from '@uispace/core/blocks/file-manager'
 import { FileTree } from './file-tree'
 import { DataList } from './data-list'
@@ -10,7 +9,7 @@ import { FileUpload } from './file-upload'
 
 @Component({
   selector: 'us-file-manager',
-  imports: [NgTemplateOutlet, FileTree, DataList, FileUpload],
+  imports: [FileTree, DataList, FileUpload],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="file-manager" data-block [attr.data-visible]="state().visible ? '' : undefined">

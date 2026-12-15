@@ -2,12 +2,10 @@
 // A fire licking up from the bottom edge to a white-hot core; it leans toward the pointer, holding stokes it.
 // Content: children of <us-flames>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createFlames } from '@uispace/pro/flames'
 
 @Component({
   selector: 'us-flames',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="flames">

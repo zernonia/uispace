@@ -2,7 +2,7 @@
 // Wrap a button: each press sends a ripple out from the point you pressed.
 // <us-ripple>: set  as properties, listen for  (the event's detail); children fill the content.
 import { createRipple } from '@uispace/core/ripple'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { slotted } from '@uispace/web/render'
 
 export class RippleElement extends HTMLElement {
 
@@ -17,7 +17,6 @@ export class RippleElement extends HTMLElement {
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
-    let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('span')
     n0.setAttribute('data-slot', "ripple")
@@ -26,7 +25,7 @@ export class RippleElement extends HTMLElement {
     n1.style.display = 'contents'
     const n1given = slotted(given, 'default')
     const n1render = n1given.length ? () => n1given : undefined
-    const n1fallback = n1render ? undefined : (() => {
+    if (!n1render) (() => {
 
       n1.append()
       return () => {
@@ -39,7 +38,6 @@ export class RippleElement extends HTMLElement {
     n2.setAttribute('aria-hidden', "true")
     n0.append(n2)
     const update = () => {
-      state = controller.getState()
     }
     update()
     this.replaceChildren(n0)

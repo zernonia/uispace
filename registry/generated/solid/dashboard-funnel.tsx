@@ -1,7 +1,6 @@
 // Generated from registry/dashboard-funnel/dashboard-funnel.spec.mjs: edit the spec, then run `pnpm generate`.
 // A conversion funnel beside where sign-ups came from, with the conversion rate and the biggest drop worked out.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createDashboardFunnel, type ChartDatum, type DonutDatum } from '@uispace/core/blocks/dashboard-funnel'
 import { FunnelChart } from './funnel-chart'
 import { DonutChart } from './donut-chart'

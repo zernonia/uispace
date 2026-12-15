@@ -2,12 +2,11 @@
 // A compact card with one headline number and its change, over a small dot map of where it comes from.
 // <us-analytics-card>: set `label`, `value`, `previous`, `period`, `geo`, `points` as properties, listen for  (the event's detail).
 import { createAnalyticsCard, type MapPoint, type GeoInput } from '@uispace/core/blocks/analytics-card'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineDotMap } from './dot-map'
 
 export class AnalyticsCardElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createAnalyticsCard({
     label: undefined,
     value: undefined as unknown as number,
@@ -65,7 +64,6 @@ export class AnalyticsCardElement extends HTMLElement {
     defineDotMap()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('article')

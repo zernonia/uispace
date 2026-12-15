@@ -2,12 +2,10 @@
 // A video player with its own controls: a big play button that shrinks away, a scrubber to click or drag, time, mute and full screen.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createVideoPlayer } from '@uispace/core/video-player'
 
 @Component({
   selector: 'us-video-player',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="video-player" [attr.data-playing]="state().playing ? '' : undefined" [attr.data-started]="state().started ? '' : undefined">

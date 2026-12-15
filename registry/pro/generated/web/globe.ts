@@ -2,11 +2,9 @@
 // A WebGL globe of dots that turns on its own; drag to spin it and it keeps your spin before easing back.
 // <us-globe>: set `color`, `speed` as properties, listen for  (the event's detail).
 import { createGlobe } from '@uispace/pro/globe'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class GlobeElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createGlobe({
     color: undefined,
     speed: undefined,
@@ -32,8 +30,6 @@ export class GlobeElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
-    let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "globe")
@@ -45,7 +41,6 @@ export class GlobeElement extends HTMLElement {
     n1.setAttribute('aria-hidden', "true")
     n0.append(n1)
     const update = () => {
-      state = controller.getState()
     }
     update()
     this.replaceChildren(n0)

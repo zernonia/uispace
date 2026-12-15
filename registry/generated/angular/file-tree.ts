@@ -2,12 +2,10 @@
 // Folders and files; folders open with a smooth reveal, arrow keys move and open, Enter picks a file.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createFileTree, type FileNode } from '@uispace/core/file-tree'
 
 @Component({
   selector: 'us-file-tree',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div role="tree" aria-label="Files" data-slot="file-tree">

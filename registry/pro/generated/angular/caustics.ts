@@ -2,12 +2,10 @@
 // The shifting web of light on a pool floor; the pointer drags a ripple through the water.
 // Content: children of <us-caustics>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createCaustics } from '@uispace/pro/caustics'
 
 @Component({
   selector: 'us-caustics',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="caustics">

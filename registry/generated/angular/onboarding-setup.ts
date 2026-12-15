@@ -2,14 +2,13 @@
 // Onboarding: a ring of how far setup has got and what comes next, beside the checklist.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createOnboardingSetup, type OnboardingTask } from '@uispace/core/blocks/onboarding-setup'
 import { ProgressRing } from './progress-ring'
 import { OnboardingChecklist } from './onboarding-checklist'
 
 @Component({
   selector: 'us-onboarding-setup',
-  imports: [NgTemplateOutlet, ProgressRing, OnboardingChecklist],
+  imports: [ProgressRing, OnboardingChecklist],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="onboarding-setup" data-block [attr.data-visible]="state().visible ? '' : undefined">

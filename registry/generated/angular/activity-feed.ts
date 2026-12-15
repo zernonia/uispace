@@ -2,7 +2,6 @@
 // An activity feed: it loads, then shows who did what with reactions; Load more fetches the next page.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createActivityFeed, type FeedItem } from '@uispace/core/blocks/activity-feed'
 import { RelativeTime } from './relative-time'
 import { ReactionBar } from './reaction-bar'
@@ -10,7 +9,7 @@ import { Loader } from './loader'
 
 @Component({
   selector: 'us-activity-feed',
-  imports: [NgTemplateOutlet, RelativeTime, ReactionBar, Loader],
+  imports: [RelativeTime, ReactionBar, Loader],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="activity-feed" data-block [attr.data-visible]="state().visible ? '' : undefined">

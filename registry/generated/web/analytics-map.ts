@@ -2,7 +2,7 @@
 // Live visitors on a dot map of the world, with headline figures, the top countries and the split by device; while live, a visitor arrives every few seconds and lights up where they are.
 // <us-analytics-map>: set `heading`, `subheading`, `geo`, `visitors`, `countries`, `devices`, `figures`, `live` as properties, listen for "visit" (the event's detail).
 import { createAnalyticsMap, type MapPoint, type GeoInput, type BarListItem, type DonutDatum, type VisitorFigure } from '@uispace/core/blocks/analytics-map'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import { defineStatCard } from './stat-card'
 import { defineDotMap } from './dot-map'
 import { defineBarList } from './bar-list'
@@ -10,7 +10,6 @@ import { defineDonutChart } from './donut-chart'
 
 export class AnalyticsMapElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createAnalyticsMap({
     heading: undefined,
     subheading: undefined,
@@ -88,7 +87,6 @@ export class AnalyticsMapElement extends HTMLElement {
     defineDonutChart()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

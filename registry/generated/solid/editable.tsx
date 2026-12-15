@@ -1,7 +1,6 @@
 // Generated from registry/editable/editable.spec.mjs: edit the spec, then run `pnpm generate`.
 // Text that becomes a field when clicked: Enter or leaving saves, Escape cancels.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createEditable } from '@uispace/core/editable'
 
 export interface EditableProps {

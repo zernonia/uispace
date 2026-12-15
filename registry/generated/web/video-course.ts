@@ -2,13 +2,12 @@
 // A video course: the lesson playing, the lesson list with progress, Mark complete and a course ring.
 // <us-video-course>: set `heading`, `subheading`, `course`, `lessons`, `poster`, `src` as properties, listen for "complete" (the event's detail).
 import { createVideoCourse, type Lesson } from '@uispace/core/blocks/video-course'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 import { defineVideoPlayer } from './video-player'
 import { defineProgressRing } from './progress-ring'
 
 export class VideoCourseElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createVideoCourse({
     heading: undefined,
     subheading: undefined,
@@ -68,7 +67,6 @@ export class VideoCourseElement extends HTMLElement {
     defineProgressRing()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

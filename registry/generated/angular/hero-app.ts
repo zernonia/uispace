@@ -2,12 +2,10 @@
 // A hero for a phone app: store buttons beside a phone whose screens slide by on their own, pausing under the pointer, with dots to choose one.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createHeroApp, type PhoneScreen } from '@uispace/core/blocks/hero-app'
 
 @Component({
   selector: 'us-hero-app',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="hero-app" data-block [attr.data-visible]="state().visible ? '' : undefined">

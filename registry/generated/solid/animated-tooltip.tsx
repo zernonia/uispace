@@ -1,7 +1,6 @@
 // Generated from registry/animated-tooltip/animated-tooltip.spec.mjs: edit the spec, then run `pnpm generate`.
 // A row of avatars; hovering one springs up a name card that swings with the pointer like it hangs from a thread.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createAnimatedTooltip, type TooltipPerson } from '@uispace/core/animated-tooltip'
 
 export interface AnimatedTooltipProps {

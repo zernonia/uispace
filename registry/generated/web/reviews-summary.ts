@@ -2,11 +2,10 @@
 // Product reviews: the average and a bar per star count that grow in and filter the reviews when chosen, each review with a Helpful count.
 // <us-reviews-summary>: set `heading`, `reviews` as properties, listen for "helpful" (the event's detail).
 import { createReviewsSummary, type Review } from '@uispace/core/blocks/reviews-summary'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class ReviewsSummaryElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createReviewsSummary({
     heading: undefined,
     reviews: [] as Review[],
@@ -33,7 +32,6 @@ export class ReviewsSummaryElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

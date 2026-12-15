@@ -1,7 +1,6 @@
 // Generated from registry/native-select/native-select.spec.mjs: edit the spec, then run `pnpm generate`.
 // The platform's own select, styled to match: best for forms and phones.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createNativeSelect, type SelectOption } from '@uispace/core/native-select'
 
 export interface NativeSelectProps {

@@ -2,14 +2,13 @@
 // Developer settings: the API key (rotating it updates the example request), usage on the plan and a first request to copy.
 // <us-settings-developer>: set `heading`, `subheading`, `apiKey`, `usage`, `endpoint`, `plan` as properties, listen for "rotate" (the event's detail).
 import { createSettingsDeveloper, type Usage } from '@uispace/core/blocks/settings-developer'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 import { defineApiKey } from './api-key'
 import { defineCodeBlock } from './code-block'
 import { defineUsageMeter } from './usage-meter'
 
 export class SettingsDeveloperElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createSettingsDeveloper({
     heading: undefined,
     subheading: undefined,
@@ -70,7 +69,6 @@ export class SettingsDeveloperElement extends HTMLElement {
     defineUsageMeter()
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

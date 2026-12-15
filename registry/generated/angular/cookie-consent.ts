@@ -2,12 +2,10 @@
 // A cookie notice: accept, reject, or open the choices and switch each kind on or off; once decided the card drops away.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createCookieConsent, type CookieKind } from '@uispace/core/blocks/cookie-consent'
 
 @Component({
   selector: 'us-cookie-consent',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="cookie-consent" data-block>

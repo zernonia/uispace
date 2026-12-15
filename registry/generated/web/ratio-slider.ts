@@ -2,11 +2,10 @@
 // One bar split in two: drag the divider, press the bar or use the arrow keys to set the ratio; labels step off the bar when their side gets narrow.
 // <us-ratio-slider>: set `value`, `leftLabel`, `rightLabel`, `step`, `disabled`, `sound` as properties, listen for "change" (the event's detail).
 import { createRatioSlider } from '@uispace/core/ratio-slider'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text } from '@uispace/web/render'
 
 export class RatioSliderElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createRatioSlider({
     value: undefined,
     leftLabel: undefined,
@@ -65,7 +64,6 @@ export class RatioSliderElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

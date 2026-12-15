@@ -2,11 +2,10 @@
 // A band from low to high with a line through the typical value: the band opens out from its middle, morphs to new data, and the point under the pointer shows its range.
 // <us-range-area-chart>: set `data`, `label`, `curve`, `format` as properties, listen for  (the event's detail).
 import { createRangeAreaChart, type RangePoint } from '@uispace/core/range-area-chart'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class RangeAreaChartElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createRangeAreaChart({
     data: [] as RangePoint[],
     label: undefined,
@@ -48,7 +47,6 @@ export class RangeAreaChartElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('figure')

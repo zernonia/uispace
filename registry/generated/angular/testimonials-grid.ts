@@ -2,12 +2,10 @@
 // A wall of reviews in staggered columns, each with its stars; a button brings in the rest, rising into place one by one.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createTestimonialsGrid, type Review } from '@uispace/core/blocks/testimonials-grid'
 
 @Component({
   selector: 'us-testimonials-grid',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="testimonials-grid" data-block [attr.data-visible]="state().visible ? '' : undefined">

@@ -2,12 +2,10 @@
 // Stars rushing past; the pointer steers, and holding it down engages warp.
 // Content: children of <us-starfield>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createStarfield } from '@uispace/scenes/starfield'
 
 @Component({
   selector: 'us-starfield',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="starfield">

@@ -2,12 +2,10 @@
 // Emoji reactions: pills with counts that pop when you add yours, and a picker that springs open to add a new one.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createReactionBar, type Reaction } from '@uispace/core/reaction-bar'
 
 @Component({
   selector: 'us-reaction-bar',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="reaction-bar" role="group" aria-label="Reactions">

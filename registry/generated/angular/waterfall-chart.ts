@@ -2,12 +2,10 @@
 // How a starting figure becomes the final one: each change floats from the running total, rising or falling in turn, connectors carry the level across, and totals stand on the baseline.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createWaterfallChart, type WaterfallStep } from '@uispace/core/waterfall-chart'
 
 @Component({
   selector: 'us-waterfall-chart',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="waterfall-chart">

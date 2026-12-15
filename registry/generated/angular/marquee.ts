@@ -2,12 +2,10 @@
 // An endless row that drifts sideways and eases to a crawl while hovered.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createMarquee } from '@uispace/core/marquee'
 
 @Component({
   selector: 'us-marquee',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="marquee">

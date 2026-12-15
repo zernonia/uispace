@@ -1,7 +1,6 @@
 // Generated from registry/delivery-tracker/delivery-tracker.spec.mjs: edit the spec, then run `pnpm generate`.
 // An order on its way: play the courier’s trip on the route map while the panel shows the order’s steps, the courier and what is in the bag, and marks it delivered when they arrive.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createDeliveryTracker, type MapRoute, type MapMarker, type DeliveryOrder } from '@uispace/core/blocks/delivery-tracker'
 import { RouteMap } from './route-map'
 import { Steps } from './steps'
@@ -50,7 +49,7 @@ export function DeliveryTracker(props: DeliveryTrackerProps) {
       </Show>
       <div data-slot="delivery-tracker-grid">
         <div data-slot="delivery-tracker-map">
-          <RouteMap routes={state().routes} stops={state().stops} onArrive={($event) => controller.arrive()} />
+          <RouteMap routes={state().routes} stops={state().stops} onArrive={() => controller.arrive()} />
         </div>
         <article data-slot="block-panel" data-panel="order">
           <header data-slot="block-panel-head"><h3>{state().orderId}</h3></header>

@@ -2,11 +2,10 @@
 // An API key field: masked until revealed, copied with a tick, and rolled into a new key whose characters scramble into place.
 // <us-api-key>: set `value`, `name`, `created`, `keyPrefix` as properties, listen for "rotate", "copy" (the event's detail).
 import { createApiKey } from '@uispace/core/api-key'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 
 export class ApiKeyElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createApiKey({
     value: undefined as unknown as string,
     name: undefined,
@@ -50,7 +49,6 @@ export class ApiKeyElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

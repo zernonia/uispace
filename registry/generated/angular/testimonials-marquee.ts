@@ -2,12 +2,10 @@
 // Testimonials in two rows drifting in opposite directions; hovering a row eases it to a stop so a quote can be read.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createTestimonialsMarquee, type Testimonial } from '@uispace/core/blocks/testimonials-marquee'
 
 @Component({
   selector: 'us-testimonials-marquee',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="testimonials-marquee" data-block>

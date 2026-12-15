@@ -2,7 +2,7 @@
 // A light that runs around the border of whatever is inside.
 // <us-shine-border>: set  as properties, listen for  (the event's detail); children fill the content.
 import { createShineBorder } from '@uispace/core/shine-border'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { slotted } from '@uispace/web/render'
 
 export class ShineBorderElement extends HTMLElement {
 
@@ -17,7 +17,6 @@ export class ShineBorderElement extends HTMLElement {
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
-    let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "shine-border")
@@ -28,7 +27,7 @@ export class ShineBorderElement extends HTMLElement {
     n2.style.display = 'contents'
     const n2given = slotted(given, 'default')
     const n2render = n2given.length ? () => n2given : undefined
-    const n2fallback = n2render ? undefined : (() => {
+    if (!n2render) (() => {
 
       n2.append()
       return () => {
@@ -38,7 +37,6 @@ export class ShineBorderElement extends HTMLElement {
     n1.append(n2)
     n0.append(n1)
     const update = () => {
-      state = controller.getState()
     }
     update()
     this.replaceChildren(n0)

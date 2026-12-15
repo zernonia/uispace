@@ -2,11 +2,10 @@
 // A JSON tree whose objects and arrays fold and unfold with a turning caret, values coloured by type and folded nodes previewing their size.
 // <us-json-viewer>: set `data`, `expand`, `label` as properties, listen for  (the event's detail).
 import { createJsonViewer } from '@uispace/core/json-viewer'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class JsonViewerElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createJsonViewer({
     data: undefined as unknown as unknown,
     expand: undefined,
@@ -40,7 +39,6 @@ export class JsonViewerElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

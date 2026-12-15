@@ -2,12 +2,10 @@
 // A new-password field scored as it is typed: a four-part meter fills and changes colour, and each rule ticks off once met.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createPasswordStrength } from '@uispace/core/password-strength'
 
 @Component({
   selector: 'us-password-strength',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="password-strength" [attr.data-score]="state().score">

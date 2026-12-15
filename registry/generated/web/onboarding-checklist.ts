@@ -2,11 +2,10 @@
 // An onboarding checklist: a ring fills as steps are done, the open step shows its detail and action, and finishing everything swaps in a well-done note.
 // <us-onboarding-checklist>: set `tasks`, `heading` as properties, listen for "complete" (the event's detail).
 import { createOnboardingChecklist, type OnboardingTask } from '@uispace/core/onboarding-checklist'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class OnboardingChecklistElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createOnboardingChecklist({
     tasks: [] as OnboardingTask[],
     heading: undefined,
@@ -33,7 +32,6 @@ export class OnboardingChecklistElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

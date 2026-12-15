@@ -2,12 +2,10 @@
 // Customer names in a strip that scrolls on its own, fading at both edges and pausing under the pointer.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createLogosMarquee } from '@uispace/core/blocks/logos-marquee'
 
 @Component({
   selector: 'us-logos-marquee',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="logos-marquee" data-block [style.--duration]="state().duration">

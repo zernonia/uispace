@@ -1,11 +1,10 @@
 // Generated from registry/editable/editable.spec.mjs: edit the spec, then run `pnpm generate`.
 // The field, while editing: Enter or leaving saves, Escape cancels.
 // <us-editable-input>: a part of <us-editable-root>, which it shares the controller with.
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, toggle } from '@uispace/web/render'
 import type { EditableRootElement } from './editable-root'
 
 export class EditableInputElement extends HTMLElement {
-  #given?: Node[]
   #unsubscribe?: () => void
 
   connectedCallback() {
@@ -15,7 +14,6 @@ export class EditableInputElement extends HTMLElement {
     if (!controller) return
     // Lays out as if only its content were there, like the other frameworks' parts.
     this.style.display = 'contents'
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     const n0 = document.createComment('if')
     const n0show = toggle(n0, () => {

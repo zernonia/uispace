@@ -2,12 +2,10 @@
 // Billing settings: the current plan with a switcher whose highlight slides across the plans, the card on file, and invoices to download.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSettingsBilling, type BillingPlan, type Invoice } from '@uispace/core/blocks/settings-billing'
 
 @Component({
   selector: 'us-settings-billing',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="settings-billing" data-block [attr.data-visible]="state().visible ? '' : undefined">

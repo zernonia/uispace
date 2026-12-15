@@ -2,11 +2,10 @@
 // A three-step welcome: what you do, what you are here for, then a ready screen; steps slide sideways under a progress bar and the end bursts into dots.
 // <us-onboarding-welcome>: set `product`, `roles`, `interests` as properties, listen for "finish" (the event's detail).
 import { createOnboardingWelcome, type Choice } from '@uispace/core/blocks/onboarding-welcome'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class OnboardingWelcomeElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createOnboardingWelcome({
     product: undefined,
     roles: [] as Choice[],
@@ -41,7 +40,6 @@ export class OnboardingWelcomeElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

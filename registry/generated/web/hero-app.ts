@@ -2,11 +2,10 @@
 // A hero for a phone app: store buttons beside a phone whose screens slide by on their own, pausing under the pointer, with dots to choose one.
 // <us-hero-app>: set `heading`, `subheading`, `screens`, `rating`, `interval` as properties, listen for "store" (the event's detail).
 import { createHeroApp, type PhoneScreen } from '@uispace/core/blocks/hero-app'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class HeroAppElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createHeroApp({
     heading: undefined as unknown as string,
     subheading: undefined,
@@ -57,7 +56,6 @@ export class HeroAppElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('section')

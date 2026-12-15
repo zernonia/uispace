@@ -1,7 +1,6 @@
 // Generated from registry/agenda/agenda.spec.mjs: edit the spec, then run `pnpm generate`.
 // A day agenda: events placed on an hour grid by their times, a line for now, and the chosen event lifted with its details.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { createAgenda, type AgendaEvent } from '@uispace/core/agenda'
 
 export interface AgendaProps {

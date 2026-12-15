@@ -2,11 +2,10 @@
 // Draggable, resizable tiles on a column grid after react-grid-layout: a placeholder shows where a tile lands, others move aside and float up, and the tile springs into place.
 // <us-grid-layout>: set `items`, `cols`, `rowHeight`, `gap` as properties, listen for "layoutchange" (the event's detail).
 import { createGridLayout, type GridItem } from '@uispace/core/grid-layout'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class GridLayoutElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createGridLayout({
     items: [] as GridItem[],
     cols: undefined,
@@ -49,7 +48,6 @@ export class GridLayoutElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('div')

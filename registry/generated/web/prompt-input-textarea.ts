@@ -1,11 +1,10 @@
 // Generated from registry/prompt-input/prompt-input.spec.mjs: edit the spec, then run `pnpm generate`.
 // The message: it grows as you write; Enter sends, Shift+Enter adds a line, pasted files attach.
 // <us-prompt-input-textarea>: a part of <us-prompt-input-root>, which it shares the controller with.
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr } from '@uispace/web/render'
 import type { PromptInputRootElement } from './prompt-input-root'
 
 export class PromptInputTextareaElement extends HTMLElement {
-  #given?: Node[]
   #unsubscribe?: () => void
 
   connectedCallback() {
@@ -15,7 +14,6 @@ export class PromptInputTextareaElement extends HTMLElement {
     if (!controller) return
     // Lays out as if only its content were there, like the other frameworks' parts.
     this.style.display = 'contents'
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     const n0 = document.createElement('textarea')
     n0.setAttribute('data-slot', "prompt-input-field")

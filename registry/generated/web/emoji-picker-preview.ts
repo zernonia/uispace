@@ -1,11 +1,10 @@
 // Generated from registry/emoji-picker/emoji-picker.spec.mjs: edit the spec, then run `pnpm generate`.
 // The emoji under the pointer or focus, and its name.
 // <us-emoji-picker-preview>: a part of <us-emoji-picker-root>, which it shares the controller with.
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { text } from '@uispace/web/render'
 import type { EmojiPickerRootElement } from './emoji-picker-root'
 
 export class EmojiPickerPreviewElement extends HTMLElement {
-  #given?: Node[]
   #unsubscribe?: () => void
 
   connectedCallback() {
@@ -15,7 +14,6 @@ export class EmojiPickerPreviewElement extends HTMLElement {
     if (!controller) return
     // Lays out as if only its content were there, like the other frameworks' parts.
     this.style.display = 'contents'
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     const n0 = document.createElement('footer')
     n0.setAttribute('data-slot', "emoji-picker-preview")

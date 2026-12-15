@@ -2,12 +2,10 @@
 // A hero whose headline ends in a word that keeps changing, each word rolling up and out as the next rolls in.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createHeroRotating } from '@uispace/core/blocks/hero-rotating'
 
 @Component({
   selector: 'us-hero-rotating',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="hero-rotating" data-block [attr.data-visible]="state().visible ? '' : undefined">

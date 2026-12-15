@@ -2,12 +2,10 @@
 // Sign with a mouse, pen or finger: smoothed strokes that thin with speed and follow pen pressure; undo and clear.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSignaturePad } from '@uispace/core/signature-pad'
 
 @Component({
   selector: 'us-signature-pad',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="signature-pad" [attr.data-empty-pad]="state().empty ? '' : undefined">

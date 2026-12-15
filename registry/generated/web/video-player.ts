@@ -2,11 +2,10 @@
 // A video player with its own controls: a big play button that shrinks away, a scrubber to click or drag, time, mute and full screen.
 // <us-video-player>: set `src`, `poster`, `caption`, `captions`, `captionsLang`, `duration` as properties, listen for "playchange" (the event's detail).
 import { createVideoPlayer } from '@uispace/core/video-player'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, text, toggle } from '@uispace/web/render'
 
 export class VideoPlayerElement extends HTMLElement {
 
-  #given?: Node[]
   #controller = createVideoPlayer({
     src: undefined,
     poster: undefined,
@@ -65,7 +64,6 @@ export class VideoPlayerElement extends HTMLElement {
 
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
-    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
     const n0 = document.createElement('figure')

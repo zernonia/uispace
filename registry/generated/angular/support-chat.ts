@@ -2,7 +2,6 @@
 // Support chat: who is online, the conversation, and quick replies that send themselves.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createSupportChat, type ChatMessage, type Avatar } from '@uispace/core/blocks/support-chat'
 import { AvatarStack } from './avatar-stack'
 import { Status } from './status'
@@ -10,7 +9,7 @@ import { Chat } from './chat'
 
 @Component({
   selector: 'us-support-chat',
-  imports: [NgTemplateOutlet, AvatarStack, Status, Chat],
+  imports: [AvatarStack, Status, Chat],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="support-chat" data-block [attr.data-visible]="state().visible ? '' : undefined">

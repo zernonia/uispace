@@ -2,13 +2,12 @@
 // Where the members of a community are, on a turning globe, beside a list with each one’s local time; “Awake now” keeps only those in daytime, and choosing a member turns the globe to them.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createCommunityGlobe, type GeoInput, type CommunityMember } from '@uispace/core/blocks/community-globe'
 import { GlobeMap } from './globe-map'
 
 @Component({
   selector: 'us-community-globe',
-  imports: [NgTemplateOutlet, GlobeMap],
+  imports: [GlobeMap],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="community-globe" data-block [attr.data-visible]="state().visible ? '' : undefined">

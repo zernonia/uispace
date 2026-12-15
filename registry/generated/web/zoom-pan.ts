@@ -2,7 +2,7 @@
 // Pan and zoom anything, after react-zoom-pan-pinch: wheel, pinch and double-click to zoom, drag and fling to pan with a rubber-band edge, and a small zoom bar.
 // <us-zoom-pan>: set `minScale`, `maxScale`, `initialScale`, `step`, `controls`, `free` as properties, listen for "transform" (the event's detail); children fill the content.
 import { createZoomPan } from '@uispace/core/zoom-pan'
-import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import { attr, slotted, text, toggle } from '@uispace/web/render'
 
 export class ZoomPanElement extends HTMLElement {
 
@@ -81,7 +81,7 @@ export class ZoomPanElement extends HTMLElement {
     n2.style.display = 'contents'
     const n2given = slotted(given, 'default')
     const n2render = n2given.length ? () => n2given : undefined
-    const n2fallback = n2render ? undefined : (() => {
+    if (!n2render) (() => {
 
       n2.append()
       return () => {

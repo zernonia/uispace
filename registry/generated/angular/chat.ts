@@ -2,12 +2,10 @@
 // Message bubbles grouped by sender, a typing indicator, and new messages that spring in from their side.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import { createChat, type ChatMessage } from '@uispace/core/chat'
 
 @Component({
   selector: 'us-chat',
-  imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="chat">
