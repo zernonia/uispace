@@ -3,6 +3,54 @@
   "date": "2026-12-15",
   "notes": [
    {
+    "text": "Re-shoot every card, anatomy and share picture",
+    "kind": "improved",
+    "pro": false,
+    "commit": "7fd6b20"
+   },
+   {
+    "text": "⌘K palette: the highlight sits exactly on its row",
+    "kind": "improved",
+    "pro": false,
+    "commit": "3e85fed"
+   },
+   {
+    "text": "⌘K palette: one search over the whole site",
+    "kind": "improved",
+    "pro": false,
+    "commit": "08f67f2"
+   },
+   {
+    "text": "Uptime bars: the next tooltip shows at once while you sweep across the bars",
+    "kind": "improved",
+    "pro": false,
+    "commit": "315cdc8"
+   },
+   {
+    "text": "Form fields share one look: select in the same well as inputs, one edge on input groups",
+    "kind": "improved",
+    "pro": false,
+    "commit": "d8a9dbb"
+   },
+   {
+    "text": "Stat card sparkline and hero underline: draw in without gaps",
+    "kind": "improved",
+    "pro": false,
+    "commit": "e1b24d7"
+   },
+   {
+    "text": "Data list demo: keep primitive demo styles to primitive demos",
+    "kind": "improved",
+    "pro": false,
+    "commit": "e4f2d63"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "ed827c5"
+   },
+   {
     "text": "Re-shoot the primitive cards and anatomy whose demos gained a surface",
     "kind": "improved",
     "pro": false,
