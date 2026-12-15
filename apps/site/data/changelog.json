@@ -3,6 +3,54 @@
   "date": "2026-12-16",
   "notes": [
    {
+    "text": "Compatibility page, and 0.2.0 release notes with what to change when upgrading",
+    "kind": "improved",
+    "pro": false,
+    "commit": "262c9b0"
+   },
+   {
+    "text": "pnpm test:install: install uispace into eight real projects and record it",
+    "kind": "improved",
+    "pro": false,
+    "commit": "cdd02d3"
+   },
+   {
+    "text": "Registry items list @ui-sdk/core",
+    "kind": "improved",
+    "pro": false,
+    "commit": "9f84f1d"
+   },
+   {
+    "text": "Usage snippets bring their own data, so they compile when pasted",
+    "kind": "improved",
+    "pro": false,
+    "commit": "4f3b281"
+   },
+   {
+    "text": "Charts and maps you walk with the arrows are applications, and say what they show",
+    "kind": "improved",
+    "pro": false,
+    "commit": "8a519f3"
+   },
+   {
+    "text": "Redraw the home share picture",
+    "kind": "improved",
+    "pro": false,
+    "commit": "fa16199"
+   },
+   {
+    "text": "Home share picture carries the new headline",
+    "kind": "improved",
+    "pro": false,
+    "commit": "1904c15"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "8b961a9"
+   },
+   {
     "text": "Docs: install troubleshooting, load the theme from CSS",
     "kind": "improved",
     "pro": false,
