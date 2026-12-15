@@ -1,8 +1,8 @@
 {
  "accordion": {
-  "w": 798,
-  "h": 426,
-  "hash": "a4dd9fe698f67770"
+  "w": 790,
+  "h": 446,
+  "hash": "41bb5648a4513c11"
  },
  "agenda": {
   "w": 756,
@@ -62,7 +62,7 @@
  "autocomplete": {
   "w": 790,
   "h": 449,
-  "hash": "69c768f385a9241b"
+  "hash": "41bb5648a4513c11"
  },
  "avatar": {
   "w": 340,
@@ -175,9 +175,9 @@
   "hash": "9b3d1e4a8976d237"
  },
  "collapsible": {
-  "w": 676,
-  "h": 395,
-  "hash": "a4dd9fe698f67770"
+  "w": 790,
+  "h": 430,
+  "hash": "41bb5648a4513c11"
  },
  "color-palette": {
   "w": 805,
@@ -187,7 +187,7 @@
  "color-picker": {
   "w": 795,
   "h": 452,
-  "hash": "a4dd9fe698f67770"
+  "hash": "41bb5648a4513c11"
  },
  "column-chart": {
   "w": 828,
@@ -410,9 +410,9 @@
   "hash": "8ae5c2f6b4d49231"
  },
  "image-cropper": {
-  "w": 813,
-  "h": 448,
-  "hash": "69c768f385a9241b"
+  "w": 811,
+  "h": 452,
+  "hash": "41bb5648a4513c11"
  },
  "image-zoom": {
   "w": 775,
@@ -457,7 +457,7 @@
  "label": {
   "w": 713,
   "h": 344,
-  "hash": "a4dd9fe698f67770"
+  "hash": "41bb5648a4513c11"
  },
  "lightbox": {
   "w": 790,
@@ -521,8 +521,8 @@
  },
  "meter": {
   "w": 805,
-  "h": 383,
-  "hash": "a4dd9fe698f67770"
+  "h": 389,
+  "hash": "41bb5648a4513c11"
  },
  "mini-calendar": {
   "w": 790,
@@ -537,7 +537,7 @@
  "navigation-menu": {
   "w": 805,
   "h": 452,
-  "hash": "a4dd9fe698f67770"
+  "hash": "41bb5648a4513c11"
  },
  "notification-bell": {
   "w": 783,
@@ -621,8 +621,8 @@
  },
  "progress": {
   "w": 805,
-  "h": 383,
-  "hash": "a4dd9fe698f67770"
+  "h": 389,
+  "hash": "41bb5648a4513c11"
  },
  "progress-ring": {
   "w": 363,
@@ -745,9 +745,9 @@
   "hash": "69c768f385a9241b"
  },
  "separator": {
-  "w": 348,
-  "h": 201,
-  "hash": "69c768f385a9241b"
+  "w": 357,
+  "h": 210,
+  "hash": "41bb5648a4513c11"
  },
  "settings-list": {
   "w": 783,
@@ -792,7 +792,7 @@
  "slider": {
   "w": 820,
   "h": 391,
-  "hash": "69c768f385a9241b"
+  "hash": "41bb5648a4513c11"
  },
  "sortable-list": {
   "w": 899,
@@ -851,8 +851,8 @@
  },
  "tabs": {
   "w": 790,
-  "h": 417,
-  "hash": "a4dd9fe698f67770"
+  "h": 406,
+  "hash": "41bb5648a4513c11"
  },
  "terminal": {
   "w": 775,
@@ -955,9 +955,9 @@
   "hash": "b984d4e6ac5d2bef"
  },
  "tree": {
-  "w": 768,
-  "h": 419,
-  "hash": "a4dd9fe698f67770"
+  "w": 752,
+  "h": 452,
+  "hash": "41bb5648a4513c11"
  },
  "treemap-chart": {
   "w": 783,
