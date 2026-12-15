@@ -3,6 +3,24 @@
   "date": "2026-12-15",
   "notes": [
    {
+    "text": "Re-shoot the primitive cards and anatomy whose demos gained a surface",
+    "kind": "improved",
+    "pro": false,
+    "commit": "81a78e3"
+   },
+   {
+    "text": "Primitive demos: surfaces for the bare ones",
+    "kind": "improved",
+    "pro": false,
+    "commit": "7572f4b"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "1f83ce0"
+   },
+   {
     "text": "Checkbox: draw the tick instead of popping the box",
     "kind": "improved",
     "pro": false,
