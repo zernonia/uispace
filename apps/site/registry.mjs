@@ -42,9 +42,11 @@ export function buildRegistry(catalog, docs, out, site) {
       let files = []
       let note = ''
       if (c.kind === 'template') {
+        // Where the CLIs put a template (components/uispace/templates/<slug>/), its blocks two
+        // folders up, so two templates never overwrite each other's page.
         files = [
-          { path: PAGE[f], content: read(join(root, 'registry/generated-templates', f, `${c.slug}.${EXT[f]}`)) },
-          { path: 'content.ts', content: read(join(root, 'registry/generated-templates/content', `${c.slug}.ts`)) },
+          { path: `components/uispace/templates/${c.slug}/${PAGE[f]}`, content: aliasBlocks(read(join(root, 'registry/generated-templates', f, `${c.slug}.${EXT[f]}`))) },
+          { path: `components/uispace/templates/${c.slug}/content.ts`, content: read(join(root, 'registry/generated-templates/content', `${c.slug}.ts`)) },
         ]
         note = `Also add these blocks to components/uispace/: ${c.blocks.join(', ')} (each is its own registry item).`
       } else if (c.kind === 'primitive') {
@@ -66,7 +68,9 @@ export function buildRegistry(catalog, docs, out, site) {
         framework: f,
         pro: c.pro,
         dependencies: d.install?.[f] ?? [],
-        setup: c.kind === 'primitive' ? [] : ["import '@uispace/theme' once, in your app's entry file"],
+        // In the CSS, as the CLIs do: a TypeScript entry file can't import a stylesheet without
+        // a declaration for it (TypeScript 6 checks side-effect imports).
+        setup: c.kind === 'primitive' ? [] : ['Add @import "@uispace/theme"; to your global stylesheet, once (or import \'@uispace/theme\' from a bundled entry file that allows CSS imports)'],
         files,
         usage: d.usage?.[f] ?? '',
         ...(note ? { note } : {}),
