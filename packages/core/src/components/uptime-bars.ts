@@ -11,7 +11,7 @@ export function createUptimeBars(options: Options) {
   return define(options, {
     props: ['services', 'label'],
     defaults: { label: '' },
-    local: { hover: '' },
+    local: { hover: '', warm: false },
     reveal: 0.3,
     view: (p, l) => {
       const services = (p.services ?? []).map((s) => {
@@ -29,11 +29,17 @@ export function createUptimeBars(options: Options) {
           span: `${n} days ago`,
         }
       })
-      return { label: p.label ?? '', services, all: services.every((s) => s.state === 'up') ? 'All systems operational' : 'Some systems are degraded' , ok: services.every((s) => s.state === 'up') }
+      return { label: p.label ?? '', warm: l.warm, services, all: services.every((s) => s.state === 'up') ? 'All systems operational' : 'Some systems are degraded' , ok: services.every((s) => s.state === 'up') }
     },
-    actions: ({ update }) => ({
-      hover(key: string) { update({ hover: key }) },
-      leave() { update({ hover: '' }) },
-    }),
+    actions: ({ update, local }) => {
+      // Moving from one bar to the next leaves the first a moment before it enters the second.
+      // A tip that was showing in the last 400ms makes the next one show at once (data-warm),
+      // so only the first tip of a sweep rises in.
+      let left = 0
+      return {
+        hover(key: string) { update({ hover: key, warm: local().hover !== '' || performance.now() - left < 400 }) },
+        leave() { left = performance.now(); update({ hover: '' }) },
+      }
+    },
   })
 }

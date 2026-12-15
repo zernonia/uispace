@@ -30,7 +30,7 @@ export function UptimeBars(props: UptimeBarsProps) {
   })
 
   return (
-    <section data-slot="uptime-bars" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="uptime-bars" ref={root} data-visible={state().visible ? '' : undefined} data-warm={state().warm ? '' : undefined}>
       <header data-slot="uptime-bars-head" data-ok={state().ok ? '' : undefined}><span aria-hidden="true"></span><b>{state().all}</b></header>
       <For each={state().services} keyed={(s: any) => s.id}>
         {(s$: () => any) => (

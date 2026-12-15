@@ -10,7 +10,7 @@ import { createUptimeBars, type Service } from '@uispace/core/uptime-bars'
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="uptime-bars" [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="uptime-bars" [attr.data-visible]="state().visible ? '' : undefined" [attr.data-warm]="state().warm ? '' : undefined">
       <header data-slot="uptime-bars-head" [attr.data-ok]="state().ok ? '' : undefined"><span aria-hidden="true"></span><b>{{ state().all }}</b></header>
       @for (s of state().services; track s.id) {
         <div data-slot="uptime-bars-service">
