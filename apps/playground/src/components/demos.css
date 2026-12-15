@@ -377,3 +377,86 @@
 .bd-row:has(> .bd-cell) {
   align-items: stretch;
 }
+
+/* Primitives that draw nothing round themselves get a surface in the demo, so a demo reads as a
+   piece of an app rather than loose text: the collapsible, the tree, the vertical navigation menu,
+   the image croppers, a lone progress or meter, the separator demos and the tab panel. Lone inputs,
+   sliders and accordions stop at a readable width instead of running across the stage. */
+.frame[data-primitive] :is(
+  [data-slot=collapsible],
+  [data-slot=tree],
+  [data-slot=navigation-menu][data-orientation=vertical],
+  [data-slot=stack]:has(> [data-slot=image-cropper]),
+  [data-slot=image-cropper][data-mode=frame],
+  .frame > [data-slot=progress],
+  .frame > [data-slot=meter],
+  .frame > [data-slot=row]:has(> [data-slot=separator][data-orientation=vertical]):has(> [data-slot=stack]),
+  .frame > [data-slot=stack]:has(> [data-slot=separator]):not(:has([data-slot=button], button))
+) {
+  box-sizing: border-box;
+  border: 1px solid var(--ui-border);
+  border-radius: 14px;
+  background: var(--us-raised);
+  box-shadow: var(--us-shadow-sm);
+}
+
+.frame[data-primitive] [data-slot=collapsible] { width: 20rem; overflow: hidden }
+.frame[data-primitive] [data-slot=collapsible-trigger] {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; height: auto; padding: 14px 16px; border: 0; border-radius: 0; background: none; box-shadow: none; text-align: start;
+}
+.frame[data-primitive] [data-slot=collapsible-trigger]:hover { background: var(--ui-muted) }
+.frame[data-primitive] [data-slot=collapsible-trigger] [data-slot=stack] { gap: 2px }
+.frame[data-primitive] [data-slot=collapsible-trigger] > span:first-child > span:first-child { font-weight: 550 }
+.frame[data-primitive] [data-slot=collapsible-panel] > * { padding: 5px 16px }
+.frame[data-primitive] [data-slot=collapsible-panel] > :last-child { padding-bottom: 14px }
+.frame[data-primitive] [data-slot=collapsible-panel] { border-top: 1px solid var(--ui-border) }
+.frame[data-primitive] [data-slot=collapsible-panel] > :first-child { padding-top: 12px }
+
+.frame[data-primitive] [data-slot=tree] { width: 16rem; padding: 6px }
+.frame[data-primitive] [data-slot=navigation-menu][data-orientation=vertical] { width: 13rem; padding: 6px }
+.frame[data-primitive] [data-slot=navigation-menu][data-orientation=vertical] [data-slot=navigation-menu-list] { width: 100% }
+.frame[data-primitive] [data-slot=navigation-menu][data-orientation=vertical] :is([data-slot=navigation-menu-trigger], [data-slot=navigation-menu-link]) { width: 100%; justify-content: space-between }
+
+/* Croppers: the picture is the card's body, the buttons sit in a toolbar round it. */
+.frame[data-primitive] [data-slot=stack]:has(> [data-slot=image-cropper]) { width: 24rem; padding: 12px; gap: 12px }
+.frame[data-primitive] [data-slot=stack]:has(> [data-slot=image-cropper]) [data-slot=image-cropper] { width: 100% }
+.frame[data-primitive] [data-slot=stack]:has(> [data-slot=image-cropper]) > [data-slot=controls] { display: flex; gap: 6px; justify-content: flex-start }
+.frame[data-primitive] [data-slot=stack]:has(> [data-slot=image-cropper]) > :last-child:not([data-slot=image-cropper]) { display: flex; gap: 6px; justify-content: flex-end }
+.frame[data-primitive] [data-slot=stack]:has(> [data-slot=image-cropper]) button:not([data-slot]) { height: calc(var(--ui-spacing) * 8); padding: 0 12px; font-size: 13px }
+.frame[data-primitive] [data-slot=image-cropper][data-mode=frame] { padding: 14px; gap: 12px }
+.frame[data-primitive] [data-slot=image-cropper][data-mode=frame] > [data-slot=row] { gap: 10px; width: 100% }
+.frame[data-primitive] [data-slot=image-cropper][data-mode=frame] [data-slot=image-cropper-zoom] { flex: 1 }
+.frame[data-primitive] [data-slot=image-cropper][data-mode=frame] > [data-slot=row]:last-child { justify-content: flex-end }
+
+.frame[data-primitive] > :is([data-slot=progress], [data-slot=meter]) { width: 22rem; padding: 14px 16px }
+.frame[data-primitive] > [data-slot=row]:has(> [data-slot=separator][data-orientation=vertical]):has(> [data-slot=stack]) { padding: 14px 20px; gap: 20px }
+.frame[data-primitive] > [data-slot=row]:has(> [data-slot=separator]) > [data-slot=stack] > span:first-child { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums }
+.frame[data-primitive] > [data-slot=stack]:has(> [data-slot=separator]):not(:has([data-slot=button], button)) { width: 22rem; padding: 16px }
+.frame[data-primitive] > [data-slot=stack]:has(> [data-slot=separator]) :is(h3, p) { margin: 0 }
+
+.frame[data-primitive] > [data-slot=tabs][data-orientation=horizontal] { width: 26rem }
+.frame[data-primitive] > [data-slot=tabs] > [data-slot=tabs-panel] {
+  min-height: 4.5rem; padding: 14px 16px; border: 1px solid var(--ui-border); border-radius: 12px; background: var(--us-raised);
+  color: var(--ui-foreground); text-align: start;
+}
+.frame[data-primitive] > [data-slot=tabs][data-orientation=vertical] > [data-slot=tabs-panel] { flex: 1; min-width: 16rem }
+
+.frame[data-primitive] > :is([data-slot=accordion], [data-slot=slider], [data-slot=autocomplete-input], [data-slot=field]:has(> [data-slot=autocomplete-input])) { width: 24rem; max-width: 100% }
+
+.frame[data-primitive] [data-slot=color-picker] > [data-slot=row]:has(> [data-slot=color-picker-channel-input]) { display: flex; flex-direction: row; gap: 6px }
+.frame[data-primitive] [data-slot=color-picker-channel-input] { width: 4rem; min-width: 0 }
+.frame[data-primitive] [data-slot=image-cropper][data-mode=frame] > [data-slot=row] { display: flex; flex-direction: row; align-items: center }
+.frame[data-primitive] [data-slot=color-picker] > [data-slot=popover-trigger] { width: auto; height: auto; padding: 5px; border-radius: 10px }
+.frame[data-primitive] [data-slot=color-picker] > [data-slot=popover-trigger] > [data-slot=color-picker-swatch] { width: 28px; height: 28px; border-radius: 7px }
+.frame[data-primitive] [data-slot=image-cropper][data-mode=frame] > [data-slot=row] { flex-wrap: nowrap }
+.frame[data-primitive] [data-slot=image-cropper][data-mode=frame] [data-slot=image-cropper-zoom] { min-width: 0; width: auto }
+.frame[data-primitive] [data-slot=color-picker]:has(> [data-slot=popover-trigger]) { align-items: center }
+.frame[data-primitive] [data-slot=color-picker] > [data-slot=popover-trigger] { align-self: center; width: fit-content }
+.frame[data-primitive] [data-slot=collapsible-panel] [data-slot=row] { display: flex; justify-content: space-between; gap: 12px; font-size: 13px }
+.frame[data-primitive] [data-slot=collapsible-panel] [data-slot=row] > :last-child { color: var(--ui-muted-foreground); font-variant-numeric: tabular-nums }
+/* Web Components wrap the trigger and the channel inputs in their own elements. */
+.frame[data-primitive] [data-slot=color-picker] [data-slot=popover-trigger] { width: fit-content; height: auto; padding: 5px; border-radius: 10px }
+.frame[data-primitive] [data-slot=color-picker] [data-slot=popover-trigger] > [data-slot=color-picker-swatch] { display: block; width: 28px; height: 28px; border-radius: 7px }
+.frame[data-primitive] [data-slot=color-picker] > [data-slot=row]:has([data-slot=color-picker-channel-input]) { display: flex; flex-flow: row nowrap; align-items: center; gap: 6px }
+.frame[data-primitive] [data-slot=color-picker]:has([data-slot=popover-trigger]) { display: flex; flex-direction: column; align-items: center }
