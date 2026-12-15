@@ -25,12 +25,12 @@ export const itemUrl = (site, fw, name) => `${site}/r/${SHADCN[fw].dir ? `${SHAD
 /** The registry's URL template, for components.json "registries". */
 export const registryTemplate = (site, fw) => itemUrl(site, fw, '{name}')
 
-const PRIMITIVE_PKG = { react: '@ui-sdk/react', vue: '@ui-sdk/vue', svelte: '@ui-sdk/svelte' }
-
-function dependencies(c, fw) {
-  if (c.kind === 'primitive') return [PRIMITIVE_PKG[fw], '@ui-sdk/core']
-  const scene = c.kind === 'three' || c.kind === 'webgl'
-  return ['@uispace/core', '@ui-sdk/core', 'animejs', ...(scene ? ['@uispace/scenes', 'three'] : [])]
+/** The packages an item installs: the same list as its docs page's Installation (docs.mjs, so a
+ *  tile map brings maplibre-gl here too), less the theme, which comes in as the theme item. UI SDK's
+ *  core goes along with uispace's (its peer). */
+function dependencies(c, fw, docs) {
+  const listed = docs[c.slug]?.install?.[fw] ?? []
+  return [...new Set([...listed.filter((p) => p !== '@uispace/theme'), '@ui-sdk/core'])]
 }
 
 const typeOf = (c) => (c.kind === 'block' || c.kind === 'template' ? 'registry:block' : 'registry:ui')
@@ -70,7 +70,7 @@ export function buildShadcn(catalog, docs, out, site, read) {
         type: typeOf(c),
         title: c.title,
         description: c.description,
-        dependencies: dependencies(c, fw),
+        dependencies: dependencies(c, fw, docs),
         registryDependencies: deps,
         files: got.files.map((f) => ({
           path: `registry/uispace/${f.name}`,
