@@ -282,9 +282,25 @@
     }
   }
 
-  [data-slot="select-trigger"] {
-    background: var(--us-raised);
-    box-shadow: var(--us-inset), var(--us-shadow-sm);
+  /* A select is a field like the others: same well, same edge, same hover. */
+
+  /* An input inside an input group is the group's text, not a second field: the group draws the
+     well and the edge, once. */
+  [data-slot="input-group"] > [data-slot="input"] {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+
+    &:hover { border-color: transparent; }
+  }
+
+  [data-slot="input-group"] {
+    border-color: var(--ui-input);
+    background: var(--ui-background);
+
+    &:hover:not([data-disabled], :focus-within) {
+      border-color: color-mix(in oklab, var(--ui-input) 70%, var(--ui-foreground));
+    }
   }
 
   /* Switch: a thumb that travels on a bouncy spring and squashes while pressed. */
