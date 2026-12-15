@@ -8983,3 +8983,107 @@ details > summary .i:last-child {
   .cmdk[open] .cmdk-box, .cmdk[data-closing] .cmdk-box, .cmdk::backdrop { animation: none; }
   .cmdk-pill { transition: none; }
 }
+
+/* Palette pages (framework, theme, browse): a breadcrumb in the search box, rows that slide. */
+.cmdk-crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  height: 26px;
+  padding: 0 9px 0 5px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--us-selected-bg);
+  color: var(--us-primary-ink);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 550;
+  cursor: pointer;
+  animation: cmdk-crumb-in var(--us-spring-snappy-duration) var(--us-spring-snappy);
+
+  & svg { width: 14px; height: 14px; }
+  &:hover { background: color-mix(in oklab, var(--ui-primary) 20%, transparent); }
+  &[hidden] { display: none; }
+}
+
+@keyframes cmdk-crumb-in { from { opacity: 0; transform: translateX(8px) scale(0.92); } }
+
+.cmdk-scopes {
+  transition: margin-top 260ms var(--us-spring-snappy), opacity 160ms ease;
+}
+
+.cmdk[data-sub] .cmdk-scopes {
+  margin-top: -45px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cmdk-head { position: relative; z-index: 2; background: var(--panel); }
+
+.cmdk-stage {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+
+  & > * { grid-area: 1 / 1; min-height: 0; }
+}
+
+/* Like a phone's navigation: going in, the new page slides over from the right and the last one
+   drifts left and dims under it; going back, the page slides off to the right and uncovers the
+   last. The page on top is opaque and casts a soft edge. */
+.cmdk-body, .cmdk-ghost { background: var(--panel); }
+.cmdk-ghost { pointer-events: none; }
+.cmdk-body[data-enter][data-dir="1"] { z-index: 1; animation: cmdk-cover-in 380ms var(--us-spring-snappy) both; }
+.cmdk-ghost[data-dir="1"] { z-index: 0; animation: cmdk-under-out 380ms var(--us-spring-snappy) both; }
+.cmdk-ghost[data-dir="-1"] { z-index: 1; animation: cmdk-cover-out 300ms cubic-bezier(0.3, 0, 0.2, 1) both; }
+.cmdk-body[data-enter][data-dir="-1"] { z-index: 0; animation: cmdk-under-in 340ms var(--us-spring-snappy) both; }
+
+@keyframes cmdk-cover-in { from { transform: translateX(100%); box-shadow: -16px 0 32px -16px rgb(0 0 0 / 0.5); } to { box-shadow: -16px 0 32px -16px rgb(0 0 0 / 0); } }
+@keyframes cmdk-cover-out { from { box-shadow: -16px 0 32px -16px rgb(0 0 0 / 0.5); } to { transform: translateX(100%); box-shadow: -16px 0 32px -16px rgb(0 0 0 / 0); } }
+@keyframes cmdk-under-out { to { transform: translateX(-28%); opacity: 0.35; } }
+@keyframes cmdk-under-in { from { transform: translateX(-28%); opacity: 0.35; } }
+
+.cmdk-go { display: grid; place-items: center; flex: none; width: 24px; height: 24px; color: var(--faint); transition: transform 160ms ease, color 160ms ease; }
+.cmdk-go svg { width: 16px; height: 16px; }
+.cmdk-item[aria-selected="true"] .cmdk-go { color: var(--us-primary-ink); transform: translateX(2px); }
+
+.cmdk-tick {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  color: var(--us-primary-ink);
+  font-size: 12px;
+  font-weight: 550;
+
+  & svg { width: 15px; height: 15px; }
+}
+
+.cmdk-choices {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  & li { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; color: var(--dim); }
+  & li svg { width: 16px; height: 16px; flex: none; }
+  & li span { flex: 1; }
+  & li[data-on] { background: var(--us-selected-bg); color: var(--us-primary-ink); }
+}
+
+.cmdk-pv-doc[data-big] svg { width: 30px; height: 30px; padding: 10px; }
+.cmdk-now { color: var(--us-primary-ink); background: var(--us-selected-bg); border-color: transparent; }
+.cmdk-sub-only { display: none !important; }
+.cmdk[data-sub] .cmdk-sub-only { display: inline-flex !important; }
+.cmdk[data-sub] .cmdk-top-only { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cmdk-body[data-enter], .cmdk-ghost, .cmdk-crumb { animation: none; }
+  .cmdk-scopes { transition: none; }
+}
+@media (max-width: 760px) {
+  .cmdk[data-sub] .cmdk-sub-only { display: none !important; }
+}

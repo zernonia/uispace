@@ -30,8 +30,23 @@ interface Item {
   section?: PageHit['s'][number]
   ico: IconName | 'fw'
   fw?: string
+  /** Browse items: the kind they open. */
+  kind?: Kind
   /** Sections and actions only show once something is typed. */
   quiet?: boolean
+  /** Opens a page of its own (framework, theme…): the palette slides to these items. */
+  children?: () => Item[]
+  /** That page's name in the breadcrumb, and what its search box asks. */
+  pageName?: string
+  pageHint?: string
+  /** A page's item that is the setting now (marked with a tick). */
+  current?: () => boolean
+  /** The subtitle worked out when shown (a page's item tells what is chosen now). */
+  subNow?: () => string
+  /** One of a page's items: found from the top by search, but not listed there. */
+  leaf?: boolean
+  /** The page a leaf sits on, named beside it when it turns up in a search from the top. */
+  under?: string
 }
 
 export interface PaletteHost {
@@ -105,7 +120,9 @@ function score(item: Item, words: string[], recent: string[]): Match | null {
     total += best
   }
   const whole = fold(item.title).startsWith(words.join(' ')) ? 40 : 0
-  const boost = item.scope === 'components' ? 4 : item.scope === 'docs' && !item.section ? 3 : 0
+  // An action that opens a page (Change framework…) beats a doc that only mentions the word; a
+  // page's own choices sit a little under it when they turn up from the top.
+  const boost = item.children ? 12 : item.leaf ? -4 : item.scope === 'components' ? 4 : item.scope === 'docs' && !item.section ? 3 : 0
   const seen = recent.indexOf(item.key)
   return { score: total + whole + boost + (seen >= 0 ? 12 - seen : 0) - (item.section ? 6 : 0), marks }
 }
@@ -168,24 +185,42 @@ function pageItems(pages: PageHit[]): Item[] {
   })
 }
 
-function actionItems(host: PaletteHost): Item[] {
-  const theme: Item[] = (['light', 'dark', 'system'] as const).map((t) => ({
-    key: `a:theme-${t}`, scope: 'actions', title: t === 'system' ? 'Follow the system theme' : `Switch to the ${t} theme`, sub: 'Theme',
-    alias: `theme mode appearance ${t} ${t === 'system' ? 'auto' : ''} ${t === 'dark' ? 'night' : t === 'light' ? 'day' : ''}`, api: '', desc: 'Change how the site looks.', body: '',
-    run: () => host.setTheme(t), ico: t === 'light' ? 'sun' : t === 'dark' ? 'moon' : 'monitor',
+const FW_NAME = (id: string) => (id === 'web' ? 'Web Components' : FRAMEWORK_LABELS[id] ?? id)
+const THEME_NAME = { light: 'Light', dark: 'Dark', system: 'System' } as const
+
+function actionItems(host: PaletteHost, catalog: Entry[]): Item[] {
+  const themeNow = () => (document.documentElement.dataset.themeChoice ?? 'system') as keyof typeof THEME_NAME
+  const themes: Item[] = (['light', 'dark', 'system'] as const).map((t) => ({
+    key: `a:theme-${t}`, scope: 'actions', title: t === 'system' ? 'Follow the system' : `${THEME_NAME[t]} theme`, sub: t === 'system' ? 'Light or dark, as your device is set' : `Always ${t}`,
+    alias: `theme mode appearance ${t} ${t === 'system' ? 'auto' : ''} ${t === 'dark' ? 'night' : t === 'light' ? 'day' : ''}`, api: '', desc: t === 'system' ? 'Light or dark as your device is set, and it changes when your device does.' : `The site in ${t} colours, whatever your device is set to.`, body: '',
+    run: () => host.setTheme(t), ico: t === 'light' ? 'sun' : t === 'dark' ? 'moon' : 'monitor', current: () => themeNow() === t, leaf: true, under: 'Theme',
   }))
-  const fws: Item[] = Object.entries(FRAMEWORK_LABELS).map(([id, label]) => ({
-    key: `a:fw-${id}`, scope: 'actions', title: `Show the code for ${id === 'web' ? 'Web Components' : label}`, sub: 'Framework',
-    alias: `framework ${id} ${label} ${id === 'web' ? 'web components custom elements' : ''} switch`, api: '', desc: `Every example and install step on the site in ${id === 'web' ? 'Web Components' : label}.`, body: '',
-    run: () => host.setFramework(id), ico: 'fw', fw: id,
+  const fws: Item[] = Object.keys(FRAMEWORK_LABELS).map((id) => ({
+    key: `a:fw-${id}`, scope: 'actions', title: FW_NAME(id), sub: CLI_FWS.includes(id) ? 'Install with its shadcn CLI, or copy the files' : 'Copy the files in (CLI on the way)',
+    alias: `framework ${id} ${FRAMEWORK_LABELS[id]} ${id === 'web' ? 'web components custom elements lit' : ''} switch code show`, api: '', desc: `Every example, install step and code block on the site shows ${FW_NAME(id)}.`, body: '',
+    run: () => { host.setFramework(id); host.toast(`Showing ${FW_NAME(id)} code`) }, ico: 'fw', fw: id, current: () => host.framework() === id, leaf: true, under: 'Framework',
   }))
+  const customize: Item = { key: 'a:customize', scope: 'actions', title: 'Customize the theme', sub: 'Accent, radius and fonts, with the CSS to copy', alias: 'theme colours colors radius font accent palette customise', api: '', desc: 'Pick an accent, the radius and the fonts, and copy the CSS.', body: '', run: () => (document.querySelector<HTMLElement>('[data-theme-panel-toggle]')?.click()), ico: 'palette' }
+  const kinds: Item[] = COMPONENT_KINDS.concat(['block', 'template']).map((k) => {
+    const n = catalog.filter((e) => e.kind === k).length
+    return { key: `a:kind-${k}`, scope: 'actions', title: kindOf(k).label, sub: `${n} ${n === 1 ? 'item' : 'items'}`, alias: `browse category kind ${k} ${kindOf(k).label}`, api: '', desc: kindOf(k).blurb, body: '', href: `/browse/${k}/`, ico: 'browse', kind: k, leaf: true, under: 'Browse' } as Item
+  }).filter((i) => Number(i.sub.split(' ')[0]) > 0)
+
+  // The pages: an item that slides to its own list.
+  const pages: Item[] = [
+    { key: 'a:fw', scope: 'actions', title: 'Change framework…', sub: '', subNow: () => `Showing ${FW_NAME(host.framework())}`, alias: 'framework switch react vue svelte solid angular web components code language', api: '', desc: 'Pick the framework every example and install step on the site is shown in.', body: '',
+      children: () => fws, pageName: 'Framework', pageHint: 'Pick a framework…', ico: 'code' },
+    { key: 'a:theme', scope: 'actions', title: 'Change theme…', sub: '', subNow: () => `${THEME_NAME[themeNow()]} now`, alias: 'theme mode appearance light dark system auto colours', api: '', desc: 'Light, dark or as your device is set, or customize the colours, radius and fonts.', body: '',
+      children: () => [...themes, customize], pageName: 'Theme', pageHint: 'Pick a theme…', ico: 'scheme' },
+    { key: 'a:browse', scope: 'actions', title: 'Browse a category…', sub: `${COMPONENT_KINDS.length + 2} categories, ${catalog.length} items`, alias: 'browse category kinds all components blocks templates charts maps motion primitives', api: '', desc: 'Every primitive, UI component, chart, map, block and template, a shelf per kind.', body: '',
+      children: () => kinds, pageName: 'Browse', pageHint: 'Pick a category…', ico: 'browse' },
+  ]
   const copy = async (text: string, what: string) => {
     await navigator.clipboard.writeText(text)
     host.toast(`${what} copied`)
   }
   const onComponent = () => location.pathname.match(/^\/c\/([^/]+)\/$/)?.[1]
   const rest: Item[] = [
-    { key: 'a:customize', scope: 'actions', title: 'Customize the theme', sub: 'Theme', alias: 'theme colours colors radius font accent palette customise', api: '', desc: 'Pick an accent, the radius and the fonts, and copy the CSS.', body: '', run: () => (document.querySelector<HTMLElement>('[data-theme-panel-toggle]')?.click()), ico: 'palette' },
     { key: 'a:copy-link', scope: 'actions', title: 'Copy the link to this page', sub: 'Page', alias: 'copy url link share', api: '', desc: location.href, body: '', run: () => copy(location.href, 'Link'), ico: 'copy' },
     { key: 'a:markdown', scope: 'actions', title: 'Copy this page as Markdown', sub: 'Page', alias: 'copy markdown md llm ai prompt docs', api: '', desc: 'The component’s docs as Markdown, for an AI chat or your notes.', body: '', ico: 'markdown',
       run: async () => {
@@ -197,7 +232,7 @@ function actionItems(host: PaletteHost): Item[] {
     { key: 'a:github', scope: 'actions', title: 'Open the GitHub repository', sub: 'Link', alias: 'github repo source code star issues', api: '', desc: REPO.replace('https://', ''), body: '', run: () => void open(REPO, '_blank', 'noopener'), ico: 'arrow' },
     { key: 'a:llms', scope: 'actions', title: 'Open llms.txt', sub: 'Link', alias: 'llms txt ai index markdown agents', api: '', desc: 'Every component in one index, for language models.', body: '', run: () => void open('/llms.txt', '_blank', 'noopener'), ico: 'bot' },
   ]
-  return [...theme, ...fws, ...rest].map((a) => ({ ...a, quiet: true }))
+  return [...pages, customize, ...rest, ...fws, ...themes, ...kinds].map((a) => ({ ...a, quiet: true }))
 }
 
 // ---------------------------------------------------------------- the palette
@@ -216,19 +251,21 @@ function build(host: PaletteHost) {
   dialog.innerHTML = `<div class="cmdk-box">
     <div class="cmdk-head">
       ${icon('search', 'cmdk-search-icon')}
+      <button type="button" class="cmdk-crumb" hidden aria-label="Back">${icon('prev')}<span></span></button>
       <input class="cmdk-input" type="text" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search components, docs, utilities…  ( > for actions )" aria-label="Search">
       <kbd data-slot="kbd" class="cmdk-esc">Esc</kbd>
     </div>
     <div class="cmdk-scopes" role="tablist" aria-label="Show">${SCOPES.map(([id, label]) => `<button type="button" role="tab" data-scope="${id}" aria-selected="${id === 'all'}">${label}<small></small></button>`).join('')}</div>
-    <div class="cmdk-body">
+    <div class="cmdk-stage"><div class="cmdk-body">
       <div class="cmdk-list" id="cmdk-list" role="listbox" aria-label="Results"><i class="cmdk-pill" aria-hidden="true"></i><div class="cmdk-rows"></div></div>
       <aside class="cmdk-preview" aria-live="polite"></aside>
-    </div>
+    </div></div>
     <div class="cmdk-foot">
       <span><kbd data-slot="kbd">↑</kbd><kbd data-slot="kbd">↓</kbd> move</span>
       <span><kbd data-slot="kbd">↵</kbd> open</span>
-      <span><kbd data-slot="kbd">${isMac ? '⌘' : 'Ctrl'}</kbd><kbd data-slot="kbd">↵</kbd> new tab</span>
-      <span><kbd data-slot="kbd">Tab</kbd> next section</span>
+      <span class="cmdk-top-only"><kbd data-slot="kbd">${isMac ? '⌘' : 'Ctrl'}</kbd><kbd data-slot="kbd">↵</kbd> new tab</span>
+      <span class="cmdk-top-only"><kbd data-slot="kbd">Tab</kbd> next section</span>
+      <span class="cmdk-sub-only"><kbd data-slot="kbd">⌫</kbd> back</span>
       <span class="cmdk-count"></span>
     </div>
   </div>`
@@ -240,8 +277,12 @@ function build(host: PaletteHost) {
   const preview = dialog.querySelector<HTMLElement>('.cmdk-preview')!
   const count = dialog.querySelector<HTMLElement>('.cmdk-count')!
   const tabs = [...dialog.querySelectorAll<HTMLButtonElement>('[data-scope]')]
+  const body = dialog.querySelector<HTMLElement>('.cmdk-body')!
+  const stage = dialog.querySelector<HTMLElement>('.cmdk-stage')!
+  const crumb = dialog.querySelector<HTMLButtonElement>('.cmdk-crumb')!
+  const TOP_HINT = input.placeholder
 
-  let items: Item[] = [...componentItems(host.catalog), ...actionItems(host)]
+  let items: Item[] = [...componentItems(host.catalog), ...actionItems(host, host.catalog)]
   let pagesLoaded = false
   const loadPages = fetch('/search.json')
     .then((r) => (r.ok ? (r.json() as Promise<PageHit[]>) : []))
@@ -254,6 +295,8 @@ function build(host: PaletteHost) {
     .catch(() => {})
   void loadPages
 
+  // The pages opened from the top (framework, theme…), with the query and row to come back to.
+  const stack: { item: Item; items: Item[]; query: string; active: number }[] = []
   let scope: Scope = 'all'
   let shown: Item[] = []
   let active = 0
@@ -270,6 +313,15 @@ function build(host: PaletteHost) {
   const byKey = (key: string) => items.find((i) => i.key === key)
 
   function results(): { label: string; items: Item[] }[] {
+    const page = stack[stack.length - 1]
+    if (page) {
+      words = fold(input.value).trim().split(/\s+/).filter(Boolean)
+      if (!words.length) return [{ label: page.item.pageName!, items: page.items }]
+      const hits = page.items.map((item) => ({ item, m: score(item, words, []) })).filter((h): h is { item: Item; m: Match } => !!h.m).sort((a, b) => b.m.score - a.m.score)
+      marksOf = new Map(hits.map((h) => [h.item, h.m.marks]))
+      total = hits.length
+      return [{ label: page.item.pageName!, items: hits.map((h) => h.item) }]
+    }
     const raw = input.value.trim()
     const actionsOnly = raw.startsWith('>')
     const q = fold(actionsOnly ? raw.slice(1) : raw).trim()
@@ -277,7 +329,7 @@ function build(host: PaletteHost) {
     const pool = items.filter((i) => (actionsOnly ? i.scope === 'actions' : scope === 'all' || i.scope === scope))
     const r = recent()
     if (!words.length) {
-      if (actionsOnly || scope === 'actions') return [{ label: 'Actions', items: pool }]
+      if (actionsOnly || scope === 'actions') return [{ label: 'Actions', items: pool.filter((i) => !i.leaf) }]
       if (scope !== 'all') return [{ label: SCOPES.find((s) => s[0] === scope)![1], items: pool.filter((i) => !i.quiet) }]
       const recents = r.map(byKey).filter((i): i is Item => !!i)
       return [
@@ -319,6 +371,7 @@ function build(host: PaletteHost) {
     if (e && e.kind !== 'three' && e.kind !== 'webgl') return `<span class="cmdk-thumb" data-kind="${e.kind}"><img src="/shots/${e.slug}-${theme()}.webp" alt="" loading="lazy" decoding="async"></span>`
     if (e) return `<span class="cmdk-thumb cmdk-ico">${kindIcon(e.kind)}</span>`
     if (i.ico === 'fw' && i.fw) return `<span class="cmdk-thumb cmdk-ico cmdk-fw">${fwMark(i.fw)}</span>`
+    if (i.kind) return `<span class="cmdk-thumb cmdk-ico">${kindIcon(i.kind)}</span>`
     return `<span class="cmdk-thumb cmdk-ico">${icon(i.ico as IconName)}</span>`
   }
   const badges = (i: Item) => (i.entry?.pro ? '<i class="tag-pro" data-slot="badge" data-variant="warning">PRO</i>' : '') + (i.entry?.parts ? '<i class="tag-parts" data-slot="badge">PARTS</i>' : '')
@@ -333,8 +386,10 @@ function build(host: PaletteHost) {
       ? groups.map((g, gi) => `<div role="group" aria-labelledby="cmdk-g${gi}"><p class="cmdk-group" id="cmdk-g${gi}">${esc(g.label)}</p>${g.items.map((i) => {
           const at = n++
           const marks = marksOf.get(i) ?? []
-          const sub = i.section ? `${esc(i.sub)} <span aria-hidden="true">›</span> ${words.length ? snippet(i.body || i.desc, words) : esc(i.desc)}` : esc(i.sub)
-          return `<div class="cmdk-item" role="option" id="cmdk-o${at}" data-i="${at}" aria-selected="${at === active}"${i.section ? ' data-section' : ''}>${thumb(i)}<span class="cmdk-text"><b>${words.length ? highlight(i.title, marks) : esc(i.title)}</b><small>${sub}</small></span>${badges(i)}<kbd data-slot="kbd" class="cmdk-enter" aria-hidden="true">↵</kbd></div>`
+          const sub = i.section ? `${esc(i.sub)} <span aria-hidden="true">›</span> ${words.length ? snippet(i.body || i.desc, words) : esc(i.desc)}` : `${!stack.length && i.under ? `${esc(i.under)} · ` : ''}${esc(i.subNow?.() ?? i.sub)}`
+          const on = i.current?.()
+          const end = i.children ? `<span class="cmdk-go" aria-hidden="true">${icon('next')}</span>` : `<kbd data-slot="kbd" class="cmdk-enter" aria-hidden="true">↵</kbd>`
+          return `<div class="cmdk-item" role="option" id="cmdk-o${at}" data-i="${at}" aria-selected="${at === active}"${i.section ? ' data-section' : ''}${on ? ' data-current' : ''}${i.children ? ' data-page' : ''}>${thumb(i)}<span class="cmdk-text"><b>${words.length ? highlight(i.title, marks) : esc(i.title)}</b><small>${sub}</small></span>${badges(i)}${on ? `<span class="cmdk-tick">${icon('check')}<small>Current</small></span>` : ''}${end}</div>`
         }).join('')}</div>`).join('')
       : `<div class="cmdk-empty">${icon('search')}<p>No results for “${esc(input.value.trim())}”</p><small>Try a component’s name, a prop like <code>onValueChange</code>, or a topic like <i>dark mode</i>.${pagesLoaded ? '' : ' Still loading the docs…'}</small></div>`
     count.innerHTML = !words.length ? '' : total > shown.length && scope === 'all' && !input.value.trim().startsWith('>')
@@ -410,14 +465,27 @@ function build(host: PaletteHost) {
         ${sections.length ? `<p class="cmdk-pv-label">On this page</p><ul class="cmdk-toc">${sections.map((s) => `<li${i.section?.id === s.id ? ' data-on' : ''}><a href="${p.u}#${s.id}" data-href="${p.u}#${s.id}">${esc(s.t)}</a></li>`).join('')}</ul>` : ''}`
       return
     }
-    preview.innerHTML = `<div class="cmdk-pv-doc">${i.ico === 'fw' && i.fw ? fwMark(i.fw) : icon(i.ico as IconName)}<small>${esc(i.sub)}</small></div>
-      <div class="cmdk-pv-head"><b>${esc(i.title)}</b></div>
+    const mark = (x: Item) => (x.ico === 'fw' && x.fw ? fwMark(x.fw) : x.kind ? kindIcon(x.kind) : icon(x.ico as IconName))
+    if (i.children) {
+      const kids = i.children()
+      preview.innerHTML = `<div class="cmdk-pv-doc">${mark(i)}<small>${esc(i.pageName!)}</small></div>
+        <div class="cmdk-pv-head"><b>${esc(i.title)}</b></div>
+        <p class="cmdk-pv-desc">${esc(i.desc)}</p>
+        <ul class="cmdk-choices">${kids.map((k) => `<li${k.current?.() ? ' data-on' : ''}>${mark(k)}<span>${esc(k.title)}</span>${k.current?.() ? icon('check') : ''}</li>`).join('')}</ul>
+        <p class="cmdk-pv-hint">Press <kbd data-slot="kbd">↵</kbd> or <kbd data-slot="kbd">→</kbd> to pick one.</p>`
+      return
+    }
+    const page = stack[stack.length - 1]
+    preview.innerHTML = `<div class="cmdk-pv-doc"${i.fw ? ' data-big' : ''}>${mark(i)}<small>${esc(page?.item.pageName ?? i.sub)}</small></div>
+      <div class="cmdk-pv-head"><b>${esc(i.title)}</b>${i.current?.() ? '<i class="cmdk-now" data-slot="badge">Current</i>' : ''}</div>
       <p class="cmdk-pv-desc">${esc(i.desc)}</p>
-      <p class="cmdk-pv-hint">Press <kbd data-slot="kbd">↵</kbd> to run it.</p>`
+      ${i.fw ? `<p class="cmdk-pv-desc">${esc(i.sub)}.</p>` : ''}
+      <p class="cmdk-pv-hint">${i.current?.() ? 'Already chosen.' : `Press <kbd data-slot="kbd">↵</kbd> to ${i.href ? 'open it' : 'choose it'}.`}</p>`
   }
 
   async function choose(i: Item | undefined, newTab = false) {
     if (!i) return
+    if (i.children) return push(i)
     remember(i.key)
     if (i.run) {
       close()
@@ -447,7 +515,9 @@ function build(host: PaletteHost) {
   input.addEventListener('input', () => update())
   input.addEventListener('keydown', (e) => {
     const n = shown.length
-    if (e.key === 'ArrowDown') { e.preventDefault(); if (n) select((active + 1) % n) }
+    if (e.key === 'ArrowRight' && shown[active]?.children && input.selectionStart === input.value.length) { e.preventDefault(); push(shown[active]) }
+    else if ((e.key === 'Backspace' && !input.value) || (e.key === 'ArrowLeft' && !input.value)) { if (stack.length) { e.preventDefault(); pop() } }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); if (n) select((active + 1) % n) }
     else if (e.key === 'ArrowUp') { e.preventDefault(); if (n) select((active - 1 + n) % n) }
     else if (e.key === 'PageDown') { e.preventDefault(); if (n) select(Math.min(n - 1, active + 8)) }
     else if (e.key === 'PageUp') { e.preventDefault(); if (n) select(Math.max(0, active - 8)) }
@@ -456,13 +526,66 @@ function build(host: PaletteHost) {
     else if (e.key === 'Enter') { e.preventDefault(); void choose(shown[active], e.metaKey || e.ctrlKey) }
     else if (e.key === 'Tab') {
       e.preventDefault()
+      if (stack.length) return
       const at = SCOPES.findIndex((s) => s[0] === scope)
       setScope(SCOPES[(at + (e.shiftKey ? -1 : 1) + SCOPES.length) % SCOPES.length][0])
     } else if (e.key === 'Escape') {
       e.preventDefault()
-      if (input.value) { input.value = ''; update() } else close()
+      if (input.value) { input.value = ''; update() } else if (stack.length) pop(); else close()
     }
   })
+  crumb.addEventListener('click', () => { pop(); input.focus() })
+
+  /** Slides from the page showing now to the next (dir 1) or back to the last (dir -1): a copy
+   *  of what was showing leaves one way while the new rows come in from the other. */
+  function slide(dir: 1 | -1) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    for (const g of stage.querySelectorAll('.cmdk-ghost')) g.remove()
+    const ghost = body.cloneNode(true) as HTMLElement
+    ghost.classList.add('cmdk-ghost')
+    ghost.inert = true
+    ghost.setAttribute('aria-hidden', 'true')
+    for (const el of ghost.querySelectorAll('[id]')) el.removeAttribute('id')
+    ghost.dataset.dir = String(dir)
+    stage.append(ghost)
+    ghost.querySelector<HTMLElement>('.cmdk-list')!.scrollTop = list.scrollTop
+    ghost.addEventListener('animationend', () => ghost.remove(), { once: true })
+    body.dataset.dir = String(dir)
+    body.removeAttribute('data-enter')
+    void body.offsetWidth
+    body.setAttribute('data-enter', '')
+  }
+  body.addEventListener('animationend', (e) => { if (e.target === body) body.removeAttribute('data-enter') })
+
+  function showPage() {
+    const page = stack[stack.length - 1]
+    dialog.toggleAttribute('data-sub', !!page)
+    crumb.hidden = !page
+    crumb.querySelector('span')!.textContent = page ? stack.map((p) => p.item.pageName).join(' › ') : ''
+    input.placeholder = page?.item.pageHint ?? TOP_HINT
+    input.setAttribute('aria-label', page ? `Search ${page.item.pageName}` : 'Search')
+  }
+  function push(i: Item) {
+    slide(1)
+    stack.push({ item: i, items: i.children!(), query: input.value, active })
+    input.value = ''
+    showPage()
+    update()
+    // Open on the setting chosen now, so ↵ right away keeps it.
+    const on = shown.findIndex((x) => x.current?.())
+    if (on > 0) select(on)
+    list.scrollTop = 0
+  }
+  function pop() {
+    const page = stack.pop()
+    if (!page) return
+    slide(-1)
+    input.value = page.query
+    showPage()
+    active = page.active
+    update(true)
+  }
+
   for (const t of tabs) t.addEventListener('click', () => { setScope(t.dataset.scope as Scope); input.focus() })
   // Only a real pointer move picks a row: rows sliding under a still pointer while you type don't.
   let lastPointer = ''
@@ -501,7 +624,11 @@ function build(host: PaletteHost) {
   function open(query: string) {
     clearTimeout(closing)
     dialog.removeAttribute('data-closing')
-    if (!dialog.open) dialog.showModal()
+    if (!dialog.open) {
+      stack.length = 0
+      showPage()
+      dialog.showModal()
+    }
     if (query) input.value = query
     input.select()
     update()
