@@ -2,6 +2,56 @@
 /* Block parts take the frame's width; inline ones (buttons, labels) sit centred in it. */
 .frame{width:min(100%,26rem);text-align:center}
 .frame>*{text-align:start;max-width:100%}
+/* The docs examples lean on a few helper slots and plain HTML (lists, tables, definition lists) that
+   ship with no styles. They are dressed here so no demo shows a bare browser default. */
+.frame[data-primitive] :is(ul,ol):not([data-slot]),.frame [data-slot=list]{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.frame [data-slot=stack]>[data-slot=stack]:has(>:is(label,[data-slot$=-label]))+[data-slot=stack]{margin-top:8px}
+.frame [data-slot=stack]>[data-slot=field]+[data-slot=field]{margin-top:8px}
+.frame [data-slot=stack]>[data-slot=field-set]+[data-slot=field-set]{margin-top:14px}
+/* A list of rows with an action at the end (projects to delete, places to pick). */
+.frame [data-slot=list]{width:18rem;padding:6px;border:1px solid var(--ui-border);border-radius:12px;background:var(--us-raised);box-shadow:var(--us-shadow-sm);gap:2px}
+.frame [data-slot=list]>li{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;padding:6px 6px 6px 10px;border-radius:8px;font-size:13px;font-weight:500}
+.frame [data-slot=list]>li:not([data-slot=row]):has(>button:only-child){padding:0}
+.frame [data-slot=list]>li[data-slot=row]{justify-content:space-between}
+.frame[data-primitive] [data-slot=list]>li:not([data-slot=row])>button:only-child{display:flex;justify-content:space-between;gap:12px;width:100%;height:auto;padding:8px 10px;border:0;background:none;box-shadow:none;text-align:start}
+.frame[data-primitive] [data-slot=list]>li:not([data-slot=row])>button:only-child:hover{background:var(--ui-muted)}
+.frame [data-slot=stack]:has(>[data-slot=list]){align-items:stretch;width:18rem}
+/* A definition list: the term on one side, its value on the other. */
+.frame dl{display:flex;align-items:baseline;justify-content:space-between;gap:24px;min-width:16rem;margin:0;font-size:13px}
+.frame dt{color:var(--ui-muted-foreground)}
+.frame dd{margin:0;font-weight:500}
+/* Caps Lock notice: only while the password field says Caps Lock is on. */
+.frame [data-slot=caps-lock]{display:none;margin:0;color:var(--us-ink-warn);font-size:12px}
+.frame [data-slot=field]:has([data-capslock]) [data-slot=caps-lock]{display:block}
+/* A plain textarea or input an example hands to another primitive (the mention editor). */
+.frame textarea[data-slot=field-control]{min-height:5rem;width:16rem;padding:8px 10px;border:1px solid var(--ui-input);border-radius:var(--ui-radius);background:var(--ui-background);color:var(--ui-foreground);font:inherit;font-size:var(--ui-font-size);resize:vertical}
+.frame input[data-slot=trigger-menu-input]{height:calc(var(--ui-spacing)*8);min-height:0}
+/* The avatar cropper: a round frame the size of a profile picture, not the whole stage. */
+.frame [data-slot=image-cropper][data-shape=circle]{width:14rem;max-width:100%;margin-inline:auto}
+/* A boxed region a dialog or popover is rendered inside. */
+.frame :is([data-slot=dialog-frame],[data-slot=popover-frame]){position:relative;display:grid;place-items:center;width:24rem;max-width:100%;height:15rem;border:1px dashed var(--ui-input);border-radius:14px;overflow:hidden}
+.frame input[type=range]{accent-color:var(--ui-primary)}
+.frame [data-slot=popover-frame]{place-items:end}
+.frame [data-slot=popover-corner]{padding:14px}
+/* Fields side by side in a field set. */
+.frame [data-slot=field-set] [data-slot=grid]{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.frame [data-slot=field-set] [data-slot=field-group]{display:grid;gap:12px}
+/* Number and date inputs wide enough for what they hold. */
+.frame [data-slot=number-input-control]{min-width:5.5rem}
+.frame [data-slot=date-picker][data-mode=range]{width:auto}
+.frame [data-slot=date-picker][data-mode=range]>[data-slot=row]{flex-wrap:nowrap}
+.frame [data-slot=date-picker][data-mode=range] [data-slot=date-picker-input]{flex:none;width:8.75rem}
+.frame [data-slot=date-picker][data-mode=range] [data-slot=date-picker-input]:has(+[data-slot=date-picker-trigger]){width:8.75rem}
+/* Resizable panels: room to breathe, and plain lists. */
+.frame [data-slot=resizable-panel] :is(ul,ol){gap:2px;margin-top:8px;color:var(--ui-muted-foreground);font-size:13px}
+/* Carousels: the viewport takes the room between the arrows; a paged one shows three slides, and a
+   vertical one is a window one slide tall. */
+.frame [data-slot=carousel]{width:22rem;margin-inline:auto}
+.frame [data-slot=carousel]>[data-slot=row]{grid-column:1/-1;flex-wrap:nowrap;justify-content:center;min-width:0;width:100%}
+.frame [data-slot=carousel] [data-slot=row]>[data-slot=carousel-viewport]{flex:1 1 0;min-width:0}
+.frame [data-slot=carousel][aria-label=Products] [data-slot=carousel-item]:not(:has(> button)){flex-basis:calc((100% - var(--ui-spacing)*8)/3)}
+.frame [data-slot=carousel-viewport][data-orientation=vertical]{grid-column:1/-1;height:13rem}
+.frame [data-slot=carousel][data-orientation=vertical] [data-slot=tile]{aspect-ratio:auto;height:13rem}
 /* Scroll area examples. The docs examples ship bare markup, so the content is dressed here: every
    area is a small card with real things in it (release notes, a tag list, a palette, a table, an
    inbox), sized so there is always something left to scroll. */

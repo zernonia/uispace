@@ -324,10 +324,16 @@
 
     [data-orientation="horizontal"] > & {
       inset-block: calc(0.625rem - 1px) auto;
-      inset-inline: 1rem 0.25rem;
+      inset-inline: 1.25rem 0;
       width: auto;
       height: 2px;
     }
+  }
+
+  /* Across: each marker sits at the start of its event, and the line runs on to the next one. */
+  [data-slot="timeline-marker"][data-orientation="horizontal"] {
+    justify-self: start;
+    margin-inline-start: 4px;
   }
 
   [data-slot="timeline-title"] {
@@ -347,6 +353,11 @@
   }
 
   /* Waterfall: name and size columns, then a track where each request's bar sits in time. */
+  /* With no size column (a trace of spans), the name and the track share the row. */
+  [data-slot="waterfall"]:not(:has([data-slot="waterfall-header-row"] > :nth-child(3))) {
+    --us-waterfall-columns: minmax(8rem, 1fr) minmax(10rem, 2.5fr);
+  }
+
   [data-slot="waterfall"] {
     --us-waterfall-columns: minmax(5rem, 1fr) 3.5rem minmax(8rem, 2.5fr);
     display: grid;
@@ -624,5 +635,77 @@
 
   [data-slot="row"]:has(> [data-slot="autocomplete-input"]) {
     flex-wrap: nowrap;
+  }
+}
+
+/* Layouts the primitives leave open: which way a list or a menubar runs, and where a checkbox,
+   radio or switch sits beside the label and description of its field. */
+@layer uispace {
+  [data-slot="listbox"][data-orientation="horizontal"] {
+    flex-direction: row;
+    width: fit-content;
+    gap: 2px;
+
+    & > [data-slot="listbox-item"] {
+      justify-content: center;
+      min-width: calc(var(--ui-spacing) * 10);
+    }
+  }
+
+  [data-slot="menubar"][data-orientation="vertical"] {
+    flex-direction: column;
+    align-items: stretch;
+
+    & [data-slot="menu-trigger"] {
+      justify-content: flex-start;
+    }
+  }
+
+  /* The stepper keeps its own width inside a field instead of stretching across it. */
+  [data-slot="number-input"] > [data-slot="number-input-group"] {
+    align-self: flex-start;
+  }
+
+  /* A checkbox or radio with a label and a description: the control first, the text beside it. */
+  [data-slot="field"]:has(> :is([data-slot="checkbox"], [data-slot="radio"])):has(> [data-slot="stack"]) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    column-gap: calc(var(--ui-spacing) * 2.5);
+
+    & > :is([data-slot="checkbox"], [data-slot="radio"]) {
+      margin-block-start: 2px;
+    }
+
+    & > [data-slot="stack"] {
+      gap: 2px;
+    }
+  }
+
+  /* A switch with a label and a description: the text first, the switch at the far end. */
+  [data-slot="field"]:has(> [data-slot="switch"]):has(> [data-slot="stack"]) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--ui-spacing) * 6);
+
+    & > [data-slot="stack"] {
+      gap: 2px;
+    }
+  }
+
+  /* Checkboxes in a group sit apart, on one line or wrapping to the next. */
+  [data-slot="checkbox-group"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--ui-spacing) * 2) calc(var(--ui-spacing) * 4);
+  }
+
+  [data-slot="checkbox-group"]:has(> [data-slot="stack"]) {
+    flex-direction: column;
+  }
+
+  [data-slot="radio-group"]:has(> [data-slot="field"]) {
+    gap: calc(var(--ui-spacing) * 3);
   }
 }
