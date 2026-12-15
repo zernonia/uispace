@@ -3,6 +3,24 @@
   "date": "2026-12-15",
   "notes": [
    {
+    "text": "Re-shoot the primitive cards and anatomy after the control-edge contrast change",
+    "kind": "improved",
+    "pro": false,
+    "commit": "675b7f7"
+   },
+   {
+    "text": "Control edges reach 3:1, toast icons show by type, Web Components demo fixes",
+    "kind": "fixed",
+    "pro": false,
+    "commit": "369bd59"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "be48301"
+   },
+   {
     "text": "Re-shoot the primitive cards, anatomy and share pictures that changed",
     "kind": "improved",
     "pro": false,
