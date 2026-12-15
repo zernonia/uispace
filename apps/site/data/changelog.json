@@ -3,6 +3,24 @@
   "date": "2026-12-15",
   "notes": [
    {
+    "text": "Re-shoot the scroll area card, anatomy and share pictures; shots can mark the rest unchanged",
+    "kind": "improved",
+    "pro": false,
+    "commit": "d89917a"
+   },
+   {
+    "text": "Scroll area demos: real content in every example, and the horizontal one scrolls",
+    "kind": "improved",
+    "pro": false,
+    "commit": "9eab47c"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "97a1090"
+   },
+   {
     "text": "Re-shoot card pictures, anatomy drawings and share pictures after the demo pass",
     "kind": "improved",
     "pro": false,
