@@ -3,6 +3,24 @@
   "date": "2026-12-15",
   "notes": [
    {
+    "text": "Re-shoot card pictures, anatomy drawings and share pictures after the demo pass",
+    "kind": "improved",
+    "pro": false,
+    "commit": "de362e1"
+   },
+   {
+    "text": "Demo pass on a desktop screen: selected states, native selects, clipped labels, dead buttons",
+    "kind": "improved",
+    "pro": false,
+    "commit": "9c16a72"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "60a5130"
+   },
+   {
     "text": "Site: fetch the example loaders one framework at a time",
     "kind": "improved",
     "pro": false,
