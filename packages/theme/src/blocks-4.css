@@ -258,7 +258,7 @@
     &:hover { translate: 0 -2px; box-shadow: var(--us-shadow-lg); }
     &:active { translate: 0 1px; }
 
-    & small { font-size: 0.625rem; opacity: 0.75; }
+    & small { font-size: 0.75rem; opacity: 0.75; }
     & b { font-size: 1rem; }
 
     &::before {
@@ -840,7 +840,7 @@
       border-radius: 999px;
       background: var(--ui-muted);
       color: var(--ui-muted-foreground);
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       font-style: normal;
       font-weight: 600;
     }
@@ -1128,7 +1128,7 @@
       border-radius: 999px;
       background: color-mix(in oklab, oklch(0.65 0.15 155) 14%, transparent);
       color: var(--us-ink-ok);
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       font-style: normal;
       font-weight: 600;
     }
@@ -1205,7 +1205,7 @@
       white-space: nowrap;
       background: color-mix(in oklab, oklch(0.65 0.15 155) 18%, transparent);
       color: var(--us-ink-ok);
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       font-style: normal;
       font-weight: 600;
     }
@@ -1525,7 +1525,7 @@
       border-radius: 50%;
       background: oklch(0.65 0.12 var(--hue));
       color: #fff;
-      font-size: 0.625rem;
+      font-size: 0.75rem;
       font-weight: 700;
     }
   }
@@ -1612,7 +1612,7 @@
         color: var(--ui-background);
       }
 
-      & small { opacity: 0.6; font-size: 0.6875rem; }
+      & small { opacity: 0.6; font-size: 0.75rem; }
     }
   }
 
@@ -1666,7 +1666,7 @@
     color: color-mix(in oklab, oklch(0.5 0.14 var(--hue)) 70%, var(--ui-foreground));
     line-height: 1;
 
-    & small { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    & small { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
     & b { font-size: 1.4rem; }
   }
 
@@ -1832,7 +1832,7 @@
       border-radius: 999px;
       background: color-mix(in oklab, var(--ui-primary) 14%, transparent);
       color: var(--us-primary-ink);
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       font-style: normal;
       font-weight: 600;
     }
@@ -2180,7 +2180,7 @@
         padding: 0 5px;
         border-radius: 999px;
         background: var(--ui-muted);
-        font-size: 0.6875rem;
+        font-size: 0.75rem;
         text-align: center;
       }
     }
@@ -2282,7 +2282,7 @@
       height: 30px;
       border-radius: 50%;
       background: var(--ui-muted);
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       font-style: normal;
       font-weight: 700;
     }
@@ -2422,7 +2422,7 @@
     border-radius: 50%;
     background: color-mix(in oklab, var(--c) 18%, transparent);
     color: color-mix(in oklab, var(--c) 80%, var(--ui-foreground));
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 700;
   }
 
@@ -2648,7 +2648,7 @@
         padding: 0 6px;
         border-radius: 999px;
         background: var(--ui-muted);
-        font-size: 0.625rem;
+        font-size: 0.75rem;
         font-style: normal;
         font-weight: 600;
       }
@@ -2947,7 +2947,7 @@
     border-radius: 50%;
     background: oklch(0.7 0.12 var(--hue));
     color: #fff;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 700;
   }
 
@@ -3025,7 +3025,7 @@
         border-radius: 999px;
         background: color-mix(in oklab, var(--ui-primary) 14%, transparent);
         color: var(--us-primary-ink);
-        font-size: 0.6875rem;
+        font-size: 0.75rem;
         font-style: normal;
         font-weight: 600;
       }
@@ -3464,7 +3464,7 @@
       border-radius: 999px;
       background: var(--ui-primary);
       color: #fff;
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       line-height: 18px;
       text-align: center;
       scale: 0;
@@ -3732,7 +3732,7 @@
     border-radius: 999px;
     background: var(--ui-foreground);
     color: var(--ui-background);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 600;
   }
 
@@ -4582,7 +4582,7 @@
 
       & + li { border-top: 1px solid var(--ui-border); }
       & > p { display: flex; justify-content: space-between; gap: 10px; }
-      & > small { display: flex; justify-content: space-between; color: var(--ui-muted-foreground); font-size: 0.6875rem; }
+      & > small { display: flex; justify-content: space-between; color: var(--ui-muted-foreground); font-size: 0.75rem; }
     }
   }
 

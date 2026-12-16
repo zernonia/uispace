@@ -22,6 +22,12 @@
     align-items: center;
   }
 
+  /* A bare <small> shrinks to 83% by default (11.7px under 14px text). Nothing in uispace is set
+     below 12px; a component's own size for its small still wins (this layer is the lowest). */
+  [data-slot] small {
+    font-size: max(0.75rem, 0.875em);
+  }
+
   [data-slot="hint"] {
     color: var(--ui-muted-foreground);
     font-size: 0.8125rem;

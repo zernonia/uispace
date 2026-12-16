@@ -109,7 +109,7 @@
 
     & small {
       opacity: 0.72;
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
     }
 
     & b {
@@ -162,7 +162,7 @@
     left: 50%;
     translate: -50% 0;
     color: var(--ui-muted-foreground);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     white-space: nowrap;
     pointer-events: none;
   }
@@ -340,7 +340,7 @@
     }
 
     & [data-slot="treemap-chart-value"] {
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
@@ -350,7 +350,7 @@
       padding: 2px 7px;
       border-radius: 999px;
       background: color-mix(in oklab, black 14%, transparent);
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       font-weight: 500;
       white-space: nowrap;
     }
@@ -372,7 +372,7 @@
       }
 
       & b {
-        font-size: 0.6875rem;
+        font-size: 0.75rem;
       }
     }
 
@@ -468,7 +468,7 @@
       max-width: 4.75rem;
       overflow: hidden;
       color: var(--ui-muted-foreground);
-      font-size: 0.625rem;
+      font-size: 0.75rem;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
@@ -482,7 +482,7 @@
 
     & span {
       color: var(--ui-muted-foreground);
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
     }
 
     &:focus-visible {
@@ -772,7 +772,7 @@
       bottom: calc(100% + 4px);
       translate: -50% 0;
       color: var(--ui-foreground);
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
@@ -1516,7 +1516,7 @@
 
     & small {
       opacity: 0.72;
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
     }
   }
 
@@ -1541,7 +1541,7 @@
     & em {
       grid-column: 2 / -1;
       font-style: normal;
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       opacity: 0.65;
     }
   }
@@ -1558,7 +1558,7 @@
     left: var(--x);
     translate: -50% 0;
     color: var(--ui-muted-foreground);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     white-space: nowrap;
   }
 

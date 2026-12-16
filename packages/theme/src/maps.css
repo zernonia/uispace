@@ -94,7 +94,7 @@
 
     & small {
       opacity: 0.72;
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
     }
 
     & b {
@@ -104,7 +104,7 @@
 
     & span {
       opacity: 0.72;
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
     }
   }
 
@@ -215,7 +215,7 @@
 
     & small {
       color: var(--ui-muted-foreground);
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       font-variant-numeric: tabular-nums;
     }
   }
@@ -812,7 +812,7 @@
     border-top-left-radius: 8px;
     background: color-mix(in oklab, var(--us-raised) 80%, transparent);
     color: var(--ui-muted-foreground);
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     pointer-events: none;
   }
 
@@ -927,7 +927,7 @@
     & small {
       grid-column: 1 / -1;
       color: var(--ui-muted-foreground);
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
     }
 
     &:hover {
@@ -1185,7 +1185,7 @@
 
     & small {
       color: var(--ui-muted-foreground);
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
     }
   }
 

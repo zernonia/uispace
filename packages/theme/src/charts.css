@@ -118,7 +118,7 @@
 
     & small {
       opacity: 0.72;
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
     }
   }
 
@@ -344,7 +344,7 @@
     left: 0;
     right: 0;
     color: var(--ui-muted-foreground);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     text-align: center;
   }
 
@@ -636,7 +636,7 @@
     justify-content: space-between;
     padding: 0 3%;
     color: var(--ui-muted-foreground);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
   }
 
   /* ---------------------------------------------------------------- pie */
@@ -696,7 +696,7 @@
     align-self: center;
     flex: none;
     color: var(--ui-muted-foreground);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     writing-mode: vertical-rl;
     rotate: 180deg;
   }
@@ -735,7 +735,7 @@
     left: var(--at);
     translate: -50% 0;
     color: var(--ui-muted-foreground);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
   }
 
   [data-slot="scatter-chart-dot"] {
@@ -779,7 +779,7 @@
     margin: 0;
     padding-left: 54px;
     color: var(--ui-muted-foreground);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     text-align: center;
   }
 
@@ -819,7 +819,7 @@
     gap: 3px;
     width: 24px;
     color: var(--ui-muted-foreground);
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     line-height: 13px;
   }
 
@@ -961,7 +961,7 @@
 
     & small {
       color: var(--ui-muted-foreground);
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
     }
   }
 

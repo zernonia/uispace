@@ -85,7 +85,7 @@
   :is([data-slot="select-group-label"], [data-slot="combobox-group-label"], [data-slot="listbox-group-label"], [data-slot="autocomplete-group-label"]) {
     padding: 8px 10px 4px;
     color: var(--ui-muted-foreground);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;

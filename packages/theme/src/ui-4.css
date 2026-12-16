@@ -220,7 +220,7 @@
     border-radius: 50%;
     background: oklch(0.74 0.13 var(--hue, 280));
     color: #fff;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 700;
   }
 
@@ -677,7 +677,7 @@
 
     & :is(h3, h4) {
       color: var(--ui-muted-foreground);
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -787,7 +787,7 @@
       right: 0;
       bottom: 4px;
       color: var(--ui-destructive);
-      font-size: 0.625rem;
+      font-size: 0.75rem;
       font-style: normal;
       font-weight: 600;
     }
@@ -847,7 +847,7 @@
 
     & small {
       color: var(--ui-muted-foreground);
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
     }
 
     &:hover {
@@ -1069,7 +1069,7 @@
 
     & small {
       color: oklch(1 0 0 / 0.9);
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
     }
 
     & b {
@@ -2055,7 +2055,7 @@
 
     & small {
       font-family: ui-monospace, monospace;
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       opacity: 0.7;
     }
   }
@@ -2758,7 +2758,7 @@
     border-radius: 999px;
     background: var(--ui-foreground);
     color: var(--ui-background);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 600;
   }
 
@@ -3030,7 +3030,7 @@
     & h4 {
       margin: 8px 16px 2px;
       color: var(--ui-muted-foreground);
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -3058,7 +3058,7 @@
     border-radius: 999px;
     background: color-mix(in oklab, oklch(0.63 0.15 155) 15%, transparent);
     color: var(--us-ink-ok);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-style: normal;
     font-weight: 600;
     animation: us-saved 1500ms ease forwards;
@@ -3211,7 +3211,7 @@
     translate: -50% 0;
     background: var(--ui-foreground);
     color: var(--ui-background);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     white-space: nowrap;
     pointer-events: none;
     animation: us-rise 200ms ease;
@@ -3226,7 +3226,7 @@
     display: flex;
     justify-content: space-between;
     color: var(--ui-muted-foreground);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
   }
 
   /* -------------------------------------------------------------- Commit list */
@@ -3447,7 +3447,7 @@
     &:is([data-status="running"], [data-status="done"], [data-status="failed"])::before { --pipe-fill: 100%; }
 
     & b { font-size: 0.8125rem; font-weight: 500; }
-    & small { min-height: 1.2em; color: var(--ui-muted-foreground); font-size: 0.6875rem; font-variant-numeric: tabular-nums; }
+    & small { min-height: 1.2em; color: var(--ui-muted-foreground); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
   }
 
   @property --pipe-fill { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
@@ -3525,13 +3525,13 @@
       margin: 0;
     }
 
-    & dt { color: oklch(1 0 0 / 0.9); font-size: 0.625rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    & dt { color: oklch(1 0 0 / 0.9); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
     & dd { margin: 0; font-size: 0.8125rem; font-weight: 600; }
   }
 
   [data-slot="event-ticket-kicker"] {
     color: oklch(1 0 0 / 0.9);
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -3552,7 +3552,7 @@
     transform-origin: 0 100%;
     transition: rotate 700ms var(--us-spring-bouncy), translate 700ms var(--us-spring-gentle), opacity 600ms ease;
 
-    & small { font-family: ui-monospace, monospace; font-size: 0.5625rem; }
+    & small { font-family: ui-monospace, monospace; font-size: 0.75rem; }
 
     [data-torn] & {
       rotate: 16deg;
@@ -3609,7 +3609,7 @@
       border-radius: 999px 999px 999px 4px;
       background: oklch(0.5 0.2 var(--hue));
       color: #fff;
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       font-weight: 600;
       white-space: nowrap;
     }
@@ -3890,7 +3890,7 @@
       padding: 6px 4px 4px;
       background: var(--us-raised);
       color: var(--ui-muted-foreground);
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.04em;
       text-transform: uppercase;

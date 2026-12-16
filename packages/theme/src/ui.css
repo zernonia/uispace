@@ -1082,7 +1082,7 @@
     border-radius: 999px;
     background: color-mix(in oklab, var(--ui-primary) 12%, transparent);
     color: var(--us-primary-ink);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
   }
 
   /* Tour */
@@ -1632,7 +1632,7 @@
     border-radius: 999px;
     background: rgb(0 0 0 / 0.55);
     color: white;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 600;
   }
 
@@ -1728,7 +1728,7 @@
 
   [data-slot="mini-calendar-weekday"] {
     color: var(--ui-muted-foreground);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     text-transform: uppercase;
   }
 
@@ -1932,7 +1932,7 @@
   [data-slot="chat-time"] {
     margin: 2px 4px 0;
     color: var(--ui-muted-foreground);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
   }
 
   [data-slot="chat-typing"] {
@@ -2113,7 +2113,7 @@
 
     & small {
       opacity: 0.7;
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
     }
 
     &::after {
@@ -2144,7 +2144,7 @@
   [data-slot="pin-list-heading"] {
     margin: 8px 4px 6px;
     color: var(--ui-muted-foreground);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;

@@ -7,7 +7,7 @@
     margin: 0 0 12px !important;
     color: var(--us-primary-ink);
     font-family: var(--ui-font-mono, ui-monospace, "SF Mono", Menlo, monospace);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -53,7 +53,7 @@
     border-radius: 7px;
     background: var(--ui-background);
     color: var(--ui-muted-foreground);
-    font-size: 11px;
+    font-size: 0.75rem;
     white-space: nowrap;
   }
 
@@ -87,7 +87,7 @@
       border-radius: 7px;
       background: var(--ui-primary);
       color: var(--ui-primary-foreground);
-      font-size: 11px;
+      font-size: 0.75rem;
     }
   }
 
@@ -148,7 +148,7 @@
 
     & small {
       color: var(--ui-muted-foreground);
-      font-size: 11px;
+      font-size: 0.75rem;
     }
 
     & b {
@@ -159,7 +159,7 @@
 
     & em {
       color: var(--ui-muted-foreground);
-      font-size: 11px;
+      font-size: 0.75rem;
       font-style: normal;
     }
   }
@@ -194,7 +194,7 @@
       border-top: 0;
       background: color-mix(in oklab, var(--ui-muted) 55%, transparent);
       color: var(--ui-muted-foreground);
-      font-size: 11px;
+      font-size: 0.75rem;
       font-weight: 550;
       letter-spacing: 0.02em;
     }
@@ -679,7 +679,7 @@
     & small {
       color: var(--ui-muted-foreground);
       font-family: var(--ui-font-mono, ui-monospace, monospace);
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
@@ -816,7 +816,7 @@
       border-radius: 8px;
       background: color-mix(in oklab, var(--tone) 16%, var(--us-raised));
       color: color-mix(in oklab, var(--tone) 85%, var(--ui-foreground));
-      font-size: 10px;
+      font-size: 0.75rem;
       font-style: normal;
       font-weight: 700;
     }
@@ -837,7 +837,7 @@
     & > kbd {
       grid-column: 4;
       color: var(--ui-muted-foreground);
-      font-size: 0.7rem;
+      font-size: 0.75rem;
     }
   }
 
