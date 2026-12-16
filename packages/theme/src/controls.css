@@ -284,6 +284,15 @@
 
   /* A select is a field like the others: same well, same edge, same hover. */
 
+  /* A date picker's trigger and clear button sit inside its input's end (UI SDK pulls them in by a
+     fixed amount). Any gap on the row they share pushes them past the edge: none there. */
+  :not([data-slot="field"], [data-mode="range"], [data-mode="range"] *):has(> [data-slot="date-picker-input"] + :is([data-slot="date-picker-trigger"], [data-slot="date-picker-clear"])) {
+    column-gap: 0;
+
+    /* It pulls back 28px but is 24px wide: the 4px it gives back keeps the input inside the row. */
+    & > [data-slot="date-picker-trigger"]:last-child { margin-inline-end: var(--ui-spacing); }
+  }
+
   /* One height for every control: fields match buttons (36px). UI SDK draws its fields at 32px;
      parts inside a field (an input group's input, a date's segments) fill the field instead. */
   :is(
