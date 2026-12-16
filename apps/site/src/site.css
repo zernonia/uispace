@@ -2435,24 +2435,18 @@ kbd:not([data-slot]) {
     margin: 0 auto;
   }
 
-  /* Desktop: a real 1280px layout, scaled to fit the stage (fitDesktop). Until it is measured,
-     the stage keeps the block's shape (--ar, --h from pnpm shots) or a template's 78vh. */
+  /* Desktop: the block at the stage's own width, never scaled; the stage grows to fit it. Until
+     it draws (fitDesktop sets data-drawn), the stage keeps the card picture's shape (--ar). */
   &:not([data-viewport="tablet"], [data-viewport="mobile"]) {
-    /* A definite width too: with only the height set, aspect-ratio would derive the width from
-       it and push the stage wider than its column. */
     width: 100%;
-    height: var(--fit-h, auto);
-    aspect-ratio: var(--ar, auto);
-    overflow: clip;
+    height: auto;
+
+    &:not([data-drawn]) { aspect-ratio: var(--ar, auto); overflow: clip; }
 
     & > .frame {
-      width: 1280px;
+      width: 100%;
       margin-inline: 0;
       margin-top: 0;
-      justify-self: start;
-      align-self: start;
-      transform-origin: 0 0;
-      scale: var(--fit, 1);
     }
   }
 
@@ -2476,17 +2470,13 @@ kbd:not([data-slot]) {
   background: var(--ui-background, var(--panel));
 
   width: 100%;
-  height: var(--fit-h, auto);
-  aspect-ratio: var(--ar, auto);
-  overflow: clip;
+  height: auto;
+
+  &:not([data-drawn]) { aspect-ratio: var(--ar, auto); overflow: clip; }
 
   & > .frame {
     display: block;
-    width: 1280px;
-    justify-self: start;
-    align-self: start;
-    transform-origin: 0 0;
-    scale: var(--fit, 1);
+    width: 100%;
   }
 }
 
@@ -2867,7 +2857,7 @@ kbd:not([data-slot]) {
   max-height: 78vh;
 
   &:not([data-viewport="tablet"], [data-viewport="mobile"]) {
-    height: var(--fit-h, 78vh);
+    height: 78vh;
   }
 
   overscroll-behavior: contain;
