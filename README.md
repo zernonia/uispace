@@ -1,6 +1,6 @@
 # uispace
 
-**Every component, every framework.** Primitives, UI components, blocks, charts and page templates, ready for **React, Vue, Svelte, Solid, Angular and plain Web Components**, with motion built in.
+**Animated UI for every framework.** Components, blocks, charts and page templates for **React, Vue, Svelte, Solid, Angular and Web Components**. Copy them in and make them yours.
 Every behaviour is written once in a framework-free core; each framework gets a thin adapter.
 
 ```
