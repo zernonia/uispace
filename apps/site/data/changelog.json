@@ -3,6 +3,60 @@
   "date": "2026-12-16",
   "notes": [
    {
+    "text": "Redraw anatomy for the new type floor and control heights",
+    "kind": "improved",
+    "pro": false,
+    "commit": "58bc22a"
+   },
+   {
+    "text": "Re-shoot cards: 12px text floor and 36px form controls",
+    "kind": "improved",
+    "pro": false,
+    "commit": "9c0a05b"
+   },
+   {
+    "text": "Compatibility: 0.2.0 from npm and the live registry, 32 of 32 runs",
+    "kind": "improved",
+    "pro": false,
+    "commit": "6d69aa6"
+   },
+   {
+    "text": "Form kitchen sink: every form primitive in one place, in the picked framework",
+    "kind": "improved",
+    "pro": false,
+    "commit": "76daf69"
+   },
+   {
+    "text": "Every form control is 36px, with the same text, edge and padding",
+    "kind": "improved",
+    "pro": false,
+    "commit": "a124de4"
+   },
+   {
+    "text": "No text below 12px",
+    "kind": "improved",
+    "pro": false,
+    "commit": "b5902ed"
+   },
+   {
+    "text": "Blocks and templates render at 1:1 on their pages, never scaled down",
+    "kind": "improved",
+    "pro": false,
+    "commit": "92f1510"
+   },
+   {
+    "text": "Share picture for the Compatibility page",
+    "kind": "improved",
+    "pro": false,
+    "commit": "e7bff90"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "7fa47d0"
+   },
+   {
     "text": "Compatibility page, and 0.2.0 release notes with what to change when upgrading",
     "kind": "improved",
     "pro": false,
