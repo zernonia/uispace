@@ -1,7 +1,67 @@
 [
  {
+  "date": "2026-12-17",
+  "notes": [
+   {
+    "text": "Redraw share pictures (new home headline, re-shot cards)",
+    "kind": "improved",
+    "pro": false,
+    "commit": "17f43d8"
+   },
+   {
+    "text": "A calmer home hero: Animated UI for every framework",
+    "kind": "improved",
+    "pro": false,
+    "commit": "c7a0f6a"
+   }
+  ],
+  "added": []
+ },
+ {
   "date": "2026-12-16",
   "notes": [
+   {
+    "text": "Re-shoot cards: checkbox, radio and switch edges",
+    "kind": "improved",
+    "pro": false,
+    "commit": "f4e8a0a"
+   },
+   {
+    "text": "Checkbox and radio: an edge between --ui-border and the control edge",
+    "kind": "improved",
+    "pro": false,
+    "commit": "180a072"
+   },
+   {
+    "text": "Checkbox, radio and switch take --ui-border too",
+    "kind": "improved",
+    "pro": false,
+    "commit": "e4fff1a"
+   },
+   {
+    "text": "Re-shoot cards: fields on --ui-border, date picker trigger inside its field",
+    "kind": "improved",
+    "pro": false,
+    "commit": "18b3d2d"
+   },
+   {
+    "text": "Date picker: the calendar button stays inside the field",
+    "kind": "improved",
+    "pro": false,
+    "commit": "b9f480b"
+   },
+   {
+    "text": "Form fields take --ui-border, like every other component",
+    "kind": "improved",
+    "pro": false,
+    "commit": "e88f071"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "84cf4b9"
+   },
    {
     "text": "Redraw anatomy for the new type floor and control heights",
     "kind": "improved",
