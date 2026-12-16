@@ -21,9 +21,9 @@ import { setupAnatomy } from './anatomy'
 applyUserTheme()
 import { promptFor } from '../prompt'
 import { FRAMEWORKS, EXT, loaderFor, mounterFor, type Framework } from './fw'
-import { parse, page, sidebar, meta, card, type Route } from './render'
+import { parse, page, sidebar, meta, card, FW_COLORS, type Route } from './render'
 import { FRAMEWORK_LABELS, type Doc } from './catalog'
-import { icon } from './icons'
+import { icon, fwMark } from './icons'
 
 const CHECK = icon('check')
 
@@ -83,6 +83,7 @@ const setFw = (next: Framework) => {
   paintFavicon()
   setCookie('us-fw', next)
   trackFw(next)
+  for (const n of document.querySelectorAll('.fw-nudge')) n.dispatchEvent(new Event('fw-chosen'))
 }
 document.documentElement.dataset.fw = fw
 paintFavicon()
@@ -114,7 +115,8 @@ async function pageMarkdown(slug: string, f: Framework = fw) {
 }
 
 function changeFw(next: Framework) {
-  if (next === fw) return
+  // Choosing the one already showing still counts as a choice (remembered, counted, nudge closed).
+  if (next === fw) return setFw(next)
   setFw(next)
   syncFwButtons()
   remountPreviews()
@@ -380,7 +382,38 @@ async function copyText(text: string) {
 
 // ---------------------------------------------------------------- pages
 
+/** First visit, framework never chosen: a one-time bar over the component's preview saying which
+ *  framework it shows, with the six to pick from. Gone for good once they pick (here or anywhere)
+ *  or close it. */
+function fwNudge(root: HTMLElement) {
+  if (/(?:^|; )us-fw=/.test(document.cookie)) return
+  try { if (localStorage.getItem('us-fw-nudge')) return } catch {}
+  const stage = root.querySelector('section.stage')?.closest('.drafted') ?? root.querySelector('section.stage')
+  if (!stage) return
+  const bar = document.createElement('div')
+  bar.className = 'fw-nudge'
+  bar.setAttribute('role', 'region')
+  bar.setAttribute('aria-label', 'Choose your framework')
+  const picks = (Object.keys(FRAMEWORK_LABELS) as Framework[]).map((f) =>
+    `<button type="button" class="fw-nudge-pick" data-fw-pick="${f}" aria-pressed="${f === fw}" title="${FRAMEWORK_LABELS[f]}"><span class="fw-logo" data-lit style="--fw:${FW_COLORS[f]}">${fwMark(f)}</span><span data-slot="sr-only">${FRAMEWORK_LABELS[f]}</span></button>`).join('')
+  bar.innerHTML = `<div class="fw-nudge-in"><p class="fw-nudge-text">Showing <b>${FRAMEWORK_LABELS[fw]}</b>. Using another framework?</p><span class="fw-nudge-picks">${picks}</span><button type="button" class="fw-nudge-close" aria-label="Dismiss">${icon('close')}</button></div>`
+  stage.before(bar)
+  let gone = false
+  const close = (how: string) => {
+    if (gone) return
+    gone = true
+    try { localStorage.setItem('us-fw-nudge', '1') } catch {}
+    track(`fw_nudge_${how}`)
+    bar.dataset.leaving = ''
+    setTimeout(() => bar.remove(), 450)
+  }
+  bar.addEventListener('fw-chosen', () => close('pick'))
+  bar.querySelector('.fw-nudge-close')!.addEventListener('click', () => close('close'))
+  track('fw_nudge_shown')
+}
+
 function enhanceDetail(root: HTMLElement) {
+  fwNudge(root)
   const slug = root.dataset.slug!
   const pro = root.dataset.pro === 'true'
   const stage = $('[data-stage]', root)!

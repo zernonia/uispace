@@ -188,7 +188,7 @@ export const seg = (label: string, attr: string, items: [value: string, text: st
 
 // ---------------------------------------------------------------- framework switch
 
-const FW_COLORS: Record<string, string> = { react: '#58c4dc', vue: '#42b883', svelte: '#ff3e00', solid: '#4f88c6', angular: '#e23237', web: '#e0b63e' }
+export const FW_COLORS: Record<string, string> = { react: '#58c4dc', vue: '#42b883', svelte: '#ff3e00', solid: '#4f88c6', angular: '#e23237', web: '#e0b63e' }
 
 /** The framework picker: uispace's own select (UI SDK's, drawn and animated by @uispace/theme).
  *  One choice for the whole site; the script marks the visitor's (remembered) framework. */

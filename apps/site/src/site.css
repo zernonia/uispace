@@ -9365,3 +9365,58 @@ details > summary .i:last-child {
   .brand-mark :is(.bm-ring, .bm-core, .bm-orbit, .bm-tile) { transition: none !important; }
   .brand:is(:hover, :focus-visible) .brand-mark { & .bm-core { scale: 1; opacity: 1; } & .bm-tile { opacity: 0; } & .bm-ring { scale: 1; } }
 }
+
+/* The first-visit framework nudge over a component's preview (fwNudge in app.ts). It opens and
+   closes by its row height, so nothing below jumps. */
+.fw-nudge {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition: grid-template-rows 360ms cubic-bezier(.22, 1, .36, 1), opacity 240ms ease, margin 360ms cubic-bezier(.22, 1, .36, 1);
+  margin: 0 0 12px;
+
+  @starting-style { grid-template-rows: 0fr; opacity: 0; margin-bottom: 0; }
+  &[data-leaving] { grid-template-rows: 0fr; opacity: 0; margin-bottom: 0; }
+}
+.fw-nudge-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 6px 0 14px;
+  border-radius: 12px;
+  background: var(--us-selected-bg, var(--accent-soft));
+}
+.fw-nudge-text {
+  margin: 10px 0;
+  font-size: 14px;
+  & b { font-weight: 600; }
+}
+.fw-nudge-picks { display: flex; gap: 4px; margin-left: auto; }
+.fw-nudge-pick, .fw-nudge-close {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin: 6px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--dim);
+  cursor: pointer;
+  transition: background-color 160ms ease, scale var(--us-spring-snappy-duration, 300ms) var(--us-spring-snappy, ease);
+
+  &:hover { background: var(--panel); scale: 1.08; }
+  &:active { scale: .94; }
+  &[aria-pressed="true"] { background: var(--panel); }
+  & .fw-logo { width: 20px; height: 20px; }
+  & .i { width: 16px; height: 16px; }
+}
+@media (max-width: 640px) {
+  .fw-nudge-picks { margin-left: 0; }
+  .fw-nudge-close { position: absolute; top: 0; right: 4px; }
+  .fw-nudge-in { position: relative; padding-right: 40px; }
+}
