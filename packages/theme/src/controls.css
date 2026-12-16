@@ -284,6 +284,31 @@
 
   /* A select is a field like the others: same well, same edge, same hover. */
 
+  /* One height for every control: fields match buttons (36px). UI SDK draws its fields at 32px;
+     parts inside a field (an input group's input, a date's segments) fill the field instead. */
+  :is(
+    [data-slot="input"],
+    [data-slot="select-trigger"],
+    [data-slot="autocomplete-input"],
+    [data-slot="date-input"],
+    [data-slot="time-input"],
+    [data-slot="password-input"],
+    [data-slot="input-group"],
+    [data-slot="date-picker-input"],
+    [data-slot="color-picker-input"],
+    [data-slot="number-input-decrement"],
+    [data-slot="number-input-increment"],
+    [data-slot="number-input-control"]
+  ):not(:is([data-slot="input-group"], [data-slot="password-input"], [data-slot="combobox-chips"]) *) {
+    height: calc(var(--ui-spacing) * 9);
+  }
+  :is([data-slot="input-group"], [data-slot="password-input"]) > :is([data-slot="input"], [data-slot="password-input-control"]) {
+    height: 100%;
+  }
+  [data-slot="otp-input-slot"] { width: calc(var(--ui-spacing) * 9); height: calc(var(--ui-spacing) * 9); }
+  [data-slot="number-input-decrement"],
+  [data-slot="number-input-increment"] { width: calc(var(--ui-spacing) * 9); font-size: inherit; }
+
   /* An input inside an input group is the group's text, not a second field: the group draws the
      well and the edge, once. */
   [data-slot="input-group"] > [data-slot="input"] {
@@ -476,6 +501,14 @@
   }
 
   /* Tabs, segmented control and toggle groups: the selected item is a raised pill. */
+  [data-slot="segmented-control"],
+  [data-slot="toggle-group"] {
+    box-sizing: border-box;
+    min-height: calc(var(--ui-spacing) * 9);
+    border: 1px solid transparent;
+    font-size: 0.875rem;
+  }
+
   [data-slot="tabs-list"],
   [data-slot="segmented-control"],
   [data-slot="toggle-group"] {
