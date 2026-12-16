@@ -349,9 +349,14 @@ const toast = (text: string) => {
 }
 addEventListener('us-log', (e) => toast((e as CustomEvent<string>).detail))
 
+/** HQ analytics (index.html loads it, deferred); a no-op until it has. */
+const track = (name: string, props: Record<string, string> = {}) =>
+  (window as unknown as { hq?: { track: (n: string, p: object) => void } }).hq?.track(name, props)
+
 async function copyText(text: string) {
   try {
     await navigator.clipboard.writeText(text)
+    track('copy', { path: location.pathname, fw: document.documentElement.dataset.fw ?? '' })
     return true
   } catch {
     return false

@@ -235,7 +235,7 @@ export function sidebar(catalog: Entry[], route: Route) {
   const utilGroup = `<div class="side-docs-items">${doc('Overview', '/utilities/', route.page === 'utilities', 'utils')}</div>${sidebarUtils(route.page === 'util' ? route.slug : '')}`
   return `${FW_DEFS}<div class="side-top">
     <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="8.5" fill="none" stroke="currentColor" stroke-width="3"/><rect x="8" y="8" width="16" height="16" rx="4" fill="currentColor"/></svg>uispace</a>
-    <a class="gh" data-slot="button" data-variant="outline" data-size="sm" href="${REPO}" aria-label="GitHub repository"><span class="gh-icon" aria-hidden="true"></span>GitHub</a>
+    <a class="gh" data-slot="button" data-variant="outline" data-size="sm" href="${REPO}" data-hq-event="github_click" aria-label="GitHub repository"><span class="gh-icon" aria-hidden="true"></span>GitHub</a>
   </div>
   <button type="button" class="side-search-btn" id="side-search" data-palette aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K">${icon('search', 'search-icon')}<span>Search…</span><kbd data-slot="kbd" data-shortcut>⌘K</kbd></button>
   <div class="side-fw"><span>Framework</span>${fwSwitch()}</div>
@@ -390,7 +390,7 @@ const hero = (catalog: Entry[]) => `<div class="hero-wrap"><section class="hero"
       <p class="hero-badge">${heroCounts(catalog)}</p>
       <h1 id="hero-title">Animated UI for every framework</h1>
       <p class="hero-lede">Components and blocks for React, Vue, Svelte, Solid, Angular and Web Components. Copy them in and make them yours.</p>
-      <p class="hero-actions"><a data-slot="button" data-variant="solid" data-size="lg" href="/installation/">${icon('install')}Get started</a><a data-slot="button" data-size="lg" href="#browse-body">${icon('browse')}Browse components</a></p>
+      <p class="hero-actions"><a data-slot="button" data-variant="solid" data-size="lg" href="/installation/" data-hq-event="hero_get_started">${icon('install')}Get started</a><a data-slot="button" data-size="lg" href="#browse-body" data-hq-event="hero_browse">${icon('browse')}Browse components</a></p>
     </div>
   </section></div>`
 
