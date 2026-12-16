@@ -13,7 +13,7 @@
     --ui-border: light-dark(oklch(0.915 0.008 80), oklch(0.3 0.012 275));
     /* Fields (inputs, selects, textareas…) take the same edge as every other component. */
     --ui-input: var(--ui-border);
-    /* Where the outline is the control (checkbox, radio, switch, slider thumb): 3:1 against the page. */
+    /* The slider thumb, whose outline is the control: 3:1 against the page. */
     --us-control-edge: light-dark(oklch(0.62 0.012 70), oklch(0.56 0.014 275));
     --us-track: light-dark(oklch(0.86 0.008 80), oklch(0.36 0.012 275));
 
