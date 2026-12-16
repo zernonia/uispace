@@ -9420,3 +9420,30 @@ details > summary .i:last-child {
   .fw-nudge-close { position: absolute; top: 0; right: 4px; }
   .fw-nudge-in { position: relative; padding-right: 40px; }
 }
+
+/* The wordmark on hover: each letter takes a framework's colour (in the mark's order, React
+   again for the seventh) and the word hops left to right behind the squares. Colour follows the
+   hover both ways; the hop is started once a hover (app.ts sets data-hop) and always lands. */
+.brand-word {
+  display: inline-flex;
+
+  & span {
+    display: inline-block;
+    transition: color 360ms ease calc((6 - var(--i)) * 25ms);
+  }
+}
+.brand:is(:hover, :focus-visible) .brand-word span {
+  color: var(--k);
+  transition: color 300ms ease calc(120ms + var(--i) * 40ms);
+}
+.brand[data-hop] .brand-word span {
+  animation: brand-hop 560ms cubic-bezier(.34, 1.56, .64, 1) both;
+  animation-delay: calc(120ms + var(--i) * 50ms);
+}
+@keyframes brand-hop {
+  0%, 100% { translate: 0 0; }
+  40% { translate: 0 -5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand[data-hop] .brand-word span { animation: none; }
+}

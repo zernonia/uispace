@@ -153,6 +153,29 @@ document.addEventListener('click', (e) => {
   if (pick?.dataset.fwPick) changeFw(pick.dataset.fwPick as Framework)
 })
 
+// The wordmark hops once a hover (or keyboard focus), and lands even if the pointer leaves.
+// Moving between its letters doesn't count as a new hover: it re-arms once the pointer is out.
+const overBrand = new WeakSet<Element>()
+const brandHop = (e: Event) => {
+  const brand = (e.target as Element).closest?.<HTMLElement>('a.brand')
+  if (!brand || overBrand.has(brand)) return
+  overBrand.add(brand)
+  if (brand.hasAttribute('data-hop') || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  brand.setAttribute('data-hop', '')
+  const land = () => brand.removeAttribute('data-hop')
+  brand.querySelector('.brand-word span:last-child')?.addEventListener('animationend', land, { once: true })
+  setTimeout(land, 1400)
+}
+const leaveBrand = (e: Event) => {
+  const brand = (e.target as Element).closest?.('a.brand')
+  const to = (e as PointerEvent | FocusEvent).relatedTarget as Node | null
+  if (brand && !(to && brand.contains(to))) overBrand.delete(brand)
+}
+document.addEventListener('pointerover', brandHop)
+document.addEventListener('focusin', brandHop)
+document.addEventListener('pointerout', leaveBrand)
+document.addEventListener('focusout', leaveBrand)
+
 // ---------------------------------------------------------------- mounting previews
 
 const getMounter = mounterFor
