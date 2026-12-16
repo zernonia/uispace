@@ -84,7 +84,7 @@ for (const fw of Object.keys(ext)) {
   const docs = join(pg, `node_modules/@ui-sdk/${fw}/docs/components`)
   const dir = join(out, fw)
   mkdirSync(dir, { recursive: true })
-  for (const f of readdirSync(dir).filter((f) => f !== 'log.ts')) rmSync(join(dir, f), { recursive: true })
+  for (const f of readdirSync(dir).filter((f) => f !== 'log.ts' && !f.startsWith('form-kitchen-sink.'))) rmSync(join(dir, f), { recursive: true })
   for (const file of readdirSync(docs).filter((f) => f.endsWith('.md')).sort()) {
     const name = file.replace(/\.md$/, '')
     const all = examples(readFileSync(join(docs, file), 'utf8'))

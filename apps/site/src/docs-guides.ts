@@ -234,6 +234,9 @@ export function forms() {
       <li>Wrap a field in UI SDK's <a href="/c/field/">Field</a> to tie its label, description and error to the control.</li>
       <li>Disable the submit button only while the form is sending; before that, let people press it and see what is missing.</li>
     </ul>
+    ${h2('layers', 'Every form component')}
+    ${p('All the form primitives side by side, live in the framework you picked, each as its basic example: one height, one edge, one type size. Pick another framework in the sidebar and they mount again.')}
+    <div class="dp-sink" data-preview="form-kitchen-sink"><span class="card-loading" aria-hidden="true"></span></div>
     ${next([
       ['Utilities', '/utilities/', 'utils', 'useLocalStorage keeps a draft between visits'],
       ['Accessibility', '/accessibility/', 'a11y', 'Keyboard, labels and contrast'],

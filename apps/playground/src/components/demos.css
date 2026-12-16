@@ -460,3 +460,14 @@
 .frame[data-primitive] [data-slot=color-picker] [data-slot=popover-trigger] > [data-slot=color-picker-swatch] { display: block; width: 28px; height: 28px; border-radius: 7px }
 .frame[data-primitive] [data-slot=color-picker] > [data-slot=row]:has([data-slot=color-picker-channel-input]) { display: flex; flex-flow: row nowrap; align-items: center; gap: 6px }
 .frame[data-primitive] [data-slot=color-picker]:has([data-slot=popover-trigger]) { display: flex; flex-direction: column; align-items: center }
+
+/* The form kitchen sink: every form primitive's basic example, one card each. */
+.frame [data-slot=kitchen-sink]{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;width:100%;align-items:start}
+.frame [data-slot=kitchen-sink-item]{display:grid;gap:12px;align-content:start;min-width:0;padding:16px;border:1px solid var(--ui-border);border-radius:calc(var(--ui-radius) * 1.6);background:var(--ui-background)}
+.frame [data-slot=kitchen-sink-item]>:last-child{min-width:0}
+.frame [data-slot=kitchen-sink-label]{margin:0;color:var(--ui-muted-foreground);font-size:.8125rem;font-weight:500}
+.frame [data-slot=kitchen-sink-item]>ng-component{display:block}
+.frame [data-slot=kitchen-sink-item] :is([data-slot=toggle-group],[data-slot=segmented-control]){width:fit-content}
+.frame [data-slot=kitchen-sink-item] :is([data-slot=input-group],[data-slot=token-input],[data-slot=token-input-host],[data-slot=token-input-editor],[data-slot=date-picker],[data-slot=autocomplete-input],[data-slot=password-input],[data-slot=select-trigger],[data-slot=textarea],[data-slot=select],[data-slot=field]>[data-slot=input],[data-slot=file-input-dropzone]){width:100%;max-width:none}
+/* A heading inside an example is a group's label: the same size as the other labels. */
+.frame[data-primitive] :is(h2,h3,h4):not([data-slot]){margin:0;font-size:.875rem;font-weight:500}

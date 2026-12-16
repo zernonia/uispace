@@ -9298,3 +9298,15 @@ details > summary .i:last-child {
 @media (max-width: 640px) {
   .cm-cell { padding: 3px; font-size: 0; gap: 0; & .i { width: 14px; height: 14px } }
 }
+
+/* Forms guide: the form kitchen sink, live in the picked framework. */
+.dp-sink {
+  margin: 0 0 28px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--sunk);
+  min-height: 420px;
+
+  & > .frame { display: block; width: 100%; }
+}
