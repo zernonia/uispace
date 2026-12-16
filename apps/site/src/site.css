@@ -9311,3 +9311,57 @@ details > summary .i:last-child {
 
   & > .frame { display: block; width: 100%; }
 }
+
+/* The logo on hover: the core gives way to six squares, one per framework, which fly out into a
+   ring in their own colours while it turns a sixth, then fold back in. Transitions only, so
+   leaving halfway reverses from wherever it is. The order runs out 0 to 5 and back 5 to 0. */
+.brand-mark {
+  overflow: visible;
+
+  & .bm-ring, & .bm-core, & .bm-orbit, & .bm-tile {
+    transform-box: view-box;
+    transform-origin: 16px 16px;
+  }
+  & .bm-ring { transition: scale 420ms cubic-bezier(.34, 1.56, .64, 1); }
+  & .bm-core {
+    transition: scale 340ms cubic-bezier(.34, 1.3, .64, 1) 260ms, opacity 40ms linear 260ms;
+  }
+  & .bm-orbit {
+    rotate: 0deg;
+    transition: rotate 700ms cubic-bezier(.22, 1, .36, 1);
+  }
+  & .bm-tile {
+    fill: currentColor;
+    opacity: 0;
+    transform: rotate(calc(var(--i) * 60deg)) translateY(0) scale(.6);
+    transition:
+      transform 380ms cubic-bezier(.5, 0, .75, 0) calc((5 - var(--i)) * 22ms),
+      opacity 160ms ease calc(200ms + (5 - var(--i)) * 22ms),
+      fill 300ms ease;
+  }
+}
+.brand:is(:hover, :focus-visible) .brand-mark {
+  & .bm-ring { scale: .94; }
+  & .bm-core {
+    scale: 0;
+    opacity: 0;
+    transition: scale 240ms cubic-bezier(.5, 0, .75, 0), opacity 60ms linear 180ms;
+  }
+  & .bm-orbit {
+    rotate: 60deg;
+    transition: rotate 900ms cubic-bezier(.22, 1, .36, 1) 80ms;
+  }
+  & .bm-tile {
+    opacity: 1;
+    fill: var(--c);
+    transform: rotate(calc(var(--i) * 60deg)) translateY(-8.5px) scale(1);
+    transition:
+      transform 620ms cubic-bezier(.34, 1.56, .64, 1) calc(80ms + var(--i) * 35ms),
+      opacity 120ms ease calc(80ms + var(--i) * 35ms),
+      fill 400ms ease calc(160ms + var(--i) * 35ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark :is(.bm-ring, .bm-core, .bm-orbit, .bm-tile) { transition: none !important; }
+  .brand:is(:hover, :focus-visible) .brand-mark { & .bm-core { scale: 1; opacity: 1; } & .bm-tile { opacity: 0; } & .bm-ring { scale: 1; } }
+}
