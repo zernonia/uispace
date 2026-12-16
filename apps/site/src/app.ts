@@ -60,14 +60,33 @@ const paintFavicon = () => {
   link.href = `data:image/svg+xml,${encodeURIComponent(svg)}`
 }
 
+/** HQ analytics (index.html loads it, deferred); a no-op until it has. */
+const track = (name: string, props: Record<string, string> = {}) =>
+  (window as unknown as { hq?: { track: (n: string, p: object) => void } }).hq?.track(name, props)
+
+/** Visitors by framework (HQ groups events by name, unique visitors each): framework_<fw>,
+ *  once a session per framework, for a framework the visitor chose (a pick, a ?fw= link or a
+ *  choice remembered from before). The default (React, never chosen) sends nothing, so it is
+ *  not overcounted. */
+const trackFw = (f: string) => {
+  try {
+    const key = `us-fw-tracked-${f}`
+    if (sessionStorage.getItem(key)) return
+    sessionStorage.setItem(key, '1')
+  } catch {}
+  track(`framework_${f}`)
+}
 const setFw = (next: Framework) => {
+  if (next !== fw) track('framework_switch', { from: fw, to: next })
   fw = next
   document.documentElement.dataset.fw = next
   paintFavicon()
   setCookie('us-fw', next)
+  trackFw(next)
 }
 document.documentElement.dataset.fw = fw
 paintFavicon()
+if (/(?:^|; )us-fw=/.test(document.cookie) || new URLSearchParams(location.search).has('fw')) addEventListener('load', () => trackFw(fw))
 const syncFwButtons = () => {
   for (const s of document.querySelectorAll<HTMLElement & { value: string | null }>('ui-select[data-fw-select]')) if (s.value !== fw) s.value = fw
   const chosen = document.querySelector<HTMLElement>(`ui-select-item[data-fw="${fw}"]`)
@@ -348,10 +367,6 @@ const toast = (text: string) => {
   hideLog = setTimeout(() => log.removeAttribute('data-show'), 2200)
 }
 addEventListener('us-log', (e) => toast((e as CustomEvent<string>).detail))
-
-/** HQ analytics (index.html loads it, deferred); a no-op until it has. */
-const track = (name: string, props: Record<string, string> = {}) =>
-  (window as unknown as { hq?: { track: (n: string, p: object) => void } }).hq?.track(name, props)
 
 async function copyText(text: string) {
   try {
