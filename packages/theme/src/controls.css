@@ -385,7 +385,7 @@
 
   /* Checkbox and radio: raised when off, filled when on, the mark pops in. */
   :is([data-slot="checkbox"], [data-slot="radio"]) {
-    border-color: var(--ui-border);
+    border-color: color-mix(in oklab, var(--ui-border) 45%, var(--us-control-edge));
     background: var(--us-raised);
     box-shadow: var(--us-inset), var(--us-shadow-sm);
     transition: background-color 160ms ease, border-color 160ms ease, scale var(--us-spring-snappy-duration) var(--us-spring-snappy);
