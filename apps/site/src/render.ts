@@ -175,8 +175,8 @@ export function meta(catalog: Entry[], route: Route) {
       return { title: 'Not found | uispace', description: 'This page does not exist.' }
   }
   return PRO
-    ? { title: 'uispace · Every component, every framework, now with WebGL', description: `${count} components (motion, UI, WebGL and Three.js shaders) that work the same in React, Vue, Svelte, Solid, Angular and Web Components.` }
-    : { title: 'uispace · Every component, every framework', description: `${count} free, MIT primitives, UI components, blocks, charts and page templates, ready for React, Vue, Svelte, Solid, Angular and Web Components, with motion built in.` }
+    ? { title: 'uispace · Animated UI for every framework', description: `${count} animated components, blocks and WebGL scenes for React, Vue, Svelte, Solid, Angular and Web Components. Copy them in and make them yours.` }
+    : { title: 'uispace · Animated UI for every framework', description: `${count} animated components and blocks for React, Vue, Svelte, Solid, Angular and Web Components. Open source: copy them in and make them yours.` }
 }
 
 /** A uispace segmented control (UI SDK's, styled and animated by @uispace/theme): the site uses
@@ -372,7 +372,7 @@ const HERO_TILES: { id: string; file: string; x: number; y: number; size: number
 /** The hero badge's counts, from the catalogue: what is a component, a block and a page template. */
 const heroCounts = (catalog: Entry[]) => {
   const n = (f: (e: Entry) => boolean) => catalog.filter(f).length
-  return `<span><b>${n((e) => e.kind !== 'block' && e.kind !== 'template')}</b> components · <b>${n((e) => e.kind === 'block')}</b> blocks · <b>${n((e) => e.kind === 'template')}</b> templates</span><span>6 frameworks · MIT</span>`
+  return `<span><b>${n((e) => e.kind !== 'block' && e.kind !== 'template')}</b> components · <b>${n((e) => e.kind === 'block' || e.kind === 'template')}</b> blocks · open source</span>`
 }
 
 /** The home page's top: six framework tiles that draw in as blueprints and build into their
@@ -383,16 +383,14 @@ const heroCounts = (catalog: Entry[]) => {
 const hero = (catalog: Entry[]) => `<div class="hero-wrap"><section class="hero" aria-labelledby="hero-title">
     <div class="hero-tiles" role="group" aria-label="Framework for previews and code">${HERO_TILES.map((t, i) => `
       <button type="button" class="ht" data-fw-pick="${t.id}" aria-pressed="false" aria-label="${t.id === 'web' ? 'Web Components' : FRAMEWORK_LABELS[t.id as keyof typeof FRAMEWORK_LABELS]}" style="--x:${t.x}%;--y:${t.y}%;--size:${t.size}px;--at:${t.at}s;--fw:${FW_COLORS[t.id]};--float:${(5.2 + i * 0.7).toFixed(1)}s">
-        <span class="ht-label" aria-hidden="true">${t.file}<i>${t.size} × ${t.size} · t+${t.at.toFixed(2)}s</i></span>
         <span class="ht-frame"><span class="ht-tile"><span class="ht-logo">${fwMark(t.id)}</span></span></span>
       </button>`).join('')}
     </div>
     <div class="hero-copy">
       <p class="hero-badge">${heroCounts(catalog)}</p>
-      <h1 id="hero-title">Animated components, the same in every framework</h1>
-      <p class="hero-lede">Each component’s behaviour is written once, in a framework-free core, and mounted by a thin adapter. So React, Vue, Svelte, Solid, Angular and Web Components get the same motion, keyboard support and styling, and you copy the code into your project and own it.</p>
+      <h1 id="hero-title">Animated UI for every framework</h1>
+      <p class="hero-lede">Components and blocks for React, Vue, Svelte, Solid, Angular and Web Components. Copy them in and make them yours.</p>
       <p class="hero-actions"><a data-slot="button" data-variant="solid" data-size="lg" href="/installation/">${icon('install')}Get started</a><a data-slot="button" data-size="lg" href="#browse-body">${icon('browse')}Browse components</a></p>
-      <p class="hero-fw">Previews and code in <b class="hero-fw-name"></b>. Pick a tile to switch.</p>
     </div>
   </section></div>`
 
