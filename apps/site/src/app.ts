@@ -801,8 +801,8 @@ function enhanceNotFound(root: HTMLElement) {
   for (const b of $$<HTMLElement>('[data-palette]', root)) b.addEventListener('click', () => void showPalette(words.join(' ')))
   const canvas = $<HTMLCanvasElement>('.nf-canvas', root)
   const art = $('.nf-art', root)
-  // Each visible piece of the copy (not its box, which spans the column), so the field runs between them.
-  const clear = () => [...$$('.nf-copy h1, .nf-copy .lede, .nf-actions > *, .nf-suggest:not([hidden]) p, .nf-suggest:not([hidden]) li', root)]
+  // The message panel: the field flows round it.
+  const clear = () => [...$$('.nf-copy', root)]
   if (canvas && art) void import('./not-found').then((m) => (stopNotFound = m.mountNotFound(canvas, art, clear)))
 }
 

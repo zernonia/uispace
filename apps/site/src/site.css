@@ -4768,7 +4768,7 @@ kbd:not([data-slot]) {
     padding: 14px 16px;
     border: 1px solid var(--line);
     border-radius: 12px;
-    background: var(--panel);
+    background: var(--bg);
     color: var(--text);
     text-decoration: none;
     transition: background-color 120ms ease;
@@ -7897,7 +7897,7 @@ kbd:not([data-slot]) {
     padding: 12px 14px;
     border: 1px solid var(--line);
     border-radius: 12px;
-    background: var(--panel);
+    background: var(--bg);
     color: var(--text);
     text-decoration: none;
     transition: background-color 160ms ease;
@@ -9472,10 +9472,18 @@ details > summary .i:last-child {
   pointer-events: none;
 }
 .nf-copy { position: relative; }
+/* The message is one panel, so the field flows round a single shape rather than between lines. */
 .nf-copy {
   display: grid;
   justify-items: center;
+  justify-self: center;
   gap: 14px;
+  width: min(100%, 40rem);
+  box-sizing: border-box;
+  padding: clamp(24px, 4vw, 36px) clamp(18px, 4vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
   text-align: center;
 
   & h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.02em; }
@@ -9503,7 +9511,7 @@ details > summary .i:last-child {
     display: inline-block;
     padding: 6px 12px;
     border-radius: 999px;
-    background: var(--panel);
+    background: var(--bg);
     color: var(--text);
     text-decoration: none;
     transition: background-color 160ms ease, scale var(--us-spring-snappy-duration, 300ms) var(--us-spring-snappy, ease);
