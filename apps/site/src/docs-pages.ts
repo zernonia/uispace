@@ -367,7 +367,7 @@ export function packageSizes() {
   const kB = (n: number) => (n >= 1024 * 100 ? Math.round(n / 1024) : Math.round((n / 1024) * 10) / 10).toLocaleString('en')
   const cost = (label: string) => costs.find((c) => c.label === label)
   const dock = cost('Dock in React'), deck = cost('Swipe deck in React'), both = cost('Dock and swipe deck together'), anime = cost('anime.js, as uispace uses it'), maps = cost('MapLibre GL')
-  const docs = pkgs.find((p) => p.name === '@uispace/react')?.parts.docs ?? 0
+  const docs = pkgs.find((p) => p.name === '@uispace/core')?.parts.docs ?? 0
 
   // 1. What each download is made of.
   const maxU = Math.max(...pkgs.map((p) => p.unpacked))
@@ -400,7 +400,7 @@ export function packageSizes() {
       <div><b>${kB(b.theme.gzip)} kB</b><span>the whole theme stylesheet, gzipped, cached once</span></div>
     </div>
     <h2 class="doc-h2">${icon('package')}What you download</h2>
-    <p class="dp-p">Each package ships its built code, its types, and a copy of the docs written for coding agents: <code>docs/components.md</code> (every component's API in one file, about ${(docs / 1048576).toFixed(1)} MB) and <code>llms.txt</code>, plus the agent skill. The docs are why a framework package is about a megabyte on disk while its code is ten or twenty kilobytes. None of it is imported, so none of it is bundled.</p>
+    <p class="dp-p">Each package ships its built code and its types. <code>@uispace/core</code> also carries the docs written for coding agents: <code>docs/components.md</code> (every component's API in one file, about ${(docs / 1048576).toFixed(1)} MB) and <code>llms.txt</code>, plus the agent skill. They ship once, in core, because every other package depends on it; the framework packages are their code, a few tens of kilobytes, and a note pointing to core's docs. None of the docs are imported, so none of them are bundled.</p>
     <figure class="doc-figure sz-chart" aria-label="What each package's files are, unpacked">
       <ul class="sz-bars">${install}</ul>
       <p class="sz-legend">${[['code', 'Code and types'], ['docs', 'Docs for agents'], ['skill', 'Agent skill'], ['other', 'Other']].map(([k, l]) => `<span class="sz-key"><i data-part="${k}"></i>${l}</span>`).join('')}</p>

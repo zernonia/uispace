@@ -50,8 +50,7 @@
   "files": [
     "dist",
     "README.md",
-    "docs",
-    "skills"
+    "docs"
   ],
   "publishConfig": {
     "access": "public"

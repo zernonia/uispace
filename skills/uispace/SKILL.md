@@ -28,8 +28,8 @@ Pick the first of these that is available:
 1. **The uispace MCP server** (tools `search_components`, `get_component`, `get_setup`). If it is
    connected, use it: search by what the user wants ("pricing", "carousel", "map"), then get the
    component for the project's framework. It returns the files, packages and usage.
-2. **The installed docs**: `node_modules/@uispace/<package>/docs/` has the docs for the
-   installed version (`llms.txt` is the index, `components.md` every component). Else
+2. **The installed docs**: `node_modules/@uispace/core/docs/` has the docs for the
+   installed version (every `@uispace/*` package depends on core) (`llms.txt` is the index, `components.md` every component). Else
    fetch `https://uispace.dev/llms.txt`. Every component is
    listed with a one-line description and a link to its page as Markdown
    (`/c/<slug>/index.md`), which has props, events, slots, keyboard map and usage.

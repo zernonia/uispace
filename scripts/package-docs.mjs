@@ -1,6 +1,10 @@
-// Docs and the agent skill inside every published package, for the version that was installed:
-// an agent working in a project reads node_modules/@uispace/<pkg>/docs instead of guessing from
-// memory or fetching a site that has moved on. Runs at the end of `pnpm build`.
+// Docs and the agent skill inside @uispace/core, for the version that was installed: an agent
+// working in a project reads node_modules/@uispace/core/docs instead of guessing from memory or
+// fetching a site that has moved on. Runs at the end of `pnpm build`.
+//
+// They ship once, in core: every other package depends on core, so it is always installed beside
+// them, and a copy in each would add a megabyte to every package. The others get docs/README.md,
+// which points to core's.
 //
 //   docs/README.md       what's here
 //   docs/llms.txt        the index agents look for: every component, one line each
@@ -14,7 +18,7 @@ import { buildDocs } from '../apps/site/docs.mjs'
 
 const ROOT = new URL('..', import.meta.url).pathname
 const SITE = 'https://uispace.dev'
-const PACKAGES = ['core', 'react', 'vue', 'svelte', 'solid', 'angular', 'web']
+const POINTERS = ['react', 'vue', 'svelte', 'solid', 'angular', 'web']
 
 const catalog = await buildCatalog()
 const docs = await buildDocs(catalog)
@@ -44,9 +48,9 @@ uispace is a shadcn registry. React: add \`"registries": { "@uispace": "${SITE}/
 
 ${groups.map(([title, list]) => `## ${title}\n\n${list.map((c) => `- [${c.title}](./components.md#${anchor(c)}): ${c.description}`).join('\n')}`).join('\n\n')}
 `
-const readme = (pkg) => `# @uispace/${pkg} docs
+const readme = `# @uispace/core docs
 
-The uispace docs as Markdown, for the release this package came from (${version}).
+The uispace docs as Markdown, for the release this package came from (${version}). Every \`@uispace/*\` package depends on \`@uispace/core\`, so these are the docs for all of them.
 
 - [llms.txt](./llms.txt): the index, under the name agents look for. ${items.length} components, one line each.
 - [components.md](./components.md): every component's page in one file.
@@ -56,16 +60,33 @@ The uispace docs as Markdown, for the release this package came from (${version}
 
 - [uispace](../skills/uispace/SKILL.md): finds, adds and restyles uispace components, and makes an interface agent-ready.
 `
+const pointer = (pkg) => `# @uispace/${pkg} docs
 
-for (const pkg of PACKAGES) {
-  const dir = join(ROOT, 'packages', pkg)
+The uispace docs ship once, in \`@uispace/core\` (a dependency of this package), for the same release (${version}):
+
+- \`node_modules/@uispace/core/docs/llms.txt\`: the index, every component in one line.
+- \`node_modules/@uispace/core/docs/components.md\`: every component's page (props, events, slots, keys, usage).
+- \`node_modules/@uispace/core/docs/agents.md\`: the agent bridge and WebMCP.
+- \`node_modules/@uispace/core/skills/uispace/SKILL.md\`: the agent skill.
+
+The same pages for the latest release: ${SITE}/llms.txt
+`
+
+const fresh = (dir) => {
   rmSync(join(dir, 'docs'), { recursive: true, force: true })
   rmSync(join(dir, 'skills'), { recursive: true, force: true })
   mkdirSync(join(dir, 'docs'), { recursive: true })
-  writeFileSync(join(dir, 'docs/README.md'), readme(pkg))
-  writeFileSync(join(dir, 'docs/llms.txt'), llms)
-  writeFileSync(join(dir, 'docs/components.md'), components)
-  writeFileSync(join(dir, 'docs/agents.md'), agents)
-  cpSync(join(ROOT, 'skills'), join(dir, 'skills'), { recursive: true })
 }
-console.log(`Package docs: ${items.length} components, ${Math.round(components.length / 1024)} KB, in ${PACKAGES.length} packages.`)
+const core = join(ROOT, 'packages/core')
+fresh(core)
+writeFileSync(join(core, 'docs/README.md'), readme)
+writeFileSync(join(core, 'docs/llms.txt'), llms)
+writeFileSync(join(core, 'docs/components.md'), components)
+writeFileSync(join(core, 'docs/agents.md'), agents)
+cpSync(join(ROOT, 'skills'), join(core, 'skills'), { recursive: true })
+for (const pkg of POINTERS) {
+  const dir = join(ROOT, 'packages', pkg)
+  fresh(dir)
+  writeFileSync(join(dir, 'docs/README.md'), pointer(pkg))
+}
+console.log(`Package docs: ${items.length} components, ${Math.round(components.length / 1024)} KB, in @uispace/core; pointers in ${POINTERS.length} packages.`)

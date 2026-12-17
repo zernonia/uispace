@@ -250,13 +250,13 @@
       "name": "@uispace/core",
       "version": "0.2.0",
       "description": "Framework-free motion and gesture core for uispace.",
-      "packed": 505612,
-      "unpacked": 2378284,
+      "packed": 505647,
+      "unpacked": 2378418,
       "files": 640,
       "parts": {
         "code": 1247253,
-        "docs": 1073288,
-        "skill": 13165,
+        "docs": 1073382,
+        "skill": 13205,
         "other": 44578
       },
       "dependencies": [
@@ -317,14 +317,14 @@
       "name": "@uispace/web",
       "version": "0.2.0",
       "description": "uispace adapter for Web Components (no framework).",
-      "packed": 204744,
-      "unpacked": 1094449,
-      "files": 16,
+      "packed": 3621,
+      "unpacked": 8529,
+      "files": 10,
       "parts": {
         "code": 5125,
-        "docs": 1073287,
-        "skill": 13165,
-        "other": 2872
+        "docs": 546,
+        "skill": 0,
+        "other": 2858
       },
       "dependencies": [
         "@uispace/core"
@@ -336,14 +336,14 @@
       "name": "@uispace/react",
       "version": "0.2.0",
       "description": "uispace for React: Motion helpers and reactive utilities (useDark, useMagicKeys, useSpring…).",
-      "packed": 205255,
-      "unpacked": 1099128,
-      "files": 13,
+      "packed": 4046,
+      "unpacked": 13208,
+      "files": 7,
       "parts": {
         "code": 11065,
-        "docs": 1073289,
-        "skill": 13165,
-        "other": 1609
+        "docs": 548,
+        "skill": 0,
+        "other": 1595
       },
       "dependencies": [
         "@uispace/core"
@@ -357,14 +357,14 @@
       "name": "@uispace/vue",
       "version": "0.2.0",
       "description": "uispace for Vue: Motion helpers and reactive utilities (useDark, useMagicKeys, useSpring…).",
-      "packed": 205706,
-      "unpacked": 1101709,
-      "files": 13,
+      "packed": 4389,
+      "unpacked": 15789,
+      "files": 7,
       "parts": {
         "code": 13701,
-        "docs": 1073287,
-        "skill": 13165,
-        "other": 1556
+        "docs": 546,
+        "skill": 0,
+        "other": 1542
       },
       "dependencies": [
         "@uispace/core"
@@ -378,14 +378,14 @@
       "name": "@uispace/svelte",
       "version": "0.2.0",
       "description": "uispace for Svelte: Motion helpers and reactive utilities (useDark, useMagicKeys, useSpring…).",
-      "packed": 204927,
-      "unpacked": 1098277,
-      "files": 17,
+      "packed": 3771,
+      "unpacked": 12357,
+      "files": 11,
       "parts": {
         "code": 9991,
-        "docs": 1073290,
-        "skill": 13165,
-        "other": 1831
+        "docs": 549,
+        "skill": 0,
+        "other": 1817
       },
       "dependencies": [
         "@uispace/core"
@@ -399,14 +399,14 @@
       "name": "@uispace/solid",
       "version": "0.2.0",
       "description": "uispace for Solid: Motion helpers and reactive utilities (useDark, useMagicKeys, useSpring…).",
-      "packed": 205134,
-      "unpacked": 1098608,
-      "files": 13,
+      "packed": 3860,
+      "unpacked": 12688,
+      "files": 7,
       "parts": {
         "code": 10457,
-        "docs": 1073289,
-        "skill": 13165,
-        "other": 1697
+        "docs": 548,
+        "skill": 0,
+        "other": 1683
       },
       "dependencies": [
         "@uispace/core",
@@ -422,14 +422,14 @@
       "name": "@uispace/angular",
       "version": "0.2.0",
       "description": "uispace for Angular: Motion helpers and reactive utilities (injectDark, injectMagicKeys, injectSpring…).",
-      "packed": 208995,
-      "unpacked": 1113152,
-      "files": 14,
+      "packed": 6810,
+      "unpacked": 27232,
+      "files": 8,
       "parts": {
         "code": 24822,
-        "docs": 1073291,
-        "skill": 13165,
-        "other": 1874
+        "docs": 550,
+        "skill": 0,
+        "other": 1860
       },
       "dependencies": [
         "@uispace/core",

@@ -53,7 +53,7 @@ expect(result.ok, result.error?.message).toBe(true)`
     ['flow', 'The bridge', 'createAgent, with your allow'],
   ]
   const ways: [IconName, string, string, string][] = [
-    ['package', 'Docs in the package', 'Every <code>@uispace/*</code> package ships its docs as Markdown, for the version you installed: <code>node_modules/@uispace/react/docs/llms.txt</code>, every component in <code>components.md</code>, and the skill beside them.', ''],
+    ['package', 'Docs in the package', '<code>@uispace/core</code>, which every other uispace package depends on, ships the docs as Markdown for the version you installed: <code>node_modules/@uispace/core/docs/llms.txt</code>, every component in <code>components.md</code>, and the skill beside them.', ''],
     ['browse', 'The skill', 'Teaches an agent to find, add, restyle and make agent-ready. <code>npx skills add zernonia/uispace</code>, or as a Claude Code plugin.', '/skill/'],
     ['plug', 'The MCP server', 'Search the catalog and get a component’s files for your framework, from any MCP client.', '/ai/'],
     ['markdown', 'llms.txt', 'Every component, one line each, each linking to its page as Markdown.', '/llms-txt/'],

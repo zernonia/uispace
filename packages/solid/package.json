@@ -23,8 +23,7 @@
   "files": [
     "dist",
     "README.md",
-    "docs",
-    "skills"
+    "docs"
   ],
   "exports": {
     ".": {
