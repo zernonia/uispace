@@ -9449,20 +9449,29 @@ details > summary .i:last-child {
 }
 
 /* The 404 page (missing() in render.ts, not-found.ts). */
+/* The character field covers the whole section, padding included; the 404 is drawn where .nf-art
+   sits, and the field leaves the cells behind the copy empty so it stays readable. */
 .nf {
+  position: relative;
   display: grid;
+  align-content: start;
   gap: 8px;
+  max-width: none;
+  min-height: 100dvh;
   padding-bottom: 64px;
 }
 .nf-art {
-  height: clamp(240px, 44vh, 440px);
-  margin-inline: calc(var(--page-pad, 24px) * -0.5);
+  height: clamp(220px, 40vh, 420px);
 }
 .nf-canvas {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
+  pointer-events: none;
 }
+.nf-copy { position: relative; }
 .nf-copy {
   display: grid;
   justify-items: center;
@@ -9470,6 +9479,7 @@ details > summary .i:last-child {
   text-align: center;
 
   & h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.02em; }
+  & > * { position: relative; }
   & .lede { margin: 0; max-width: 34rem; color: var(--dim); }
   & .nf-path { overflow-wrap: anywhere; }
 }

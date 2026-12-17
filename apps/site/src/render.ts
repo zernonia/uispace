@@ -781,7 +781,8 @@ export function preview(catalog: Entry[], slug: string) {
  *  way home, the ⌘K search, and a few pages its name looks like (filled in by app.ts). */
 export function missing() {
   return `<div class="page nf">
-    <div class="nf-art"><canvas class="nf-canvas" aria-hidden="true"></canvas></div>
+    <canvas class="nf-canvas" aria-hidden="true"></canvas>
+    <div class="nf-art"></div>
     <div class="nf-copy">
       <h1>Page not found</h1>
       <p class="lede">Nothing lives at <code class="nf-path">this address</code>. It may have moved, or the link has a typo.</p>
