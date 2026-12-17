@@ -9637,3 +9637,51 @@ details > summary .i:last-child {
 .sz-bars > li:has(.sz-seg[data-part="skill"]:hover) .sz-tip li[data-row="skill"],
 .sz-bars > li:has(.sz-seg[data-part="other"]:hover) .sz-tip li[data-row="other"] { background: var(--us-selected-bg, var(--sunk)); }
 @media (prefers-reduced-motion: reduce) { .sz-seg, .sz-stack { animation: none; } .sz-tip { transform: none; } }
+
+/* The selected framework's rows and cards on the docs pages (data-for-fw, set where a page lists
+   frameworks side by side; html[data-fw] is the framework picked in the header): the selected tint,
+   no outline, and a "Your framework" chip where there is room. Table rows and the compare matrix
+   tint their cells; everything else tints itself. */
+[data-for-fw], tr[data-for-fw] > *, .ld-matrix-row[data-for-fw] > * { transition: background-color 220ms ease, border-color 220ms ease; }
+:is(html[data-fw="react"] [data-for-fw~="react"],
+html[data-fw="vue"] [data-for-fw~="vue"],
+html[data-fw="svelte"] [data-for-fw~="svelte"],
+html[data-fw="solid"] [data-for-fw~="solid"],
+html[data-fw="angular"] [data-for-fw~="angular"],
+html[data-fw="web"] [data-for-fw~="web"]):not(tr, .ld-matrix-row) { background-color: var(--us-selected-bg, var(--sunk)); }
+:is(html[data-fw="react"] tr[data-for-fw~="react"],
+html[data-fw="vue"] tr[data-for-fw~="vue"],
+html[data-fw="svelte"] tr[data-for-fw~="svelte"],
+html[data-fw="solid"] tr[data-for-fw~="solid"],
+html[data-fw="angular"] tr[data-for-fw~="angular"],
+html[data-fw="web"] tr[data-for-fw~="web"]) > * { background-color: var(--us-selected-bg, var(--sunk)); }
+:is(html[data-fw="react"] .ld-matrix-row[data-for-fw~="react"],
+html[data-fw="vue"] .ld-matrix-row[data-for-fw~="vue"],
+html[data-fw="svelte"] .ld-matrix-row[data-for-fw~="svelte"],
+html[data-fw="solid"] .ld-matrix-row[data-for-fw~="solid"],
+html[data-fw="angular"] .ld-matrix-row[data-for-fw~="angular"],
+html[data-fw="web"] .ld-matrix-row[data-for-fw~="web"]) > * { background-color: var(--us-selected-bg, var(--sunk)); border-color: transparent; }
+.fw-yours {
+  display: none;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--accent) 22%, transparent);
+  color: var(--accent-ink, var(--text));
+  font-family: var(--font-sans, inherit);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+:is(html[data-fw="react"] [data-for-fw~="react"] .fw-yours,
+html[data-fw="vue"] [data-for-fw~="vue"] .fw-yours,
+html[data-fw="svelte"] [data-for-fw~="svelte"] .fw-yours,
+html[data-fw="solid"] [data-for-fw~="solid"] .fw-yours,
+html[data-fw="angular"] [data-for-fw~="angular"] .fw-yours,
+html[data-fw="web"] [data-for-fw~="web"] .fw-yours) { display: inline-block; animation: fw-yours-in 260ms cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes fw-yours-in { from { opacity: 0; transform: translateY(2px) scale(0.92); } }
+@media (prefers-reduced-motion: reduce) { .fw-yours { animation: none !important; } }
+
+.ld-matrix-name { display: grid; justify-items: start; gap: 4px; min-width: 0; & .fw-yours { margin-left: 0; } }
