@@ -4,6 +4,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createReactionBar, type Reaction } from '@uispace/core/reaction-bar'
 
+import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover'
+
 export interface ReactionBarProps {
   reactions: Reaction[]
   palette?: { emoji: string; label: string }[]
@@ -36,14 +38,14 @@ export function ReactionBar(props: ReactionBarProps) {
         </button>
       ))}
       <span data-slot="reaction-bar-add">
-        <button type="button" data-slot="reaction-bar-more" aria-label="Add a reaction" aria-expanded={state.open ? 'true' : 'false'} onClick={() => controller.picker()}>+</button>
-        {state.open ? (
-          <span data-slot="reaction-bar-picker" role="group" aria-label="Pick a reaction">
+        <Popover open={state.open} onOpenChange={($value: any) => controller.picker($value)}>
+          <PopoverTrigger data-part="reaction-bar-more" aria-label="Add a reaction">+</PopoverTrigger>
+          <PopoverContent data-part="reaction-bar-picker" aria-label="Pick a reaction" side="top" align="start">
             {state.palette.map((x) => (
               <button key={x.emoji} type="button" aria-label={x.label} onClick={() => controller.pick(x.emoji, x.label)} style={{ '--i': x.i } as CSSProperties}>{x.emoji}</button>
             ))}
-          </span>
-        ) : null}
+          </PopoverContent>
+        </Popover>
       </span>
     </div>
   )

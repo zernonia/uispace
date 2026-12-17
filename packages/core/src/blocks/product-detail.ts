@@ -25,14 +25,15 @@ export function createProductDetail(options: Options) {
         rating: p.rating ? `${p.rating.toFixed(1)} · ${p.reviews} reviews` : '', stars: `${((p.rating ?? 0) / 5) * 100}%`,
         shift: `${l.shot * -100}%`, colorName: colors[l.color]?.name ?? '', qty: l.qty, fewest: l.qty <= 1, bag: l.bag, hasBag: l.bag > 0, warn: l.warn,
         shots: SHOTS.map((s, i) => ({ id: s, s, i, on: i === l.shot, label: `${s} view`, image: colors[l.color]?.images?.[i] ?? '' })),
-        colors: colors.map((c, i) => ({ ...c, i, on: i === l.color, label: c.name })),
+        colorPick: String(l.color), sizePick: l.size || null,
+        colors: colors.map((c, i) => ({ ...c, i, v: String(i), on: i === l.color, label: c.name })),
         sizes: (p.sizes ?? []).map((s) => ({ id: s, s, on: s === l.size })),
         details: (p.details ?? []).map((d) => ({ ...d, open: d.id === l.open })),
       }
     },
     actions: (ctx) => ({
       shot(i: number) { ctx.update({ shot: i }) },
-      color(i: number) { ctx.update({ color: i }) },
+      color(i: number | string) { ctx.update({ color: Number(i) }) },
       size(s: string) { ctx.update({ size: s, warn: false }) },
       qty(by: number) { ctx.update({ qty: Math.max(1, Math.min(9, ctx.local().qty + by)) }) },
       detail(id: string) { ctx.update({ open: ctx.local().open === id ? '' : id }) },

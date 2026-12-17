@@ -4,8 +4,11 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { createProductCard, type ProductColor } from '@uispace/core/product-card'
 
+import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
+
 @Component({
   selector: 'us-product-card',
+  imports: [Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
     <article data-slot="product-card" [style.--hue]="state().hue">
@@ -39,16 +42,16 @@ import { createProductCard, type ProductColor } from '@uispace/core/product-card
             <em>{{ state().off }}</em>
           }
         </p>
-        <div data-slot="product-card-colors" role="radiogroup" aria-label="Colour">
+        <div uiRadioGroup [value]="state().colorPick" data-part="product-card-colors" data-variant="swatches" aria-label="Colour" (valueChange)="controller.pickColor($any($event))">
           @for (c of state().colors; track c.id) {
-            <button type="button" role="radio" [attr.aria-checked]="c.on ? 'true' : 'false'" [attr.aria-label]="c.name" (click)="controller.pickColor(c.i)" [style.--hue]="c.hue"></button>
+            <button uiRadio [value]="c.v" [attr.aria-label]="c.name" [style.--hue]="c.hue"></button>
           }
           <small>{{ state().colorName }}</small>
         </div>
         @if (state().hasSizes) {
-          <div data-slot="product-card-sizes" role="radiogroup" aria-label="Size" [attr.data-warn]="state().warn ? '' : undefined">
+          <div uiRadioGroup [value]="state().sizePick" data-part="product-card-sizes" data-variant="tiles" aria-label="Size" [attr.data-warn]="state().warn ? '' : undefined" (valueChange)="controller.pickSize($any($event))">
             @for (s of state().sizes; track s.id) {
-              <button type="button" role="radio" [attr.aria-checked]="s.on ? 'true' : 'false'" (click)="controller.pickSize(s.id)">{{ s.label }}</button>
+              <button uiRadio [value]="s.id">{{ s.label }}</button>
             }
           </div>
         }

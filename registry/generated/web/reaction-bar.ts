@@ -2,7 +2,8 @@
 // Emoji reactions: pills with counts that pop when you add yours, and a picker that springs open to add a new one.
 // <us-reaction-bar>: set `reactions`, `palette` as properties, listen for "react" (the event's detail).
 import { createReactionBar, type Reaction } from '@uispace/core/reaction-bar'
-import { attr, keyed, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
+import '@ui-sdk/web/popover'
 
 export class ReactionBarElement extends HTMLElement {
 
@@ -69,48 +70,46 @@ export class ReactionBarElement extends HTMLElement {
     n0.append(n1)
     const n7 = document.createElement('span')
     n7.setAttribute('data-slot', "reaction-bar-add")
-    const n8 = document.createElement('button')
-    n8.setAttribute('type', "button")
-    n8.setAttribute('data-slot', "reaction-bar-more")
-    n8.setAttribute('aria-label', "Add a reaction")
-    n8.addEventListener('click', () => controller.picker())
-    const n9 = document.createTextNode("+")
+    const n8 = document.createElement('ui-popover')
+    n8.addEventListener('openchange', (ev: Event) => { const $value = (ev as CustomEvent).detail?.value; controller.picker($value) })
+    const n9 = document.createElement('ui-popover-trigger')
+    const n9w = document.createElement('button')
+    n9.append(n9w)
+    n9w.setAttribute('data-part', "reaction-bar-more")
+    n9w.setAttribute('aria-label', "Add a reaction")
+    const n10 = document.createTextNode("+")
+    n9w.append(n10)
     n8.append(n9)
+    const n11 = document.createElement('ui-popover-content')
+    n11.setAttribute('data-part', "reaction-bar-picker")
+    n11.setAttribute('aria-label', "Pick a reaction")
+    n11.setAttribute('side', "top")
+    n11.setAttribute('align', "start")
+    const n12 = document.createComment('each')
+    const n12list = keyed(n12, (x: any) => x.emoji, (x: any) => {
+      const n13 = document.createElement('button')
+      n13.setAttribute('type', "button")
+      n13.addEventListener('click', () => controller.pick(x.emoji, x.label))
+      const n14 = document.createTextNode('')
+      n13.append(n14)
+      const update = (next: any) => {
+        x = next
+        attr(n13, 'aria-label', x.label)
+        n13.style.setProperty('--i', text(x.i))
+        n14.data = text(x.emoji)
+      }
+      update(x)
+      return { node: n13, update }
+    })
+    n11.append(n12)
+    n8.append(n11)
     n7.append(n8)
-    const n10 = document.createComment('if')
-    const n10show = toggle(n10, () => {
-      const n11 = document.createElement('span')
-      n11.setAttribute('data-slot', "reaction-bar-picker")
-      n11.setAttribute('role', "group")
-      n11.setAttribute('aria-label', "Pick a reaction")
-      const n12 = document.createComment('each')
-      const n12list = keyed(n12, (x: any) => x.emoji, (x: any) => {
-        const n13 = document.createElement('button')
-        n13.setAttribute('type', "button")
-        n13.addEventListener('click', () => controller.pick(x.emoji, x.label))
-        const n14 = document.createTextNode('')
-        n13.append(n14)
-        const update = (next: any) => {
-          x = next
-          attr(n13, 'aria-label', x.label)
-          n13.style.setProperty('--i', text(x.i))
-          n14.data = text(x.emoji)
-        }
-        update(x)
-        return { node: n13, update }
-      })
-      n11.append(n12)
-      return { nodes: [n11], update: () => {
-        n12list(state.palette)
-      } }
-    }, undefined)
-    n7.append(n10)
     n0.append(n7)
     const update = () => {
       state = controller.getState()
       n1list(state.pills)
-      attr(n8, 'aria-expanded', state.open ? 'true' : 'false')
-      n10show(Boolean(state.open))
+      attr(n8, 'open', state.open)
+      n12list(state.palette)
     }
     update()
     this.replaceChildren(n0)

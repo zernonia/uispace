@@ -74,7 +74,7 @@ export default {
     ['Built from labelled controls in labelled groups.'], [TAB], ['switch', 'select'], ['field', 'switch', 'tabs', 'separator']),
   progress: p(['A progress bar for work that is happening, with an indeterminate state for unknown lengths.'],
     ['`role="progressbar"` with the value, or none while indeterminate.'], [], ['label'], ['progress-ring', 'meter', 'spinner', 'steps']),
-  radio: p(['A set of options where exactly one is chosen.'],
+  radio: p(['A set of options where exactly one is chosen.', 'For a row of choices, set `data-variant` on the group: `chips` (rounded pills), `swatches` (colour circles, each radio setting `--swatch`) or `tiles` (bordered options). The filter, product and checkout blocks are built on these.'],
     ['A radio group with one tab stop; arrows move and choose.'], [['Arrow keys', 'Move to and choose the next option']], ['label', 'field'], ['segmented-control', 'toggle-group', 'checkbox', 'listbox']),
   rating: p(['Star ratings you can set by clicking or hovering, with half-stars if you like.'],
     ['A radio group of stars, each labelled “3 stars” and so on.'], [['ArrowLeft / ArrowRight', 'Lower or raise the rating']], ['label'], ['radio', 'slider', 'toggle', 'segmented-control']),

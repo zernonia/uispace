@@ -3,6 +3,7 @@
 // <us-pricing-toggle>: set `title`, `subtitle`, `plans`, `yearly`, `currency` as properties, listen for "select" (the event's detail).
 import { createPricingToggle, type Plan } from '@uispace/core/blocks/pricing-toggle'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
+import '@ui-sdk/web/segmented-control'
 
 export class PricingToggleElement extends HTMLElement {
 
@@ -73,25 +74,19 @@ export class PricingToggleElement extends HTMLElement {
     n4.append(n5)
     n1.append(n4)
     n0.append(n1)
-    const n6 = document.createElement('div')
-    n6.setAttribute('data-slot', "pricing-toggle-switch")
-    n6.setAttribute('role', "radiogroup")
+    const n6 = document.createElement('ui-segmented-control')
+    n6.setAttribute('data-part', "pricing-toggle-switch")
     n6.setAttribute('aria-label', "Billing period")
-    const n7 = document.createElement('span')
-    n7.setAttribute('data-slot', "pricing-toggle-pill")
-    n7.setAttribute('aria-hidden', "true")
+    n6.addEventListener('valuechange', (ev: Event) => { const $value = (ev as CustomEvent).detail?.value; controller.toggle($value === 'yearly') })
+    const n7 = document.createElement('ui-segmented-control-indicator')
     n6.append(n7)
-    const n8 = document.createElement('button')
-    n8.setAttribute('type', "button")
-    n8.setAttribute('role', "radio")
-    n8.addEventListener('click', () => controller.toggle(false))
+    const n8 = document.createElement('ui-segmented-control-item')
+    n8.setAttribute('value', "monthly")
     const n9 = document.createTextNode("Monthly")
     n8.append(n9)
     n6.append(n8)
-    const n10 = document.createElement('button')
-    n10.setAttribute('type', "button")
-    n10.setAttribute('role', "radio")
-    n10.addEventListener('click', () => controller.toggle(true))
+    const n10 = document.createElement('ui-segmented-control-item')
+    n10.setAttribute('value', "yearly")
     const n11 = document.createTextNode("Yearly")
     n10.append(n11)
     const n12 = document.createElement('i')
@@ -180,8 +175,7 @@ export class PricingToggleElement extends HTMLElement {
       n3.data = text(state.title)
       n5.data = text(state.subtitle)
       attr(n6, 'data-yearly', state.yearly ? '' : undefined)
-      attr(n8, 'aria-checked', state.yearly ? 'false' : 'true')
-      attr(n10, 'aria-checked', state.yearly ? 'true' : 'false')
+      attr(n6, 'value', state.yearly ? 'yearly' : 'monthly')
       n15list(state.cards)
     }
     update()

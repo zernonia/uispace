@@ -3,6 +3,7 @@
 // <us-careers-list>: set `heading`, `subheading`, `jobs` as properties, listen for "apply" (the event's detail).
 import { createCareersList, type Job } from '@uispace/core/blocks/careers-list'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
+import '@ui-sdk/web/radio'
 
 export class CareersListElement extends HTMLElement {
 
@@ -59,16 +60,14 @@ export class CareersListElement extends HTMLElement {
     n0.append(n1)
     const n6 = document.createElement('div')
     n6.setAttribute('data-slot', "careers-list-tools")
-    const n7 = document.createElement('div')
-    n7.setAttribute('data-slot', "careers-list-teams")
-    n7.setAttribute('role', "radiogroup")
+    const n7 = document.createElement('ui-radio-group')
+    n7.setAttribute('data-part', "careers-list-teams")
+    n7.setAttribute('data-variant', "chips")
     n7.setAttribute('aria-label', "Team")
+    n7.addEventListener('valuechange', (ev: Event) => { const $value = (ev as CustomEvent).detail?.value; controller.team($value) })
     const n8 = document.createComment('each')
     const n8list = keyed(n8, (t: any) => t.id, (t: any) => {
-      const n9 = document.createElement('button')
-      n9.setAttribute('type', "button")
-      n9.setAttribute('role', "radio")
-      n9.addEventListener('click', () => controller.team(t.id))
+      const n9 = document.createElement('ui-radio')
       const n10 = document.createTextNode('')
       n9.append(n10)
       const n11 = document.createElement('small')
@@ -77,7 +76,7 @@ export class CareersListElement extends HTMLElement {
       n9.append(n11)
       const update = (next: any) => {
         t = next
-        attr(n9, 'aria-checked', t.on ? 'true' : 'false')
+        attr(n9, 'value', t.id)
         n10.data = text(t.label)
         n12.data = text(t.n)
       }
@@ -176,6 +175,7 @@ export class CareersListElement extends HTMLElement {
       attr(n0, 'data-visible', state.visible ? '' : undefined)
       n3.data = text(state.heading)
       n5.data = text(state.subheading)
+      attr(n7, 'value', state.teamPick)
       n8list(state.teams)
       n17.data = text(state.count)
       n19list(state.jobs)

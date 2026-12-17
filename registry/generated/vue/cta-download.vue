@@ -4,6 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createCtaDownload, type Platform } from '@uispace/core/blocks/cta-download'
 
+import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/vue/segmented-control'
+
 const props = defineProps<{ heading: string; subheading?: string; app?: string; version?: string; platforms: Platform[] }>()
 const emit = defineEmits<{ download: [event: { platform: string }] }>()
 
@@ -41,9 +43,10 @@ onBeforeUnmount(() => {
       <div data-slot="cta-download-copy">
         <h2>{{ state.heading }}</h2>
         <p>{{ state.subheading }}</p>
-        <div data-slot="cta-download-platforms" role="radiogroup" aria-label="Platform">
-          <button v-for="x in state.platforms" :key="x.id" type="button" role="radio" :aria-checked="x.on ? 'true' : 'false'" @click="controller.choose(x.id)">{{ x.label }}</button>
-        </div>
+        <SegmentedControl data-part="cta-download-platforms" aria-label="Platform" :value="state.platformPick" @value-change="($value: any) => controller.choose($value)">
+          <SegmentedControlIndicator></SegmentedControlIndicator>
+          <SegmentedControlItem v-for="x in state.platforms" :key="x.id" :value="x.id">{{ x.label }}</SegmentedControlItem>
+        </SegmentedControl>
         <button type="button" data-slot="cta-download-button" :data-busy="state.busy ? '' : undefined" :data-done="state.done ? '' : undefined" @click="controller.download()">
           <i aria-hidden="true"></i>
           <span aria-live="polite">{{ state.label }}</span>

@@ -4,6 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createProductGrid, type ShopItem } from '@uispace/core/blocks/product-grid'
 
+import { Radio, RadioGroup } from '@ui-sdk/vue/radio'
+
 const props = defineProps<{ heading: string; subheading?: string; items: ShopItem[]; currency?: string }>()
 const emit = defineEmits<{ add: [event: { id: string }] }>()
 
@@ -36,14 +38,14 @@ onBeforeUnmount(() => {
   <section data-slot="product-grid" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header data-slot="product-grid-head">
       <div><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></div>
-      <div data-slot="product-grid-sort" role="radiogroup" aria-label="Sort">
-        <button v-for="s in state.sorts" :key="s.id" type="button" role="radio" :aria-checked="s.on ? 'true' : 'false'" @click="controller.sort(s.id)">{{ s.label }}</button>
-      </div>
+      <RadioGroup data-part="product-grid-sort" data-variant="chips" aria-label="Sort" :value="state.sortPick" @value-change="($value: any) => controller.sort($value)">
+        <Radio v-for="s in state.sorts" :key="s.id" :value="s.id">{{ s.label }}</Radio>
+      </RadioGroup>
     </header>
     <div data-slot="product-grid-bar">
-      <div data-slot="product-grid-cats" role="radiogroup" aria-label="Category">
-        <button v-for="c in state.cats" :key="c.id" type="button" role="radio" :aria-checked="c.on ? 'true' : 'false'" @click="controller.cat(c.id)">{{ c.label }}</button>
-      </div>
+      <RadioGroup data-part="product-grid-cats" data-variant="chips" aria-label="Category" :value="state.catPick" @value-change="($value: any) => controller.cat($value)">
+        <Radio v-for="c in state.cats" :key="c.id" :value="c.id">{{ c.label }}</Radio>
+      </RadioGroup>
       <small aria-live="polite">{{ state.count }}</small>
     </div>
     <ul data-slot="product-grid-list">

@@ -3,6 +3,8 @@
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import { createDashboardOrders, type Order } from '@uispace/core/blocks/dashboard-orders'
 
+import { Tabs, TabsIndicator, TabsList, TabsTab } from '@ui-sdk/solid/tabs'
+
 export interface DashboardOrdersProps {
   heading?: string
   orders: Order[]
@@ -38,13 +40,16 @@ export function DashboardOrders(props: DashboardOrdersProps) {
       <div data-slot="dashboard-orders-card">
         <header data-slot="dashboard-orders-head">
           <h2>{state().heading}</h2>
-          <div data-slot="dashboard-orders-tabs" role="tablist" aria-label="Status">
-            <For each={state().tabs} keyed={(t: any) => t.id}>
-              {(t$: () => any) => (
-                <button type="button" role="tab" aria-selected={t$().on ? 'true' : 'false'} onClick={() => controller.status(t$().id)}>{t$().label}<small>{t$().n}</small></button>
-              )}
-            </For>
-          </div>
+          <Tabs data-part="dashboard-orders-root" value={state().statusPick} onValueChange={($value: any) => controller.status($value)}>
+            <TabsList data-part="dashboard-orders-tabs" aria-label="Status">
+              <TabsIndicator></TabsIndicator>
+              <For each={state().tabs} keyed={(t: any) => t.id}>
+                {(t$: () => any) => (
+                  <TabsTab value={t$().id}>{t$().label}<small>{t$().n}</small></TabsTab>
+                )}
+              </For>
+            </TabsList>
+          </Tabs>
         </header>
         <div data-slot="dashboard-orders-table" role="table" aria-label="Orders">
           <div data-slot="dashboard-orders-row" data-head="" role="row">

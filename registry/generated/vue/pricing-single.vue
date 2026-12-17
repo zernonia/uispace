@@ -4,6 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createPricingSingle } from '@uispace/core/blocks/pricing-single'
 
+import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/vue/segmented-control'
+
 const props = defineProps<{ plan: string; text?: string; monthly: number; yearly: number; currency?: string; features: string[]; minSeats?: number }>()
 const emit = defineEmits<{ choose: [event: { seats: number; yearly: boolean; total: number }] }>()
 
@@ -44,10 +46,11 @@ onBeforeUnmount(() => {
       <div data-slot="pricing-single-main">
         <h2>{{ state.plan }}</h2>
         <p>{{ state.text }}</p>
-        <div data-slot="pricing-single-period" role="radiogroup" aria-label="Billing period">
-          <button type="button" role="radio" :aria-checked="state.yearly ? 'false' : 'true'" @click="controller.period(false)">Monthly</button>
-          <button type="button" role="radio" :aria-checked="state.yearly ? 'true' : 'false'" @click="controller.period(true)">Yearly<em v-if="state.save">{{ state.save }}</em></button>
-        </div>
+        <SegmentedControl data-part="pricing-single-period" aria-label="Billing period" :value="state.yearly ? 'yearly' : 'monthly'" @value-change="($value: any) => controller.period($value === 'yearly')">
+          <SegmentedControlIndicator></SegmentedControlIndicator>
+          <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
+          <SegmentedControlItem value="yearly">Yearly<em v-if="state.save">{{ state.save }}</em></SegmentedControlItem>
+        </SegmentedControl>
         <ul data-slot="pricing-single-features">
           <li v-for="f in state.features" :key="f.id" :style="{ '--i': f.i }">{{ f.f }}</li>
         </ul>

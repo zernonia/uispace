@@ -4,6 +4,8 @@
   import { onMount, untrack } from 'svelte'
   import { createCheckoutSummary, type CheckoutLine, type Delivery } from '@uispace/core/blocks/checkout-summary'
 
+  import { Radio, RadioGroup } from '@ui-sdk/svelte/radio'
+
   let { lines, deliveries, currency, tax, onplace }: {
     lines: CheckoutLine[]
     deliveries: Delivery[]
@@ -48,15 +50,15 @@
             <span>12 Rua da Rosa, 1200-385 Lisbon, Portugal</span>
             <button type="button">Change</button>
           </div>
-          <div data-slot="checkout-summary-options" role="radiogroup" aria-label="Delivery speed">
+          <RadioGroup data-part="checkout-summary-options" data-variant="tiles" aria-label="Delivery speed" value={view.deliveryPick} onValueChange={($value: any) => controller.delivery($value)}>
             {#each view.deliveries as d (d.id)}
-              <button type="button" role="radio" aria-checked={d.on ? 'true' : 'false'} disabled={view.busy} onclick={() => controller.delivery(d.id)}>
+              <Radio value={d.id} disabled={view.busy}>
                 <i aria-hidden="true"></i>
                 <span><b>{d.label}</b><small>{d.days}</small></span>
                 <span>{d.money}</span>
-              </button>
+              </Radio>
             {/each}
-          </div>
+          </RadioGroup>
           <button type="button" data-slot="checkout-summary-place" data-busy={view.busy ? '' : undefined} onclick={() => controller.place()}>{view.button}</button>
         </div>
       {:else}

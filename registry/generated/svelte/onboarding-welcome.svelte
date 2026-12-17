@@ -4,6 +4,8 @@
   import { onMount, untrack } from 'svelte'
   import { createOnboardingWelcome, type Choice } from '@uispace/core/blocks/onboarding-welcome'
 
+  import { Radio, RadioGroup } from '@ui-sdk/svelte/radio'
+
   let { product, roles, interests, onfinish }: {
     product?: string
     roles: Choice[]
@@ -45,16 +47,16 @@
         <div data-slot="onboarding-welcome-step" aria-hidden={view.step !== 0 ? 'true' : undefined}>
           <h2>Welcome to {view.product}. What do you do?</h2>
           <p>We’ll tune examples and templates to fit.</p>
-          <div data-slot="onboarding-welcome-chips" role="radiogroup" aria-label="Role">
+          <RadioGroup data-part="onboarding-welcome-chips" data-variant="chips" aria-label="Role" value={view.rolePick} onValueChange={($value: any) => controller.role($value)}>
             {#each view.roles as r (r.id)}
-              <button type="button" role="radio" aria-checked={r.on ? 'true' : 'false'} onclick={() => controller.role(r.id)} style:--i={r.i}>
+              <Radio style={`--i: ${r.i}`} value={r.id}>
                 {#if r.emoji}
                   <span aria-hidden="true">{r.emoji}</span>
                 {/if}
                 {r.label}
-              </button>
+              </Radio>
             {/each}
-          </div>
+          </RadioGroup>
         </div>
         <div data-slot="onboarding-welcome-step" aria-hidden={view.step !== 1 ? 'true' : undefined}>
           <h2>What are you building?</h2>

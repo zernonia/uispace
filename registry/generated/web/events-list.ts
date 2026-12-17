@@ -3,6 +3,7 @@
 // <us-events-list>: set `heading`, `subheading`, `events` as properties, listen for "rsvp" (the event's detail).
 import { createEventsList, type EventItem } from '@uispace/core/blocks/events-list'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
+import '@ui-sdk/web/radio'
 
 export class EventsListElement extends HTMLElement {
 
@@ -57,21 +58,19 @@ export class EventsListElement extends HTMLElement {
     n4.append(n5)
     n1.append(n4)
     n0.append(n1)
-    const n6 = document.createElement('div')
-    n6.setAttribute('data-slot', "events-list-chips")
-    n6.setAttribute('role', "radiogroup")
+    const n6 = document.createElement('ui-radio-group')
+    n6.setAttribute('data-part', "events-list-chips")
+    n6.setAttribute('data-variant', "chips")
     n6.setAttribute('aria-label', "Where")
+    n6.addEventListener('valuechange', (ev: Event) => { const $value = (ev as CustomEvent).detail?.value; controller.filter($value) })
     const n7 = document.createComment('each')
     const n7list = keyed(n7, (c: any) => c.id, (c: any) => {
-      const n8 = document.createElement('button')
-      n8.setAttribute('type', "button")
-      n8.setAttribute('role', "radio")
-      n8.addEventListener('click', () => controller.filter(c.id))
+      const n8 = document.createElement('ui-radio')
       const n9 = document.createTextNode('')
       n8.append(n9)
       const update = (next: any) => {
         c = next
-        attr(n8, 'aria-checked', c.on ? 'true' : 'false')
+        attr(n8, 'value', c.id)
         n9.data = text(c.label)
       }
       update(c)
@@ -197,6 +196,7 @@ export class EventsListElement extends HTMLElement {
       attr(n0, 'data-visible', state.visible ? '' : undefined)
       n3.data = text(state.heading)
       n5.data = text(state.subheading)
+      attr(n6, 'value', state.filterPick)
       n7list(state.chips)
       n11list(state.groups)
       n40show(Boolean(state.empty))

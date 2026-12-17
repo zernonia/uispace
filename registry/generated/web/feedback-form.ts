@@ -3,6 +3,7 @@
 // <us-feedback-form>: set `heading`, `subheading`, `topics` as properties, listen for "send" (the event's detail).
 import { createFeedbackForm, type ToggleOption } from '@uispace/core/blocks/feedback-form'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
+import '@ui-sdk/web/radio'
 import { defineToggleGroup } from './toggle-group'
 
 export class FeedbackFormElement extends HTMLElement {
@@ -101,22 +102,20 @@ export class FeedbackFormElement extends HTMLElement {
       n19.append(n20)
       n17.append(n19)
       n16.append(n17)
-      const n21 = document.createElement('div')
-      n21.setAttribute('data-slot', "feedback-form-moods")
-      n21.setAttribute('role', "radiogroup")
+      const n21 = document.createElement('ui-radio-group')
+      n21.setAttribute('data-part', "feedback-form-moods")
+      n21.setAttribute('data-variant', "tiles")
       n21.setAttribute('aria-label', "How was it?")
+      n21.addEventListener('valuechange', (ev: Event) => { const $value = (ev as CustomEvent).detail?.value; controller.mood($value) })
       const n22 = document.createComment('each')
       const n22list = keyed(n22, (m: any) => m.id, (m: any) => {
-        const n23 = document.createElement('button')
-        n23.setAttribute('type', "button")
-        n23.setAttribute('role', "radio")
-        n23.addEventListener('click', () => controller.mood(m.i))
+        const n23 = document.createElement('ui-radio')
         const n24 = document.createTextNode('')
         n23.append(n24)
         const update = (next: any) => {
           m = next
-          attr(n23, 'aria-checked', m.on ? 'true' : 'false')
           attr(n23, 'aria-label', m.label)
+          attr(n23, 'value', m.id)
           n24.data = text(m.e)
         }
         update(m)
@@ -146,6 +145,7 @@ export class FeedbackFormElement extends HTMLElement {
       n16.append(n29)
       return { nodes: [n16], update: () => {
         n20.data = text(state.moodText)
+        attr(n21, 'value', state.moodPick)
         n22list(state.moods)
         if (n27.items !== (state.topics)) n27.items = state.topics
         if (n27.value !== (state.picked)) n27.value = state.picked

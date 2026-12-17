@@ -1,7 +1,9 @@
 // Generated from registry/reaction-bar/reaction-bar.spec.mjs: edit the spec, then run `pnpm generate`.
 // Emoji reactions: pills with counts that pop when you add yours, and a picker that springs open to add a new one.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import { createReactionBar, type Reaction } from '@uispace/core/reaction-bar'
+
+import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/solid/popover'
 
 export interface ReactionBarProps {
   reactions: Reaction[]
@@ -41,16 +43,16 @@ export function ReactionBar(props: ReactionBarProps) {
         )}
       </For>
       <span data-slot="reaction-bar-add">
-        <button type="button" data-slot="reaction-bar-more" aria-label="Add a reaction" aria-expanded={state().open ? 'true' : 'false'} onClick={() => controller.picker()}>+</button>
-        <Show when={state().open}>
-          <span data-slot="reaction-bar-picker" role="group" aria-label="Pick a reaction">
+        <Popover open={state().open} onOpenChange={($value: any) => controller.picker($value)}>
+          <PopoverTrigger data-part="reaction-bar-more" aria-label="Add a reaction">+</PopoverTrigger>
+          <PopoverContent data-part="reaction-bar-picker" aria-label="Pick a reaction" side="top" align="start">
             <For each={state().palette} keyed={(x: any) => x.emoji}>
               {(x$: () => any) => (
                 <button type="button" aria-label={x$().label} onClick={() => controller.pick(x$().emoji, x$().label)} style={{ '--i': x$().i }}>{x$().emoji}</button>
               )}
             </For>
-          </span>
-        </Show>
+          </PopoverContent>
+        </Popover>
       </span>
     </div>
   )

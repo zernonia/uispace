@@ -4,6 +4,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createPricingToggle, type Plan } from '@uispace/core/blocks/pricing-toggle'
 
+import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
+
 export interface PricingToggleProps {
   title: string
   subtitle?: string
@@ -36,11 +38,11 @@ export function PricingToggle(props: PricingToggleProps) {
   return (
     <section data-slot="pricing-toggle" data-block="" ref={root}>
       <header data-slot="block-head"><h2>{state.title}</h2><p>{state.subtitle}</p></header>
-      <div data-slot="pricing-toggle-switch" role="radiogroup" aria-label="Billing period" data-yearly={state.yearly ? '' : undefined}>
-        <span data-slot="pricing-toggle-pill" aria-hidden="true"></span>
-        <button type="button" role="radio" aria-checked={state.yearly ? 'false' : 'true'} onClick={() => controller.toggle(false)}>Monthly</button>
-        <button type="button" role="radio" aria-checked={state.yearly ? 'true' : 'false'} onClick={() => controller.toggle(true)}>Yearly<i>−20%</i></button>
-      </div>
+      <SegmentedControl data-part="pricing-toggle-switch" aria-label="Billing period" data-yearly={state.yearly ? '' : undefined} value={state.yearly ? 'yearly' : 'monthly'} onValueChange={($value: any) => controller.toggle($value === 'yearly')}>
+        <SegmentedControlIndicator></SegmentedControlIndicator>
+        <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
+        <SegmentedControlItem value="yearly">Yearly<i>−20%</i></SegmentedControlItem>
+      </SegmentedControl>
       <div data-slot="pricing-toggle-plans">
         {state.cards.map((c) => (
           <article key={c.id} data-slot="pricing-toggle-plan" data-featured={c.featured ? '' : undefined}>

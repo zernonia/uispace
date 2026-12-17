@@ -81,7 +81,7 @@ for (const fw of FRAMEWORKS) {
     const sf = await box(`${S} [data-slot=sketch-canvas-surface]`)
     await drag([sf.x + 60, sf.y + 120], [sf.x + 260, sf.y + 200], 12)
     assert.equal(await count(`${S} [data-slot=sketch-canvas-stroke]`), 1, 'a stroke')
-    await tap(`${S} [data-slot=sketch-canvas-swatch]`, 2)
+    await tap(`${S} [data-part=sketch-canvas-swatch]`, 2)
     await tap(`${S} [data-slot=sketch-canvas-button]`, 1)
     await drag([sf.x + 60, sf.y + 260], [sf.x + 300, sf.y + 260], 12)
     assert.equal(await count(`${S} [data-slot=sketch-canvas-stroke][data-tool=highlighter]`), 1, 'a highlighter stroke')

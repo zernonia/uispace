@@ -4,6 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createProductDetail, type ProductInfo, type ProductShade } from '@uispace/core/blocks/product-detail'
 
+import { Radio, RadioGroup } from '@ui-sdk/vue/radio'
+
 const props = defineProps<{ name: string; price: number; compareAt?: number; currency?: string; description: string; colors: ProductShade[]; sizes: string[]; details?: ProductInfo[]; rating?: number; reviews?: number }>()
 const emit = defineEmits<{ add: [event: { color: string; size: string; qty: number }] }>()
 
@@ -82,18 +84,18 @@ onBeforeUnmount(() => {
       <p data-slot="product-detail-text">{{ state.description }}</p>
       <div data-slot="product-detail-pick">
         <span>Colour <b>{{ state.colorName }}</b></span>
-        <div data-slot="product-detail-colors" role="radiogroup" aria-label="Colour">
-          <button v-for="c in state.colors" :key="c.name" type="button" role="radio" :aria-checked="c.on ? 'true' : 'false'" :aria-label="c.label" @click="controller.color(c.i)" :style="{ '--c': c.hue }"></button>
-        </div>
+        <RadioGroup data-part="product-detail-colors" data-variant="swatches" aria-label="Colour" :value="state.colorPick" @value-change="($value: any) => controller.color($value)">
+          <Radio v-for="c in state.colors" :key="c.name" :aria-label="c.label" :style="{ '--c': c.hue }" :value="c.v"></Radio>
+        </RadioGroup>
       </div>
       <div data-slot="product-detail-pick">
         <span>
           Size
           <em v-if="state.warn" role="alert"> · choose a size</em>
         </span>
-        <div data-slot="product-detail-sizes" role="radiogroup" aria-label="Size" :data-warn="state.warn ? '' : undefined">
-          <button v-for="s in state.sizes" :key="s.id" type="button" role="radio" :aria-checked="s.on ? 'true' : 'false'" @click="controller.size(s.s)">{{ s.s }}</button>
-        </div>
+        <RadioGroup data-part="product-detail-sizes" data-variant="tiles" aria-label="Size" :data-warn="state.warn ? '' : undefined" :value="state.sizePick" @value-change="($value: any) => controller.size($value)">
+          <Radio v-for="s in state.sizes" :key="s.id" :value="s.s">{{ s.s }}</Radio>
+        </RadioGroup>
       </div>
       <div data-slot="product-detail-buy">
         <div data-slot="product-detail-qty">

@@ -3,6 +3,7 @@
 // <us-onboarding-welcome>: set `product`, `roles`, `interests` as properties, listen for "finish" (the event's detail).
 import { createOnboardingWelcome, type Choice } from '@uispace/core/blocks/onboarding-welcome'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
+import '@ui-sdk/web/radio'
 
 export class OnboardingWelcomeElement extends HTMLElement {
 
@@ -80,16 +81,14 @@ export class OnboardingWelcomeElement extends HTMLElement {
     const n14 = document.createTextNode("We’ll tune examples and templates to fit.")
     n13.append(n14)
     n8.append(n13)
-    const n15 = document.createElement('div')
-    n15.setAttribute('data-slot', "onboarding-welcome-chips")
-    n15.setAttribute('role', "radiogroup")
+    const n15 = document.createElement('ui-radio-group')
+    n15.setAttribute('data-part', "onboarding-welcome-chips")
+    n15.setAttribute('data-variant', "chips")
     n15.setAttribute('aria-label', "Role")
+    n15.addEventListener('valuechange', (ev: Event) => { const $value = (ev as CustomEvent).detail?.value; controller.role($value) })
     const n16 = document.createComment('each')
     const n16list = keyed(n16, (r: any) => r.id, (r: any) => {
-      const n17 = document.createElement('button')
-      n17.setAttribute('type', "button")
-      n17.setAttribute('role', "radio")
-      n17.addEventListener('click', () => controller.role(r.id))
+      const n17 = document.createElement('ui-radio')
       const n18 = document.createComment('if')
       const n18show = toggle(n18, () => {
         const n19 = document.createElement('span')
@@ -105,8 +104,8 @@ export class OnboardingWelcomeElement extends HTMLElement {
       n17.append(n21)
       const update = (next: any) => {
         r = next
-        attr(n17, 'aria-checked', r.on ? 'true' : 'false')
         n17.style.setProperty('--i', text(r.i))
+        attr(n17, 'value', r.id)
         n18show(Boolean(r.emoji))
         n21.data = text(r.label)
       }
@@ -247,6 +246,7 @@ export class OnboardingWelcomeElement extends HTMLElement {
       n7.style.setProperty('--shift', text(state.shift))
       attr(n8, 'aria-hidden', state.step !== 0 ? 'true' : undefined)
       n11.data = text(state.product)
+      attr(n15, 'value', state.rolePick)
       n16list(state.roles)
       attr(n22, 'aria-hidden', state.step !== 1 ? 'true' : undefined)
       n28.data = text(state.picked)

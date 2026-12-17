@@ -4,6 +4,8 @@
   import { onMount, untrack } from 'svelte'
   import { createPricingToggle, type Plan } from '@uispace/core/blocks/pricing-toggle'
 
+  import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/svelte/segmented-control'
+
   let { title, subtitle, plans, yearly, currency, onselect }: {
     title: string
     subtitle?: string
@@ -42,11 +44,11 @@
 
 <section data-slot="pricing-toggle" data-block="" bind:this={root}>
   <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
-  <div data-slot="pricing-toggle-switch" role="radiogroup" aria-label="Billing period" data-yearly={view.yearly ? '' : undefined}>
-    <span data-slot="pricing-toggle-pill" aria-hidden="true"></span>
-    <button type="button" role="radio" aria-checked={view.yearly ? 'false' : 'true'} onclick={() => controller.toggle(false)}>Monthly</button>
-    <button type="button" role="radio" aria-checked={view.yearly ? 'true' : 'false'} onclick={() => controller.toggle(true)}>Yearly<i>−20%</i></button>
-  </div>
+  <SegmentedControl data-part="pricing-toggle-switch" aria-label="Billing period" data-yearly={view.yearly ? '' : undefined} value={view.yearly ? 'yearly' : 'monthly'} onValueChange={($value: any) => controller.toggle($value === 'yearly')}>
+    <SegmentedControlIndicator></SegmentedControlIndicator>
+    <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
+    <SegmentedControlItem value="yearly">Yearly<i>−20%</i></SegmentedControlItem>
+  </SegmentedControl>
   <div data-slot="pricing-toggle-plans">
     {#each view.cards as c (c.id)}
       <article data-slot="pricing-toggle-plan" data-featured={c.featured ? '' : undefined}>

@@ -4,18 +4,24 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { createDashboardOrders, type Order } from '@uispace/core/blocks/dashboard-orders'
 
+import { Tabs, TabsIndicator, TabsList, TabsTab } from '@ui-sdk/angular/tabs'
+
 @Component({
   selector: 'us-dashboard-orders',
+  imports: [Tabs, TabsIndicator, TabsList, TabsTab],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="dashboard-orders" data-block [attr.data-visible]="state().visible ? '' : undefined">
       <div data-slot="dashboard-orders-card">
         <header data-slot="dashboard-orders-head">
           <h2>{{ state().heading }}</h2>
-          <div data-slot="dashboard-orders-tabs" role="tablist" aria-label="Status">
-            @for (t of state().tabs; track t.id) {
-              <button type="button" role="tab" [attr.aria-selected]="t.on ? 'true' : 'false'" (click)="controller.status(t.id)">{{ t.label }}<small>{{ t.n }}</small></button>
-            }
+          <div uiTabs [value]="state().statusPick" data-part="dashboard-orders-root" (valueChange)="controller.status($any($event))">
+            <div uiTabsList data-part="dashboard-orders-tabs" aria-label="Status">
+              <span uiTabsIndicator></span>
+              @for (t of state().tabs; track t.id) {
+                <button uiTabsTab [value]="t.id">{{ t.label }}<small>{{ t.n }}</small></button>
+              }
+            </div>
           </div>
         </header>
         <div data-slot="dashboard-orders-table" role="table" aria-label="Orders">

@@ -3,6 +3,7 @@
 // <us-settings-list>: set `groups` as properties, listen for "change" (the event's detail).
 import { createSettingsList, type SettingsGroup } from '@uispace/core/settings-list'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
+import '@ui-sdk/web/segmented-control'
 
 export class SettingsListElement extends HTMLElement {
 
@@ -80,29 +81,29 @@ export class SettingsListElement extends HTMLElement {
         n6.append(n15)
         const n18 = document.createComment('if')
         const n18show = toggle(n18, () => {
-          const n19 = document.createElement('span')
-          n19.setAttribute('data-slot', "settings-list-choice")
-          n19.setAttribute('role', "radiogroup")
-          const n20 = document.createComment('each')
-          const n20list = keyed(n20, (o: any) => o.id, (o: any) => {
-            const n21 = document.createElement('button')
-            n21.setAttribute('type', "button")
-            n21.setAttribute('role', "radio")
-            n21.addEventListener('click', () => controller.choose(s.id, o.id))
-            const n22 = document.createTextNode('')
-            n21.append(n22)
+          const n19 = document.createElement('ui-segmented-control')
+          n19.setAttribute('data-part', "settings-list-choice")
+          n19.addEventListener('valuechange', (ev: Event) => { const $value = (ev as CustomEvent).detail?.value; controller.choose(s.id, $value) })
+          const n20 = document.createElement('ui-segmented-control-indicator')
+          n19.append(n20)
+          const n21 = document.createComment('each')
+          const n21list = keyed(n21, (o: any) => o.id, (o: any) => {
+            const n22 = document.createElement('ui-segmented-control-item')
+            const n23 = document.createTextNode('')
+            n22.append(n23)
             const update = (next: any) => {
               o = next
-              attr(n21, 'aria-checked', o.on ? 'true' : 'false')
-              n22.data = text(o.label)
+              attr(n22, 'value', o.id)
+              n23.data = text(o.label)
             }
             update(o)
-            return { node: n21, update }
+            return { node: n22, update }
           })
-          n19.append(n20)
+          n19.append(n21)
           return { nodes: [n19], update: () => {
             attr(n19, 'aria-label', s.label)
-            n20list(s.options)
+            attr(n19, 'value', s.pick)
+            n21list(s.options)
           } }
         }, undefined)
         n6.append(n18)

@@ -18,6 +18,7 @@ export function createCareersList(options: Options) {
       const teams = [...new Set(all.map((j) => j.team))]
       return {
         heading: p.heading ?? '', subheading: p.subheading ?? '',
+        teamPick: l.team || '',
         teams: [{ id: '', label: 'All teams', n: all.length, on: !l.team }, ...teams.map((t) => ({ id: t, label: t, n: all.filter((j) => j.team === t).length, on: l.team === t }))],
         jobs: jobs.map((j, i) => ({ ...j, i, type: j.type ?? 'Full-time', isNew: !!j.isNew })),
         count: `${jobs.length} open role${jobs.length === 1 ? '' : 's'}`, empty: !jobs.length,

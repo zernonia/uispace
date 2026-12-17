@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each, when } from '../spec.mjs'
+import { defineComponent, el, text, each, when, prim } from '../spec.mjs'
 import { icons } from '../_canvas-icons.mjs'
 
 const btn = (label, icon, click, extra = {}) => el('button', { type: 'button', 'data-slot': 'sketch-canvas-button', 'aria-label': label, title: label, '@click': click, ...extra }, [icon])
@@ -35,11 +35,11 @@ export default defineComponent({
         btn('Highlighter (H)', icons.highlighter(), "controller.setTool('highlighter')", { ':aria-pressed': "state.tool === 'highlighter' ? 'true' : 'false'" }),
         btn('Eraser (E)', icons.eraser(), "controller.setTool('eraser')", { ':aria-pressed': "state.tool === 'eraser' ? 'true' : 'false'" }),
       ]),
-      el('div', { 'data-slot': 'sketch-canvas-group', role: 'radiogroup', 'aria-label': 'Colour' }, [
-        each('c', 'state.colors', 'c.id', el('button', { type: 'button', role: 'radio', 'data-slot': 'sketch-canvas-swatch', ':aria-label': 'c.label', ':aria-checked': "c.on ? 'true' : 'false'", '--c': 'c.value', '@click': 'controller.setColor(c.value)' })),
+      prim('RadioGroup', { 'data-part': 'sketch-canvas-group', ':value': "state.colorPick", '@valueChange': "controller.setColor($value)", 'aria-label': 'Colour' }, [
+        each('c', 'state.colors', 'c.id', prim('Radio', { ':value': "c.value", 'data-part': 'sketch-canvas-swatch', ':aria-label': 'c.label', '--c': 'c.value' })),
       ]),
-      el('div', { 'data-slot': 'sketch-canvas-group', role: 'radiogroup', 'aria-label': 'Size' }, [
-        each('z', 'state.sizes', 'z.id', el('button', { type: 'button', role: 'radio', 'data-slot': 'sketch-canvas-size', ':aria-label': 'z.label', ':aria-checked': "z.on ? 'true' : 'false'", '--dot': 'z.dot', '--c': 'state.color', '@click': 'controller.setSize(z.value)' })),
+      prim('RadioGroup', { 'data-part': 'sketch-canvas-group', ':value': "state.sizePick", '@valueChange': "controller.setSize($value)", 'aria-label': 'Size' }, [
+        each('z', 'state.sizes', 'z.id', prim('Radio', { ':value': "z.id", 'data-part': 'sketch-canvas-size', ':aria-label': 'z.label', '--dot': 'z.dot', '--c': 'state.color' })),
       ]),
       el('div', { 'data-slot': 'sketch-canvas-group' }, [
         btn('Undo', icons.undo(), 'controller.undo()', { ':disabled': '!state.canUndo' }),

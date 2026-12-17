@@ -45,8 +45,8 @@
       "label": "Everything in the root",
       "pkg": "@uispace/core",
       "code": "import * as all from '@uispace/core'",
-      "bytes": 202607,
-      "gzip": 70266,
+      "bytes": 202734,
+      "gzip": 70306,
       "whole": true
     },
     {
@@ -115,18 +115,18 @@
     }
   ],
   "theme": {
-    "bytes": 679093,
-    "gzip": 111653,
+    "bytes": 675946,
+    "gzip": 111631,
     "files": [
       {
         "file": "blocks-4.css",
-        "bytes": 102990,
-        "gzip": 17941
+        "bytes": 99570,
+        "gzip": 17732
       },
       {
         "file": "ui-4.css",
-        "bytes": 83713,
-        "gzip": 15509
+        "bytes": 82504,
+        "gzip": 15423
       },
       {
         "file": "ui.css",
@@ -145,18 +145,18 @@
       },
       {
         "file": "blocks-5.css",
-        "bytes": 41088,
-        "gzip": 7242
-      },
-      {
-        "file": "blocks.css",
-        "bytes": 27895,
-        "gzip": 6173
+        "bytes": 40974,
+        "gzip": 7249
       },
       {
         "file": "animated.css",
-        "bytes": 29607,
-        "gzip": 6166
+        "bytes": 29756,
+        "gzip": 6207
+      },
+      {
+        "file": "blocks.css",
+        "bytes": 27362,
+        "gzip": 6113
       },
       {
         "file": "charts-2.css",
@@ -179,19 +179,19 @@
         "gzip": 4354
       },
       {
+        "file": "canvas.css",
+        "bytes": 15093,
+        "gzip": 3471
+      },
+      {
         "file": "blocks-3.css",
         "bytes": 14235,
         "gzip": 3464
       },
       {
-        "file": "canvas.css",
-        "bytes": 14925,
-        "gzip": 3424
-      },
-      {
         "file": "controls.css",
-        "bytes": 14167,
-        "gzip": 3026
+        "bytes": 15979,
+        "gzip": 3348
       },
       {
         "file": "extras.css",
@@ -250,12 +250,12 @@
       "name": "@uispace/core",
       "version": "0.2.0",
       "description": "Framework-free motion and gesture core for uispace.",
-      "packed": 505647,
-      "unpacked": 2378418,
+      "packed": 506275,
+      "unpacked": 2380625,
       "files": 640,
       "parts": {
-        "code": 1247253,
-        "docs": 1073382,
+        "code": 1249229,
+        "docs": 1073613,
         "skill": 13205,
         "other": 44578
       },
@@ -276,11 +276,11 @@
       "name": "@uispace/theme",
       "version": "0.2.0",
       "description": "uispace's soft, tactile theme for UI SDK components in every framework, with spring motion built in.",
-      "packed": 137638,
-      "unpacked": 847041,
+      "packed": 138343,
+      "unpacked": 844086,
       "files": 29,
       "parts": {
-        "code": 844267,
+        "code": 841312,
         "docs": 0,
         "skill": 0,
         "other": 2774
@@ -422,11 +422,11 @@
       "name": "@uispace/angular",
       "version": "0.2.0",
       "description": "uispace for Angular: Motion helpers and reactive utilities (injectDark, injectMagicKeys, injectSpring…).",
-      "packed": 6810,
-      "unpacked": 27232,
+      "packed": 6803,
+      "unpacked": 27218,
       "files": 8,
       "parts": {
-        "code": 24822,
+        "code": 24808,
         "docs": 550,
         "skill": 0,
         "other": 1860

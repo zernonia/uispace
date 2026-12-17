@@ -3,6 +3,8 @@
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import { createCheckoutSummary, type CheckoutLine, type Delivery } from '@uispace/core/blocks/checkout-summary'
 
+import { Radio, RadioGroup } from '@ui-sdk/solid/radio'
+
 export interface CheckoutSummaryProps {
   lines: CheckoutLine[]
   deliveries: Delivery[]
@@ -62,17 +64,17 @@ export function CheckoutSummary(props: CheckoutSummaryProps) {
                 <span>12 Rua da Rosa, 1200-385 Lisbon, Portugal</span>
                 <button type="button">Change</button>
               </div>
-              <div data-slot="checkout-summary-options" role="radiogroup" aria-label="Delivery speed">
+              <RadioGroup data-part="checkout-summary-options" data-variant="tiles" aria-label="Delivery speed" value={state().deliveryPick} onValueChange={($value: any) => controller.delivery($value)}>
                 <For each={state().deliveries} keyed={(d: any) => d.id}>
                   {(d$: () => any) => (
-                    <button type="button" role="radio" aria-checked={d$().on ? 'true' : 'false'} disabled={state().busy} onClick={() => controller.delivery(d$().id)}>
+                    <Radio value={d$().id} disabled={state().busy}>
                       <i aria-hidden="true"></i>
                       <span><b>{d$().label}</b><small>{d$().days}</small></span>
                       <span>{d$().money}</span>
-                    </button>
+                    </Radio>
                   )}
                 </For>
-              </div>
+              </RadioGroup>
               <button type="button" data-slot="checkout-summary-place" data-busy={state().busy ? '' : undefined} onClick={() => controller.place()}>{state().button}</button>
             </div>
           </Show>

@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each, when } from '../spec.mjs'
+import { defineComponent, el, text, each, when, prim } from '../spec.mjs'
 
 export default defineComponent({
   name: 'DashboardOrders',
@@ -29,9 +29,9 @@ export default defineComponent({
     el('div', { 'data-slot': 'dashboard-orders-card' }, [
       el('header', { 'data-slot': 'dashboard-orders-head' }, [
         el('h2', {}, [text('state.heading')]),
-        el('div', { 'data-slot': 'dashboard-orders-tabs', role: 'tablist', 'aria-label': 'Status' }, [
-          each('t', 'state.tabs', 't.id', el('button', { type: 'button', role: 'tab', ':aria-selected': "t.on ? 'true' : 'false'", '@click': 'controller.status(t.id)' }, [text('t.label'), el('small', {}, [text('t.n')])])),
-        ]),
+        prim('Tabs', { 'data-part': 'dashboard-orders-root', ':value': 'state.statusPick', '@valueChange': 'controller.status($value)' }, [prim('TabsList', { 'data-part': 'dashboard-orders-tabs', 'aria-label': 'Status' }, [prim('TabsIndicator'), 
+          each('t', 'state.tabs', 't.id', prim('TabsTab', { ':value': 't.id' }, [text('t.label'), el('small', {}, [text('t.n')])])),
+        ])]),
       ]),
       el('div', { 'data-slot': 'dashboard-orders-table', role: 'table', 'aria-label': 'Orders' }, [
         el('div', { 'data-slot': 'dashboard-orders-row', 'data-head': '', role: 'row' }, [

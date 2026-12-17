@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each } from '../spec.mjs'
+import { defineComponent, el, text, each, prim } from '../spec.mjs'
 
 export default defineComponent({
   name: 'PillTabs',
@@ -18,11 +18,16 @@ export default defineComponent({
     },
   },
   mount: 'root',
-  template: el('div', { 'data-slot': 'pill-tabs', ref: 'root', role: 'tablist' }, [
+  // The tabs are UI SDK's: one tab stop, and the arrow keys, Home and End move between them.
+  template: el('div', { 'data-slot': 'pill-tabs', ref: 'root' }, [
     el('span', { 'data-slot': 'pill-tabs-hover', 'aria-hidden': 'true' }),
     el('span', { 'data-slot': 'pill-tabs-pill', 'aria-hidden': 'true' }),
-    each('item', 'state.items', 'item.id',
-      el('button', { type: 'button', role: 'tab', 'data-slot': 'pill-tabs-tab', ':data-id': 'item.id', ':aria-selected': "state.value === item.id ? 'true' : 'false'", '@click': 'controller.select(item.id)' }, [text('item.label')])),
+    prim('Tabs', { 'data-part': 'pill-tabs-root', ':value': 'state.value', '@valueChange': 'controller.select($value)' }, [
+      prim('TabsList', { 'data-part': 'pill-tabs-list' }, [
+        each('item', 'state.items', 'item.id',
+          prim('TabsTab', { 'data-part': 'pill-tabs-tab', ':value': 'item.id', ':data-id': 'item.id' }, [text('item.label')])),
+      ]),
+    ]),
   ]),
   demo: { imports: ['tabs'], props: { items: 'tabs' }, events: { change: '`Showing ${e.item.label}`' } },
 })

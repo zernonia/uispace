@@ -4,6 +4,8 @@
   import { onMount, untrack } from 'svelte'
   import { createSettingsProfile, type Profile } from '@uispace/core/blocks/settings-profile'
 
+  import { Radio, RadioGroup } from '@ui-sdk/svelte/radio'
+
   let { profile, hues, onsave }: {
     profile: Profile
     hues?: number[]
@@ -46,11 +48,11 @@
       </span>
       <div>
         <b>{view.shown}</b>
-        <div data-slot="settings-profile-hues" role="radiogroup" aria-label="Avatar colour">
+        <RadioGroup data-part="settings-profile-hues" data-variant="swatches" aria-label="Avatar colour" value={view.huePick} onValueChange={($value: any) => controller.hue($value)}>
           {#each view.hues as h (h.id)}
-            <button type="button" role="radio" aria-checked={h.on ? 'true' : 'false'} aria-label={h.label} onclick={() => controller.hue(h.h)} style:--hue={h.h}></button>
+            <Radio aria-label={h.label} style={`--hue: ${h.h}`} value={h.id}></Radio>
           {/each}
-        </div>
+        </RadioGroup>
       </div>
     </div>
     <div data-slot="settings-profile-fields">

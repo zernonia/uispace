@@ -4,6 +4,8 @@
   import { onMount, untrack } from 'svelte'
   import { createProductDetail, type ProductInfo, type ProductShade } from '@uispace/core/blocks/product-detail'
 
+  import { Radio, RadioGroup } from '@ui-sdk/svelte/radio'
+
   let { name, price, compareAt, currency, description, colors, sizes, details, rating, reviews, onadd }: {
     name: string
     price: number
@@ -104,11 +106,11 @@
     <p data-slot="product-detail-text">{view.description}</p>
     <div data-slot="product-detail-pick">
       <span>Colour <b>{view.colorName}</b></span>
-      <div data-slot="product-detail-colors" role="radiogroup" aria-label="Colour">
+      <RadioGroup data-part="product-detail-colors" data-variant="swatches" aria-label="Colour" value={view.colorPick} onValueChange={($value: any) => controller.color($value)}>
         {#each view.colors as c (c.name)}
-          <button type="button" role="radio" aria-checked={c.on ? 'true' : 'false'} aria-label={c.label} onclick={() => controller.color(c.i)} style:--c={c.hue}></button>
+          <Radio aria-label={c.label} style={`--c: ${c.hue}`} value={c.v}></Radio>
         {/each}
-      </div>
+      </RadioGroup>
     </div>
     <div data-slot="product-detail-pick">
       <span>
@@ -117,11 +119,11 @@
           <em role="alert"> · choose a size</em>
         {/if}
       </span>
-      <div data-slot="product-detail-sizes" role="radiogroup" aria-label="Size" data-warn={view.warn ? '' : undefined}>
+      <RadioGroup data-part="product-detail-sizes" data-variant="tiles" aria-label="Size" data-warn={view.warn ? '' : undefined} value={view.sizePick} onValueChange={($value: any) => controller.size($value)}>
         {#each view.sizes as s (s.id)}
-          <button type="button" role="radio" aria-checked={s.on ? 'true' : 'false'} onclick={() => controller.size(s.s)}>{s.s}</button>
+          <Radio value={s.s}>{s.s}</Radio>
         {/each}
-      </div>
+      </RadioGroup>
     </div>
     <div data-slot="product-detail-buy">
       <div data-slot="product-detail-qty">

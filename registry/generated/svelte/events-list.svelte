@@ -4,6 +4,8 @@
   import { onMount, untrack } from 'svelte'
   import { createEventsList, type EventItem } from '@uispace/core/blocks/events-list'
 
+  import { Radio, RadioGroup } from '@ui-sdk/svelte/radio'
+
   let { heading, subheading, events, onrsvp }: {
     heading: string
     subheading?: string
@@ -36,11 +38,11 @@
 
 <section data-slot="events-list" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
   <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
-  <div data-slot="events-list-chips" role="radiogroup" aria-label="Where">
+  <RadioGroup data-part="events-list-chips" data-variant="chips" aria-label="Where" value={view.filterPick} onValueChange={($value: any) => controller.filter($value)}>
     {#each view.chips as c (c.id)}
-      <button type="button" role="radio" aria-checked={c.on ? 'true' : 'false'} onclick={() => controller.filter(c.id)}>{c.label}</button>
+      <Radio value={c.id}>{c.label}</Radio>
     {/each}
-  </div>
+  </RadioGroup>
   <div data-slot="events-list-body">
     {#each view.groups as g (g.id)}
       <section data-slot="events-list-month">

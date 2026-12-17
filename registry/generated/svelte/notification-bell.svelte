@@ -4,6 +4,8 @@
   import { onMount, untrack } from 'svelte'
   import { createNotificationBell, type Notice } from '@uispace/core/notification-bell'
 
+  import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/svelte/popover'
+
   let { items, onopen }: {
     items: Notice[]
     onopen?: (event: { id: string }) => void
@@ -29,14 +31,14 @@
 </script>
 
 <div data-slot="notification-bell" bind:this={root} data-open={view.open ? '' : undefined}>
-  <button type="button" data-slot="notification-bell-button" aria-label={view.label} aria-expanded={view.open ? 'true' : 'false'} data-ringing={view.ringing ? '' : undefined} onclick={() => controller.toggle()}>
-    <span data-slot="notification-bell-icon" aria-hidden="true"></span>
-    {#if view.any}
-      <span data-slot="notification-bell-badge" aria-hidden="true" data-bump={view.bump}>{view.count}</span>
-    {/if}
-  </button>
-  {#if view.open}
-    <div data-slot="notification-bell-panel" role="dialog" aria-label="Notifications">
+  <Popover open={view.open} onOpenChange={($value: any) => controller.setOpen($value)}>
+    <PopoverTrigger data-part="notification-bell-button" aria-label={view.label} data-ringing={view.ringing ? '' : undefined}>
+      <span data-slot="notification-bell-icon" aria-hidden="true"></span>
+      {#if view.any}
+        <span data-slot="notification-bell-badge" aria-hidden="true" data-bump={view.bump}>{view.count}</span>
+      {/if}
+    </PopoverTrigger>
+    <PopoverContent data-part="notification-bell-panel" aria-label="Notifications" align="end">
       <p data-slot="notification-bell-title">Notifications</p>
       <ul>
         {#each view.items as n (n.id)}
@@ -45,6 +47,6 @@
           </li>
         {/each}
       </ul>
-    </div>
-  {/if}
+    </PopoverContent>
+  </Popover>
 </div>

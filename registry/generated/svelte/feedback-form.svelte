@@ -4,6 +4,7 @@
   import { onMount, untrack } from 'svelte'
   import { createFeedbackForm, type ToggleOption } from '@uispace/core/blocks/feedback-form'
   import ToggleGroup from './toggle-group.svelte'
+  import { Radio, RadioGroup } from '@ui-sdk/svelte/radio'
 
   let { heading, subheading, topics, onsend }: {
     heading?: string
@@ -49,11 +50,11 @@
     {:else}
       <form>
         <p data-slot="feedback-form-label">How was it? <small>{view.moodText}</small></p>
-        <div data-slot="feedback-form-moods" role="radiogroup" aria-label="How was it?">
+        <RadioGroup data-part="feedback-form-moods" data-variant="tiles" aria-label="How was it?" value={view.moodPick} onValueChange={($value: any) => controller.mood($value)}>
           {#each view.moods as m (m.id)}
-            <button type="button" role="radio" aria-checked={m.on ? 'true' : 'false'} aria-label={m.label} onclick={() => controller.mood(m.i)}>{m.e}</button>
+            <Radio aria-label={m.label} value={m.id}>{m.e}</Radio>
           {/each}
-        </div>
+        </RadioGroup>
         <p data-slot="feedback-form-label">What about?</p>
         <ToggleGroup items={view.topics} value={view.picked} multiple={true} onvaluechange={($event) => controller.topics($event.value)} />
         <textarea data-slot="textarea" name="note" placeholder="Anything else? (optional)" aria-label="Note"></textarea>

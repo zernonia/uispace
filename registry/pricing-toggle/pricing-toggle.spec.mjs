@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each, when } from '../spec.mjs'
+import { defineComponent, el, text, each, when, prim } from '../spec.mjs'
 
 export default defineComponent({
   name: 'PricingToggle',
@@ -29,10 +29,10 @@ export default defineComponent({
       el('h2', {}, [text('state.title')]),
       el('p', {}, [text('state.subtitle')]),
     ]),
-    el('div', { 'data-slot': 'pricing-toggle-switch', role: 'radiogroup', 'aria-label': 'Billing period', ':data-yearly': "state.yearly ? '' : undefined" }, [
-      el('span', { 'data-slot': 'pricing-toggle-pill', 'aria-hidden': 'true' }),
-      el('button', { type: 'button', role: 'radio', ':aria-checked': "state.yearly ? 'false' : 'true'", '@click': 'controller.toggle(false)' }, ['Monthly']),
-      el('button', { type: 'button', role: 'radio', ':aria-checked': "state.yearly ? 'true' : 'false'", '@click': 'controller.toggle(true)' }, ['Yearly', el('i', {}, ['−20%'])]),
+    prim('SegmentedControl', { 'data-part': 'pricing-toggle-switch', 'aria-label': 'Billing period', ':value': "state.yearly ? 'yearly' : 'monthly'", '@valueChange': "controller.toggle($value === 'yearly')", ':data-yearly': "state.yearly ? '' : undefined" }, [
+      prim('SegmentedControlIndicator'),
+      prim('SegmentedControlItem', { value: 'monthly' }, ['Monthly']),
+      prim('SegmentedControlItem', { value: 'yearly' }, ['Yearly', el('i', {}, ['−20%'])]),
     ]),
     el('div', { 'data-slot': 'pricing-toggle-plans' }, [
       each('c', 'state.cards', 'c.id', el('article', { 'data-slot': 'pricing-toggle-plan', ':data-featured': "c.featured ? '' : undefined" }, [

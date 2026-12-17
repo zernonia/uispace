@@ -127,6 +127,9 @@ for (const fw of FRAMEWORKS) {
     await b.page.keyboard.press('Enter')
     await wait(100)
     assert.equal(await lastLog(), 'Searching for “springs”')
+    await b.page.keyboard.press('Escape')
+    await wait(400)
+    assert.ok(await b.page.$eval('#expanding-search [data-slot=expanding-search-button]', (e) => e === document.activeElement), 'Escape puts focus back on the button')
 
     await visit('sortable-list')
     const order = () => b.page.$$eval('#sortable-list [data-slot=sortable-label]', (l) => l.map((e) => e.textContent).join(','))

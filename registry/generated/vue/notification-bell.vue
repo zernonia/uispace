@@ -4,6 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createNotificationBell, type Notice } from '@uispace/core/notification-bell'
 
+import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/vue/popover'
+
 const props = defineProps<{ items: Notice[] }>()
 const emit = defineEmits<{ open: [event: { id: string }] }>()
 
@@ -28,17 +30,19 @@ onBeforeUnmount(() => {
 
 <template>
   <div data-slot="notification-bell" ref="root" :data-open="state.open ? '' : undefined">
-    <button type="button" data-slot="notification-bell-button" :aria-label="state.label" :aria-expanded="state.open ? 'true' : 'false'" :data-ringing="state.ringing ? '' : undefined" @click="controller.toggle()">
-      <span data-slot="notification-bell-icon" aria-hidden="true"></span>
-      <span v-if="state.any" data-slot="notification-bell-badge" aria-hidden="true" :data-bump="state.bump">{{ state.count }}</span>
-    </button>
-    <div v-if="state.open" data-slot="notification-bell-panel" role="dialog" aria-label="Notifications">
-      <p data-slot="notification-bell-title">Notifications</p>
-      <ul>
-        <li v-for="n in state.items" :key="n.id" :data-unread="n.unread ? '' : undefined" :style="{ '--i': n.i }">
-          <button type="button" @click="controller.choose(n.id)"><b>{{ n.title }}</b><small>{{ n.time }}</small></button>
-        </li>
-      </ul>
-    </div>
+    <Popover :open="state.open" @open-change="($value: any) => controller.setOpen($value)">
+      <PopoverTrigger data-part="notification-bell-button" :aria-label="state.label" :data-ringing="state.ringing ? '' : undefined">
+        <span data-slot="notification-bell-icon" aria-hidden="true"></span>
+        <span v-if="state.any" data-slot="notification-bell-badge" aria-hidden="true" :data-bump="state.bump">{{ state.count }}</span>
+      </PopoverTrigger>
+      <PopoverContent data-part="notification-bell-panel" aria-label="Notifications" align="end">
+        <p data-slot="notification-bell-title">Notifications</p>
+        <ul>
+          <li v-for="n in state.items" :key="n.id" :data-unread="n.unread ? '' : undefined" :style="{ '--i': n.i }">
+            <button type="button" @click="controller.choose(n.id)"><b>{{ n.title }}</b><small>{{ n.time }}</small></button>
+          </li>
+        </ul>
+      </PopoverContent>
+    </Popover>
   </div>
 </template>

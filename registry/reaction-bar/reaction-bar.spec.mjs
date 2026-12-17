@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each, when } from '../spec.mjs'
+import { defineComponent, el, text, each, prim } from '../spec.mjs'
 
 export default defineComponent({
   name: 'ReactionBar',
@@ -25,11 +25,15 @@ export default defineComponent({
       el('span', { 'aria-hidden': 'true' }, [text('r.emoji')]),
       el('b', { 'aria-hidden': 'true' }, [text('r.count')]),
     ])),
+    // The picker is UI SDK's Popover: focus moves in when it opens, Escape or a click away closes
+    // it, and focus goes back to the + button.
     el('span', { 'data-slot': 'reaction-bar-add' }, [
-      el('button', { type: 'button', 'data-slot': 'reaction-bar-more', 'aria-label': 'Add a reaction', ':aria-expanded': "state.open ? 'true' : 'false'", '@click': 'controller.picker()' }, ['+']),
-      when('state.open', el('span', { 'data-slot': 'reaction-bar-picker', role: 'group', 'aria-label': 'Pick a reaction' }, [
-        each('x', 'state.palette', 'x.emoji', el('button', { type: 'button', ':aria-label': 'x.label', '--i': 'x.i', '@click': 'controller.pick(x.emoji, x.label)' }, [text('x.emoji')])),
-      ])),
+      prim('Popover', { ':open': 'state.open', '@openChange': 'controller.picker($value)' }, [
+        prim('PopoverTrigger', { 'data-part': 'reaction-bar-more', 'aria-label': 'Add a reaction' }, ['+']),
+        prim('PopoverContent', { 'data-part': 'reaction-bar-picker', 'aria-label': 'Pick a reaction', side: 'top', align: 'start' }, [
+          each('x', 'state.palette', 'x.emoji', el('button', { type: 'button', ':aria-label': 'x.label', '--i': 'x.i', '@click': 'controller.pick(x.emoji, x.label)' }, [text('x.emoji')])),
+        ]),
+      ]),
     ]),
   ]),
   demo: { scene: { class: 'scene-post', before: '<span class="scene-avatar">MC</span><span class="scene-who"><b>Maya Chen</b><small>Shipped the new onboarding flow. Week-one retention is up 9%.</small></span>' }, imports: ['reactions'], props: { reactions: 'reactions' }, events: { react: '`${e.on ? "Added" : "Removed"} ${e.emoji}`' } },

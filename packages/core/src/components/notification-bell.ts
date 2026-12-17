@@ -18,6 +18,12 @@ export function createNotificationBell(options: Options) {
       return { open: l.open, ringing: l.ringing, count: count > 9 ? '9+' : String(count), any: count > 0, items, label: count ? `Notifications, ${count} unread` : 'Notifications', bump: l.tick }
     },
     actions: (ctx) => ({
+      /** Opens or closes the list; closing it marks everything shown as seen. */
+      setOpen(open: boolean) {
+        if (open === ctx.local().open) return
+        if (!open) for (const n of ctx.props().items ?? []) seen.add(n.id)
+        ctx.update({ open })
+      },
       toggle() {
         const open = !ctx.local().open
         if (!open) for (const n of ctx.props().items ?? []) seen.add(n.id)
@@ -38,7 +44,7 @@ export function createNotificationBell(options: Options) {
         ring = setTimeout(() => ctx.update({ ringing: false }), 900)
       },
     }),
-    mount(el, ctx, actions) {
+    mount(_el, ctx, actions) {
       // New items arriving through props make the bell ring.
       let known = (ctx.props().items ?? []).length
       const check = setInterval(() => {
@@ -46,11 +52,8 @@ export function createNotificationBell(options: Options) {
         if (n > known) actions.ring()
         known = n
       }, 150)
-      const outside = (e: PointerEvent) => { if (ctx.local().open && el && !el.contains(e.target as Node)) actions.close() }
-      const esc = (e: KeyboardEvent) => { if (e.key === 'Escape' && ctx.local().open) actions.close() }
-      document.addEventListener('pointerdown', outside)
-      document.addEventListener('keydown', esc)
-      return () => { clearInterval(check); clearTimeout(ring); document.removeEventListener('pointerdown', outside); document.removeEventListener('keydown', esc) }
+      // Escape and a click away are the popover's (UI SDK), which calls setOpen(false).
+      return () => { clearInterval(check); clearTimeout(ring) }
     },
   })
 }

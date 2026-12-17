@@ -24,6 +24,7 @@ export function createCheckoutSummary(options: Options) {
       return {
         busy: l.phase === 'busy', done: l.phase === 'done', idle: l.phase === 'idle',
         lines: (p.lines ?? []).map((x, i) => ({ ...x, i, variant: x.variant ?? '', hue: x.hue ?? (i * 70 + 200) % 360, mark: x.name.slice(0, 1), money: money(x.price * x.qty), qtyLabel: `× ${x.qty}` })),
+        deliveryPick: d?.id ?? null,
         deliveries: deliveries.map((x) => ({ ...x, on: x.id === d?.id, money: x.price ? money(x.price) : 'Free' })),
         sub: money(sub), ship: ship ? money(ship) : 'Free', tax: money(tax), total: money(total), when: d?.days ?? '',
         order: `#UV-${String(Math.round(total * 37) % 100000).padStart(5, '0')}`,

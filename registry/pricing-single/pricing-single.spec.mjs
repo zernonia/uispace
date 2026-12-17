@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each, when } from '../spec.mjs'
+import { defineComponent, el, text, each, when, prim } from '../spec.mjs'
 
 export default defineComponent({
   name: 'PricingSingle',
@@ -31,9 +31,9 @@ export default defineComponent({
       el('div', { 'data-slot': 'pricing-single-main' }, [
         el('h2', {}, [text('state.plan')]),
         el('p', {}, [text('state.text')]),
-        el('div', { 'data-slot': 'pricing-single-period', role: 'radiogroup', 'aria-label': 'Billing period' }, [
-          el('button', { type: 'button', role: 'radio', ':aria-checked': "state.yearly ? 'false' : 'true'", '@click': 'controller.period(false)' }, ['Monthly']),
-          el('button', { type: 'button', role: 'radio', ':aria-checked': "state.yearly ? 'true' : 'false'", '@click': 'controller.period(true)' }, ['Yearly', when('state.save', el('em', {}, [text('state.save')]))]),
+        prim('SegmentedControl', { 'data-part': 'pricing-single-period', 'aria-label': 'Billing period', ':value': "state.yearly ? 'yearly' : 'monthly'", '@valueChange': "controller.period($value === 'yearly')" }, [prim('SegmentedControlIndicator'), 
+          prim('SegmentedControlItem', { value: 'monthly' }, ['Monthly']),
+          prim('SegmentedControlItem', { value: 'yearly' }, ['Yearly', when('state.save', el('em', {}, [text('state.save')]))]),
         ]),
         el('ul', { 'data-slot': 'pricing-single-features' }, [each('f', 'state.features', 'f.id', el('li', { '--i': 'f.i' }, [text('f.f')]))]),
       ]),

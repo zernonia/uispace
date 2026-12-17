@@ -4,6 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createSettingsList, type SettingsGroup } from '@uispace/core/settings-list'
 
+import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/vue/segmented-control'
+
 const props = defineProps<{ groups: SettingsGroup[] }>()
 const emit = defineEmits<{ change: [event: { id: string; value: boolean | string }] }>()
 
@@ -39,9 +41,12 @@ onBeforeUnmount(() => {
           <small>{{ s.text }}</small>
         </span>
         <button v-if="s.isSwitch" type="button" role="switch" data-slot="settings-list-switch" :aria-checked="s.on ? 'true' : 'false'" :aria-label="s.label" @click="controller.flip(s.id)"><i></i></button>
-        <span v-if="s.isChoice" data-slot="settings-list-choice" role="radiogroup" :aria-label="s.label">
-          <button v-for="o in s.options" :key="o.id" type="button" role="radio" :aria-checked="o.on ? 'true' : 'false'" @click="controller.choose(s.id, o.id)">{{ o.label }}</button>
-        </span>
+        <template v-if="s.isChoice">
+          <SegmentedControl data-part="settings-list-choice" :aria-label="s.label" :value="s.pick" @value-change="($value: any) => controller.choose(s.id, $value)">
+            <SegmentedControlIndicator></SegmentedControlIndicator>
+            <SegmentedControlItem v-for="o in s.options" :key="o.id" :value="o.id">{{ o.label }}</SegmentedControlItem>
+          </SegmentedControl>
+        </template>
       </div>
     </section>
   </div>

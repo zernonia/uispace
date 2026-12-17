@@ -3,6 +3,7 @@
 // <us-contact-split>: set `heading`, `subheading`, `ways`, `topics`, `city` as properties, listen for "send" (the event's detail).
 import { createContactSplit, type ContactWay } from '@uispace/core/blocks/contact-split'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
+import '@ui-sdk/web/radio'
 
 export class ContactSplitElement extends HTMLElement {
 
@@ -122,21 +123,19 @@ export class ContactSplitElement extends HTMLElement {
       const n21 = document.createElement('form')
       n21.setAttribute('data-slot', "contact-split-form")
       n21.setAttribute('novalidate', "")
-      const n22 = document.createElement('div')
-      n22.setAttribute('data-slot', "contact-split-topics")
-      n22.setAttribute('role', "radiogroup")
+      const n22 = document.createElement('ui-radio-group')
+      n22.setAttribute('data-part', "contact-split-topics")
+      n22.setAttribute('data-variant', "chips")
       n22.setAttribute('aria-label', "Topic")
+      n22.addEventListener('valuechange', (ev: Event) => { const $value = (ev as CustomEvent).detail?.value; controller.topic($value) })
       const n23 = document.createComment('each')
       const n23list = keyed(n23, (t: any) => t.id, (t: any) => {
-        const n24 = document.createElement('button')
-        n24.setAttribute('type', "button")
-        n24.setAttribute('role', "radio")
-        n24.addEventListener('click', () => controller.topic(t.t))
+        const n24 = document.createElement('ui-radio')
         const n25 = document.createTextNode('')
         n24.append(n25)
         const update = (next: any) => {
           t = next
-          attr(n24, 'aria-checked', t.on ? 'true' : 'false')
+          attr(n24, 'value', t.id)
           n25.data = text(t.t)
         }
         update(t)
@@ -201,6 +200,7 @@ export class ContactSplitElement extends HTMLElement {
       n40.append(n41)
       n21.append(n40)
       return { nodes: [n21], update: () => {
+        attr(n22, 'value', state.topicPick)
         n23list(state.topics)
         n39.data = text(state.error)
         n40.toggleAttribute('disabled', Boolean(state.busy))

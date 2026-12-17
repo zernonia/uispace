@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each, when } from '../spec.mjs'
+import { defineComponent, el, text, each, when, prim } from '../spec.mjs'
 
 export default defineComponent({
   name: 'SettingsBilling',
@@ -39,9 +39,9 @@ export default defineComponent({
           el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'outline', 'data-size': 'sm', ':aria-expanded': "state.changing ? 'true' : 'false'", '@click': 'controller.change()' }, [when('state.changing', el('span', {}, ['Cancel']), el('span', {}, ['Change plan']))]),
         ]),
         when('state.changing', el('div', { 'data-slot': 'settings-billing-choose' }, [
-          el('div', { 'data-slot': 'settings-billing-plans', role: 'radiogroup', 'aria-label': 'Plan', '--at': 'state.at', '--n': 'state.count' }, [
+          prim('RadioGroup', { 'data-part': 'settings-billing-plans', 'data-variant': 'tiles', ':value': "state.planPick", '@valueChange': "controller.pick($value)", 'aria-label': 'Plan', '--at': 'state.at', '--n': 'state.count' }, [
             el('span', { 'data-slot': 'settings-billing-glow', 'aria-hidden': 'true' }),
-            each('x', 'state.plans', 'x.id', el('button', { type: 'button', role: 'radio', ':aria-checked': "x.on ? 'true' : 'false'", '@click': 'controller.pick(x.id)' }, [
+            each('x', 'state.plans', 'x.id', prim('Radio', { ':value': "x.id" }, [
               el('b', {}, [text('x.name')]), el('span', {}, [text('x.money'), el('small', {}, ['/mo'])]), el('small', {}, [text('x.text')]), when('x.current', el('em', {}, ['Current'])),
             ])),
           ]),

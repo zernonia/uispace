@@ -19,6 +19,7 @@ export function createCtaDownload(options: Options) {
         heading: p.heading ?? '', subheading: p.subheading ?? '', app: p.app ?? '', mark: (p.app ?? 'A').slice(0, 1),
         version: p.version ?? '', detail: cur?.detail ?? '', busy: l.phase === 'busy', done: l.phase === 'done',
         label: l.phase === 'busy' ? 'Preparing…' : l.phase === 'done' ? 'Download started' : `Download for ${cur?.label ?? ''}`,
+        platformPick: cur?.id ?? null,
         platforms: list.map((x) => ({ ...x, on: x.id === cur?.id })),
       }
     },

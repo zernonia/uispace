@@ -4,6 +4,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createOnboardingWelcome, type Choice } from '@uispace/core/blocks/onboarding-welcome'
 
+import { Radio, RadioGroup } from '@ui-sdk/react/radio'
+
 export interface OnboardingWelcomeProps {
   product?: string
   roles: Choice[]
@@ -41,16 +43,16 @@ export function OnboardingWelcome(props: OnboardingWelcomeProps) {
             <div data-slot="onboarding-welcome-step" aria-hidden={state.step !== 0 ? 'true' : undefined}>
               <h2>{'Welcome to '}{state.product}. What do you do?</h2>
               <p>We’ll tune examples and templates to fit.</p>
-              <div data-slot="onboarding-welcome-chips" role="radiogroup" aria-label="Role">
+              <RadioGroup data-part="onboarding-welcome-chips" data-variant="chips" aria-label="Role" value={state.rolePick} onValueChange={($value: any) => controller.role($value)}>
                 {state.roles.map((r) => (
-                  <button key={r.id} type="button" role="radio" aria-checked={r.on ? 'true' : 'false'} onClick={() => controller.role(r.id)} style={{ '--i': r.i } as CSSProperties}>
+                  <Radio key={r.id} style={{ '--i': r.i } as CSSProperties} value={r.id}>
                     {r.emoji ? (
                       <span aria-hidden="true">{r.emoji}</span>
                     ) : null}
                     {r.label}
-                  </button>
+                  </Radio>
                 ))}
-              </div>
+              </RadioGroup>
             </div>
             <div data-slot="onboarding-welcome-step" aria-hidden={state.step !== 1 ? 'true' : undefined}>
               <h2>What are you building?</h2>

@@ -3,6 +3,7 @@
 // <us-notification-bell>: set `items` as properties, listen for "open" (the event's detail).
 import { createNotificationBell, type Notice } from '@uispace/core/notification-bell'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
+import '@ui-sdk/web/popover'
 
 export class NotificationBellElement extends HTMLElement {
 
@@ -29,80 +30,77 @@ export class NotificationBellElement extends HTMLElement {
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "notification-bell")
     root = n0
-    const n1 = document.createElement('button')
-    n1.setAttribute('type', "button")
-    n1.setAttribute('data-slot', "notification-bell-button")
-    n1.addEventListener('click', () => controller.toggle())
-    const n2 = document.createElement('span')
-    n2.setAttribute('data-slot', "notification-bell-icon")
-    n2.setAttribute('aria-hidden', "true")
+    const n1 = document.createElement('ui-popover')
+    n1.addEventListener('openchange', (ev: Event) => { const $value = (ev as CustomEvent).detail?.value; controller.setOpen($value) })
+    const n2 = document.createElement('ui-popover-trigger')
+    const n2w = document.createElement('button')
+    n2.append(n2w)
+    n2w.setAttribute('data-part', "notification-bell-button")
+    const n3 = document.createElement('span')
+    n3.setAttribute('data-slot', "notification-bell-icon")
+    n3.setAttribute('aria-hidden', "true")
+    n2w.append(n3)
+    const n4 = document.createComment('if')
+    const n4show = toggle(n4, () => {
+      const n5 = document.createElement('span')
+      n5.setAttribute('data-slot', "notification-bell-badge")
+      n5.setAttribute('aria-hidden', "true")
+      const n6 = document.createTextNode('')
+      n5.append(n6)
+      return { nodes: [n5], update: () => {
+        attr(n5, 'data-bump', state.bump)
+        n6.data = text(state.count)
+      } }
+    }, undefined)
+    n2w.append(n4)
     n1.append(n2)
-    const n3 = document.createComment('if')
-    const n3show = toggle(n3, () => {
-      const n4 = document.createElement('span')
-      n4.setAttribute('data-slot', "notification-bell-badge")
-      n4.setAttribute('aria-hidden', "true")
-      const n5 = document.createTextNode('')
-      n4.append(n5)
-      return { nodes: [n4], update: () => {
-        attr(n4, 'data-bump', state.bump)
-        n5.data = text(state.count)
-      } }
-    }, undefined)
-    n1.append(n3)
+    const n7 = document.createElement('ui-popover-content')
+    n7.setAttribute('data-part', "notification-bell-panel")
+    n7.setAttribute('aria-label', "Notifications")
+    n7.setAttribute('align', "end")
+    const n8 = document.createElement('p')
+    n8.setAttribute('data-slot', "notification-bell-title")
+    const n9 = document.createTextNode("Notifications")
+    n8.append(n9)
+    n7.append(n8)
+    const n10 = document.createElement('ul')
+    const n11 = document.createComment('each')
+    const n11list = keyed(n11, (n: any) => n.id, (n: any) => {
+      const n12 = document.createElement('li')
+      const n13 = document.createElement('button')
+      n13.setAttribute('type', "button")
+      n13.addEventListener('click', () => controller.choose(n.id))
+      const n14 = document.createElement('b')
+      const n15 = document.createTextNode('')
+      n14.append(n15)
+      n13.append(n14)
+      const n16 = document.createElement('small')
+      const n17 = document.createTextNode('')
+      n16.append(n17)
+      n13.append(n16)
+      n12.append(n13)
+      const update = (next: any) => {
+        n = next
+        attr(n12, 'data-unread', n.unread ? '' : undefined)
+        n12.style.setProperty('--i', text(n.i))
+        n15.data = text(n.title)
+        n17.data = text(n.time)
+      }
+      update(n)
+      return { node: n12, update }
+    })
+    n10.append(n11)
+    n7.append(n10)
+    n1.append(n7)
     n0.append(n1)
-    const n6 = document.createComment('if')
-    const n6show = toggle(n6, () => {
-      const n7 = document.createElement('div')
-      n7.setAttribute('data-slot', "notification-bell-panel")
-      n7.setAttribute('role', "dialog")
-      n7.setAttribute('aria-label', "Notifications")
-      const n8 = document.createElement('p')
-      n8.setAttribute('data-slot', "notification-bell-title")
-      const n9 = document.createTextNode("Notifications")
-      n8.append(n9)
-      n7.append(n8)
-      const n10 = document.createElement('ul')
-      const n11 = document.createComment('each')
-      const n11list = keyed(n11, (n: any) => n.id, (n: any) => {
-        const n12 = document.createElement('li')
-        const n13 = document.createElement('button')
-        n13.setAttribute('type', "button")
-        n13.addEventListener('click', () => controller.choose(n.id))
-        const n14 = document.createElement('b')
-        const n15 = document.createTextNode('')
-        n14.append(n15)
-        n13.append(n14)
-        const n16 = document.createElement('small')
-        const n17 = document.createTextNode('')
-        n16.append(n17)
-        n13.append(n16)
-        n12.append(n13)
-        const update = (next: any) => {
-          n = next
-          attr(n12, 'data-unread', n.unread ? '' : undefined)
-          n12.style.setProperty('--i', text(n.i))
-          n15.data = text(n.title)
-          n17.data = text(n.time)
-        }
-        update(n)
-        return { node: n12, update }
-      })
-      n10.append(n11)
-      n7.append(n10)
-      return { nodes: [n7], update: () => {
-        n11list(state.items)
-      } }
-    }, undefined)
-    n0.append(n6)
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-open', state.open ? '' : undefined)
-      attr(n1, 'aria-label', state.label)
-      attr(n1, 'aria-expanded', state.open ? 'true' : 'false')
-      attr(n1, 'data-ringing', state.ringing ? '' : undefined)
-      n3show(Boolean(state.any))
-      n6show(Boolean(state.open))
+      attr(n1, 'open', state.open)
+      attr(n2w, 'aria-label', state.label)
+      attr(n2w, 'data-ringing', state.ringing ? '' : undefined)
+      n4show(Boolean(state.any))
+      n11list(state.items)
     }
     update()
     this.replaceChildren(n0)

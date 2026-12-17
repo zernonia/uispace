@@ -4,6 +4,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createPricingSingle } from '@uispace/core/blocks/pricing-single'
 
+import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
+
 export interface PricingSingleProps {
   plan: string
   text?: string
@@ -43,15 +45,16 @@ export function PricingSingle(props: PricingSingleProps) {
         <div data-slot="pricing-single-main">
           <h2>{state.plan}</h2>
           <p>{state.text}</p>
-          <div data-slot="pricing-single-period" role="radiogroup" aria-label="Billing period">
-            <button type="button" role="radio" aria-checked={state.yearly ? 'false' : 'true'} onClick={() => controller.period(false)}>Monthly</button>
-            <button type="button" role="radio" aria-checked={state.yearly ? 'true' : 'false'} onClick={() => controller.period(true)}>
+          <SegmentedControl data-part="pricing-single-period" aria-label="Billing period" value={state.yearly ? 'yearly' : 'monthly'} onValueChange={($value: any) => controller.period($value === 'yearly')}>
+            <SegmentedControlIndicator></SegmentedControlIndicator>
+            <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
+            <SegmentedControlItem value="yearly">
               Yearly
               {state.save ? (
                 <em>{state.save}</em>
               ) : null}
-            </button>
-          </div>
+            </SegmentedControlItem>
+          </SegmentedControl>
           <ul data-slot="pricing-single-features">
             {state.features.map((f) => (
               <li key={f.id} style={{ '--i': f.i } as CSSProperties}>{f.f}</li>

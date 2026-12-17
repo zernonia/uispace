@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each, when } from '../spec.mjs'
+import { defineComponent, el, text, each, when, prim } from '../spec.mjs'
 
 export default defineComponent({
   name: 'CheckoutSummary',
@@ -32,8 +32,8 @@ export default defineComponent({
           el('div', { 'data-slot': 'checkout-summary-form' }, [
             el('h2', {}, ['Delivery']),
             el('div', { 'data-slot': 'checkout-summary-address' }, [el('b', {}, ['Ada Lovelace']), el('span', {}, ['12 Rua da Rosa, 1200-385 Lisbon, Portugal']), el('button', { type: 'button' }, ['Change'])]),
-            el('div', { 'data-slot': 'checkout-summary-options', role: 'radiogroup', 'aria-label': 'Delivery speed' }, [
-              each('d', 'state.deliveries', 'd.id', el('button', { type: 'button', role: 'radio', ':aria-checked': "d.on ? 'true' : 'false'", ':disabled': 'state.busy', '@click': 'controller.delivery(d.id)' }, [
+            prim('RadioGroup', { 'data-part': 'checkout-summary-options', 'data-variant': 'tiles', ':value': "state.deliveryPick", '@valueChange': "controller.delivery($value)", 'aria-label': 'Delivery speed' }, [
+              each('d', 'state.deliveries', 'd.id', prim('Radio', { ':value': "d.id", ':disabled': 'state.busy' }, [
                 el('i', { 'aria-hidden': 'true' }), el('span', {}, [el('b', {}, [text('d.label')]), el('small', {}, [text('d.days')])]), el('span', {}, [text('d.money')]),
               ])),
             ]),

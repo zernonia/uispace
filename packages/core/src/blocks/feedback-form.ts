@@ -17,13 +17,14 @@ export function createFeedbackForm(options: Options) {
       heading: p.heading ?? '', subheading: p.subheading ?? '',
       topics: p.topics ?? [],
       picked: l.topics,
+      moodPick: l.mood == null ? null : String(l.mood),
       moods: MOODS.map((m, i) => ({ id: String(i), i, e: m.e, label: m.l, on: i === l.mood })),
       moodText: l.mood >= 0 ? MOODS[l.mood].l : 'Pick a face',
       canSend: l.mood >= 0,
       sent: l.sent,
     }),
     actions: (ctx) => ({
-      mood(i: number) { ctx.update({ mood: i }) },
+      mood(i: number | string) { ctx.update({ mood: Number(i) }) },
       topics(v: string[]) { ctx.update({ topics: v }) },
       send(note: string) {
         const l = ctx.local()

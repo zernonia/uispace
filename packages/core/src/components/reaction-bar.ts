@@ -34,8 +34,10 @@ export function createReactionBar(options: Options) {
       return {
         toggle: (emoji: string) => toggle(emoji),
         pick: (emoji: string, label: string) => toggle(emoji, label),
-        picker() {
-          ctx.update({ open: !ctx.local().open })
+        /** Opens or closes the picker; with no argument, toggles it. */
+        picker(open?: boolean) {
+          const next = open ?? !ctx.local().open
+          if (next !== ctx.local().open) ctx.update({ open: next })
         },
       }
     },

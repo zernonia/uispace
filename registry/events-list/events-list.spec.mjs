@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each, when } from '../spec.mjs'
+import { defineComponent, el, text, each, when, prim } from '../spec.mjs'
 
 export default defineComponent({
   name: 'EventsList',
@@ -23,8 +23,8 @@ export default defineComponent({
   mount: 'root',
   template: el('section', { 'data-slot': 'events-list', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('header', { 'data-slot': 'block-head' }, [el('h2', {}, [text('state.heading')]), el('p', {}, [text('state.subheading')])]),
-    el('div', { 'data-slot': 'events-list-chips', role: 'radiogroup', 'aria-label': 'Where' }, [
-      each('c', 'state.chips', 'c.id', el('button', { type: 'button', role: 'radio', ':aria-checked': "c.on ? 'true' : 'false'", '@click': 'controller.filter(c.id)' }, [text('c.label')])),
+    prim('RadioGroup', { 'data-part': 'events-list-chips', 'data-variant': 'chips', ':value': "state.filterPick", '@valueChange': "controller.filter($value)", 'aria-label': 'Where' }, [
+      each('c', 'state.chips', 'c.id', prim('Radio', { ':value': "c.id" }, [text('c.label')])),
     ]),
     el('div', { 'data-slot': 'events-list-body' }, [
       each('g', 'state.groups', 'g.id', el('section', { 'data-slot': 'events-list-month' }, [

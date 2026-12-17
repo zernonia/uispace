@@ -4,8 +4,11 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { createPricingSingle } from '@uispace/core/blocks/pricing-single'
 
+import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/angular/segmented-control'
+
 @Component({
   selector: 'us-pricing-single',
+  imports: [SegmentedControl, SegmentedControlIndicator, SegmentedControlItem],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="pricing-single" data-block [attr.data-visible]="state().visible ? '' : undefined">
@@ -13,9 +16,10 @@ import { createPricingSingle } from '@uispace/core/blocks/pricing-single'
         <div data-slot="pricing-single-main">
           <h2>{{ state().plan }}</h2>
           <p>{{ state().text }}</p>
-          <div data-slot="pricing-single-period" role="radiogroup" aria-label="Billing period">
-            <button type="button" role="radio" [attr.aria-checked]="state().yearly ? 'false' : 'true'" (click)="controller.period(false)">Monthly</button>
-            <button type="button" role="radio" [attr.aria-checked]="state().yearly ? 'true' : 'false'" (click)="controller.period(true)">
+          <div uiSegmentedControl [value]="state().yearly ? 'yearly' : 'monthly'" data-part="pricing-single-period" aria-label="Billing period" (valueChange)="controller.period($any($event) === 'yearly')">
+            <span uiSegmentedControlIndicator></span>
+            <button uiSegmentedControlItem value="monthly">Monthly</button>
+            <button uiSegmentedControlItem value="yearly">
               Yearly
               @if (state().save) {
                 <em>{{ state().save }}</em>

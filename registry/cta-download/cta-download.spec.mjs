@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each, when } from '../spec.mjs'
+import { defineComponent, el, text, each, when, prim } from '../spec.mjs'
 
 export default defineComponent({
   name: 'CtaDownload',
@@ -29,8 +29,8 @@ export default defineComponent({
       el('div', { 'data-slot': 'cta-download-copy' }, [
         el('h2', {}, [text('state.heading')]),
         el('p', {}, [text('state.subheading')]),
-        el('div', { 'data-slot': 'cta-download-platforms', role: 'radiogroup', 'aria-label': 'Platform' }, [
-          each('x', 'state.platforms', 'x.id', el('button', { type: 'button', role: 'radio', ':aria-checked': "x.on ? 'true' : 'false'", '@click': 'controller.choose(x.id)' }, [text('x.label')])),
+        prim('SegmentedControl', { 'data-part': 'cta-download-platforms', ':value': "state.platformPick", '@valueChange': "controller.choose($value)", 'aria-label': 'Platform' }, [prim('SegmentedControlIndicator'), 
+          each('x', 'state.platforms', 'x.id', prim('SegmentedControlItem', { ':value': "x.id" }, [text('x.label')])),
         ]),
         el('button', { type: 'button', 'data-slot': 'cta-download-button', ':data-busy': "state.busy ? '' : undefined", ':data-done': "state.done ? '' : undefined", '@click': 'controller.download()' }, [el('i', { 'aria-hidden': 'true' }), el('span', { 'aria-live': 'polite' }, [text('state.label')])]),
         el('small', { 'data-slot': 'cta-download-meta' }, [text('state.app'), when('state.version', el('span', {}, [' ', text('state.version')])), when('state.detail', el('span', {}, [' · ', text('state.detail')]))]),

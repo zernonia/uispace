@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each, when } from '../spec.mjs'
+import { defineComponent, el, text, each, when, prim } from '../spec.mjs'
 
 export default defineComponent({
   name: 'CareersList',
@@ -24,8 +24,8 @@ export default defineComponent({
   template: el('section', { 'data-slot': 'careers-list', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('header', { 'data-slot': 'block-head' }, [el('h2', {}, [text('state.heading')]), el('p', {}, [text('state.subheading')])]),
     el('div', { 'data-slot': 'careers-list-tools' }, [
-      el('div', { 'data-slot': 'careers-list-teams', role: 'radiogroup', 'aria-label': 'Team' }, [
-        each('t', 'state.teams', 't.id', el('button', { type: 'button', role: 'radio', ':aria-checked': "t.on ? 'true' : 'false'", '@click': 'controller.team(t.id)' }, [text('t.label'), el('small', {}, [text('t.n')])])),
+      prim('RadioGroup', { 'data-part': 'careers-list-teams', 'data-variant': 'chips', ':value': "state.teamPick", '@valueChange': "controller.team($value)", 'aria-label': 'Team' }, [
+        each('t', 'state.teams', 't.id', prim('Radio', { ':value': "t.id" }, [text('t.label'), el('small', {}, [text('t.n')])])),
       ]),
       el('label', { 'data-slot': 'careers-list-search' }, [el('span', { 'aria-hidden': 'true' }), el('input', { type: 'search', placeholder: 'Search roles', 'aria-label': 'Search roles' })]),
     ]),

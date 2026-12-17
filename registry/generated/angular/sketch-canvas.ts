@@ -4,8 +4,11 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { createSketchCanvas, type SketchStroke } from '@uispace/core/sketch-canvas'
 
+import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
+
 @Component({
   selector: 'us-sketch-canvas',
+  imports: [Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="sketch-canvas" [attr.data-tool]="state().tool">
@@ -31,14 +34,14 @@ import { createSketchCanvas, type SketchStroke } from '@uispace/core/sketch-canv
             </svg>
           </button>
         </div>
-        <div data-slot="sketch-canvas-group" role="radiogroup" aria-label="Colour">
+        <div uiRadioGroup [value]="state().colorPick" data-part="sketch-canvas-group" aria-label="Colour" (valueChange)="controller.setColor($any($event))">
           @for (c of state().colors; track c.id) {
-            <button type="button" role="radio" data-slot="sketch-canvas-swatch" [attr.aria-label]="c.label" [attr.aria-checked]="c.on ? 'true' : 'false'" (click)="controller.setColor(c.value)" [style.--c]="c.value"></button>
+            <button uiRadio [value]="c.value" data-part="sketch-canvas-swatch" [attr.aria-label]="c.label" [style.--c]="c.value"></button>
           }
         </div>
-        <div data-slot="sketch-canvas-group" role="radiogroup" aria-label="Size">
+        <div uiRadioGroup [value]="state().sizePick" data-part="sketch-canvas-group" aria-label="Size" (valueChange)="controller.setSize($any($event))">
           @for (z of state().sizes; track z.id) {
-            <button type="button" role="radio" data-slot="sketch-canvas-size" [attr.aria-label]="z.label" [attr.aria-checked]="z.on ? 'true' : 'false'" (click)="controller.setSize(z.value)" [style.--dot]="z.dot" [style.--c]="state().color"></button>
+            <button uiRadio [value]="z.id" data-part="sketch-canvas-size" [attr.aria-label]="z.label" [style.--dot]="z.dot" [style.--c]="state().color"></button>
           }
         </div>
         <div data-slot="sketch-canvas-group">

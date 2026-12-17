@@ -4,6 +4,8 @@
   import { onMount, untrack } from 'svelte'
   import { createProductGrid, type ShopItem } from '@uispace/core/blocks/product-grid'
 
+  import { Radio, RadioGroup } from '@ui-sdk/svelte/radio'
+
   let { heading, subheading, items, currency, onadd }: {
     heading: string
     subheading?: string
@@ -40,18 +42,18 @@
 <section data-slot="product-grid" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
   <header data-slot="product-grid-head">
     <div><h2>{view.heading}</h2><p>{view.subheading}</p></div>
-    <div data-slot="product-grid-sort" role="radiogroup" aria-label="Sort">
+    <RadioGroup data-part="product-grid-sort" data-variant="chips" aria-label="Sort" value={view.sortPick} onValueChange={($value: any) => controller.sort($value)}>
       {#each view.sorts as s (s.id)}
-        <button type="button" role="radio" aria-checked={s.on ? 'true' : 'false'} onclick={() => controller.sort(s.id)}>{s.label}</button>
+        <Radio value={s.id}>{s.label}</Radio>
       {/each}
-    </div>
+    </RadioGroup>
   </header>
   <div data-slot="product-grid-bar">
-    <div data-slot="product-grid-cats" role="radiogroup" aria-label="Category">
+    <RadioGroup data-part="product-grid-cats" data-variant="chips" aria-label="Category" value={view.catPick} onValueChange={($value: any) => controller.cat($value)}>
       {#each view.cats as c (c.id)}
-        <button type="button" role="radio" aria-checked={c.on ? 'true' : 'false'} onclick={() => controller.cat(c.id)}>{c.label}</button>
+        <Radio value={c.id}>{c.label}</Radio>
       {/each}
-    </div>
+    </RadioGroup>
     <small aria-live="polite">{view.count}</small>
   </div>
   <ul data-slot="product-grid-list">

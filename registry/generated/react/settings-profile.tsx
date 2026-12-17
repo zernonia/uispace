@@ -4,6 +4,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createSettingsProfile, type Profile } from '@uispace/core/blocks/settings-profile'
 
+import { Radio, RadioGroup } from '@ui-sdk/react/radio'
+
 export interface SettingsProfileProps {
   profile: Profile
   hues?: number[]
@@ -43,11 +45,11 @@ export function SettingsProfile(props: SettingsProfileProps) {
           </span>
           <div>
             <b>{state.shown}</b>
-            <div data-slot="settings-profile-hues" role="radiogroup" aria-label="Avatar colour">
+            <RadioGroup data-part="settings-profile-hues" data-variant="swatches" aria-label="Avatar colour" value={state.huePick} onValueChange={($value: any) => controller.hue($value)}>
               {state.hues.map((h) => (
-                <button key={h.id} type="button" role="radio" aria-checked={h.on ? 'true' : 'false'} aria-label={h.label} onClick={() => controller.hue(h.h)} style={{ '--hue': h.h } as CSSProperties}></button>
+                <Radio key={h.id} aria-label={h.label} style={{ '--hue': h.h } as CSSProperties} value={h.id}></Radio>
               ))}
-            </div>
+            </RadioGroup>
           </div>
         </div>
         <div data-slot="settings-profile-fields">

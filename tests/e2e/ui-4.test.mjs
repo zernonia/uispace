@@ -2,7 +2,7 @@
 import { test, beforeAll, afterAll } from 'vitest'
 import assert from 'node:assert/strict'
 import { startBrowser, wait } from './helpers.mjs'
-import { ctx, FRAMEWORKS } from './shared.mjs'
+import { ctx, FRAMEWORKS, keyboardPopup } from './shared.mjs'
 
 // What these tests exercise, so `vitest run --changed` runs this file when one of them changes.
 import.meta.glob([
@@ -103,9 +103,9 @@ const kit = (fw) => {
     await wait(350)
   }
   const tapText = async (scope, text) => {
-    const i = await p.$$eval(`${scope} button`, (l, t) => l.findIndex((e) => e.textContent.trim() === t), text)
+    const i = await p.$$eval(`${scope} :is(button, [role=radio], [role=tab])`, (l, t) => l.findIndex((e) => e.textContent.trim() === t), text)
     assert.ok(i >= 0, `no button "${text}" in ${scope}`)
-    await tap(`${scope} button`, i)
+    await tap(`${scope} :is(button, [role=radio], [role=tab])`, i)
   }
   const count = async (sel) => (await p.$$(sel)).length
   const attr = (sel, a, i = 0) => p.$$eval(sel, (l, a, i) => l[i]?.getAttribute(a) ?? null, a, i)
@@ -168,6 +168,25 @@ for (const fw of FRAMEWORKS) {
     const was = await attr('#reaction-bar [data-slot=reaction-bar-pill]', 'aria-pressed')
     await tap('#reaction-bar [data-slot=reaction-bar-pill]')
     assert.notEqual(await attr('#reaction-bar [data-slot=reaction-bar-pill]', 'aria-pressed'), was)
+    // The picker is UI SDK's popover: Enter opens it with focus inside, Escape closes it and puts
+    // focus back on the + button, and picking a reaction closes it.
+    const more = '#reaction-bar [data-part=reaction-bar-more]'
+    await p.focus(more)
+    await p.keyboard.press('Enter')
+    await wait(400)
+    assert.equal(await attr(more, 'aria-expanded'), 'true', 'Enter opens the picker')
+    assert.ok(await p.$eval('#reaction-bar [data-part=reaction-bar-picker]', (el) => el.contains(document.activeElement)), 'focus moves into the picker')
+    await p.keyboard.press('Escape')
+    await wait(400)
+    assert.equal(await attr(more, 'aria-expanded'), 'false', 'Escape closes it')
+    assert.ok(await p.$eval(more, (el) => el === document.activeElement), 'focus returns to the + button')
+    await tap(more)
+    await wait(400)
+    const pills = (await p.$$('#reaction-bar [data-slot=reaction-bar-pill]')).length
+    await tap('#reaction-bar [data-part=reaction-bar-picker] button', 0)
+    await wait(400)
+    assert.equal(await attr(more, 'aria-expanded'), 'false', 'picking closes it')
+    assert.equal((await p.$$('#reaction-bar [data-slot=reaction-bar-pill]')).length, pills + 1, 'the picked reaction is added')
 
     await visit('emoji-picker')
     const E = '#emoji-picker [data-slot=emoji-picker'
@@ -242,16 +261,19 @@ for (const fw of FRAMEWORKS) {
 
     await visit('product-card')
     await tap('#product-card [data-slot=product-card-add]')
-    assert.equal(await attr('#product-card [data-slot=product-card-sizes]', 'data-warn'), '', 'adding without a size warns')
-    await tap('#product-card [data-slot=product-card-sizes] button', 2)
+    assert.equal(await attr('#product-card [data-part=product-card-sizes]', 'data-warn'), '', 'adding without a size warns')
+    await tap('#product-card [data-part=product-card-sizes] [role=radio]', 2)
     await tap('#product-card [data-slot=product-card-add]')
     assert.equal(await attr('#product-card [data-slot=product-card-add]', 'data-added'), '')
     await tap('#product-card [data-slot=product-card-save]')
     assert.equal(await attr('#product-card [data-slot=product-card-save]', 'aria-pressed'), 'true')
 
     await visit('notification-bell')
-    await tap('#notification-bell [data-slot=notification-bell-button]')
-    assert.equal(await count('#notification-bell [data-slot=notification-bell-panel]'), 1, 'the bell opens its list')
+    await keyboardPopup('#notification-bell [data-part=notification-bell-button]', '#notification-bell [data-part=notification-bell-panel]', 'notification bell')
+    await tap('#notification-bell [data-part=notification-bell-button]')
+    await wait(400)
+    assert.equal(await attr('#notification-bell [data-part=notification-bell-button]', 'aria-expanded'), 'true', 'the bell opens its list')
+    assert.ok(await count('#notification-bell [data-part=notification-bell-panel] li') > 0, 'the list shows the latest')
 
     await visit('settings-list')
     const on = await attr('#settings-list [data-slot=settings-list-switch]', 'aria-checked')

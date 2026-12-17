@@ -2,7 +2,7 @@
 import { test, beforeAll, afterAll } from 'vitest'
 import assert from 'node:assert/strict'
 import { startBrowser, wait, drag, translateX } from './helpers.mjs'
-import { ctx, FRAMEWORKS, click, lastLog, pressText, box } from './shared.mjs'
+import { ctx, FRAMEWORKS, click, lastLog, pressText, box, keyboardRadios } from './shared.mjs'
 
 // What these tests exercise, so `vitest run --changed` runs this file when one of them changes.
 import.meta.glob([
@@ -73,6 +73,12 @@ for (const fw of FRAMEWORKS) {
     await clickSel('#pricing-toggle [role=radio]:nth-of-type(2)')
     await wait(1000)
     assert.deepEqual(await price(), ['$0', '$182', '$470'], 'prices count to yearly')
+    // The switch is UI SDK's radio group: the arrow keys move between the periods.
+    await keyboardRadios('#pricing-toggle [data-part=pricing-toggle-switch]', 'pricing switch')
+    await wait(1000)
+    assert.deepEqual(await price(), ['$0', '$19', '$49'], 'the arrow key switches back to monthly')
+    await clickSel('#pricing-toggle [role=radio]:nth-of-type(2)')
+    await wait(1000)
     await pressText('#pricing-toggle', 'Get Pro')
     await wait(100)
     assert.equal(await lastLog(), 'Chose pro, yearly')

@@ -4,8 +4,11 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { createCareersList, type Job } from '@uispace/core/blocks/careers-list'
 
+import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
+
 @Component({
   selector: 'us-careers-list',
+  imports: [Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="careers-list" data-block [attr.data-visible]="state().visible ? '' : undefined">
@@ -14,9 +17,9 @@ import { createCareersList, type Job } from '@uispace/core/blocks/careers-list'
         <p>{{ state().subheading }}</p>
       </header>
       <div data-slot="careers-list-tools">
-        <div data-slot="careers-list-teams" role="radiogroup" aria-label="Team">
+        <div uiRadioGroup [value]="state().teamPick" data-part="careers-list-teams" data-variant="chips" aria-label="Team" (valueChange)="controller.team($any($event))">
           @for (t of state().teams; track t.id) {
-            <button type="button" role="radio" [attr.aria-checked]="t.on ? 'true' : 'false'" (click)="controller.team(t.id)">{{ t.label }}<small>{{ t.n }}</small></button>
+            <button uiRadio [value]="t.id">{{ t.label }}<small>{{ t.n }}</small></button>
           }
         </div>
         <label data-slot="careers-list-search">

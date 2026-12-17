@@ -599,6 +599,17 @@
   }
 
   /* Pill tabs: the controller sets --pill-x/--pill-w and --hover-x/--hover-w. */
+  /* UI SDK's tabs root and list wrap the tabs; they lay out as if the tabs sat in the pill-tabs row. */
+  :is([data-part="pill-tabs-root"], [data-part="pill-tabs-list"]) {
+    display: contents;
+  }
+
+  /* Pill tabs draw their own pill (and the hover pill), so the themed tab's selected fill stays off. */
+  [data-part="pill-tabs-tab"][data-selected] {
+    background: none;
+    box-shadow: none;
+  }
+
   [data-slot="pill-tabs"] {
     position: relative;
     display: inline-flex;
@@ -636,7 +647,7 @@
     opacity: 1;
   }
 
-  [data-slot="pill-tabs-tab"] {
+  [data-part="pill-tabs-tab"] {
     position: relative;
     padding: calc(var(--ui-spacing) * 1.5) calc(var(--ui-spacing) * 3.5);
     border: 0;

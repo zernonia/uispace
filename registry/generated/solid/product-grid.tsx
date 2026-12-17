@@ -3,6 +3,8 @@
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import { createProductGrid, type ShopItem } from '@uispace/core/blocks/product-grid'
 
+import { Radio, RadioGroup } from '@ui-sdk/solid/radio'
+
 export interface ProductGridProps {
   heading: string
   subheading?: string
@@ -40,22 +42,22 @@ export function ProductGrid(props: ProductGridProps) {
     <section data-slot="product-grid" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
       <header data-slot="product-grid-head">
         <div><h2>{state().heading}</h2><p>{state().subheading}</p></div>
-        <div data-slot="product-grid-sort" role="radiogroup" aria-label="Sort">
+        <RadioGroup data-part="product-grid-sort" data-variant="chips" aria-label="Sort" value={state().sortPick} onValueChange={($value: any) => controller.sort($value)}>
           <For each={state().sorts} keyed={(s: any) => s.id}>
             {(s$: () => any) => (
-              <button type="button" role="radio" aria-checked={s$().on ? 'true' : 'false'} onClick={() => controller.sort(s$().id)}>{s$().label}</button>
+              <Radio value={s$().id}>{s$().label}</Radio>
             )}
           </For>
-        </div>
+        </RadioGroup>
       </header>
       <div data-slot="product-grid-bar">
-        <div data-slot="product-grid-cats" role="radiogroup" aria-label="Category">
+        <RadioGroup data-part="product-grid-cats" data-variant="chips" aria-label="Category" value={state().catPick} onValueChange={($value: any) => controller.cat($value)}>
           <For each={state().cats} keyed={(c: any) => c.id}>
             {(c$: () => any) => (
-              <button type="button" role="radio" aria-checked={c$().on ? 'true' : 'false'} onClick={() => controller.cat(c$().id)}>{c$().label}</button>
+              <Radio value={c$().id}>{c$().label}</Radio>
             )}
           </For>
-        </div>
+        </RadioGroup>
         <small aria-live="polite">{state().count}</small>
       </div>
       <ul data-slot="product-grid-list">

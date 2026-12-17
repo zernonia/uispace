@@ -4,6 +4,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createContactSplit, type ContactWay } from '@uispace/core/blocks/contact-split'
 
+import { Radio, RadioGroup } from '@ui-sdk/react/radio'
+
 export interface ContactSplitProps {
   heading: string
   subheading?: string
@@ -54,11 +56,11 @@ export function ContactSplit(props: ContactSplitProps) {
         <div data-slot="contact-split-side">
           {!state.done ? (
             <form data-slot="contact-split-form" noValidate>
-              <div data-slot="contact-split-topics" role="radiogroup" aria-label="Topic">
+              <RadioGroup data-part="contact-split-topics" data-variant="chips" aria-label="Topic" value={state.topicPick} onValueChange={($value: any) => controller.topic($value)}>
                 {state.topics.map((t) => (
-                  <button key={t.id} type="button" role="radio" aria-checked={t.on ? 'true' : 'false'} onClick={() => controller.topic(t.t)}>{t.t}</button>
+                  <Radio key={t.id} value={t.id}>{t.t}</Radio>
                 ))}
-              </div>
+              </RadioGroup>
               <label><span>Name</span><input name="name" autoComplete="name" /></label>
               <label>
                 <span>Email</span>

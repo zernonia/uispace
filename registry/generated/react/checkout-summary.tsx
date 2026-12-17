@@ -4,6 +4,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createCheckoutSummary, type CheckoutLine, type Delivery } from '@uispace/core/blocks/checkout-summary'
 
+import { Radio, RadioGroup } from '@ui-sdk/react/radio'
+
 export interface CheckoutSummaryProps {
   lines: CheckoutLine[]
   deliveries: Delivery[]
@@ -43,15 +45,15 @@ export function CheckoutSummary(props: CheckoutSummaryProps) {
                 <span>12 Rua da Rosa, 1200-385 Lisbon, Portugal</span>
                 <button type="button">Change</button>
               </div>
-              <div data-slot="checkout-summary-options" role="radiogroup" aria-label="Delivery speed">
+              <RadioGroup data-part="checkout-summary-options" data-variant="tiles" aria-label="Delivery speed" value={state.deliveryPick} onValueChange={($value: any) => controller.delivery($value)}>
                 {state.deliveries.map((d) => (
-                  <button key={d.id} type="button" role="radio" aria-checked={d.on ? 'true' : 'false'} disabled={state.busy} onClick={() => controller.delivery(d.id)}>
+                  <Radio key={d.id} value={d.id} disabled={state.busy}>
                     <i aria-hidden="true"></i>
                     <span><b>{d.label}</b><small>{d.days}</small></span>
                     <span>{d.money}</span>
-                  </button>
+                  </Radio>
                 ))}
-              </div>
+              </RadioGroup>
               <button type="button" data-slot="checkout-summary-place" data-busy={state.busy ? '' : undefined} onClick={() => controller.place()}>{state.button}</button>
             </div>
           ) : (

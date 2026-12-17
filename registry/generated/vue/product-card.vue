@@ -4,6 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createProductCard, type ProductColor } from '@uispace/core/product-card'
 
+import { Radio, RadioGroup } from '@ui-sdk/vue/radio'
+
 const props = defineProps<{ name: string; price: number; compareAt?: number; currency?: string; colors: ProductColor[]; sizes?: string[]; rating?: number; reviews?: number; badge?: string }>()
 const emit = defineEmits<{ add: [event: { color: string; size: string }] }>()
 
@@ -66,13 +68,15 @@ onBeforeUnmount(() => {
           <em>{{ state.off }}</em>
         </template>
       </p>
-      <div data-slot="product-card-colors" role="radiogroup" aria-label="Colour">
-        <button v-for="c in state.colors" :key="c.id" type="button" role="radio" :aria-checked="c.on ? 'true' : 'false'" :aria-label="c.name" @click="controller.pickColor(c.i)" :style="{ '--hue': c.hue }"></button>
+      <RadioGroup data-part="product-card-colors" data-variant="swatches" aria-label="Colour" :value="state.colorPick" @value-change="($value: any) => controller.pickColor($value)">
+        <Radio v-for="c in state.colors" :key="c.id" :aria-label="c.name" :style="{ '--hue': c.hue }" :value="c.v"></Radio>
         <small>{{ state.colorName }}</small>
-      </div>
-      <div v-if="state.hasSizes" data-slot="product-card-sizes" role="radiogroup" aria-label="Size" :data-warn="state.warn ? '' : undefined">
-        <button v-for="s in state.sizes" :key="s.id" type="button" role="radio" :aria-checked="s.on ? 'true' : 'false'" @click="controller.pickSize(s.id)">{{ s.label }}</button>
-      </div>
+      </RadioGroup>
+      <template v-if="state.hasSizes">
+        <RadioGroup data-part="product-card-sizes" data-variant="tiles" aria-label="Size" :data-warn="state.warn ? '' : undefined" :value="state.sizePick" @value-change="($value: any) => controller.pickSize($value)">
+          <Radio v-for="s in state.sizes" :key="s.id" :value="s.id">{{ s.label }}</Radio>
+        </RadioGroup>
+      </template>
       <button type="button" data-slot="product-card-add" :data-added="state.added ? '' : undefined" :data-warn="state.warn ? '' : undefined" @click="controller.add()"><span aria-live="polite">{{ state.addLabel }}</span></button>
     </div>
   </article>

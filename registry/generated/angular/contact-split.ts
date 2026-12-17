@@ -4,8 +4,11 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { createContactSplit, type ContactWay } from '@uispace/core/blocks/contact-split'
 
+import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
+
 @Component({
   selector: 'us-contact-split',
+  imports: [Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="contact-split" data-block [attr.data-visible]="state().visible ? '' : undefined">
@@ -28,9 +31,9 @@ import { createContactSplit, type ContactWay } from '@uispace/core/blocks/contac
         <div data-slot="contact-split-side">
           @if (!state().done) {
             <form data-slot="contact-split-form" novalidate>
-              <div data-slot="contact-split-topics" role="radiogroup" aria-label="Topic">
+              <div uiRadioGroup [value]="state().topicPick" data-part="contact-split-topics" data-variant="chips" aria-label="Topic" (valueChange)="controller.topic($any($event))">
                 @for (t of state().topics; track t.id) {
-                  <button type="button" role="radio" [attr.aria-checked]="t.on ? 'true' : 'false'" (click)="controller.topic(t.t)">{{ t.t }}</button>
+                  <button uiRadio [value]="t.id">{{ t.t }}</button>
                 }
               </div>
               <label><span>Name</span><input name="name" autocomplete="name" /></label>

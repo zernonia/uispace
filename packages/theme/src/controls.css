@@ -452,6 +452,89 @@
     }
   }
 
+  /* Radio group looks for a row of choices, set with data-variant on the group: chips (rounded
+     pills), swatches (colour circles: the radio sets --swatch) and tiles (bordered options, which
+     may hold a title, a line and a price). The checked one takes the selected fill; a swatch gets
+     a ring, the one place an outline is the control. Arrow keys and the single tab stop are the
+     group's own. */
+  [data-slot="radio-group"]:is([data-variant="chips"], [data-variant="swatches"], [data-variant="tiles"]) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    & > [data-slot="radio"] {
+      width: auto;
+      height: auto;
+      box-shadow: none;
+      color: inherit;
+      font: inherit;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 200ms ease, scale var(--us-spring-snappy-duration) var(--us-spring-snappy);
+
+      &:active:not([data-disabled]) { scale: 0.95; }
+    }
+  }
+
+  [data-slot="radio-group"][data-variant="chips"] > [data-slot="radio"] {
+    gap: 6px;
+    min-height: 32px;
+    padding: 0 14px;
+    border: 1px solid var(--ui-border);
+    border-radius: 999px;
+    background: var(--us-raised);
+    color: var(--ui-muted-foreground);
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+
+    &:hover:not([data-checked], [data-disabled]) { color: var(--ui-foreground); }
+
+    &[data-checked] {
+      border-color: transparent;
+      background: var(--us-selected-bg);
+      color: var(--us-primary-ink);
+    }
+
+    & small { color: inherit; opacity: 1; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+  }
+
+  [data-slot="radio-group"][data-variant="swatches"] {
+    gap: 10px;
+
+    & > [data-slot="radio"] {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: var(--swatch, var(--ui-muted));
+      box-shadow: inset 0 0 0 1px color-mix(in oklab, black 12%, transparent);
+
+      &[data-checked] {
+        background: var(--swatch, var(--ui-muted));
+        box-shadow: 0 0 0 2px var(--ui-background), 0 0 0 4px var(--swatch, var(--ui-primary));
+      }
+    }
+  }
+
+  [data-slot="radio-group"][data-variant="tiles"] > [data-slot="radio"] {
+    justify-content: flex-start;
+    gap: 10px;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    background: var(--us-raised);
+    text-align: start;
+
+    &:hover:not([data-checked], [data-disabled]) { background: var(--ui-muted); }
+
+    &[data-checked] {
+      border-color: transparent;
+      background: var(--us-selected-bg);
+      color: var(--us-primary-ink);
+    }
+  }
+
   [data-slot="radio-indicator"][data-checked] {
     animation: us-pop var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
   }
@@ -565,7 +648,8 @@
   }
 
   /* Without an indicator in the list, the selected tab carries the pill itself. */
-  [data-slot="tabs-list"]:not(:has(> [data-slot="tabs-indicator"][data-visible])) > [data-slot="tabs-tab"][data-selected] {
+  /* :where keeps this easy to override, for a component that draws its own pill (pill tabs). */
+  :where([data-slot="tabs-list"]:not(:has(> [data-slot="tabs-indicator"][data-visible]))) > [data-slot="tabs-tab"][data-selected] {
     background: var(--us-raised);
     box-shadow: var(--us-inset), var(--us-shadow-sm);
   }
@@ -592,6 +676,12 @@
     &:not([data-visible]) { opacity: 0; }
 
     @media (prefers-reduced-motion: reduce) { transition: none; }
+  }
+
+  /* Items grow from their own width, so a longer label (or a badge) never spills out of its
+     segment, even under a reset that zeroes min-width. */
+  [data-slot="segmented-control-item"] {
+    flex: 1 0 auto;
   }
 
   [data-slot="segmented-control-indicator"] {

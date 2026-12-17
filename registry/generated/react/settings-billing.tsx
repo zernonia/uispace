@@ -4,6 +4,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createSettingsBilling, type BillingPlan, type Invoice } from '@uispace/core/blocks/settings-billing'
 
+import { Radio, RadioGroup } from '@ui-sdk/react/radio'
+
 export interface SettingsBillingProps {
   plans: BillingPlan[]
   plan: string
@@ -62,19 +64,19 @@ export function SettingsBilling(props: SettingsBillingProps) {
           </div>
           {state.changing ? (
             <div data-slot="settings-billing-choose">
-              <div data-slot="settings-billing-plans" role="radiogroup" aria-label="Plan" style={{ '--at': state.at, '--n': state.count } as CSSProperties}>
+              <RadioGroup data-part="settings-billing-plans" data-variant="tiles" aria-label="Plan" style={{ '--at': state.at, '--n': state.count } as CSSProperties} value={state.planPick} onValueChange={($value: any) => controller.pick($value)}>
                 <span data-slot="settings-billing-glow" aria-hidden="true"></span>
                 {state.plans.map((x) => (
-                  <button key={x.id} type="button" role="radio" aria-checked={x.on ? 'true' : 'false'} onClick={() => controller.pick(x.id)}>
+                  <Radio key={x.id} value={x.id}>
                     <b>{x.name}</b>
                     <span>{x.money}<small>/mo</small></span>
                     <small>{x.text}</small>
                     {x.current ? (
                       <em>Current</em>
                     ) : null}
-                  </button>
+                  </Radio>
                 ))}
-              </div>
+              </RadioGroup>
               <button type="button" data-slot="button" data-variant="solid" disabled={state.same} onClick={() => controller.confirm()}>Switch plan</button>
             </div>
           ) : null}

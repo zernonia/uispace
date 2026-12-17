@@ -35,7 +35,7 @@ export function createPillTabs<T extends PillTab>(options: PillTabsOptions<T>): 
   let root: HTMLElement | undefined
   let sizes: ResizeObserver | undefined
   const listeners = new Set<() => void>()
-  const tab = (id: string) => root?.querySelector<HTMLElement>(`[data-slot="pill-tabs-tab"][data-id="${CSS.escape(id)}"]`)
+  const tab = (id: string) => root?.querySelector<HTMLElement>(`[data-part="pill-tabs-tab"][data-id="${CSS.escape(id)}"]`)
   const place = (prefix: 'pill' | 'hover', el: HTMLElement | null | undefined) => {
     if (!root || !el) return
     root.style.setProperty(`--${prefix}-x`, `${el.offsetLeft}px`)
@@ -47,7 +47,7 @@ export function createPillTabs<T extends PillTab>(options: PillTabsOptions<T>): 
     place('pill', tab(state.value))
   }
   const onOver = (e: PointerEvent) => {
-    const el = (e.target as Element).closest<HTMLElement>('[data-slot="pill-tabs-tab"]')
+    const el = (e.target as Element).closest<HTMLElement>('[data-part="pill-tabs-tab"]')
     if (!el) return
     // The hover pill appears under the first tab hovered, then slides between tabs.
     if (!root!.hasAttribute('data-hovering')) {

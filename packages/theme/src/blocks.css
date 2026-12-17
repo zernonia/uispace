@@ -464,38 +464,13 @@
   }
 
   /* Pricing with a period switch */
-  [data-slot="pricing-toggle-switch"] {
-    position: relative;
-    display: flex;
+  [data-part="pricing-toggle-switch"] {
     width: max-content;
     margin: -12px auto 36px;
-    padding: 4px;
     border-radius: 999px;
-    background: var(--ui-muted);
-    box-shadow: var(--us-well);
 
-    & button {
-      position: relative;
-      z-index: 1;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 108px;
-      justify-content: center;
-      padding: 7px 16px;
-      border: 0;
-      border-radius: 999px;
-      background: none;
-      color: var(--ui-muted-foreground);
-      font: inherit;
-      font-size: 0.875rem;
-      font-weight: 500;
-      cursor: pointer;
-
-      &[aria-checked="true"] {
-        color: var(--ui-foreground);
-      }
-    }
+    & > :is([data-slot="segmented-control-item"], [data-slot="segmented-control-indicator"]) { border-radius: 999px; }
+    & > [data-slot="segmented-control-item"] { gap: 6px; min-width: 108px; height: auto; padding: 7px 16px; }
 
     & i {
       padding: 0 6px;
@@ -504,22 +479,6 @@
       color: var(--ui-primary-foreground);
       font-size: 0.75rem;
       font-style: normal;
-    }
-  }
-
-  [data-slot="pricing-toggle-pill"] {
-    position: absolute;
-    top: 4px;
-    bottom: 4px;
-    left: 4px;
-    width: 108px;
-    border-radius: 999px;
-    background: var(--us-raised);
-    box-shadow: var(--us-inset), var(--us-shadow-sm);
-    transition: translate var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
-
-    [data-yearly] > & {
-      translate: 108px 0;
     }
   }
 

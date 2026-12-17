@@ -402,11 +402,21 @@ function partsDocs(spec) {
 // major, and a CLI that installs each package @latest (shadcn-svelte) would pick it and fail the peer.
 const TILE_MAPS = new Set(['tile-map', 'route-map', 'cluster-map', 'geojson-map', 'heatmap-map', 'uptime-monitor', 'quake-watch', 'delivery-tracker', 'store-locator'])
 
-function install(kind, pro, slug = '') {
+// Whether a spec's template (or a component nested in it) uses a UI SDK primitive with prim():
+// its files then import the framework's UI SDK package (@ui-sdk/react, …).
+function usesPrims(node, seen = new Set()) {
+  if (!node || typeof node === 'string') return false
+  if (node.t === 'prim') return true
+  if (node.t === 'use') { if (seen.has(node.component.slug)) return false; seen.add(node.component.slug); return usesPrims(node.component.template, seen) }
+  return [...(node.children ?? []), ...(node.then ?? []), ...(node.else ?? []), ...(node.fallback ?? []), ...(node.body ? [node.body] : [])].some((c) => usesPrims(c, seen))
+}
+
+function install(kind, pro, slug = '', spec = null) {
   if (kind === 'primitive') return Object.fromEntries(FWS.map((f) => [f, [`@ui-sdk/${f}`, '@uispace/theme']]))
   const scene = kind === 'three' || kind === 'webgl'
   const base = ['@uispace/core', '@uispace/theme', '@ui-sdk/core', 'animejs', ...(scene ? [pro ? '@uispace/pro' : '@uispace/scenes', 'three'] : []), ...(TILE_MAPS.has(slug) ? ['maplibre-gl@5'] : [])]
-  return Object.fromEntries(FWS.map((f) => [f, f === 'web' ? [...base, '@uispace/web'] : base]))
+  const prims = !!spec && usesPrims(spec.template)
+  return Object.fromEntries(FWS.map((f) => [f, [...base, ...(prims ? [`@ui-sdk/${f}`] : []), ...(f === 'web' ? ['@uispace/web'] : [])]]))
 }
 
 // ---------------------------------------------------------------- FAQ and accessibility defaults
@@ -531,7 +541,7 @@ export async function buildDocs(catalog) {
       // The Customize panel can set props live on open components that take no content.
       live: !!spec && !e.pro && !(spec.slots ?? []).length && !spec.demo?.content && !spec.demo?.slots,
       intro: doc.intro ?? [e.description],
-      install: install(e.kind, e.pro, e.slug),
+      install: install(e.kind, e.pro, e.slug, spec),
       anatomy,
       usage: usageCode,
       parts: partsDocs(spec),

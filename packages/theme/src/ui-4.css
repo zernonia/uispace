@@ -1243,7 +1243,7 @@
   }
 
   [data-slot="reaction-bar-pill"],
-  [data-slot="reaction-bar-more"] {
+  [data-part="reaction-bar-more"][data-slot] {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -1284,7 +1284,7 @@
     }
   }
 
-  [data-slot="reaction-bar-more"] {
+  [data-part="reaction-bar-more"][data-slot] {
     width: 30px;
     justify-content: center;
     padding: 0;
@@ -1300,20 +1300,15 @@
     position: relative;
   }
 
-  [data-slot="reaction-bar-picker"] {
-    position: absolute;
-    bottom: calc(100% + 8px);
-    left: -6px;
-    z-index: 10;
+  /* UI SDK's popover places it above the + button and brings it in on the surface spring. */
+  [data-part="reaction-bar-picker"][data-slot] {
     display: flex;
+    flex-direction: row;
     gap: 2px;
+    min-width: 0;
+    overflow: visible;
     padding: 5px;
-    border: 1px solid var(--ui-border);
     border-radius: 999px;
-    background: var(--us-raised);
-    box-shadow: var(--us-shadow-lg);
-    transform-origin: 20px 100%;
-    animation: us-pop-in 360ms var(--us-spring-bouncy);
 
     & button {
       width: 32px;
@@ -2815,59 +2810,22 @@
     & em { color: var(--us-ink-danger); font-size: 0.75rem; font-style: normal; font-weight: 600; }
   }
 
-  [data-slot="product-card-colors"] {
-    display: flex;
+  [data-part="product-card-colors"] {
     align-items: center;
-    gap: 8px;
 
-    & button {
-      width: 22px;
-      height: 22px;
-      padding: 0;
-      border: 0;
-      border-radius: 50%;
-      background: oklch(0.6 0.14 var(--hue));
-      box-shadow: 0 0 0 2px var(--us-raised), 0 0 0 3px transparent;
-      cursor: pointer;
-      transition: box-shadow 200ms ease, scale 300ms var(--us-spring-bouncy);
-
-      &[aria-checked="true"] {
-        box-shadow: 0 0 0 2px var(--us-raised), 0 0 0 4px oklch(0.6 0.14 var(--hue));
-        scale: 1.08;
-      }
-    }
-
+    & > [data-slot="radio"] { --swatch: oklch(0.6 0.14 var(--hue)); width: 22px; height: 22px; }
     & small { margin-left: 2px; color: var(--ui-muted-foreground); font-size: 0.75rem; }
   }
 
-  [data-slot="product-card-sizes"] {
-    display: flex;
-    flex-wrap: wrap;
+  [data-part="product-card-sizes"] {
     gap: 6px;
 
-    & button {
-      min-width: 34px;
-      height: 30px;
-      border: 1px solid var(--ui-border);
-      border-radius: 8px;
-      background: none;
-      color: inherit;
-      font: inherit;
-      font-size: 0.8125rem;
-      cursor: pointer;
-      transition: border-color 150ms ease, background-color 150ms ease;
-
-      &[aria-checked="true"] {
-        border-color: var(--ui-foreground);
-        background: var(--ui-foreground);
-        color: var(--ui-background);
-      }
-    }
+    & > [data-slot="radio"] { justify-content: center; min-width: 34px; min-height: 30px; padding: 0 8px; border-radius: 8px; font-size: 0.8125rem; }
 
     &[data-warn] {
       animation: us-shake 400ms ease;
 
-      & button { border-color: color-mix(in oklab, var(--ui-destructive) 50%, var(--ui-border)); }
+      & > [data-slot="radio"] { border-color: color-mix(in oklab, var(--ui-destructive) 50%, var(--ui-border)); }
     }
   }
 
@@ -2903,8 +2861,9 @@
     display: inline-block;
   }
 
-  [data-slot="notification-bell-button"] {
+  [data-part="notification-bell-button"][data-slot] {
     position: relative;
+    padding: 0;
     width: 42px;
     height: 42px;
     border: 1px solid var(--ui-border);
@@ -2957,19 +2916,12 @@
     }
   }
 
-  [data-slot="notification-bell-panel"] {
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    z-index: 20;
+  /* UI SDK's popover places it under the bell and brings it in on the surface spring. */
+  [data-part="notification-bell-panel"][data-slot] {
+    display: block;
     width: 18rem;
     padding: 8px;
-    border: 1px solid var(--ui-border);
     border-radius: 14px;
-    background: var(--us-raised);
-    box-shadow: var(--us-shadow-lg);
-    transform-origin: top right;
-    animation: us-pop-in 300ms var(--us-spring-bouncy);
 
     & ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
 
@@ -3104,30 +3056,10 @@
     }
   }
 
-  [data-slot="settings-list-choice"] {
-    display: flex;
+  [data-part="settings-list-choice"] {
     flex: none;
-    padding: 2px;
-    border-radius: 9px;
-    background: var(--ui-muted);
-
-    & button {
-      padding: 4px 10px;
-      border: 0;
-      border-radius: 7px;
-      background: none;
-      color: var(--ui-muted-foreground);
-      font: inherit;
-      font-size: 0.75rem;
-      cursor: pointer;
-      transition: background-color 200ms ease, color 200ms ease;
-
-      &[aria-checked="true"] {
-        background: var(--us-raised);
-        box-shadow: var(--us-shadow-sm);
-        color: var(--ui-foreground);
-      }
-    }
+    min-height: 0;
+    font-size: 0.75rem;
   }
 
   /* -------------------------------------------------------------- Uptime bars */
@@ -3765,7 +3697,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :is([data-slot="order-summary-line"], [data-slot="notification-bell-panel"], [data-slot="notification-bell-panel"] li, [data-slot="commit-list-commit"], [data-slot="browser-tabs-tab"], [data-slot="color-palette-swatch"], [data-slot="json-viewer-row"], [data-slot="diff-viewer-row"], [data-slot="log-viewer-line"], [data-slot="invite-form-chip"], [data-slot="member-list-member"], [data-slot="notification-list-item"], [data-slot="comment-thread-item"], [data-slot="comment-thread-replies"], [data-slot="file-upload-file"], [data-slot="shortcut-list-item"], [data-slot="agenda-event"], [data-slot="weather-card-hours"] li, [data-slot="reaction-bar-pill"], [data-slot="reaction-bar-picker"], [data-slot="reaction-bar-picker"] button) {
+    :is([data-slot="order-summary-line"], [data-part="notification-bell-panel"], [data-part="notification-bell-panel"] li, [data-slot="commit-list-commit"], [data-slot="browser-tabs-tab"], [data-slot="color-palette-swatch"], [data-slot="json-viewer-row"], [data-slot="diff-viewer-row"], [data-slot="log-viewer-line"], [data-slot="invite-form-chip"], [data-slot="member-list-member"], [data-slot="notification-list-item"], [data-slot="comment-thread-item"], [data-slot="comment-thread-replies"], [data-slot="file-upload-file"], [data-slot="shortcut-list-item"], [data-slot="agenda-event"], [data-slot="weather-card-hours"] li, [data-slot="reaction-bar-pill"], [data-part="reaction-bar-picker"], [data-part="reaction-bar-picker"] button) {
       animation: none;
     }
 

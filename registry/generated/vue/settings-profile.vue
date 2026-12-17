@@ -4,6 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createSettingsProfile, type Profile } from '@uispace/core/blocks/settings-profile'
 
+import { Radio, RadioGroup } from '@ui-sdk/vue/radio'
+
 const props = defineProps<{ profile: Profile; hues?: number[] }>()
 const emit = defineEmits<{ save: [event: Profile] }>()
 
@@ -42,9 +44,9 @@ onBeforeUnmount(() => {
         </span>
         <div>
           <b>{{ state.shown }}</b>
-          <div data-slot="settings-profile-hues" role="radiogroup" aria-label="Avatar colour">
-            <button v-for="h in state.hues" :key="h.id" type="button" role="radio" :aria-checked="h.on ? 'true' : 'false'" :aria-label="h.label" @click="controller.hue(h.h)" :style="{ '--hue': h.h }"></button>
-          </div>
+          <RadioGroup data-part="settings-profile-hues" data-variant="swatches" aria-label="Avatar colour" :value="state.huePick" @value-change="($value: any) => controller.hue($value)">
+            <Radio v-for="h in state.hues" :key="h.id" :aria-label="h.label" :style="{ '--hue': h.h }" :value="h.id"></Radio>
+          </RadioGroup>
         </div>
       </div>
       <div data-slot="settings-profile-fields">

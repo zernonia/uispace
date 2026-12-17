@@ -3,6 +3,7 @@
 // <us-settings-billing>: set `plans`, `plan`, `card`, `invoices`, `renews`, `currency` as properties, listen for "changeplan", "download" (the event's detail).
 import { createSettingsBilling, type BillingPlan, type Invoice } from '@uispace/core/blocks/settings-billing'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
+import '@ui-sdk/web/radio'
 
 export class SettingsBillingElement extends HTMLElement {
 
@@ -132,20 +133,18 @@ export class SettingsBillingElement extends HTMLElement {
     const n22show = toggle(n22, () => {
       const n23 = document.createElement('div')
       n23.setAttribute('data-slot', "settings-billing-choose")
-      const n24 = document.createElement('div')
-      n24.setAttribute('data-slot', "settings-billing-plans")
-      n24.setAttribute('role', "radiogroup")
+      const n24 = document.createElement('ui-radio-group')
+      n24.setAttribute('data-part', "settings-billing-plans")
+      n24.setAttribute('data-variant', "tiles")
       n24.setAttribute('aria-label', "Plan")
+      n24.addEventListener('valuechange', (ev: Event) => { const $value = (ev as CustomEvent).detail?.value; controller.pick($value) })
       const n25 = document.createElement('span')
       n25.setAttribute('data-slot', "settings-billing-glow")
       n25.setAttribute('aria-hidden', "true")
       n24.append(n25)
       const n26 = document.createComment('each')
       const n26list = keyed(n26, (x: any) => x.id, (x: any) => {
-        const n27 = document.createElement('button')
-        n27.setAttribute('type', "button")
-        n27.setAttribute('role', "radio")
-        n27.addEventListener('click', () => controller.pick(x.id))
+        const n27 = document.createElement('ui-radio')
         const n28 = document.createElement('b')
         const n29 = document.createTextNode('')
         n28.append(n29)
@@ -173,7 +172,7 @@ export class SettingsBillingElement extends HTMLElement {
         n27.append(n36)
         const update = (next: any) => {
           x = next
-          attr(n27, 'aria-checked', x.on ? 'true' : 'false')
+          attr(n27, 'value', x.id)
           n29.data = text(x.name)
           n31.data = text(x.money)
           n35.data = text(x.text)
@@ -195,6 +194,7 @@ export class SettingsBillingElement extends HTMLElement {
       return { nodes: [n23], update: () => {
         n24.style.setProperty('--at', text(state.at))
         n24.style.setProperty('--n', text(state.count))
+        attr(n24, 'value', state.planPick)
         n26list(state.plans)
         n39.toggleAttribute('disabled', Boolean(state.same))
       } }

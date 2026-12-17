@@ -3,6 +3,7 @@
 // <us-settings-profile>: set `profile`, `hues` as properties, listen for "save" (the event's detail).
 import { createSettingsProfile, type Profile } from '@uispace/core/blocks/settings-profile'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
+import '@ui-sdk/web/radio'
 
 export class SettingsProfileElement extends HTMLElement {
 
@@ -75,21 +76,19 @@ export class SettingsProfileElement extends HTMLElement {
     const n14 = document.createTextNode('')
     n13.append(n14)
     n12.append(n13)
-    const n15 = document.createElement('div')
-    n15.setAttribute('data-slot', "settings-profile-hues")
-    n15.setAttribute('role', "radiogroup")
+    const n15 = document.createElement('ui-radio-group')
+    n15.setAttribute('data-part', "settings-profile-hues")
+    n15.setAttribute('data-variant', "swatches")
     n15.setAttribute('aria-label', "Avatar colour")
+    n15.addEventListener('valuechange', (ev: Event) => { const $value = (ev as CustomEvent).detail?.value; controller.hue($value) })
     const n16 = document.createComment('each')
     const n16list = keyed(n16, (h: any) => h.id, (h: any) => {
-      const n17 = document.createElement('button')
-      n17.setAttribute('type', "button")
-      n17.setAttribute('role', "radio")
-      n17.addEventListener('click', () => controller.hue(h.h))
+      const n17 = document.createElement('ui-radio')
       const update = (next: any) => {
         h = next
-        attr(n17, 'aria-checked', h.on ? 'true' : 'false')
         attr(n17, 'aria-label', h.label)
         n17.style.setProperty('--hue', text(h.h))
+        attr(n17, 'value', h.id)
       }
       update(h)
       return { node: n17, update }
@@ -203,6 +202,7 @@ export class SettingsProfileElement extends HTMLElement {
       n9show(Boolean(state.avatar))
       n11.data = text(state.initials)
       n14.data = text(state.shown)
+      attr(n15, 'value', state.huePick)
       n16list(state.hues)
       n45show(Boolean(state.saved))
     }

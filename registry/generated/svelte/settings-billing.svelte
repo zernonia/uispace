@@ -4,6 +4,8 @@
   import { onMount, untrack } from 'svelte'
   import { createSettingsBilling, type BillingPlan, type Invoice } from '@uispace/core/blocks/settings-billing'
 
+  import { Radio, RadioGroup } from '@ui-sdk/svelte/radio'
+
   let { plans, plan, card, invoices, renews, currency, onchangeplan, ondownload }: {
     plans: BillingPlan[]
     plan: string
@@ -70,19 +72,19 @@
       </div>
       {#if view.changing}
         <div data-slot="settings-billing-choose">
-          <div data-slot="settings-billing-plans" role="radiogroup" aria-label="Plan" style:--at={view.at} style:--n={view.count}>
+          <RadioGroup data-part="settings-billing-plans" data-variant="tiles" aria-label="Plan" style={`--at: ${view.at}; --n: ${view.count}`} value={view.planPick} onValueChange={($value: any) => controller.pick($value)}>
             <span data-slot="settings-billing-glow" aria-hidden="true"></span>
             {#each view.plans as x (x.id)}
-              <button type="button" role="radio" aria-checked={x.on ? 'true' : 'false'} onclick={() => controller.pick(x.id)}>
+              <Radio value={x.id}>
                 <b>{x.name}</b>
                 <span>{x.money}<small>/mo</small></span>
                 <small>{x.text}</small>
                 {#if x.current}
                   <em>Current</em>
                 {/if}
-              </button>
+              </Radio>
             {/each}
-          </div>
+          </RadioGroup>
           <button type="button" data-slot="button" data-variant="solid" disabled={view.same} onclick={() => controller.confirm()}>Switch plan</button>
         </div>
       {/if}
