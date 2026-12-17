@@ -3,6 +3,24 @@
   "date": "2026-12-17",
   "notes": [
    {
+    "text": "Pictures: cards and anatomy for the components now on primitives",
+    "kind": "improved",
+    "pro": false,
+    "commit": "b5ae7bc"
+   },
+   {
+    "text": "Anatomy: name a primitive part by its data-part",
+    "kind": "improved",
+    "pro": false,
+    "commit": "759d279"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "fb2bb6d"
+   },
+   {
     "text": "Components and blocks use UI SDK primitives with prim()",
     "kind": "improved",
     "pro": false,
