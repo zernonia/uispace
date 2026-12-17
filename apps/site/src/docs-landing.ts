@@ -412,8 +412,8 @@ export function compareIndex() {
   const mark = (page: FwPage) => { const c = FW.find(([y]) => y === fwId(page))!; return `<span class="fw-logo" data-lit style="--fw:${c[2]}">${fwMark(c[0])}</span>` }
   const matrix = `<figure class="doc-figure ld-matrix" aria-label="shadcn/ui and its ports by framework, next to uispace">
     <div class="ld-matrix-head"><span>Framework</span><span>The shadcn/ui route</span><span>uispace</span></div>
-    ${FW_PAGES.map((page) => { const r = portOf(page); return `<div class="ld-matrix-row">
-      <a class="ld-matrix-fw" href="/${page}/">${mark(page)}<b>${INFO[page].name}</b></a>
+    ${FW_PAGES.map((page) => { const r = portOf(page); return `<div class="ld-matrix-row" data-for-fw="${page === 'web-components' ? 'web' : page}">
+      <a class="ld-matrix-fw" href="/${page}/">${mark(page)}<span class="ld-matrix-name"><b>${INFO[page].name}</b><span class="fw-yours">Your framework</span></span></a>
       ${r ? `<a class="ld-matrix-them" href="/compare/${r.slug}/"><b>${esc(r.name)}</b><small>${r.slug === 'shadcn-ui' ? 'the original' : 'a separate community port'}</small></a>` : '<span class="ld-matrix-them" data-none><b>No version of its own</b><small>shadcn/ui is React</small></span>'}
       <a class="ld-matrix-us" href="/${page}/">${icon('check')}<span><b>uispace</b><small>the same library</small></span></a>
     </div>` }).join('')}
@@ -424,7 +424,7 @@ export function compareIndex() {
     ${head('shadcn/ui for every framework', 'shadcn/ui made copy-and-own components the norm, for React. Vue, Svelte, Solid and Angular each got a separate community port. uispace takes the same model and generates every component for React, Vue, Svelte, Solid, Angular and Web Components from one spec. Here is how it compares with each.')}
     ${matrix}
     ${h2('scale', 'Compared with shadcn/ui and its ports', 'ports')}
-    <div class="ld-versus">${RIVALS.filter((r) => r.port).map((r) => `<a class="dp-idea ld-vs" href="/compare/${r.slug}/">
+    <div class="ld-versus">${RIVALS.filter((r) => r.port).map((r) => `<a class="dp-idea ld-vs" data-for-fw="${r.port === 'web-components' ? 'web' : r.port}" href="/compare/${r.slug}/">
       <span class="ld-reach-fws">${mark(r.port!)}</span>
       <b>uispace vs ${esc(r.name)}</b><p>${INFO[r.port!].name}: ${r.what}.</p></a>`).join('')}</div>
     ${h2('animated', 'Compared with animated React libraries', 'animated')}

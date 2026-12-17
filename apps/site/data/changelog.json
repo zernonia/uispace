@@ -3,6 +3,18 @@
   "date": "2026-12-17",
   "notes": [
    {
+    "text": "Docs: highlight the framework picked in the header",
+    "kind": "improved",
+    "pro": false,
+    "commit": "ec54830"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "8d32425"
+   },
+   {
     "text": "Package sizes: hover a bar to see what it is made of",
     "kind": "improved",
     "pro": false,

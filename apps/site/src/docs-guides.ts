@@ -148,7 +148,7 @@ export function utilities() {
   const figure = `<figure class="doc-figure dp-utils-fig">
     <div class="dp-box accent">${icon('braces')}<b>createSpring()</b><small>@uispace/core/utils · get · subscribe · set</small></div>
     <div class="dp-arch-fan" aria-hidden="true">${FW.map(() => '<i></i>').join('')}</div>
-    <ul class="dp-utils-fws">${FW.map(([id, name, c]) => `<li style="--fw:${c}"><span class="fw-logo" style="--fw:${c}">${fwMark(id)}</span><span><b>${name}</b><code>${utilName(id as Fw, 'Spring')}()</code></span></li>`).join('')}</ul>
+    <ul class="dp-utils-fws">${FW.map(([id, name, c]) => `<li data-for-fw="${id}" style="--fw:${c}"><span class="fw-logo" style="--fw:${c}">${fwMark(id)}</span><span><b>${name}</b><code>${utilName(id as Fw, 'Spring')}()</code></span></li>`).join('')}</ul>
     <figcaption>Each utility is one source in <code>@uispace/core/utils</code>, the shape UI SDK uses for its preferences. Every framework wraps it in a few lines, so a hook behaves the same in all six.</figcaption>
   </figure>`
   const demos = UTILS.filter((u) => u.demo).map((u) => demoCard(u, true)).join('')

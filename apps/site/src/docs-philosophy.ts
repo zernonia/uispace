@@ -10,7 +10,7 @@ const h2 = (i: IconName, t: string, id: string) => `<h2 class="doc-h2" id="${id}
 const p = (t: string) => `<p class="dp-p">${t}</p>`
 const yes = `<span class="ph-yes">${icon('check')}<span data-slot="sr-only">Yes</span></span>`
 const no = `<span class="ph-no">${icon('close')}<span data-slot="sr-only">No</span></span>`
-const fwChips = () => FW.map(([id, name, c]) => `<span class="ph-fw" style="--fw:${c}" title="${name}"><span class="fw-logo" style="--fw:${c}">${fwMark(id)}</span><span data-slot="sr-only">${name}</span></span>`).join('')
+const fwChips = () => FW.map(([id, name, c]) => `<span class="ph-fw" data-for-fw="${id}" style="--fw:${c}" title="${name}"><span class="fw-logo" style="--fw:${c}">${fwMark(id)}</span><span data-slot="sr-only">${name}</span></span>`).join('')
 
 // ---------------------------------------------------------------- pictures
 

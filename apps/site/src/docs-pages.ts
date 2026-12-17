@@ -59,7 +59,7 @@ export function introduction(catalog: Entry[]) {
       <div class="dp-box accent">${icon('command')}<b>@uispace/core</b><small>behaviour, springs, gestures, keyboard</small></div>
     </div>
     <div class="dp-arch-fan" aria-hidden="true">${FW.map(() => '<i></i>').join('')}</div>
-    <ul class="dp-arch-fws">${FW.map(([id, name, c]) => `<li style="--fw:${c}"><span class="fw-logo" style="--fw:${c}">${fwMark(id)}</span>${name}</li>`).join('')}</ul>
+    <ul class="dp-arch-fws">${FW.map(([id, name, c]) => `<li data-for-fw="${id}" style="--fw:${c}"><span class="fw-logo" style="--fw:${c}">${fwMark(id)}</span>${name}</li>`).join('')}</ul>
     <div class="dp-arch-fan out" aria-hidden="true">${FW.map(() => '<i></i>').join('')}</div>
     <div class="dp-arch-col">
       <div class="dp-box">${icon('palette')}<b>@uispace/theme</b><small>one stylesheet for all six</small></div>
@@ -336,13 +336,13 @@ export function compatibility() {
     <h2 class="doc-h2">${icon('check')}Results</h2>
     <div class="cm-table-wrap" tabindex="0" role="region" aria-label="Results by project and package manager"><table class="cm-table">
       <thead><tr><th scope="col">Project</th>${pms.map((m) => `<th scope="col">${m}</th>`).join('')}</tr></thead>
-      <tbody>${lead.projects.map((p) => `<tr><th scope="row"><span class="cm-project"><span class="fw-logo" data-lit style="--fw:${fw(p.framework)[2]}">${fwMark(p.framework)}</span><span><b>${esc(name(p))}</b><small>${p.state === 'existing' ? 'Existing project' : 'New project'}, ${esc(via(p))}</small></span></span></th>${pms.map((m) => `<td>${cell(reports[m], p.id)}</td>`).join('')}</tr>`).join('')}</tbody>
+      <tbody>${lead.projects.map((p) => `<tr data-for-fw="${p.framework}"><th scope="row"><span class="cm-project"><span class="fw-logo" data-lit style="--fw:${fw(p.framework)[2]}">${fwMark(p.framework)}</span><span><b>${esc(name(p))}<span class="fw-yours">Your framework</span></b><small>${p.state === 'existing' ? 'Existing project' : 'New project'}, ${esc(via(p))}</small></span></span></th>${pms.map((m) => `<td>${cell(reports[m], p.id)}</td>`).join('')}</tr>`).join('')}</tbody>
     </table></div>
     <p class="dp-p">The items: ${lead.items.map((i) => `<a href="/c/${i}/"><code>${i}</code></a>`).join(', ')}. Together they cover a plain component, a chart, a map that loads MapLibre, a data table, a gesture deck and a template that brings its own blocks.</p>
     <h2 class="doc-h2">${icon('layers')}Versions tested</h2>
     <div class="cm-table-wrap" tabindex="0" role="region" aria-label="Versions in each project"><table class="cm-table cm-versions">
       <thead><tr><th scope="col">Project</th><th scope="col">Versions</th></tr></thead>
-      <tbody>${lead.projects.map((p) => `<tr><th scope="row">${esc(name(p))}</th><td><span class="cm-chips">${Object.entries(p.versions).map(([k, v]) => `<span class="cm-chip">${esc(k)} <b>${esc(v)}</b></span>`).join('')}</span></td></tr>`).join('')}</tbody>
+      <tbody>${lead.projects.map((p) => `<tr data-for-fw="${p.framework}"><th scope="row">${esc(name(p))}<span class="fw-yours">Your framework</span></th><td><span class="cm-chips">${Object.entries(p.versions).map(([k, v]) => `<span class="cm-chip">${esc(k)} <b>${esc(v)}</b></span>`).join('')}</span></td></tr>`).join('')}</tbody>
     </table></div>
     ${workarounds.length ? `<h2 class="doc-h2">${icon('utils')}Known workarounds</h2>
     <p class="dp-p">Where a framework’s own tools disagree with each other, the check does what you would and notes it here. The fixes are on <a href="/installation/#troubleshooting">Installation, Troubleshooting</a>.</p>
@@ -378,11 +378,13 @@ export function packageSizes() {
   ]
   const pct = (n: number, of: number) => (of ? Math.max(n / of < 0.01 && n ? 1 : 0, Math.round((n / of) * 100)) : 0)
   const maxU = Math.max(...pkgs.map((p) => p.unpacked))
+  // The framework package of the framework picked in the header gets the selected tint (site.css).
+  const forFw = (name: string) => { const f = name.replace('@uispace/', ''); return ['react', 'vue', 'svelte', 'solid', 'angular', 'web'].includes(f) ? ` data-for-fw="${f}"` : '' }
   const install = pkgs.map((p, i) => {
     const seg = (k: keyof SizePkg['parts']) => (p.parts[k] ? `<span class="sz-seg" data-part="${k}" style="width:${((p.parts[k] / maxU) * 100).toFixed(2)}%"></span>` : '')
     const rows = PARTS.filter(([k]) => p.parts[k]).map(([k, label, what]) => `<li data-row="${k}"><i data-part="${k}"></i><span><b>${label}</b><small>${esc(what)}</small></span><span class="sz-tip-num">${kB(p.parts[k])} kB<small>${pct(p.parts[k], p.unpacked)}%</small></span></li>`).join('')
     const tip = `<span class="sz-tip" role="tooltip" id="sz-tip-${i}"><b class="sz-tip-head"><code>${esc(p.name)}</code> ${esc(p.version)}</b>${p.description ? `<small class="sz-tip-desc">${esc(p.description)}</small>` : ''}<ul>${rows}</ul><small class="sz-tip-foot">${kB(p.packed)} kB to download, ${kB(p.unpacked)} kB on disk, ${p.files} files</small></span>`
-    return `<li tabindex="0" aria-describedby="sz-tip-${i}"><span class="sz-name"><code>${esc(p.name)}</code></span><span class="sz-bar"><span class="sz-track">${PARTS.map(([k]) => seg(k)).join('')}</span>${tip}</span><span class="sz-num">${kB(p.unpacked)} kB</span></li>`
+    return `<li tabindex="0" aria-describedby="sz-tip-${i}"${forFw(p.name)}><span class="sz-name"><code>${esc(p.name)}</code><span class="fw-yours">Your framework</span></span><span class="sz-bar"><span class="sz-track">${PARTS.map(([k]) => seg(k)).join('')}</span>${tip}</span><span class="sz-num">${kB(p.unpacked)} kB</span></li>`
   }).join('')
 
   // 2. What a few imports add to an app, gzipped, on a square-root scale so small ones stay visible.
@@ -399,7 +401,7 @@ export function packageSizes() {
       <figcaption>The dock and the swipe deck each look like 15 to 19 kB on their own, because each count includes anime.js and UI SDK. Together they add ${kB(both.gzip)} kB, not ${kB(dock.gzip + deck.gzip)}: the engines are paid for once.</figcaption>
     </figure>` : ''
 
-  const rows = pkgs.map((p) => `<tr><th scope="row"><code>${esc(p.name)}</code><small>${esc(p.version)}</small></th><td>${kB(p.packed)} kB</td><td>${kB(p.unpacked)} kB</td><td>${kB(p.parts.code)} kB</td><td>${p.peers.length ? p.peers.map((x) => `<code>${esc(x)}</code>`).join(' ') : '<span class="muted">none</span>'}${p.optional.length ? `<br><small>optional: ${p.optional.map((x) => `<code>${esc(x)}</code>`).join(' ')}</small>` : ''}</td></tr>`).join('')
+  const rows = pkgs.map((p) => `<tr${forFw(p.name)}><th scope="row"><code>${esc(p.name)}</code><span class="fw-yours">Your framework</span><small>${esc(p.version)}</small></th><td>${kB(p.packed)} kB</td><td>${kB(p.unpacked)} kB</td><td>${kB(p.parts.code)} kB</td><td>${p.peers.length ? p.peers.map((x) => `<code>${esc(x)}</code>`).join(' ') : '<span class="muted">none</span>'}${p.optional.length ? `<br><small>optional: ${p.optional.map((x) => `<code>${esc(x)}</code>`).join(' ')}</small>` : ''}</td></tr>`).join('')
 
   return `<div class="page doc dp">
     ${head('Package sizes', 'How big the uispace packages are to install, and how little of that reaches your users. Two different numbers, and the second is the one that matters.')}
