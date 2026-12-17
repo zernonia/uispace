@@ -3,6 +3,18 @@
   "date": "2026-12-17",
   "notes": [
    {
+    "text": "Components and blocks use UI SDK primitives with prim()",
+    "kind": "improved",
+    "pro": false,
+    "commit": "434c4eb"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "4b4a507"
+   },
+   {
     "text": "Docs: highlight the framework picked in the header",
     "kind": "improved",
     "pro": false,
