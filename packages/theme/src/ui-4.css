@@ -1318,9 +1318,14 @@
       background: none;
       font-size: 1.1rem;
       cursor: pointer;
-      animation: us-pop-in 360ms var(--us-spring-bouncy) both;
-      animation-delay: calc(var(--i) * 25ms);
       transition: scale 250ms var(--us-spring-bouncy), background-color 150ms ease;
+
+      /* The pop-in is on the emoji, so the focus ring's animation on the button can't restart it. */
+      & > span {
+        display: block;
+        animation: us-pop-in 360ms var(--us-spring-bouncy) both;
+        animation-delay: calc(var(--i) * 25ms);
+      }
 
       &:hover,
       &:focus-visible {
@@ -1706,12 +1711,15 @@
     font-size: inherit;
   }
 
-  [data-part="json-viewer-row"] {
+  /* The fade-in sits on the label and the bracket lines, not on the row: the row takes the focus
+     ring's animation, and an entry animation there would play again whenever focus left it. */
+  [data-part="json-viewer-row"]:focus-visible {
+    outline: none;
+  }
+
+  :is([data-part="json-viewer-label"], [data-part="json-viewer-close"]) {
     animation: us-fade 260ms ease both;
     animation-delay: calc(min(var(--i), 20) * 12ms);
-
-    /* The label shows focus; the row also holds the brackets it closes. */
-    &:focus-visible { outline: none; animation: none; }
   }
 
   [data-part="json-viewer-close"] {
@@ -3725,7 +3733,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :is([data-slot="order-summary-line"], [data-part="notification-bell-panel"], [data-part="notification-bell-panel"] li, [data-slot="commit-list-commit"], [data-slot="browser-tabs-tab"], [data-slot="color-palette-swatch"], [data-part="json-viewer-row"], [data-slot="diff-viewer-row"], [data-slot="log-viewer-line"], [data-slot="invite-form-chip"], [data-slot="member-list-member"], [data-slot="notification-list-item"], [data-slot="comment-thread-item"], [data-slot="comment-thread-replies"], [data-slot="file-upload-file"], [data-slot="shortcut-list-item"], [data-slot="agenda-event"], [data-slot="weather-card-hours"] li, [data-slot="reaction-bar-pill"], [data-part="reaction-bar-picker"], [data-part="reaction-bar-picker"] button) {
+    :is([data-slot="order-summary-line"], [data-part="notification-bell-panel"], [data-part="notification-bell-panel"] li, [data-slot="commit-list-commit"], [data-slot="browser-tabs-tab"], [data-slot="color-palette-swatch"], [data-part="json-viewer-label"], [data-part="json-viewer-close"], [data-slot="diff-viewer-row"], [data-slot="log-viewer-line"], [data-slot="invite-form-chip"], [data-slot="member-list-member"], [data-slot="notification-list-item"], [data-slot="comment-thread-item"], [data-slot="comment-thread-replies"], [data-slot="file-upload-file"], [data-slot="shortcut-list-item"], [data-slot="agenda-event"], [data-slot="weather-card-hours"] li, [data-slot="reaction-bar-pill"], [data-part="reaction-bar-picker"], [data-part="reaction-bar-picker"] button > span) {
       animation: none;
     }
 

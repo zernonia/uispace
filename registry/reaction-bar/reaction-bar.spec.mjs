@@ -31,7 +31,7 @@ export default defineComponent({
       prim('Popover', { ':open': 'state.open', '@openChange': 'controller.picker($value)' }, [
         prim('PopoverTrigger', { 'data-part': 'reaction-bar-more', 'aria-label': 'Add a reaction' }, ['+']),
         prim('PopoverContent', { 'data-part': 'reaction-bar-picker', 'aria-label': 'Pick a reaction', side: 'top', align: 'start' }, [
-          each('x', 'state.palette', 'x.emoji', el('button', { type: 'button', ':aria-label': 'x.label', '--i': 'x.i', '@click': 'controller.pick(x.emoji, x.label)' }, [text('x.emoji')])),
+          each('x', 'state.palette', 'x.emoji', el('button', { type: 'button', ':aria-label': 'x.label', '--i': 'x.i', '@click': 'controller.pick(x.emoji, x.label)' }, [el('span', { 'aria-hidden': 'true' }, [text('x.emoji')])])),
         ]),
       ]),
     ]),

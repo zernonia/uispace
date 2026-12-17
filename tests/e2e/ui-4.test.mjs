@@ -4,6 +4,9 @@ import assert from 'node:assert/strict'
 import { startBrowser, wait } from './helpers.mjs'
 import { ctx, FRAMEWORKS, keyboardPopup } from './shared.mjs'
 
+// Entry animations still running under a selector (one that restarts shows up here).
+const replaying = (sel, name) => b.page.evaluate((sel, name) => document.querySelector(sel).getAnimations({ subtree: true }).filter((a) => a.animationName === name && a.playState === 'running').length, sel, name)
+
 // What these tests exercise, so `vitest run --changed` runs this file when one of them changes.
 import.meta.glob([
   '../../packages/core/src/components/agenda.ts',
@@ -176,6 +179,11 @@ for (const fw of FRAMEWORKS) {
     await wait(400)
     assert.equal(await attr(more, 'aria-expanded'), 'true', 'Enter opens the picker')
     assert.ok(await p.$eval('#reaction-bar [data-part=reaction-bar-picker]', (el) => el.contains(document.activeElement)), 'focus moves into the picker')
+    // Moving focus must not replay the emoji's pop-in (it is not on the focused button).
+    await wait(400)
+    await p.keyboard.press('Tab')
+    await wait(60)
+    assert.equal(await replaying('#reaction-bar [data-part=reaction-bar-picker]', 'us-pop-in'), 0, 'moving focus does not pop the emoji in again')
     await p.keyboard.press('Escape')
     await wait(400)
     assert.equal(await attr(more, 'aria-expanded'), 'false', 'Escape closes it')
@@ -231,8 +239,11 @@ for (const fw of FRAMEWORKS) {
     await tap('#json-viewer [role=treeitem] [data-part=json-viewer-key]', 0)
     const focused = () => p.evaluate(() => document.activeElement?.closest('[role=treeitem]')?.textContent.trim().slice(0, 24) ?? '')
     const first = await focused()
+    await wait(500)
     await p.keyboard.press('ArrowDown')
     assert.notEqual(await focused(), first, 'Down moves to the next item')
+    await wait(60)
+    assert.equal(await replaying('#json-viewer', 'us-fade'), 0, 'moving focus does not fade rows in again')
     const branch = await p.$$eval('#json-viewer [role=treeitem][aria-expanded=false]', (l) => l.length)
     assert.ok(branch > 0, 'a folded branch is aria-expanded=false')
     await p.$eval('#json-viewer [role=treeitem][aria-expanded=false]', (e) => e.focus())

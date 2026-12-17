@@ -42,7 +42,7 @@ export function ReactionBar(props: ReactionBarProps) {
           <PopoverTrigger data-part="reaction-bar-more" aria-label="Add a reaction">+</PopoverTrigger>
           <PopoverContent data-part="reaction-bar-picker" aria-label="Pick a reaction" side="top" align="start">
             {state.palette.map((x) => (
-              <button key={x.emoji} type="button" aria-label={x.label} onClick={() => controller.pick(x.emoji, x.label)} style={{ '--i': x.i } as CSSProperties}>{x.emoji}</button>
+              <button key={x.emoji} type="button" aria-label={x.label} onClick={() => controller.pick(x.emoji, x.label)} style={{ '--i': x.i } as CSSProperties}><span aria-hidden="true">{x.emoji}</span></button>
             ))}
           </PopoverContent>
         </Popover>

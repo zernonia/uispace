@@ -45,7 +45,7 @@
       <PopoverTrigger data-part="reaction-bar-more" aria-label="Add a reaction">+</PopoverTrigger>
       <PopoverContent data-part="reaction-bar-picker" aria-label="Pick a reaction" side="top" align="start">
         {#each view.palette as x (x.emoji)}
-          <button type="button" aria-label={x.label} onclick={() => controller.pick(x.emoji, x.label)} style:--i={x.i}>{x.emoji}</button>
+          <button type="button" aria-label={x.label} onclick={() => controller.pick(x.emoji, x.label)} style:--i={x.i}><span aria-hidden="true">{x.emoji}</span></button>
         {/each}
       </PopoverContent>
     </Popover>

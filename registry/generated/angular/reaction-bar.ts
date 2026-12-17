@@ -23,7 +23,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/angular/popover
           <button uiPopoverTrigger data-part="reaction-bar-more" aria-label="Add a reaction">+</button>
           <div *uiPopoverContent="{ side: 'top', align: 'start' }" data-part="reaction-bar-picker" aria-label="Pick a reaction">
             @for (x of state().palette; track x.emoji) {
-              <button type="button" [attr.aria-label]="x.label" (click)="controller.pick(x.emoji, x.label)" [style.--i]="x.i">{{ x.emoji }}</button>
+              <button type="button" [attr.aria-label]="x.label" (click)="controller.pick(x.emoji, x.label)" [style.--i]="x.i"><span aria-hidden="true">{{ x.emoji }}</span></button>
             }
           </div>
         </ng-container>

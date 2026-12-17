@@ -40,7 +40,7 @@ onBeforeUnmount(() => {
       <Popover :open="state.open" @open-change="($value: any) => controller.picker($value)">
         <PopoverTrigger data-part="reaction-bar-more" aria-label="Add a reaction">+</PopoverTrigger>
         <PopoverContent data-part="reaction-bar-picker" aria-label="Pick a reaction" side="top" align="start">
-          <button v-for="x in state.palette" :key="x.emoji" type="button" :aria-label="x.label" @click="controller.pick(x.emoji, x.label)" :style="{ '--i': x.i }">{{ x.emoji }}</button>
+          <button v-for="x in state.palette" :key="x.emoji" type="button" :aria-label="x.label" @click="controller.pick(x.emoji, x.label)" :style="{ '--i': x.i }"><span aria-hidden="true">{{ x.emoji }}</span></button>
         </PopoverContent>
       </Popover>
     </span>

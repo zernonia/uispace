@@ -90,13 +90,16 @@ export class ReactionBarElement extends HTMLElement {
       const n13 = document.createElement('button')
       n13.setAttribute('type', "button")
       n13.addEventListener('click', () => controller.pick(x.emoji, x.label))
-      const n14 = document.createTextNode('')
+      const n14 = document.createElement('span')
+      n14.setAttribute('aria-hidden', "true")
+      const n15 = document.createTextNode('')
+      n14.append(n15)
       n13.append(n14)
       const update = (next: any) => {
         x = next
         attr(n13, 'aria-label', x.label)
         n13.style.setProperty('--i', text(x.i))
-        n14.data = text(x.emoji)
+        n15.data = text(x.emoji)
       }
       update(x)
       return { node: n13, update }
