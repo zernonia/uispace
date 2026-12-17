@@ -128,12 +128,14 @@ const measure = (slug, slots, top, opened) => page.evaluate(async (slug, slots, 
     const cs = getComputedStyle(el)
     return r.width >= 0.5 && r.height >= 0.5 && Math.max(r.width, r.height) >= 2 && cs.visibility !== 'hidden' && cs.display !== 'none' && Number(cs.opacity) > 0.05
   }
-  const found = (scope) => slots.filter((s) => [...scope.querySelectorAll(`[data-slot="${s}"]`)].some(visible))
+  // A part is found by its data-slot, or its data-part when it is a UI SDK primitive's.
+  const partSel = (s) => `:is([data-slot="${s}"], [data-part="${s}"])`
+  const found = (scope) => slots.filter((s) => [...scope.querySelectorAll(partSel(s))].some(visible))
   let scope = frame
   // An overlay shows little while closed: open it, and measure the page (its content may sit in
   // a layer outside the frame).
   // A part that pops up (a select's list, a menu) is drawn open, as is an overlay.
-  const popup = slots.some((s) => /-(content|popup|popover|positioner|listbox|menu|dropdown|options)$/.test(s) && ![...frame.querySelectorAll(`[data-slot="${s}"]`)].some(visible))
+  const popup = slots.some((s) => /-(content|popup|popover|positioner|listbox|menu|dropdown|options)$/.test(s) && ![...frame.querySelectorAll(partSel(s))].some(visible))
   if (opened) scope = document
   else if ((found(frame).length < 2 && slots.length > 1) || popup) {
     const trigger = [...frame.querySelectorAll('[data-slot$="trigger"], button')].find(visible)
@@ -147,7 +149,7 @@ const measure = (slug, slots, top, opened) => page.evaluate(async (slug, slots, 
   const huge = (el) => { const r = rect(el); return r.width * r.height > innerWidth * innerHeight * 0.6 }
   // (The page under the demo has buttons and inputs of its own: never those.)
   const ours = (e) => scope !== document || !e.closest('.app, .mobile-bar, .skip-link')
-  const els = (s) => [...scope.querySelectorAll(`[data-slot="${s}"]`)].filter((e) => ours(e) && visible(e) && !huge(e))
+  const els = (s) => [...scope.querySelectorAll(partSel(s))].filter((e) => ours(e) && visible(e) && !huge(e))
   const alpha = (c) => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return c === 'transparent' ? 0 : 1; const p = m[1].split(/[ ,/]+/).filter(Boolean); return p.length > 3 ? Number(p[3]) : 1 }
   const painted = (el) => {
     if (/^(svg|img|canvas|video|picture|input|textarea|select|button|hr)$/i.test(el.tagName)) return true
@@ -213,7 +215,7 @@ const measure = (slug, slots, top, opened) => page.evaluate(async (slug, slots, 
   for (const s of slots) for (const el of els(s)) add(el, s)
   // Inner boxes and media without a slot still shape the drawing (an icon, a card's surface).
   for (const root of roots) for (const el of root.querySelectorAll('*')) {
-    if (el.hasAttribute('data-slot') || !visible(el)) continue
+    if (slots.includes(el.dataset.part) || slots.includes(el.dataset.slot) || !visible(el)) continue
     const media = /^(svg|img|canvas|video)$/i.test(el.tagName)
     if (el.closest('svg') && el.tagName.toLowerCase() !== 'svg') continue
     const cs = getComputedStyle(el)
@@ -246,7 +248,7 @@ const measure = (slug, slots, top, opened) => page.evaluate(async (slug, slots, 
       }
       // A shape that is (or is in) a part carries its name, to light with it.
       const own = []
-      for (let o = g.closest('[data-slot]'); o && o !== svg && svg.contains(o); o = o.parentElement?.closest('[data-slot]')) if (slots.includes(o.dataset.slot)) own.push(o.dataset.slot)
+      for (let o = g.closest('[data-slot], [data-part]'); o && o !== svg && svg.contains(o); o = o.parentElement?.closest('[data-slot], [data-part]')) { const n = slots.includes(o.dataset.part) ? o.dataset.part : o.dataset.slot; if (slots.includes(n)) own.push(n) }
       for (const o of own) inside.add(o)
       const part = own.length ? ` data-part="${own[0]}" data-in="${own.join(' ')}"` : ''
       items.push(`<${g.tagName.toLowerCase()}${part} class="a-vec${fill === 1 ? ' a-vec-fill' : fill ? ' a-vec-soft' : ''}${stroke ? ' a-vec-line' : ''}" ${attrs}/>`)

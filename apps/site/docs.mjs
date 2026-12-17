@@ -32,6 +32,8 @@ function slotTree(node, flags = {}) {
   // Another component used inside this one: its root part, which has an anatomy of its own.
   if (node.t === 'use') return [{ slot: node.component.template.props['data-slot'], tag: node.component.template.tag, ...flags, children: [] }]
   const kids = node.children.flatMap((n) => slotTree(n))
+  // A UI SDK primitive part: named by data-part (UI SDK owns its data-slot), drawn as its component.
+  if (node.t === 'prim') return node.props['data-part'] ? [{ slot: node.props['data-part'], tag: node.name, part: true, ...flags, children: kids }] : kids.map((k) => ({ ...flags, ...k }))
   const name = node.props['data-slot']
   if (!name) return kids.map((k) => ({ ...flags, ...k }))
   return [{ slot: name, tag: node.tag, ...flags, children: kids }]
@@ -56,7 +58,7 @@ function anatomyCode(nodes, depth = 0) {
     .map((n) => {
       if (n.user) return `${pad}<!-- ${n.user === 'default' ? 'your content' : `your ${n.user} slot`}${n.arg ? ' (receives the item)' : ''} -->`
       const notes = [n.repeat && 'one per item', n.cond && 'when shown', n.count > 1 && `×${n.count}`].filter(Boolean)
-      const open = `${pad}<${n.tag} data-slot="${n.slot}">${notes.length ? ` <!-- ${notes.join(', ')} -->` : ''}`
+      const open = `${pad}<${n.tag} ${n.part ? 'data-part' : 'data-slot'}="${n.slot}">${notes.length ? ` <!-- ${notes.join(', ')} -->` : ''}`
       return n.children.length ? `${open}\n${anatomyCode(n.children, depth + 1)}\n${pad}</${n.tag}>` : `${open.replace('>', ' />').replace(' /> <!--', ' /> <!--')}`
     })
     .join('\n')
