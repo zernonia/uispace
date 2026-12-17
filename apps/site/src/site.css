@@ -9447,3 +9447,57 @@ details > summary .i:last-child {
 @media (prefers-reduced-motion: reduce) {
   .brand[data-hop] .brand-word span { animation: none; }
 }
+
+/* The 404 page (missing() in render.ts, not-found.ts). */
+.nf {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 64px;
+}
+.nf-art {
+  height: clamp(240px, 44vh, 440px);
+  margin-inline: calc(var(--page-pad, 24px) * -0.5);
+}
+.nf-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.nf-copy {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+
+  & h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.02em; }
+  & .lede { margin: 0; max-width: 34rem; color: var(--dim); }
+  & .nf-path { overflow-wrap: anywhere; }
+}
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 6px 0 0;
+
+  & kbd { margin-left: 6px; }
+}
+.nf-suggest {
+  margin-top: 10px;
+  color: var(--dim);
+  font-size: 14px;
+
+  & p { margin: 0 0 8px; }
+  & ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  & a {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color 160ms ease, scale var(--us-spring-snappy-duration, 300ms) var(--us-spring-snappy, ease);
+
+    &:hover { background: var(--us-selected-bg); scale: 1.04; }
+  }
+}

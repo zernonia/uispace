@@ -331,9 +331,12 @@ function fitCard(el: HTMLElement, frame: HTMLElement, canvas = CANVAS, narrow = 
 const stopAll = (list: (() => void)[]) => { for (const stop of list.splice(0)) stop() }
 
 let stopUtilities: (() => void) | undefined
+let stopNotFound: (() => void) | undefined
 function teardown() {
   stopUtilities?.()
   stopUtilities = undefined
+  stopNotFound?.()
+  stopNotFound = undefined
   observer?.disconnect()
   observer = undefined
   onStageFw = undefined
@@ -759,15 +762,59 @@ function enhanceSnippets(root: HTMLElement) {
   for (const c of $$('.snippet:not(.install, [data-plain]) code', root)) c.innerHTML = highlight(c.textContent ?? '')
 }
 
+/** The 404 page: the address that missed, up to three pages whose names it looks like, the
+ *  search button, and the rippling picture (loaded only here). */
+function enhanceNotFound(root: HTMLElement) {
+  const path = decodeURI(location.pathname)
+  const code = $('.nf-path', root)
+  if (code) code.textContent = path
+  track('404', { path })
+  const words = path.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2)
+  // Edit distance, so a typo (buttn) still finds its page (button).
+  const dist = (a: string, b: string) => {
+    let row = Array.from({ length: b.length + 1 }, (_, i) => i)
+    for (let i = 1; i <= a.length; i++) {
+      const next = [i]
+      for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
+      row = next
+    }
+    return row[b.length]
+  }
+  const score = (text: string) => {
+    const parts = text.split(/[^a-z0-9]+/)
+    return words.reduce((n, w) => {
+      if (text.includes(w)) return n + w.length
+      const near = Math.min(...parts.map((p) => dist(w, p)))
+      return n + (near <= (w.length > 5 ? 2 : 1) ? w.length - near : 0)
+    }, 0)
+  }
+  const hits = catalog
+    .map((e) => ({ e, s: score(`${e.slug} ${e.title.toLowerCase()}`) }))
+    .filter((h) => h.s > 0)
+    .sort((a, b) => b.s - a.s || a.e.slug.length - b.e.slug.length)
+    .slice(0, 3)
+  const box = $('.nf-suggest', root)
+  if (box && hits.length) {
+    $('ul', box)!.innerHTML = hits.map(({ e }) => `<li><a href="/c/${e.slug}/">${e.title}</a></li>`).join('')
+    box.hidden = false
+  }
+  for (const b of $$<HTMLElement>('[data-palette]', root)) b.addEventListener('click', () => void showPalette(words.join(' ')))
+  const canvas = $<HTMLCanvasElement>('.nf-canvas', root)
+  if (canvas) void import('./not-found').then((m) => (stopNotFound = m.mountNotFound(canvas)))
+}
+
 function enhance(route: Route) {
   syncFwButtons()
   lazyPreviews(view)
-  if (route.page === 'detail') enhanceDetail($('.detail', view)!)
+  // A component address that names no component renders the 404 page instead.
+  const notFound = route.page === 'missing' || (route.page === 'detail' && !$('.detail', view))
+  if (route.page === 'detail' && !notFound) enhanceDetail($('.detail', view)!)
   if (route.page === 'browse') enhanceBrowse($('.browse', view)!)
   if (['installation', 'ai', 'introduction', 'philosophy', 'styling', 'animation', 'composition', 'customization', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'agents', 'accessibility', 'changelog', 'compatibility', 'cli', 'dark-mode', 'utilities', 'util', 'forms', 'registry', 'llms-txt', 'for', 'compare'].includes(route.page)) {
     enhanceSnippets(view)
     wireToc(view)
   }
+  if (notFound) enhanceNotFound(view)
   if (route.page === 'agents') void import('./agents-demo').then((m) => m.mountAgentsDemo(view, (el) => mountInto(el, 'rating-summary', fw, stageMounts)))
   if (route.page === 'utilities' || route.page === 'util') void import('./utilities').then((m) => (stopUtilities = m.mountUtilities(view)))
   if (route.page === 'preview') {

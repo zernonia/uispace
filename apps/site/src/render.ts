@@ -97,7 +97,7 @@ export function meta(catalog: Entry[], route: Route) {
     case 'detail':
     case 'preview': {
       const e = catalog.find((c) => c.slug === route.slug.split('--')[0])
-      if (!e) break
+      if (!e) return { title: 'Not found | uispace', description: 'This page does not exist.' }
       // What it is, in the words people search with ("tabs component for vue"), then what it does.
       const noun = KIND_NOUN[e.kind] ?? 'component'
       // "Area chart" is already a chart, and a "… landing page" only needs "template".
@@ -777,8 +777,18 @@ export function preview(catalog: Entry[], slug: string) {
   return `<div class="preview-page" data-slug="${esc(slug)}" data-kind="${e.kind}"><div class="stage-preview" data-stage></div><a class="preview-back" href="${href.detail(e.slug)}">← ${esc(e.title)}</a></div>`
 }
 
+/** The 404 page: "404" drawn in rippling characters (not-found.ts), the address that missed, a
+ *  way home, the ⌘K search, and a few pages its name looks like (filled in by app.ts). */
 export function missing() {
-  return `<div class="page doc"><header class="page-head"><h1>Nothing here</h1><p class="lede">That page doesn't exist. <a href="/">Browse components →</a></p></header></div>`
+  return `<div class="page nf">
+    <div class="nf-art"><canvas class="nf-canvas" aria-hidden="true"></canvas></div>
+    <div class="nf-copy">
+      <h1>Page not found</h1>
+      <p class="lede">Nothing lives at <code class="nf-path">this address</code>. It may have moved, or the link has a typo.</p>
+      <p class="nf-actions"><a data-slot="button" data-variant="solid" data-size="lg" href="/" data-hq-event="404_home">${icon('prev')}Back home</a><button type="button" data-slot="button" data-size="lg" data-palette data-hq-event="404_search">${icon('search')}Search<kbd data-slot="kbd" data-shortcut>⌘K</kbd></button></p>
+      <div class="nf-suggest" hidden><p>Maybe you meant</p><ul></ul></div>
+    </div>
+  </div>`
 }
 
 // Docs pages get the same "On this page" outline as component pages, built from their
