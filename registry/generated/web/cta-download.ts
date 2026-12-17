@@ -96,8 +96,8 @@ export class CtaDownloadElement extends HTMLElement {
       n13.append(n14)
       const update = (next: any) => {
         x = next
-        attr(n13, 'value', x.id)
         n14.data = text(x.label)
+        if ('value' in n13) { const n13$value = x.id; queueMicrotask(() => { if ((n13 as any).value !== n13$value) (n13 as any).value = n13$value }) } else attr(n13, 'value', x.id)
       }
       update(x)
       return { node: n13, update }
@@ -154,8 +154,8 @@ export class CtaDownloadElement extends HTMLElement {
       n4.data = text(state.mark)
       n7.data = text(state.heading)
       n9.data = text(state.subheading)
-      attr(n10, 'value', state.platformPick)
       n12list(state.platforms)
+      if ('value' in n10) { const n10$value = state.platformPick; queueMicrotask(() => { if ((n10 as any).value !== n10$value) (n10 as any).value = n10$value }) } else attr(n10, 'value', state.platformPick)
       attr(n15, 'data-busy', state.busy ? '' : undefined)
       attr(n15, 'data-done', state.done ? '' : undefined)
       n18.data = text(state.label)

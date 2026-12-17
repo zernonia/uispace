@@ -132,7 +132,7 @@ export class SketchCanvasElement extends HTMLElement {
         c = next
         attr(n18, 'aria-label', c.label)
         n18.style.setProperty('--c', text(c.value))
-        attr(n18, 'value', c.value)
+        if ('value' in n18) { const n18$value = c.value; queueMicrotask(() => { if ((n18 as any).value !== n18$value) (n18 as any).value = n18$value }) } else attr(n18, 'value', c.value)
       }
       update(c)
       return { node: n18, update }
@@ -152,7 +152,7 @@ export class SketchCanvasElement extends HTMLElement {
         attr(n21, 'aria-label', z.label)
         n21.style.setProperty('--dot', text(z.dot))
         n21.style.setProperty('--c', text(state.color))
-        attr(n21, 'value', z.id)
+        if ('value' in n21) { const n21$value = z.id; queueMicrotask(() => { if ((n21 as any).value !== n21$value) (n21 as any).value = n21$value }) } else attr(n21, 'value', z.id)
       }
       update(z)
       return { node: n21, update }
@@ -311,10 +311,10 @@ export class SketchCanvasElement extends HTMLElement {
       attr(n3, 'aria-pressed', state.tool === 'pen' ? 'true' : 'false')
       attr(n7, 'aria-pressed', state.tool === 'highlighter' ? 'true' : 'false')
       attr(n11, 'aria-pressed', state.tool === 'eraser' ? 'true' : 'false')
-      attr(n16, 'value', state.colorPick)
       n17list(state.colors)
-      attr(n19, 'value', state.sizePick)
+      if ('value' in n16) { const n16$value = state.colorPick; queueMicrotask(() => { if ((n16 as any).value !== n16$value) (n16 as any).value = n16$value }) } else attr(n16, 'value', state.colorPick)
       n20list(state.sizes)
+      if ('value' in n19) { const n19$value = state.sizePick; queueMicrotask(() => { if ((n19 as any).value !== n19$value) (n19 as any).value = n19$value }) } else attr(n19, 'value', state.sizePick)
       n23.toggleAttribute('disabled', Boolean(!state.canUndo))
       n27.toggleAttribute('disabled', Boolean(!state.canRedo))
       n31.toggleAttribute('disabled', Boolean(state.empty))

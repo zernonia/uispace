@@ -93,8 +93,8 @@ export class SettingsListElement extends HTMLElement {
             n22.append(n23)
             const update = (next: any) => {
               o = next
-              attr(n22, 'value', o.id)
               n23.data = text(o.label)
+              if ('value' in n22) { const n22$value = o.id; queueMicrotask(() => { if ((n22 as any).value !== n22$value) (n22 as any).value = n22$value }) } else attr(n22, 'value', o.id)
             }
             update(o)
             return { node: n22, update }
@@ -102,8 +102,8 @@ export class SettingsListElement extends HTMLElement {
           n19.append(n21)
           return { nodes: [n19], update: () => {
             attr(n19, 'aria-label', s.label)
-            attr(n19, 'value', s.pick)
             n21list(s.options)
+            if ('value' in n19) { const n19$value = s.pick; queueMicrotask(() => { if ((n19 as any).value !== n19$value) (n19 as any).value = n19$value }) } else attr(n19, 'value', s.pick)
           } }
         }, undefined)
         n6.append(n18)

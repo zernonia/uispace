@@ -88,7 +88,7 @@ export class SettingsProfileElement extends HTMLElement {
         h = next
         attr(n17, 'aria-label', h.label)
         n17.style.setProperty('--hue', text(h.h))
-        attr(n17, 'value', h.id)
+        if ('value' in n17) { const n17$value = h.id; queueMicrotask(() => { if ((n17 as any).value !== n17$value) (n17 as any).value = n17$value }) } else attr(n17, 'value', h.id)
       }
       update(h)
       return { node: n17, update }
@@ -202,8 +202,8 @@ export class SettingsProfileElement extends HTMLElement {
       n9show(Boolean(state.avatar))
       n11.data = text(state.initials)
       n14.data = text(state.shown)
-      attr(n15, 'value', state.huePick)
       n16list(state.hues)
+      if ('value' in n15) { const n15$value = state.huePick; queueMicrotask(() => { if ((n15 as any).value !== n15$value) (n15 as any).value = n15$value }) } else attr(n15, 'value', state.huePick)
       n45show(Boolean(state.saved))
     }
     update()

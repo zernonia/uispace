@@ -4,19 +4,22 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { createNavbar, type NavLink } from '@uispace/core/blocks/navbar'
 
+import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from '@ui-sdk/angular/navigation-menu'
+
 @Component({
   selector: 'us-navbar',
+  imports: [NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList],
   host: { style: 'display: contents' },
   template: `
     <header data-slot="navbar" data-block [attr.data-open]="state().open ? '' : undefined">
       <div data-slot="navbar-bar">
         <span data-slot="navbar-brand"><i aria-hidden="true"></i>{{ state().brand }}</span>
-        <nav data-slot="navbar-nav" aria-label="Main">
-          <ul data-slot="navbar-links">
+        <nav uiNavigationMenu data-part="navbar-nav" aria-label="Main">
+          <ul uiNavigationMenuList data-part="navbar-links">
             <li data-slot="navbar-hover" aria-hidden="true"></li>
             @for (l of state().links; track l.id) {
-              <li>
-                <button type="button" data-slot="navbar-link" [attr.aria-current]="l.active ? 'page' : undefined" (click)="controller.go(l.id)">{{ l.label }}</button>
+              <li uiNavigationMenuItem [value]="l.id">
+                <a uiNavigationMenuLink [current]="l.active" data-part="navbar-link" [attr.href]="'#' + l.id" [attr.data-id]="l.id">{{ l.label }}</a>
               </li>
             }
           </ul>

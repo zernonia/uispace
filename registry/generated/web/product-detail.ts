@@ -262,7 +262,7 @@ export class ProductDetailElement extends HTMLElement {
         c = next
         attr(n44, 'aria-label', c.label)
         n44.style.setProperty('--c', text(c.hue))
-        attr(n44, 'value', c.v)
+        if ('value' in n44) { const n44$value = c.v; queueMicrotask(() => { if ((n44 as any).value !== n44$value) (n44 as any).value = n44$value }) } else attr(n44, 'value', c.v)
       }
       update(c)
       return { node: n44, update }
@@ -298,8 +298,8 @@ export class ProductDetailElement extends HTMLElement {
       n53.append(n54)
       const update = (next: any) => {
         s = next
-        attr(n53, 'value', s.s)
         n54.data = text(s.s)
+        if ('value' in n53) { const n53$value = s.s; queueMicrotask(() => { if ((n53 as any).value !== n53$value) (n53 as any).value = n53$value }) } else attr(n53, 'value', s.s)
       }
       update(s)
       return { node: n53, update }
@@ -388,12 +388,12 @@ export class ProductDetailElement extends HTMLElement {
       n32show(Boolean(state.compare))
       n36.data = text(state.description)
       n41.data = text(state.colorName)
-      attr(n42, 'value', state.colorPick)
       n43list(state.colors)
+      if ('value' in n42) { const n42$value = state.colorPick; queueMicrotask(() => { if ((n42 as any).value !== n42$value) (n42 as any).value = n42$value }) } else attr(n42, 'value', state.colorPick)
       n48show(Boolean(state.warn))
       attr(n51, 'data-warn', state.warn ? '' : undefined)
-      attr(n51, 'value', state.sizePick)
       n52list(state.sizes)
+      if ('value' in n51) { const n51$value = state.sizePick; queueMicrotask(() => { if ((n51 as any).value !== n51$value) (n51 as any).value = n51$value }) } else attr(n51, 'value', state.sizePick)
       n57.toggleAttribute('disabled', Boolean(state.fewest))
       n60.data = text(state.qty)
       n66list(state.details)

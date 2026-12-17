@@ -70,8 +70,8 @@ export class EventsListElement extends HTMLElement {
       n8.append(n9)
       const update = (next: any) => {
         c = next
-        attr(n8, 'value', c.id)
         n9.data = text(c.label)
+        if ('value' in n8) { const n8$value = c.id; queueMicrotask(() => { if ((n8 as any).value !== n8$value) (n8 as any).value = n8$value }) } else attr(n8, 'value', c.id)
       }
       update(c)
       return { node: n8, update }
@@ -196,8 +196,8 @@ export class EventsListElement extends HTMLElement {
       attr(n0, 'data-visible', state.visible ? '' : undefined)
       n3.data = text(state.heading)
       n5.data = text(state.subheading)
-      attr(n6, 'value', state.filterPick)
       n7list(state.chips)
+      if ('value' in n6) { const n6$value = state.filterPick; queueMicrotask(() => { if ((n6 as any).value !== n6$value) (n6 as any).value = n6$value }) } else attr(n6, 'value', state.filterPick)
       n11list(state.groups)
       n40show(Boolean(state.empty))
     }

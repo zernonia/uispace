@@ -105,9 +105,9 @@ export class OnboardingWelcomeElement extends HTMLElement {
       const update = (next: any) => {
         r = next
         n17.style.setProperty('--i', text(r.i))
-        attr(n17, 'value', r.id)
         n18show(Boolean(r.emoji))
         n21.data = text(r.label)
+        if ('value' in n17) { const n17$value = r.id; queueMicrotask(() => { if ((n17 as any).value !== n17$value) (n17 as any).value = n17$value }) } else attr(n17, 'value', r.id)
       }
       update(r)
       return { node: n17, update }
@@ -246,8 +246,8 @@ export class OnboardingWelcomeElement extends HTMLElement {
       n7.style.setProperty('--shift', text(state.shift))
       attr(n8, 'aria-hidden', state.step !== 0 ? 'true' : undefined)
       n11.data = text(state.product)
-      attr(n15, 'value', state.rolePick)
       n16list(state.roles)
+      if ('value' in n15) { const n15$value = state.rolePick; queueMicrotask(() => { if ((n15 as any).value !== n15$value) (n15 as any).value = n15$value }) } else attr(n15, 'value', state.rolePick)
       attr(n22, 'aria-hidden', state.step !== 1 ? 'true' : undefined)
       n28.data = text(state.picked)
       n30list(state.interests)

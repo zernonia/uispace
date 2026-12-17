@@ -4,6 +4,8 @@
   import { onMount, untrack } from 'svelte'
   import { createJsonViewer } from '@uispace/core/json-viewer'
 
+  import { Tree, TreeItem, TreeItemIndicator, TreeItemLabel } from '@ui-sdk/svelte/tree'
+
   let { data, expand, label }: {
     data: unknown
     expand?: number
@@ -32,21 +34,33 @@
   })
 </script>
 
-<div data-slot="json-viewer" role="tree" aria-label="JSON" bind:this={root}>
-  {#each view.rows as r (r.id)}
-    <div data-slot="json-viewer-row" role={r.close ? 'none' : 'treeitem'} aria-expanded={r.branch ? (r.open ? 'true' : 'false') : undefined} style:--depth={r.depth} style:--i={r.i}>
-      {#if r.branch}
-        <button type="button" data-slot="json-viewer-toggle" aria-label={r.open ? 'Fold' : 'Unfold'} data-open={r.open ? '' : undefined} onclick={() => controller.toggle(r.path)}></button>
-      {:else}
-        <span data-slot="json-viewer-spacer"></span>
-      {/if}
-      {#if r.key}
-        <span data-slot="json-viewer-key">{r.key}:</span>
-      {/if}
-      <span data-slot="json-viewer-value" data-type={r.type}>{r.value}</span>
-      {#if r.comma}
-        <span data-slot="json-viewer-comma">,</span>
-      {/if}
-    </div>
-  {/each}
+<div data-slot="json-viewer" bind:this={root}>
+  <Tree data-part="json-viewer-tree" aria-label="JSON" mode="none" items={view.items} expanded={view.expanded} onExpandedChange={($value: any) => controller.setExpanded($value)}>
+    {#each view.rows as r (r.id)}
+      <TreeItem data-part="json-viewer-row" style={`--depth: ${r.depth}; --i: ${r.i}`} value={r.path}>
+        <TreeItemLabel data-part="json-viewer-label">
+          {#if r.branch}
+            <TreeItemIndicator data-part="json-viewer-toggle"></TreeItemIndicator>
+          {:else}
+            <span data-part="json-viewer-spacer"></span>
+          {/if}
+          {#if r.key}
+            <span data-part="json-viewer-key">{r.key}:</span>
+          {/if}
+          <span data-part="json-viewer-value" data-type={r.type}>{r.value}</span>
+          {#if r.comma}
+            <span data-part="json-viewer-comma">,</span>
+          {/if}
+        </TreeItemLabel>
+        {#each r.after as c (c.id)}
+          <div data-part="json-viewer-close" aria-hidden="true" style:--depth={c.depth}>
+            <span data-part="json-viewer-value" data-type="close">{c.value}</span>
+            {#if c.comma}
+              <span data-part="json-viewer-comma">,</span>
+            {/if}
+          </div>
+        {/each}
+      </TreeItem>
+    {/each}
+  </Tree>
 </div>

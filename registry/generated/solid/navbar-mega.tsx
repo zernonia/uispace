@@ -3,6 +3,8 @@
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import { createNavbarMega, type MegaMenu } from '@uispace/core/blocks/navbar-mega'
 
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger, NavigationMenuViewport } from '@ui-sdk/solid/navigation-menu'
+
 export interface NavbarMegaProps {
   brand: string
   menus: MegaMenu[]
@@ -38,46 +40,41 @@ export function NavbarMega(props: NavbarMegaProps) {
 
   return (
     <section data-slot="navbar-mega" data-block="" ref={root} data-open={state().open ? '' : undefined} data-mobile={state().mobile ? '' : undefined}>
-      <nav data-slot="navbar-mega-bar" aria-label="Main" onPointerLeave={() => controller.leave()}>
+      <NavigationMenu data-part="navbar-mega-bar" aria-label="Main" value={state().openId} onValueChange={($value: any) => controller.setOpen($value)}>
         <button type="button" data-slot="navbar-mega-brand" onClick={() => controller.navigate('home')}><i aria-hidden="true">{state().mark}</i>{state().brand}</button>
-        <ul data-slot="navbar-mega-menus">
+        <NavigationMenuList data-part="navbar-mega-menus">
           <For each={state().menus} keyed={(m: any) => m.id}>
             {(m$: () => any) => (
-              <li>
-                <button type="button" data-slot="navbar-mega-trigger" aria-expanded={m$().on ? 'true' : 'false'} onPointerEnter={() => controller.show(m$().id)} onClick={() => controller.toggle(m$().id)}>{m$().label}<i aria-hidden="true"></i></button>
-              </li>
+              <NavigationMenuItem value={m$().id}>
+                <NavigationMenuTrigger data-part="navbar-mega-trigger">{m$().label}</NavigationMenuTrigger>
+                <NavigationMenuContent data-part="navbar-mega-content">
+                  <For each={m$().items} keyed={(x: any) => x.id}>
+                    {(x$: () => any) => (
+                      <NavigationMenuLink data-part="navbar-mega-item" href={'#' + x$().id} data-id={x$().id} style={{ '--hue': x$().hue, '--j': x$().j }}>
+                        <i aria-hidden="true"></i>
+                        <span><b>{x$().title}</b><small>{x$().text}</small></span>
+                      </NavigationMenuLink>
+                    )}
+                  </For>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
             )}
           </For>
           <For each={state().links} keyed={(l: any) => l.id}>
             {(l$: () => any) => (
-              <li>
-                <button type="button" data-slot="navbar-mega-trigger" onPointerEnter={() => controller.leave()} onClick={() => controller.navigate(l$().t)}>{l$().t}</button>
-              </li>
+              <NavigationMenuItem value={'link-' + l$().id}>
+                <NavigationMenuLink data-part="navbar-mega-link" href={'#' + l$().id} data-id={l$().t}>{l$().t}</NavigationMenuLink>
+              </NavigationMenuItem>
             )}
           </For>
-        </ul>
+        </NavigationMenuList>
         <div data-slot="navbar-mega-end">
           <button type="button" data-slot="button" data-variant="ghost" data-size="sm" onClick={() => controller.navigate('sign-in')}>Sign in</button>
           <button type="button" data-slot="button" data-variant="solid" data-size="sm" onClick={() => controller.navigate('start')}>{state().cta}</button>
           <button type="button" data-slot="navbar-mega-burger" aria-label="Menu" aria-expanded={state().mobile ? 'true' : 'false'} onClick={() => controller.menu()}><i></i><i></i></button>
         </div>
-        <div data-slot="navbar-mega-panel" role="presentation" onPointerEnter={() => controller.stay()}>
-          <For each={state().panel} keyed={(p: any) => p.id}>
-            {(p$: () => any) => (
-              <div data-slot="navbar-mega-content" role="region" data-dir={state().dir} aria-label={p$().label}>
-                <For each={p$().items} keyed={(x: any) => x.id}>
-                  {(x$: () => any) => (
-                    <button type="button" data-slot="navbar-mega-item" onClick={() => controller.navigate(x$().id)} style={{ '--hue': x$().hue, '--j': x$().j }}>
-                      <i aria-hidden="true"></i>
-                      <span><b>{x$().title}</b><small>{x$().text}</small></span>
-                    </button>
-                  )}
-                </For>
-              </div>
-            )}
-          </For>
-        </div>
-      </nav>
+        <NavigationMenuViewport data-part="navbar-mega-panel" sideOffset={12}></NavigationMenuViewport>
+      </NavigationMenu>
       <Show when={state().mobile}>
         <div data-slot="navbar-mega-sheet">
           <For each={state().menus} keyed={(m: any) => m.id}>

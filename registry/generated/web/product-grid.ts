@@ -79,8 +79,8 @@ export class ProductGridElement extends HTMLElement {
       n9.append(n10)
       const update = (next: any) => {
         s = next
-        attr(n9, 'value', s.id)
         n10.data = text(s.label)
+        if ('value' in n9) { const n9$value = s.id; queueMicrotask(() => { if ((n9 as any).value !== n9$value) (n9 as any).value = n9$value }) } else attr(n9, 'value', s.id)
       }
       update(s)
       return { node: n9, update }
@@ -102,8 +102,8 @@ export class ProductGridElement extends HTMLElement {
       n14.append(n15)
       const update = (next: any) => {
         c = next
-        attr(n14, 'value', c.id)
         n15.data = text(c.label)
+        if ('value' in n14) { const n14$value = c.id; queueMicrotask(() => { if ((n14 as any).value !== n14$value) (n14 as any).value = n14$value }) } else attr(n14, 'value', c.id)
       }
       update(c)
       return { node: n14, update }
@@ -217,10 +217,10 @@ export class ProductGridElement extends HTMLElement {
       attr(n0, 'data-visible', state.visible ? '' : undefined)
       n4.data = text(state.heading)
       n6.data = text(state.subheading)
-      attr(n7, 'value', state.sortPick)
       n8list(state.sorts)
-      attr(n12, 'value', state.catPick)
+      if ('value' in n7) { const n7$value = state.sortPick; queueMicrotask(() => { if ((n7 as any).value !== n7$value) (n7 as any).value = n7$value }) } else attr(n7, 'value', state.sortPick)
       n13list(state.cats)
+      if ('value' in n12) { const n12$value = state.catPick; queueMicrotask(() => { if ((n12 as any).value !== n12$value) (n12 as any).value = n12$value }) } else attr(n12, 'value', state.catPick)
       n17.data = text(state.count)
       n19list(state.items)
     }

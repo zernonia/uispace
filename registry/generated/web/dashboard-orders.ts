@@ -76,9 +76,9 @@ export class DashboardOrdersElement extends HTMLElement {
       n9w.append(n11)
       const update = (next: any) => {
         t = next
-        attr(n9, 'value', t.id)
         n10.data = text(t.label)
         n12.data = text(t.n)
+        if ('value' in n9) { const n9$value = t.id; queueMicrotask(() => { if ((n9 as any).value !== n9$value) (n9 as any).value = n9$value }) } else attr(n9, 'value', t.id)
       }
       update(t)
       return { node: n9, update }
@@ -274,8 +274,8 @@ export class DashboardOrdersElement extends HTMLElement {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
       n4.data = text(state.heading)
-      attr(n5, 'value', state.statusPick)
       n8list(state.tabs)
+      if ('value' in n5) { const n5$value = state.statusPick; queueMicrotask(() => { if ((n5 as any).value !== n5$value) (n5 as any).value = n5$value }) } else attr(n5, 'value', state.statusPick)
       attr(n21, 'aria-sort', state.sortDate)
       attr(n24, 'aria-sort', state.sortTotal)
       n27list(state.rows)

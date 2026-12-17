@@ -115,8 +115,8 @@ export class FeedbackFormElement extends HTMLElement {
         const update = (next: any) => {
           m = next
           attr(n23, 'aria-label', m.label)
-          attr(n23, 'value', m.id)
           n24.data = text(m.e)
+          if ('value' in n23) { const n23$value = m.id; queueMicrotask(() => { if ((n23 as any).value !== n23$value) (n23 as any).value = n23$value }) } else attr(n23, 'value', m.id)
         }
         update(m)
         return { node: n23, update }
@@ -145,8 +145,8 @@ export class FeedbackFormElement extends HTMLElement {
       n16.append(n29)
       return { nodes: [n16], update: () => {
         n20.data = text(state.moodText)
-        attr(n21, 'value', state.moodPick)
         n22list(state.moods)
+        if ('value' in n21) { const n21$value = state.moodPick; queueMicrotask(() => { if ((n21 as any).value !== n21$value) (n21 as any).value = n21$value }) } else attr(n21, 'value', state.moodPick)
         if (n27.items !== (state.topics)) n27.items = state.topics
         if (n27.value !== (state.picked)) n27.value = state.picked
         if (n27.multiple !== (true)) n27.multiple = true

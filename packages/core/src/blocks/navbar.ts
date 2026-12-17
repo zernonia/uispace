@@ -16,9 +16,9 @@ export function createNavbar(options: Options) {
   const s = store({ brand: options.brand ?? '', links: links(options.value), cta: options.cta ?? 'Sign up', open: false, value: options.value ?? '' })
   const pill = () => root?.querySelector<HTMLElement>('[data-slot="navbar-hover"]')
   const onOver = (e: PointerEvent) => {
-    const link = (e.target as Element).closest<HTMLElement>('[data-slot="navbar-link"]')
+    const link = (e.target as Element).closest<HTMLElement>('[data-part="navbar-link"]')
     const p = pill()
-    if (!link || !p || !root?.querySelector('[data-slot="navbar-links"]')?.contains(link)) return
+    if (!link || !p || !root?.querySelector('[data-part="navbar-links"]')?.contains(link)) return
     const to = { translateX: link.offsetLeft, width: link.offsetWidth, opacity: 1 }
     if (!shown || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       Object.assign(p.style, { transform: `translateX(${to.translateX}px)`, width: `${to.width}px`, opacity: '1' })
@@ -26,19 +26,34 @@ export function createNavbar(options: Options) {
     } else animate(p, { ...to, ...SPRING })
   }
   const onOut = (e: PointerEvent) => {
-    const list = root?.querySelector('[data-slot="navbar-links"]')
+    const list = root?.querySelector('[data-part="navbar-links"]')
     if (list && !list.contains(e.relatedTarget as Node)) {
       shown = false
       const p = pill()
       if (p) p.style.opacity = '0'
     }
   }
-  return {
+  // The links are real links (the menu's NavigationMenuLink); a press follows one in place.
+  const onClick = (e: MouseEvent) => {
+    const link = (e.target as Element).closest<HTMLElement>('[data-part="navbar-link"]')
+    if (!link?.dataset.id || e.metaKey || e.ctrlKey || e.shiftKey) return
+    e.preventDefault()
+    api.go(link.dataset.id)
+  }
+  // The narrow-screen menu is a disclosure: Escape shuts it and gives focus back to its button.
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key !== 'Escape' || !s.getState().open) return
+    s.set({ open: false })
+    root?.querySelector<HTMLElement>('[data-slot="navbar-burger"]')?.focus()
+  }
+  const api = {
     ...s,
     mount(el?: HTMLElement) {
       root = el
       el?.addEventListener('pointerover', onOver)
       el?.addEventListener('pointerout', onOut)
+      el?.addEventListener('click', onClick)
+      el?.addEventListener('keydown', onKey)
     },
     setOptions(next: Partial<Options>) {
       opts = { ...opts, ...next }
@@ -62,6 +77,9 @@ export function createNavbar(options: Options) {
     destroy() {
       root?.removeEventListener('pointerover', onOver)
       root?.removeEventListener('pointerout', onOut)
+      root?.removeEventListener('click', onClick)
+      root?.removeEventListener('keydown', onKey)
     },
   }
+  return api
 }

@@ -1,6 +1,9 @@
 // Bottom sheet: snap points, rubber-band past both ends, flick to the projected snap,
 // backdrop and the page behind react to how open it is, and the list inside only scrolls
 // once the sheet is fully open (dragging down at the list's top pulls the sheet instead).
+// The keyboard gets what a drawer has: the handle is a button (press for the next snap, arrows
+// and Home/End to move between them), Escape closes it, opening moves focus in and hiding gives
+// it back, and a hidden sheet is inert.
 import { set } from 'animejs'
 import { bindDrag, dragThreshold } from '@ui-sdk/core'
 import { createVelocityTracker, projectDistance, rubberBand } from '@ui-sdk/core/gesture'
@@ -19,6 +22,12 @@ export function bindSheet(
   let y = offset(index)
   let run: SpringRun | undefined
   let stopDrag: (() => void) | undefined
+  const handle = sheet.querySelector<HTMLElement>('[data-slot="sheet-handle"]')
+  const hidden = (i: number) => opts.snaps[i] === 0
+  // The lowest snap that shows the sheet.
+  const low = Math.max(0, opts.snaps.findIndex((v) => v > 0))
+  let opener: HTMLElement | null = null
+  let dragged = false
 
   const paint = (value: number) => {
     y = value
@@ -43,8 +52,22 @@ export function bindSheet(
     return best
   }
 
-  const settle = (i: number, velocity: number) => {
+  const settle = (i: number, velocity: number, focus = false) => {
+    const was = index
     index = i
+    if (!hidden(i)) sheet.inert = false
+    if (hidden(was) && !hidden(i) && focus) {
+      // Opened from outside (a button, the snap prop): focus goes in, and comes back on hiding.
+      const at = document.activeElement as HTMLElement | null
+      opener = at && !sheet.contains(at) ? at : null
+      sheet.focus({ preventScroll: true })
+    }
+    if (hidden(i) && !hidden(was) && sheet.contains(document.activeElement)) {
+      if (opener?.isConnected) opener.focus({ preventScroll: true })
+      else (document.activeElement as HTMLElement | null)?.blur()
+      opener = null
+    }
+    sheet.inert = hidden(i)
     sheet.dataset.snap = String(i)
     sheet.toggleAttribute('data-full', i === last)
     opts.onSnap?.(i)
@@ -53,7 +76,10 @@ export function bindSheet(
   }
 
   const onDown = (e: PointerEvent) => {
-    if (!(e.target instanceof Element) || e.target.closest('button')) return
+    if (!(e.target instanceof Element)) return
+    const button = e.target.closest('button')
+    if (button && button !== handle) return
+    dragged = false
     const scroller = e.target.closest<HTMLElement>('[data-sheet-scroll]')
     run?.stop()
     const startY = y
@@ -66,6 +92,7 @@ export function bindSheet(
           const down = move.clientY > e.clientY
           if (!(down && scroller.scrollTop <= 0)) return false
         }
+        dragged = true
       },
       onMove: (s) => {
         tracker.add(s.event.timeStamp, s.y)
@@ -76,21 +103,48 @@ export function bindSheet(
         paint(raw < min ? min - rubberBand(min - raw, h) : raw > max ? max + rubberBand(raw - max, h) : raw)
       },
       onEnd: (end) => {
+        // The click a drag ends with isn't a press of the handle.
+        setTimeout(() => { dragged = false })
         const v = tracker.velocity(end.timeStamp)
         settle(nearest(y + projectDistance(v, 0.997)), v)
       },
     })
   }
+  // The handle: a press steps to the next snap (from the top, back to the lowest open one).
+  const onHandle = () => {
+    if (dragged) { dragged = false; return }
+    settle(index < last ? index + 1 : low, 0)
+  }
+  const onKey = (e: KeyboardEvent) => {
+    let to: number | undefined
+    if (e.key === 'Escape' && !hidden(index)) to = hidden(0) ? 0 : low
+    else if (e.target === handle) {
+      if (e.key === 'ArrowUp') to = Math.min(index + 1, last)
+      else if (e.key === 'ArrowDown') to = Math.max(index - 1, 0)
+      else if (e.key === 'Home') to = low
+      else if (e.key === 'End') to = last
+    }
+    if (to === undefined) return
+    e.preventDefault()
+    e.stopPropagation()
+    if (to !== index) settle(to, 0)
+  }
   sheet.addEventListener('pointerdown', onDown)
+  sheet.addEventListener('keydown', onKey)
+  handle?.addEventListener('click', onHandle)
   const onClickBackdrop = () => settle(0, 0)
   opts.backdrop?.addEventListener('click', onClickBackdrop)
   paint(y)
   sheet.dataset.snap = String(index)
+  sheet.inert = hidden(index)
+  if (!sheet.hasAttribute('tabindex')) sheet.tabIndex = -1
 
   return {
-    snapTo: (i) => settle(clamp(i, 0, last), 0),
+    snapTo: (i) => settle(clamp(i, 0, last), 0, true),
     destroy() {
       sheet.removeEventListener('pointerdown', onDown)
+      sheet.removeEventListener('keydown', onKey)
+      handle?.removeEventListener('click', onHandle)
       opts.backdrop?.removeEventListener('click', onClickBackdrop)
       stopDrag?.()
       run?.stop()

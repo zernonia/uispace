@@ -73,8 +73,8 @@ export class ResourceLibraryElement extends HTMLElement {
       n9w.append(n10)
       const update = (next: any) => {
         t = next
-        attr(n9, 'value', t.id)
         n10.data = text(t.label)
+        if ('value' in n9) { const n9$value = t.id; queueMicrotask(() => { if ((n9 as any).value !== n9$value) (n9 as any).value = n9$value }) } else attr(n9, 'value', t.id)
       }
       update(t)
       return { node: n9, update }
@@ -152,11 +152,11 @@ export class ResourceLibraryElement extends HTMLElement {
       attr(n0, 'data-visible', state.visible ? '' : undefined)
       n3.data = text(state.heading)
       n5.data = text(state.subheading)
-      attr(n6, 'value', state.tabPick)
       n7.style.setProperty('--n', text(state.count))
       n8list(state.tabs)
-      attr(n12, 'value', state.tabPick)
       n14list(state.cards)
+      if ('value' in n12) { const n12$value = state.tabPick; queueMicrotask(() => { if ((n12 as any).value !== n12$value) (n12 as any).value = n12$value }) } else attr(n12, 'value', state.tabPick)
+      if ('value' in n6) { const n6$value = state.tabPick; queueMicrotask(() => { if ((n6 as any).value !== n6$value) (n6 as any).value = n6$value }) } else attr(n6, 'value', state.tabPick)
     }
     update()
     this.replaceChildren(n0)

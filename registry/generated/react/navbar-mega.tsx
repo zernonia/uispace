@@ -4,6 +4,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createNavbarMega, type MegaMenu } from '@uispace/core/blocks/navbar-mega'
 
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger, NavigationMenuViewport } from '@ui-sdk/react/navigation-menu'
+
 export interface NavbarMegaProps {
   brand: string
   menus: MegaMenu[]
@@ -33,38 +35,35 @@ export function NavbarMega(props: NavbarMegaProps) {
 
   return (
     <section data-slot="navbar-mega" data-block="" ref={root} data-open={state.open ? '' : undefined} data-mobile={state.mobile ? '' : undefined}>
-      <nav data-slot="navbar-mega-bar" aria-label="Main" onPointerLeave={() => controller.leave()}>
+      <NavigationMenu data-part="navbar-mega-bar" aria-label="Main" value={state.openId} onValueChange={($value: any) => controller.setOpen($value)}>
         <button type="button" data-slot="navbar-mega-brand" onClick={() => controller.navigate('home')}><i aria-hidden="true">{state.mark}</i>{state.brand}</button>
-        <ul data-slot="navbar-mega-menus">
+        <NavigationMenuList data-part="navbar-mega-menus">
           {state.menus.map((m) => (
-            <li key={m.id}>
-              <button type="button" data-slot="navbar-mega-trigger" aria-expanded={m.on ? 'true' : 'false'} onPointerEnter={() => controller.show(m.id)} onClick={() => controller.toggle(m.id)}>{m.label}<i aria-hidden="true"></i></button>
-            </li>
+            <NavigationMenuItem key={m.id} value={m.id}>
+              <NavigationMenuTrigger data-part="navbar-mega-trigger">{m.label}</NavigationMenuTrigger>
+              <NavigationMenuContent data-part="navbar-mega-content">
+                {m.items.map((x) => (
+                  <NavigationMenuLink key={x.id} data-part="navbar-mega-item" href={'#' + x.id} data-id={x.id} style={{ '--hue': x.hue, '--j': x.j } as CSSProperties}>
+                    <i aria-hidden="true"></i>
+                    <span><b>{x.title}</b><small>{x.text}</small></span>
+                  </NavigationMenuLink>
+                ))}
+              </NavigationMenuContent>
+            </NavigationMenuItem>
           ))}
           {state.links.map((l) => (
-            <li key={l.id}>
-              <button type="button" data-slot="navbar-mega-trigger" onPointerEnter={() => controller.leave()} onClick={() => controller.navigate(l.t)}>{l.t}</button>
-            </li>
+            <NavigationMenuItem key={l.id} value={'link-' + l.id}>
+              <NavigationMenuLink data-part="navbar-mega-link" href={'#' + l.id} data-id={l.t}>{l.t}</NavigationMenuLink>
+            </NavigationMenuItem>
           ))}
-        </ul>
+        </NavigationMenuList>
         <div data-slot="navbar-mega-end">
           <button type="button" data-slot="button" data-variant="ghost" data-size="sm" onClick={() => controller.navigate('sign-in')}>Sign in</button>
           <button type="button" data-slot="button" data-variant="solid" data-size="sm" onClick={() => controller.navigate('start')}>{state.cta}</button>
           <button type="button" data-slot="navbar-mega-burger" aria-label="Menu" aria-expanded={state.mobile ? 'true' : 'false'} onClick={() => controller.menu()}><i></i><i></i></button>
         </div>
-        <div data-slot="navbar-mega-panel" role="presentation" onPointerEnter={() => controller.stay()}>
-          {state.panel.map((p) => (
-            <div key={p.id} data-slot="navbar-mega-content" role="region" data-dir={state.dir} aria-label={p.label}>
-              {p.items.map((x) => (
-                <button key={x.id} type="button" data-slot="navbar-mega-item" onClick={() => controller.navigate(x.id)} style={{ '--hue': x.hue, '--j': x.j } as CSSProperties}>
-                  <i aria-hidden="true"></i>
-                  <span><b>{x.title}</b><small>{x.text}</small></span>
-                </button>
-              ))}
-            </div>
-          ))}
-        </div>
-      </nav>
+        <NavigationMenuViewport data-part="navbar-mega-panel" sideOffset={12}></NavigationMenuViewport>
+      </NavigationMenu>
       {state.mobile ? (
         <div data-slot="navbar-mega-sheet">
           {state.menus.map((m) => (

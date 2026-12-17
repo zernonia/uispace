@@ -62,8 +62,8 @@ export class PillTabsElement extends HTMLElement {
       const update = (next: any) => {
         item = next
         attr(n6w, 'data-id', item.id)
-        attr(n6, 'value', item.id)
         n7.data = text(item.label)
+        if ('value' in n6) { const n6$value = item.id; queueMicrotask(() => { if ((n6 as any).value !== n6$value) (n6 as any).value = n6$value }) } else attr(n6, 'value', item.id)
       }
       update(item)
       return { node: n6, update }
@@ -73,8 +73,8 @@ export class PillTabsElement extends HTMLElement {
     n0.append(n3)
     const update = () => {
       state = controller.getState()
-      attr(n3, 'value', state.value)
       n5list(state.items)
+      if ('value' in n3) { const n3$value = state.value; queueMicrotask(() => { if ((n3 as any).value !== n3$value) (n3 as any).value = n3$value }) } else attr(n3, 'value', state.value)
     }
     update()
     this.replaceChildren(n0)

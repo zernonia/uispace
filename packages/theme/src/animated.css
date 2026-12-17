@@ -116,13 +116,33 @@
     pointer-events: auto;
   }
 
+  /* A button: the bar is small, the place to grab or press around it is not. */
   [data-slot="sheet-handle"] {
+    position: relative;
     flex: none;
     width: 2.25rem;
     height: 5px;
     margin: calc(var(--ui-spacing) * 2) auto calc(var(--ui-spacing) * 3);
+    padding: 0;
+    border: 0;
     border-radius: 3px;
     background: color-mix(in oklab, var(--ui-muted-foreground) 45%, transparent);
+    cursor: grab;
+    transition: background-color 150ms ease, scale var(--us-spring-snappy-duration) var(--us-spring-snappy);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -10px -18px;
+    }
+
+    &:hover { background: color-mix(in oklab, var(--ui-muted-foreground) 70%, transparent); }
+    &:active { cursor: grabbing; scale: 1.15 1; }
+  }
+
+  [data-slot="sheet-panel"]:focus-visible {
+    outline: 2px solid var(--us-focus);
+    outline-offset: -2px;
   }
 
   /* Scrolls only at full height; until then dragging it moves the sheet. */

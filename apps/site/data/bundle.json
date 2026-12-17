@@ -45,8 +45,8 @@
       "label": "Everything in the root",
       "pkg": "@uispace/core",
       "code": "import * as all from '@uispace/core'",
-      "bytes": 202734,
-      "gzip": 70306,
+      "bytes": 203675,
+      "gzip": 70635,
       "whole": true
     },
     {
@@ -115,18 +115,18 @@
     }
   ],
   "theme": {
-    "bytes": 675946,
-    "gzip": 111631,
+    "bytes": 676706,
+    "gzip": 111884,
     "files": [
       {
         "file": "blocks-4.css",
-        "bytes": 99570,
-        "gzip": 17732
+        "bytes": 99382,
+        "gzip": 17779
       },
       {
         "file": "ui-4.css",
-        "bytes": 82504,
-        "gzip": 15423
+        "bytes": 82895,
+        "gzip": 15529
       },
       {
         "file": "ui.css",
@@ -150,13 +150,13 @@
       },
       {
         "file": "animated.css",
-        "bytes": 29756,
-        "gzip": 6207
+        "bytes": 30175,
+        "gzip": 6270
       },
       {
         "file": "blocks.css",
-        "bytes": 27362,
-        "gzip": 6113
+        "bytes": 27500,
+        "gzip": 6154
       },
       {
         "file": "charts-2.css",
@@ -236,7 +236,7 @@
       {
         "file": "focus.css",
         "bytes": 3267,
-        "gzip": 928
+        "gzip": 931
       },
       {
         "file": "helpers.css",
@@ -250,12 +250,12 @@
       "name": "@uispace/core",
       "version": "0.2.0",
       "description": "Framework-free motion and gesture core for uispace.",
-      "packed": 506275,
-      "unpacked": 2380625,
+      "packed": 507516,
+      "unpacked": 2384949,
       "files": 640,
       "parts": {
-        "code": 1249229,
-        "docs": 1073613,
+        "code": 1252861,
+        "docs": 1074305,
         "skill": 13205,
         "other": 44578
       },
@@ -276,11 +276,11 @@
       "name": "@uispace/theme",
       "version": "0.2.0",
       "description": "uispace's soft, tactile theme for UI SDK components in every framework, with spring motion built in.",
-      "packed": 138343,
-      "unpacked": 844086,
+      "packed": 138967,
+      "unpacked": 845429,
       "files": 29,
       "parts": {
-        "code": 841312,
+        "code": 842655,
         "docs": 0,
         "skill": 0,
         "other": 2774

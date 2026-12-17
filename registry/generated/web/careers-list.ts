@@ -76,9 +76,9 @@ export class CareersListElement extends HTMLElement {
       n9.append(n11)
       const update = (next: any) => {
         t = next
-        attr(n9, 'value', t.id)
         n10.data = text(t.label)
         n12.data = text(t.n)
+        if ('value' in n9) { const n9$value = t.id; queueMicrotask(() => { if ((n9 as any).value !== n9$value) (n9 as any).value = n9$value }) } else attr(n9, 'value', t.id)
       }
       update(t)
       return { node: n9, update }
@@ -175,8 +175,8 @@ export class CareersListElement extends HTMLElement {
       attr(n0, 'data-visible', state.visible ? '' : undefined)
       n3.data = text(state.heading)
       n5.data = text(state.subheading)
-      attr(n7, 'value', state.teamPick)
       n8list(state.teams)
+      if ('value' in n7) { const n7$value = state.teamPick; queueMicrotask(() => { if ((n7 as any).value !== n7$value) (n7 as any).value = n7$value }) } else attr(n7, 'value', state.teamPick)
       n17.data = text(state.count)
       n19list(state.jobs)
       n35show(Boolean(state.empty))

@@ -1699,46 +1699,74 @@
     line-height: 1.75;
   }
 
-  [data-slot="json-viewer-row"] {
-    display: flex;
-    align-items: center;
-    padding-left: calc(var(--depth) * 18px);
-    white-space: nowrap;
-    animation: us-fade 260ms ease both;
-    animation-delay: calc(min(var(--i), 20) * 12ms);
+  /* The rows are a UI SDK tree (flat): the label is the row, indented by depth. */
+  [data-part="json-viewer-tree"] {
+    gap: 0;
+    max-width: none;
+    font-size: inherit;
   }
 
-  :is([data-slot="json-viewer-toggle"], [data-slot="json-viewer-spacer"]) {
+  [data-part="json-viewer-row"] {
+    animation: us-fade 260ms ease both;
+    animation-delay: calc(min(var(--i), 20) * 12ms);
+
+    /* The label shows focus; the row also holds the brackets it closes. */
+    &:focus-visible { outline: none; animation: none; }
+  }
+
+  [data-part="json-viewer-close"] {
+    display: flex;
+    padding-left: calc(var(--depth) * 18px + 20px);
+    white-space: nowrap;
+  }
+
+  [data-part="json-viewer-label"] {
+    gap: 0;
+    height: auto;
+    padding: 0 6px 0 calc(var(--depth) * 18px);
+    border-radius: 6px;
+    font-weight: inherit;
+
+    &[data-branch] {
+      cursor: pointer;
+    }
+
+    &:not([data-branch]) {
+      padding-left: calc(var(--depth) * 18px);
+      cursor: text;
+      user-select: text;
+    }
+  }
+
+  :is([data-part="json-viewer-toggle"], [data-part="json-viewer-spacer"]) {
     flex: none;
     width: 20px;
     height: 20px;
     margin-block: -2px;
   }
 
-  [data-slot="json-viewer-toggle"] {
-    padding: 0;
-    border: 0;
+  [data-part="json-viewer-toggle"] {
     border-radius: 4px;
     background: var(--ui-muted-foreground);
     mask: no-repeat center / 12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E");
-    cursor: pointer;
+    rotate: none;
     transition: rotate 260ms var(--us-spring-snappy), background-color 150ms ease;
 
-    &[data-open] {
+    &[data-expanded] {
       rotate: 90deg;
     }
 
-    &:hover {
+    [data-part="json-viewer-label"]:hover > & {
       background: var(--ui-foreground);
     }
   }
 
-  [data-slot="json-viewer-key"] {
+  [data-part="json-viewer-key"] {
     margin-right: 0.5em;
     color: light-dark(oklch(0.5 0.17 300), oklch(0.76 0.13 300));
   }
 
-  [data-slot="json-viewer-value"] {
+  [data-part="json-viewer-value"] {
     &[data-type="string"] { color: var(--us-ink-ok); }
     &[data-type="number"] { color: oklch(0.62 0.15 240); }
     &[data-type="boolean"] { color: var(--us-ink-warn); }
@@ -1749,7 +1777,7 @@
     }
   }
 
-  [data-slot="json-viewer-comma"] {
+  [data-part="json-viewer-comma"] {
     color: var(--ui-muted-foreground);
   }
 
@@ -3697,7 +3725,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :is([data-slot="order-summary-line"], [data-part="notification-bell-panel"], [data-part="notification-bell-panel"] li, [data-slot="commit-list-commit"], [data-slot="browser-tabs-tab"], [data-slot="color-palette-swatch"], [data-slot="json-viewer-row"], [data-slot="diff-viewer-row"], [data-slot="log-viewer-line"], [data-slot="invite-form-chip"], [data-slot="member-list-member"], [data-slot="notification-list-item"], [data-slot="comment-thread-item"], [data-slot="comment-thread-replies"], [data-slot="file-upload-file"], [data-slot="shortcut-list-item"], [data-slot="agenda-event"], [data-slot="weather-card-hours"] li, [data-slot="reaction-bar-pill"], [data-part="reaction-bar-picker"], [data-part="reaction-bar-picker"] button) {
+    :is([data-slot="order-summary-line"], [data-part="notification-bell-panel"], [data-part="notification-bell-panel"] li, [data-slot="commit-list-commit"], [data-slot="browser-tabs-tab"], [data-slot="color-palette-swatch"], [data-part="json-viewer-row"], [data-slot="diff-viewer-row"], [data-slot="log-viewer-line"], [data-slot="invite-form-chip"], [data-slot="member-list-member"], [data-slot="notification-list-item"], [data-slot="comment-thread-item"], [data-slot="comment-thread-replies"], [data-slot="file-upload-file"], [data-slot="shortcut-list-item"], [data-slot="agenda-event"], [data-slot="weather-card-hours"] li, [data-slot="reaction-bar-pill"], [data-part="reaction-bar-picker"], [data-part="reaction-bar-picker"] button) {
       animation: none;
     }
 

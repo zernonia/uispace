@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each, when } from '../spec.mjs'
+import { defineComponent, el, text, each, when, prim } from '../spec.mjs'
 
 export default defineComponent({
   name: 'NavbarMega',
@@ -25,26 +25,30 @@ export default defineComponent({
   },
   mount: 'root',
   template: el('section', { 'data-slot': 'navbar-mega', 'data-block': '', ref: 'root', ':data-open': "state.open ? '' : undefined", ':data-mobile': "state.mobile ? '' : undefined" }, [
-    el('nav', { 'data-slot': 'navbar-mega-bar', 'aria-label': 'Main', '@pointerleave': 'controller.leave()' }, [
+    // A UI SDK NavigationMenu (the disclosure navigation pattern): hover or press opens a menu,
+    // Tab and the arrows walk triggers and links, Escape closes and returns focus, and one
+    // viewport holds whichever panel is open, resizing and sliding as the menus change.
+    prim('NavigationMenu', { 'data-part': 'navbar-mega-bar', 'aria-label': 'Main', ':value': 'state.openId', '@valueChange': 'controller.setOpen($value)' }, [
       el('button', { type: 'button', 'data-slot': 'navbar-mega-brand', "@click": "controller.navigate('home')" }, [el('i', { 'aria-hidden': 'true' }, [text('state.mark')]), text('state.brand')]),
-      el('ul', { 'data-slot': 'navbar-mega-menus' }, [
-        each('m', 'state.menus', 'm.id', el('li', {}, [
-          el('button', { type: 'button', 'data-slot': 'navbar-mega-trigger', ':aria-expanded': "m.on ? 'true' : 'false'", '@pointerenter': 'controller.show(m.id)', '@click': 'controller.toggle(m.id)' }, [text('m.label'), el('i', { 'aria-hidden': 'true' })]),
+      prim('NavigationMenuList', { 'data-part': 'navbar-mega-menus' }, [
+        each('m', 'state.menus', 'm.id', prim('NavigationMenuItem', { ':value': 'm.id' }, [
+          prim('NavigationMenuTrigger', { 'data-part': 'navbar-mega-trigger' }, [text('m.label')]),
+          prim('NavigationMenuContent', { 'data-part': 'navbar-mega-content' }, [
+            each('x', 'm.items', 'x.id', prim('NavigationMenuLink', { 'data-part': 'navbar-mega-item', ':href': "'#' + x.id", ':data-id': 'x.id', '--hue': 'x.hue', '--j': 'x.j' }, [
+              el('i', { 'aria-hidden': 'true' }), el('span', {}, [el('b', {}, [text('x.title')]), el('small', {}, [text('x.text')])]),
+            ])),
+          ]),
         ])),
-        each('l', 'state.links', 'l.id', el('li', {}, [el('button', { type: 'button', 'data-slot': 'navbar-mega-trigger', '@pointerenter': 'controller.leave()', '@click': 'controller.navigate(l.t)' }, [text('l.t')])])),
+        each('l', 'state.links', 'l.id', prim('NavigationMenuItem', { ':value': "'link-' + l.id" }, [
+          prim('NavigationMenuLink', { 'data-part': 'navbar-mega-link', ':href': "'#' + l.id", ':data-id': 'l.t' }, [text('l.t')]),
+        ])),
       ]),
       el('div', { 'data-slot': 'navbar-mega-end' }, [
         el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'ghost', 'data-size': 'sm', "@click": "controller.navigate('sign-in')" }, ['Sign in']),
         el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'solid', 'data-size': 'sm', "@click": "controller.navigate('start')" }, [text('state.cta')]),
         el('button', { type: 'button', 'data-slot': 'navbar-mega-burger', 'aria-label': 'Menu', ':aria-expanded': "state.mobile ? 'true' : 'false'", '@click': 'controller.menu()' }, [el('i'), el('i')]),
       ]),
-      el('div', { 'data-slot': 'navbar-mega-panel', role: 'presentation', '@pointerenter': 'controller.stay()' }, [
-        each('p', 'state.panel', 'p.id', el('div', { 'data-slot': 'navbar-mega-content', ':data-dir': 'state.dir', role: 'region', ':aria-label': 'p.label' }, [
-          each('x', 'p.items', 'x.id', el('button', { type: 'button', 'data-slot': 'navbar-mega-item', '--hue': 'x.hue', '--j': 'x.j', '@click': 'controller.navigate(x.id)' }, [
-            el('i', { 'aria-hidden': 'true' }), el('span', {}, [el('b', {}, [text('x.title')]), el('small', {}, [text('x.text')])]),
-          ])),
-        ])),
-      ]),
+      prim('NavigationMenuViewport', { 'data-part': 'navbar-mega-panel', ':sideOffset': '12' }),
     ]),
     when('state.mobile', el('div', { 'data-slot': 'navbar-mega-sheet' }, [
       each('m', 'state.menus', 'm.id', el('div', {}, [

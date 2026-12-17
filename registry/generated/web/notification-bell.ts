@@ -96,11 +96,11 @@ export class NotificationBellElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-open', state.open ? '' : undefined)
-      attr(n1, 'open', state.open)
       attr(n2w, 'aria-label', state.label)
       attr(n2w, 'data-ringing', state.ringing ? '' : undefined)
       n4show(Boolean(state.any))
       n11list(state.items)
+      if ('open' in n1) { const n1$open = state.open; queueMicrotask(() => { if ((n1 as any).open !== n1$open) (n1 as any).open = n1$open }) } else attr(n1, 'open', state.open)
     }
     update()
     this.replaceChildren(n0)

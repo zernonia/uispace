@@ -172,11 +172,11 @@ export class SettingsBillingElement extends HTMLElement {
         n27.append(n36)
         const update = (next: any) => {
           x = next
-          attr(n27, 'value', x.id)
           n29.data = text(x.name)
           n31.data = text(x.money)
           n35.data = text(x.text)
           n36show(Boolean(x.current))
+          if ('value' in n27) { const n27$value = x.id; queueMicrotask(() => { if ((n27 as any).value !== n27$value) (n27 as any).value = n27$value }) } else attr(n27, 'value', x.id)
         }
         update(x)
         return { node: n27, update }
@@ -194,8 +194,8 @@ export class SettingsBillingElement extends HTMLElement {
       return { nodes: [n23], update: () => {
         n24.style.setProperty('--at', text(state.at))
         n24.style.setProperty('--n', text(state.count))
-        attr(n24, 'value', state.planPick)
         n26list(state.plans)
+        if ('value' in n24) { const n24$value = state.planPick; queueMicrotask(() => { if ((n24 as any).value !== n24$value) (n24 as any).value = n24$value }) } else attr(n24, 'value', state.planPick)
         n39.toggleAttribute('disabled', Boolean(state.same))
       } }
     }, undefined)

@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each } from '../spec.mjs'
+import { defineComponent, el, text, each, prim } from '../spec.mjs'
 
 export default defineComponent({
   name: 'Navbar',
@@ -26,11 +26,13 @@ export default defineComponent({
   template: el('header', { 'data-slot': 'navbar', 'data-block': '', ref: 'root', ':data-open': "state.open ? '' : undefined" }, [
     el('div', { 'data-slot': 'navbar-bar' }, [
       el('span', { 'data-slot': 'navbar-brand' }, [el('i', { 'aria-hidden': 'true' }), text('state.brand')]),
-      el('nav', { 'data-slot': 'navbar-nav', 'aria-label': 'Main' }, [
-        el('ul', { 'data-slot': 'navbar-links' }, [
+      // A UI SDK NavigationMenu: the landmark, Left/Right/Home/End between the links, and
+      // aria-current on the current page's link. The pill that follows the pointer is ours.
+      prim('NavigationMenu', { 'data-part': 'navbar-nav', 'aria-label': 'Main' }, [
+        prim('NavigationMenuList', { 'data-part': 'navbar-links' }, [
           el('li', { 'data-slot': 'navbar-hover', 'aria-hidden': 'true' }),
-          each('l', 'state.links', 'l.id', el('li', {}, [
-            el('button', { type: 'button', 'data-slot': 'navbar-link', ':aria-current': "l.active ? 'page' : undefined", '@click': 'controller.go(l.id)' }, [text('l.label')]),
+          each('l', 'state.links', 'l.id', prim('NavigationMenuItem', { ':value': 'l.id' }, [
+            prim('NavigationMenuLink', { 'data-part': 'navbar-link', ':href': "'#' + l.id", ':data-id': 'l.id', ':current': 'l.active' }, [text('l.label')]),
           ])),
         ]),
       ]),

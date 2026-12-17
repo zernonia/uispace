@@ -175,7 +175,7 @@ export class PricingToggleElement extends HTMLElement {
       n3.data = text(state.title)
       n5.data = text(state.subtitle)
       attr(n6, 'data-yearly', state.yearly ? '' : undefined)
-      attr(n6, 'value', state.yearly ? 'yearly' : 'monthly')
+      if ('value' in n6) { const n6$value = state.yearly ? 'yearly' : 'monthly'; queueMicrotask(() => { if ((n6 as any).value !== n6$value) (n6 as any).value = n6$value }) } else attr(n6, 'value', state.yearly ? 'yearly' : 'monthly')
       n15list(state.cards)
     }
     update()

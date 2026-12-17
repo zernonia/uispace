@@ -135,8 +135,8 @@ export class ContactSplitElement extends HTMLElement {
         n24.append(n25)
         const update = (next: any) => {
           t = next
-          attr(n24, 'value', t.id)
           n25.data = text(t.t)
+          if ('value' in n24) { const n24$value = t.id; queueMicrotask(() => { if ((n24 as any).value !== n24$value) (n24 as any).value = n24$value }) } else attr(n24, 'value', t.id)
         }
         update(t)
         return { node: n24, update }
@@ -200,8 +200,8 @@ export class ContactSplitElement extends HTMLElement {
       n40.append(n41)
       n21.append(n40)
       return { nodes: [n21], update: () => {
-        attr(n22, 'value', state.topicPick)
         n23list(state.topics)
+        if ('value' in n22) { const n22$value = state.topicPick; queueMicrotask(() => { if ((n22 as any).value !== n22$value) (n22 as any).value = n22$value }) } else attr(n22, 'value', state.topicPick)
         n39.data = text(state.error)
         n40.toggleAttribute('disabled', Boolean(state.busy))
         n41show(Boolean(state.busy))

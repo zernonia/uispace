@@ -110,11 +110,11 @@ export class CheckoutSummaryElement extends HTMLElement {
         n16.append(n23)
         const update = (next: any) => {
           d = next
-          attr(n16, 'value', d.id)
-          attr(n16, 'disabled', state.busy)
           n20.data = text(d.label)
           n22.data = text(d.days)
           n24.data = text(d.money)
+          if ('value' in n16) { const n16$value = d.id; queueMicrotask(() => { if ((n16 as any).value !== n16$value) (n16 as any).value = n16$value }) } else attr(n16, 'value', d.id)
+          if ('disabled' in n16) { const n16$disabled = state.busy; queueMicrotask(() => { if ((n16 as any).disabled !== n16$disabled) (n16 as any).disabled = n16$disabled }) } else attr(n16, 'disabled', state.busy)
         }
         update(d)
         return { node: n16, update }
@@ -129,8 +129,8 @@ export class CheckoutSummaryElement extends HTMLElement {
       n25.append(n26)
       n4.append(n25)
       return { nodes: [n4], update: () => {
-        attr(n14, 'value', state.deliveryPick)
         n15list(state.deliveries)
+        if ('value' in n14) { const n14$value = state.deliveryPick; queueMicrotask(() => { if ((n14 as any).value !== n14$value) (n14 as any).value = n14$value }) } else attr(n14, 'value', state.deliveryPick)
         attr(n25, 'data-busy', state.busy ? '' : undefined)
         n26.data = text(state.button)
       } }

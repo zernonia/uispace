@@ -168,6 +168,17 @@ const PRIMS = {
   SegmentedControl: { mod: 'segmented-control', ng: ['div', 'uiSegmentedControl'], web: ['ui-segmented-control'] },
   SegmentedControlItem: { mod: 'segmented-control', ng: ['button', 'uiSegmentedControlItem'], web: ['ui-segmented-control-item'] },
   SegmentedControlIndicator: { mod: 'segmented-control', ng: ['span', 'uiSegmentedControlIndicator'], web: ['ui-segmented-control-indicator'] },
+  Tree: { mod: 'tree', ng: ['div', 'uiTree'], web: ['ui-tree'] },
+  TreeItem: { mod: 'tree', ng: ['div', 'uiTreeItem'], web: ['ui-tree-item'] },
+  TreeItemLabel: { mod: 'tree', ng: ['span', 'uiTreeItemLabel'], web: ['ui-tree-item-label'] },
+  TreeItemIndicator: { mod: 'tree', ng: ['span', 'uiTreeItemIndicator'], web: ['ui-tree-item-indicator'] },
+  NavigationMenu: { mod: 'navigation-menu', ng: ['nav', 'uiNavigationMenu'], web: ['ui-navigation-menu'] },
+  NavigationMenuList: { mod: 'navigation-menu', ng: ['ul', 'uiNavigationMenuList'], web: ['ui-navigation-menu-list'] },
+  NavigationMenuItem: { mod: 'navigation-menu', ng: ['li', 'uiNavigationMenuItem'], web: ['ui-navigation-menu-item'] },
+  NavigationMenuTrigger: { mod: 'navigation-menu', ng: ['button', 'uiNavigationMenuTrigger'], web: ['ui-navigation-menu-trigger', 'button'] },
+  NavigationMenuContent: { mod: 'navigation-menu', ng: ['div', '*uiNavigationMenuContent'], web: ['ui-navigation-menu-content'] },
+  NavigationMenuLink: { mod: 'navigation-menu', ng: ['a', 'uiNavigationMenuLink'], web: ['ui-navigation-menu-link', 'a'] },
+  NavigationMenuViewport: { mod: 'navigation-menu', ng: ['div', '*uiNavigationMenuViewport'], web: ['ui-navigation-menu-viewport'] },
 }
 const primOf = (n) => PRIMS[n.name] ?? (() => { throw new Error(`prim('${n.name}'): not in PRIMS (scripts/generate.mjs)`) })()
 /** The primitives a template uses, by module: { popover: ['Popover', 'PopoverTrigger'] }. */
@@ -725,9 +736,14 @@ ${indent(bu.join('\n'), 4)}
         for (const [k, e] of p.binds) u.push(`attr(${host}, '${k}', ${e})`)
         for (const [k, e] of p.vars) u.push(`${host}.style.setProperty('${k}', text(${e}))`)
         for (const [k, val] of p.props) lines.push(`${v}.setAttribute('${kebab(k)}', ${JSON.stringify(val)})`)
-        for (const [k, e] of p.bound) u.push(`attr(${v}, '${kebab(k)}', ${e})`)
         for (const [k, e] of p.events) lines.push(`${v}.addEventListener('${lower(k)}', (ev: Event) => { const $value = (ev as CustomEvent).detail?.value; ${e} })`)
         for (const c of node.children) lines.push(`${host}.append(${build(c, lines, u)})`)
+        // A prop the element has (items, value, expanded) is set as a property, so lists and objects
+        // arrive whole; anything else as an attribute. After the children are drawn, so a tree given
+        // `items` finds its own rows rather than drawing some.
+        // A property is set once the element's own event has finished: set during it (a valuechange
+        // the controller answers), it would count as a call from outside and not as the user's.
+        for (const [k, e] of p.bound) u.push(`if ('${k}' in ${v}) { const ${v}$${k} = ${e}; queueMicrotask(() => { if ((${v} as any).${k} !== ${v}$${k}) (${v} as any).${k} = ${v}$${k} }) } else attr(${v}, '${kebab(k)}', ${e})`)
         return v
       }
       case 'slot': {

@@ -201,7 +201,7 @@ export class ProductCardElement extends HTMLElement {
         c = next
         attr(n31, 'aria-label', c.name)
         n31.style.setProperty('--hue', text(c.hue))
-        attr(n31, 'value', c.v)
+        if ('value' in n31) { const n31$value = c.v; queueMicrotask(() => { if ((n31 as any).value !== n31$value) (n31 as any).value = n31$value }) } else attr(n31, 'value', c.v)
       }
       update(c)
       return { node: n31, update }
@@ -226,8 +226,8 @@ export class ProductCardElement extends HTMLElement {
         n37.append(n38)
         const update = (next: any) => {
           s = next
-          attr(n37, 'value', s.id)
           n38.data = text(s.label)
+          if ('value' in n37) { const n37$value = s.id; queueMicrotask(() => { if ((n37 as any).value !== n37$value) (n37 as any).value = n37$value }) } else attr(n37, 'value', s.id)
         }
         update(s)
         return { node: n37, update }
@@ -235,8 +235,8 @@ export class ProductCardElement extends HTMLElement {
       n35.append(n36)
       return { nodes: [n35], update: () => {
         attr(n35, 'data-warn', state.warn ? '' : undefined)
-        attr(n35, 'value', state.sizePick)
         n36list(state.sizes)
+        if ('value' in n35) { const n35$value = state.sizePick; queueMicrotask(() => { if ((n35 as any).value !== n35$value) (n35 as any).value = n35$value }) } else attr(n35, 'value', state.sizePick)
       } }
     }, undefined)
     n12.append(n34)
@@ -263,9 +263,9 @@ export class ProductCardElement extends HTMLElement {
       n16show(Boolean(state.rating))
       n23.data = text(state.price)
       n24show(Boolean(state.was))
-      attr(n29, 'value', state.colorPick)
       n30list(state.colors)
       n33.data = text(state.colorName)
+      if ('value' in n29) { const n29$value = state.colorPick; queueMicrotask(() => { if ((n29 as any).value !== n29$value) (n29 as any).value = n29$value }) } else attr(n29, 'value', state.colorPick)
       n34show(Boolean(state.hasSizes))
       attr(n39, 'data-added', state.added ? '' : undefined)
       attr(n39, 'data-warn', state.warn ? '' : undefined)

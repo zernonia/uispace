@@ -4,6 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createNavbar, type NavLink } from '@uispace/core/blocks/navbar'
 
+import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from '@ui-sdk/vue/navigation-menu'
+
 const props = defineProps<{ brand: string; links: NavLink[]; cta?: string; value?: string }>()
 const emit = defineEmits<{ navigate: [event: { id: string }] }>()
 
@@ -36,14 +38,14 @@ onBeforeUnmount(() => {
   <header data-slot="navbar" data-block="" ref="root" :data-open="state.open ? '' : undefined">
     <div data-slot="navbar-bar">
       <span data-slot="navbar-brand"><i aria-hidden="true"></i>{{ state.brand }}</span>
-      <nav data-slot="navbar-nav" aria-label="Main">
-        <ul data-slot="navbar-links">
+      <NavigationMenu data-part="navbar-nav" aria-label="Main">
+        <NavigationMenuList data-part="navbar-links">
           <li data-slot="navbar-hover" aria-hidden="true"></li>
-          <li v-for="l in state.links" :key="l.id">
-            <button type="button" data-slot="navbar-link" :aria-current="l.active ? 'page' : undefined" @click="controller.go(l.id)">{{ l.label }}</button>
-          </li>
-        </ul>
-      </nav>
+          <NavigationMenuItem v-for="l in state.links" :key="l.id" :value="l.id">
+            <NavigationMenuLink data-part="navbar-link" :href="'#' + l.id" :data-id="l.id" :current="l.active">{{ l.label }}</NavigationMenuLink>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>
       <div data-slot="navbar-end">
         <button type="button" data-slot="button" data-variant="solid" data-size="sm">{{ state.cta }}</button>
         <button type="button" data-slot="navbar-burger" aria-label="Menu" :aria-expanded="state.open ? 'true' : 'false'" @click="controller.toggleMenu()"><i></i><i></i></button>
