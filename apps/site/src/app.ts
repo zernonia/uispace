@@ -801,9 +801,7 @@ function enhanceNotFound(root: HTMLElement) {
   for (const b of $$<HTMLElement>('[data-palette]', root)) b.addEventListener('click', () => void showPalette(words.join(' ')))
   const canvas = $<HTMLCanvasElement>('.nf-canvas', root)
   const art = $('.nf-art', root)
-  // The message panel: the field flows round it.
-  const clear = () => [...$$('.nf-copy', root)]
-  if (canvas && art) void import('./not-found').then((m) => (stopNotFound = m.mountNotFound(canvas, art, clear)))
+  if (canvas && art) void import('./not-found').then((m) => (stopNotFound = m.mountNotFound(canvas, art)))
 }
 
 function enhance(route: Route) {

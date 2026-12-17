@@ -1,8 +1,8 @@
 // The 404 page's picture: "404" drawn in characters on a field of them, rippling like a wave.
 // Around the pointer the type thickens and takes the framework colours. One canvas behind the
-// whole section, redrawn each frame: the word sits where `art` is, and the field stays clear behind
-// the copy (`clear`, each with a cell of margin). Reduced motion draws one still frame. Loaded only
-// on the 404 page.
+// whole section, redrawn each frame: the word sits where `art` is, and the message's opaque panel
+// covers the field exactly at its own edge. Reduced motion draws one still frame. Loaded only on
+// the 404 page.
 import { FW_COLORS } from './render'
 
 const RAMP = ' .,:;-=+*#%@'
@@ -31,7 +31,7 @@ function mask(cols: number, rows: number, text: string, area: { x: number; y: nu
   return m
 }
 
-export function mountNotFound(canvas: HTMLCanvasElement, art: HTMLElement, clear: () => Element[]) {
+export function mountNotFound(canvas: HTMLCanvasElement, art: HTMLElement) {
   const g = canvas.getContext('2d')
   if (!g) return () => {}
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -68,12 +68,6 @@ export function mountNotFound(canvas: HTMLCanvasElement, art: HTMLElement, clear
     // The pointer's pull eases in and out, so the thick patch grows and fades rather than popping.
     pointer.near += ((pointer.x > -1e3 ? 1 : 0) - pointer.near) * 0.12
     const reach = 90 * dpr
-    // The copy's boxes in cells, a cell of margin around each: the field leaves them empty.
-    const box = canvas.getBoundingClientRect()
-    const holes = clear().map((el) => {
-      const r = el.getBoundingClientRect()
-      return [Math.floor(((r.left - box.left) * dpr) / cw) - 1, Math.floor(((r.top - box.top) * dpr) / fs) - 1, Math.ceil(((r.right - box.left) * dpr) / cw) + 1, Math.ceil(((r.bottom - box.top) * dpr) / fs) + 1]
-    }).filter((h) => h[2] > h[0])
     // One fillStyle per colour: collect each colour's characters, then draw them together.
     const runs = new Map<string, [string, number, number][]>()
     const put = (colour: string, ch: string, x: number, y: number) => {
@@ -84,7 +78,6 @@ export function mountNotFound(canvas: HTMLCanvasElement, art: HTMLElement, clear
     for (let y = 0; y < rows; y++) {
       for (let x = 0; x < cols; x++) {
         const inside = m[y * cols + x]
-        if (inside <= 0.5 && holes.some(([l, t, r, b]) => x >= l && x < r && y >= t && y < b)) continue
         const wave = 0.5 + 0.5 * Math.sin(x * 0.18 + y * 0.25 - t / 350)
         const d = Math.hypot(x * cw - pointer.x, y * fs - pointer.y) / reach
         const boost = Math.max(0, 1 - d) * pointer.near
