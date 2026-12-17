@@ -3,6 +3,72 @@
   "date": "2026-12-17",
   "notes": [
    {
+    "text": "404: the field runs right up to the panel",
+    "kind": "improved",
+    "pro": false,
+    "commit": "85098de"
+   },
+   {
+    "text": "404: the message on one panel",
+    "kind": "improved",
+    "pro": false,
+    "commit": "cd555c6"
+   },
+   {
+    "text": "404: the character field covers the whole section",
+    "kind": "improved",
+    "pro": false,
+    "commit": "0b46570"
+   },
+   {
+    "text": "404 page: 404 in rippling ASCII, and help finding the page",
+    "kind": "improved",
+    "pro": false,
+    "commit": "ac34005"
+   },
+   {
+    "text": "Wordmark hover: wave hop in the six framework colours",
+    "kind": "improved",
+    "pro": false,
+    "commit": "87f82f6"
+   },
+   {
+    "text": "First-visit framework nudge on component pages",
+    "kind": "improved",
+    "pro": false,
+    "commit": "94359a5"
+   },
+   {
+    "text": "Logo hover: six frameworks",
+    "kind": "improved",
+    "pro": false,
+    "commit": "5a1fdfb"
+   },
+   {
+    "text": "HQ: visitors by framework",
+    "kind": "improved",
+    "pro": false,
+    "commit": "9406cb3"
+   },
+   {
+    "text": "HQ analytics on the site",
+    "kind": "improved",
+    "pro": false,
+    "commit": "3443c2e"
+   },
+   {
+    "text": "README: the new headline",
+    "kind": "improved",
+    "pro": false,
+    "commit": "587898c"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "d91816e"
+   },
+   {
     "text": "Redraw share pictures (new home headline, re-shot cards)",
     "kind": "improved",
     "pro": false,
