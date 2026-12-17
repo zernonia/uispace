@@ -4,11 +4,14 @@
 //   2. Bundles small apps with esbuild (minified, browser ESM, framework and engine packages
 //      external) and fails if importing one thing drags in another: one controller from the root
 //      must weigh what it weighs from its subpath, a utility must not bring Motion, and so on.
-//   3. Writes the sizes to apps/site/data/bundle.json for the Philosophy page.
+//   3. Writes the sizes to apps/site/data/bundle.json for the Philosophy and Package sizes pages:
+//      the bundles above, each package's npm download and install size, one component with
+//      everything it brings (its engines included), and the optional engines on their own.
 // Run after `pnpm build`: `pnpm check:shake` (also part of `pnpm release:check`).
 import { build, transform } from 'esbuild'
 import { readFileSync, readdirSync, writeFileSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { execFileSync } from 'node:child_process'
 import { gzipSync } from 'node:zlib'
 import { packages } from './packages.mjs'
 
@@ -93,6 +96,67 @@ for (const f of readdirSync(themeDir).filter((f) => f.endsWith('.css') && f !== 
 }
 console.log(`  @uispace/theme, all of it: ${(css.length / 1024).toFixed(0)} kB, ${(gzipSync(css).length / 1024).toFixed(1)} kB gz`)
 
+// ---------------------------------------------------------------- 4. what people download and run
+
+// Each package as npm serves it (npm pack --dry-run: the tarball and what it unpacks to).
+console.log('\nPackages on npm (pack --dry-run)')
+const pkgs = packages.map((p) => {
+  const [r] = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], { cwd: join(root, p.dir), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }))
+  const j = p.json
+  const optional = Object.entries(j.peerDependenciesMeta ?? {}).filter(([, v]) => v.optional).map(([k]) => k)
+  console.log(`  ${p.name.padEnd(18)} ${(r.size / 1024).toFixed(0).padStart(5)} kB packed ${(r.unpackedSize / 1024).toFixed(0).padStart(6)} kB unpacked ${String(r.entryCount).padStart(5)} files`)
+  // What the unpacked files are: code (dist, plus a theme's CSS), docs for agents, the agent skill.
+  const parts = { code: 0, docs: 0, skill: 0, other: 0 }
+  for (const f of r.files) {
+    const top = f.path.split('/')[0]
+    parts[top === 'docs' ? 'docs' : top === 'skills' ? 'skill' : top === 'dist' || top === 'src' || f.path.endsWith('.css') ? 'code' : 'other'] += f.size
+  }
+  return {
+    name: p.name, version: j.version, description: j.description ?? '', packed: r.size, unpacked: r.unpackedSize, files: r.entryCount, parts,
+    dependencies: Object.keys(j.dependencies ?? {}),
+    peers: Object.keys(j.peerDependencies ?? {}).filter((k) => !optional.includes(k)),
+    optional,
+  }
+})
+
+// One component as an app ships it: the generated file plus everything it imports, engines
+// included (only the framework itself left out), and the engines a few components add.
+const full = async (entry, external) => {
+  const r = await build({ entryPoints: [entry], bundle: true, minify: true, format: 'esm', platform: 'browser', write: false, nodePaths, external, jsx: 'automatic', logLevel: 'silent' })
+  const out = r.outputFiles[0].contents
+  return { bytes: out.length, gzip: gzipSync(out).length }
+}
+const fromCode = async (code, external = []) => {
+  const r = await build({ stdin: { contents: code, resolveDir: root, loader: 'js' }, bundle: true, minify: true, format: 'esm', platform: 'browser', write: false, nodePaths, external, logLevel: 'silent' })
+  const out = r.outputFiles[0].contents
+  return { bytes: out.length, gzip: gzipSync(out).length }
+}
+const FRAMEWORK = ['react', 'react-dom', 'react/*', 'vue', 'solid-js', 'solid-js/*', 'svelte', 'svelte/*', '@angular/*', 'tslib']
+console.log('\nWhole costs (engines included, the framework left out)')
+const costs = []
+for (const [label, note, run] of [
+  ['Number ticker in React', 'A small one: the generated component and its controller (it counts without anime.js)', () => full(join(root, 'registry/generated/react/number-ticker.tsx'), FRAMEWORK)],
+  ['Dock in React', 'A springy one: the component, its controller and the parts of anime.js it animates with', () => full(join(root, 'registry/generated/react/dock.tsx'), FRAMEWORK)],
+  ['Swipe deck in React', 'A gesture one: drag, fling and spring from UI SDK and anime.js', () => full(join(root, 'registry/generated/react/swipe-deck.tsx'), FRAMEWORK)],
+  ['Dock and swipe deck together', 'Both at once: anime.js and UI SDK are paid for once, then shared', async () => {
+    const r = await build({ stdin: { contents: `export * from './registry/generated/react/dock'; export * from './registry/generated/react/swipe-deck'`, resolveDir: root, loader: 'ts' }, bundle: true, minify: true, format: 'esm', platform: 'browser', write: false, nodePaths, external: FRAMEWORK, jsx: 'automatic', logLevel: 'silent' })
+    const out = r.outputFiles[0].contents
+    return { bytes: out.length, gzip: gzipSync(out).length }
+  }],
+  ['Dock as a Web Component', 'The springy one again, with no framework at all', () => full(join(root, 'registry/generated/web/dock.ts'), FRAMEWORK)],
+  ['anime.js, as uispace uses it', 'animate, spring and the timeline, the parts the controllers import', () => fromCode(`import { animate, createTimeline, spring, utils } from 'animejs'; console.log(animate, createTimeline, spring, utils)`)],
+  ['MapLibre GL', 'Loaded only by the five tile maps (an optional peer)', () => fromCode(`import * as m from 'maplibre-gl'; console.log(m)`)],
+  ['One WebGL scene', 'Aurora: a shader on raw WebGL, no Three.js', () => fromCode(`import { createAurora } from '@uispace/scenes/aurora'; console.log(createAurora)`, FRAMEWORK)],
+]) {
+  try {
+    const b = await run()
+    costs.push({ label, note, bytes: b.bytes, gzip: b.gzip })
+    console.log(`  ${label.padEnd(36)} ${(b.bytes / 1024).toFixed(1).padStart(7)} kB ${(b.gzip / 1024).toFixed(1).padStart(6)} kB gz`)
+  } catch (e) {
+    console.log(`  ${label}: could not bundle (${String(e.message).split('\n')[0]})`)
+  }
+}
+
 if (failures.length) {
   console.log(`\n${failures.length} problem${failures.length === 1 ? '' : 's'}.`)
   process.exit(1)
@@ -101,5 +165,7 @@ writeFileSync(join(root, 'apps/site/data/bundle.json'), JSON.stringify({
   bundler: 'esbuild, minified',
   js: rows,
   theme: { bytes: css.length, gzip: gzipSync(css).length, files: files.sort((a, b) => b.gzip - a.gzip) },
+  packages: pkgs,
+  whole: costs,
 }, null, 2) + '\n')
 console.log('\nEverything tree-shakes. Sizes written to apps/site/data/bundle.json.')

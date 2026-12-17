@@ -115,23 +115,23 @@
     }
   ],
   "theme": {
-    "bytes": 677746,
-    "gzip": 111455,
+    "bytes": 679093,
+    "gzip": 111653,
     "files": [
       {
         "file": "blocks-4.css",
-        "bytes": 103020,
-        "gzip": 17954
+        "bytes": 102990,
+        "gzip": 17941
       },
       {
         "file": "ui-4.css",
-        "bytes": 83744,
-        "gzip": 15532
+        "bytes": 83713,
+        "gzip": 15509
       },
       {
         "file": "ui.css",
-        "bytes": 43205,
-        "gzip": 8875
+        "bytes": 43251,
+        "gzip": 8885
       },
       {
         "file": "blocks-2.css",
@@ -145,13 +145,13 @@
       },
       {
         "file": "blocks-5.css",
-        "bytes": 41059,
-        "gzip": 7239
+        "bytes": 41088,
+        "gzip": 7242
       },
       {
         "file": "blocks.css",
-        "bytes": 27901,
-        "gzip": 6177
+        "bytes": 27895,
+        "gzip": 6173
       },
       {
         "file": "animated.css",
@@ -160,48 +160,48 @@
       },
       {
         "file": "charts-2.css",
-        "bytes": 28988,
-        "gzip": 5192
+        "bytes": 28967,
+        "gzip": 5203
       },
       {
         "file": "data.css",
-        "bytes": 22187,
-        "gzip": 4757
+        "bytes": 22177,
+        "gzip": 4754
       },
       {
         "file": "charts.css",
-        "bytes": 21666,
-        "gzip": 4446
+        "bytes": 21651,
+        "gzip": 4445
       },
       {
         "file": "maps.css",
-        "bytes": 20845,
-        "gzip": 4366
+        "bytes": 20834,
+        "gzip": 4354
       },
       {
         "file": "blocks-3.css",
-        "bytes": 14222,
-        "gzip": 3470
+        "bytes": 14235,
+        "gzip": 3464
       },
       {
         "file": "canvas.css",
-        "bytes": 14929,
-        "gzip": 3429
-      },
-      {
-        "file": "extras.css",
-        "bytes": 13480,
-        "gzip": 2988
+        "bytes": 14925,
+        "gzip": 3424
       },
       {
         "file": "controls.css",
-        "bytes": 12878,
-        "gzip": 2813
+        "bytes": 14167,
+        "gzip": 3026
+      },
+      {
+        "file": "extras.css",
+        "bytes": 13500,
+        "gzip": 2988
       },
       {
         "file": "flow.css",
-        "bytes": 8194,
-        "gzip": 2206
+        "bytes": 8191,
+        "gzip": 2208
       },
       {
         "file": "blocks-maps.css",
@@ -210,8 +210,8 @@
       },
       {
         "file": "surfaces.css",
-        "bytes": 6722,
-        "gzip": 1568
+        "bytes": 6720,
+        "gzip": 1566
       },
       {
         "file": "motion.css",
@@ -220,8 +220,8 @@
       },
       {
         "file": "tokens.css",
-        "bytes": 3957,
-        "gzip": 1312
+        "bytes": 3993,
+        "gzip": 1328
       },
       {
         "file": "templates.css",
@@ -240,9 +240,255 @@
       },
       {
         "file": "helpers.css",
-        "bytes": 1246,
-        "gzip": 472
+        "bytes": 1293,
+        "gzip": 493
       }
     ]
-  }
+  },
+  "packages": [
+    {
+      "name": "@uispace/core",
+      "version": "0.2.0",
+      "description": "Framework-free motion and gesture core for uispace.",
+      "packed": 505612,
+      "unpacked": 2378284,
+      "files": 640,
+      "parts": {
+        "code": 1247253,
+        "docs": 1073288,
+        "skill": 13165,
+        "other": 44578
+      },
+      "dependencies": [
+        "d3-geo",
+        "qrcode-generator",
+        "topojson-client"
+      ],
+      "peers": [
+        "@ui-sdk/core",
+        "animejs"
+      ],
+      "optional": [
+        "maplibre-gl"
+      ]
+    },
+    {
+      "name": "@uispace/theme",
+      "version": "0.2.0",
+      "description": "uispace's soft, tactile theme for UI SDK components in every framework, with spring motion built in.",
+      "packed": 137638,
+      "unpacked": 847041,
+      "files": 29,
+      "parts": {
+        "code": 844267,
+        "docs": 0,
+        "skill": 0,
+        "other": 2774
+      },
+      "dependencies": [],
+      "peers": [
+        "@ui-sdk/core"
+      ],
+      "optional": []
+    },
+    {
+      "name": "@uispace/scenes",
+      "version": "0.2.0",
+      "description": "uispace scenes: open WebGL and Three.js backgrounds and objects, and the engine they share (one WebGL context for any number of scenes).",
+      "packed": 31171,
+      "unpacked": 109112,
+      "files": 58,
+      "parts": {
+        "code": 103374,
+        "docs": 0,
+        "skill": 0,
+        "other": 5738
+      },
+      "dependencies": [
+        "@uispace/core",
+        "three"
+      ],
+      "peers": [
+        "@ui-sdk/core"
+      ],
+      "optional": []
+    },
+    {
+      "name": "@uispace/web",
+      "version": "0.2.0",
+      "description": "uispace adapter for Web Components (no framework).",
+      "packed": 204744,
+      "unpacked": 1094449,
+      "files": 16,
+      "parts": {
+        "code": 5125,
+        "docs": 1073287,
+        "skill": 13165,
+        "other": 2872
+      },
+      "dependencies": [
+        "@uispace/core"
+      ],
+      "peers": [],
+      "optional": []
+    },
+    {
+      "name": "@uispace/react",
+      "version": "0.2.0",
+      "description": "uispace for React: Motion helpers and reactive utilities (useDark, useMagicKeys, useSpring…).",
+      "packed": 205255,
+      "unpacked": 1099128,
+      "files": 13,
+      "parts": {
+        "code": 11065,
+        "docs": 1073289,
+        "skill": 13165,
+        "other": 1609
+      },
+      "dependencies": [
+        "@uispace/core"
+      ],
+      "peers": [
+        "react"
+      ],
+      "optional": []
+    },
+    {
+      "name": "@uispace/vue",
+      "version": "0.2.0",
+      "description": "uispace for Vue: Motion helpers and reactive utilities (useDark, useMagicKeys, useSpring…).",
+      "packed": 205706,
+      "unpacked": 1101709,
+      "files": 13,
+      "parts": {
+        "code": 13701,
+        "docs": 1073287,
+        "skill": 13165,
+        "other": 1556
+      },
+      "dependencies": [
+        "@uispace/core"
+      ],
+      "peers": [
+        "vue"
+      ],
+      "optional": []
+    },
+    {
+      "name": "@uispace/svelte",
+      "version": "0.2.0",
+      "description": "uispace for Svelte: Motion helpers and reactive utilities (useDark, useMagicKeys, useSpring…).",
+      "packed": 204927,
+      "unpacked": 1098277,
+      "files": 17,
+      "parts": {
+        "code": 9991,
+        "docs": 1073290,
+        "skill": 13165,
+        "other": 1831
+      },
+      "dependencies": [
+        "@uispace/core"
+      ],
+      "peers": [
+        "svelte"
+      ],
+      "optional": []
+    },
+    {
+      "name": "@uispace/solid",
+      "version": "0.2.0",
+      "description": "uispace for Solid: Motion helpers and reactive utilities (useDark, useMagicKeys, useSpring…).",
+      "packed": 205134,
+      "unpacked": 1098608,
+      "files": 13,
+      "parts": {
+        "code": 10457,
+        "docs": 1073289,
+        "skill": 13165,
+        "other": 1697
+      },
+      "dependencies": [
+        "@uispace/core",
+        "@solid-primitives/transition-group"
+      ],
+      "peers": [
+        "solid-js",
+        "@solidjs/web"
+      ],
+      "optional": []
+    },
+    {
+      "name": "@uispace/angular",
+      "version": "0.2.0",
+      "description": "uispace for Angular: Motion helpers and reactive utilities (injectDark, injectMagicKeys, injectSpring…).",
+      "packed": 208995,
+      "unpacked": 1113152,
+      "files": 14,
+      "parts": {
+        "code": 24822,
+        "docs": 1073291,
+        "skill": 13165,
+        "other": 1874
+      },
+      "dependencies": [
+        "@uispace/core",
+        "tslib"
+      ],
+      "peers": [
+        "@angular/core"
+      ],
+      "optional": []
+    }
+  ],
+  "whole": [
+    {
+      "label": "Number ticker in React",
+      "note": "A small one: the generated component and its controller (it counts without anime.js)",
+      "bytes": 1460,
+      "gzip": 762
+    },
+    {
+      "label": "Dock in React",
+      "note": "A springy one: the component, its controller and the parts of anime.js it animates with",
+      "bytes": 38710,
+      "gzip": 15640
+    },
+    {
+      "label": "Swipe deck in React",
+      "note": "A gesture one: drag, fling and spring from UI SDK and anime.js",
+      "bytes": 48871,
+      "gzip": 19499
+    },
+    {
+      "label": "Dock and swipe deck together",
+      "note": "Both at once: anime.js and UI SDK are paid for once, then shared",
+      "bytes": 51268,
+      "gzip": 20346
+    },
+    {
+      "label": "Dock as a Web Component",
+      "note": "The springy one again, with no framework at all",
+      "bytes": 39763,
+      "gzip": 15990
+    },
+    {
+      "label": "anime.js, as uispace uses it",
+      "note": "animate, spring and the timeline, the parts the controllers import",
+      "bytes": 56195,
+      "gzip": 22050
+    },
+    {
+      "label": "MapLibre GL",
+      "note": "Loaded only by the five tile maps (an optional peer)",
+      "bytes": 1046267,
+      "gzip": 283880
+    },
+    {
+      "label": "One WebGL scene",
+      "note": "Aurora: a shader on raw WebGL, no Three.js",
+      "bytes": 7175,
+      "gzip": 3367
+    }
+  ]
 }
