@@ -369,17 +369,26 @@ export function packageSizes() {
   const dock = cost('Dock in React'), deck = cost('Swipe deck in React'), both = cost('Dock and swipe deck together'), anime = cost('anime.js, as uispace uses it'), maps = cost('MapLibre GL')
   const docs = pkgs.find((p) => p.name === '@uispace/core')?.parts.docs ?? 0
 
-  // 1. What each download is made of.
+  // 1. What each download is made of. Hovering (or focusing) a row opens what its parts are.
+  const PARTS: [keyof SizePkg['parts'], string, string][] = [
+    ['code', 'Code and types', 'dist/: the JavaScript and its type declarations'],
+    ['docs', 'Docs for agents', 'docs/: components.md and llms.txt, read by coding agents, never bundled'],
+    ['skill', 'Agent skill', 'skills/: the uispace skill for coding agents'],
+    ['other', 'Other', 'README, licence and package.json'],
+  ]
+  const pct = (n: number, of: number) => (of ? Math.max(n / of < 0.01 && n ? 1 : 0, Math.round((n / of) * 100)) : 0)
   const maxU = Math.max(...pkgs.map((p) => p.unpacked))
-  const install = pkgs.map((p) => {
-    const seg = (k: keyof SizePkg['parts'], cls: string) => (p.parts[k] ? `<span class="sz-seg" data-part="${cls}" style="width:${((p.parts[k] / maxU) * 100).toFixed(2)}%" title="${cls}: ${kB(p.parts[k])} kB"></span>` : '')
-    return `<li><span class="sz-name"><code>${esc(p.name)}</code></span><span class="sz-track">${seg('code', 'code')}${seg('docs', 'docs')}${seg('skill', 'skill')}${seg('other', 'other')}</span><span class="sz-num">${kB(p.unpacked)} kB</span></li>`
+  const install = pkgs.map((p, i) => {
+    const seg = (k: keyof SizePkg['parts']) => (p.parts[k] ? `<span class="sz-seg" data-part="${k}" style="width:${((p.parts[k] / maxU) * 100).toFixed(2)}%"></span>` : '')
+    const rows = PARTS.filter(([k]) => p.parts[k]).map(([k, label, what]) => `<li data-row="${k}"><i data-part="${k}"></i><span><b>${label}</b><small>${esc(what)}</small></span><span class="sz-tip-num">${kB(p.parts[k])} kB<small>${pct(p.parts[k], p.unpacked)}%</small></span></li>`).join('')
+    const tip = `<span class="sz-tip" role="tooltip" id="sz-tip-${i}"><b class="sz-tip-head"><code>${esc(p.name)}</code> ${esc(p.version)}</b>${p.description ? `<small class="sz-tip-desc">${esc(p.description)}</small>` : ''}<ul>${rows}</ul><small class="sz-tip-foot">${kB(p.packed)} kB to download, ${kB(p.unpacked)} kB on disk, ${p.files} files</small></span>`
+    return `<li tabindex="0" aria-describedby="sz-tip-${i}"><span class="sz-name"><code>${esc(p.name)}</code></span><span class="sz-bar"><span class="sz-track">${PARTS.map(([k]) => seg(k)).join('')}</span>${tip}</span><span class="sz-num">${kB(p.unpacked)} kB</span></li>`
   }).join('')
 
   // 2. What a few imports add to an app, gzipped, on a square-root scale so small ones stay visible.
   const ships = costs.filter((c) => c.label !== 'Dock and swipe deck together')
   const maxG = Math.sqrt(Math.max(...ships.map((c) => c.gzip)))
-  const shipBars = ships.map((c) => `<li><span class="sz-name">${esc(c.label)}<small>${esc(c.note)}</small></span><span class="sz-track"><span class="sz-seg" data-part="${c.label.startsWith('MapLibre') ? 'heavy' : 'code'}" style="width:${((Math.sqrt(c.gzip) / maxG) * 100).toFixed(2)}%"></span></span><span class="sz-num">${kB(c.gzip)} kB</span></li>`).join('')
+  const shipBars = ships.map((c, i) => `<li tabindex="0" aria-describedby="sz-ship-${i}"><span class="sz-name">${esc(c.label)}<small>${esc(c.note)}</small></span><span class="sz-bar"><span class="sz-track"><span class="sz-seg" data-part="${c.label.startsWith('MapLibre') ? 'heavy' : 'code'}" style="width:${((Math.sqrt(c.gzip) / maxG) * 100).toFixed(2)}%"></span></span><span class="sz-tip" role="tooltip" id="sz-ship-${i}"><b class="sz-tip-head">${esc(c.label)}</b><ul><li><i data-part="${c.label.startsWith('MapLibre') ? 'heavy' : 'code'}"></i><span><b>Gzipped</b><small>What travels over the network</small></span><span class="sz-tip-num">${kB(c.gzip)} kB</span></li><li><i data-part="other"></i><span><b>Minified</b><small>What the browser parses</small></span><span class="sz-tip-num">${kB(c.bytes)} kB</span></li></ul><small class="sz-tip-foot">${c.label.startsWith('MapLibre') ? 'Only the tile maps load it, and only when one is on the page.' : 'Measured with esbuild, the framework itself left out.'}</small></span></span><span class="sz-num">${kB(c.gzip)} kB</span></li>`).join('')
 
   // 3. Two components share their engines.
   const shared = dock && deck && both ? `<figure class="doc-figure sz-shared" aria-label="Two components share their engines">
@@ -404,7 +413,7 @@ export function packageSizes() {
     <figure class="doc-figure sz-chart" aria-label="What each package's files are, unpacked">
       <ul class="sz-bars">${install}</ul>
       <p class="sz-legend">${[['code', 'Code and types'], ['docs', 'Docs for agents'], ['skill', 'Agent skill'], ['other', 'Other']].map(([k, l]) => `<span class="sz-key"><i data-part="${k}"></i>${l}</span>`).join('')}</p>
-      <figcaption>Unpacked size of each package on npm, by what its files are.</figcaption>
+      <figcaption>Unpacked size of each package on npm, by what its files are. Hover or focus a package for its parts.</figcaption>
     </figure>
     <div class="cm-table-wrap" tabindex="0" role="region" aria-label="Package sizes"><table class="cm-table sz-table">
       <thead><tr><th scope="col">Package</th><th scope="col">Download</th><th scope="col">On disk</th><th scope="col">Of it, code</th><th scope="col">Needs</th></tr></thead>
@@ -414,7 +423,7 @@ export function packageSizes() {
     <p class="dp-p">An app ships only what it imports. Every package is ES modules, marked free of side effects, so a bundler drops every component you don't use; a component is its generated file plus its controller in <code>@uispace/core</code>. These are measured the way your bundler sees them (${esc(b.bundler)}, then gzipped), with the framework itself left out because your app has it already.</p>
     <figure class="doc-figure sz-chart" aria-label="What each import adds to an app, gzipped">
       <ul class="sz-bars sz-ship">${shipBars}</ul>
-      <figcaption>Gzipped, on a square-root scale so the small ones stay visible.</figcaption>
+      <figcaption>Gzipped, on a square-root scale so the small ones stay visible. Hover or focus one for its minified size.</figcaption>
     </figure>
     <h2 class="doc-h2">${icon('layers')}Engines are shared</h2>
     <p class="dp-p">Most of a springy component's weight is anime.js and the UI SDK gesture helpers, not the component. Each component imports only the parts of anime.js it animates with (all of them together, as uispace uses it, come to ${anime ? kB(anime.gzip) : '20'} kB gzipped). Your first animated component brings them; every one after adds only its own code.</p>

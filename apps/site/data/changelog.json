@@ -3,6 +3,18 @@
   "date": "2026-12-17",
   "notes": [
    {
+    "text": "Package sizes: hover a bar to see what it is made of",
+    "kind": "improved",
+    "pro": false,
+    "commit": "a54c463"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "f1473b2"
+   },
+   {
     "text": "Ship the agent docs once, in @uispace/core",
     "kind": "improved",
     "pro": false,
