@@ -2,6 +2,20 @@
 
 Release notes for the uispace packages. The day-by-day log is on the site: https://uispace.dev/changelog/
 
+## Unreleased
+
+Smaller installs: the maps get their own package, and the agent docs ship once.
+
+### Upgrading from 0.2
+
+1. **Maps import from `@uispace/maps`.** The nine maps (choropleth, flow, globe, dot, tile, route, cluster, GeoJSON, heatmap) and the map blocks (analytics card, analytics map, choropleth report, community globe, delivery tracker, logistics network, quake watch, store locator, uptime monitor) moved out of `@uispace/core`. Install `@uispace/maps` and change `@uispace/core/<map>` to `@uispace/maps/<map>` (and `@uispace/core/blocks/<block>` to `@uispace/maps/blocks/<block>`), or re-add the component with your CLI. `maplibre-gl` is now an optional peer of `@uispace/maps`.
+2. **The agent docs are in `@uispace/core` only.** `node_modules/@uispace/core/docs/` has `llms.txt`, `components.md` and `agents.md`, and `node_modules/@uispace/core/skills/` the skill. The framework packages keep a `docs/README.md` that points there.
+
+### Highlights
+
+- `@uispace/core` no longer depends on d3-geo or TopoJSON: an app without maps installs about 800 kB less.
+- Each framework package is about 4 kB to download instead of 200 kB.
+
 ## 0.2.0 (16 December 2026)
 
 Installs that work in every framework's own project, components agents can operate, and generated code that passes strict checks.

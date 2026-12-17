@@ -1,10 +1,10 @@
 // Delivery tracker: an order on its way. The route map plays the courier's trip; the panel
 // beside it shows the order's steps, the courier and what is in the bag, and marks it delivered
 // when the courier arrives.
-import { define } from '../define'
-import type { MapRoute } from '../components/route-map'
-import type { MapMarker } from '../components/tile-map'
-import type { DataEntry } from '../components/data-list'
+import { define } from '@uispace/core/define'
+import type { MapRoute } from '../route-map'
+import type { MapMarker } from '../tile-map'
+import type { DataEntry } from '@uispace/core/data-list'
 import { keep } from './map-memo'
 export type { MapRoute, MapMarker, DataEntry }
 

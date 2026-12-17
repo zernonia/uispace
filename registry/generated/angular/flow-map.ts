@@ -2,7 +2,7 @@
 // Places on a world map joined by arcs as thick as their flow, each with a light running along it: pointing at a place lights its routes and totals them, pointing at an arc shows its value.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { createFlowMap, type MapPoint, type MapFlow, type GeoInput, type MapProjection } from '@uispace/core/flow-map'
+import { createFlowMap, type MapPoint, type MapFlow, type GeoInput, type MapProjection } from '@uispace/maps/flow-map'
 
 @Component({
   selector: 'us-flow-map',

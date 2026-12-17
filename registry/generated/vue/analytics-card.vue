@@ -2,7 +2,7 @@
 // Generated from registry/analytics-card/analytics-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A compact card with one headline number and its change, over a small dot map of where it comes from.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createAnalyticsCard, type MapPoint, type GeoInput } from '@uispace/core/blocks/analytics-card'
+import { createAnalyticsCard, type MapPoint, type GeoInput } from '@uispace/maps/blocks/analytics-card'
 import DotMap from './dot-map.vue'
 
 const props = defineProps<{ label?: string; value: number; previous?: number; period?: string; geo: GeoInput; points: MapPoint[] }>()

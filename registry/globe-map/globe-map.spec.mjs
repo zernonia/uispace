@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'GlobeMap',
   slug: 'globe-map',
   description: 'An orthographic Earth that turns slowly by itself: drag to spin it and fling to let it coast, places breathe on its face, arcs follow great circles with a light running along them, and choosing a place turns the globe to face it.',
-  controller: { create: 'createGlobeMap', from: '@uispace/core/globe-map', types: ['MapPoint', 'GlobeArc', 'GeoInput'] },
+  controller: { create: 'createGlobeMap', from: '@uispace/maps/globe-map', types: ['MapPoint', 'GlobeArc', 'GeoInput'] },
   props: [
     // TopoJSON (world-atlas works as is) or a GeoJSON FeatureCollection, drawn as the land.
     { name: 'geo', type: 'GeoInput', sync: 'setGeo' },

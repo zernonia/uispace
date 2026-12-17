@@ -1,7 +1,7 @@
 // Generated from registry/geojson-map/geojson-map.spec.mjs: edit the spec, then run `pnpm generate`.
 // Your own shapes on a street map: areas, lines and points from GeoJSON, coloured by kind, with a legend that shows or hides each kind. Pointing at a shape names it; clicking one fits the map to it and opens its card.
 // <us-geojson-map>: set `data`, `kinds`, `center`, `zoom`, `selected`, `mapStyle` as properties, listen for "select", "viewportchange", "mapload" (the event's detail).
-import { createGeojsonMap, type MapFeatureCollection, type MapKind, type LngLat } from '@uispace/core/geojson-map'
+import { createGeojsonMap, type MapFeatureCollection, type MapKind, type LngLat } from '@uispace/maps/geojson-map'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class GeojsonMapElement extends HTMLElement {

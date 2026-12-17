@@ -1,9 +1,9 @@
 // Flow map: places on a world map joined by arcs as thick as their flow, each with a light
 // travelling along it. Pointing at a place lights its arcs and totals them; pointing at an arc
 // shows its value; the arrows step through the places.
-import { store } from '../store'
-import { formatter } from './chart-scale'
-import { whenVisible, speakTips } from './chart-kit'
+import { store } from '@uispace/core/store'
+import { formatter } from '@uispace/core/chart-scale'
+import { whenVisible, speakTips } from '@uispace/core/chart-kit'
 import { features, notAntarctica, fitWorld, type GeoInput, type MapProjection } from './map-kit'
 
 export type { GeoInput, MapProjection } from './map-kit'

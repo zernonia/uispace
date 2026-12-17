@@ -1,7 +1,7 @@
 // Generated from registry/globe-map/globe-map.spec.mjs: edit the spec, then run `pnpm generate`.
 // An orthographic Earth that turns slowly by itself: drag to spin it and fling to let it coast, places breathe on its face, arcs follow great circles with a light running along them, and choosing a place turns the globe to face it.
 // <us-globe-map>: set `geo`, `markers`, `arcs`, `object`, `still`, `speed`, `format`, `selected`, `list` as properties, listen for "select" (the event's detail).
-import { createGlobeMap, type MapPoint, type GlobeArc, type GeoInput } from '@uispace/core/globe-map'
+import { createGlobeMap, type MapPoint, type GlobeArc, type GeoInput } from '@uispace/maps/globe-map'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class GlobeMapElement extends HTMLElement {

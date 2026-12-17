@@ -1,7 +1,7 @@
 // Generated from registry/delivery-tracker/delivery-tracker.spec.mjs: edit the spec, then run `pnpm generate`.
 // An order on its way: play the courier’s trip on the route map while the panel shows the order’s steps, the courier and what is in the bag, and marks it delivered when they arrive.
 // <us-delivery-tracker>: set `heading`, `subheading`, `route`, `stops`, `order` as properties, listen for "delivered" (the event's detail).
-import { createDeliveryTracker, type MapRoute, type MapMarker, type DeliveryOrder } from '@uispace/core/blocks/delivery-tracker'
+import { createDeliveryTracker, type MapRoute, type MapMarker, type DeliveryOrder } from '@uispace/maps/blocks/delivery-tracker'
 import { attr, text, toggle } from '@uispace/web/render'
 import { defineRouteMap } from './route-map'
 import { defineSteps } from './steps'

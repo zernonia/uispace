@@ -1,7 +1,7 @@
 // Generated from registry/logistics-network/logistics-network.spec.mjs: edit the spec, then run `pnpm generate`.
 // Freight between a country’s hubs on a flow map, each lane as thick as its volume, with the network’s figures and its busiest lanes in a sidebar.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import { createLogisticsNetwork, type MapPoint, type MapFlow, type GeoInput, type NetworkFigure } from '@uispace/core/blocks/logistics-network'
+import { createLogisticsNetwork, type MapPoint, type MapFlow, type GeoInput, type NetworkFigure } from '@uispace/maps/blocks/logistics-network'
 import { FlowMap } from './flow-map'
 import { BarList } from './bar-list'
 

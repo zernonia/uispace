@@ -2,7 +2,7 @@
   // Generated from registry/choropleth-report/choropleth-report.spec.mjs: edit the spec, then run `pnpm generate`.
   // A metric by country on a choropleth, with tabs that switch the metric and the leading countries ranked beside the map.
   import { onMount, untrack } from 'svelte'
-  import { createChoroplethReport, type GeoInput, type MapMetric } from '@uispace/core/blocks/choropleth-report'
+  import { createChoroplethReport, type GeoInput, type MapMetric } from '@uispace/maps/blocks/choropleth-report'
   import PillTabs from './pill-tabs.svelte'
   import ChoroplethMap from './choropleth-map.svelte'
   import BarList from './bar-list.svelte'

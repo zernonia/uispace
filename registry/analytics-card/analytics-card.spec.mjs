@@ -6,7 +6,7 @@ export default defineComponent({
   slug: 'analytics-card',
   block: 'Maps',
   description: 'A compact card with one headline number and its change, over a small dot map of where it comes from.',
-  controller: { create: 'createAnalyticsCard', from: '@uispace/core/blocks/analytics-card', types: ['MapPoint', 'GeoInput'] },
+  controller: { create: 'createAnalyticsCard', from: '@uispace/maps/blocks/analytics-card', types: ['MapPoint', 'GeoInput'] },
   props: [
     { name: 'label', type: 'string', sync: 'setLabel', optional: true },
     { name: 'value', type: 'number', sync: 'setValue' },

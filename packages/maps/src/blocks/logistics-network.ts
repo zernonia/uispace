@@ -1,9 +1,9 @@
 // Logistics network: freight between a country's hubs as a flow map, with the network's figures
 // and the busiest lanes beside it.
-import { define } from '../define'
-import type { MapPoint, MapFlow } from '../components/flow-map'
-import type { GeoInput } from '../components/map-kit'
-import type { BarListItem } from '../components/bar-list'
+import { define } from '@uispace/core/define'
+import type { MapPoint, MapFlow } from '../flow-map'
+import type { GeoInput } from '../map-kit'
+import type { BarListItem } from '@uispace/core/bar-list'
 import { keep } from './map-memo'
 export type { MapPoint, MapFlow, GeoInput }
 

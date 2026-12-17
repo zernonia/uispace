@@ -2,7 +2,7 @@
 // Generated from registry/delivery-tracker/delivery-tracker.spec.mjs: edit the spec, then run `pnpm generate`.
 // An order on its way: play the courier’s trip on the route map while the panel shows the order’s steps, the courier and what is in the bag, and marks it delivered when they arrive.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createDeliveryTracker, type MapRoute, type MapMarker, type DeliveryOrder } from '@uispace/core/blocks/delivery-tracker'
+import { createDeliveryTracker, type MapRoute, type MapMarker, type DeliveryOrder } from '@uispace/maps/blocks/delivery-tracker'
 import RouteMap from './route-map.vue'
 import Steps from './steps.vue'
 import DataList from './data-list.vue'

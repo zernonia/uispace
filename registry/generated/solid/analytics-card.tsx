@@ -1,7 +1,7 @@
 // Generated from registry/analytics-card/analytics-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A compact card with one headline number and its change, over a small dot map of where it comes from.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
-import { createAnalyticsCard, type MapPoint, type GeoInput } from '@uispace/core/blocks/analytics-card'
+import { createAnalyticsCard, type MapPoint, type GeoInput } from '@uispace/maps/blocks/analytics-card'
 import { DotMap } from './dot-map'
 
 export interface AnalyticsCardProps {

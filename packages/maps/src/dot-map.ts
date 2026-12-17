@@ -3,9 +3,9 @@
 // and a place that grows (live visitors, say) flashes.
 import { geoContains, geoBounds } from 'd3-geo'
 import type { Feature, Geometry } from 'geojson'
-import { store } from '../store'
-import { formatter } from './chart-scale'
-import { whenVisible, speakTips } from './chart-kit'
+import { store } from '@uispace/core/store'
+import { formatter } from '@uispace/core/chart-scale'
+import { whenVisible, speakTips } from '@uispace/core/chart-kit'
 import { features, notAntarctica, fitWorld, type GeoInput, type MapProjection } from './map-kit'
 import type { MapPoint } from './flow-map'
 

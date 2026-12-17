@@ -1,8 +1,8 @@
 // Uptime monitor: edge locations on a street map coloured by health, with each one's latency and
 // uptime in a list. Choosing a location on the map or in the list opens it in both.
-import { define } from '../define'
-import type { MapMarker } from '../components/tile-map'
-import type { Day } from '../components/uptime-bars'
+import { define } from '@uispace/core/define'
+import type { MapMarker } from '../tile-map'
+import type { Day } from '@uispace/core/uptime-bars'
 import { keep } from './map-memo'
 export type { Day }
 

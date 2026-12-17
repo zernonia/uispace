@@ -2,7 +2,7 @@
 // Generated from registry/globe-map/globe-map.spec.mjs: edit the spec, then run `pnpm generate`.
 // An orthographic Earth that turns slowly by itself: drag to spin it and fling to let it coast, places breathe on its face, arcs follow great circles with a light running along them, and choosing a place turns the globe to face it.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createGlobeMap, type MapPoint, type GlobeArc, type GeoInput } from '@uispace/core/globe-map'
+import { createGlobeMap, type MapPoint, type GlobeArc, type GeoInput } from '@uispace/maps/globe-map'
 
 export interface GlobeMapProps {
   geo: GeoInput

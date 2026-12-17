@@ -2,7 +2,7 @@
   // Generated from registry/uptime-monitor/uptime-monitor.spec.mjs: edit the spec, then run `pnpm generate`.
   // A status map of edge locations, each pin coloured by its health, beside a list of every location with its latency and uptime; choosing one on the map or in the list opens it in both, with its last 90 days.
   import { onMount, untrack } from 'svelte'
-  import { createUptimeMonitor, type EdgeRegion } from '@uispace/core/blocks/uptime-monitor'
+  import { createUptimeMonitor, type EdgeRegion } from '@uispace/maps/blocks/uptime-monitor'
   import Status from './status.svelte'
   import TileMap from './tile-map.svelte'
   import UptimeBars from './uptime-bars.svelte'

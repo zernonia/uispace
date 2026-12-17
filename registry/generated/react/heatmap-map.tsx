@@ -2,7 +2,7 @@
 // Generated from registry/heatmap-map/heatmap-map.spec.mjs: edit the spec, then run `pnpm generate`.
 // Where points crowd together, as heat on a street map or a globe: far out they melt into density weighted by value; zoom in and the heat gives way to the points themselves, and a click opens a point’s card.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createHeatmapMap, type MapPoint, type LngLat, type MapInstance } from '@uispace/core/heatmap-map'
+import { createHeatmapMap, type MapPoint, type LngLat, type MapInstance } from '@uispace/maps/heatmap-map'
 
 export interface HeatmapMapProps {
   points: MapPoint[]

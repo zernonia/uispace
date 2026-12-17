@@ -1,7 +1,7 @@
 // Analytics card: one headline number over a small dot map of where it comes from.
-import { define } from '../define'
-import type { MapPoint } from '../components/flow-map'
-import type { GeoInput } from '../components/map-kit'
+import { define } from '@uispace/core/define'
+import type { MapPoint } from '../flow-map'
+import type { GeoInput } from '../map-kit'
 export type { MapPoint, GeoInput }
 
 type Options = { label?: string; value: number; previous?: number; period?: string; geo: GeoInput; points: MapPoint[] }

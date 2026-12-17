@@ -1,7 +1,7 @@
 // Generated from registry/cluster-map/cluster-map.spec.mjs: edit the spec, then run `pnpm generate`.
 // Thousands of points on a street map, gathered into counted bubbles that split apart as you zoom: click a bubble to zoom to where it splits, click a point for its card; points are coloured by value in three steps.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import { createClusterMap, type MapPoint, type LngLat, type MapInstance } from '@uispace/core/cluster-map'
+import { createClusterMap, type MapPoint, type LngLat, type MapInstance } from '@uispace/maps/cluster-map'
 
 export interface ClusterMapProps {
   points: MapPoint[]

@@ -2,7 +2,7 @@
 // Regions filled by value in stepped shades of one colour, with a legend of the steps: the region under the pointer shows its value, a click zooms in on it, and the arrows walk the map west to east.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { createChoroplethMap, type MapValue, type GeoInput, type MapProjection } from '@uispace/core/choropleth-map'
+import { createChoroplethMap, type MapValue, type GeoInput, type MapProjection } from '@uispace/maps/choropleth-map'
 
 @Component({
   selector: 'us-choropleth-map',

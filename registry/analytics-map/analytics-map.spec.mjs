@@ -10,7 +10,7 @@ export default defineComponent({
   slug: 'analytics-map',
   block: 'Maps',
   description: 'Live visitors on a dot map of the world, with headline figures, the top countries and the split by device; while live, a visitor arrives every few seconds and lights up where they are.',
-  controller: { create: 'createAnalyticsMap', from: '@uispace/core/blocks/analytics-map', types: ['MapPoint', 'GeoInput', 'BarListItem', 'DonutDatum', 'VisitorFigure'] },
+  controller: { create: 'createAnalyticsMap', from: '@uispace/maps/blocks/analytics-map', types: ['MapPoint', 'GeoInput', 'BarListItem', 'DonutDatum', 'VisitorFigure'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

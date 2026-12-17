@@ -1,10 +1,10 @@
 // Analytics map: live visitors on a dot map, with headline figures, the top countries and the
 // split by device. While it is live, a visitor arrives every few seconds.
-import { define } from '../define'
-import type { MapPoint } from '../components/flow-map'
-import type { GeoInput } from '../components/map-kit'
-import type { BarListItem } from '../components/bar-list'
-import type { DonutDatum } from '../components/donut-chart'
+import { define } from '@uispace/core/define'
+import type { MapPoint } from '../flow-map'
+import type { GeoInput } from '../map-kit'
+import type { BarListItem } from '@uispace/core/bar-list'
+import type { DonutDatum } from '@uispace/core/donut-chart'
 import { keep } from './map-memo'
 export type { MapPoint, GeoInput, BarListItem, DonutDatum }
 

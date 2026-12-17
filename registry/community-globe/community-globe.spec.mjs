@@ -7,7 +7,7 @@ export default defineComponent({
   slug: 'community-globe',
   block: 'Maps',
   description: 'Where the members of a community are, on a turning globe, beside a list with each one’s local time; “Awake now” keeps only those in daytime, and choosing a member turns the globe to them.',
-  controller: { create: 'createCommunityGlobe', from: '@uispace/core/blocks/community-globe', types: ['GeoInput', 'CommunityMember'] },
+  controller: { create: 'createCommunityGlobe', from: '@uispace/maps/blocks/community-globe', types: ['GeoInput', 'CommunityMember'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

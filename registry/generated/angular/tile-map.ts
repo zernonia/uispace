@@ -2,7 +2,7 @@
 // A real street map you can drag, pinch and turn (MapLibre on CARTO basemaps, light or dark with the page) with markers on it: choosing one flies to it and opens its card, and the buttons zoom, point north again and fit every marker in view.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { createTileMap, type MapMarker, type LngLat, type MapInstance } from '@uispace/core/tile-map'
+import { createTileMap, type MapMarker, type LngLat, type MapInstance } from '@uispace/maps/tile-map'
 
 @Component({
   selector: 'us-tile-map',

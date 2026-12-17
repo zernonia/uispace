@@ -54,7 +54,7 @@ jobs:
         if: github.event_name == 'push'
         run: |
           tag="${GITHUB_REF_NAME#v}"
-          for f in packages/{core,theme,scenes,web,react,vue,svelte,solid,angular}/package.json; do
+          for f in packages/{core,theme,scenes,maps,web,react,vue,svelte,solid,angular}/package.json; do
             v=$(node -p "require('./$f').version")
             if [ "$v" != "$tag" ]; then echo "::error file=$f::version $v does not match tag v$tag"; exit 1; fi
           done

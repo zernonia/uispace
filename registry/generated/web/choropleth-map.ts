@@ -1,7 +1,7 @@
 // Generated from registry/choropleth-map/choropleth-map.spec.mjs: edit the spec, then run `pnpm generate`.
 // Regions filled by value in stepped shades of one colour, with a legend of the steps: the region under the pointer shows its value, a click zooms in on it, and the arrows walk the map west to east.
 // <us-choropleth-map>: set `geo`, `data`, `object`, `projection`, `steps`, `label`, `format`, `tint` as properties, listen for  (the event's detail).
-import { createChoroplethMap, type MapValue, type GeoInput, type MapProjection } from '@uispace/core/choropleth-map'
+import { createChoroplethMap, type MapValue, type GeoInput, type MapProjection } from '@uispace/maps/choropleth-map'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class ChoroplethMapElement extends HTMLElement {

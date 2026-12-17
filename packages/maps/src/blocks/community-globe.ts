@@ -1,8 +1,8 @@
 // Community globe: where the members are, on a turning globe, with each member's local time.
 // "Awake now" keeps only those for whom it is daytime; choosing a member turns the globe to them.
-import { define } from '../define'
-import type { MapPoint } from '../components/flow-map'
-import type { GeoInput } from '../components/map-kit'
+import { define } from '@uispace/core/define'
+import type { MapPoint } from '../flow-map'
+import type { GeoInput } from '../map-kit'
 import { keep } from './map-memo'
 export type { GeoInput }
 

@@ -5,7 +5,7 @@ export default defineComponent({
   name: 'ClusterMap',
   slug: 'cluster-map',
   description: 'Thousands of points on a street map, gathered into counted bubbles that split apart as you zoom: click a bubble to zoom to where it splits, click a point for its card; points are coloured by value in three steps.',
-  controller: { create: 'createClusterMap', from: '@uispace/core/cluster-map', types: ['MapPoint', 'LngLat', 'MapInstance'] },
+  controller: { create: 'createClusterMap', from: '@uispace/maps/cluster-map', types: ['MapPoint', 'LngLat', 'MapInstance'] },
   props: [
     { name: 'points', type: 'MapPoint[]', sync: 'setPoints' },
     // [longitude, latitude]; leave it out to fit the points.

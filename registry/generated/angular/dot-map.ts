@@ -2,7 +2,7 @@
 // The land as a grid of dots with places glowing on it, each sized by its value and breathing: pointing at one shows its value, the busiest are listed beside the map, and a place that grows flashes.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { createDotMap, type MapPoint, type GeoInput, type MapProjection } from '@uispace/core/dot-map'
+import { createDotMap, type MapPoint, type GeoInput, type MapProjection } from '@uispace/maps/dot-map'
 
 @Component({
   selector: 'us-dot-map',

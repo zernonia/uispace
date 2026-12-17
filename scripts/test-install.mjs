@@ -125,7 +125,7 @@ const TARBALLS = {}
 function packLocal() {
   const out = join(WORK, 'packages')
   mkdirSync(out, { recursive: true })
-  for (const name of ['core', 'theme', 'scenes', 'web', 'react', 'vue', 'svelte', 'solid', 'angular']) {
+  for (const name of ['core', 'theme', 'scenes', 'maps', 'web', 'react', 'vue', 'svelte', 'solid', 'angular']) {
     const r = run('pnpm', ['pack', '--pack-destination', out], join(root, 'packages', name))
     if (!r.ok) throw new Error(`pnpm pack ${name}: ${lastLines(r.out)}`)
   }

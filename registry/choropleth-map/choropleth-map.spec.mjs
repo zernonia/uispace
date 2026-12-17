@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'ChoroplethMap',
   slug: 'choropleth-map',
   description: 'Regions filled by value in stepped shades of one colour, with a legend of the steps: the region under the pointer shows its value, a click zooms in on it, and the arrows walk the map west to east.',
-  controller: { create: 'createChoroplethMap', from: '@uispace/core/choropleth-map', types: ['MapValue', 'GeoInput', 'MapProjection'] },
+  controller: { create: 'createChoroplethMap', from: '@uispace/maps/choropleth-map', types: ['MapValue', 'GeoInput', 'MapProjection'] },
   props: [
     // TopoJSON (world-atlas works as is) or a GeoJSON FeatureCollection.
     { name: 'geo', type: 'GeoInput', sync: 'setGeo' },

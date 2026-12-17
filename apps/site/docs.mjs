@@ -398,14 +398,17 @@ function partsDocs(spec) {
   return { list: parts, usage }
 }
 
-// The tile maps run on MapLibre 5, an optional peer of @uispace/core. Pinned: MapLibre 6 is a new
-// major, and a CLI that installs each package @latest (shadcn-svelte) would pick it and fail the peer.
+// The maps and the map blocks have their controllers in @uispace/maps (d3-geo and TopoJSON stay
+// out of core). The tile maps also run on MapLibre 5, an optional peer of @uispace/maps. Pinned:
+// MapLibre 6 is a new major, and a CLI that installs each package @latest (shadcn-svelte) would pick
+// it and fail the peer.
 const TILE_MAPS = new Set(['tile-map', 'route-map', 'cluster-map', 'geojson-map', 'heatmap-map', 'uptime-monitor', 'quake-watch', 'delivery-tracker', 'store-locator'])
+const MAPS = new Set([...TILE_MAPS, 'choropleth-map', 'flow-map', 'globe-map', 'dot-map', 'analytics-card', 'analytics-map', 'choropleth-report', 'community-globe', 'logistics-network'])
 
 function install(kind, pro, slug = '') {
   if (kind === 'primitive') return Object.fromEntries(FWS.map((f) => [f, [`@ui-sdk/${f}`, '@uispace/theme']]))
   const scene = kind === 'three' || kind === 'webgl'
-  const base = ['@uispace/core', '@uispace/theme', '@ui-sdk/core', 'animejs', ...(scene ? [pro ? '@uispace/pro' : '@uispace/scenes', 'three'] : []), ...(TILE_MAPS.has(slug) ? ['maplibre-gl@5'] : [])]
+  const base = ['@uispace/core', '@uispace/theme', '@ui-sdk/core', 'animejs', ...(scene ? [pro ? '@uispace/pro' : '@uispace/scenes', 'three'] : []), ...(MAPS.has(slug) ? ['@uispace/maps'] : []), ...(TILE_MAPS.has(slug) ? ['maplibre-gl@5'] : [])]
   return Object.fromEntries(FWS.map((f) => [f, f === 'web' ? [...base, '@uispace/web'] : base]))
 }
 
@@ -420,7 +423,7 @@ function autoFaq(e, spec, doc, reduced) {
     faq.push(['How do I change the colours?', 'Pass up to three CSS colours in `colors`. Without them the scene uses the theme’s primary colour and two partners, and follows the framework accent on this site.'])
   }
   if (e.kind !== 'primitive') {
-    faq.push(['Does it work the same in every framework?', 'Yes. The behaviour lives in one framework-free controller in `@uispace/core`' + (e.pro ? ' (or `@uispace/pro`)' : e.kind === 'three' || e.kind === 'webgl' ? ' (or `@uispace/scenes`)' : '') + '; the React, Vue, Svelte, Solid, Angular and Web Components files only mount it, pass props and forward events.'])
+    faq.push(['Does it work the same in every framework?', 'Yes. The behaviour lives in one framework-free controller in `@uispace/core`' + (e.pro ? ' (or `@uispace/pro`)' : e.kind === 'three' || e.kind === 'webgl' ? ' (or `@uispace/scenes`)' : MAPS.has(e.slug) ? ' (or `@uispace/maps`)' : '') + '; the React, Vue, Svelte, Solid, Angular and Web Components files only mount it, pass props and forward events.'])
     faq.push(['What about reduced motion?', visual ? 'With “reduce motion” turned on, the scene renders one still frame and stops animating; the pointer still answers.' : reduced ? 'It checks `prefers-reduced-motion` and skips its animation, landing straight on the final state. CSS transitions use the theme’s spring tokens, which drop to 0ms too.' : 'Its CSS transitions use the theme’s spring tokens, which drop to 0ms when “reduce motion” is on.'])
     faq.push(['How do I restyle it?', 'Every part has a `data-slot` (see Anatomy) and states show up as data attributes, so plain CSS can target anything. The theme sits in cascade layers, so your rules win without `!important`.'])
   } else {

@@ -1,8 +1,8 @@
 // Choropleth report: one metric by country on a choropleth, with tabs to switch the metric and
 // the leading countries ranked beside the map.
-import { define } from '../define'
-import type { GeoInput, MapValue } from '../components/choropleth-map'
-import type { BarListItem } from '../components/bar-list'
+import { define } from '@uispace/core/define'
+import type { GeoInput, MapValue } from '../choropleth-map'
+import type { BarListItem } from '@uispace/core/bar-list'
 import { keep } from './map-memo'
 export type { GeoInput, MapValue }
 

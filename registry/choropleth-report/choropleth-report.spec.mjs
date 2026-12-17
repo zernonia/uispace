@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'choropleth-report',
   block: 'Maps',
   description: 'A metric by country on a choropleth, with tabs that switch the metric and the leading countries ranked beside the map.',
-  controller: { create: 'createChoroplethReport', from: '@uispace/core/blocks/choropleth-report', types: ['GeoInput', 'MapValue', 'MapMetric'] },
+  controller: { create: 'createChoroplethReport', from: '@uispace/maps/blocks/choropleth-report', types: ['GeoInput', 'MapValue', 'MapMetric'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

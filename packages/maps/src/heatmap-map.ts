@@ -2,9 +2,9 @@
 // points melt into a heat layer weighted by their value; zooming in, the heat fades and the
 // points themselves appear, sized and coloured by value, and a click opens a point's card.
 import type { Map as MapLibre } from 'maplibre-gl'
-import { store } from '../store'
-import { formatter } from './chart-scale'
-import { reducedMotion } from './chart-kit'
+import { store } from '@uispace/core/store'
+import { formatter } from '@uispace/core/chart-scale'
+import { reducedMotion } from '@uispace/core/chart-kit'
 import { openMap, setSource, setLayer, themeColor, ATTRIBUTION, reportMap, atCenter, atZoom, type LngLat, type Viewport, type MapInstance } from './tile-kit'
 import type { MapPoint } from './flow-map'
 

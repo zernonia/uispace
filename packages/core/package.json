@@ -1117,42 +1117,6 @@
       "types": "./dist/blocks/activity-feed.d.ts",
       "import": "./dist/blocks/activity-feed.js"
     },
-    "./blocks/analytics-map": {
-      "types": "./dist/blocks/analytics-map.d.ts",
-      "import": "./dist/blocks/analytics-map.js"
-    },
-    "./blocks/analytics-card": {
-      "types": "./dist/blocks/analytics-card.d.ts",
-      "import": "./dist/blocks/analytics-card.js"
-    },
-    "./blocks/uptime-monitor": {
-      "types": "./dist/blocks/uptime-monitor.d.ts",
-      "import": "./dist/blocks/uptime-monitor.js"
-    },
-    "./blocks/choropleth-report": {
-      "types": "./dist/blocks/choropleth-report.d.ts",
-      "import": "./dist/blocks/choropleth-report.js"
-    },
-    "./blocks/quake-watch": {
-      "types": "./dist/blocks/quake-watch.d.ts",
-      "import": "./dist/blocks/quake-watch.js"
-    },
-    "./blocks/delivery-tracker": {
-      "types": "./dist/blocks/delivery-tracker.d.ts",
-      "import": "./dist/blocks/delivery-tracker.js"
-    },
-    "./blocks/logistics-network": {
-      "types": "./dist/blocks/logistics-network.d.ts",
-      "import": "./dist/blocks/logistics-network.js"
-    },
-    "./blocks/community-globe": {
-      "types": "./dist/blocks/community-globe.d.ts",
-      "import": "./dist/blocks/community-globe.js"
-    },
-    "./blocks/store-locator": {
-      "types": "./dist/blocks/store-locator.d.ts",
-      "import": "./dist/blocks/store-locator.js"
-    },
     "./treemap-chart": {
       "types": "./dist/components/treemap-chart.d.ts",
       "import": "./dist/components/treemap-chart.js"
@@ -1212,50 +1176,6 @@
     "./transform-box": {
       "types": "./dist/components/transform-box.d.ts",
       "import": "./dist/components/transform-box.js"
-    },
-    "./map-kit": {
-      "types": "./dist/components/map-kit.d.ts",
-      "import": "./dist/components/map-kit.js"
-    },
-    "./tile-kit": {
-      "types": "./dist/components/tile-kit.d.ts",
-      "import": "./dist/components/tile-kit.js"
-    },
-    "./choropleth-map": {
-      "types": "./dist/components/choropleth-map.d.ts",
-      "import": "./dist/components/choropleth-map.js"
-    },
-    "./flow-map": {
-      "types": "./dist/components/flow-map.d.ts",
-      "import": "./dist/components/flow-map.js"
-    },
-    "./dot-map": {
-      "types": "./dist/components/dot-map.d.ts",
-      "import": "./dist/components/dot-map.js"
-    },
-    "./tile-map": {
-      "types": "./dist/components/tile-map.d.ts",
-      "import": "./dist/components/tile-map.js"
-    },
-    "./route-map": {
-      "types": "./dist/components/route-map.d.ts",
-      "import": "./dist/components/route-map.js"
-    },
-    "./cluster-map": {
-      "types": "./dist/components/cluster-map.d.ts",
-      "import": "./dist/components/cluster-map.js"
-    },
-    "./geojson-map": {
-      "types": "./dist/components/geojson-map.d.ts",
-      "import": "./dist/components/geojson-map.js"
-    },
-    "./heatmap-map": {
-      "types": "./dist/components/heatmap-map.d.ts",
-      "import": "./dist/components/heatmap-map.js"
-    },
-    "./globe-map": {
-      "types": "./dist/components/globe-map.d.ts",
-      "import": "./dist/components/globe-map.js"
     }
   },
   "scripts": {
@@ -1264,28 +1184,16 @@
   },
   "peerDependencies": {
     "@ui-sdk/core": ">=0.1.0-beta.24",
-    "animejs": "^5.0.0",
-    "maplibre-gl": "^5.0.0"
+    "animejs": "^5.0.0"
   },
   "devDependencies": {
-    "@types/d3-geo": "^3.1.1",
-    "@types/geojson": "^7946.0.16",
-    "@types/topojson-client": "^3.1.5",
     "@ui-sdk/core": "0.1.0-beta.24",
-    "animejs": "^5.0.0",
-    "maplibre-gl": "^5.24.1"
+    "animejs": "^5.0.0"
   },
   "dependencies": {
-    "d3-geo": "^3.1.2",
-    "qrcode-generator": "^2.0.4",
-    "topojson-client": "^3.1.0"
+    "qrcode-generator": "^2.0.4"
   },
   "publishConfig": {
     "access": "public"
-  },
-  "peerDependenciesMeta": {
-    "maplibre-gl": {
-      "optional": true
-    }
   }
 }

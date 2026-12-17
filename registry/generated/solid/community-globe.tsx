@@ -1,7 +1,7 @@
 // Generated from registry/community-globe/community-globe.spec.mjs: edit the spec, then run `pnpm generate`.
 // Where the members of a community are, on a turning globe, beside a list with each one’s local time; “Awake now” keeps only those in daytime, and choosing a member turns the globe to them.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import { createCommunityGlobe, type GeoInput, type CommunityMember } from '@uispace/core/blocks/community-globe'
+import { createCommunityGlobe, type GeoInput, type CommunityMember } from '@uispace/maps/blocks/community-globe'
 import { GlobeMap } from './globe-map'
 
 export interface CommunityGlobeProps {

@@ -1,7 +1,7 @@
 // Generated from registry/quake-watch/quake-watch.spec.mjs: edit the spec, then run `pnpm generate`.
 // A heatmap of where earthquakes cluster, on a globe, with a magnitude filter that thins the heat and the strongest of them listed beside it.
 // <us-quake-watch>: set `heading`, `subheading`, `points`, `label`, `thresholds`, `minimum` as properties, listen for "filter" (the event's detail).
-import { createQuakeWatch, type MapPoint } from '@uispace/core/blocks/quake-watch'
+import { createQuakeWatch, type MapPoint } from '@uispace/maps/blocks/quake-watch'
 import { attr, text, toggle } from '@uispace/web/render'
 import { defineToggleGroup } from './toggle-group'
 import { defineHeatmapMap } from './heatmap-map'

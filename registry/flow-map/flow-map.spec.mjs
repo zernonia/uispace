@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'FlowMap',
   slug: 'flow-map',
   description: 'Places on a world map joined by arcs as thick as their flow, each with a light running along it: pointing at a place lights its routes and totals them, pointing at an arc shows its value.',
-  controller: { create: 'createFlowMap', from: '@uispace/core/flow-map', types: ['MapPoint', 'MapFlow', 'GeoInput', 'MapProjection'] },
+  controller: { create: 'createFlowMap', from: '@uispace/maps/flow-map', types: ['MapPoint', 'MapFlow', 'GeoInput', 'MapProjection'] },
   props: [
     // TopoJSON (world-atlas works as is) or a GeoJSON FeatureCollection, drawn as the land.
     { name: 'geo', type: 'GeoInput', sync: 'setGeo' },

@@ -1,7 +1,7 @@
 // Generated from registry/cluster-map/cluster-map.spec.mjs: edit the spec, then run `pnpm generate`.
 // Thousands of points on a street map, gathered into counted bubbles that split apart as you zoom: click a bubble to zoom to where it splits, click a point for its card; points are coloured by value in three steps.
 // <us-cluster-map>: set `points`, `center`, `zoom`, `radius`, `label`, `format`, `mapStyle` as properties, listen for "select", "viewportchange", "mapload" (the event's detail).
-import { createClusterMap, type MapPoint, type LngLat } from '@uispace/core/cluster-map'
+import { createClusterMap, type MapPoint, type LngLat } from '@uispace/maps/cluster-map'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class ClusterMapElement extends HTMLElement {

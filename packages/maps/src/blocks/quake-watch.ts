@@ -1,8 +1,8 @@
 // Quake watch: a heatmap of where earthquakes cluster, on a globe, with a magnitude filter and
 // the strongest of them listed.
-import { define } from '../define'
-import type { MapPoint } from '../components/flow-map'
-import type { BarListItem } from '../components/bar-list'
+import { define } from '@uispace/core/define'
+import type { MapPoint } from '../flow-map'
+import type { BarListItem } from '@uispace/core/bar-list'
 import { keep } from './map-memo'
 export type { MapPoint }
 

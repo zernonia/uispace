@@ -2,9 +2,9 @@
 // legend of the steps. The region under the pointer (or reached with the arrows) shows its value;
 // a click zooms in on it and a second click, Escape or the reset button zooms back out.
 import type { Feature, Geometry } from 'geojson'
-import { store } from '../store'
-import { formatter } from './chart-scale'
-import { whenVisible, speakTips } from './chart-kit'
+import { store } from '@uispace/core/store'
+import { formatter } from '@uispace/core/chart-scale'
+import { whenVisible, speakTips } from '@uispace/core/chart-kit'
 import { features, featureId, featureName, notAntarctica, fitWorld, type GeoInput, type MapProjection } from './map-kit'
 
 export type { GeoInput, MapProjection } from './map-kit'

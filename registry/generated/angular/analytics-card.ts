@@ -2,7 +2,7 @@
 // A compact card with one headline number and its change, over a small dot map of where it comes from.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { createAnalyticsCard, type MapPoint, type GeoInput } from '@uispace/core/blocks/analytics-card'
+import { createAnalyticsCard, type MapPoint, type GeoInput } from '@uispace/maps/blocks/analytics-card'
 import { DotMap } from './dot-map'
 
 @Component({

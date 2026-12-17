@@ -1,0 +1,159 @@
+{
+  "name": "@uispace/maps",
+  "version": "0.2.0",
+  "description": "uispace maps: drawn world maps (d3-geo) and tile maps (MapLibre), and the blocks built on them.",
+  "license": "MIT",
+  "author": "zernonia",
+  "homepage": "https://uispace.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zernonia/uispace.git",
+    "directory": "packages/maps"
+  },
+  "bugs": "https://github.com/zernonia/uispace/issues",
+  "keywords": [
+    "uispace",
+    "ui-sdk",
+    "maps",
+    "map",
+    "maplibre",
+    "d3-geo",
+    "choropleth",
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "angular",
+    "web-components"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./map-kit": {
+      "types": "./dist/map-kit.d.ts",
+      "import": "./dist/map-kit.js"
+    },
+    "./tile-kit": {
+      "types": "./dist/tile-kit.d.ts",
+      "import": "./dist/tile-kit.js"
+    },
+    "./maplibre": {
+      "types": "./dist/maplibre.d.ts",
+      "import": "./dist/maplibre.js"
+    },
+    "./choropleth-map": {
+      "types": "./dist/choropleth-map.d.ts",
+      "import": "./dist/choropleth-map.js"
+    },
+    "./flow-map": {
+      "types": "./dist/flow-map.d.ts",
+      "import": "./dist/flow-map.js"
+    },
+    "./globe-map": {
+      "types": "./dist/globe-map.d.ts",
+      "import": "./dist/globe-map.js"
+    },
+    "./dot-map": {
+      "types": "./dist/dot-map.d.ts",
+      "import": "./dist/dot-map.js"
+    },
+    "./tile-map": {
+      "types": "./dist/tile-map.d.ts",
+      "import": "./dist/tile-map.js"
+    },
+    "./route-map": {
+      "types": "./dist/route-map.d.ts",
+      "import": "./dist/route-map.js"
+    },
+    "./cluster-map": {
+      "types": "./dist/cluster-map.d.ts",
+      "import": "./dist/cluster-map.js"
+    },
+    "./geojson-map": {
+      "types": "./dist/geojson-map.d.ts",
+      "import": "./dist/geojson-map.js"
+    },
+    "./heatmap-map": {
+      "types": "./dist/heatmap-map.d.ts",
+      "import": "./dist/heatmap-map.js"
+    },
+    "./blocks/map-memo": {
+      "types": "./dist/blocks/map-memo.d.ts",
+      "import": "./dist/blocks/map-memo.js"
+    },
+    "./blocks/analytics-card": {
+      "types": "./dist/blocks/analytics-card.d.ts",
+      "import": "./dist/blocks/analytics-card.js"
+    },
+    "./blocks/analytics-map": {
+      "types": "./dist/blocks/analytics-map.d.ts",
+      "import": "./dist/blocks/analytics-map.js"
+    },
+    "./blocks/choropleth-report": {
+      "types": "./dist/blocks/choropleth-report.d.ts",
+      "import": "./dist/blocks/choropleth-report.js"
+    },
+    "./blocks/community-globe": {
+      "types": "./dist/blocks/community-globe.d.ts",
+      "import": "./dist/blocks/community-globe.js"
+    },
+    "./blocks/delivery-tracker": {
+      "types": "./dist/blocks/delivery-tracker.d.ts",
+      "import": "./dist/blocks/delivery-tracker.js"
+    },
+    "./blocks/logistics-network": {
+      "types": "./dist/blocks/logistics-network.d.ts",
+      "import": "./dist/blocks/logistics-network.js"
+    },
+    "./blocks/quake-watch": {
+      "types": "./dist/blocks/quake-watch.d.ts",
+      "import": "./dist/blocks/quake-watch.js"
+    },
+    "./blocks/store-locator": {
+      "types": "./dist/blocks/store-locator.d.ts",
+      "import": "./dist/blocks/store-locator.js"
+    },
+    "./blocks/uptime-monitor": {
+      "types": "./dist/blocks/uptime-monitor.d.ts",
+      "import": "./dist/blocks/uptime-monitor.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@uispace/core": "workspace:*",
+    "d3-geo": "^3.1.2",
+    "topojson-client": "^3.1.0"
+  },
+  "peerDependencies": {
+    "@ui-sdk/core": ">=0.1.0-beta.24",
+    "animejs": "^5.0.0",
+    "maplibre-gl": "^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "maplibre-gl": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/d3-geo": "^3.1.1",
+    "@types/geojson": "^7946.0.16",
+    "@types/topojson-client": "^3.1.5",
+    "@ui-sdk/core": "0.1.0-beta.24",
+    "animejs": "^5.0.0",
+    "maplibre-gl": "^5.24.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

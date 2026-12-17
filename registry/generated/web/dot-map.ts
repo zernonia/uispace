@@ -1,7 +1,7 @@
 // Generated from registry/dot-map/dot-map.spec.mjs: edit the spec, then run `pnpm generate`.
 // The land as a grid of dots with places glowing on it, each sized by its value and breathing: pointing at one shows its value, the busiest are listed beside the map, and a place that grows flashes.
 // <us-dot-map>: set `geo`, `points`, `object`, `projection`, `spacing`, `top`, `label`, `format` as properties, listen for  (the event's detail).
-import { createDotMap, type MapPoint, type GeoInput, type MapProjection } from '@uispace/core/dot-map'
+import { createDotMap, type MapPoint, type GeoInput, type MapProjection } from '@uispace/maps/dot-map'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class DotMapElement extends HTMLElement {

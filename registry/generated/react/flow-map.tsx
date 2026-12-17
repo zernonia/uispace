@@ -2,7 +2,7 @@
 // Generated from registry/flow-map/flow-map.spec.mjs: edit the spec, then run `pnpm generate`.
 // Places on a world map joined by arcs as thick as their flow, each with a light running along it: pointing at a place lights its routes and totals them, pointing at an arc shows its value.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createFlowMap, type MapPoint, type MapFlow, type GeoInput, type MapProjection } from '@uispace/core/flow-map'
+import { createFlowMap, type MapPoint, type MapFlow, type GeoInput, type MapProjection } from '@uispace/maps/flow-map'
 
 export interface FlowMapProps {
   geo: GeoInput

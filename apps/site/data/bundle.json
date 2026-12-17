@@ -45,8 +45,8 @@
       "label": "Everything in the root",
       "pkg": "@uispace/core",
       "code": "import * as all from '@uispace/core'",
-      "bytes": 202607,
-      "gzip": 70266,
+      "bytes": 184738,
+      "gzip": 63637,
       "whole": true
     },
     {
@@ -111,6 +111,22 @@
       "code": "import { createAurora } from '@uispace/scenes'",
       "bytes": 7175,
       "gzip": 3366,
+      "whole": false
+    },
+    {
+      "label": "One map",
+      "pkg": "@uispace/maps",
+      "code": "import { createChoroplethMap } from '@uispace/maps/choropleth-map'",
+      "bytes": 5272,
+      "gzip": 2564,
+      "whole": false
+    },
+    {
+      "label": "The same, from the package root",
+      "pkg": "@uispace/maps",
+      "code": "import { createChoroplethMap } from '@uispace/maps'",
+      "bytes": 5272,
+      "gzip": 2564,
       "whole": false
     }
   ],
@@ -250,27 +266,23 @@
       "name": "@uispace/core",
       "version": "0.2.0",
       "description": "Framework-free motion and gesture core for uispace.",
-      "packed": 505647,
-      "unpacked": 2378418,
-      "files": 640,
+      "packed": 470518,
+      "unpacked": 2239846,
+      "files": 598,
       "parts": {
-        "code": 1247253,
-        "docs": 1073382,
+        "code": 1111067,
+        "docs": 1074012,
         "skill": 13205,
-        "other": 44578
+        "other": 41562
       },
       "dependencies": [
-        "d3-geo",
-        "qrcode-generator",
-        "topojson-client"
+        "qrcode-generator"
       ],
       "peers": [
         "@ui-sdk/core",
         "animejs"
       ],
-      "optional": [
-        "maplibre-gl"
-      ]
+      "optional": []
     },
     {
       "name": "@uispace/theme",
@@ -312,6 +324,32 @@
         "@ui-sdk/core"
       ],
       "optional": []
+    },
+    {
+      "name": "@uispace/maps",
+      "version": "0.2.0",
+      "description": "uispace maps: drawn world maps (d3-geo) and tile maps (MapLibre), and the blocks built on them.",
+      "packed": 33322,
+      "unpacked": 143122,
+      "files": 49,
+      "parts": {
+        "code": 136706,
+        "docs": 0,
+        "skill": 0,
+        "other": 6416
+      },
+      "dependencies": [
+        "@uispace/core",
+        "d3-geo",
+        "topojson-client"
+      ],
+      "peers": [
+        "@ui-sdk/core",
+        "animejs"
+      ],
+      "optional": [
+        "maplibre-gl"
+      ]
     },
     {
       "name": "@uispace/web",
@@ -422,11 +460,11 @@
       "name": "@uispace/angular",
       "version": "0.2.0",
       "description": "uispace for Angular: Motion helpers and reactive utilities (injectDark, injectMagicKeys, injectSpring…).",
-      "packed": 6810,
-      "unpacked": 27232,
+      "packed": 6803,
+      "unpacked": 27218,
       "files": 8,
       "parts": {
-        "code": 24822,
+        "code": 24808,
         "docs": 550,
         "skill": 0,
         "other": 1860

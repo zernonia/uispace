@@ -1,7 +1,7 @@
 // Generated from registry/route-map/route-map.spec.mjs: edit the spec, then run `pnpm generate`.
 // A trip on a street map with its alternatives: choose a route on the map or in the list, then play to send a vehicle along it while the part behind it fades and the time and distance left count down.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import { createRouteMap, type MapRoute, type MapMarker, type LngLat, type MapInstance } from '@uispace/core/route-map'
+import { createRouteMap, type MapRoute, type MapMarker, type LngLat, type MapInstance } from '@uispace/maps/route-map'
 
 export interface RouteMapProps {
   routes: MapRoute[]

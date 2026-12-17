@@ -2,7 +2,7 @@
 // A status map of edge locations, each pin coloured by its health, beside a list of every location with its latency and uptime; choosing one on the map or in the list opens it in both, with its last 90 days.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { createUptimeMonitor, type EdgeRegion } from '@uispace/core/blocks/uptime-monitor'
+import { createUptimeMonitor, type EdgeRegion } from '@uispace/maps/blocks/uptime-monitor'
 import { Status } from './status'
 import { TileMap } from './tile-map'
 import { UptimeBars } from './uptime-bars'

@@ -1,7 +1,7 @@
 // Generated from registry/route-map/route-map.spec.mjs: edit the spec, then run `pnpm generate`.
 // A trip on a street map with its alternatives: choose a route on the map or in the list, then play to send a vehicle along it while the part behind it fades and the time and distance left count down.
 // <us-route-map>: set `routes`, `stops`, `selected`, `mapStyle`, `playback` as properties, listen for "select", "arrive", "viewportchange", "mapload" (the event's detail).
-import { createRouteMap, type MapRoute, type MapMarker } from '@uispace/core/route-map'
+import { createRouteMap, type MapRoute, type MapMarker } from '@uispace/maps/route-map'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class RouteMapElement extends HTMLElement {

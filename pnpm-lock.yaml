@@ -83,6 +83,9 @@ importers:
       '@uispace/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@uispace/maps':
+        specifier: workspace:*
+        version: link:../../packages/maps
       '@uispace/pro':
         specifier: workspace:*
         version: link:../../packages/pro
@@ -225,6 +228,9 @@ importers:
       '@uispace/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@uispace/maps':
+        specifier: workspace:*
+        version: link:../../packages/maps
       '@uispace/pro':
         specifier: workspace:*
         version: link:../../packages/pro
@@ -350,12 +356,25 @@ importers:
 
   packages/core:
     dependencies:
-      d3-geo:
-        specifier: ^3.1.2
-        version: 3.1.2
       qrcode-generator:
         specifier: ^2.0.4
         version: 2.0.4
+    devDependencies:
+      '@ui-sdk/core':
+        specifier: 0.1.0-beta.24
+        version: 0.1.0-beta.24
+      animejs:
+        specifier: ^5.0.0
+        version: 5.0.0(@types/three@0.187.0)(three@0.187.0)
+
+  packages/maps:
+    dependencies:
+      '@uispace/core':
+        specifier: workspace:*
+        version: link:../core
+      d3-geo:
+        specifier: ^3.1.2
+        version: 3.1.2
       topojson-client:
         specifier: ^3.1.0
         version: 3.1.0

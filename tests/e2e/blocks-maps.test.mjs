@@ -6,7 +6,7 @@ import { startBrowser, wait } from './helpers.mjs'
 import { ctx, FRAMEWORKS } from './shared.mjs'
 
 import.meta.glob([
-  '../../packages/core/src/blocks/{analytics-map,analytics-card,uptime-monitor,choropleth-report,quake-watch,delivery-tracker,logistics-network,community-globe,store-locator,map-memo}.ts',
+  '../../packages/maps/src/blocks/{analytics-map,analytics-card,uptime-monitor,choropleth-report,quake-watch,delivery-tracker,logistics-network,community-globe,store-locator,map-memo}.ts',
   '../../registry/{analytics-map,analytics-card,uptime-monitor,choropleth-report,quake-watch,delivery-tracker,logistics-network,community-globe,store-locator}/*.spec.mjs',
   '../../packages/theme/src/blocks-maps.css',
   '../../apps/playground/src/animated/maps-data.ts',

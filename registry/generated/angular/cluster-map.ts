@@ -2,7 +2,7 @@
 // Thousands of points on a street map, gathered into counted bubbles that split apart as you zoom: click a bubble to zoom to where it splits, click a point for its card; points are coloured by value in three steps.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { createClusterMap, type MapPoint, type LngLat, type MapInstance } from '@uispace/core/cluster-map'
+import { createClusterMap, type MapPoint, type LngLat, type MapInstance } from '@uispace/maps/cluster-map'
 
 @Component({
   selector: 'us-cluster-map',

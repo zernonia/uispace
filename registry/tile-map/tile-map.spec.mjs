@@ -5,7 +5,7 @@ export default defineComponent({
   name: 'TileMap',
   slug: 'tile-map',
   description: 'A real street map you can drag, pinch and turn (MapLibre on CARTO basemaps, light or dark with the page) with markers on it: choosing one flies to it and opens its card, and the buttons zoom, point north again and fit every marker in view.',
-  controller: { create: 'createTileMap', from: '@uispace/core/tile-map', types: ['MapMarker', 'LngLat', 'MapInstance'] },
+  controller: { create: 'createTileMap', from: '@uispace/maps/tile-map', types: ['MapMarker', 'LngLat', 'MapInstance'] },
   props: [
     { name: 'markers', type: 'MapMarker[]', sync: 'setMarkers', optional: true },
     // [longitude, latitude]; leave it out to fit the markers.

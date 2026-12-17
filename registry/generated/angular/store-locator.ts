@@ -2,7 +2,7 @@
 // Find a store: search the list, pick one in the list or on the map and both follow, and see which are open now.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { createStoreLocator, type StoreLocation } from '@uispace/core/blocks/store-locator'
+import { createStoreLocator, type StoreLocation } from '@uispace/maps/blocks/store-locator'
 import { InputGroup } from './input-group'
 import { TileMap } from './tile-map'
 

@@ -4,8 +4,8 @@
 import type { Marker } from 'maplibre-gl'
 import { maplibre } from './maplibre'
 import type { Map as MapLibre } from 'maplibre-gl'
-import { store } from '../store'
-import { reducedMotion } from './chart-kit'
+import { store } from '@uispace/core/store'
+import { reducedMotion } from '@uispace/core/chart-kit'
 import { openMap, ATTRIBUTION, type LngLat } from './tile-kit'
 import { reportMap, atCenter, atZoom, type Viewport, type MapInstance } from './tile-kit'
 

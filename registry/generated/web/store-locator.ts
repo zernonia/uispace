@@ -1,7 +1,7 @@
 // Generated from registry/store-locator/store-locator.spec.mjs: edit the spec, then run `pnpm generate`.
 // Find a store: search the list, pick one in the list or on the map and both follow, and see which are open now.
 // <us-store-locator>: set `heading`, `subheading`, `stores`, `query`, `selected` as properties, listen for "select" (the event's detail).
-import { createStoreLocator, type StoreLocation } from '@uispace/core/blocks/store-locator'
+import { createStoreLocator, type StoreLocation } from '@uispace/maps/blocks/store-locator'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
 import { defineInputGroup } from './input-group'
 import { defineTileMap } from './tile-map'

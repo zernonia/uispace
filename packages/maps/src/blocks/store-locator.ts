@@ -1,7 +1,7 @@
 // Store locator: search the stores, pick one in the list or on the map, and both follow. Each
 // store says whether it is open now.
-import { define } from '../define'
-import type { MapMarker } from '../components/tile-map'
+import { define } from '@uispace/core/define'
+import type { MapMarker } from '../tile-map'
 import { keep } from './map-memo'
 export type { MapMarker }
 

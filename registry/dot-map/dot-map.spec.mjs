@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'DotMap',
   slug: 'dot-map',
   description: 'The land as a grid of dots with places glowing on it, each sized by its value and breathing: pointing at one shows its value, the busiest are listed beside the map, and a place that grows flashes.',
-  controller: { create: 'createDotMap', from: '@uispace/core/dot-map', types: ['MapPoint', 'GeoInput', 'MapProjection'] },
+  controller: { create: 'createDotMap', from: '@uispace/maps/dot-map', types: ['MapPoint', 'GeoInput', 'MapProjection'] },
   props: [
     // TopoJSON (world-atlas works as is) or a GeoJSON FeatureCollection, drawn as dots.
     { name: 'geo', type: 'GeoInput', sync: 'setGeo' },

@@ -2,8 +2,8 @@
 // FeatureCollection are drawn in a colour per kind, with a legend whose entries show or hide
 // each kind. Pointing at a shape names it; clicking one fits the map to it and opens its card.
 import type { Map as MapLibre, MapMouseEvent } from 'maplibre-gl'
-import { store } from '../store'
-import { reducedMotion } from './chart-kit'
+import { store } from '@uispace/core/store'
+import { reducedMotion } from '@uispace/core/chart-kit'
 import { openMap, setSource, setLayer, themeColor, ATTRIBUTION, reportMap, atCenter, atZoom, type LngLat, type Viewport, type MapInstance } from './tile-kit'
 
 export type { LngLat, Viewport, MapInstance } from './tile-kit'
