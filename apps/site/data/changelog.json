@@ -3,6 +3,30 @@
   "date": "2026-12-17",
   "notes": [
    {
+    "text": "Ship the agent docs once, in @uispace/core",
+    "kind": "improved",
+    "pro": false,
+    "commit": "ee249c7"
+   },
+   {
+    "text": "Package sizes page",
+    "kind": "improved",
+    "pro": false,
+    "commit": "bfee0b6"
+   },
+   {
+    "text": "check:shake records what people download and run",
+    "kind": "improved",
+    "pro": false,
+    "commit": "0eadd1c"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "8916cf4"
+   },
+   {
     "text": "404: the field runs right up to the panel",
     "kind": "improved",
     "pro": false,
