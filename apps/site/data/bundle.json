@@ -45,8 +45,8 @@
       "label": "Everything in the root",
       "pkg": "@uispace/core",
       "code": "import * as all from '@uispace/core'",
-      "bytes": 203675,
-      "gzip": 70635,
+      "bytes": 185804,
+      "gzip": 63992,
       "whole": true
     },
     {
@@ -111,6 +111,22 @@
       "code": "import { createAurora } from '@uispace/scenes'",
       "bytes": 7175,
       "gzip": 3366,
+      "whole": false
+    },
+    {
+      "label": "One map",
+      "pkg": "@uispace/maps",
+      "code": "import { createChoroplethMap } from '@uispace/maps/choropleth-map'",
+      "bytes": 5272,
+      "gzip": 2564,
+      "whole": false
+    },
+    {
+      "label": "The same, from the package root",
+      "pkg": "@uispace/maps",
+      "code": "import { createChoroplethMap } from '@uispace/maps'",
+      "bytes": 5272,
+      "gzip": 2564,
       "whole": false
     }
   ],
@@ -250,27 +266,23 @@
       "name": "@uispace/core",
       "version": "0.2.0",
       "description": "Framework-free motion and gesture core for uispace.",
-      "packed": 507516,
-      "unpacked": 2384949,
-      "files": 640,
+      "packed": 472220,
+      "unpacked": 2246377,
+      "files": 598,
       "parts": {
-        "code": 1252861,
-        "docs": 1074305,
+        "code": 1116675,
+        "docs": 1074935,
         "skill": 13205,
-        "other": 44578
+        "other": 41562
       },
       "dependencies": [
-        "d3-geo",
-        "qrcode-generator",
-        "topojson-client"
+        "qrcode-generator"
       ],
       "peers": [
         "@ui-sdk/core",
         "animejs"
       ],
-      "optional": [
-        "maplibre-gl"
-      ]
+      "optional": []
     },
     {
       "name": "@uispace/theme",
@@ -312,6 +324,32 @@
         "@ui-sdk/core"
       ],
       "optional": []
+    },
+    {
+      "name": "@uispace/maps",
+      "version": "0.2.0",
+      "description": "uispace maps: drawn world maps (d3-geo) and tile maps (MapLibre), and the blocks built on them.",
+      "packed": 33321,
+      "unpacked": 143122,
+      "files": 49,
+      "parts": {
+        "code": 136706,
+        "docs": 0,
+        "skill": 0,
+        "other": 6416
+      },
+      "dependencies": [
+        "@uispace/core",
+        "d3-geo",
+        "topojson-client"
+      ],
+      "peers": [
+        "@ui-sdk/core",
+        "animejs"
+      ],
+      "optional": [
+        "maplibre-gl"
+      ]
     },
     {
       "name": "@uispace/web",
