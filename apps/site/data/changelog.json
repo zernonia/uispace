@@ -1,7 +1,37 @@
 [
  {
+  "date": "2026-12-18",
+  "notes": [
+   {
+    "text": "Pictures: JSON viewer, navbar mega, sheet and the templates with the mega menu",
+    "kind": "improved",
+    "pro": false,
+    "commit": "14d4e05"
+   },
+   {
+    "text": "Site: themed links (menu links, component parts) keep the theme's colour",
+    "kind": "improved",
+    "pro": false,
+    "commit": "ec06030"
+   },
+   {
+    "text": "JSON viewer on Tree, navbars on NavigationMenu, sheet gets drawer keyboard",
+    "kind": "improved",
+    "pro": false,
+    "commit": "9896b31"
+   }
+  ],
+  "added": []
+ },
+ {
   "date": "2026-12-17",
   "notes": [
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "c4b86fa"
+   },
    {
     "text": "Pictures: cards and anatomy for the components now on primitives",
     "kind": "improved",
