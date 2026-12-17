@@ -9,6 +9,7 @@ import { PAGE_FAQ } from './seo'
 import changelogData from '../data/changelog.json'
 import springs from '../data/springs.json'
 import compatData from '../data/compat.json'
+import bundleData from '../data/bundle.json'
 
 const SITE = 'https://uispace.dev'
 const REPO = 'https://github.com/zernonia/uispace'
@@ -350,5 +351,82 @@ export function compatibility() {
     <p class="dp-p">The check lives in the repository as <code>scripts/test-install.mjs</code>. It writes the data this page is drawn from.</p>
     ${snippet('pnpm test:install                 # the published packages and registry\npnpm test:install --local         # this checkout, packed and served locally\npnpm test:install --pm pnpm       # with pnpm, yarn or bun instead of npm\npnpm test:install --only svelte-kit', 'Terminal', true)}
     ${next([['Installation', '/installation/', 'install', 'Add uispace to your project'], ['CLI', '/cli/', 'terminal', 'What the shadcn CLIs install']])}
+  </div>`
+}
+
+// ---------------------------------------------------------------- Package sizes
+
+// From `pnpm check:shake` (scripts/check-shake.mjs): npm pack for each package, esbuild for what an
+// app ships.
+type SizePkg = { name: string; version: string; packed: number; unpacked: number; files: number; parts: { code: number; docs: number; skill: number; other: number }; dependencies: string[]; peers: string[]; optional: string[] }
+type SizeCost = { label: string; note: string; bytes: number; gzip: number }
+
+export function packageSizes() {
+  const b = bundleData as unknown as { bundler: string; packages?: SizePkg[]; whole?: SizeCost[]; theme: { bytes: number; gzip: number }; js: { label: string; pkg: string; gzip: number; whole: boolean }[] }
+  const pkgs = b.packages ?? [], costs = b.whole ?? []
+  const kB = (n: number) => (n >= 1024 * 100 ? Math.round(n / 1024) : Math.round((n / 1024) * 10) / 10).toLocaleString('en')
+  const cost = (label: string) => costs.find((c) => c.label === label)
+  const dock = cost('Dock in React'), deck = cost('Swipe deck in React'), both = cost('Dock and swipe deck together'), anime = cost('anime.js, as uispace uses it'), maps = cost('MapLibre GL')
+  const docs = pkgs.find((p) => p.name === '@uispace/react')?.parts.docs ?? 0
+
+  // 1. What each download is made of.
+  const maxU = Math.max(...pkgs.map((p) => p.unpacked))
+  const install = pkgs.map((p) => {
+    const seg = (k: keyof SizePkg['parts'], cls: string) => (p.parts[k] ? `<span class="sz-seg" data-part="${cls}" style="width:${((p.parts[k] / maxU) * 100).toFixed(2)}%" title="${cls}: ${kB(p.parts[k])} kB"></span>` : '')
+    return `<li><span class="sz-name"><code>${esc(p.name)}</code></span><span class="sz-track">${seg('code', 'code')}${seg('docs', 'docs')}${seg('skill', 'skill')}${seg('other', 'other')}</span><span class="sz-num">${kB(p.unpacked)} kB</span></li>`
+  }).join('')
+
+  // 2. What a few imports add to an app, gzipped, on a square-root scale so small ones stay visible.
+  const ships = costs.filter((c) => c.label !== 'Dock and swipe deck together')
+  const maxG = Math.sqrt(Math.max(...ships.map((c) => c.gzip)))
+  const shipBars = ships.map((c) => `<li><span class="sz-name">${esc(c.label)}<small>${esc(c.note)}</small></span><span class="sz-track"><span class="sz-seg" data-part="${c.label.startsWith('MapLibre') ? 'heavy' : 'code'}" style="width:${((Math.sqrt(c.gzip) / maxG) * 100).toFixed(2)}%"></span></span><span class="sz-num">${kB(c.gzip)} kB</span></li>`).join('')
+
+  // 3. Two components share their engines.
+  const shared = dock && deck && both ? `<figure class="doc-figure sz-shared" aria-label="Two components share their engines">
+      <div class="sz-compare">
+        <div><p class="sz-cap">Counted one by one</p><div class="sz-stack"><span style="flex:${dock.gzip}" data-part="code">Dock ${kB(dock.gzip)}</span><span style="flex:${deck.gzip}" data-part="docs">Swipe deck ${kB(deck.gzip)}</span></div><p class="sz-total">${kB(dock.gzip + deck.gzip)} kB</p></div>
+        <div><p class="sz-cap">In one app</p><div class="sz-stack" style="width:${((both.gzip / (dock.gzip + deck.gzip)) * 100).toFixed(1)}%"><span style="flex:${both.gzip}" data-part="code">Both ${kB(both.gzip)}</span></div><p class="sz-total">${kB(both.gzip)} kB</p></div>
+      </div>
+      <figcaption>The dock and the swipe deck each look like 15 to 19 kB on their own, because each count includes anime.js and UI SDK. Together they add ${kB(both.gzip)} kB, not ${kB(dock.gzip + deck.gzip)}: the engines are paid for once.</figcaption>
+    </figure>` : ''
+
+  const rows = pkgs.map((p) => `<tr><th scope="row"><code>${esc(p.name)}</code><small>${esc(p.version)}</small></th><td>${kB(p.packed)} kB</td><td>${kB(p.unpacked)} kB</td><td>${kB(p.parts.code)} kB</td><td>${p.peers.length ? p.peers.map((x) => `<code>${esc(x)}</code>`).join(' ') : '<span class="muted">none</span>'}${p.optional.length ? `<br><small>optional: ${p.optional.map((x) => `<code>${esc(x)}</code>`).join(' ')}</small>` : ''}</td></tr>`).join('')
+
+  return `<div class="page doc dp">
+    ${head('Package sizes', 'How big the uispace packages are to install, and how little of that reaches your users. Two different numbers, and the second is the one that matters.')}
+    <div class="sz-kpis">
+      <div><b>${dock ? kB(dock.gzip) : '–'} kB</b><span>a springy component in your app, gzipped, engines included</span></div>
+      <div><b>${b.js[0] ? kB(b.js[0].gzip) : '–'} kB</b><span>one controller on its own, gzipped</span></div>
+      <div><b>${kB(b.theme.gzip)} kB</b><span>the whole theme stylesheet, gzipped, cached once</span></div>
+    </div>
+    <h2 class="doc-h2">${icon('package')}What you download</h2>
+    <p class="dp-p">Each package ships its built code, its types, and a copy of the docs written for coding agents: <code>docs/components.md</code> (every component's API in one file, about ${(docs / 1048576).toFixed(1)} MB) and <code>llms.txt</code>, plus the agent skill. The docs are why a framework package is about a megabyte on disk while its code is ten or twenty kilobytes. None of it is imported, so none of it is bundled.</p>
+    <figure class="doc-figure sz-chart" aria-label="What each package's files are, unpacked">
+      <ul class="sz-bars">${install}</ul>
+      <p class="sz-legend">${[['code', 'Code and types'], ['docs', 'Docs for agents'], ['skill', 'Agent skill'], ['other', 'Other']].map(([k, l]) => `<span class="sz-key"><i data-part="${k}"></i>${l}</span>`).join('')}</p>
+      <figcaption>Unpacked size of each package on npm, by what its files are.</figcaption>
+    </figure>
+    <div class="cm-table-wrap" tabindex="0" role="region" aria-label="Package sizes"><table class="cm-table sz-table">
+      <thead><tr><th scope="col">Package</th><th scope="col">Download</th><th scope="col">On disk</th><th scope="col">Of it, code</th><th scope="col">Needs</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+    <h2 class="doc-h2">${icon('eye')}What your users download</h2>
+    <p class="dp-p">An app ships only what it imports. Every package is ES modules, marked free of side effects, so a bundler drops every component you don't use; a component is its generated file plus its controller in <code>@uispace/core</code>. These are measured the way your bundler sees them (${esc(b.bundler)}, then gzipped), with the framework itself left out because your app has it already.</p>
+    <figure class="doc-figure sz-chart" aria-label="What each import adds to an app, gzipped">
+      <ul class="sz-bars sz-ship">${shipBars}</ul>
+      <figcaption>Gzipped, on a square-root scale so the small ones stay visible.</figcaption>
+    </figure>
+    <h2 class="doc-h2">${icon('layers')}Engines are shared</h2>
+    <p class="dp-p">Most of a springy component's weight is anime.js and the UI SDK gesture helpers, not the component. Each component imports only the parts of anime.js it animates with (all of them together, as uispace uses it, come to ${anime ? kB(anime.gzip) : '20'} kB gzipped). Your first animated component brings them; every one after adds only its own code.</p>
+    ${shared}
+    <h2 class="doc-h2">${icon('map')}The heavy parts are opt-in</h2>
+    <ul class="notes">
+      <li><b>Tile maps:</b> the tile, route, cluster, GeoJSON and heatmap maps use MapLibre GL, about ${maps ? kB(maps.gzip) : '280'} kB gzipped. It is an optional peer, installed only when you add one of those maps, and loaded only by them. The drawn maps (choropleth, flow, globe, dot) don't use it.</li>
+      <li><b>WebGL scenes</b> live in <code>@uispace/scenes</code>, a separate package, and each is a few kilobytes of shader on raw WebGL.</li>
+      <li><b>The theme</b> is one stylesheet for every component, ${kB(b.theme.gzip)} kB gzipped. Bundlers can't tree-shake CSS, so it is loaded once and cached; see <a href="/philosophy/">Philosophy</a> for its parts.</li>
+    </ul>
+    <h2 class="doc-h2">${icon('ruler')}How these are measured</h2>
+    <p class="dp-p">Every number on this page comes from <code>pnpm check:shake</code> in the repository, run on each release: <code>npm pack --dry-run</code> for each package, and esbuild bundles of real imports for what an app ships. The same script fails the build if importing one thing starts dragging in another.</p>
+    ${next([['Philosophy', '/philosophy/', 'docs', 'Why it is built this way'], ['Installation', '/installation/', 'install', 'Add uispace to your project']])}
   </div>`
 }
