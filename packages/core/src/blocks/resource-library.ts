@@ -19,7 +19,7 @@ export function createResourceLibrary(options: Options) {
       const tabs = [{ id: '', label: 'All' }, ...kinds.map((k) => ({ id: k, label: `${k}s` }))].map((t, i) => ({ ...t, i, on: t.id === l.tab }))
       const at = tabs.findIndex((t) => t.on)
       return {
-        heading: p.heading ?? '', subheading: p.subheading ?? '', tabs, at, count: tabs.length,
+        heading: p.heading ?? '', subheading: p.subheading ?? '', tabs, at, count: tabs.length, tabPick: l.tab ?? '',
         cards: all.filter((r) => !l.tab || r.kind === l.tab).map((r, i) => ({ ...r, key: `${l.tab}:${r.id}`, i, hue: r.hue ?? (i * 63 + 200) % 360, kindId: r.kind.toLowerCase(),
           meta: r.minutes ? `${r.minutes} min ${r.kind === 'Video' || r.kind === 'Webinar' ? 'watch' : 'read'}` : 'Free download' })),
       }

@@ -23,6 +23,7 @@ export function createProductGrid(options: Options) {
       return {
         heading: p.heading ?? '', subheading: p.subheading ?? '',
         cats: [{ id: '', label: 'All', on: !l.cat }, ...cats.map((c) => ({ id: c, label: c, on: l.cat === c }))],
+        sortPick: l.sort, catPick: l.cat || '',
         sorts: [sort('featured', 'Featured'), sort('low', 'Price ↑'), sort('high', 'Price ↓')],
         count: `${items.length} products`,
         items: items.map((x, i) => ({ ...x, key: `${l.cat}:${l.sort}:${x.id}`, i, money: money(x.price), badge: x.badge ?? '', saved: l.saved.includes(x.id), added: l.added.includes(x.id),

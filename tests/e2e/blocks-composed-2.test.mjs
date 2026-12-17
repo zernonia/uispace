@@ -237,7 +237,7 @@ for (const fw of FRAMEWORKS) {
     assert.match(await textOf('#sign-contract [data-slot=status]'), /Signed by/, 'signed')
 
     await visit('feedback-form')
-    await tap('#feedback-form [data-slot=feedback-form-moods] button', 4)
+    await tap('#feedback-form [data-part=feedback-form-moods] [role=radio]', 4)
     await tapText('#feedback-form [data-slot=toggle-group]', 'Docs')
     await tapText('#feedback-form form', 'Send feedback')
     assert.equal(await count('#feedback-form [data-slot=feedback-form-thanks]'), 1, 'thanks')

@@ -4,6 +4,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createEventsList, type EventItem } from '@uispace/core/blocks/events-list'
 
+import { Radio, RadioGroup } from '@ui-sdk/react/radio'
+
 export interface EventsListProps {
   heading: string
   subheading?: string
@@ -32,11 +34,11 @@ export function EventsList(props: EventsListProps) {
   return (
     <section data-slot="events-list" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
       <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
-      <div data-slot="events-list-chips" role="radiogroup" aria-label="Where">
+      <RadioGroup data-part="events-list-chips" data-variant="chips" aria-label="Where" value={state.filterPick} onValueChange={($value: any) => controller.filter($value)}>
         {state.chips.map((c) => (
-          <button key={c.id} type="button" role="radio" aria-checked={c.on ? 'true' : 'false'} onClick={() => controller.filter(c.id)}>{c.label}</button>
+          <Radio key={c.id} value={c.id}>{c.label}</Radio>
         ))}
-      </div>
+      </RadioGroup>
       <div data-slot="events-list-body">
         {state.groups.map((g) => (
           <section key={g.id} data-slot="events-list-month">

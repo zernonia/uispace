@@ -4,8 +4,11 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { createSettingsProfile, type Profile } from '@uispace/core/blocks/settings-profile'
 
+import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
+
 @Component({
   selector: 'us-settings-profile',
+  imports: [Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="settings-profile" data-block [attr.data-visible]="state().visible ? '' : undefined">
@@ -23,9 +26,9 @@ import { createSettingsProfile, type Profile } from '@uispace/core/blocks/settin
           </span>
           <div>
             <b>{{ state().shown }}</b>
-            <div data-slot="settings-profile-hues" role="radiogroup" aria-label="Avatar colour">
+            <div uiRadioGroup [value]="state().huePick" data-part="settings-profile-hues" data-variant="swatches" aria-label="Avatar colour" (valueChange)="controller.hue($any($event))">
               @for (h of state().hues; track h.id) {
-                <button type="button" role="radio" [attr.aria-checked]="h.on ? 'true' : 'false'" [attr.aria-label]="h.label" (click)="controller.hue(h.h)" [style.--hue]="h.h"></button>
+                <button uiRadio [value]="h.id" [attr.aria-label]="h.label" [style.--hue]="h.h"></button>
               }
             </div>
           </div>

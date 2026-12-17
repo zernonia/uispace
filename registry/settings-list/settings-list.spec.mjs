@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each, when } from '../spec.mjs'
+import { defineComponent, el, text, each, when, prim } from '../spec.mjs'
 
 export default defineComponent({
   name: 'SettingsList',
@@ -22,8 +22,8 @@ export default defineComponent({
       each('s', 'g.items', 's.id', el('div', { 'data-slot': 'settings-list-row', '--i': 's.i' }, [
         el('span', { 'data-slot': 'settings-list-text' }, [el('b', {}, [text('s.label'), when('s.saved', el('em', { 'data-slot': 'settings-list-saved', role: 'status' }, ['Saved']))]), el('small', {}, [text('s.text')])]),
         when('s.isSwitch', el('button', { type: 'button', role: 'switch', 'data-slot': 'settings-list-switch', ':aria-checked': "s.on ? 'true' : 'false'", ':aria-label': 's.label', '@click': 'controller.flip(s.id)' }, [el('i')])),
-        when('s.isChoice', el('span', { 'data-slot': 'settings-list-choice', role: 'radiogroup', ':aria-label': 's.label' }, [
-          each('o', 's.options', 'o.id', el('button', { type: 'button', role: 'radio', ':aria-checked': "o.on ? 'true' : 'false'", '@click': 'controller.choose(s.id, o.id)' }, [text('o.label')])),
+        when('s.isChoice', prim('SegmentedControl', { 'data-part': 'settings-list-choice', ':value': "s.pick", '@valueChange': "controller.choose(s.id, $value)", ':aria-label': 's.label' }, [prim('SegmentedControlIndicator'), 
+          each('o', 's.options', 'o.id', prim('SegmentedControlItem', { ':value': "o.id" }, [text('o.label')])),
         ])),
       ])),
     ])),

@@ -4,6 +4,8 @@
   import { onMount, untrack } from 'svelte'
   import { createCtaDownload, type Platform } from '@uispace/core/blocks/cta-download'
 
+  import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/svelte/segmented-control'
+
   let { heading, subheading, app, version, platforms, ondownload }: {
     heading: string
     subheading?: string
@@ -46,11 +48,12 @@
     <div data-slot="cta-download-copy">
       <h2>{view.heading}</h2>
       <p>{view.subheading}</p>
-      <div data-slot="cta-download-platforms" role="radiogroup" aria-label="Platform">
+      <SegmentedControl data-part="cta-download-platforms" aria-label="Platform" value={view.platformPick} onValueChange={($value: any) => controller.choose($value)}>
+        <SegmentedControlIndicator></SegmentedControlIndicator>
         {#each view.platforms as x (x.id)}
-          <button type="button" role="radio" aria-checked={x.on ? 'true' : 'false'} onclick={() => controller.choose(x.id)}>{x.label}</button>
+          <SegmentedControlItem value={x.id}>{x.label}</SegmentedControlItem>
         {/each}
-      </div>
+      </SegmentedControl>
       <button type="button" data-slot="cta-download-button" data-busy={view.busy ? '' : undefined} data-done={view.done ? '' : undefined} onclick={() => controller.download()}>
         <i aria-hidden="true"></i>
         <span aria-live="polite">{view.label}</span>

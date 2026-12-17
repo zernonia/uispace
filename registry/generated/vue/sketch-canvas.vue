@@ -4,6 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createSketchCanvas, type SketchStroke } from '@uispace/core/sketch-canvas'
 
+import { Radio, RadioGroup } from '@ui-sdk/vue/radio'
+
 const props = defineProps<{ strokes?: SketchStroke[]; colors?: string[]; sizes?: number[]; background?: string }>()
 const emit = defineEmits<{ change: [event: { strokes: SketchStroke[] }] }>()
 
@@ -56,12 +58,12 @@ onBeforeUnmount(() => {
           </svg>
         </button>
       </div>
-      <div data-slot="sketch-canvas-group" role="radiogroup" aria-label="Colour">
-        <button v-for="c in state.colors" :key="c.id" type="button" role="radio" data-slot="sketch-canvas-swatch" :aria-label="c.label" :aria-checked="c.on ? 'true' : 'false'" @click="controller.setColor(c.value)" :style="{ '--c': c.value }"></button>
-      </div>
-      <div data-slot="sketch-canvas-group" role="radiogroup" aria-label="Size">
-        <button v-for="z in state.sizes" :key="z.id" type="button" role="radio" data-slot="sketch-canvas-size" :aria-label="z.label" :aria-checked="z.on ? 'true' : 'false'" @click="controller.setSize(z.value)" :style="{ '--dot': z.dot, '--c': state.color }"></button>
-      </div>
+      <RadioGroup data-part="sketch-canvas-group" aria-label="Colour" :value="state.colorPick" @value-change="($value: any) => controller.setColor($value)">
+        <Radio v-for="c in state.colors" :key="c.id" data-part="sketch-canvas-swatch" :aria-label="c.label" :style="{ '--c': c.value }" :value="c.value"></Radio>
+      </RadioGroup>
+      <RadioGroup data-part="sketch-canvas-group" aria-label="Size" :value="state.sizePick" @value-change="($value: any) => controller.setSize($value)">
+        <Radio v-for="z in state.sizes" :key="z.id" data-part="sketch-canvas-size" :aria-label="z.label" :style="{ '--dot': z.dot, '--c': state.color }" :value="z.id"></Radio>
+      </RadioGroup>
       <div data-slot="sketch-canvas-group">
         <button type="button" data-slot="sketch-canvas-button" aria-label="Undo" title="Undo" :disabled="!state.canUndo" @click="controller.undo()">
           <svg viewBox="0 0 24 24" aria-hidden="true" data-icon="">

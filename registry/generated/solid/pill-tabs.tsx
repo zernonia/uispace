@@ -3,6 +3,8 @@
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import { createPillTabs, type PillTab } from '@uispace/core/pill-tabs'
 
+import { Tabs, TabsList, TabsTab } from '@ui-sdk/solid/tabs'
+
 export interface PillTabsProps {
   items: PillTab[]
   value?: string
@@ -31,14 +33,18 @@ export function PillTabs(props: PillTabsProps) {
   })
 
   return (
-    <div data-slot="pill-tabs" role="tablist" ref={root}>
+    <div data-slot="pill-tabs" ref={root}>
       <span data-slot="pill-tabs-hover" aria-hidden="true"></span>
       <span data-slot="pill-tabs-pill" aria-hidden="true"></span>
-      <For each={state().items} keyed={(item: any) => item.id}>
-        {(item$: () => any) => (
-          <button type="button" role="tab" data-slot="pill-tabs-tab" data-id={item$().id} aria-selected={state().value === item$().id ? 'true' : 'false'} onClick={() => controller.select(item$().id)}>{item$().label}</button>
-        )}
-      </For>
+      <Tabs data-part="pill-tabs-root" value={state().value} onValueChange={($value: any) => controller.select($value)}>
+        <TabsList data-part="pill-tabs-list">
+          <For each={state().items} keyed={(item: any) => item.id}>
+            {(item$: () => any) => (
+              <TabsTab data-part="pill-tabs-tab" data-id={item$().id} value={item$().id}>{item$().label}</TabsTab>
+            )}
+          </For>
+        </TabsList>
+      </Tabs>
     </div>
   )
 }

@@ -4,8 +4,11 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { createProductDetail, type ProductInfo, type ProductShade } from '@uispace/core/blocks/product-detail'
 
+import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
+
 @Component({
   selector: 'us-product-detail',
+  imports: [Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="product-detail" data-block [attr.data-visible]="state().visible ? '' : undefined" [style.--hue]="state().hue">
@@ -57,9 +60,9 @@ import { createProductDetail, type ProductInfo, type ProductShade } from '@uispa
         <p data-slot="product-detail-text">{{ state().description }}</p>
         <div data-slot="product-detail-pick">
           <span>Colour <b>{{ state().colorName }}</b></span>
-          <div data-slot="product-detail-colors" role="radiogroup" aria-label="Colour">
+          <div uiRadioGroup [value]="state().colorPick" data-part="product-detail-colors" data-variant="swatches" aria-label="Colour" (valueChange)="controller.color($any($event))">
             @for (c of state().colors; track c.name) {
-              <button type="button" role="radio" [attr.aria-checked]="c.on ? 'true' : 'false'" [attr.aria-label]="c.label" (click)="controller.color(c.i)" [style.--c]="c.hue"></button>
+              <button uiRadio [value]="c.v" [attr.aria-label]="c.label" [style.--c]="c.hue"></button>
             }
           </div>
         </div>
@@ -70,9 +73,9 @@ import { createProductDetail, type ProductInfo, type ProductShade } from '@uispa
               <em role="alert"> · choose a size</em>
             }
           </span>
-          <div data-slot="product-detail-sizes" role="radiogroup" aria-label="Size" [attr.data-warn]="state().warn ? '' : undefined">
+          <div uiRadioGroup [value]="state().sizePick" data-part="product-detail-sizes" data-variant="tiles" aria-label="Size" [attr.data-warn]="state().warn ? '' : undefined" (valueChange)="controller.size($any($event))">
             @for (s of state().sizes; track s.id) {
-              <button type="button" role="radio" [attr.aria-checked]="s.on ? 'true' : 'false'" (click)="controller.size(s.s)">{{ s.s }}</button>
+              <button uiRadio [value]="s.s">{{ s.s }}</button>
             }
           </div>
         </div>

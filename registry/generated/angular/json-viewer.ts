@@ -4,27 +4,42 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { createJsonViewer } from '@uispace/core/json-viewer'
 
+import { Tree, TreeItem, TreeItemIndicator, TreeItemLabel } from '@ui-sdk/angular/tree'
+
 @Component({
   selector: 'us-json-viewer',
+  imports: [Tree, TreeItem, TreeItemIndicator, TreeItemLabel],
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="json-viewer" role="tree" aria-label="JSON">
-      @for (r of state().rows; track r.id) {
-        <div data-slot="json-viewer-row" [attr.role]="r.close ? 'none' : 'treeitem'" [attr.aria-expanded]="r.branch ? (r.open ? 'true' : 'false') : undefined" [style.--depth]="r.depth" [style.--i]="r.i">
-          @if (r.branch) {
-            <button type="button" data-slot="json-viewer-toggle" [attr.aria-label]="r.open ? 'Fold' : 'Unfold'" [attr.data-open]="r.open ? '' : undefined" (click)="controller.toggle(r.path)"></button>
-          } @else {
-            <span data-slot="json-viewer-spacer"></span>
-          }
-          @if (r.key) {
-            <span data-slot="json-viewer-key">{{ r.key }}:</span>
-          }
-          <span data-slot="json-viewer-value" [attr.data-type]="r.type">{{ r.value }}</span>
-          @if (r.comma) {
-            <span data-slot="json-viewer-comma">,</span>
-          }
-        </div>
-      }
+    <div data-slot="json-viewer">
+      <div uiTree mode="none" [items]="state().items" [expanded]="state().expanded" data-part="json-viewer-tree" aria-label="JSON" (expandedChange)="controller.setExpanded($any($event))">
+        @for (r of state().rows; track r.id) {
+          <div uiTreeItem [value]="r.path" data-part="json-viewer-row" [style.--depth]="r.depth" [style.--i]="r.i">
+            <span uiTreeItemLabel data-part="json-viewer-label">
+              @if (r.branch) {
+                <span uiTreeItemIndicator data-part="json-viewer-toggle"></span>
+              } @else {
+                <span data-part="json-viewer-spacer"></span>
+              }
+              @if (r.key) {
+                <span data-part="json-viewer-key">{{ r.key }}:</span>
+              }
+              <span data-part="json-viewer-value" [attr.data-type]="r.type">{{ r.value }}</span>
+              @if (r.comma) {
+                <span data-part="json-viewer-comma">,</span>
+              }
+            </span>
+            @for (c of r.after; track c.id) {
+              <div data-part="json-viewer-close" aria-hidden="true" [style.--depth]="c.depth">
+                <span data-part="json-viewer-value" data-type="close">{{ c.value }}</span>
+                @if (c.comma) {
+                  <span data-part="json-viewer-comma">,</span>
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
     </div>
   `,
 })

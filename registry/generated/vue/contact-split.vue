@@ -4,6 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createContactSplit, type ContactWay } from '@uispace/core/blocks/contact-split'
 
+import { Radio, RadioGroup } from '@ui-sdk/vue/radio'
+
 const props = defineProps<{ heading: string; subheading?: string; ways: ContactWay[]; topics?: string[]; city?: string }>()
 const emit = defineEmits<{ send: [event: { topic: string; name: string; email: string; message: string }] }>()
 
@@ -48,9 +50,9 @@ onBeforeUnmount(() => {
       <div data-slot="contact-split-side">
         <template v-if="!state.done">
           <form data-slot="contact-split-form" novalidate>
-            <div data-slot="contact-split-topics" role="radiogroup" aria-label="Topic">
-              <button v-for="t in state.topics" :key="t.id" type="button" role="radio" :aria-checked="t.on ? 'true' : 'false'" @click="controller.topic(t.t)">{{ t.t }}</button>
-            </div>
+            <RadioGroup data-part="contact-split-topics" data-variant="chips" aria-label="Topic" :value="state.topicPick" @value-change="($value: any) => controller.topic($value)">
+              <Radio v-for="t in state.topics" :key="t.id" :value="t.id">{{ t.t }}</Radio>
+            </RadioGroup>
             <label><span>Name</span><input name="name" autocomplete="name" /></label>
             <label>
               <span>Email</span>

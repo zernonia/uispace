@@ -140,9 +140,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Links take the text colour around them, except a link dressed as a button: the theme colours
-   that (white on the primary fill), and an unlayered rule here would win over it. */
-:where(a:not([data-slot="button"])) {
+/* Links take the text colour around them, except a link the theme dresses (a button, a menu's
+   link, a component's part): an unlayered rule here would win over the theme's colour. */
+:where(a:not([data-slot="button"], [data-slot="navigation-menu-link"], [data-part])) {
   color: inherit;
 }
 

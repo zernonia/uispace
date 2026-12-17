@@ -22,12 +22,13 @@ export function createSettingsProfile(options: Options) {
       return {
         name: pr.name, username: pr.username, email: pr.email, bio: pr.bio ?? '', avatar: pr.avatar ?? '', hue, dirty: l.dirty, saved: l.saved,
         initials: name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase(), shown: name,
+        huePick: hue == null ? null : String(hue),
         hues: (p.hues ?? []).map((h) => ({ id: String(h), h, on: h === hue, label: `Colour ${h}` })),
       }
     },
     actions: (ctx) => ({
-      hue(h: number) {
-        ctx.update({ hue: h, dirty: true, saved: false })
+      hue(h: number | string) {
+        ctx.update({ hue: Number(h), dirty: true, saved: false })
       },
       reset() {
         const pr = ctx.props().profile

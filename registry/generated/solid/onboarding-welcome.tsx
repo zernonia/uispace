@@ -3,6 +3,8 @@
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import { createOnboardingWelcome, type Choice } from '@uispace/core/blocks/onboarding-welcome'
 
+import { Radio, RadioGroup } from '@ui-sdk/solid/radio'
+
 export interface OnboardingWelcomeProps {
   product?: string
   roles: Choice[]
@@ -45,18 +47,18 @@ export function OnboardingWelcome(props: OnboardingWelcomeProps) {
             <div data-slot="onboarding-welcome-step" aria-hidden={state().step !== 0 ? 'true' : undefined}>
               <h2>{'Welcome to '}{state().product}. What do you do?</h2>
               <p>We’ll tune examples and templates to fit.</p>
-              <div data-slot="onboarding-welcome-chips" role="radiogroup" aria-label="Role">
+              <RadioGroup data-part="onboarding-welcome-chips" data-variant="chips" aria-label="Role" value={state().rolePick} onValueChange={($value: any) => controller.role($value)}>
                 <For each={state().roles} keyed={(r: any) => r.id}>
                   {(r$: () => any) => (
-                    <button type="button" role="radio" aria-checked={r$().on ? 'true' : 'false'} onClick={() => controller.role(r$().id)} style={{ '--i': r$().i }}>
+                    <Radio style={{ '--i': r$().i }} value={r$().id}>
                       <Show when={r$().emoji}>
                         <span aria-hidden="true">{r$().emoji}</span>
                       </Show>
                       {r$().label}
-                    </button>
+                    </Radio>
                   )}
                 </For>
-              </div>
+              </RadioGroup>
             </div>
             <div data-slot="onboarding-welcome-step" aria-hidden={state().step !== 1 ? 'true' : undefined}>
               <h2>What are you building?</h2>

@@ -4,6 +4,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createProductGrid, type ShopItem } from '@uispace/core/blocks/product-grid'
 
+import { Radio, RadioGroup } from '@ui-sdk/react/radio'
+
 export interface ProductGridProps {
   heading: string
   subheading?: string
@@ -35,18 +37,18 @@ export function ProductGrid(props: ProductGridProps) {
     <section data-slot="product-grid" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
       <header data-slot="product-grid-head">
         <div><h2>{state.heading}</h2><p>{state.subheading}</p></div>
-        <div data-slot="product-grid-sort" role="radiogroup" aria-label="Sort">
+        <RadioGroup data-part="product-grid-sort" data-variant="chips" aria-label="Sort" value={state.sortPick} onValueChange={($value: any) => controller.sort($value)}>
           {state.sorts.map((s) => (
-            <button key={s.id} type="button" role="radio" aria-checked={s.on ? 'true' : 'false'} onClick={() => controller.sort(s.id)}>{s.label}</button>
+            <Radio key={s.id} value={s.id}>{s.label}</Radio>
           ))}
-        </div>
+        </RadioGroup>
       </header>
       <div data-slot="product-grid-bar">
-        <div data-slot="product-grid-cats" role="radiogroup" aria-label="Category">
+        <RadioGroup data-part="product-grid-cats" data-variant="chips" aria-label="Category" value={state.catPick} onValueChange={($value: any) => controller.cat($value)}>
           {state.cats.map((c) => (
-            <button key={c.id} type="button" role="radio" aria-checked={c.on ? 'true' : 'false'} onClick={() => controller.cat(c.id)}>{c.label}</button>
+            <Radio key={c.id} value={c.id}>{c.label}</Radio>
           ))}
-        </div>
+        </RadioGroup>
         <small aria-live="polite">{state.count}</small>
       </div>
       <ul data-slot="product-grid-list">

@@ -4,25 +4,36 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { createNavbarMega, type MegaMenu } from '@uispace/core/blocks/navbar-mega'
 
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger, NavigationMenuViewport } from '@ui-sdk/angular/navigation-menu'
+
 @Component({
   selector: 'us-navbar-mega',
+  imports: [NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger, NavigationMenuViewport],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="navbar-mega" data-block [attr.data-open]="state().open ? '' : undefined" [attr.data-mobile]="state().mobile ? '' : undefined">
-      <nav data-slot="navbar-mega-bar" aria-label="Main" (pointerleave)="controller.leave()">
+      <nav uiNavigationMenu [value]="state().openId" data-part="navbar-mega-bar" aria-label="Main" (valueChange)="controller.setOpen($any($event))">
         <button type="button" data-slot="navbar-mega-brand" (click)="controller.navigate('home')">
           <i aria-hidden="true">{{ state().mark }}</i>
           {{ state().brand }}
         </button>
-        <ul data-slot="navbar-mega-menus">
+        <ul uiNavigationMenuList data-part="navbar-mega-menus">
           @for (m of state().menus; track m.id) {
-            <li>
-              <button type="button" data-slot="navbar-mega-trigger" [attr.aria-expanded]="m.on ? 'true' : 'false'" (pointerenter)="controller.show(m.id)" (click)="controller.toggle(m.id)">{{ m.label }}<i aria-hidden="true"></i></button>
+            <li uiNavigationMenuItem [value]="m.id">
+              <button uiNavigationMenuTrigger data-part="navbar-mega-trigger">{{ m.label }}</button>
+              <div *uiNavigationMenuContent data-part="navbar-mega-content">
+                @for (x of m.items; track x.id) {
+                  <a uiNavigationMenuLink data-part="navbar-mega-item" [attr.href]="'#' + x.id" [attr.data-id]="x.id" [style.--hue]="x.hue" [style.--j]="x.j">
+                    <i aria-hidden="true"></i>
+                    <span><b>{{ x.title }}</b><small>{{ x.text }}</small></span>
+                  </a>
+                }
+              </div>
             </li>
           }
           @for (l of state().links; track l.id) {
-            <li>
-              <button type="button" data-slot="navbar-mega-trigger" (pointerenter)="controller.leave()" (click)="controller.navigate(l.t)">{{ l.t }}</button>
+            <li uiNavigationMenuItem [value]="'link-' + l.id">
+              <a uiNavigationMenuLink data-part="navbar-mega-link" [attr.href]="'#' + l.id" [attr.data-id]="l.t">{{ l.t }}</a>
             </li>
           }
         </ul>
@@ -31,18 +42,7 @@ import { createNavbarMega, type MegaMenu } from '@uispace/core/blocks/navbar-meg
           <button type="button" data-slot="button" data-variant="solid" data-size="sm" (click)="controller.navigate('start')">{{ state().cta }}</button>
           <button type="button" data-slot="navbar-mega-burger" aria-label="Menu" [attr.aria-expanded]="state().mobile ? 'true' : 'false'" (click)="controller.menu()"><i></i><i></i></button>
         </div>
-        <div data-slot="navbar-mega-panel" role="presentation" (pointerenter)="controller.stay()">
-          @for (p of state().panel; track p.id) {
-            <div data-slot="navbar-mega-content" role="region" [attr.data-dir]="state().dir" [attr.aria-label]="p.label">
-              @for (x of p.items; track x.id) {
-                <button type="button" data-slot="navbar-mega-item" (click)="controller.navigate(x.id)" [style.--hue]="x.hue" [style.--j]="x.j">
-                  <i aria-hidden="true"></i>
-                  <span><b>{{ x.title }}</b><small>{{ x.text }}</small></span>
-                </button>
-              }
-            </div>
-          }
-        </div>
+        <div *uiNavigationMenuViewport="{ sideOffset: 12 }" data-part="navbar-mega-panel"></div>
       </nav>
       @if (state().mobile) {
         <div data-slot="navbar-mega-sheet">

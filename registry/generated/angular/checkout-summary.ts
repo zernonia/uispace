@@ -4,8 +4,11 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { createCheckoutSummary, type CheckoutLine, type Delivery } from '@uispace/core/blocks/checkout-summary'
 
+import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
+
 @Component({
   selector: 'us-checkout-summary',
+  imports: [Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="checkout-summary" data-block [attr.data-visible]="state().visible ? '' : undefined">
@@ -19,9 +22,9 @@ import { createCheckoutSummary, type CheckoutLine, type Delivery } from '@uispac
                 <span>12 Rua da Rosa, 1200-385 Lisbon, Portugal</span>
                 <button type="button">Change</button>
               </div>
-              <div data-slot="checkout-summary-options" role="radiogroup" aria-label="Delivery speed">
+              <div uiRadioGroup [value]="state().deliveryPick" data-part="checkout-summary-options" data-variant="tiles" aria-label="Delivery speed" (valueChange)="controller.delivery($any($event))">
                 @for (d of state().deliveries; track d.id) {
-                  <button type="button" role="radio" [attr.aria-checked]="d.on ? 'true' : 'false'" [disabled]="state().busy" (click)="controller.delivery(d.id)">
+                  <button uiRadio [value]="d.id" [disabled]="state().busy">
                     <i aria-hidden="true"></i>
                     <span><b>{{ d.label }}</b><small>{{ d.days }}</small></span>
                     <span>{{ d.money }}</span>

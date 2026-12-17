@@ -3,6 +3,8 @@
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import { createNavbar, type NavLink } from '@uispace/core/blocks/navbar'
 
+import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from '@ui-sdk/solid/navigation-menu'
+
 export interface NavbarProps {
   brand: string
   links: NavLink[]
@@ -40,18 +42,18 @@ export function Navbar(props: NavbarProps) {
     <header data-slot="navbar" data-block="" ref={root} data-open={state().open ? '' : undefined}>
       <div data-slot="navbar-bar">
         <span data-slot="navbar-brand"><i aria-hidden="true"></i>{state().brand}</span>
-        <nav data-slot="navbar-nav" aria-label="Main">
-          <ul data-slot="navbar-links">
+        <NavigationMenu data-part="navbar-nav" aria-label="Main">
+          <NavigationMenuList data-part="navbar-links">
             <li data-slot="navbar-hover" aria-hidden="true"></li>
             <For each={state().links} keyed={(l: any) => l.id}>
               {(l$: () => any) => (
-                <li>
-                  <button type="button" data-slot="navbar-link" aria-current={l$().active ? 'page' : undefined} onClick={() => controller.go(l$().id)}>{l$().label}</button>
-                </li>
+                <NavigationMenuItem value={l$().id}>
+                  <NavigationMenuLink data-part="navbar-link" href={'#' + l$().id} data-id={l$().id} current={l$().active}>{l$().label}</NavigationMenuLink>
+                </NavigationMenuItem>
               )}
             </For>
-          </ul>
-        </nav>
+          </NavigationMenuList>
+        </NavigationMenu>
         <div data-slot="navbar-end">
           <button type="button" data-slot="button" data-variant="solid" data-size="sm">{state().cta}</button>
           <button type="button" data-slot="navbar-burger" aria-label="Menu" aria-expanded={state().open ? 'true' : 'false'} onClick={() => controller.toggleMenu()}><i></i><i></i></button>

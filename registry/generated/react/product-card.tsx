@@ -4,6 +4,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createProductCard, type ProductColor } from '@uispace/core/product-card'
 
+import { Radio, RadioGroup } from '@ui-sdk/react/radio'
+
 export interface ProductCardProps {
   name: string
   price: number
@@ -75,18 +77,18 @@ export function ProductCard(props: ProductCardProps) {
             </>
           ) : null}
         </p>
-        <div data-slot="product-card-colors" role="radiogroup" aria-label="Colour">
+        <RadioGroup data-part="product-card-colors" data-variant="swatches" aria-label="Colour" value={state.colorPick} onValueChange={($value: any) => controller.pickColor($value)}>
           {state.colors.map((c) => (
-            <button key={c.id} type="button" role="radio" aria-checked={c.on ? 'true' : 'false'} aria-label={c.name} onClick={() => controller.pickColor(c.i)} style={{ '--hue': c.hue } as CSSProperties}></button>
+            <Radio key={c.id} aria-label={c.name} style={{ '--hue': c.hue } as CSSProperties} value={c.v}></Radio>
           ))}
           <small>{state.colorName}</small>
-        </div>
+        </RadioGroup>
         {state.hasSizes ? (
-          <div data-slot="product-card-sizes" role="radiogroup" aria-label="Size" data-warn={state.warn ? '' : undefined}>
+          <RadioGroup data-part="product-card-sizes" data-variant="tiles" aria-label="Size" data-warn={state.warn ? '' : undefined} value={state.sizePick} onValueChange={($value: any) => controller.pickSize($value)}>
             {state.sizes.map((s) => (
-              <button key={s.id} type="button" role="radio" aria-checked={s.on ? 'true' : 'false'} onClick={() => controller.pickSize(s.id)}>{s.label}</button>
+              <Radio key={s.id} value={s.id}>{s.label}</Radio>
             ))}
-          </div>
+          </RadioGroup>
         ) : null}
         <button type="button" data-slot="product-card-add" data-added={state.added ? '' : undefined} data-warn={state.warn ? '' : undefined} onClick={() => controller.add()}><span aria-live="polite">{state.addLabel}</span></button>
       </div>

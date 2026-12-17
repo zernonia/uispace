@@ -3,6 +3,7 @@
 // <us-product-detail>: set `name`, `price`, `compareAt`, `currency`, `description`, `colors`, `sizes`, `details`, `rating`, `reviews` as properties, listen for "add" (the event's detail).
 import { createProductDetail, type ProductInfo, type ProductShade } from '@uispace/core/blocks/product-detail'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
+import '@ui-sdk/web/radio'
 
 export class ProductDetailElement extends HTMLElement {
 
@@ -249,21 +250,19 @@ export class ProductDetailElement extends HTMLElement {
     n40.append(n41)
     n38.append(n40)
     n37.append(n38)
-    const n42 = document.createElement('div')
-    n42.setAttribute('data-slot', "product-detail-colors")
-    n42.setAttribute('role', "radiogroup")
+    const n42 = document.createElement('ui-radio-group')
+    n42.setAttribute('data-part', "product-detail-colors")
+    n42.setAttribute('data-variant', "swatches")
     n42.setAttribute('aria-label', "Colour")
+    n42.addEventListener('valuechange', (ev: Event) => { const $value = (ev as CustomEvent).detail?.value; controller.color($value) })
     const n43 = document.createComment('each')
     const n43list = keyed(n43, (c: any) => c.name, (c: any) => {
-      const n44 = document.createElement('button')
-      n44.setAttribute('type', "button")
-      n44.setAttribute('role', "radio")
-      n44.addEventListener('click', () => controller.color(c.i))
+      const n44 = document.createElement('ui-radio')
       const update = (next: any) => {
         c = next
-        attr(n44, 'aria-checked', c.on ? 'true' : 'false')
         attr(n44, 'aria-label', c.label)
         n44.style.setProperty('--c', text(c.hue))
+        if ('value' in n44) { const n44$value = c.v; queueMicrotask(() => { if ((n44 as any).value !== n44$value) (n44 as any).value = n44$value }) } else attr(n44, 'value', c.v)
       }
       update(c)
       return { node: n44, update }
@@ -287,22 +286,20 @@ export class ProductDetailElement extends HTMLElement {
     }, undefined)
     n46.append(n48)
     n45.append(n46)
-    const n51 = document.createElement('div')
-    n51.setAttribute('data-slot', "product-detail-sizes")
-    n51.setAttribute('role', "radiogroup")
+    const n51 = document.createElement('ui-radio-group')
+    n51.setAttribute('data-part', "product-detail-sizes")
+    n51.setAttribute('data-variant', "tiles")
     n51.setAttribute('aria-label', "Size")
+    n51.addEventListener('valuechange', (ev: Event) => { const $value = (ev as CustomEvent).detail?.value; controller.size($value) })
     const n52 = document.createComment('each')
     const n52list = keyed(n52, (s: any) => s.id, (s: any) => {
-      const n53 = document.createElement('button')
-      n53.setAttribute('type', "button")
-      n53.setAttribute('role', "radio")
-      n53.addEventListener('click', () => controller.size(s.s))
+      const n53 = document.createElement('ui-radio')
       const n54 = document.createTextNode('')
       n53.append(n54)
       const update = (next: any) => {
         s = next
-        attr(n53, 'aria-checked', s.on ? 'true' : 'false')
         n54.data = text(s.s)
+        if ('value' in n53) { const n53$value = s.s; queueMicrotask(() => { if ((n53 as any).value !== n53$value) (n53 as any).value = n53$value }) } else attr(n53, 'value', s.s)
       }
       update(s)
       return { node: n53, update }
@@ -392,9 +389,11 @@ export class ProductDetailElement extends HTMLElement {
       n36.data = text(state.description)
       n41.data = text(state.colorName)
       n43list(state.colors)
+      if ('value' in n42) { const n42$value = state.colorPick; queueMicrotask(() => { if ((n42 as any).value !== n42$value) (n42 as any).value = n42$value }) } else attr(n42, 'value', state.colorPick)
       n48show(Boolean(state.warn))
       attr(n51, 'data-warn', state.warn ? '' : undefined)
       n52list(state.sizes)
+      if ('value' in n51) { const n51$value = state.sizePick; queueMicrotask(() => { if ((n51 as any).value !== n51$value) (n51 as any).value = n51$value }) } else attr(n51, 'value', state.sizePick)
       n57.toggleAttribute('disabled', Boolean(state.fewest))
       n60.data = text(state.qty)
       n66list(state.details)

@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each, when } from '../spec.mjs'
+import { defineComponent, el, text, each, when, prim } from '../spec.mjs'
 
 export default defineComponent({
   name: 'ProductGrid',
@@ -27,13 +27,13 @@ export default defineComponent({
   template: el('section', { 'data-slot': 'product-grid', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('header', { 'data-slot': 'product-grid-head' }, [
       el('div', {}, [el('h2', {}, [text('state.heading')]), el('p', {}, [text('state.subheading')])]),
-      el('div', { 'data-slot': 'product-grid-sort', role: 'radiogroup', 'aria-label': 'Sort' }, [
-        each('s', 'state.sorts', 's.id', el('button', { type: 'button', role: 'radio', ':aria-checked': "s.on ? 'true' : 'false'", '@click': 'controller.sort(s.id)' }, [text('s.label')])),
+      prim('RadioGroup', { 'data-part': 'product-grid-sort', 'data-variant': 'chips', ':value': "state.sortPick", '@valueChange': "controller.sort($value)", 'aria-label': 'Sort' }, [
+        each('s', 'state.sorts', 's.id', prim('Radio', { ':value': "s.id" }, [text('s.label')])),
       ]),
     ]),
     el('div', { 'data-slot': 'product-grid-bar' }, [
-      el('div', { 'data-slot': 'product-grid-cats', role: 'radiogroup', 'aria-label': 'Category' }, [
-        each('c', 'state.cats', 'c.id', el('button', { type: 'button', role: 'radio', ':aria-checked': "c.on ? 'true' : 'false'", '@click': 'controller.cat(c.id)' }, [text('c.label')])),
+      prim('RadioGroup', { 'data-part': 'product-grid-cats', 'data-variant': 'chips', ':value': "state.catPick", '@valueChange': "controller.cat($value)", 'aria-label': 'Category' }, [
+        each('c', 'state.cats', 'c.id', prim('Radio', { ':value': "c.id" }, [text('c.label')])),
       ]),
       el('small', { 'aria-live': 'polite' }, [text('state.count')]),
     ]),

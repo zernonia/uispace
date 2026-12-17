@@ -3,6 +3,7 @@
 // <us-checkout-summary>: set `lines`, `deliveries`, `currency`, `tax` as properties, listen for "place" (the event's detail).
 import { createCheckoutSummary, type CheckoutLine, type Delivery } from '@uispace/core/blocks/checkout-summary'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
+import '@ui-sdk/web/radio'
 
 export class CheckoutSummaryElement extends HTMLElement {
 
@@ -82,16 +83,14 @@ export class CheckoutSummaryElement extends HTMLElement {
       n12.append(n13)
       n7.append(n12)
       n4.append(n7)
-      const n14 = document.createElement('div')
-      n14.setAttribute('data-slot', "checkout-summary-options")
-      n14.setAttribute('role', "radiogroup")
+      const n14 = document.createElement('ui-radio-group')
+      n14.setAttribute('data-part', "checkout-summary-options")
+      n14.setAttribute('data-variant', "tiles")
       n14.setAttribute('aria-label', "Delivery speed")
+      n14.addEventListener('valuechange', (ev: Event) => { const $value = (ev as CustomEvent).detail?.value; controller.delivery($value) })
       const n15 = document.createComment('each')
       const n15list = keyed(n15, (d: any) => d.id, (d: any) => {
-        const n16 = document.createElement('button')
-        n16.setAttribute('type', "button")
-        n16.setAttribute('role', "radio")
-        n16.addEventListener('click', () => controller.delivery(d.id))
+        const n16 = document.createElement('ui-radio')
         const n17 = document.createElement('i')
         n17.setAttribute('aria-hidden', "true")
         n16.append(n17)
@@ -111,11 +110,11 @@ export class CheckoutSummaryElement extends HTMLElement {
         n16.append(n23)
         const update = (next: any) => {
           d = next
-          attr(n16, 'aria-checked', d.on ? 'true' : 'false')
-          n16.toggleAttribute('disabled', Boolean(state.busy))
           n20.data = text(d.label)
           n22.data = text(d.days)
           n24.data = text(d.money)
+          if ('value' in n16) { const n16$value = d.id; queueMicrotask(() => { if ((n16 as any).value !== n16$value) (n16 as any).value = n16$value }) } else attr(n16, 'value', d.id)
+          if ('disabled' in n16) { const n16$disabled = state.busy; queueMicrotask(() => { if ((n16 as any).disabled !== n16$disabled) (n16 as any).disabled = n16$disabled }) } else attr(n16, 'disabled', state.busy)
         }
         update(d)
         return { node: n16, update }
@@ -131,6 +130,7 @@ export class CheckoutSummaryElement extends HTMLElement {
       n4.append(n25)
       return { nodes: [n4], update: () => {
         n15list(state.deliveries)
+        if ('value' in n14) { const n14$value = state.deliveryPick; queueMicrotask(() => { if ((n14 as any).value !== n14$value) (n14 as any).value = n14$value }) } else attr(n14, 'value', state.deliveryPick)
         attr(n25, 'data-busy', state.busy ? '' : undefined)
         n26.data = text(state.button)
       } }

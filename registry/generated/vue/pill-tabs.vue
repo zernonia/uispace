@@ -4,6 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createPillTabs, type PillTab } from '@uispace/core/pill-tabs'
 
+import { Tabs, TabsList, TabsTab } from '@ui-sdk/vue/tabs'
+
 const props = defineProps<{ items: PillTab[]; value?: string }>()
 const emit = defineEmits<{ change: [event: { item: PillTab }] }>()
 
@@ -29,9 +31,13 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="pill-tabs" role="tablist" ref="root">
+  <div data-slot="pill-tabs" ref="root">
     <span data-slot="pill-tabs-hover" aria-hidden="true"></span>
     <span data-slot="pill-tabs-pill" aria-hidden="true"></span>
-    <button v-for="item in state.items" :key="item.id" type="button" role="tab" data-slot="pill-tabs-tab" :data-id="item.id" :aria-selected="state.value === item.id ? 'true' : 'false'" @click="controller.select(item.id)">{{ item.label }}</button>
+    <Tabs data-part="pill-tabs-root" :value="state.value" @value-change="($value: any) => controller.select($value)">
+      <TabsList data-part="pill-tabs-list">
+        <TabsTab v-for="item in state.items" :key="item.id" data-part="pill-tabs-tab" :data-id="item.id" :value="item.id">{{ item.label }}</TabsTab>
+      </TabsList>
+    </Tabs>
   </div>
 </template>

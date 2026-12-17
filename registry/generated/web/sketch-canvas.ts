@@ -3,6 +3,7 @@
 // <us-sketch-canvas>: set `strokes`, `colors`, `sizes`, `background` as properties, listen for "change" (the event's detail).
 import { createSketchCanvas, type SketchStroke } from '@uispace/core/sketch-canvas'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
+import '@ui-sdk/web/radio'
 
 export class SketchCanvasElement extends HTMLElement {
 
@@ -119,45 +120,39 @@ export class SketchCanvasElement extends HTMLElement {
     n11.append(n12)
     n2.append(n11)
     n1.append(n2)
-    const n16 = document.createElement('div')
-    n16.setAttribute('data-slot', "sketch-canvas-group")
-    n16.setAttribute('role', "radiogroup")
+    const n16 = document.createElement('ui-radio-group')
+    n16.setAttribute('data-part', "sketch-canvas-group")
     n16.setAttribute('aria-label', "Colour")
+    n16.addEventListener('valuechange', (ev: Event) => { const $value = (ev as CustomEvent).detail?.value; controller.setColor($value) })
     const n17 = document.createComment('each')
     const n17list = keyed(n17, (c: any) => c.id, (c: any) => {
-      const n18 = document.createElement('button')
-      n18.setAttribute('type', "button")
-      n18.setAttribute('role', "radio")
-      n18.setAttribute('data-slot', "sketch-canvas-swatch")
-      n18.addEventListener('click', () => controller.setColor(c.value))
+      const n18 = document.createElement('ui-radio')
+      n18.setAttribute('data-part', "sketch-canvas-swatch")
       const update = (next: any) => {
         c = next
         attr(n18, 'aria-label', c.label)
-        attr(n18, 'aria-checked', c.on ? 'true' : 'false')
         n18.style.setProperty('--c', text(c.value))
+        if ('value' in n18) { const n18$value = c.value; queueMicrotask(() => { if ((n18 as any).value !== n18$value) (n18 as any).value = n18$value }) } else attr(n18, 'value', c.value)
       }
       update(c)
       return { node: n18, update }
     })
     n16.append(n17)
     n1.append(n16)
-    const n19 = document.createElement('div')
-    n19.setAttribute('data-slot', "sketch-canvas-group")
-    n19.setAttribute('role', "radiogroup")
+    const n19 = document.createElement('ui-radio-group')
+    n19.setAttribute('data-part', "sketch-canvas-group")
     n19.setAttribute('aria-label', "Size")
+    n19.addEventListener('valuechange', (ev: Event) => { const $value = (ev as CustomEvent).detail?.value; controller.setSize($value) })
     const n20 = document.createComment('each')
     const n20list = keyed(n20, (z: any) => z.id, (z: any) => {
-      const n21 = document.createElement('button')
-      n21.setAttribute('type', "button")
-      n21.setAttribute('role', "radio")
-      n21.setAttribute('data-slot', "sketch-canvas-size")
-      n21.addEventListener('click', () => controller.setSize(z.value))
+      const n21 = document.createElement('ui-radio')
+      n21.setAttribute('data-part', "sketch-canvas-size")
       const update = (next: any) => {
         z = next
         attr(n21, 'aria-label', z.label)
-        attr(n21, 'aria-checked', z.on ? 'true' : 'false')
         n21.style.setProperty('--dot', text(z.dot))
         n21.style.setProperty('--c', text(state.color))
+        if ('value' in n21) { const n21$value = z.id; queueMicrotask(() => { if ((n21 as any).value !== n21$value) (n21 as any).value = n21$value }) } else attr(n21, 'value', z.id)
       }
       update(z)
       return { node: n21, update }
@@ -317,7 +312,9 @@ export class SketchCanvasElement extends HTMLElement {
       attr(n7, 'aria-pressed', state.tool === 'highlighter' ? 'true' : 'false')
       attr(n11, 'aria-pressed', state.tool === 'eraser' ? 'true' : 'false')
       n17list(state.colors)
+      if ('value' in n16) { const n16$value = state.colorPick; queueMicrotask(() => { if ((n16 as any).value !== n16$value) (n16 as any).value = n16$value }) } else attr(n16, 'value', state.colorPick)
       n20list(state.sizes)
+      if ('value' in n19) { const n19$value = state.sizePick; queueMicrotask(() => { if ((n19 as any).value !== n19$value) (n19 as any).value = n19$value }) } else attr(n19, 'value', state.sizePick)
       n23.toggleAttribute('disabled', Boolean(!state.canUndo))
       n27.toggleAttribute('disabled', Boolean(!state.canRedo))
       n31.toggleAttribute('disabled', Boolean(state.empty))

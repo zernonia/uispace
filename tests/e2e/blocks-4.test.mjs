@@ -2,7 +2,7 @@
 import { test, beforeAll, afterAll } from 'vitest'
 import assert from 'node:assert/strict'
 import { startBrowser, wait } from './helpers.mjs'
-import { ctx, FRAMEWORKS } from './shared.mjs'
+import { ctx, FRAMEWORKS, keyboardRadios } from './shared.mjs'
 
 // What these tests exercise, so `vitest run --changed` runs this file when one of them changes.
 import.meta.glob([
@@ -99,9 +99,9 @@ const kit = (fw) => {
     await wait(350)
   }
   const tapText = async (scope, text) => {
-    const i = await p.$$eval(`${scope} button`, (l, t) => l.findIndex((e) => e.textContent.trim() === t), text)
+    const i = await p.$$eval(`${scope} :is(button, [role=radio], [role=tab])`, (l, t) => l.findIndex((e) => e.textContent.trim() === t), text)
     assert.ok(i >= 0, `no button "${text}" in ${scope}`)
-    await tap(`${scope} button`, i)
+    await tap(`${scope} :is(button, [role=radio], [role=tab])`, i)
   }
   const count = async (sel) => (await p.$$(sel)).length
   const attr = (sel, a, i = 0) => p.$$eval(sel, (l, a, i) => l[i]?.getAttribute(a) ?? null, a, i)
@@ -168,11 +168,11 @@ for (const fw of FRAMEWORKS) {
     const total = await textOf('#pricing-single [data-slot=pricing-single-total] b')
     await tap('#pricing-single [data-slot=pricing-single-seats] button', 1)
     assert.notEqual(await textOf('#pricing-single [data-slot=pricing-single-total] b'), total, 'a seat changes the total')
-    await tapText('#pricing-single [data-slot=pricing-single-period]', 'Monthly')
+    await tapText('#pricing-single [data-part=pricing-single-period]', 'Monthly')
     assert.match(await textOf('#pricing-single [data-slot=pricing-single-per] b'), /\$24/)
 
     await visit('cta-download')
-    await tapText('#cta-download [data-slot=cta-download-platforms]', 'Windows')
+    await tapText('#cta-download [data-part=cta-download-platforms]', 'Windows')
     assert.match(await textOf('#cta-download [data-slot=cta-download-button]'), /Windows/)
     await tap('#cta-download [data-slot=cta-download-button]')
     await wait(1500)
@@ -184,9 +184,9 @@ for (const fw of FRAMEWORKS) {
     assert.equal(await textOf('#blog-featured [data-slot=blog-featured-lead] h3'), side, 'a side post comes to the front')
 
     await visit('events-list')
-    await tapText('#events-list [data-slot=events-list-chips]', 'Online')
+    await tapText('#events-list [data-part=events-list-chips]', 'Online')
     assert.equal(await count('#events-list [data-slot=events-list-event]'), 2)
-    await tapText('#events-list [data-slot=events-list-chips]', 'All')
+    await tapText('#events-list [data-part=events-list-chips]', 'All')
     await tap('#events-list [data-slot=events-list-rsvp]', 1)
     assert.equal(await attr('#events-list [data-slot=events-list-rsvp]', 'aria-pressed', 1), 'true')
     assert.match(await textOf('#events-list [data-slot=events-list-seats]'), /3 seats/, 'the seats count down')
@@ -203,7 +203,7 @@ for (const fw of FRAMEWORKS) {
     assert.match(await textOf('#podcast-episodes [data-slot=podcast-episodes-bar] small'), /\//, 'the clock runs')
 
     await visit('resource-library')
-    await tapText('#resource-library [data-slot=resource-library-tabs]', 'Templates')
+    await tapText('#resource-library [data-part=resource-library-tabs]', 'Templates')
     assert.equal(await count('#resource-library [data-slot=resource-library-card]'), 2)
 
     assert.deepEqual(b.errors, [])
@@ -215,7 +215,7 @@ for (const fw of FRAMEWORKS) {
     const { p, visit, tap, tapText, count, attr, textOf } = kit(fw)
 
     await visit('dashboard-orders')
-    await tapText('#dashboard-orders [data-slot=dashboard-orders-tabs]', 'Paid2')
+    await tapText('#dashboard-orders [data-part=dashboard-orders-tabs]', 'Paid2')
     assert.equal(await count('#dashboard-orders [data-slot=dashboard-orders-group]'), 2)
     await tap('#dashboard-orders [data-slot=dashboard-orders-group] [data-slot=dashboard-orders-row]')
     assert.equal(await count('#dashboard-orders [data-slot=dashboard-orders-detail]'), 1, 'a row opens in place')
@@ -241,7 +241,8 @@ for (const fw of FRAMEWORKS) {
 
     await visit('settings-billing')
     await tapText('#settings-billing [data-slot=settings-billing-current]', 'Change plan')
-    await tap('#settings-billing [data-slot=settings-billing-plans] button', 2)
+    await keyboardRadios('#settings-billing [data-part=settings-billing-plans]', 'plan picker')
+    await tap('#settings-billing [data-part=settings-billing-plans] [role=radio]', 2)
     await tapText('#settings-billing [data-slot=settings-billing-choose]', 'Switch plan')
     assert.equal(await textOf('#settings-billing [data-slot=settings-billing-current] b'), 'Team')
 
@@ -268,7 +269,7 @@ for (const fw of FRAMEWORKS) {
 
     await visit('onboarding-welcome')
     assert.equal(await p.$eval('#onboarding-welcome [data-slot=onboarding-welcome-nav] [data-variant=solid]', (e) => e.disabled), true, 'Continue waits for an answer')
-    await tap('#onboarding-welcome [data-slot=onboarding-welcome-chips] button', 0)
+    await tap('#onboarding-welcome [data-part=onboarding-welcome-chips] [role=radio]', 0)
     await tapText('#onboarding-welcome [data-slot=onboarding-welcome-nav]', 'Continue')
     await wait(500)
     await tap('#onboarding-welcome [data-slot=onboarding-welcome-step]:nth-child(2) button', 1)
@@ -278,8 +279,8 @@ for (const fw of FRAMEWORKS) {
 
     await visit('product-detail')
     await tap('#product-detail [data-slot=product-detail-add]')
-    assert.equal(await attr('#product-detail [data-slot=product-detail-sizes]', 'data-warn'), '', 'a size is required')
-    await tap('#product-detail [data-slot=product-detail-sizes] button', 3)
+    assert.equal(await attr('#product-detail [data-part=product-detail-sizes]', 'data-warn'), '', 'a size is required')
+    await tap('#product-detail [data-part=product-detail-sizes] [role=radio]', 3)
     await tap('#product-detail [data-slot=product-detail-qty] button', 1)
     await tap('#product-detail [data-slot=product-detail-add]')
     await wait(1000)
@@ -288,16 +289,16 @@ for (const fw of FRAMEWORKS) {
     assert.equal(await attr('#product-detail [data-slot=product-detail-thumbs] button', 'aria-current', 2), 'true')
 
     await visit('product-grid')
-    await tapText('#product-grid [data-slot=product-grid-cats]', 'Shoes')
+    await tapText('#product-grid [data-part=product-grid-cats]', 'Shoes')
     assert.equal(await count('#product-grid [data-slot=product-grid-card]'), 2)
-    await tapText('#product-grid [data-slot=product-grid-sort]', 'Price ↑')
+    await tapText('#product-grid [data-part=product-grid-sort]', 'Price ↑')
     assert.match(await textOf('#product-grid [data-slot=product-grid-card] [data-slot=product-grid-body] > b'), /115/, 'cheapest first')
     await tap('#product-grid [data-slot=product-grid-save]')
     assert.equal(await attr('#product-grid [data-slot=product-grid-save]', 'aria-pressed'), 'true')
 
     await visit('checkout-summary')
     const before = await textOf('#checkout-summary [data-slot=checkout-summary-total] dd')
-    await tap('#checkout-summary [data-slot=checkout-summary-options] button', 1)
+    await tap('#checkout-summary [data-part=checkout-summary-options] [role=radio]', 1)
     assert.notEqual(await textOf('#checkout-summary [data-slot=checkout-summary-total] dd'), before, 'express adds to the total')
     await tap('#checkout-summary [data-slot=checkout-summary-place]')
     await wait(1500)
@@ -317,6 +318,38 @@ for (const fw of FRAMEWORKS) {
     assert.equal(await count('#navbar-mega [data-slot=navbar-mega-sheet]'), 1, 'the menu button unfolds the sheet')
     await tapText('#navbar-mega [data-slot=navbar-mega-sheet]', 'Blocks')
     assert.equal(await count('#navbar-mega [data-slot=navbar-mega-sheet]'), 0, 'choosing a link closes it')
+    await tap('#navbar-mega [data-slot=navbar-mega-burger]')
+    await p.keyboard.press('Escape')
+    await wait(200)
+    assert.equal(await p.$eval('#navbar-mega [data-slot=navbar-mega-burger]', (e) => [e.getAttribute('aria-expanded'), e === document.activeElement].join()), 'false,true', 'Escape shuts the menu, focus back on its button')
+    // Wide: the menus are a NavigationMenu sharing one viewport.
+    await p.$eval('#navbar-mega [data-slot=navbar-mega]', (e) => { e.style.width = '980px'; e.style.maxWidth = 'none' })
+    await wait(200)
+    const T = '#navbar-mega [data-part=navbar-mega-trigger]'
+    const [tx, ty] = await p.$eval(T, (e) => { e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2] })
+    await p.mouse.move(tx, ty)
+    await wait(600)
+    assert.equal(await attr(T, 'aria-expanded'), 'true', 'hovering a trigger opens its menu')
+    assert.ok(await count('#navbar-mega [data-part=navbar-mega-panel] [data-part=navbar-mega-item]') > 0, 'the panel sits in the viewport')
+    await p.mouse.move(2, 2)
+    await wait(700)
+    assert.equal(await attr(T, 'aria-expanded'), 'false', 'leaving closes it')
+    await p.$eval(T, (e) => e.focus())
+    await p.keyboard.press('Enter')
+    await wait(400)
+    assert.equal(await attr(T, 'aria-expanded'), 'true', 'Enter opens it')
+    await p.keyboard.press('Escape')
+    await wait(400)
+    assert.equal(await p.$eval(T, (e) => [e.getAttribute('aria-expanded'), e === document.activeElement].join()), 'false,true', 'Escape closes it and focus stays on its trigger')
+    await p.keyboard.press('ArrowDown')
+    await wait(400)
+    assert.equal(await p.evaluate(() => document.activeElement?.getAttribute('data-part')), 'navbar-mega-item', 'ArrowDown opens it and moves into the panel')
+    const title = await p.evaluate(() => document.activeElement.querySelector('b').textContent)
+    await p.keyboard.press('Enter')
+    await wait(400)
+    assert.ok((await p.$eval('#log', (e) => e.textContent)).length > 0)
+    assert.equal(await attr(T, 'aria-expanded'), 'false', 'following a link closes the menu')
+    assert.ok(!p.url().includes('#'), `${title}: followed in place`)
 
     await visit('contact-split')
     await tap('#contact-split [data-slot=contact-split-form] [type=submit]')

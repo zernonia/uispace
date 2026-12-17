@@ -3,6 +3,7 @@
 // <us-json-viewer>: set `data`, `expand`, `label` as properties, listen for  (the event's detail).
 import { createJsonViewer } from '@uispace/core/json-viewer'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
+import '@ui-sdk/web/tree'
 
 export class JsonViewerElement extends HTMLElement {
 
@@ -43,77 +44,113 @@ export class JsonViewerElement extends HTMLElement {
     let root!: HTMLElement
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "json-viewer")
-    n0.setAttribute('role', "tree")
-    n0.setAttribute('aria-label', "JSON")
     root = n0
-    const n1 = document.createComment('each')
-    const n1list = keyed(n1, (r: any) => r.id, (r: any) => {
-      const n2 = document.createElement('div')
-      n2.setAttribute('data-slot', "json-viewer-row")
-      const n3 = document.createComment('if')
-      const n3show = toggle(n3, () => {
-        const n4 = document.createElement('button')
-        n4.setAttribute('type', "button")
-        n4.setAttribute('data-slot', "json-viewer-toggle")
-        n4.addEventListener('click', () => controller.toggle(r.path))
-        return { nodes: [n4], update: () => {
-          attr(n4, 'aria-label', r.open ? 'Fold' : 'Unfold')
-          attr(n4, 'data-open', r.open ? '' : undefined)
+    const n1 = document.createElement('ui-tree')
+    n1.setAttribute('data-part', "json-viewer-tree")
+    n1.setAttribute('aria-label', "JSON")
+    n1.setAttribute('mode', "none")
+    n1.addEventListener('expandedchange', (ev: Event) => { const $value = (ev as CustomEvent).detail?.value; controller.setExpanded($value) })
+    const n2 = document.createComment('each')
+    const n2list = keyed(n2, (r: any) => r.id, (r: any) => {
+      const n3 = document.createElement('ui-tree-item')
+      n3.setAttribute('data-part', "json-viewer-row")
+      const n4 = document.createElement('ui-tree-item-label')
+      n4.setAttribute('data-part', "json-viewer-label")
+      const n5 = document.createComment('if')
+      const n5show = toggle(n5, () => {
+        const n6 = document.createElement('ui-tree-item-indicator')
+        n6.setAttribute('data-part', "json-viewer-toggle")
+        return { nodes: [n6], update: () => {
         } }
       }, () => {
-        const n5 = document.createElement('span')
-        n5.setAttribute('data-slot', "json-viewer-spacer")
-        return { nodes: [n5], update: () => {
+        const n7 = document.createElement('span')
+        n7.setAttribute('data-part', "json-viewer-spacer")
+        return { nodes: [n7], update: () => {
         } }
       })
-      n2.append(n3)
-      const n6 = document.createComment('if')
-      const n6show = toggle(n6, () => {
-        const n7 = document.createElement('span')
-        n7.setAttribute('data-slot', "json-viewer-key")
-        const n8 = document.createTextNode('')
-        n7.append(n8)
-        const n9 = document.createTextNode(":")
-        n7.append(n9)
-        return { nodes: [n7], update: () => {
-          n8.data = text(r.key)
+      n4.append(n5)
+      const n8 = document.createComment('if')
+      const n8show = toggle(n8, () => {
+        const n9 = document.createElement('span')
+        n9.setAttribute('data-part', "json-viewer-key")
+        const n10 = document.createTextNode('')
+        n9.append(n10)
+        const n11 = document.createTextNode(":")
+        n9.append(n11)
+        return { nodes: [n9], update: () => {
+          n10.data = text(r.key)
         } }
       }, undefined)
-      n2.append(n6)
-      const n10 = document.createElement('span')
-      n10.setAttribute('data-slot', "json-viewer-value")
-      const n11 = document.createTextNode('')
-      n10.append(n11)
-      n2.append(n10)
-      const n12 = document.createComment('if')
-      const n12show = toggle(n12, () => {
-        const n13 = document.createElement('span')
-        n13.setAttribute('data-slot', "json-viewer-comma")
-        const n14 = document.createTextNode(",")
-        n13.append(n14)
-        return { nodes: [n13], update: () => {
+      n4.append(n8)
+      const n12 = document.createElement('span')
+      n12.setAttribute('data-part', "json-viewer-value")
+      const n13 = document.createTextNode('')
+      n12.append(n13)
+      n4.append(n12)
+      const n14 = document.createComment('if')
+      const n14show = toggle(n14, () => {
+        const n15 = document.createElement('span')
+        n15.setAttribute('data-part', "json-viewer-comma")
+        const n16 = document.createTextNode(",")
+        n15.append(n16)
+        return { nodes: [n15], update: () => {
         } }
       }, undefined)
-      n2.append(n12)
+      n4.append(n14)
+      n3.append(n4)
+      const n17 = document.createComment('each')
+      const n17list = keyed(n17, (c: any) => c.id, (c: any) => {
+        const n18 = document.createElement('div')
+        n18.setAttribute('data-part', "json-viewer-close")
+        n18.setAttribute('aria-hidden', "true")
+        const n19 = document.createElement('span')
+        n19.setAttribute('data-part', "json-viewer-value")
+        n19.setAttribute('data-type', "close")
+        const n20 = document.createTextNode('')
+        n19.append(n20)
+        n18.append(n19)
+        const n21 = document.createComment('if')
+        const n21show = toggle(n21, () => {
+          const n22 = document.createElement('span')
+          n22.setAttribute('data-part', "json-viewer-comma")
+          const n23 = document.createTextNode(",")
+          n22.append(n23)
+          return { nodes: [n22], update: () => {
+          } }
+        }, undefined)
+        n18.append(n21)
+        const update = (next: any) => {
+          c = next
+          n18.style.setProperty('--depth', text(c.depth))
+          n20.data = text(c.value)
+          n21show(Boolean(c.comma))
+        }
+        update(c)
+        return { node: n18, update }
+      })
+      n3.append(n17)
       const update = (next: any) => {
         r = next
-        attr(n2, 'role', r.close ? 'none' : 'treeitem')
-        attr(n2, 'aria-expanded', r.branch ? (r.open ? 'true' : 'false') : undefined)
-        n2.style.setProperty('--depth', text(r.depth))
-        n2.style.setProperty('--i', text(r.i))
-        n3show(Boolean(r.branch))
-        n6show(Boolean(r.key))
-        attr(n10, 'data-type', r.type)
-        n11.data = text(r.value)
-        n12show(Boolean(r.comma))
+        n3.style.setProperty('--depth', text(r.depth))
+        n3.style.setProperty('--i', text(r.i))
+        n5show(Boolean(r.branch))
+        n8show(Boolean(r.key))
+        attr(n12, 'data-type', r.type)
+        n13.data = text(r.value)
+        n14show(Boolean(r.comma))
+        n17list(r.after)
+        if ('value' in n3) { const n3$value = r.path; queueMicrotask(() => { if ((n3 as any).value !== n3$value) (n3 as any).value = n3$value }) } else attr(n3, 'value', r.path)
       }
       update(r)
-      return { node: n2, update }
+      return { node: n3, update }
     })
+    n1.append(n2)
     n0.append(n1)
     const update = () => {
       state = controller.getState()
-      n1list(state.rows)
+      n2list(state.rows)
+      if ('items' in n1) { const n1$items = state.items; queueMicrotask(() => { if ((n1 as any).items !== n1$items) (n1 as any).items = n1$items }) } else attr(n1, 'items', state.items)
+      if ('expanded' in n1) { const n1$expanded = state.expanded; queueMicrotask(() => { if ((n1 as any).expanded !== n1$expanded) (n1 as any).expanded = n1$expanded }) } else attr(n1, 'expanded', state.expanded)
     }
     update()
     this.replaceChildren(n0)

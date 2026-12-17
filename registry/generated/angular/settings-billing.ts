@@ -4,8 +4,11 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { createSettingsBilling, type BillingPlan, type Invoice } from '@uispace/core/blocks/settings-billing'
 
+import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
+
 @Component({
   selector: 'us-settings-billing',
+  imports: [Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="settings-billing" data-block [attr.data-visible]="state().visible ? '' : undefined">
@@ -33,10 +36,10 @@ import { createSettingsBilling, type BillingPlan, type Invoice } from '@uispace/
           </div>
           @if (state().changing) {
             <div data-slot="settings-billing-choose">
-              <div data-slot="settings-billing-plans" role="radiogroup" aria-label="Plan" [style.--at]="state().at" [style.--n]="state().count">
+              <div uiRadioGroup [value]="state().planPick" data-part="settings-billing-plans" data-variant="tiles" aria-label="Plan" [style.--at]="state().at" [style.--n]="state().count" (valueChange)="controller.pick($any($event))">
                 <span data-slot="settings-billing-glow" aria-hidden="true"></span>
                 @for (x of state().plans; track x.id) {
-                  <button type="button" role="radio" [attr.aria-checked]="x.on ? 'true' : 'false'" (click)="controller.pick(x.id)">
+                  <button uiRadio [value]="x.id">
                     <b>{{ x.name }}</b>
                     <span>{{ x.money }}<small>/mo</small></span>
                     <small>{{ x.text }}</small>

@@ -3,6 +3,8 @@
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import { createSettingsProfile, type Profile } from '@uispace/core/blocks/settings-profile'
 
+import { Radio, RadioGroup } from '@ui-sdk/solid/radio'
+
 export interface SettingsProfileProps {
   profile: Profile
   hues?: number[]
@@ -46,13 +48,13 @@ export function SettingsProfile(props: SettingsProfileProps) {
           </span>
           <div>
             <b>{state().shown}</b>
-            <div data-slot="settings-profile-hues" role="radiogroup" aria-label="Avatar colour">
+            <RadioGroup data-part="settings-profile-hues" data-variant="swatches" aria-label="Avatar colour" value={state().huePick} onValueChange={($value: any) => controller.hue($value)}>
               <For each={state().hues} keyed={(h: any) => h.id}>
                 {(h$: () => any) => (
-                  <button type="button" role="radio" aria-checked={h$().on ? 'true' : 'false'} aria-label={h$().label} onClick={() => controller.hue(h$().h)} style={{ '--hue': h$().h }}></button>
+                  <Radio aria-label={h$().label} style={{ '--hue': h$().h }} value={h$().id}></Radio>
                 )}
               </For>
-            </div>
+            </RadioGroup>
           </div>
         </div>
         <div data-slot="settings-profile-fields">

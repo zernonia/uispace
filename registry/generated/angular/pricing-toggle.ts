@@ -4,16 +4,19 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { createPricingToggle, type Plan } from '@uispace/core/blocks/pricing-toggle'
 
+import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/angular/segmented-control'
+
 @Component({
   selector: 'us-pricing-toggle',
+  imports: [SegmentedControl, SegmentedControlIndicator, SegmentedControlItem],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="pricing-toggle" data-block>
       <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
-      <div data-slot="pricing-toggle-switch" role="radiogroup" aria-label="Billing period" [attr.data-yearly]="state().yearly ? '' : undefined">
-        <span data-slot="pricing-toggle-pill" aria-hidden="true"></span>
-        <button type="button" role="radio" [attr.aria-checked]="state().yearly ? 'false' : 'true'" (click)="controller.toggle(false)">Monthly</button>
-        <button type="button" role="radio" [attr.aria-checked]="state().yearly ? 'true' : 'false'" (click)="controller.toggle(true)">Yearly<i>−20%</i></button>
+      <div uiSegmentedControl [value]="state().yearly ? 'yearly' : 'monthly'" data-part="pricing-toggle-switch" aria-label="Billing period" [attr.data-yearly]="state().yearly ? '' : undefined" (valueChange)="controller.toggle($any($event) === 'yearly')">
+        <span uiSegmentedControlIndicator></span>
+        <button uiSegmentedControlItem value="monthly">Monthly</button>
+        <button uiSegmentedControlItem value="yearly">Yearly<i>−20%</i></button>
       </div>
       <div data-slot="pricing-toggle-plans">
         @for (c of state().cards; track c.id) {

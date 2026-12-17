@@ -4,6 +4,8 @@
   import { onMount, untrack } from 'svelte'
   import { createReactionBar, type Reaction } from '@uispace/core/reaction-bar'
 
+  import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/svelte/popover'
+
   let { reactions, palette, onreact }: {
     reactions: Reaction[]
     palette?: { emoji: string; label: string }[]
@@ -39,13 +41,13 @@
     </button>
   {/each}
   <span data-slot="reaction-bar-add">
-    <button type="button" data-slot="reaction-bar-more" aria-label="Add a reaction" aria-expanded={view.open ? 'true' : 'false'} onclick={() => controller.picker()}>+</button>
-    {#if view.open}
-      <span data-slot="reaction-bar-picker" role="group" aria-label="Pick a reaction">
+    <Popover open={view.open} onOpenChange={($value: any) => controller.picker($value)}>
+      <PopoverTrigger data-part="reaction-bar-more" aria-label="Add a reaction">+</PopoverTrigger>
+      <PopoverContent data-part="reaction-bar-picker" aria-label="Pick a reaction" side="top" align="start">
         {#each view.palette as x (x.emoji)}
           <button type="button" aria-label={x.label} onclick={() => controller.pick(x.emoji, x.label)} style:--i={x.i}>{x.emoji}</button>
         {/each}
-      </span>
-    {/if}
+      </PopoverContent>
+    </Popover>
   </span>
 </div>

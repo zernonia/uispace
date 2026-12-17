@@ -1,5 +1,5 @@
 // Generated from registry/sheet/sheet.spec.mjs: edit the spec, then run `pnpm generate`.
-// A bottom sheet with snap points: drag or flick it between them, it rubber-bands past the ends, and its content scrolls only once it is fully open.
+// A bottom sheet with snap points: drag or flick it between them, it rubber-bands past the ends, and its content scrolls only once it is fully open. Its handle is a button for the keyboard, Escape closes it and focus moves in and back.
 // Content: children of <us-sheet>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { createSheet } from '@uispace/core/sheet'
@@ -11,7 +11,7 @@ import { createSheet } from '@uispace/core/sheet'
     <div data-slot="sheet" [attr.data-snap]="state().snap">
       <div data-slot="sheet-backdrop"></div>
       <div data-slot="sheet-panel" role="dialog" aria-modal="false" aria-label="Sheet">
-        <div data-slot="sheet-handle" aria-hidden="true"></div>
+        <button type="button" data-slot="sheet-handle" aria-label="Resize sheet" aria-keyshortcuts="ArrowUp ArrowDown Home End"></button>
         <div data-slot="sheet-content" data-sheet-scroll>
           <ng-content>
 

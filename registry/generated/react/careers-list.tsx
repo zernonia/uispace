@@ -4,6 +4,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createCareersList, type Job } from '@uispace/core/blocks/careers-list'
 
+import { Radio, RadioGroup } from '@ui-sdk/react/radio'
+
 export interface CareersListProps {
   heading: string
   subheading?: string
@@ -33,11 +35,11 @@ export function CareersList(props: CareersListProps) {
     <section data-slot="careers-list" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
       <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       <div data-slot="careers-list-tools">
-        <div data-slot="careers-list-teams" role="radiogroup" aria-label="Team">
+        <RadioGroup data-part="careers-list-teams" data-variant="chips" aria-label="Team" value={state.teamPick} onValueChange={($value: any) => controller.team($value)}>
           {state.teams.map((t) => (
-            <button key={t.id} type="button" role="radio" aria-checked={t.on ? 'true' : 'false'} onClick={() => controller.team(t.id)}>{t.label}<small>{t.n}</small></button>
+            <Radio key={t.id} value={t.id}>{t.label}<small>{t.n}</small></Radio>
           ))}
-        </div>
+        </RadioGroup>
         <label data-slot="careers-list-search">
           <span aria-hidden="true"></span>
           <input type="search" placeholder="Search roles" aria-label="Search roles" />

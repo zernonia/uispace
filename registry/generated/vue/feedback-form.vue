@@ -4,6 +4,7 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createFeedbackForm, type ToggleOption } from '@uispace/core/blocks/feedback-form'
 import ToggleGroup from './toggle-group.vue'
+import { Radio, RadioGroup } from '@ui-sdk/vue/radio'
 
 const props = defineProps<{ heading?: string; subheading?: string; topics: ToggleOption[] }>()
 const emit = defineEmits<{ send: [event: { mood: number; topics: string[]; note: string }] }>()
@@ -45,9 +46,9 @@ onBeforeUnmount(() => {
       <template v-else>
         <form>
           <p data-slot="feedback-form-label">How was it? <small>{{ state.moodText }}</small></p>
-          <div data-slot="feedback-form-moods" role="radiogroup" aria-label="How was it?">
-            <button v-for="m in state.moods" :key="m.id" type="button" role="radio" :aria-checked="m.on ? 'true' : 'false'" :aria-label="m.label" @click="controller.mood(m.i)">{{ m.e }}</button>
-          </div>
+          <RadioGroup data-part="feedback-form-moods" data-variant="tiles" aria-label="How was it?" :value="state.moodPick" @value-change="($value: any) => controller.mood($value)">
+            <Radio v-for="m in state.moods" :key="m.id" :aria-label="m.label" :value="m.id">{{ m.e }}</Radio>
+          </RadioGroup>
           <p data-slot="feedback-form-label">What about?</p>
           <ToggleGroup :items="state.topics" :value="state.picked" :multiple="true" @valueChange="controller.topics($event.value)" />
           <textarea data-slot="textarea" name="note" placeholder="Anything else? (optional)" aria-label="Note"></textarea>

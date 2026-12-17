@@ -19,7 +19,8 @@ export function createProductCard(options: Options) {
         name: p.name ?? '', badge: p.badge ?? '', price: money(p.price ?? 0), was: p.compareAt ? money(p.compareAt) : '',
         off: p.compareAt ? `−${Math.round((1 - p.price / p.compareAt) * 100)}%` : '',
         hue: `${c?.hue ?? 260}`, colorName: c?.name ?? '', shift: `${l.color * -100}%`,
-        colors: colors.map((x, i) => ({ ...x, i, id: x.name, hue: `${x.hue}`, on: i === l.color })),
+        colorPick: String(l.color), sizePick: l.size || null,
+        colors: colors.map((x, i) => ({ ...x, i, v: String(i), id: x.name, hue: `${x.hue}`, on: i === l.color })),
         sizes: (p.sizes ?? []).map((s) => ({ id: s, label: s, on: s === l.size })), hasSizes: (p.sizes ?? []).length > 0,
         rating: p.rating ? `★ ${p.rating.toFixed(1)}` : '', reviews: p.reviews ? `(${p.reviews})` : '',
         saved: l.saved, saveLabel: l.saved ? 'Remove from wishlist' : 'Save to wishlist',
@@ -27,7 +28,7 @@ export function createProductCard(options: Options) {
       }
     },
     actions: (ctx) => ({
-      pickColor(i: number) { ctx.update({ color: i }) },
+      pickColor(i: number | string) { ctx.update({ color: Number(i) }) },
       pickSize(size: string) { ctx.update({ size, warn: false }) },
       save() { ctx.update({ saved: !ctx.local().saved }) },
       add() {

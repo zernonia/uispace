@@ -1,5 +1,5 @@
 // Generated from registry/sheet/sheet.spec.mjs: edit the spec, then run `pnpm generate`.
-// A bottom sheet with snap points: drag or flick it between them, it rubber-bands past the ends, and its content scrolls only once it is fully open.
+// A bottom sheet with snap points: drag or flick it between them, it rubber-bands past the ends, and its content scrolls only once it is fully open. Its handle is a button for the keyboard, Escape closes it and focus moves in and back.
 // <us-sheet>: set `snaps`, `snap` as properties, listen for "snapchange" (the event's detail); children fill the content.
 import { createSheet } from '@uispace/core/sheet'
 import { attr, slotted } from '@uispace/web/render'
@@ -47,9 +47,11 @@ export class SheetElement extends HTMLElement {
     n2.setAttribute('role', "dialog")
     n2.setAttribute('aria-modal', "false")
     n2.setAttribute('aria-label', "Sheet")
-    const n3 = document.createElement('div')
+    const n3 = document.createElement('button')
+    n3.setAttribute('type', "button")
     n3.setAttribute('data-slot', "sheet-handle")
-    n3.setAttribute('aria-hidden', "true")
+    n3.setAttribute('aria-label', "Resize sheet")
+    n3.setAttribute('aria-keyshortcuts', "ArrowUp ArrowDown Home End")
     n2.append(n3)
     const n4 = document.createElement('div')
     n4.setAttribute('data-slot', "sheet-content")

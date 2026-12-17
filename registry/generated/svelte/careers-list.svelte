@@ -4,6 +4,8 @@
   import { onMount, untrack } from 'svelte'
   import { createCareersList, type Job } from '@uispace/core/blocks/careers-list'
 
+  import { Radio, RadioGroup } from '@ui-sdk/svelte/radio'
+
   let { heading, subheading, jobs, onapply }: {
     heading: string
     subheading?: string
@@ -37,11 +39,11 @@
 <section data-slot="careers-list" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
   <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   <div data-slot="careers-list-tools">
-    <div data-slot="careers-list-teams" role="radiogroup" aria-label="Team">
+    <RadioGroup data-part="careers-list-teams" data-variant="chips" aria-label="Team" value={view.teamPick} onValueChange={($value: any) => controller.team($value)}>
       {#each view.teams as t (t.id)}
-        <button type="button" role="radio" aria-checked={t.on ? 'true' : 'false'} onclick={() => controller.team(t.id)}>{t.label}<small>{t.n}</small></button>
+        <Radio value={t.id}>{t.label}<small>{t.n}</small></Radio>
       {/each}
-    </div>
+    </RadioGroup>
     <label data-slot="careers-list-search">
       <span aria-hidden="true"></span>
       <input type="search" placeholder="Search roles" aria-label="Search roles" />

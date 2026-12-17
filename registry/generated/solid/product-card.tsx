@@ -3,6 +3,8 @@
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import { createProductCard, type ProductColor } from '@uispace/core/product-card'
 
+import { Radio, RadioGroup } from '@ui-sdk/solid/radio'
+
 export interface ProductCardProps {
   name: string
   price: number
@@ -85,22 +87,22 @@ export function ProductCard(props: ProductCardProps) {
             <em>{state().off}</em>
           </Show>
         </p>
-        <div data-slot="product-card-colors" role="radiogroup" aria-label="Colour">
+        <RadioGroup data-part="product-card-colors" data-variant="swatches" aria-label="Colour" value={state().colorPick} onValueChange={($value: any) => controller.pickColor($value)}>
           <For each={state().colors} keyed={(c: any) => c.id}>
             {(c$: () => any) => (
-              <button type="button" role="radio" aria-checked={c$().on ? 'true' : 'false'} aria-label={c$().name} onClick={() => controller.pickColor(c$().i)} style={{ '--hue': c$().hue }}></button>
+              <Radio aria-label={c$().name} style={{ '--hue': c$().hue }} value={c$().v}></Radio>
             )}
           </For>
           <small>{state().colorName}</small>
-        </div>
+        </RadioGroup>
         <Show when={state().hasSizes}>
-          <div data-slot="product-card-sizes" role="radiogroup" aria-label="Size" data-warn={state().warn ? '' : undefined}>
+          <RadioGroup data-part="product-card-sizes" data-variant="tiles" aria-label="Size" data-warn={state().warn ? '' : undefined} value={state().sizePick} onValueChange={($value: any) => controller.pickSize($value)}>
             <For each={state().sizes} keyed={(s: any) => s.id}>
               {(s$: () => any) => (
-                <button type="button" role="radio" aria-checked={s$().on ? 'true' : 'false'} onClick={() => controller.pickSize(s$().id)}>{s$().label}</button>
+                <Radio value={s$().id}>{s$().label}</Radio>
               )}
             </For>
-          </div>
+          </RadioGroup>
         </Show>
         <button type="button" data-slot="product-card-add" data-added={state().added ? '' : undefined} data-warn={state().warn ? '' : undefined} onClick={() => controller.add()}><span aria-live="polite">{state().addLabel}</span></button>
       </div>

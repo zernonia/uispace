@@ -3,6 +3,8 @@
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import { createEventsList, type EventItem } from '@uispace/core/blocks/events-list'
 
+import { Radio, RadioGroup } from '@ui-sdk/solid/radio'
+
 export interface EventsListProps {
   heading: string
   subheading?: string
@@ -36,13 +38,13 @@ export function EventsList(props: EventsListProps) {
   return (
     <section data-slot="events-list" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
       <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
-      <div data-slot="events-list-chips" role="radiogroup" aria-label="Where">
+      <RadioGroup data-part="events-list-chips" data-variant="chips" aria-label="Where" value={state().filterPick} onValueChange={($value: any) => controller.filter($value)}>
         <For each={state().chips} keyed={(c: any) => c.id}>
           {(c$: () => any) => (
-            <button type="button" role="radio" aria-checked={c$().on ? 'true' : 'false'} onClick={() => controller.filter(c$().id)}>{c$().label}</button>
+            <Radio value={c$().id}>{c$().label}</Radio>
           )}
         </For>
-      </div>
+      </RadioGroup>
       <div data-slot="events-list-body">
         <For each={state().groups} keyed={(g: any) => g.id}>
           {(g$: () => any) => (

@@ -4,6 +4,8 @@
   import { onMount, untrack } from 'svelte'
   import { createResourceLibrary, type Resource } from '@uispace/core/blocks/resource-library'
 
+  import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from '@ui-sdk/svelte/tabs'
+
   let { heading, subheading, resources, onopen }: {
     heading: string
     subheading?: string
@@ -36,29 +38,31 @@
 
 <section data-slot="resource-library" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
   <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
-  <div data-slot="resource-library-tabs" role="tablist" aria-label="Kind" style:--at={view.at} style:--n={view.count}>
-    {#each view.tabs as t (t.id)}
-      <button type="button" role="tab" aria-selected={t.on ? 'true' : 'false'} onclick={() => controller.tab(t.id)}>{t.label}</button>
-    {/each}
-    <span data-slot="resource-library-pill" aria-hidden="true"></span>
-  </div>
-  <div data-slot="resource-library-panel" role="tabpanel">
-    <ul data-slot="resource-library-grid">
-      {#each view.cards as r (r.key)}
-        <li data-slot="resource-library-card" data-kind={r.kindId} style:--hue={r.hue} style:--i={r.i}>
-          <div data-slot="resource-library-art" aria-hidden="true">
-            {#if r.image}
-              <img data-slot="resource-library-image" alt="" draggable="false" decoding="async" src={r.image} />
-            {/if}
-            <i></i>
-          </div>
-          <small>{r.kind} · {r.meta}</small>
-          <h3>
-            <button type="button" onclick={() => controller.open(r.id)}>{r.title}</button>
-          </h3>
-          <p>{r.text}</p>
-        </li>
+  <Tabs data-part="resource-library-root" value={view.tabPick} onValueChange={($value: any) => controller.tab($value)}>
+    <TabsList data-part="resource-library-tabs" aria-label="Kind" style={`--n: ${view.count}`}>
+      {#each view.tabs as t (t.id)}
+        <TabsTab value={t.id}>{t.label}</TabsTab>
       {/each}
-    </ul>
-  </div>
+      <TabsIndicator></TabsIndicator>
+    </TabsList>
+    <TabsPanel data-part="resource-library-panel" value={view.tabPick}>
+      <ul data-slot="resource-library-grid">
+        {#each view.cards as r (r.key)}
+          <li data-slot="resource-library-card" data-kind={r.kindId} style:--hue={r.hue} style:--i={r.i}>
+            <div data-slot="resource-library-art" aria-hidden="true">
+              {#if r.image}
+                <img data-slot="resource-library-image" alt="" draggable="false" decoding="async" src={r.image} />
+              {/if}
+              <i></i>
+            </div>
+            <small>{r.kind} · {r.meta}</small>
+            <h3>
+              <button type="button" onclick={() => controller.open(r.id)}>{r.title}</button>
+            </h3>
+            <p>{r.text}</p>
+          </li>
+        {/each}
+      </ul>
+    </TabsPanel>
+  </Tabs>
 </section>

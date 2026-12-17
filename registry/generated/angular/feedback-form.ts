@@ -4,10 +4,11 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { createFeedbackForm, type ToggleOption } from '@uispace/core/blocks/feedback-form'
 import { ToggleGroup } from './toggle-group'
+import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
 
 @Component({
   selector: 'us-feedback-form',
-  imports: [ToggleGroup],
+  imports: [ToggleGroup, Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="feedback-form" data-block [attr.data-visible]="state().visible ? '' : undefined">
@@ -27,9 +28,9 @@ import { ToggleGroup } from './toggle-group'
         } @else {
           <form>
             <p data-slot="feedback-form-label">How was it? <small>{{ state().moodText }}</small></p>
-            <div data-slot="feedback-form-moods" role="radiogroup" aria-label="How was it?">
+            <div uiRadioGroup [value]="state().moodPick" data-part="feedback-form-moods" data-variant="tiles" aria-label="How was it?" (valueChange)="controller.mood($any($event))">
               @for (m of state().moods; track m.id) {
-                <button type="button" role="radio" [attr.aria-checked]="m.on ? 'true' : 'false'" [attr.aria-label]="m.label" (click)="controller.mood(m.i)">{{ m.e }}</button>
+                <button uiRadio [value]="m.id" [attr.aria-label]="m.label">{{ m.e }}</button>
               }
             </div>
             <p data-slot="feedback-form-label">What about?</p>

@@ -3,6 +3,7 @@
 // <us-pill-tabs>: set `items`, `value` as properties, listen for "change" (the event's detail).
 import { createPillTabs, type PillTab } from '@uispace/core/pill-tabs'
 import { attr, keyed, text } from '@uispace/web/render'
+import '@ui-sdk/web/tabs'
 
 export class PillTabsElement extends HTMLElement {
 
@@ -36,7 +37,6 @@ export class PillTabsElement extends HTMLElement {
     let root!: HTMLElement
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "pill-tabs")
-    n0.setAttribute('role', "tablist")
     root = n0
     const n1 = document.createElement('span')
     n1.setAttribute('data-slot', "pill-tabs-hover")
@@ -46,28 +46,35 @@ export class PillTabsElement extends HTMLElement {
     n2.setAttribute('data-slot', "pill-tabs-pill")
     n2.setAttribute('aria-hidden', "true")
     n0.append(n2)
-    const n3 = document.createComment('each')
-    const n3list = keyed(n3, (item: any) => item.id, (item: any) => {
-      const n4 = document.createElement('button')
-      n4.setAttribute('type', "button")
-      n4.setAttribute('role', "tab")
-      n4.setAttribute('data-slot', "pill-tabs-tab")
-      n4.addEventListener('click', () => controller.select(item.id))
-      const n5 = document.createTextNode('')
-      n4.append(n5)
+    const n3 = document.createElement('ui-tabs')
+    n3.setAttribute('data-part', "pill-tabs-root")
+    n3.addEventListener('valuechange', (ev: Event) => { const $value = (ev as CustomEvent).detail?.value; controller.select($value) })
+    const n4 = document.createElement('ui-tabs-list')
+    n4.setAttribute('data-part', "pill-tabs-list")
+    const n5 = document.createComment('each')
+    const n5list = keyed(n5, (item: any) => item.id, (item: any) => {
+      const n6 = document.createElement('ui-tabs-tab')
+      const n6w = document.createElement('button')
+      n6.append(n6w)
+      n6w.setAttribute('data-part', "pill-tabs-tab")
+      const n7 = document.createTextNode('')
+      n6w.append(n7)
       const update = (next: any) => {
         item = next
-        attr(n4, 'data-id', item.id)
-        attr(n4, 'aria-selected', state.value === item.id ? 'true' : 'false')
-        n5.data = text(item.label)
+        attr(n6w, 'data-id', item.id)
+        n7.data = text(item.label)
+        if ('value' in n6) { const n6$value = item.id; queueMicrotask(() => { if ((n6 as any).value !== n6$value) (n6 as any).value = n6$value }) } else attr(n6, 'value', item.id)
       }
       update(item)
-      return { node: n4, update }
+      return { node: n6, update }
     })
+    n4.append(n5)
+    n3.append(n4)
     n0.append(n3)
     const update = () => {
       state = controller.getState()
-      n3list(state.items)
+      n5list(state.items)
+      if ('value' in n3) { const n3$value = state.value; queueMicrotask(() => { if ((n3 as any).value !== n3$value) (n3 as any).value = n3$value }) } else attr(n3, 'value', state.value)
     }
     update()
     this.replaceChildren(n0)

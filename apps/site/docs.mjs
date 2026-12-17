@@ -32,6 +32,8 @@ function slotTree(node, flags = {}) {
   // Another component used inside this one: its root part, which has an anatomy of its own.
   if (node.t === 'use') return [{ slot: node.component.template.props['data-slot'], tag: node.component.template.tag, ...flags, children: [] }]
   const kids = node.children.flatMap((n) => slotTree(n))
+  // A UI SDK primitive part: named by data-part (UI SDK owns its data-slot), drawn as its component.
+  if (node.t === 'prim') return node.props['data-part'] ? [{ slot: node.props['data-part'], tag: node.name, part: true, ...flags, children: kids }] : kids.map((k) => ({ ...flags, ...k }))
   const name = node.props['data-slot']
   if (!name) return kids.map((k) => ({ ...flags, ...k }))
   return [{ slot: name, tag: node.tag, ...flags, children: kids }]
@@ -56,7 +58,7 @@ function anatomyCode(nodes, depth = 0) {
     .map((n) => {
       if (n.user) return `${pad}<!-- ${n.user === 'default' ? 'your content' : `your ${n.user} slot`}${n.arg ? ' (receives the item)' : ''} -->`
       const notes = [n.repeat && 'one per item', n.cond && 'when shown', n.count > 1 && `×${n.count}`].filter(Boolean)
-      const open = `${pad}<${n.tag} data-slot="${n.slot}">${notes.length ? ` <!-- ${notes.join(', ')} -->` : ''}`
+      const open = `${pad}<${n.tag} ${n.part ? 'data-part' : 'data-slot'}="${n.slot}">${notes.length ? ` <!-- ${notes.join(', ')} -->` : ''}`
       return n.children.length ? `${open}\n${anatomyCode(n.children, depth + 1)}\n${pad}</${n.tag}>` : `${open.replace('>', ' />').replace(' /> <!--', ' /> <!--')}`
     })
     .join('\n')
@@ -405,11 +407,21 @@ function partsDocs(spec) {
 const TILE_MAPS = new Set(['tile-map', 'route-map', 'cluster-map', 'geojson-map', 'heatmap-map', 'uptime-monitor', 'quake-watch', 'delivery-tracker', 'store-locator'])
 const MAPS = new Set([...TILE_MAPS, 'choropleth-map', 'flow-map', 'globe-map', 'dot-map', 'analytics-card', 'analytics-map', 'choropleth-report', 'community-globe', 'logistics-network'])
 
-function install(kind, pro, slug = '') {
+// Whether a spec's template (or a component nested in it) uses a UI SDK primitive with prim():
+// its files then import the framework's UI SDK package (@ui-sdk/react, …).
+function usesPrims(node, seen = new Set()) {
+  if (!node || typeof node === 'string') return false
+  if (node.t === 'prim') return true
+  if (node.t === 'use') { if (seen.has(node.component.slug)) return false; seen.add(node.component.slug); return usesPrims(node.component.template, seen) }
+  return [...(node.children ?? []), ...(node.then ?? []), ...(node.else ?? []), ...(node.fallback ?? []), ...(node.body ? [node.body] : [])].some((c) => usesPrims(c, seen))
+}
+
+function install(kind, pro, slug = '', spec = null) {
   if (kind === 'primitive') return Object.fromEntries(FWS.map((f) => [f, [`@ui-sdk/${f}`, '@uispace/theme']]))
   const scene = kind === 'three' || kind === 'webgl'
   const base = ['@uispace/core', '@uispace/theme', '@ui-sdk/core', 'animejs', ...(scene ? [pro ? '@uispace/pro' : '@uispace/scenes', 'three'] : []), ...(MAPS.has(slug) ? ['@uispace/maps'] : []), ...(TILE_MAPS.has(slug) ? ['maplibre-gl@5'] : [])]
-  return Object.fromEntries(FWS.map((f) => [f, f === 'web' ? [...base, '@uispace/web'] : base]))
+  const prims = !!spec && usesPrims(spec.template)
+  return Object.fromEntries(FWS.map((f) => [f, [...base, ...(prims ? [`@ui-sdk/${f}`] : []), ...(f === 'web' ? ['@uispace/web'] : [])]]))
 }
 
 // ---------------------------------------------------------------- FAQ and accessibility defaults
@@ -534,7 +546,7 @@ export async function buildDocs(catalog) {
       // The Customize panel can set props live on open components that take no content.
       live: !!spec && !e.pro && !(spec.slots ?? []).length && !spec.demo?.content && !spec.demo?.slots,
       intro: doc.intro ?? [e.description],
-      install: install(e.kind, e.pro, e.slug),
+      install: install(e.kind, e.pro, e.slug, spec),
       anatomy,
       usage: usageCode,
       parts: partsDocs(spec),

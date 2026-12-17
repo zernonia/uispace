@@ -4,8 +4,11 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { createEventsList, type EventItem } from '@uispace/core/blocks/events-list'
 
+import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
+
 @Component({
   selector: 'us-events-list',
+  imports: [Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="events-list" data-block [attr.data-visible]="state().visible ? '' : undefined">
@@ -13,9 +16,9 @@ import { createEventsList, type EventItem } from '@uispace/core/blocks/events-li
         <h2>{{ state().heading }}</h2>
         <p>{{ state().subheading }}</p>
       </header>
-      <div data-slot="events-list-chips" role="radiogroup" aria-label="Where">
+      <div uiRadioGroup [value]="state().filterPick" data-part="events-list-chips" data-variant="chips" aria-label="Where" (valueChange)="controller.filter($any($event))">
         @for (c of state().chips; track c.id) {
-          <button type="button" role="radio" [attr.aria-checked]="c.on ? 'true' : 'false'" (click)="controller.filter(c.id)">{{ c.label }}</button>
+          <button uiRadio [value]="c.id">{{ c.label }}</button>
         }
       </div>
       <div data-slot="events-list-body">

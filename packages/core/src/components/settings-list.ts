@@ -17,7 +17,7 @@ export function createSettingsList(options: Options) {
         items: g.items.map((s, i) => {
           const v = s.id in l.values ? l.values[s.id] : s.value
           return { ...s, i, text: s.text ?? '', on: v === true, isSwitch: s.kind === 'switch', isChoice: s.kind === 'choice', saved: l.saved.includes(s.id),
-            options: (s.options ?? []).map((o) => ({ id: o, label: o, on: o === v })) }
+            pick: typeof v === 'string' ? v : null, options: (s.options ?? []).map((o) => ({ id: o, label: o, on: o === v })) }
         }),
       })),
     }),

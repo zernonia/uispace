@@ -4,6 +4,8 @@
   import { onMount, untrack } from 'svelte'
   import { createPricingSingle } from '@uispace/core/blocks/pricing-single'
 
+  import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/svelte/segmented-control'
+
   let { plan, text, monthly, yearly, currency, features, minSeats, onchoose }: {
     plan: string
     text?: string
@@ -51,15 +53,16 @@
     <div data-slot="pricing-single-main">
       <h2>{view.plan}</h2>
       <p>{view.text}</p>
-      <div data-slot="pricing-single-period" role="radiogroup" aria-label="Billing period">
-        <button type="button" role="radio" aria-checked={view.yearly ? 'false' : 'true'} onclick={() => controller.period(false)}>Monthly</button>
-        <button type="button" role="radio" aria-checked={view.yearly ? 'true' : 'false'} onclick={() => controller.period(true)}>
+      <SegmentedControl data-part="pricing-single-period" aria-label="Billing period" value={view.yearly ? 'yearly' : 'monthly'} onValueChange={($value: any) => controller.period($value === 'yearly')}>
+        <SegmentedControlIndicator></SegmentedControlIndicator>
+        <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
+        <SegmentedControlItem value="yearly">
           Yearly
           {#if view.save}
             <em>{view.save}</em>
           {/if}
-        </button>
-      </div>
+        </SegmentedControlItem>
+      </SegmentedControl>
       <ul data-slot="pricing-single-features">
         {#each view.features as f (f.id)}
           <li style:--i={f.i}>{f.f}</li>

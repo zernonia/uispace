@@ -4,8 +4,11 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { createCtaDownload, type Platform } from '@uispace/core/blocks/cta-download'
 
+import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/angular/segmented-control'
+
 @Component({
   selector: 'us-cta-download',
+  imports: [SegmentedControl, SegmentedControlIndicator, SegmentedControlItem],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="cta-download" data-block [attr.data-visible]="state().visible ? '' : undefined">
@@ -14,9 +17,10 @@ import { createCtaDownload, type Platform } from '@uispace/core/blocks/cta-downl
         <div data-slot="cta-download-copy">
           <h2>{{ state().heading }}</h2>
           <p>{{ state().subheading }}</p>
-          <div data-slot="cta-download-platforms" role="radiogroup" aria-label="Platform">
+          <div uiSegmentedControl [value]="state().platformPick" data-part="cta-download-platforms" aria-label="Platform" (valueChange)="controller.choose($any($event))">
+            <span uiSegmentedControlIndicator></span>
             @for (x of state().platforms; track x.id) {
-              <button type="button" role="radio" [attr.aria-checked]="x.on ? 'true' : 'false'" (click)="controller.choose(x.id)">{{ x.label }}</button>
+              <button uiSegmentedControlItem [value]="x.id">{{ x.label }}</button>
             }
           </div>
           <button type="button" data-slot="cta-download-button" [attr.data-busy]="state().busy ? '' : undefined" [attr.data-done]="state().done ? '' : undefined" (click)="controller.download()">

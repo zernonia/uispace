@@ -25,6 +25,7 @@ export function createDashboardOrders(options: Options) {
       const dir = (by: 'date' | 'total'): Sort => (l.sort === by ? (l.desc ? 'descending' : 'ascending') : 'none')
       return {
         heading: p.heading ?? '',
+        statusPick: l.status,
         tabs: [tab('', 'All'), tab('paid', 'Paid'), tab('pending', 'Pending'), tab('refunded', 'Refunded'), tab('failed', 'Failed')],
         sortDate: dir('date'),
         sortTotal: dir('total'),

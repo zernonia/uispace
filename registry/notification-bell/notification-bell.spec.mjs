@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each, when } from '../spec.mjs'
+import { defineComponent, el, text, each, when, prim } from '../spec.mjs'
 
 export default defineComponent({
   name: 'NotificationBell',
@@ -17,19 +17,23 @@ export default defineComponent({
     },
   },
   mount: 'root',
+  // The list is UI SDK's Popover: focus moves in when it opens, Escape or a click away closes it,
+  // and focus goes back to the bell.
   template: el('div', { 'data-slot': 'notification-bell', ref: 'root', ':data-open': "state.open ? '' : undefined" }, [
-    el('button', { type: 'button', 'data-slot': 'notification-bell-button', ':aria-label': 'state.label', ':aria-expanded': "state.open ? 'true' : 'false'", ':data-ringing': "state.ringing ? '' : undefined", '@click': 'controller.toggle()' }, [
-      el('span', { 'data-slot': 'notification-bell-icon', 'aria-hidden': 'true' }),
-      when('state.any', el('span', { 'data-slot': 'notification-bell-badge', 'aria-hidden': 'true', ':data-bump': 'state.bump' }, [text('state.count')])),
-    ]),
-    when('state.open', el('div', { 'data-slot': 'notification-bell-panel', role: 'dialog', 'aria-label': 'Notifications' }, [
-      el('p', { 'data-slot': 'notification-bell-title' }, ['Notifications']),
-      el('ul', {}, [
-        each('n', 'state.items', 'n.id', el('li', { ':data-unread': "n.unread ? '' : undefined", '--i': 'n.i' }, [
-          el('button', { type: 'button', '@click': 'controller.choose(n.id)' }, [el('b', {}, [text('n.title')]), el('small', {}, [text('n.time')])]),
-        ])),
+    prim('Popover', { ':open': 'state.open', '@openChange': 'controller.setOpen($value)' }, [
+      prim('PopoverTrigger', { 'data-part': 'notification-bell-button', ':aria-label': 'state.label', ':data-ringing': "state.ringing ? '' : undefined" }, [
+        el('span', { 'data-slot': 'notification-bell-icon', 'aria-hidden': 'true' }),
+        when('state.any', el('span', { 'data-slot': 'notification-bell-badge', 'aria-hidden': 'true', ':data-bump': 'state.bump' }, [text('state.count')])),
       ]),
-    ])),
+      prim('PopoverContent', { 'data-part': 'notification-bell-panel', 'aria-label': 'Notifications', align: 'end' }, [
+        el('p', { 'data-slot': 'notification-bell-title' }, ['Notifications']),
+        el('ul', {}, [
+          each('n', 'state.items', 'n.id', el('li', { ':data-unread': "n.unread ? '' : undefined", '--i': 'n.i' }, [
+            el('button', { type: 'button', '@click': 'controller.choose(n.id)' }, [el('b', {}, [text('n.title')]), el('small', {}, [text('n.time')])]),
+          ])),
+        ]),
+      ]),
+    ]),
   ]),
   demo: { imports: ['notices', 'pushNotice'], state: { items: 'notices' }, props: { items: 'items' }, controls: [{ label: 'Something new', set: ['items', 'pushNotice(items)'] }], events: { open: '`Opened ${e.id}`' } },
 })

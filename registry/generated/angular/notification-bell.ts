@@ -4,19 +4,22 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { createNotificationBell, type Notice } from '@uispace/core/notification-bell'
 
+import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/angular/popover'
+
 @Component({
   selector: 'us-notification-bell',
+  imports: [Popover, PopoverContent, PopoverTrigger],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="notification-bell" [attr.data-open]="state().open ? '' : undefined">
-      <button type="button" data-slot="notification-bell-button" [attr.aria-label]="state().label" [attr.aria-expanded]="state().open ? 'true' : 'false'" [attr.data-ringing]="state().ringing ? '' : undefined" (click)="controller.toggle()">
-        <span data-slot="notification-bell-icon" aria-hidden="true"></span>
-        @if (state().any) {
-          <span data-slot="notification-bell-badge" aria-hidden="true" [attr.data-bump]="state().bump">{{ state().count }}</span>
-        }
-      </button>
-      @if (state().open) {
-        <div data-slot="notification-bell-panel" role="dialog" aria-label="Notifications">
+      <ng-container uiPopover [open]="state().open" (openChange)="controller.setOpen($any($event))">
+        <button uiPopoverTrigger data-part="notification-bell-button" [attr.aria-label]="state().label" [attr.data-ringing]="state().ringing ? '' : undefined">
+          <span data-slot="notification-bell-icon" aria-hidden="true"></span>
+          @if (state().any) {
+            <span data-slot="notification-bell-badge" aria-hidden="true" [attr.data-bump]="state().bump">{{ state().count }}</span>
+          }
+        </button>
+        <div *uiPopoverContent="{ align: 'end' }" data-part="notification-bell-panel" aria-label="Notifications">
           <p data-slot="notification-bell-title">Notifications</p>
           <ul>
             @for (n of state().items; track n.id) {
@@ -26,7 +29,7 @@ import { createNotificationBell, type Notice } from '@uispace/core/notification-
             }
           </ul>
         </div>
-      }
+      </ng-container>
     </div>
   `,
 })

@@ -2,7 +2,7 @@
 import { test, beforeAll, afterAll } from 'vitest'
 import assert from 'node:assert/strict'
 import { startBrowser, wait, drag, translateX } from './helpers.mjs'
-import { ctx, FRAMEWORKS, click, lastLog, pressText, box } from './shared.mjs'
+import { ctx, FRAMEWORKS, click, lastLog, pressText, box, keyboardRadios } from './shared.mjs'
 
 // What these tests exercise, so `vitest run --changed` runs this file when one of them changes.
 import.meta.glob([
@@ -73,6 +73,12 @@ for (const fw of FRAMEWORKS) {
     await clickSel('#pricing-toggle [role=radio]:nth-of-type(2)')
     await wait(1000)
     assert.deepEqual(await price(), ['$0', '$182', '$470'], 'prices count to yearly')
+    // The switch is UI SDK's radio group: the arrow keys move between the periods.
+    await keyboardRadios('#pricing-toggle [data-part=pricing-toggle-switch]', 'pricing switch')
+    await wait(1000)
+    assert.deepEqual(await price(), ['$0', '$19', '$49'], 'the arrow key switches back to monthly')
+    await clickSel('#pricing-toggle [role=radio]:nth-of-type(2)')
+    await wait(1000)
     await pressText('#pricing-toggle', 'Get Pro')
     await wait(100)
     assert.equal(await lastLog(), 'Chose pro, yearly')
@@ -112,10 +118,22 @@ for (const fw of FRAMEWORKS) {
     await visit('navbar')
     await clickSel('#navbar [data-slot=navbar-burger]')
     await wait(200)
-    await pressText('#navbar', 'Pricing')
+    assert.equal(await count('#navbar nav[aria-label=Main] a[data-part=navbar-link]'), await count('#navbar [data-part=navbar-links] li:not([aria-hidden])'), 'the links are links, in a landmark')
+    const link = (t) => b.page.$$eval('#navbar a[data-part=navbar-link]', (l, t) => { const e = l.find((x) => x.textContent.trim() === t); const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2] }, t)
+    await b.page.mouse.click(...(await link('Pricing')))
     await wait(150)
     assert.equal(await lastLog(), 'Went to pricing')
-    assert.equal(await textOf('#navbar [data-slot=navbar-link][aria-current]'), 'Pricing')
+    assert.equal(await textOf('#navbar [data-part=navbar-link][aria-current=page]'), 'Pricing')
+    assert.ok(!b.page.url().includes('#pricing'), 'a press follows the link in place')
+    // The narrow menu is a disclosure: Escape shuts it and focus goes back to its button.
+    await clickSel('#navbar [data-slot=navbar-burger]')
+    await wait(200)
+    await b.page.$eval('#navbar a[data-part=navbar-link]', (e) => e.focus())
+    await b.page.keyboard.press('ArrowRight')
+    assert.equal(await b.page.evaluate(() => document.activeElement?.textContent.trim()), await b.page.$$eval('#navbar a[data-part=navbar-link]', (l) => l[1].textContent.trim()), 'arrow keys move between the links')
+    await b.page.keyboard.press('Escape')
+    await wait(200)
+    assert.equal(await b.page.$eval('#navbar [data-slot=navbar-burger]', (e) => [e.getAttribute('aria-expanded'), e === document.activeElement].join()), 'false,true')
 
     await visit('logos-cycle')
     assert.equal(await count('#logos-cycle [data-slot=logos-cycle-cell]'), 6)

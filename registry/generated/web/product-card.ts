@@ -3,6 +3,7 @@
 // <us-product-card>: set `name`, `price`, `compareAt`, `currency`, `colors`, `sizes`, `rating`, `reviews`, `badge` as properties, listen for "add" (the event's detail).
 import { createProductCard, type ProductColor } from '@uispace/core/product-card'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
+import '@ui-sdk/web/radio'
 
 export class ProductCardElement extends HTMLElement {
 
@@ -188,21 +189,19 @@ export class ProductCardElement extends HTMLElement {
     }, undefined)
     n21.append(n24)
     n12.append(n21)
-    const n29 = document.createElement('div')
-    n29.setAttribute('data-slot', "product-card-colors")
-    n29.setAttribute('role', "radiogroup")
+    const n29 = document.createElement('ui-radio-group')
+    n29.setAttribute('data-part', "product-card-colors")
+    n29.setAttribute('data-variant', "swatches")
     n29.setAttribute('aria-label', "Colour")
+    n29.addEventListener('valuechange', (ev: Event) => { const $value = (ev as CustomEvent).detail?.value; controller.pickColor($value) })
     const n30 = document.createComment('each')
     const n30list = keyed(n30, (c: any) => c.id, (c: any) => {
-      const n31 = document.createElement('button')
-      n31.setAttribute('type', "button")
-      n31.setAttribute('role', "radio")
-      n31.addEventListener('click', () => controller.pickColor(c.i))
+      const n31 = document.createElement('ui-radio')
       const update = (next: any) => {
         c = next
-        attr(n31, 'aria-checked', c.on ? 'true' : 'false')
         attr(n31, 'aria-label', c.name)
         n31.style.setProperty('--hue', text(c.hue))
+        if ('value' in n31) { const n31$value = c.v; queueMicrotask(() => { if ((n31 as any).value !== n31$value) (n31 as any).value = n31$value }) } else attr(n31, 'value', c.v)
       }
       update(c)
       return { node: n31, update }
@@ -215,22 +214,20 @@ export class ProductCardElement extends HTMLElement {
     n12.append(n29)
     const n34 = document.createComment('if')
     const n34show = toggle(n34, () => {
-      const n35 = document.createElement('div')
-      n35.setAttribute('data-slot', "product-card-sizes")
-      n35.setAttribute('role', "radiogroup")
+      const n35 = document.createElement('ui-radio-group')
+      n35.setAttribute('data-part', "product-card-sizes")
+      n35.setAttribute('data-variant', "tiles")
       n35.setAttribute('aria-label', "Size")
+      n35.addEventListener('valuechange', (ev: Event) => { const $value = (ev as CustomEvent).detail?.value; controller.pickSize($value) })
       const n36 = document.createComment('each')
       const n36list = keyed(n36, (s: any) => s.id, (s: any) => {
-        const n37 = document.createElement('button')
-        n37.setAttribute('type', "button")
-        n37.setAttribute('role', "radio")
-        n37.addEventListener('click', () => controller.pickSize(s.id))
+        const n37 = document.createElement('ui-radio')
         const n38 = document.createTextNode('')
         n37.append(n38)
         const update = (next: any) => {
           s = next
-          attr(n37, 'aria-checked', s.on ? 'true' : 'false')
           n38.data = text(s.label)
+          if ('value' in n37) { const n37$value = s.id; queueMicrotask(() => { if ((n37 as any).value !== n37$value) (n37 as any).value = n37$value }) } else attr(n37, 'value', s.id)
         }
         update(s)
         return { node: n37, update }
@@ -239,6 +236,7 @@ export class ProductCardElement extends HTMLElement {
       return { nodes: [n35], update: () => {
         attr(n35, 'data-warn', state.warn ? '' : undefined)
         n36list(state.sizes)
+        if ('value' in n35) { const n35$value = state.sizePick; queueMicrotask(() => { if ((n35 as any).value !== n35$value) (n35 as any).value = n35$value }) } else attr(n35, 'value', state.sizePick)
       } }
     }, undefined)
     n12.append(n34)
@@ -267,6 +265,7 @@ export class ProductCardElement extends HTMLElement {
       n24show(Boolean(state.was))
       n30list(state.colors)
       n33.data = text(state.colorName)
+      if ('value' in n29) { const n29$value = state.colorPick; queueMicrotask(() => { if ((n29 as any).value !== n29$value) (n29 as any).value = n29$value }) } else attr(n29, 'value', state.colorPick)
       n34show(Boolean(state.hasSizes))
       attr(n39, 'data-added', state.added ? '' : undefined)
       attr(n39, 'data-warn', state.warn ? '' : undefined)

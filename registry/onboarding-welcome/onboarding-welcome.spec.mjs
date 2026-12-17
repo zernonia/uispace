@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each, when } from '../spec.mjs'
+import { defineComponent, el, text, each, when, prim } from '../spec.mjs'
 
 const chip = (x, action, role) => el('button', { type: 'button', role, ':aria-checked': `${x}.on ? 'true' : 'false'`, '--i': `${x}.i`, '@click': `controller.${action}(${x}.id)` }, [when(`${x}.emoji`, el('span', { 'aria-hidden': 'true' }, [text(`${x}.emoji`)])), text(`${x}.label`)])
 
@@ -37,7 +37,9 @@ export default defineComponent({
           el('div', { 'data-slot': 'onboarding-welcome-step', ':aria-hidden': "state.step !== 0 ? 'true' : undefined" }, [
             el('h2', {}, ['Welcome to ', text('state.product'), '. What do you do?']),
             el('p', {}, ['We’ll tune examples and templates to fit.']),
-            el('div', { 'data-slot': 'onboarding-welcome-chips', role: 'radiogroup', 'aria-label': 'Role' }, [each('r', 'state.roles', 'r.id', chip('r', 'role', 'radio'))]),
+            prim('RadioGroup', { 'data-part': 'onboarding-welcome-chips', 'data-variant': 'chips', 'aria-label': 'Role', ':value': 'state.rolePick', '@valueChange': 'controller.role($value)' }, [
+              each('r', 'state.roles', 'r.id', prim('Radio', { ':value': 'r.id', '--i': 'r.i' }, [when('r.emoji', el('span', { 'aria-hidden': 'true' }, [text('r.emoji')])), text('r.label')])),
+            ]),
           ]),
           el('div', { 'data-slot': 'onboarding-welcome-step', ':aria-hidden': "state.step !== 1 ? 'true' : undefined" }, [
             el('h2', {}, ['What are you building?']),

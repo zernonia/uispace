@@ -4,16 +4,23 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { createPillTabs, type PillTab } from '@uispace/core/pill-tabs'
 
+import { Tabs, TabsList, TabsTab } from '@ui-sdk/angular/tabs'
+
 @Component({
   selector: 'us-pill-tabs',
+  imports: [Tabs, TabsList, TabsTab],
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="pill-tabs" role="tablist">
+    <div data-slot="pill-tabs">
       <span data-slot="pill-tabs-hover" aria-hidden="true"></span>
       <span data-slot="pill-tabs-pill" aria-hidden="true"></span>
-      @for (item of state().items; track item.id) {
-        <button type="button" role="tab" data-slot="pill-tabs-tab" [attr.data-id]="item.id" [attr.aria-selected]="state().value === item.id ? 'true' : 'false'" (click)="controller.select(item.id)">{{ item.label }}</button>
-      }
+      <div uiTabs [value]="state().value" data-part="pill-tabs-root" (valueChange)="controller.select($any($event))">
+        <div uiTabsList data-part="pill-tabs-list">
+          @for (item of state().items; track item.id) {
+            <button uiTabsTab [value]="item.id" data-part="pill-tabs-tab" [attr.data-id]="item.id">{{ item.label }}</button>
+          }
+        </div>
+      </div>
     </div>
   `,
 })

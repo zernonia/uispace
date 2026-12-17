@@ -4,6 +4,8 @@
   import { onMount, untrack } from 'svelte'
   import { createDashboardOrders, type Order } from '@uispace/core/blocks/dashboard-orders'
 
+  import { Tabs, TabsIndicator, TabsList, TabsTab } from '@ui-sdk/svelte/tabs'
+
   let { heading, orders, currency, onrefund }: {
     heading?: string
     orders: Order[]
@@ -38,11 +40,14 @@
   <div data-slot="dashboard-orders-card">
     <header data-slot="dashboard-orders-head">
       <h2>{view.heading}</h2>
-      <div data-slot="dashboard-orders-tabs" role="tablist" aria-label="Status">
-        {#each view.tabs as t (t.id)}
-          <button type="button" role="tab" aria-selected={t.on ? 'true' : 'false'} onclick={() => controller.status(t.id)}>{t.label}<small>{t.n}</small></button>
-        {/each}
-      </div>
+      <Tabs data-part="dashboard-orders-root" value={view.statusPick} onValueChange={($value: any) => controller.status($value)}>
+        <TabsList data-part="dashboard-orders-tabs" aria-label="Status">
+          <TabsIndicator></TabsIndicator>
+          {#each view.tabs as t (t.id)}
+            <TabsTab value={t.id}>{t.label}<small>{t.n}</small></TabsTab>
+          {/each}
+        </TabsList>
+      </Tabs>
     </header>
     <div data-slot="dashboard-orders-table" role="table" aria-label="Orders">
       <div data-slot="dashboard-orders-row" data-head="" role="row">

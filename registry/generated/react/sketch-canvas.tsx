@@ -4,6 +4,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createSketchCanvas, type SketchStroke } from '@uispace/core/sketch-canvas'
 
+import { Radio, RadioGroup } from '@ui-sdk/react/radio'
+
 export interface SketchCanvasProps {
   strokes?: SketchStroke[]
   colors?: string[]
@@ -55,16 +57,16 @@ export function SketchCanvas(props: SketchCanvasProps) {
             </svg>
           </button>
         </div>
-        <div data-slot="sketch-canvas-group" role="radiogroup" aria-label="Colour">
+        <RadioGroup data-part="sketch-canvas-group" aria-label="Colour" value={state.colorPick} onValueChange={($value: any) => controller.setColor($value)}>
           {state.colors.map((c) => (
-            <button key={c.id} type="button" role="radio" data-slot="sketch-canvas-swatch" aria-label={c.label} aria-checked={c.on ? 'true' : 'false'} onClick={() => controller.setColor(c.value)} style={{ '--c': c.value } as CSSProperties}></button>
+            <Radio key={c.id} data-part="sketch-canvas-swatch" aria-label={c.label} style={{ '--c': c.value } as CSSProperties} value={c.value}></Radio>
           ))}
-        </div>
-        <div data-slot="sketch-canvas-group" role="radiogroup" aria-label="Size">
+        </RadioGroup>
+        <RadioGroup data-part="sketch-canvas-group" aria-label="Size" value={state.sizePick} onValueChange={($value: any) => controller.setSize($value)}>
           {state.sizes.map((z) => (
-            <button key={z.id} type="button" role="radio" data-slot="sketch-canvas-size" aria-label={z.label} aria-checked={z.on ? 'true' : 'false'} onClick={() => controller.setSize(z.value)} style={{ '--dot': z.dot, '--c': state.color } as CSSProperties}></button>
+            <Radio key={z.id} data-part="sketch-canvas-size" aria-label={z.label} style={{ '--dot': z.dot, '--c': state.color } as CSSProperties} value={z.id}></Radio>
           ))}
-        </div>
+        </RadioGroup>
         <div data-slot="sketch-canvas-group">
           <button type="button" data-slot="sketch-canvas-button" aria-label="Undo" title="Undo" disabled={!state.canUndo} onClick={() => controller.undo()}>
             <svg viewBox="0 0 24 24" aria-hidden="true" data-icon="">

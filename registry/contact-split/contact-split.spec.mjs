@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each, when } from '../spec.mjs'
+import { defineComponent, el, text, each, when, prim } from '../spec.mjs'
 
 export default defineComponent({
   name: 'ContactSplit',
@@ -34,8 +34,8 @@ export default defineComponent({
       el('div', { 'data-slot': 'contact-split-side' }, [
         when('!state.done',
           el('form', { 'data-slot': 'contact-split-form', novalidate: '' }, [
-            el('div', { 'data-slot': 'contact-split-topics', role: 'radiogroup', 'aria-label': 'Topic' }, [
-              each('t', 'state.topics', 't.id', el('button', { type: 'button', role: 'radio', ':aria-checked': "t.on ? 'true' : 'false'", '@click': 'controller.topic(t.t)' }, [text('t.t')])),
+            prim('RadioGroup', { 'data-part': 'contact-split-topics', 'data-variant': 'chips', ':value': "state.topicPick", '@valueChange': "controller.topic($value)", 'aria-label': 'Topic' }, [
+              each('t', 'state.topics', 't.id', prim('Radio', { ':value': "t.id" }, [text('t.t')])),
             ]),
             el('label', {}, [el('span', {}, ['Name']), el('input', { name: 'name', autocomplete: 'name' })]),
             el('label', {}, [el('span', {}, ['Email']), el('input', { name: 'email', type: 'email', autocomplete: 'email' })]),

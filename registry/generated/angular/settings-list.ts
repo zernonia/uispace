@@ -4,8 +4,11 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { createSettingsList, type SettingsGroup } from '@uispace/core/settings-list'
 
+import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/angular/segmented-control'
+
 @Component({
   selector: 'us-settings-list',
+  imports: [SegmentedControl, SegmentedControlIndicator, SegmentedControlItem],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="settings-list">
@@ -27,11 +30,12 @@ import { createSettingsList, type SettingsGroup } from '@uispace/core/settings-l
                 <button type="button" role="switch" data-slot="settings-list-switch" [attr.aria-checked]="s.on ? 'true' : 'false'" [attr.aria-label]="s.label" (click)="controller.flip(s.id)"><i></i></button>
               }
               @if (s.isChoice) {
-                <span data-slot="settings-list-choice" role="radiogroup" [attr.aria-label]="s.label">
+                <div uiSegmentedControl [value]="s.pick" data-part="settings-list-choice" [attr.aria-label]="s.label" (valueChange)="controller.choose(s.id, $any($event))">
+                  <span uiSegmentedControlIndicator></span>
                   @for (o of s.options; track o.id) {
-                    <button type="button" role="radio" [attr.aria-checked]="o.on ? 'true' : 'false'" (click)="controller.choose(s.id, o.id)">{{ o.label }}</button>
+                    <button uiSegmentedControlItem [value]="o.id">{{ o.label }}</button>
                   }
-                </span>
+                </div>
               }
             </div>
           }

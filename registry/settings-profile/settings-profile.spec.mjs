@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each, when } from '../spec.mjs'
+import { defineComponent, el, text, each, when, prim } from '../spec.mjs'
 
 const field = (name, label, attrs = {}) => el('label', { 'data-slot': 'settings-profile-field' }, [el('span', {}, [label]), el('input', { name, ...attrs })])
 
@@ -30,8 +30,8 @@ export default defineComponent({
         el('span', { 'data-slot': 'settings-profile-face', '--hue': 'state.hue', 'aria-hidden': 'true' }, [when('state.avatar', el('img', { 'data-slot': 'settings-profile-image', ':src': 'state.avatar', alt: '', draggable: 'false', decoding: 'async' })), text('state.initials')]),
         el('div', {}, [
           el('b', {}, [text('state.shown')]),
-          el('div', { 'data-slot': 'settings-profile-hues', role: 'radiogroup', 'aria-label': 'Avatar colour' }, [
-            each('h', 'state.hues', 'h.id', el('button', { type: 'button', role: 'radio', '--hue': 'h.h', ':aria-checked': "h.on ? 'true' : 'false'", ':aria-label': 'h.label', '@click': 'controller.hue(h.h)' })),
+          prim('RadioGroup', { 'data-part': 'settings-profile-hues', 'data-variant': 'swatches', ':value': "state.huePick", '@valueChange': "controller.hue($value)", 'aria-label': 'Avatar colour' }, [
+            each('h', 'state.hues', 'h.id', prim('Radio', { ':value': "h.id", '--hue': 'h.h', ':aria-label': 'h.label' })),
           ]),
         ]),
       ]),

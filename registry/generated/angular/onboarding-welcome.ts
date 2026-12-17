@@ -4,8 +4,11 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { createOnboardingWelcome, type Choice } from '@uispace/core/blocks/onboarding-welcome'
 
+import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
+
 @Component({
   selector: 'us-onboarding-welcome',
+  imports: [Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="onboarding-welcome" data-block [attr.data-visible]="state().visible ? '' : undefined">
@@ -19,9 +22,9 @@ import { createOnboardingWelcome, type Choice } from '@uispace/core/blocks/onboa
             <div data-slot="onboarding-welcome-step" [attr.aria-hidden]="state().step !== 0 ? 'true' : undefined">
               <h2>Welcome to {{ state().product }}. What do you do?</h2>
               <p>We’ll tune examples and templates to fit.</p>
-              <div data-slot="onboarding-welcome-chips" role="radiogroup" aria-label="Role">
+              <div uiRadioGroup [value]="state().rolePick" data-part="onboarding-welcome-chips" data-variant="chips" aria-label="Role" (valueChange)="controller.role($any($event))">
                 @for (r of state().roles; track r.id) {
-                  <button type="button" role="radio" [attr.aria-checked]="r.on ? 'true' : 'false'" (click)="controller.role(r.id)" [style.--i]="r.i">
+                  <button uiRadio [value]="r.id" [style.--i]="r.i">
                     @if (r.emoji) {
                       <span aria-hidden="true">{{ r.emoji }}</span>
                     }

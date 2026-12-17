@@ -4,6 +4,8 @@
   import { onMount, untrack } from 'svelte'
   import { createPillTabs, type PillTab } from '@uispace/core/pill-tabs'
 
+  import { Tabs, TabsList, TabsTab } from '@ui-sdk/svelte/tabs'
+
   let { items, value, onchange }: {
     items: PillTab[]
     value?: string
@@ -31,10 +33,14 @@
   })
 </script>
 
-<div data-slot="pill-tabs" role="tablist" bind:this={root}>
+<div data-slot="pill-tabs" bind:this={root}>
   <span data-slot="pill-tabs-hover" aria-hidden="true"></span>
   <span data-slot="pill-tabs-pill" aria-hidden="true"></span>
-  {#each view.items as item (item.id)}
-    <button type="button" role="tab" data-slot="pill-tabs-tab" data-id={item.id} aria-selected={view.value === item.id ? 'true' : 'false'} onclick={() => controller.select(item.id)}>{item.label}</button>
-  {/each}
+  <Tabs data-part="pill-tabs-root" value={view.value} onValueChange={($value: any) => controller.select($value)}>
+    <TabsList data-part="pill-tabs-list">
+      {#each view.items as item (item.id)}
+        <TabsTab data-part="pill-tabs-tab" data-id={item.id} value={item.id}>{item.label}</TabsTab>
+      {/each}
+    </TabsList>
+  </Tabs>
 </div>

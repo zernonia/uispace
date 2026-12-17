@@ -3,6 +3,8 @@
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import { createSettingsBilling, type BillingPlan, type Invoice } from '@uispace/core/blocks/settings-billing'
 
+import { Radio, RadioGroup } from '@ui-sdk/solid/radio'
+
 export interface SettingsBillingProps {
   plans: BillingPlan[]
   plan: string
@@ -68,21 +70,21 @@ export function SettingsBilling(props: SettingsBillingProps) {
           </div>
           <Show when={state().changing}>
             <div data-slot="settings-billing-choose">
-              <div data-slot="settings-billing-plans" role="radiogroup" aria-label="Plan" style={{ '--at': state().at, '--n': state().count }}>
+              <RadioGroup data-part="settings-billing-plans" data-variant="tiles" aria-label="Plan" style={{ '--at': state().at, '--n': state().count }} value={state().planPick} onValueChange={($value: any) => controller.pick($value)}>
                 <span data-slot="settings-billing-glow" aria-hidden="true"></span>
                 <For each={state().plans} keyed={(x: any) => x.id}>
                   {(x$: () => any) => (
-                    <button type="button" role="radio" aria-checked={x$().on ? 'true' : 'false'} onClick={() => controller.pick(x$().id)}>
+                    <Radio value={x$().id}>
                       <b>{x$().name}</b>
                       <span>{x$().money}<small>/mo</small></span>
                       <small>{x$().text}</small>
                       <Show when={x$().current}>
                         <em>Current</em>
                       </Show>
-                    </button>
+                    </Radio>
                   )}
                 </For>
-              </div>
+              </RadioGroup>
               <button type="button" data-slot="button" data-variant="solid" disabled={state().same} onClick={() => controller.confirm()}>Switch plan</button>
             </div>
           </Show>

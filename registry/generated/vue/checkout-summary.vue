@@ -4,6 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createCheckoutSummary, type CheckoutLine, type Delivery } from '@uispace/core/blocks/checkout-summary'
 
+import { Radio, RadioGroup } from '@ui-sdk/vue/radio'
+
 const props = defineProps<{ lines: CheckoutLine[]; deliveries: Delivery[]; currency?: string; tax?: number }>()
 const emit = defineEmits<{ place: [event: { total: number; delivery: string }] }>()
 
@@ -44,13 +46,13 @@ onBeforeUnmount(() => {
               <span>12 Rua da Rosa, 1200-385 Lisbon, Portugal</span>
               <button type="button">Change</button>
             </div>
-            <div data-slot="checkout-summary-options" role="radiogroup" aria-label="Delivery speed">
-              <button v-for="d in state.deliveries" :key="d.id" type="button" role="radio" :aria-checked="d.on ? 'true' : 'false'" :disabled="state.busy" @click="controller.delivery(d.id)">
+            <RadioGroup data-part="checkout-summary-options" data-variant="tiles" aria-label="Delivery speed" :value="state.deliveryPick" @value-change="($value: any) => controller.delivery($value)">
+              <Radio v-for="d in state.deliveries" :key="d.id" :value="d.id" :disabled="state.busy">
                 <i aria-hidden="true"></i>
                 <span><b>{{ d.label }}</b><small>{{ d.days }}</small></span>
                 <span>{{ d.money }}</span>
-              </button>
-            </div>
+              </Radio>
+            </RadioGroup>
             <button type="button" data-slot="checkout-summary-place" :data-busy="state.busy ? '' : undefined" @click="controller.place()">{{ state.button }}</button>
           </div>
         </template>

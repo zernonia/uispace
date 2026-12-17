@@ -4,6 +4,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createSettingsList, type SettingsGroup } from '@uispace/core/settings-list'
 
+import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
+
 export interface SettingsListProps {
   groups: SettingsGroup[]
   onChange?: (event: { id: string; value: boolean | string }) => void
@@ -45,11 +47,12 @@ export function SettingsList(props: SettingsListProps) {
                 <button type="button" role="switch" data-slot="settings-list-switch" aria-checked={s.on ? 'true' : 'false'} aria-label={s.label} onClick={() => controller.flip(s.id)}><i></i></button>
               ) : null}
               {s.isChoice ? (
-                <span data-slot="settings-list-choice" role="radiogroup" aria-label={s.label}>
+                <SegmentedControl data-part="settings-list-choice" aria-label={s.label} value={s.pick} onValueChange={($value: any) => controller.choose(s.id, $value)}>
+                  <SegmentedControlIndicator></SegmentedControlIndicator>
                   {s.options.map((o) => (
-                    <button key={o.id} type="button" role="radio" aria-checked={o.on ? 'true' : 'false'} onClick={() => controller.choose(s.id, o.id)}>{o.label}</button>
+                    <SegmentedControlItem key={o.id} value={o.id}>{o.label}</SegmentedControlItem>
                   ))}
-                </span>
+                </SegmentedControl>
               ) : null}
             </div>
           ))}

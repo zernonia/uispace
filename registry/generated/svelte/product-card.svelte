@@ -4,6 +4,8 @@
   import { onMount, untrack } from 'svelte'
   import { createProductCard, type ProductColor } from '@uispace/core/product-card'
 
+  import { Radio, RadioGroup } from '@ui-sdk/svelte/radio'
+
   let { name, price, compareAt, currency, colors, sizes, rating, reviews, badge, onadd }: {
     name: string
     price: number
@@ -83,18 +85,18 @@
         <em>{view.off}</em>
       {/if}
     </p>
-    <div data-slot="product-card-colors" role="radiogroup" aria-label="Colour">
+    <RadioGroup data-part="product-card-colors" data-variant="swatches" aria-label="Colour" value={view.colorPick} onValueChange={($value: any) => controller.pickColor($value)}>
       {#each view.colors as c (c.id)}
-        <button type="button" role="radio" aria-checked={c.on ? 'true' : 'false'} aria-label={c.name} onclick={() => controller.pickColor(c.i)} style:--hue={c.hue}></button>
+        <Radio aria-label={c.name} style={`--hue: ${c.hue}`} value={c.v}></Radio>
       {/each}
       <small>{view.colorName}</small>
-    </div>
+    </RadioGroup>
     {#if view.hasSizes}
-      <div data-slot="product-card-sizes" role="radiogroup" aria-label="Size" data-warn={view.warn ? '' : undefined}>
+      <RadioGroup data-part="product-card-sizes" data-variant="tiles" aria-label="Size" data-warn={view.warn ? '' : undefined} value={view.sizePick} onValueChange={($value: any) => controller.pickSize($value)}>
         {#each view.sizes as s (s.id)}
-          <button type="button" role="radio" aria-checked={s.on ? 'true' : 'false'} onclick={() => controller.pickSize(s.id)}>{s.label}</button>
+          <Radio value={s.id}>{s.label}</Radio>
         {/each}
-      </div>
+      </RadioGroup>
     {/if}
     <button type="button" data-slot="product-card-add" data-added={view.added ? '' : undefined} data-warn={view.warn ? '' : undefined} onclick={() => controller.add()}><span aria-live="polite">{view.addLabel}</span></button>
   </div>

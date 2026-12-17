@@ -2,7 +2,7 @@
 import { test, beforeAll, afterAll } from 'vitest'
 import assert from 'node:assert/strict'
 import { startBrowser, wait, drag, translateX } from './helpers.mjs'
-import { ctx, FRAMEWORKS, click, lastLog, pressText, sampleCanvas, differs, cssVar, box } from './shared.mjs'
+import { ctx, FRAMEWORKS, click, lastLog, pressText, sampleCanvas, differs, cssVar, box, keyboardTabs } from './shared.mjs'
 
 // What these tests exercise, so `vitest run --changed` runs this file when one of them changes.
 import.meta.glob([
@@ -83,6 +83,8 @@ for (const fw of FRAMEWORKS) {
     const pill = await box('#pill-tabs [data-slot=pill-tabs-pill]')
     const tab = await box('#pill-tabs [data-id=settings]')
     assert.ok(Math.abs(pill.x - tab.x) < 2 && Math.abs(pill.w - tab.w) < 2, 'pill sits under the chosen tab')
+    // UI SDK's tabs: one tab stop, and the arrow keys move the selection (and the pill).
+    await keyboardTabs('#pill-tabs', 'pill tabs')
 
     await visit('spotlight')
     r = await box('#spotlight [data-slot=spotlight-card]')

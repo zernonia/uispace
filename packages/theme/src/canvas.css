@@ -102,8 +102,10 @@
     scrollbar-width: none;
   }
 
-  [data-slot="sketch-canvas-group"] {
+  :is([data-slot="sketch-canvas-group"], [data-part="sketch-canvas-group"]) {
     display: flex;
+    flex: none;
+    flex-direction: row;
     align-items: center;
     gap: 2px;
 
@@ -114,7 +116,11 @@
     }
   }
 
-  :where([data-slot="sketch-canvas-swatch"], [data-slot="sketch-canvas-size"]) {
+  :is([data-part="sketch-canvas-swatch"], [data-part="sketch-canvas-size"]) {
+    /* Tool-palette radios: a dot in a small cell, not the themed radio circle. */
+    box-sizing: border-box;
+    box-shadow: none;
+    flex: none;
     display: grid;
     place-items: center;
     width: 26px;
@@ -135,31 +141,33 @@
       scale: 1.15;
     }
 
+    &[data-checked] { border-color: transparent; background: none; }
+
     &:focus-visible {
       outline: 2px solid var(--us-focus, var(--ui-primary));
       outline-offset: -2px;
     }
   }
 
-  [data-slot="sketch-canvas-swatch"]::before {
+  [data-part="sketch-canvas-swatch"]::before {
     width: 18px;
     height: 18px;
     background: var(--c);
     box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ui-foreground) 15%, transparent);
   }
 
-  [data-slot="sketch-canvas-swatch"][aria-checked="true"]::before {
+  [data-part="sketch-canvas-swatch"][aria-checked="true"]::before {
     box-shadow: 0 0 0 2px var(--us-raised), 0 0 0 4px var(--c);
     scale: 0.85;
   }
 
-  [data-slot="sketch-canvas-size"]::before {
+  [data-part="sketch-canvas-size"]::before {
     width: var(--dot);
     height: var(--dot);
     background: color-mix(in oklab, var(--ui-foreground) 45%, transparent);
   }
 
-  [data-slot="sketch-canvas-size"][aria-checked="true"]::before {
+  [data-part="sketch-canvas-size"][aria-checked="true"]::before {
     background: var(--c);
   }
 
@@ -830,7 +838,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :where([data-slot="sketch-canvas-swatch"], [data-slot="sketch-canvas-size"])::before,
+    :where([data-part="sketch-canvas-swatch"], [data-part="sketch-canvas-size"])::before,
     :where([data-slot="grid-layout-item"], [data-slot="grid-layout-placeholder"], [data-slot="photo-cropper-image"], [data-slot="photo-cropper-frame"]) {
       transition: none;
     }

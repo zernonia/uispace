@@ -4,6 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createReactionBar, type Reaction } from '@uispace/core/reaction-bar'
 
+import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/vue/popover'
+
 const props = defineProps<{ reactions: Reaction[]; palette?: { emoji: string; label: string }[] }>()
 const emit = defineEmits<{ react: [event: { emoji: string; on: boolean }] }>()
 
@@ -35,10 +37,12 @@ onBeforeUnmount(() => {
       <b aria-hidden="true">{{ r.count }}</b>
     </button>
     <span data-slot="reaction-bar-add">
-      <button type="button" data-slot="reaction-bar-more" aria-label="Add a reaction" :aria-expanded="state.open ? 'true' : 'false'" @click="controller.picker()">+</button>
-      <span v-if="state.open" data-slot="reaction-bar-picker" role="group" aria-label="Pick a reaction">
-        <button v-for="x in state.palette" :key="x.emoji" type="button" :aria-label="x.label" @click="controller.pick(x.emoji, x.label)" :style="{ '--i': x.i }">{{ x.emoji }}</button>
-      </span>
+      <Popover :open="state.open" @open-change="($value: any) => controller.picker($value)">
+        <PopoverTrigger data-part="reaction-bar-more" aria-label="Add a reaction">+</PopoverTrigger>
+        <PopoverContent data-part="reaction-bar-picker" aria-label="Pick a reaction" side="top" align="start">
+          <button v-for="x in state.palette" :key="x.emoji" type="button" :aria-label="x.label" @click="controller.pick(x.emoji, x.label)" :style="{ '--i': x.i }">{{ x.emoji }}</button>
+        </PopoverContent>
+      </Popover>
     </span>
   </div>
 </template>

@@ -32,7 +32,7 @@
   :where(
     [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"], [role="treeitem"], [role="gridcell"],
     [data-slot="sidebar-link"], [data-slot="sidebar-sublink"], [data-slot="toc-link"], [data-slot="file-tree-row"], [data-slot="donut-chart-key"],
-    [data-slot="faq-split-question"], [data-slot="faq-search-question"], [data-slot="navbar-link"], [data-slot="data-table-sort"], [data-slot="accordion-trigger"]
+    [data-slot="faq-split-question"], [data-slot="faq-search-question"], [data-part="navbar-link"], [data-slot="data-table-sort"], [data-slot="accordion-trigger"]
   ):focus-visible {
     outline: 2px solid var(--us-focus);
     outline-offset: -2px;

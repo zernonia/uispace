@@ -464,38 +464,13 @@
   }
 
   /* Pricing with a period switch */
-  [data-slot="pricing-toggle-switch"] {
-    position: relative;
-    display: flex;
+  [data-part="pricing-toggle-switch"] {
     width: max-content;
     margin: -12px auto 36px;
-    padding: 4px;
     border-radius: 999px;
-    background: var(--ui-muted);
-    box-shadow: var(--us-well);
 
-    & button {
-      position: relative;
-      z-index: 1;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 108px;
-      justify-content: center;
-      padding: 7px 16px;
-      border: 0;
-      border-radius: 999px;
-      background: none;
-      color: var(--ui-muted-foreground);
-      font: inherit;
-      font-size: 0.875rem;
-      font-weight: 500;
-      cursor: pointer;
-
-      &[aria-checked="true"] {
-        color: var(--ui-foreground);
-      }
-    }
+    & > :is([data-slot="segmented-control-item"], [data-slot="segmented-control-indicator"]) { border-radius: 999px; }
+    & > [data-slot="segmented-control-item"] { gap: 6px; min-width: 108px; height: auto; padding: 7px 16px; }
 
     & i {
       padding: 0 6px;
@@ -504,22 +479,6 @@
       color: var(--ui-primary-foreground);
       font-size: 0.75rem;
       font-style: normal;
-    }
-  }
-
-  [data-slot="pricing-toggle-pill"] {
-    position: absolute;
-    top: 4px;
-    bottom: 4px;
-    left: 4px;
-    width: 108px;
-    border-radius: 999px;
-    background: var(--us-raised);
-    box-shadow: var(--us-inset), var(--us-shadow-sm);
-    transition: translate var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
-
-    [data-yearly] > & {
-      translate: 108px 0;
     }
   }
 
@@ -1009,7 +968,7 @@
     }
   }
 
-  [data-slot="navbar-nav"] {
+  [data-part="navbar-nav"] {
     order: 3;
     flex-basis: 100%;
     display: none;
@@ -1026,9 +985,11 @@
     }
   }
 
-  [data-slot="navbar-links"] {
+  [data-part="navbar-links"] {
     position: relative;
     display: grid;
+    flex-wrap: nowrap;
+    align-items: stretch;
     gap: 2px;
     margin: 0;
     padding: 0;
@@ -1057,10 +1018,15 @@
     }
   }
 
-  [data-slot="navbar-link"] {
+  /* A NavigationMenuLink: only what differs from the theme's top-level link. */
+  [data-part="navbar-link"] {
     position: relative;
+    display: block;
     width: 100%;
+    height: auto;
     padding: 8px 14px;
+    font-weight: inherit;
+    line-height: inherit;
     border: 0;
     border-radius: 10px;
     background: none;
@@ -1071,8 +1037,8 @@
     cursor: pointer;
     transition: color 150ms ease;
 
-    &:hover,
-    &[aria-current] {
+    &:is(:hover, [data-current], [aria-current]) {
+      background: none;
       color: var(--ui-foreground);
     }
 

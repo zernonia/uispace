@@ -10,7 +10,11 @@ export function createExpandingSearch(options: { onSearch?: (e: { query: string 
   let root: HTMLElement | undefined
   const input = () => root?.querySelector<HTMLInputElement>('[data-slot="expanding-search-input"]')
   const onKey = (e: KeyboardEvent) => {
-    if (e.key === 'Escape') api.close()
+    // Escape closes it and puts focus back on the button, so keyboard users don't lose their place.
+    if (e.key === 'Escape' && s.getState().open) {
+      api.close()
+      root?.querySelector<HTMLElement>('[data-slot="expanding-search-button"]')?.focus()
+    }
     if (e.key === 'Enter' && s.getState().query.trim()) opts.onSearch?.({ query: s.getState().query.trim() })
   }
   const onInput = (e: Event) => s.set({ query: (e.target as HTMLInputElement).value })

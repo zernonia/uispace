@@ -47,6 +47,47 @@ export const sampleCanvas = (sel) => ctx.b.page.$eval(sel, (c) => {
 })
 export const differs = (a, b) => a.print.reduce((n, v, i) => n + (Math.abs(v - b.print[i]) > 24 ? 1 : 0), 0)
 
+/**
+ * A popup built on a UI SDK primitive, with the keyboard only: Enter on the trigger opens it with
+ * focus inside, Escape closes it and puts focus back on the trigger.
+ */
+export async function keyboardPopup(trigger, content, label = trigger) {
+  const p = ctx.b.page
+  await p.focus(trigger)
+  await p.keyboard.press('Enter')
+  await wait(450)
+  if ((await p.$eval(trigger, (e) => e.getAttribute('aria-expanded'))) !== 'true') throw new Error(`${label}: Enter does not open it`)
+  if (!(await p.$eval(content, (e) => e.contains(document.activeElement) || e === document.activeElement))) throw new Error(`${label}: focus does not move inside`)
+  await p.keyboard.press('Escape')
+  await wait(450)
+  if ((await p.$eval(trigger, (e) => e.getAttribute('aria-expanded'))) !== 'false') throw new Error(`${label}: Escape does not close it`)
+  if (!(await p.$eval(trigger, (e) => e === document.activeElement))) throw new Error(`${label}: focus does not return to the trigger`)
+}
+
+/**
+ * A radio group built on UI SDK's RadioGroup: one tab stop, and an arrow key checks the next radio
+ * and moves focus to it.
+ */
+export async function keyboardRadios(group, label = group, role = 'radio', checked = 'aria-checked') {
+  const p = ctx.b.page
+  const radios = `${group} [role=${role}]`
+  const stops = await p.$$eval(radios, (l) => l.filter((r) => r.tabIndex === 0).length)
+  if (stops !== 1) throw new Error(`${label}: ${stops} tab stops, not one`)
+  await p.$$eval(radios, (l) => l.find((r) => r.tabIndex === 0).focus())
+  const was = await p.$$eval(radios, (l) => l.findIndex((r) => r === document.activeElement))
+  const last = await p.$$eval(radios, (l) => l.length - 1)
+  // From the last radio the arrow goes back one, in case the group doesn't wrap.
+  const key = was === last ? 'ArrowLeft' : 'ArrowRight'
+  await p.keyboard.press(key)
+  await wait(300)
+  const now = await p.$$eval(radios, (l, checked) => ({ focus: l.findIndex((r) => r === document.activeElement), checked: l.findIndex((r) => r.getAttribute(checked) === 'true') }), checked)
+  if (now.focus === was || now.focus < 0) throw new Error(`${label}: ${key} does not move focus`)
+  if (now.checked !== now.focus) throw new Error(`${label}: ${key} moves focus but does not check that radio`)
+}
+
+/** Tabs built on UI SDK's Tabs: one tab stop, and an arrow key selects the next tab. */
+export const keyboardTabs = (list, label = list) => keyboardRadios(list, label, 'tab', 'aria-selected')
+
 export const cssVar = (sel, name) => ctx.b.page.$eval(sel, (e, name) => parseFloat(getComputedStyle(e).getPropertyValue(name)) || 0, name)
 export const box = (sel) => ctx.b.page.$eval(sel, (e) => { e.scrollIntoView({ block: 'nearest' }); const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height } })
 

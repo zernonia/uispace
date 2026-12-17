@@ -19,6 +19,7 @@ export function createContactSplit(options: Options) {
       return {
         heading: p.heading ?? '', subheading: p.subheading ?? '', city: p.city ?? '', busy: l.phase === 'busy', done: l.phase === 'done', error: l.error, name: l.name,
         ways: (p.ways ?? []).map((w, i) => ({ ...w, i })),
+        topicPick: topic,
         topics: topics.map((t) => ({ id: t, t, on: t === topic })),
       }
     },

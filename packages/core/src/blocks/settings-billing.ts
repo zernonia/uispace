@@ -21,6 +21,7 @@ export function createSettingsBilling(options: Options) {
       const at = Math.max(0, plans.findIndex((x) => x.id === picked))
       return {
         name: cur?.name ?? '', price: cur ? money(cur.price) : '', renews: p.renews ?? '', changing: l.changing, at, count: plans.length,
+        planPick: picked ?? null,
         plans: plans.map((x, i) => ({ ...x, i, money: money(x.price), on: x.id === picked, current: x.id === current, text: x.text ?? '' })),
         same: picked === current,
         card: p.card ? [{ id: 'card', ...p.card, brandId: p.card.brand.toLowerCase() }] : [],

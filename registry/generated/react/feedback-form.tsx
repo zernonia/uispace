@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createFeedbackForm, type ToggleOption } from '@uispace/core/blocks/feedback-form'
 import { ToggleGroup } from './toggle-group'
+import { Radio, RadioGroup } from '@ui-sdk/react/radio'
 
 export interface FeedbackFormProps {
   heading?: string
@@ -45,11 +46,11 @@ export function FeedbackForm(props: FeedbackFormProps) {
         ) : (
           <form>
             <p data-slot="feedback-form-label">{'How was it? '}<small>{state.moodText}</small></p>
-            <div data-slot="feedback-form-moods" role="radiogroup" aria-label="How was it?">
+            <RadioGroup data-part="feedback-form-moods" data-variant="tiles" aria-label="How was it?" value={state.moodPick} onValueChange={($value: any) => controller.mood($value)}>
               {state.moods.map((m) => (
-                <button key={m.id} type="button" role="radio" aria-checked={m.on ? 'true' : 'false'} aria-label={m.label} onClick={() => controller.mood(m.i)}>{m.e}</button>
+                <Radio key={m.id} aria-label={m.label} value={m.id}>{m.e}</Radio>
               ))}
-            </div>
+            </RadioGroup>
             <p data-slot="feedback-form-label">What about?</p>
             <ToggleGroup items={state.topics} value={state.picked} multiple={true} onValueChange={($event) => controller.topics($event.value)} />
             <textarea data-slot="textarea" name="note" placeholder="Anything else? (optional)" aria-label="Note"></textarea>

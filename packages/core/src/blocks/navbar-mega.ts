@@ -1,6 +1,7 @@
 // A navigation bar whose menus open one shared panel: moving between menus slides the panel's
-// content and resizes it rather than closing and reopening. On narrow screens it folds into a
-// menu button.
+// content and resizes it rather than closing and reopening. The menu is a UI SDK NavigationMenu
+// (hover and press, focus, Escape, the viewport); this keeps which one is open, follows links in
+// place, and runs the narrow-screen menu, a disclosure.
 import { define } from '../define'
 
 export interface MegaLink { id: string; title: string; text: string; hue?: number }
@@ -8,44 +9,29 @@ export interface MegaMenu { id: string; label: string; items: MegaLink[] }
 type Options = { brand: string; menus: MegaMenu[]; links?: string[]; cta?: string; onNavigate?: (e: { id: string }) => void }
 
 export function createNavbarMega(options: Options) {
-  let close: ReturnType<typeof setTimeout> | undefined
-  // When a hover opened the menu; a click straight after it keeps it open rather than closing it.
-  let hovered = 0
   return define(options, {
     props: ['brand', 'menus', 'links', 'cta'],
     defaults: { links: [], cta: 'Get started' },
-    local: { open: '', last: 0, dir: 0, mobile: false },
+    local: { open: '', mobile: false },
     view: (p, l) => {
       const menus = p.menus ?? []
-      const at = menus.findIndex((m) => m.id === l.open)
       return {
-        brand: p.brand ?? '', mark: (p.brand ?? 'U').slice(0, 1), cta: p.cta ?? '', open: at >= 0, mobile: l.mobile, dir: String(l.dir),
-        menus: menus.map((m, i) => ({ ...m, i, on: m.id === l.open, controls: `mega-${m.id}` })),
-        panel: at >= 0 ? [{ id: menus[at].id, label: menus[at].label, items: menus[at].items.map((x, j) => ({ ...x, j, hue: x.hue ?? (j * 60 + 220) % 360 })) }] : [],
-        links: (p.links ?? []).map((t) => ({ id: t, t })),
+        brand: p.brand ?? '', mark: (p.brand ?? 'U').slice(0, 1), cta: p.cta ?? '', mobile: l.mobile,
+        open: menus.some((m) => m.id === l.open), openId: menus.some((m) => m.id === l.open) ? l.open : null,
+        menus: menus.map((m, i) => ({ ...m, i, on: m.id === l.open, items: m.items.map((x, j) => ({ ...x, j, hue: x.hue ?? (j * 60 + 220) % 360 })) })),
+        links: (p.links ?? []).map((t) => ({ id: t.toLowerCase().replace(/\W+/g, '-'), t })),
       }
     },
-    actions: (ctx) => {
-      const show = (id: string) => {
-        clearTimeout(close)
-        const menus = ctx.props().menus ?? []
-        const next = menus.findIndex((m) => m.id === id)
-        const prev = menus.findIndex((m) => m.id === ctx.local().open)
-        if (ctx.local().open !== id) hovered = Date.now()
-        ctx.update({ open: id, dir: prev < 0 ? 0 : Math.sign(next - prev) })
-      }
-      return {
-      show,
+    actions: (ctx) => ({
+      /** The menu's valueChange: the open menu's id, or null. */
+      setOpen(id: string | null) {
+        ctx.update({ open: id ?? '' })
+      },
+      show(id: string) {
+        ctx.update({ open: id })
+      },
       toggle(id: string) {
-        if (ctx.local().open !== id) show(id)
-        else if (Date.now() - hovered > 400) ctx.update({ open: '' })
-      },
-      leave() {
-        clearTimeout(close)
-        close = setTimeout(() => ctx.update({ open: '' }), 160)
-      },
-      stay() {
-        clearTimeout(close)
+        ctx.update({ open: ctx.local().open === id ? '' : id })
       },
       menu() {
         ctx.update({ mobile: !ctx.local().mobile, open: '' })
@@ -54,12 +40,24 @@ export function createNavbarMega(options: Options) {
         ctx.update({ open: '', mobile: false })
         ctx.emit('navigate', { id })
       },
+    }),
+    mount(el, ctx, actions) {
+      // Links are real links (NavigationMenuLink); a press follows one in place.
+      const click = (e: MouseEvent) => {
+        const link = (e.target as Element).closest<HTMLElement>('[data-part="navbar-mega-item"], [data-part="navbar-mega-link"]')
+        if (!link?.dataset.id || e.metaKey || e.ctrlKey || e.shiftKey) return
+        e.preventDefault()
+        actions.navigate(link.dataset.id)
       }
-    },
-    mount(el, ctx) {
-      const key = (e: KeyboardEvent) => { if (e.key === 'Escape' && ctx.local().open) ctx.update({ open: '' }) }
+      // Escape shuts the narrow-screen menu and gives focus back to its button.
+      const key = (e: KeyboardEvent) => {
+        if (e.key !== 'Escape' || !ctx.local().mobile) return
+        ctx.update({ mobile: false })
+        el?.querySelector<HTMLElement>('[data-slot="navbar-mega-burger"]')?.focus()
+      }
+      el?.addEventListener('click', click)
       el?.addEventListener('keydown', key)
-      return () => { clearTimeout(close); el?.removeEventListener('keydown', key) }
+      return () => { el?.removeEventListener('click', click); el?.removeEventListener('keydown', key) }
     },
   })
 }

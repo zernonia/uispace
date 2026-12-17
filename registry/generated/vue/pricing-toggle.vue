@@ -4,6 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createPricingToggle, type Plan } from '@uispace/core/blocks/pricing-toggle'
 
+import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/vue/segmented-control'
+
 // Vue turns a missing boolean into false; undefined keeps the controller's default.
 const props = withDefaults(defineProps<{ title: string; subtitle?: string; plans: Plan[]; yearly?: boolean; currency?: string }>(), { yearly: undefined })
 const emit = defineEmits<{ select: [event: { plan: string; yearly: boolean }] }>()
@@ -38,11 +40,11 @@ onBeforeUnmount(() => {
 <template>
   <section data-slot="pricing-toggle" data-block="" ref="root">
     <header data-slot="block-head"><h2>{{ state.title }}</h2><p>{{ state.subtitle }}</p></header>
-    <div data-slot="pricing-toggle-switch" role="radiogroup" aria-label="Billing period" :data-yearly="state.yearly ? '' : undefined">
-      <span data-slot="pricing-toggle-pill" aria-hidden="true"></span>
-      <button type="button" role="radio" :aria-checked="state.yearly ? 'false' : 'true'" @click="controller.toggle(false)">Monthly</button>
-      <button type="button" role="radio" :aria-checked="state.yearly ? 'true' : 'false'" @click="controller.toggle(true)">Yearly<i>−20%</i></button>
-    </div>
+    <SegmentedControl data-part="pricing-toggle-switch" aria-label="Billing period" :data-yearly="state.yearly ? '' : undefined" :value="state.yearly ? 'yearly' : 'monthly'" @value-change="($value: any) => controller.toggle($value === 'yearly')">
+      <SegmentedControlIndicator></SegmentedControlIndicator>
+      <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
+      <SegmentedControlItem value="yearly">Yearly<i>−20%</i></SegmentedControlItem>
+    </SegmentedControl>
     <div data-slot="pricing-toggle-plans">
       <article v-for="c in state.cards" :key="c.id" data-slot="pricing-toggle-plan" :data-featured="c.featured ? '' : undefined">
         <span v-if="c.featured" data-slot="pricing-toggle-flag">Most popular</span>

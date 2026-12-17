@@ -3,6 +3,8 @@
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import { createNotificationBell, type Notice } from '@uispace/core/notification-bell'
 
+import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/solid/popover'
+
 export interface NotificationBellProps {
   items: Notice[]
   onOpen?: (event: { id: string }) => void
@@ -29,14 +31,14 @@ export function NotificationBell(props: NotificationBellProps) {
 
   return (
     <div data-slot="notification-bell" ref={root} data-open={state().open ? '' : undefined}>
-      <button type="button" data-slot="notification-bell-button" aria-label={state().label} aria-expanded={state().open ? 'true' : 'false'} data-ringing={state().ringing ? '' : undefined} onClick={() => controller.toggle()}>
-        <span data-slot="notification-bell-icon" aria-hidden="true"></span>
-        <Show when={state().any}>
-          <span data-slot="notification-bell-badge" aria-hidden="true" data-bump={state().bump}>{state().count}</span>
-        </Show>
-      </button>
-      <Show when={state().open}>
-        <div data-slot="notification-bell-panel" role="dialog" aria-label="Notifications">
+      <Popover open={state().open} onOpenChange={($value: any) => controller.setOpen($value)}>
+        <PopoverTrigger data-part="notification-bell-button" aria-label={state().label} data-ringing={state().ringing ? '' : undefined}>
+          <span data-slot="notification-bell-icon" aria-hidden="true"></span>
+          <Show when={state().any}>
+            <span data-slot="notification-bell-badge" aria-hidden="true" data-bump={state().bump}>{state().count}</span>
+          </Show>
+        </PopoverTrigger>
+        <PopoverContent data-part="notification-bell-panel" aria-label="Notifications" align="end">
           <p data-slot="notification-bell-title">Notifications</p>
           <ul>
             <For each={state().items} keyed={(n: any) => n.id}>
@@ -47,8 +49,8 @@ export function NotificationBell(props: NotificationBellProps) {
               )}
             </For>
           </ul>
-        </div>
-      </Show>
+        </PopoverContent>
+      </Popover>
     </div>
   )
 }

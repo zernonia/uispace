@@ -4,6 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createOnboardingWelcome, type Choice } from '@uispace/core/blocks/onboarding-welcome'
 
+import { Radio, RadioGroup } from '@ui-sdk/vue/radio'
+
 const props = defineProps<{ product?: string; roles: Choice[]; interests: Choice[] }>()
 const emit = defineEmits<{ finish: [event: { role: string; interests: string[] }] }>()
 
@@ -42,12 +44,12 @@ onBeforeUnmount(() => {
           <div data-slot="onboarding-welcome-step" :aria-hidden="state.step !== 0 ? 'true' : undefined">
             <h2>Welcome to {{ state.product }}. What do you do?</h2>
             <p>We’ll tune examples and templates to fit.</p>
-            <div data-slot="onboarding-welcome-chips" role="radiogroup" aria-label="Role">
-              <button v-for="r in state.roles" :key="r.id" type="button" role="radio" :aria-checked="r.on ? 'true' : 'false'" @click="controller.role(r.id)" :style="{ '--i': r.i }">
+            <RadioGroup data-part="onboarding-welcome-chips" data-variant="chips" aria-label="Role" :value="state.rolePick" @value-change="($value: any) => controller.role($value)">
+              <Radio v-for="r in state.roles" :key="r.id" :style="{ '--i': r.i }" :value="r.id">
                 <span v-if="r.emoji" aria-hidden="true">{{ r.emoji }}</span>
                 {{ r.label }}
-              </button>
-            </div>
+              </Radio>
+            </RadioGroup>
           </div>
           <div data-slot="onboarding-welcome-step" :aria-hidden="state.step !== 1 ? 'true' : undefined">
             <h2>What are you building?</h2>

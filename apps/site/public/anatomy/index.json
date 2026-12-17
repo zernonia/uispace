@@ -440,9 +440,9 @@
   "hash": "16360dac873f0125"
  },
  "json-viewer": {
-  "w": 778,
+  "w": 775,
   "h": 452,
-  "hash": "5a47eb0570404833"
+  "hash": "fdf209fc43f80045"
  },
  "kanban": {
   "w": 858,
@@ -540,9 +540,9 @@
   "hash": "f108bfc2bedf0ab4"
  },
  "notification-bell": {
-  "w": 783,
-  "h": 440,
-  "hash": "88525281c5aa28f8"
+  "w": 753,
+  "h": 452,
+  "hash": "9ea1674e658a4f4f"
  },
  "notification-list": {
   "w": 780,
@@ -601,8 +601,8 @@
  },
  "pill-tabs": {
   "w": 760,
-  "h": 380,
-  "hash": "6435ccb083e93e0c"
+  "h": 378,
+  "hash": "2f20cf2d8343afe2"
  },
  "pin-list": {
   "w": 782,
@@ -615,9 +615,9 @@
   "hash": "f108bfc2bedf0ab4"
  },
  "product-card": {
-  "w": 717,
+  "w": 714,
   "h": 452,
-  "hash": "c38f7cba04c6c1c4"
+  "hash": "15460086a548fa39"
  },
  "progress": {
   "w": 805,
@@ -667,7 +667,7 @@
  "radio": {
   "w": 805,
   "h": 427,
-  "hash": "f108bfc2bedf0ab4"
+  "hash": "20804d7dd044b9aa"
  },
  "range-area-chart": {
   "w": 790,
@@ -691,8 +691,8 @@
  },
  "reaction-bar": {
   "w": 775,
-  "h": 381,
-  "hash": "6011e4203988b675"
+  "h": 382,
+  "hash": "366e96f16c6322f7"
  },
  "reasoning": {
   "w": 805,
@@ -737,7 +737,7 @@
  "segmented-control": {
   "w": 895,
   "h": 399,
-  "hash": "f108bfc2bedf0ab4"
+  "hash": "20804d7dd044b9aa"
  },
  "select": {
   "w": 888,
@@ -751,13 +751,13 @@
  },
  "settings-list": {
   "w": 783,
-  "h": 448,
-  "hash": "df8c460c429ec678"
+  "h": 449,
+  "hash": "814cf16dbc2f3aca"
  },
  "sheet": {
   "w": 813,
   "h": 447,
-  "hash": "54b31e89fcc983b7"
+  "hash": "b150810ade5631a9"
  },
  "shine-border": {
   "w": 783,
@@ -787,7 +787,7 @@
  "sketch-canvas": {
   "w": 798,
   "h": 452,
-  "hash": "76bf248ae7a9ac56"
+  "hash": "d1f40c94d4abc632"
  },
  "slider": {
   "w": 820,
@@ -852,7 +852,7 @@
  "tabs": {
   "w": 790,
   "h": 406,
-  "hash": "f108bfc2bedf0ab4"
+  "hash": "20804d7dd044b9aa"
  },
  "terminal": {
   "w": 775,

@@ -115,6 +115,7 @@ function markup(node, f) {
     case 'if': return f.when(node)
     case 'slot': return f.slot(node)
     case 'use': return f.use(node)
+    case 'prim': return f.prim(node)
     case 'el': {
       const p = parts(node.props)
       const open = [node.tag, ...f.attrs(p)].join(' ')
@@ -145,6 +146,67 @@ const useParts = (n) => {
   return { binds: p.binds, attrs: p.attrs, events: p.events }
 }
 
+// ---------------------------------------------------------------- UI SDK primitives
+// The UI SDK parts a spec can use with prim(), so menus, popovers, radio groups and tabs take their
+// focus, keyboard and ARIA from the primitive. Each part: its module; Angular's element and
+// directive (a `*` directive is structural and takes its props as one options object); Web's
+// element, and the native element it wraps when focus belongs on one.
+const PRIMS = {
+  Popover: { mod: 'popover', ng: ['ng-container', 'uiPopover'], web: ['ui-popover'] },
+  PopoverTrigger: { mod: 'popover', ng: ['button', 'uiPopoverTrigger'], web: ['ui-popover-trigger', 'button'] },
+  PopoverContent: { mod: 'popover', ng: ['div', '*uiPopoverContent'], web: ['ui-popover-content'] },
+  PopoverClose: { mod: 'popover', ng: ['button', 'uiPopoverClose'], web: ['ui-popover-close', 'button'] },
+  PopoverTitle: { mod: 'popover', ng: ['h2', 'uiPopoverTitle'], web: ['ui-popover-title'] },
+  RadioGroup: { mod: 'radio', ng: ['div', 'uiRadioGroup'], web: ['ui-radio-group'] },
+  Radio: { mod: 'radio', ng: ['button', 'uiRadio'], web: ['ui-radio'] },
+  RadioIndicator: { mod: 'radio', ng: ['span', 'uiRadioIndicator'], web: ['ui-radio-indicator'] },
+  Tabs: { mod: 'tabs', ng: ['div', 'uiTabs'], web: ['ui-tabs'] },
+  TabsList: { mod: 'tabs', ng: ['div', 'uiTabsList'], web: ['ui-tabs-list'] },
+  TabsTab: { mod: 'tabs', ng: ['button', 'uiTabsTab'], web: ['ui-tabs-tab', 'button'] },
+  TabsPanel: { mod: 'tabs', ng: ['div', 'uiTabsPanel'], web: ['ui-tabs-panel'] },
+  TabsIndicator: { mod: 'tabs', ng: ['span', 'uiTabsIndicator'], web: ['ui-tabs-indicator'] },
+  SegmentedControl: { mod: 'segmented-control', ng: ['div', 'uiSegmentedControl'], web: ['ui-segmented-control'] },
+  SegmentedControlItem: { mod: 'segmented-control', ng: ['button', 'uiSegmentedControlItem'], web: ['ui-segmented-control-item'] },
+  SegmentedControlIndicator: { mod: 'segmented-control', ng: ['span', 'uiSegmentedControlIndicator'], web: ['ui-segmented-control-indicator'] },
+  Tree: { mod: 'tree', ng: ['div', 'uiTree'], web: ['ui-tree'] },
+  TreeItem: { mod: 'tree', ng: ['div', 'uiTreeItem'], web: ['ui-tree-item'] },
+  TreeItemLabel: { mod: 'tree', ng: ['span', 'uiTreeItemLabel'], web: ['ui-tree-item-label'] },
+  TreeItemIndicator: { mod: 'tree', ng: ['span', 'uiTreeItemIndicator'], web: ['ui-tree-item-indicator'] },
+  NavigationMenu: { mod: 'navigation-menu', ng: ['nav', 'uiNavigationMenu'], web: ['ui-navigation-menu'] },
+  NavigationMenuList: { mod: 'navigation-menu', ng: ['ul', 'uiNavigationMenuList'], web: ['ui-navigation-menu-list'] },
+  NavigationMenuItem: { mod: 'navigation-menu', ng: ['li', 'uiNavigationMenuItem'], web: ['ui-navigation-menu-item'] },
+  NavigationMenuTrigger: { mod: 'navigation-menu', ng: ['button', 'uiNavigationMenuTrigger'], web: ['ui-navigation-menu-trigger', 'button'] },
+  NavigationMenuContent: { mod: 'navigation-menu', ng: ['div', '*uiNavigationMenuContent'], web: ['ui-navigation-menu-content'] },
+  NavigationMenuLink: { mod: 'navigation-menu', ng: ['a', 'uiNavigationMenuLink'], web: ['ui-navigation-menu-link', 'a'] },
+  NavigationMenuViewport: { mod: 'navigation-menu', ng: ['div', '*uiNavigationMenuViewport'], web: ['ui-navigation-menu-viewport'] },
+}
+const primOf = (n) => PRIMS[n.name] ?? (() => { throw new Error(`prim('${n.name}'): not in PRIMS (scripts/generate.mjs)`) })()
+/** The primitives a template uses, by module: { popover: ['Popover', 'PopoverTrigger'] }. */
+function primsOf(node, out = {}) {
+  if (!node || typeof node === 'string') return out
+  if (node.t === 'prim') { const m = primOf(node).mod; out[m] = [...new Set([...(out[m] ?? []), node.name])].sort() }
+  for (const c of [...(node.children ?? []), ...(node.then ?? []), ...(node.else ?? []), ...(node.fallback ?? []), ...(node.body ? [node.body] : [])]) primsOf(c, out)
+  return out
+}
+const primImports = (spec, fw) => Object.entries(primsOf(spec.template)).map(([m, names]) => `import { ${names.join(', ')} } from '@ui-sdk/${fw}/${m}'`).join('\n')
+// The element's own attributes (they land on the DOM element) as against the primitive's props.
+const DOM_ATTRS = new Set(['type', 'id', 'class', 'title', 'role', 'tabindex', 'style', 'href', 'hidden'])
+const isDomAttr = (k) => k.includes('-') || DOM_ATTRS.has(k)
+/** A prim's props, split: element attributes, primitive props, events (`$value` = the new value). */
+function primParts(n) {
+  const p = parts(n.props)
+  if (p.ref) throw new Error(`prim('${n.name}'): no ref on a primitive part; put it on an element inside`)
+  return {
+    vars: p.vars,
+    attrs: p.attrs.filter(([k]) => isDomAttr(k)), binds: p.binds.filter(([k]) => isDomAttr(k)),
+    props: p.attrs.filter(([k]) => !isDomAttr(k)), bound: p.binds.filter(([k]) => !isDomAttr(k)),
+    events: p.events,
+  }
+}
+const primKids = (n, f) => n.children.map((c) => markup(c, f))
+// Short children stay on one line, as an element's do, so text isn't padded with line breaks.
+const wrapTag = (name, open, kids) => (!kids.length ? `<${open}></${name}>` : kids.every((k) => !k.includes('\n')) && kids.join('').length < 60 ? `<${open}>${kids.join('')}</${name}>` : `<${open}>\n${indent(kids.join('\n'), 2)}\n</${name}>`)
+
 // ---------------------------------------------------------------- React
 
 function react(spec) {
@@ -167,8 +229,13 @@ function react(spec) {
       const p = useParts(n)
       return `<${n.component.name} ${[...p.attrs.map(([k, v]) => `${k}="${attrEsc(v)}"`), ...p.binds.map(([k, v]) => `${k}={${v}}`), ...p.events.map(([k, v]) => `on${cap(k)}={($event) => ${v}}`)].join(' ')} />`
     },
+    prim: (n) => {
+      const p = primParts(n)
+      const open = [n.name, ...f.attrs({ attrs: p.attrs, binds: p.binds, events: [], vars: p.vars }), ...p.props.map(([k, v]) => `${k}="${attrEsc(v)}"`), ...p.bound.map(([k, v]) => `${k}={${v}}`), ...p.events.map(([k, v]) => `on${cap(k)}={($value: any) => ${v}}`)].join(' ')
+      return wrapTag(n.name, open, primKids(n, f))
+    },
   }
-  const frag = (list) => (list.length === 1 && typeof list[0] === 'string' ? `'${list[0].replace(/'/g, "\\'")}'` : list.length === 1 && (list[0].t === 'el' || list[0].t === 'use') ? markup(list[0], f) : `<>\n${indent(children(list, f), 2)}\n</>`)
+  const frag = (list) => (list.length === 1 && typeof list[0] === 'string' ? `'${list[0].replace(/'/g, "\\'")}'` : list.length === 1 && (list[0].t === 'el' || list[0].t === 'use' || list[0].t === 'prim') ? markup(list[0], f) : `<>\n${indent(children(list, f), 2)}\n</>`)
   const types = spec.controller.types
   const B = spec.base?.name
   const part = spec.role === 'part'
@@ -179,6 +246,7 @@ function react(spec) {
 // ${spec.description}
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
 ${spec.controller.flush && !part ? "import { flushSync } from 'react-dom'\n" : ''}${part ? '' : `import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'\n`}${spec.role ? `import { ${part ? `use${B}Context` : `${B}Context`} } from './${spec.base.slug}-context'\n` : ''}${usesOf(spec.template).map((c) => `import { ${c.name} } from './${c.slug}'`).join('\n')}
+${primImports(spec, 'react')}
 
 export interface ${N}Props {
 ${[...spec.props, ...(spec.partProps ?? [])].map((p) => `  ${p.name}${opt(p)}: ${p.type}`).join('\n')}
@@ -238,6 +306,11 @@ function vue(spec) {
       const p = useParts(n)
       return `<${n.component.name} ${[...p.attrs.map(([k, v]) => `${kebab(k)}="${attrEsc(v)}"`), ...p.binds.map(([k, v]) => `:${kebab(k)}="${exprEsc(v)}"`), ...p.events.map(([k, v]) => `@${k}="${exprEsc(v)}"`)].join(' ')} />`
     },
+    prim: (n) => {
+      const p = primParts(n)
+      const open = [n.name, ...f.attrs({ attrs: p.attrs, binds: p.binds, events: [], vars: p.vars }), ...p.props.map(([k, v]) => `${kebab(k)}="${attrEsc(v)}"`), ...p.bound.map(([k, v]) => `:${kebab(k)}="${exprEsc(v)}"`), ...p.events.map(([k, v]) => `@${kebab(k)}="($value: any) => ${exprEsc(v)}"`)].join(' ')
+      return wrapTag(n.name, open, primKids(n, f))
+    },
   }
   const types = spec.controller.types
   const B = spec.base?.name
@@ -246,6 +319,7 @@ function vue(spec) {
 // ${spec.description}
 import { use${B}Context } from './${spec.base.slug}-context'
 ${usesOf(spec.template).map((c) => `import ${c.name} from './${c.slug}.vue'`).join('\n')}
+${primImports(spec, 'vue')}
 ${spec.partProps.length ? (() => { const flags = spec.partProps.filter((p) => p.optional && p.type === 'boolean'); const list = `defineProps<{ ${spec.partProps.map((p) => `${p.name}${opt(p)}: ${p.type}`).join('; ')} }>()`; return `${reads(spec.template, 'props') ? 'const props = ' : ''}${flags.length ? `withDefaults(${list}, { ${flags.map((p) => `${p.name}: undefined`).join(', ')} })` : list}\n` })() : ''}${spec.slots.length ? `defineSlots<{ ${spec.slots.map((s) => `${s.name}?(props: { ${s.arg ? `${s.arg.name}: ${s.arg.type}` : ''} }): unknown`).join('; ')} }>()\n` : ''}
 const { ${ctxNames(spec).join(', ')} } = use${B}Context('${spec.part}')
 </script>
@@ -260,6 +334,7 @@ ${indent(markup(spec.template, f), 2)}
 import { ${spec.controller.flush ? 'nextTick, ' : ''}onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
 ${spec.role === 'root' ? `import { provide${B}Context } from './${spec.base.slug}-context'\n` : ''}${usesOf(spec.template).map((c) => `import ${c.name} from './${c.slug}.vue'`).join('\n')}
+${primImports(spec, 'vue')}
 
 ${(() => { const flags = spec.props.filter((p) => p.optional && p.type === 'boolean'); const list = `defineProps<{ ${spec.props.map((p) => `${p.name}${opt(p)}: ${p.type}`).join('; ')} }>()`; return flags.length ? `// Vue turns a missing boolean into false; undefined keeps the controller's default.\nconst props = withDefaults(${list}, { ${flags.map((p) => `${p.name}: undefined`).join(', ')} })` : `const props = ${list}` })()}
 ${spec.events.length ? `const emit = defineEmits<{ ${spec.events.map((e) => `${e.name}: [event: ${e.type}]`).join('; ')} }>()\n` : ''}${spec.slots.length ? `defineSlots<{ ${spec.slots.map((s) => `${s.name}?(props: { ${s.arg ? `${s.arg.name}: ${s.arg.type}` : ''} }): unknown`).join('; ')} }>()` : ''}
@@ -321,6 +396,13 @@ function svelte(spec) {
       const p = useParts(n)
       return `<${n.component.name} ${[...p.attrs.map(([k, v]) => `${k}="${attrEsc(v)}"`), ...p.binds.map(([k, v]) => `${k}={${v}}`), ...p.events.map(([k, v]) => `on${lower(k)}={($event) => ${v}}`)].join(' ')} />`
     },
+    prim: (n) => {
+      const p = primParts(n)
+      // A component takes no style: directive, so its CSS variables go in a style string.
+      const style = p.vars.length ? [`style={\`${p.vars.map(([k, v]) => `${k}: \${${v}}`).join('; ')}\`}`] : []
+      const open = [n.name, ...f.attrs({ attrs: p.attrs, binds: p.binds, events: [], vars: [] }), ...style, ...p.props.map(([k, v]) => `${k}="${attrEsc(v)}"`), ...p.bound.map(([k, v]) => `${k}={${v}}`), ...p.events.map(([k, v]) => `on${cap(k)}={($value: any) => ${v}}`)].join(' ')
+      return wrapTag(n.name, open, primKids(n, f))
+    },
   }
   const types = spec.controller.types
   const propsType = [
@@ -336,6 +418,7 @@ function svelte(spec) {
   // ${spec.description}
 ${spec.slots.length ? "  import type { Snippet } from 'svelte'\n" : ''}  import { get${B}Context } from './${spec.base.slug}-context'
 ${usesOf(spec.template).map((c) => `  import ${c.name} from './${c.slug}.svelte'`).join('\n')}
+${indent(primImports(spec, 'svelte'), 2)}
 ${spec.slots.length || spec.partProps.length ? `  let { ${[...spec.slots.map((s) => sv(s.name)), ...(spec.partProps.length ? ['...props'] : [])].join(', ')} }: {\n    ${[...spec.partProps.map((p) => `${p.name}${opt(p)}: ${p.type}`), ...propsType].join('\n    ')}\n  } = $props()\n` : ''}
   const context = get${B}Context('${spec.part}')
 ${used.includes('controller') ? '  const controller = context.controller\n' : ''}${used.includes('state') ? '  let state = $derived(context.state)\n' : ''}</script>
@@ -349,6 +432,7 @@ ${markup(spec.template, f)}
   import { ${spec.controller.flush ? 'flushSync, ' : ''}onMount, untrack, type Snippet } from 'svelte'
   import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
 ${spec.role === 'root' ? `  import { set${B}Context } from './${spec.base.slug}-context'\n` : ''}${usesOf(spec.template).map((c) => `  import ${c.name} from './${c.slug}.svelte'`).join('\n')}
+${indent(primImports(spec, 'svelte'), 2)}
 
   let { ${[...spec.props.map((p) => p.name), ...spec.events.map((e) => `on${lower(e.name)}`), ...spec.slots.map((s) => sv(s.name))].join(', ')} }: {
     ${propsType.join('\n    ')}
@@ -409,8 +493,13 @@ function solid(spec) {
       const p = useParts(n)
       return `<${n.component.name} ${[...p.attrs.map(([k, v]) => `${k}="${attrEsc(v)}"`), ...p.binds.map(([k, v]) => `${k}={${x(v)}}`), ...p.events.map(([k, v]) => `on${cap(k)}={($event) => ${x(v)}}`)].join(' ')} />`
     },
+    prim: (n) => {
+      const p = primParts(n)
+      const open = [n.name, ...f.attrs({ attrs: p.attrs, binds: p.binds, events: [], vars: p.vars }), ...p.props.map(([k, v]) => `${k}="${attrEsc(v)}"`), ...p.bound.map(([k, v]) => `${k}={${x(v)}}`), ...p.events.map(([k, v]) => `on${cap(k)}={($value: any) => ${x(v)}}`)].join(' ')
+      return wrapTag(n.name, open, primKids(n, f))
+    },
   }
-  const frag = (list) => (list.length === 1 && typeof list[0] === 'string' ? `'${list[0].replace(/'/g, "\\'")}'` : list.length === 1 && (list[0].t === 'el' || list[0].t === 'use') ? markup(list[0], f) : `<>\n${indent(children(list, f), 2)}\n</>`)
+  const frag = (list) => (list.length === 1 && typeof list[0] === 'string' ? `'${list[0].replace(/'/g, "\\'")}'` : list.length === 1 && (list[0].t === 'el' || list[0].t === 'use' || list[0].t === 'prim') ? markup(list[0], f) : `<>\n${indent(children(list, f), 2)}\n</>`)
   const types = spec.controller.types
   const B = spec.base?.name
   const part = spec.role === 'part'
@@ -420,6 +509,7 @@ function solid(spec) {
 import { createEffect, createSignal, ${spec.controller.flush ? 'flush, ' : ''}For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 ${part ? '' : `import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'\n`}${spec.role ? `import { ${part ? `use${B}Context` : `${B}Context`} } from './${spec.base.slug}-context'\n` : ''}${usesOf(spec.template).map((c) => `import { ${c.name} } from './${c.slug}'`).join('\n')}
+${primImports(spec, 'solid')}
 
 export interface ${N}Props {
 ${[...spec.props, ...(spec.partProps ?? [])].map((p) => `  ${p.name}${opt(p)}: ${p.type}`).join('\n')}
@@ -483,6 +573,18 @@ function angular(spec) {
       const p = useParts(n)
       return `<us-${n.component.slug} ${[...p.attrs.map(([k, v]) => `${k}="${attrEsc(v)}"`), ...p.binds.map(([k, v]) => `[${k}]="${attrEsc(x(v))}"`), ...p.events.map(([k, v]) => `(${k})="${attrEsc(x(v))}"`)].join(' ')}></us-${n.component.slug}>`
     },
+    prim: (n) => {
+      const p = primParts(n)
+      const [tag, dir] = primOf(n).ng
+      if (tag === 'ng-container' && (p.attrs.length || p.binds.length)) throw new Error(`prim('${n.name}'): Angular puts it on <ng-container>, which takes no attributes`)
+      const ev = (v) => attrEsc(x(v).replace(/\$value\b/g, '$any($event)'))
+      const own = f.attrs({ attrs: p.attrs, binds: p.binds, events: [], vars: p.vars })
+      const head = dir.startsWith('*')
+        ? [(p.props.length || p.bound.length) ? `${dir}="{ ${[...p.props.map(([k, v]) => `${k}: '${v.replace(/'/g, "\\'")}'`), ...p.bound.map(([k, v]) => `${k}: ${x(v)}`)].join(', ')} }"` : dir]
+        : [dir, ...p.props.map(([k, v]) => `${k}="${attrEsc(v)}"`), ...p.bound.map(([k, v]) => `[${k}]="${attrEsc(x(v))}"`)]
+      const open = [tag, ...head, ...own, ...p.events.map(([k, v]) => `(${k})="${ev(v)}"`)].join(' ')
+      return wrapTag(tag, open, primKids(n, f))
+    },
   }
   const types = spec.controller.types
   const part = spec.role === 'part'
@@ -493,10 +595,11 @@ ${spec.slots.map((s) => `// ${s.name === 'default' ? 'Content' : `Slot "${s.name
 ${part ? `// Goes inside <us-${spec.base.slug}-root>, which it shares the controller with.\n` : ''}import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 ${part ? `import { ${R} } from './${spec.base.slug}-root'\n` : `import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'\n`}${usesOf(spec.template).map((c) => `import { ${c.name} } from './${c.slug}'`).join('\n')}
+${primImports(spec, 'angular')}
 
 @Component({
   selector: 'us-${spec.slug}',
-  imports: [${['NgTemplateOutlet', ...usesOf(spec.template).map((c) => c.name)].join(', ')}],
+  imports: [${['NgTemplateOutlet', ...usesOf(spec.template).map((c) => c.name), ...Object.values(primsOf(spec.template)).flat()].join(', ')}],
   host: { style: 'display: contents' },
   template: \`
 ${indent(markup(spec.template, f).replace(/`/g, '\\`'), 4)}
@@ -621,6 +724,28 @@ ${indent(bu.join('\n'), 4)}
         for (const [k, e] of p.events) lines.push(`${v}.addEventListener('${lower(k)}', (ev: Event) => { const $event = (ev as CustomEvent).detail; ${e} })`)
         return v
       }
+      case 'prim': {
+        // A UI SDK element; when focus belongs on a native element (a trigger's button), it wraps
+        // one, which takes the element attributes and the children.
+        const p = primParts(node)
+        const [tag, wrap] = primOf(node).web
+        lines.push(`const ${v} = document.createElement('${tag}')`)
+        const host = wrap ? `${v}w` : v
+        if (wrap) lines.push(`const ${host} = document.createElement('${wrap}')`, `${v}.append(${host})`)
+        for (const [k, val] of p.attrs) lines.push(`${host}.setAttribute('${k}', ${JSON.stringify(val)})`)
+        for (const [k, e] of p.binds) u.push(`attr(${host}, '${k}', ${e})`)
+        for (const [k, e] of p.vars) u.push(`${host}.style.setProperty('${k}', text(${e}))`)
+        for (const [k, val] of p.props) lines.push(`${v}.setAttribute('${kebab(k)}', ${JSON.stringify(val)})`)
+        for (const [k, e] of p.events) lines.push(`${v}.addEventListener('${lower(k)}', (ev: Event) => { const $value = (ev as CustomEvent).detail?.value; ${e} })`)
+        for (const c of node.children) lines.push(`${host}.append(${build(c, lines, u)})`)
+        // A prop the element has (items, value, expanded) is set as a property, so lists and objects
+        // arrive whole; anything else as an attribute. After the children are drawn, so a tree given
+        // `items` finds its own rows rather than drawing some.
+        // A property is set once the element's own event has finished: set during it (a valuechange
+        // the controller answers), it would count as a call from outside and not as the user's.
+        for (const [k, e] of p.bound) u.push(`if ('${k}' in ${v}) { const ${v}$${k} = ${e}; queueMicrotask(() => { if ((${v} as any).${k} !== ${v}$${k}) (${v} as any).${k} = ${v}$${k} }) } else attr(${v}, '${kebab(k)}', ${e})`)
+        return v
+      }
       case 'slot': {
         const fb = [], fu = []
         const vars = node.fallback.map((c) => build(c, fb, fu))
@@ -657,7 +782,7 @@ ${indent(bu.join('\n'), 4)}
 // ${spec.description}
 // <us-${spec.slug}>: a part of <us-${spec.base.slug}-root>, which it shares the controller with${spec.slots.some((s) => !s.arg) ? '; children fill the content' : ''}.
 import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
-import type { ${R} } from './${spec.base.slug}-root'
+${Object.keys(primsOf(spec.template)).map((m) => `import '@ui-sdk/web/${m}'\n`).join('')}import type { ${R} } from './${spec.base.slug}-root'
 
 export class ${N}Element extends HTMLElement {
   #given?: Node[]
@@ -706,7 +831,7 @@ export function define${N}(tag = 'us-${spec.slug}') {
 // <us-${spec.slug}>: set ${spec.props.map((p) => `\`${p.name}\``).join(', ')} as properties, listen for ${spec.events.map((e) => `"${lower(e.name)}"`).join(', ')} (the event's detail)${spec.slots.some((s) => !s.arg) ? `; children fill ${spec.slots.filter((s) => !s.arg).map((s) => (s.name === 'default' ? 'the content' : `slot="${s.name}"`)).join(', ')}` : ''}.
 import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
 import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
-${usesOf(spec.template).map((c) => `import { define${c.name} } from './${c.slug}'`).join('\n')}
+${Object.keys(primsOf(spec.template)).map((m) => `import '@ui-sdk/web/${m}'\n`).join('')}${usesOf(spec.template).map((c) => `import { define${c.name} } from './${c.slug}'`).join('\n')}
 
 export class ${N}Element extends HTMLElement {
 ${spec.slots.filter((s) => s.arg).map((s) => `  render${cap(s.name)}?: (${s.arg.name}: ${s.arg.type}) => Node | string`).join('\n')}

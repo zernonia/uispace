@@ -4,6 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createDashboardOrders, type Order } from '@uispace/core/blocks/dashboard-orders'
 
+import { Tabs, TabsIndicator, TabsList, TabsTab } from '@ui-sdk/vue/tabs'
+
 const props = defineProps<{ heading?: string; orders: Order[]; currency?: string }>()
 const emit = defineEmits<{ refund: [event: { id: string }] }>()
 
@@ -35,9 +37,12 @@ onBeforeUnmount(() => {
     <div data-slot="dashboard-orders-card">
       <header data-slot="dashboard-orders-head">
         <h2>{{ state.heading }}</h2>
-        <div data-slot="dashboard-orders-tabs" role="tablist" aria-label="Status">
-          <button v-for="t in state.tabs" :key="t.id" type="button" role="tab" :aria-selected="t.on ? 'true' : 'false'" @click="controller.status(t.id)">{{ t.label }}<small>{{ t.n }}</small></button>
-        </div>
+        <Tabs data-part="dashboard-orders-root" :value="state.statusPick" @value-change="($value: any) => controller.status($value)">
+          <TabsList data-part="dashboard-orders-tabs" aria-label="Status">
+            <TabsIndicator></TabsIndicator>
+            <TabsTab v-for="t in state.tabs" :key="t.id" :value="t.id">{{ t.label }}<small>{{ t.n }}</small></TabsTab>
+          </TabsList>
+        </Tabs>
       </header>
       <div data-slot="dashboard-orders-table" role="table" aria-label="Orders">
         <div data-slot="dashboard-orders-row" data-head="" role="row">

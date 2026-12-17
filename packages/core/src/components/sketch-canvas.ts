@@ -65,6 +65,7 @@ export function createSketchCanvas(options: Options = {}) {
     strokes: strokes.map((s) => ({ id: s.id, d: strokePath(s.points), color: s.color, width: String(widthOf(s)), tool: s.tool, fading: erasing.has(s.id) })),
     live: live ? { d: strokePath(live.points), color: live.color, width: String(widthOf(live)), tool: live.tool } : null,
     tool,
+    colorPick: color, sizePick: String(size),
     tools: (['pen', 'highlighter', 'eraser'] as const).map((t) => ({ id: t, label: t[0].toUpperCase() + t.slice(1), on: t === tool })),
     colors: colors.map((c, i) => ({ id: `${i}`, value: c, on: c === color, label: `Colour ${i + 1}` })),
     sizes: sizes.map((v) => ({ id: `${v}`, value: v, dot: `${Math.min(18, v + 2)}px`, on: v === size, label: `${v} px` })),
@@ -209,8 +210,8 @@ export function createSketchCanvas(options: Options = {}) {
       if (tool === 'eraser') tool = 'pen'
       refresh()
     },
-    setSize(v: number) {
-      size = v
+    setSize(v: number | string) {
+      size = Number(v)
       refresh()
     },
     undo() {

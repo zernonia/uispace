@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each, when, use } from '../spec.mjs'
+import { defineComponent, el, text, each, when, use, prim } from '../spec.mjs'
 import { section, head, panel } from '../_block-parts.mjs'
 import ToggleGroup from '../toggle-group/toggle-group.spec.mjs'
 
@@ -34,8 +34,8 @@ export default defineComponent({
         el('div', { 'data-slot': 'feedback-form-thanks', role: 'status' }, [el('b', {}, ['Thank you!']), el('p', {}, ['We read every note.']), el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'outline', '@click': 'controller.again()' }, ['Send another'])]),
         el('form', {}, [
           el('p', { 'data-slot': 'feedback-form-label' }, ['How was it? ', el('small', {}, [text('state.moodText')])]),
-          el('div', { 'data-slot': 'feedback-form-moods', role: 'radiogroup', 'aria-label': 'How was it?' }, [
-            each('m', 'state.moods', 'm.id', el('button', { type: 'button', role: 'radio', ':aria-checked': "m.on ? 'true' : 'false'", ':aria-label': 'm.label', '@click': 'controller.mood(m.i)' }, [text('m.e')])),
+          prim('RadioGroup', { 'data-part': 'feedback-form-moods', 'data-variant': 'tiles', ':value': "state.moodPick", '@valueChange': "controller.mood($value)", 'aria-label': 'How was it?' }, [
+            each('m', 'state.moods', 'm.id', prim('Radio', { ':value': "m.id", ':aria-label': 'm.label' }, [text('m.e')])),
           ]),
           el('p', { 'data-slot': 'feedback-form-label' }, ['What about?']),
           use(ToggleGroup, { ':items': 'state.topics', ':value': 'state.picked', ':multiple': 'true', '@valueChange': 'controller.topics($event.value)' }),

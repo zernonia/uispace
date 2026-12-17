@@ -24,7 +24,7 @@ export function createEventsList(options: Options) {
       })
       const groups = [...new Set(items.map((x) => x.group))].map((id) => ({ id, label: items.find((x) => x.group === id)!.groupLabel, items: items.filter((x) => x.group === id) }))
       const chip = (id: 'all' | 'online' | 'person', label: string) => ({ id, label, on: l.filter === id })
-      return { heading: p.heading ?? '', subheading: p.subheading ?? '', groups, empty: !list.length, chips: [chip('all', 'All'), chip('online', 'Online'), chip('person', 'In person')] }
+      return { heading: p.heading ?? '', subheading: p.subheading ?? '', groups, empty: !list.length, filterPick: l.filter, chips: [chip('all', 'All'), chip('online', 'Online'), chip('person', 'In person')] }
     },
     actions: (ctx) => ({
       filter(id: 'all' | 'online' | 'person') {

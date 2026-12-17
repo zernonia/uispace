@@ -4,8 +4,11 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { createResourceLibrary, type Resource } from '@uispace/core/blocks/resource-library'
 
+import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from '@ui-sdk/angular/tabs'
+
 @Component({
   selector: 'us-resource-library',
+  imports: [Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="resource-library" data-block [attr.data-visible]="state().visible ? '' : undefined">
@@ -13,30 +16,32 @@ import { createResourceLibrary, type Resource } from '@uispace/core/blocks/resou
         <h2>{{ state().heading }}</h2>
         <p>{{ state().subheading }}</p>
       </header>
-      <div data-slot="resource-library-tabs" role="tablist" aria-label="Kind" [style.--at]="state().at" [style.--n]="state().count">
-        @for (t of state().tabs; track t.id) {
-          <button type="button" role="tab" [attr.aria-selected]="t.on ? 'true' : 'false'" (click)="controller.tab(t.id)">{{ t.label }}</button>
-        }
-        <span data-slot="resource-library-pill" aria-hidden="true"></span>
-      </div>
-      <div data-slot="resource-library-panel" role="tabpanel">
-        <ul data-slot="resource-library-grid">
-          @for (r of state().cards; track r.key) {
-            <li data-slot="resource-library-card" [attr.data-kind]="r.kindId" [style.--hue]="r.hue" [style.--i]="r.i">
-              <div data-slot="resource-library-art" aria-hidden="true">
-                @if (r.image) {
-                  <img data-slot="resource-library-image" alt draggable="false" decoding="async" [attr.src]="r.image" />
-                }
-                <i></i>
-              </div>
-              <small>{{ r.kind }} · {{ r.meta }}</small>
-              <h3>
-                <button type="button" (click)="controller.open(r.id)">{{ r.title }}</button>
-              </h3>
-              <p>{{ r.text }}</p>
-            </li>
+      <div uiTabs [value]="state().tabPick" data-part="resource-library-root" (valueChange)="controller.tab($any($event))">
+        <div uiTabsList data-part="resource-library-tabs" aria-label="Kind" [style.--n]="state().count">
+          @for (t of state().tabs; track t.id) {
+            <button uiTabsTab [value]="t.id">{{ t.label }}</button>
           }
-        </ul>
+          <span uiTabsIndicator></span>
+        </div>
+        <div uiTabsPanel [value]="state().tabPick" data-part="resource-library-panel">
+          <ul data-slot="resource-library-grid">
+            @for (r of state().cards; track r.key) {
+              <li data-slot="resource-library-card" [attr.data-kind]="r.kindId" [style.--hue]="r.hue" [style.--i]="r.i">
+                <div data-slot="resource-library-art" aria-hidden="true">
+                  @if (r.image) {
+                    <img data-slot="resource-library-image" alt draggable="false" decoding="async" [attr.src]="r.image" />
+                  }
+                  <i></i>
+                </div>
+                <small>{{ r.kind }} · {{ r.meta }}</small>
+                <h3>
+                  <button type="button" (click)="controller.open(r.id)">{{ r.title }}</button>
+                </h3>
+                <p>{{ r.text }}</p>
+              </li>
+            }
+          </ul>
+        </div>
       </div>
     </section>
   `,

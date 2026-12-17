@@ -4,6 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createSettingsBilling, type BillingPlan, type Invoice } from '@uispace/core/blocks/settings-billing'
 
+import { Radio, RadioGroup } from '@ui-sdk/vue/radio'
+
 const props = defineProps<{ plans: BillingPlan[]; plan: string; card?: { brand: string; last4: string; expires: string }; invoices: Invoice[]; renews?: string; currency?: string }>()
 const emit = defineEmits<{ changePlan: [event: { id: string }]; download: [event: { id: string }] }>()
 
@@ -61,15 +63,15 @@ onBeforeUnmount(() => {
           </button>
         </div>
         <div v-if="state.changing" data-slot="settings-billing-choose">
-          <div data-slot="settings-billing-plans" role="radiogroup" aria-label="Plan" :style="{ '--at': state.at, '--n': state.count }">
+          <RadioGroup data-part="settings-billing-plans" data-variant="tiles" aria-label="Plan" :style="{ '--at': state.at, '--n': state.count }" :value="state.planPick" @value-change="($value: any) => controller.pick($value)">
             <span data-slot="settings-billing-glow" aria-hidden="true"></span>
-            <button v-for="x in state.plans" :key="x.id" type="button" role="radio" :aria-checked="x.on ? 'true' : 'false'" @click="controller.pick(x.id)">
+            <Radio v-for="x in state.plans" :key="x.id" :value="x.id">
               <b>{{ x.name }}</b>
               <span>{{ x.money }}<small>/mo</small></span>
               <small>{{ x.text }}</small>
               <em v-if="x.current">Current</em>
-            </button>
-          </div>
+            </Radio>
+          </RadioGroup>
           <button type="button" data-slot="button" data-variant="solid" :disabled="state.same" @click="controller.confirm()">Switch plan</button>
         </div>
       </div>

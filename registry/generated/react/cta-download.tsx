@@ -4,6 +4,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createCtaDownload, type Platform } from '@uispace/core/blocks/cta-download'
 
+import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
+
 export interface CtaDownloadProps {
   heading: string
   subheading?: string
@@ -40,11 +42,12 @@ export function CtaDownload(props: CtaDownloadProps) {
         <div data-slot="cta-download-copy">
           <h2>{state.heading}</h2>
           <p>{state.subheading}</p>
-          <div data-slot="cta-download-platforms" role="radiogroup" aria-label="Platform">
+          <SegmentedControl data-part="cta-download-platforms" aria-label="Platform" value={state.platformPick} onValueChange={($value: any) => controller.choose($value)}>
+            <SegmentedControlIndicator></SegmentedControlIndicator>
             {state.platforms.map((x) => (
-              <button key={x.id} type="button" role="radio" aria-checked={x.on ? 'true' : 'false'} onClick={() => controller.choose(x.id)}>{x.label}</button>
+              <SegmentedControlItem key={x.id} value={x.id}>{x.label}</SegmentedControlItem>
             ))}
-          </div>
+          </SegmentedControl>
           <button type="button" data-slot="cta-download-button" data-busy={state.busy ? '' : undefined} data-done={state.done ? '' : undefined} onClick={() => controller.download()}>
             <i aria-hidden="true"></i>
             <span aria-live="polite">{state.label}</span>

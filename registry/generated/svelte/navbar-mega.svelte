@@ -4,6 +4,8 @@
   import { onMount, untrack } from 'svelte'
   import { createNavbarMega, type MegaMenu } from '@uispace/core/blocks/navbar-mega'
 
+  import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger, NavigationMenuViewport } from '@ui-sdk/svelte/navigation-menu'
+
   let { brand, menus, links, cta, onnavigate }: {
     brand: string
     menus: MegaMenu[]
@@ -38,38 +40,35 @@
 </script>
 
 <section data-slot="navbar-mega" data-block="" bind:this={root} data-open={view.open ? '' : undefined} data-mobile={view.mobile ? '' : undefined}>
-  <nav data-slot="navbar-mega-bar" aria-label="Main" onpointerleave={() => controller.leave()}>
+  <NavigationMenu data-part="navbar-mega-bar" aria-label="Main" value={view.openId} onValueChange={($value: any) => controller.setOpen($value)}>
     <button type="button" data-slot="navbar-mega-brand" onclick={() => controller.navigate('home')}><i aria-hidden="true">{view.mark}</i>{view.brand}</button>
-    <ul data-slot="navbar-mega-menus">
+    <NavigationMenuList data-part="navbar-mega-menus">
       {#each view.menus as m (m.id)}
-        <li>
-          <button type="button" data-slot="navbar-mega-trigger" aria-expanded={m.on ? 'true' : 'false'} onpointerenter={() => controller.show(m.id)} onclick={() => controller.toggle(m.id)}>{m.label}<i aria-hidden="true"></i></button>
-        </li>
+        <NavigationMenuItem value={m.id}>
+          <NavigationMenuTrigger data-part="navbar-mega-trigger">{m.label}</NavigationMenuTrigger>
+          <NavigationMenuContent data-part="navbar-mega-content">
+            {#each m.items as x (x.id)}
+              <NavigationMenuLink data-part="navbar-mega-item" href={'#' + x.id} data-id={x.id} style={`--hue: ${x.hue}; --j: ${x.j}`}>
+                <i aria-hidden="true"></i>
+                <span><b>{x.title}</b><small>{x.text}</small></span>
+              </NavigationMenuLink>
+            {/each}
+          </NavigationMenuContent>
+        </NavigationMenuItem>
       {/each}
       {#each view.links as l (l.id)}
-        <li>
-          <button type="button" data-slot="navbar-mega-trigger" onpointerenter={() => controller.leave()} onclick={() => controller.navigate(l.t)}>{l.t}</button>
-        </li>
+        <NavigationMenuItem value={'link-' + l.id}>
+          <NavigationMenuLink data-part="navbar-mega-link" href={'#' + l.id} data-id={l.t}>{l.t}</NavigationMenuLink>
+        </NavigationMenuItem>
       {/each}
-    </ul>
+    </NavigationMenuList>
     <div data-slot="navbar-mega-end">
       <button type="button" data-slot="button" data-variant="ghost" data-size="sm" onclick={() => controller.navigate('sign-in')}>Sign in</button>
       <button type="button" data-slot="button" data-variant="solid" data-size="sm" onclick={() => controller.navigate('start')}>{view.cta}</button>
       <button type="button" data-slot="navbar-mega-burger" aria-label="Menu" aria-expanded={view.mobile ? 'true' : 'false'} onclick={() => controller.menu()}><i></i><i></i></button>
     </div>
-    <div data-slot="navbar-mega-panel" role="presentation" onpointerenter={() => controller.stay()}>
-      {#each view.panel as p (p.id)}
-        <div data-slot="navbar-mega-content" role="region" data-dir={view.dir} aria-label={p.label}>
-          {#each p.items as x (x.id)}
-            <button type="button" data-slot="navbar-mega-item" onclick={() => controller.navigate(x.id)} style:--hue={x.hue} style:--j={x.j}>
-              <i aria-hidden="true"></i>
-              <span><b>{x.title}</b><small>{x.text}</small></span>
-            </button>
-          {/each}
-        </div>
-      {/each}
-    </div>
-  </nav>
+    <NavigationMenuViewport data-part="navbar-mega-panel" sideOffset={12}></NavigationMenuViewport>
+  </NavigationMenu>
   {#if view.mobile}
     <div data-slot="navbar-mega-sheet">
       {#each view.menus as m (m.id)}

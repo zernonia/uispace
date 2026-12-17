@@ -4,6 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createNavbarMega, type MegaMenu } from '@uispace/core/blocks/navbar-mega'
 
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger, NavigationMenuViewport } from '@ui-sdk/vue/navigation-menu'
+
 const props = defineProps<{ brand: string; menus: MegaMenu[]; links?: string[]; cta?: string }>()
 const emit = defineEmits<{ navigate: [event: { id: string }] }>()
 
@@ -34,30 +36,29 @@ onBeforeUnmount(() => {
 
 <template>
   <section data-slot="navbar-mega" data-block="" ref="root" :data-open="state.open ? '' : undefined" :data-mobile="state.mobile ? '' : undefined">
-    <nav data-slot="navbar-mega-bar" aria-label="Main" @pointerleave="controller.leave()">
+    <NavigationMenu data-part="navbar-mega-bar" aria-label="Main" :value="state.openId" @value-change="($value: any) => controller.setOpen($value)">
       <button type="button" data-slot="navbar-mega-brand" @click="controller.navigate('home')"><i aria-hidden="true">{{ state.mark }}</i>{{ state.brand }}</button>
-      <ul data-slot="navbar-mega-menus">
-        <li v-for="m in state.menus" :key="m.id">
-          <button type="button" data-slot="navbar-mega-trigger" :aria-expanded="m.on ? 'true' : 'false'" @pointerenter="controller.show(m.id)" @click="controller.toggle(m.id)">{{ m.label }}<i aria-hidden="true"></i></button>
-        </li>
-        <li v-for="l in state.links" :key="l.id">
-          <button type="button" data-slot="navbar-mega-trigger" @pointerenter="controller.leave()" @click="controller.navigate(l.t)">{{ l.t }}</button>
-        </li>
-      </ul>
+      <NavigationMenuList data-part="navbar-mega-menus">
+        <NavigationMenuItem v-for="m in state.menus" :key="m.id" :value="m.id">
+          <NavigationMenuTrigger data-part="navbar-mega-trigger">{{ m.label }}</NavigationMenuTrigger>
+          <NavigationMenuContent data-part="navbar-mega-content">
+            <NavigationMenuLink v-for="x in m.items" :key="x.id" data-part="navbar-mega-item" :href="'#' + x.id" :data-id="x.id" :style="{ '--hue': x.hue, '--j': x.j }">
+              <i aria-hidden="true"></i>
+              <span><b>{{ x.title }}</b><small>{{ x.text }}</small></span>
+            </NavigationMenuLink>
+          </NavigationMenuContent>
+        </NavigationMenuItem>
+        <NavigationMenuItem v-for="l in state.links" :key="l.id" :value="'link-' + l.id">
+          <NavigationMenuLink data-part="navbar-mega-link" :href="'#' + l.id" :data-id="l.t">{{ l.t }}</NavigationMenuLink>
+        </NavigationMenuItem>
+      </NavigationMenuList>
       <div data-slot="navbar-mega-end">
         <button type="button" data-slot="button" data-variant="ghost" data-size="sm" @click="controller.navigate('sign-in')">Sign in</button>
         <button type="button" data-slot="button" data-variant="solid" data-size="sm" @click="controller.navigate('start')">{{ state.cta }}</button>
         <button type="button" data-slot="navbar-mega-burger" aria-label="Menu" :aria-expanded="state.mobile ? 'true' : 'false'" @click="controller.menu()"><i></i><i></i></button>
       </div>
-      <div data-slot="navbar-mega-panel" role="presentation" @pointerenter="controller.stay()">
-        <div v-for="p in state.panel" :key="p.id" data-slot="navbar-mega-content" role="region" :data-dir="state.dir" :aria-label="p.label">
-          <button v-for="x in p.items" :key="x.id" type="button" data-slot="navbar-mega-item" @click="controller.navigate(x.id)" :style="{ '--hue': x.hue, '--j': x.j }">
-            <i aria-hidden="true"></i>
-            <span><b>{{ x.title }}</b><small>{{ x.text }}</small></span>
-          </button>
-        </div>
-      </div>
-    </nav>
+      <NavigationMenuViewport data-part="navbar-mega-panel" :side-offset="12"></NavigationMenuViewport>
+    </NavigationMenu>
     <div v-if="state.mobile" data-slot="navbar-mega-sheet">
       <div v-for="m in state.menus" :key="m.id">
         <h3>{{ m.label }}</h3>

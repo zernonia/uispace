@@ -4,6 +4,8 @@
   import { onMount, untrack } from 'svelte'
   import { createNavbar, type NavLink } from '@uispace/core/blocks/navbar'
 
+  import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from '@ui-sdk/svelte/navigation-menu'
+
   let { brand, links, cta, value, onnavigate }: {
     brand: string
     links: NavLink[]
@@ -40,16 +42,16 @@
 <header data-slot="navbar" data-block="" bind:this={root} data-open={view.open ? '' : undefined}>
   <div data-slot="navbar-bar">
     <span data-slot="navbar-brand"><i aria-hidden="true"></i>{view.brand}</span>
-    <nav data-slot="navbar-nav" aria-label="Main">
-      <ul data-slot="navbar-links">
+    <NavigationMenu data-part="navbar-nav" aria-label="Main">
+      <NavigationMenuList data-part="navbar-links">
         <li data-slot="navbar-hover" aria-hidden="true"></li>
         {#each view.links as l (l.id)}
-          <li>
-            <button type="button" data-slot="navbar-link" aria-current={l.active ? 'page' : undefined} onclick={() => controller.go(l.id)}>{l.label}</button>
-          </li>
+          <NavigationMenuItem value={l.id}>
+            <NavigationMenuLink data-part="navbar-link" href={'#' + l.id} data-id={l.id} current={l.active}>{l.label}</NavigationMenuLink>
+          </NavigationMenuItem>
         {/each}
-      </ul>
-    </nav>
+      </NavigationMenuList>
+    </NavigationMenu>
     <div data-slot="navbar-end">
       <button type="button" data-slot="button" data-variant="solid" data-size="sm">{view.cta}</button>
       <button type="button" data-slot="navbar-burger" aria-label="Menu" aria-expanded={view.open ? 'true' : 'false'} onclick={() => controller.toggleMenu()}><i></i><i></i></button>

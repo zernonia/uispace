@@ -3,6 +3,7 @@
 // <us-product-grid>: set `heading`, `subheading`, `items`, `currency` as properties, listen for "add" (the event's detail).
 import { createProductGrid, type ShopItem } from '@uispace/core/blocks/product-grid'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
+import '@ui-sdk/web/radio'
 
 export class ProductGridElement extends HTMLElement {
 
@@ -66,22 +67,20 @@ export class ProductGridElement extends HTMLElement {
     n5.append(n6)
     n2.append(n5)
     n1.append(n2)
-    const n7 = document.createElement('div')
-    n7.setAttribute('data-slot', "product-grid-sort")
-    n7.setAttribute('role', "radiogroup")
+    const n7 = document.createElement('ui-radio-group')
+    n7.setAttribute('data-part', "product-grid-sort")
+    n7.setAttribute('data-variant', "chips")
     n7.setAttribute('aria-label', "Sort")
+    n7.addEventListener('valuechange', (ev: Event) => { const $value = (ev as CustomEvent).detail?.value; controller.sort($value) })
     const n8 = document.createComment('each')
     const n8list = keyed(n8, (s: any) => s.id, (s: any) => {
-      const n9 = document.createElement('button')
-      n9.setAttribute('type', "button")
-      n9.setAttribute('role', "radio")
-      n9.addEventListener('click', () => controller.sort(s.id))
+      const n9 = document.createElement('ui-radio')
       const n10 = document.createTextNode('')
       n9.append(n10)
       const update = (next: any) => {
         s = next
-        attr(n9, 'aria-checked', s.on ? 'true' : 'false')
         n10.data = text(s.label)
+        if ('value' in n9) { const n9$value = s.id; queueMicrotask(() => { if ((n9 as any).value !== n9$value) (n9 as any).value = n9$value }) } else attr(n9, 'value', s.id)
       }
       update(s)
       return { node: n9, update }
@@ -91,22 +90,20 @@ export class ProductGridElement extends HTMLElement {
     n0.append(n1)
     const n11 = document.createElement('div')
     n11.setAttribute('data-slot', "product-grid-bar")
-    const n12 = document.createElement('div')
-    n12.setAttribute('data-slot', "product-grid-cats")
-    n12.setAttribute('role', "radiogroup")
+    const n12 = document.createElement('ui-radio-group')
+    n12.setAttribute('data-part', "product-grid-cats")
+    n12.setAttribute('data-variant', "chips")
     n12.setAttribute('aria-label', "Category")
+    n12.addEventListener('valuechange', (ev: Event) => { const $value = (ev as CustomEvent).detail?.value; controller.cat($value) })
     const n13 = document.createComment('each')
     const n13list = keyed(n13, (c: any) => c.id, (c: any) => {
-      const n14 = document.createElement('button')
-      n14.setAttribute('type', "button")
-      n14.setAttribute('role', "radio")
-      n14.addEventListener('click', () => controller.cat(c.id))
+      const n14 = document.createElement('ui-radio')
       const n15 = document.createTextNode('')
       n14.append(n15)
       const update = (next: any) => {
         c = next
-        attr(n14, 'aria-checked', c.on ? 'true' : 'false')
         n15.data = text(c.label)
+        if ('value' in n14) { const n14$value = c.id; queueMicrotask(() => { if ((n14 as any).value !== n14$value) (n14 as any).value = n14$value }) } else attr(n14, 'value', c.id)
       }
       update(c)
       return { node: n14, update }
@@ -221,7 +218,9 @@ export class ProductGridElement extends HTMLElement {
       n4.data = text(state.heading)
       n6.data = text(state.subheading)
       n8list(state.sorts)
+      if ('value' in n7) { const n7$value = state.sortPick; queueMicrotask(() => { if ((n7 as any).value !== n7$value) (n7 as any).value = n7$value }) } else attr(n7, 'value', state.sortPick)
       n13list(state.cats)
+      if ('value' in n12) { const n12$value = state.catPick; queueMicrotask(() => { if ((n12 as any).value !== n12$value) (n12 as any).value = n12$value }) } else attr(n12, 'value', state.catPick)
       n17.data = text(state.count)
       n19list(state.items)
     }

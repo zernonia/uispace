@@ -4,6 +4,8 @@
   import { onMount, untrack } from 'svelte'
   import { createContactSplit, type ContactWay } from '@uispace/core/blocks/contact-split'
 
+  import { Radio, RadioGroup } from '@ui-sdk/svelte/radio'
+
   let { heading, subheading, ways, topics, city, onsend }: {
     heading: string
     subheading?: string
@@ -60,11 +62,11 @@
     <div data-slot="contact-split-side">
       {#if !view.done}
         <form data-slot="contact-split-form" novalidate>
-          <div data-slot="contact-split-topics" role="radiogroup" aria-label="Topic">
+          <RadioGroup data-part="contact-split-topics" data-variant="chips" aria-label="Topic" value={view.topicPick} onValueChange={($value: any) => controller.topic($value)}>
             {#each view.topics as t (t.id)}
-              <button type="button" role="radio" aria-checked={t.on ? 'true' : 'false'} onclick={() => controller.topic(t.t)}>{t.t}</button>
+              <Radio value={t.id}>{t.t}</Radio>
             {/each}
-          </div>
+          </RadioGroup>
           <label><span>Name</span><input name="name" autocomplete="name" /></label>
           <label>
             <span>Email</span>

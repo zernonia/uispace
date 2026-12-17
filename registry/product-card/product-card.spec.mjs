@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each, when } from '../spec.mjs'
+import { defineComponent, el, text, each, when, prim } from '../spec.mjs'
 
 export default defineComponent({
   name: 'ProductCard',
@@ -40,12 +40,12 @@ export default defineComponent({
     el('div', { 'data-slot': 'product-card-body' }, [
       el('div', { 'data-slot': 'product-card-title' }, [el('h3', {}, [text('state.name')]), when('state.rating', el('small', {}, [text('state.rating'), ' ', text('state.reviews')]))]),
       el('p', { 'data-slot': 'product-card-price' }, [el('b', {}, [text('state.price')]), when('state.was', [el('s', {}, [text('state.was')]), el('em', {}, [text('state.off')])])]),
-      el('div', { 'data-slot': 'product-card-colors', role: 'radiogroup', 'aria-label': 'Colour' }, [
-        each('c', 'state.colors', 'c.id', el('button', { type: 'button', role: 'radio', ':aria-checked': "c.on ? 'true' : 'false'", ':aria-label': 'c.name', '--hue': 'c.hue', '@click': 'controller.pickColor(c.i)' })),
+      prim('RadioGroup', { 'data-part': 'product-card-colors', 'data-variant': 'swatches', ':value': "state.colorPick", '@valueChange': "controller.pickColor($value)", 'aria-label': 'Colour' }, [
+        each('c', 'state.colors', 'c.id', prim('Radio', { ':value': "c.v", ':aria-label': 'c.name', '--hue': 'c.hue' })),
         el('small', {}, [text('state.colorName')]),
       ]),
-      when('state.hasSizes', el('div', { 'data-slot': 'product-card-sizes', role: 'radiogroup', 'aria-label': 'Size', ':data-warn': "state.warn ? '' : undefined" }, [
-        each('s', 'state.sizes', 's.id', el('button', { type: 'button', role: 'radio', ':aria-checked': "s.on ? 'true' : 'false'", '@click': 'controller.pickSize(s.id)' }, [text('s.label')])),
+      when('state.hasSizes', prim('RadioGroup', { 'data-part': 'product-card-sizes', 'data-variant': 'tiles', ':value': "state.sizePick", '@valueChange': "controller.pickSize($value)", 'aria-label': 'Size', ':data-warn': "state.warn ? '' : undefined" }, [
+        each('s', 'state.sizes', 's.id', prim('Radio', { ':value': "s.id" }, [text('s.label')])),
       ])),
       el('button', { type: 'button', 'data-slot': 'product-card-add', ':data-added': "state.added ? '' : undefined", ':data-warn': "state.warn ? '' : undefined", '@click': 'controller.add()' }, [el('span', { 'aria-live': 'polite' }, [text('state.addLabel')])]),
     ]),

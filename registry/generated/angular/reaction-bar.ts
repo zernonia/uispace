@@ -4,8 +4,11 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { createReactionBar, type Reaction } from '@uispace/core/reaction-bar'
 
+import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/angular/popover'
+
 @Component({
   selector: 'us-reaction-bar',
+  imports: [Popover, PopoverContent, PopoverTrigger],
   host: { style: 'display: contents' },
   template: `
     <div data-slot="reaction-bar" role="group" aria-label="Reactions">
@@ -16,14 +19,14 @@ import { createReactionBar, type Reaction } from '@uispace/core/reaction-bar'
         </button>
       }
       <span data-slot="reaction-bar-add">
-        <button type="button" data-slot="reaction-bar-more" aria-label="Add a reaction" [attr.aria-expanded]="state().open ? 'true' : 'false'" (click)="controller.picker()">+</button>
-        @if (state().open) {
-          <span data-slot="reaction-bar-picker" role="group" aria-label="Pick a reaction">
+        <ng-container uiPopover [open]="state().open" (openChange)="controller.picker($any($event))">
+          <button uiPopoverTrigger data-part="reaction-bar-more" aria-label="Add a reaction">+</button>
+          <div *uiPopoverContent="{ side: 'top', align: 'start' }" data-part="reaction-bar-picker" aria-label="Pick a reaction">
             @for (x of state().palette; track x.emoji) {
               <button type="button" [attr.aria-label]="x.label" (click)="controller.pick(x.emoji, x.label)" [style.--i]="x.i">{{ x.emoji }}</button>
             }
-          </span>
-        }
+          </div>
+        </ng-container>
       </span>
     </div>
   `,

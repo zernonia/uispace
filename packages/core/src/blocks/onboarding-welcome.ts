@@ -16,6 +16,7 @@ export function createOnboardingWelcome(options: Options) {
       first: l.step === 0, last: l.step === 2,
       canNext: l.step === 0 ? !!l.role : l.step === 1 ? l.interests.length > 0 : true,
       next: l.step === 1 ? 'Finish' : 'Continue',
+      rolePick: l.role || null,
       roles: (p.roles ?? []).map((c, i) => ({ ...c, i, emoji: c.emoji ?? '', on: c.id === l.role })),
       interests: (p.interests ?? []).map((c, i) => ({ ...c, i, emoji: c.emoji ?? '', on: l.interests.includes(c.id) })),
       picked: `${l.interests.length} picked`,

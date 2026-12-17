@@ -250,7 +250,7 @@ for (const fw of FRAMEWORKS) {
     // Add to cart puts a line in the order.
     await visit('shop-cart')
     const items = await count('#shop-cart [data-slot=order-summary-line]')
-    await tap('#shop-cart [data-slot=product-card-sizes] button', 2)
+    await tap('#shop-cart [data-part=product-card-sizes] [role=radio]', 2)
     await tap('#shop-cart [data-slot=product-card-add]')
     await wait(500)
     assert.equal(await count('#shop-cart [data-slot=order-summary-line]'), items + 1, 'the shoe joins the cart')

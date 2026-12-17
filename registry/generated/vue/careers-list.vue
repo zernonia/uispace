@@ -4,6 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createCareersList, type Job } from '@uispace/core/blocks/careers-list'
 
+import { Radio, RadioGroup } from '@ui-sdk/vue/radio'
+
 const props = defineProps<{ heading: string; subheading?: string; jobs: Job[] }>()
 const emit = defineEmits<{ apply: [event: { id: string }] }>()
 
@@ -34,9 +36,9 @@ onBeforeUnmount(() => {
   <section data-slot="careers-list" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header data-slot="block-head"><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></header>
     <div data-slot="careers-list-tools">
-      <div data-slot="careers-list-teams" role="radiogroup" aria-label="Team">
-        <button v-for="t in state.teams" :key="t.id" type="button" role="radio" :aria-checked="t.on ? 'true' : 'false'" @click="controller.team(t.id)">{{ t.label }}<small>{{ t.n }}</small></button>
-      </div>
+      <RadioGroup data-part="careers-list-teams" data-variant="chips" aria-label="Team" :value="state.teamPick" @value-change="($value: any) => controller.team($value)">
+        <Radio v-for="t in state.teams" :key="t.id" :value="t.id">{{ t.label }}<small>{{ t.n }}</small></Radio>
+      </RadioGroup>
       <label data-slot="careers-list-search">
         <span aria-hidden="true"></span>
         <input type="search" placeholder="Search roles" aria-label="Search roles" />

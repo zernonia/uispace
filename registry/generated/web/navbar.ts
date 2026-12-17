@@ -3,6 +3,7 @@
 // <us-navbar>: set `brand`, `links`, `cta`, `value` as properties, listen for "navigate" (the event's detail).
 import { createNavbar, type NavLink } from '@uispace/core/blocks/navbar'
 import { attr, keyed, text } from '@uispace/web/render'
+import '@ui-sdk/web/navigation-menu'
 
 export class NavbarElement extends HTMLElement {
 
@@ -64,29 +65,32 @@ export class NavbarElement extends HTMLElement {
     const n4 = document.createTextNode('')
     n2.append(n4)
     n1.append(n2)
-    const n5 = document.createElement('nav')
-    n5.setAttribute('data-slot', "navbar-nav")
+    const n5 = document.createElement('ui-navigation-menu')
+    n5.setAttribute('data-part', "navbar-nav")
     n5.setAttribute('aria-label', "Main")
-    const n6 = document.createElement('ul')
-    n6.setAttribute('data-slot', "navbar-links")
+    const n6 = document.createElement('ui-navigation-menu-list')
+    n6.setAttribute('data-part', "navbar-links")
     const n7 = document.createElement('li')
     n7.setAttribute('data-slot', "navbar-hover")
     n7.setAttribute('aria-hidden', "true")
     n6.append(n7)
     const n8 = document.createComment('each')
     const n8list = keyed(n8, (l: any) => l.id, (l: any) => {
-      const n9 = document.createElement('li')
-      const n10 = document.createElement('button')
-      n10.setAttribute('type', "button")
-      n10.setAttribute('data-slot', "navbar-link")
-      n10.addEventListener('click', () => controller.go(l.id))
+      const n9 = document.createElement('ui-navigation-menu-item')
+      const n10 = document.createElement('ui-navigation-menu-link')
+      const n10w = document.createElement('a')
+      n10.append(n10w)
+      n10w.setAttribute('data-part', "navbar-link")
       const n11 = document.createTextNode('')
-      n10.append(n11)
+      n10w.append(n11)
       n9.append(n10)
       const update = (next: any) => {
         l = next
-        attr(n10, 'aria-current', l.active ? 'page' : undefined)
+        attr(n10w, 'href', '#' + l.id)
+        attr(n10w, 'data-id', l.id)
         n11.data = text(l.label)
+        if ('current' in n10) { const n10$current = l.active; queueMicrotask(() => { if ((n10 as any).current !== n10$current) (n10 as any).current = n10$current }) } else attr(n10, 'current', l.active)
+        if ('value' in n9) { const n9$value = l.id; queueMicrotask(() => { if ((n9 as any).value !== n9$value) (n9 as any).value = n9$value }) } else attr(n9, 'value', l.id)
       }
       update(l)
       return { node: n9, update }

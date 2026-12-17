@@ -3,6 +3,8 @@
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import { createProductDetail, type ProductInfo, type ProductShade } from '@uispace/core/blocks/product-detail'
 
+import { Radio, RadioGroup } from '@ui-sdk/solid/radio'
+
 export interface ProductDetailProps {
   name: string
   price: number
@@ -108,13 +110,13 @@ export function ProductDetail(props: ProductDetailProps) {
         <p data-slot="product-detail-text">{state().description}</p>
         <div data-slot="product-detail-pick">
           <span>{'Colour '}<b>{state().colorName}</b></span>
-          <div data-slot="product-detail-colors" role="radiogroup" aria-label="Colour">
+          <RadioGroup data-part="product-detail-colors" data-variant="swatches" aria-label="Colour" value={state().colorPick} onValueChange={($value: any) => controller.color($value)}>
             <For each={state().colors} keyed={(c: any) => c.name}>
               {(c$: () => any) => (
-                <button type="button" role="radio" aria-checked={c$().on ? 'true' : 'false'} aria-label={c$().label} onClick={() => controller.color(c$().i)} style={{ '--c': c$().hue }}></button>
+                <Radio aria-label={c$().label} style={{ '--c': c$().hue }} value={c$().v}></Radio>
               )}
             </For>
-          </div>
+          </RadioGroup>
         </div>
         <div data-slot="product-detail-pick">
           <span>
@@ -123,13 +125,13 @@ export function ProductDetail(props: ProductDetailProps) {
               <em role="alert">{' · choose a size'}</em>
             </Show>
           </span>
-          <div data-slot="product-detail-sizes" role="radiogroup" aria-label="Size" data-warn={state().warn ? '' : undefined}>
+          <RadioGroup data-part="product-detail-sizes" data-variant="tiles" aria-label="Size" data-warn={state().warn ? '' : undefined} value={state().sizePick} onValueChange={($value: any) => controller.size($value)}>
             <For each={state().sizes} keyed={(s: any) => s.id}>
               {(s$: () => any) => (
-                <button type="button" role="radio" aria-checked={s$().on ? 'true' : 'false'} onClick={() => controller.size(s$().s)}>{s$().s}</button>
+                <Radio value={s$().s}>{s$().s}</Radio>
               )}
             </For>
-          </div>
+          </RadioGroup>
         </div>
         <div data-slot="product-detail-buy">
           <div data-slot="product-detail-qty">

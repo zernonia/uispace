@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each, when } from '../spec.mjs'
+import { defineComponent, el, text, each, when, prim } from '../spec.mjs'
 
 export default defineComponent({
   name: 'ProductDetail',
@@ -53,14 +53,14 @@ export default defineComponent({
       el('p', { 'data-slot': 'product-detail-text' }, [text('state.description')]),
       el('div', { 'data-slot': 'product-detail-pick' }, [
         el('span', {}, ['Colour ', el('b', {}, [text('state.colorName')])]),
-        el('div', { 'data-slot': 'product-detail-colors', role: 'radiogroup', 'aria-label': 'Colour' }, [
-          each('c', 'state.colors', 'c.name', el('button', { type: 'button', role: 'radio', '--c': 'c.hue', ':aria-checked': "c.on ? 'true' : 'false'", ':aria-label': 'c.label', '@click': 'controller.color(c.i)' })),
+        prim('RadioGroup', { 'data-part': 'product-detail-colors', 'data-variant': 'swatches', ':value': "state.colorPick", '@valueChange': "controller.color($value)", 'aria-label': 'Colour' }, [
+          each('c', 'state.colors', 'c.name', prim('Radio', { ':value': "c.v", '--c': 'c.hue', ':aria-label': 'c.label' })),
         ]),
       ]),
       el('div', { 'data-slot': 'product-detail-pick' }, [
         el('span', {}, ['Size', when('state.warn', el('em', { role: 'alert' }, [' · choose a size']))]),
-        el('div', { 'data-slot': 'product-detail-sizes', role: 'radiogroup', 'aria-label': 'Size', ':data-warn': "state.warn ? '' : undefined" }, [
-          each('s', 'state.sizes', 's.id', el('button', { type: 'button', role: 'radio', ':aria-checked': "s.on ? 'true' : 'false'", '@click': 'controller.size(s.s)' }, [text('s.s')])),
+        prim('RadioGroup', { 'data-part': 'product-detail-sizes', 'data-variant': 'tiles', ':value': "state.sizePick", '@valueChange': "controller.size($value)", 'aria-label': 'Size', ':data-warn': "state.warn ? '' : undefined" }, [
+          each('s', 'state.sizes', 's.id', prim('Radio', { ':value': "s.s" }, [text('s.s')])),
         ]),
       ]),
       el('div', { 'data-slot': 'product-detail-buy' }, [

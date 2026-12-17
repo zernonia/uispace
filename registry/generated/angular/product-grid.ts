@@ -4,8 +4,11 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { createProductGrid, type ShopItem } from '@uispace/core/blocks/product-grid'
 
+import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
+
 @Component({
   selector: 'us-product-grid',
+  imports: [Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="product-grid" data-block [attr.data-visible]="state().visible ? '' : undefined">
@@ -14,16 +17,16 @@ import { createProductGrid, type ShopItem } from '@uispace/core/blocks/product-g
           <h2>{{ state().heading }}</h2>
           <p>{{ state().subheading }}</p>
         </div>
-        <div data-slot="product-grid-sort" role="radiogroup" aria-label="Sort">
+        <div uiRadioGroup [value]="state().sortPick" data-part="product-grid-sort" data-variant="chips" aria-label="Sort" (valueChange)="controller.sort($any($event))">
           @for (s of state().sorts; track s.id) {
-            <button type="button" role="radio" [attr.aria-checked]="s.on ? 'true' : 'false'" (click)="controller.sort(s.id)">{{ s.label }}</button>
+            <button uiRadio [value]="s.id">{{ s.label }}</button>
           }
         </div>
       </header>
       <div data-slot="product-grid-bar">
-        <div data-slot="product-grid-cats" role="radiogroup" aria-label="Category">
+        <div uiRadioGroup [value]="state().catPick" data-part="product-grid-cats" data-variant="chips" aria-label="Category" (valueChange)="controller.cat($any($event))">
           @for (c of state().cats; track c.id) {
-            <button type="button" role="radio" [attr.aria-checked]="c.on ? 'true' : 'false'" (click)="controller.cat(c.id)">{{ c.label }}</button>
+            <button uiRadio [value]="c.id">{{ c.label }}</button>
           }
         </div>
         <small aria-live="polite">{{ state().count }}</small>
