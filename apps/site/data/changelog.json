@@ -3,6 +3,24 @@
   "date": "2026-12-18",
   "notes": [
    {
+    "text": "Focus no longer replays entry animations; acronyms in titles",
+    "kind": "improved",
+    "pro": false,
+    "commit": "6bc58bc"
+   },
+   {
+    "text": "Bundle sizes after merging main",
+    "kind": "improved",
+    "pro": false,
+    "commit": "77a9f8e"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "2efa7fc"
+   },
+   {
     "text": "Pictures: JSON viewer, navbar mega, sheet and the templates with the mega menu",
     "kind": "improved",
     "pro": false,
@@ -81,10 +99,22 @@
     "commit": "a54c463"
    },
    {
+    "text": "trust: --only, for a package added after the others",
+    "kind": "improved",
+    "pro": false,
+    "commit": "60a7b8b"
+   },
+   {
     "text": "Refresh site data",
     "kind": "improved",
     "pro": false,
     "commit": "f1473b2"
+   },
+   {
+    "text": "Move the maps into @uispace/maps",
+    "kind": "improved",
+    "pro": false,
+    "commit": "20c8b79"
    },
    {
     "text": "Ship the agent docs once, in @uispace/core",
