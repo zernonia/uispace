@@ -3,6 +3,18 @@
   "date": "2026-12-18",
   "notes": [
    {
+    "text": "Getting started: run the live project, and dock it at the bottom",
+    "kind": "improved",
+    "pro": false,
+    "commit": "81ed720"
+   },
+   {
+    "text": "Refresh site data and the Getting started share picture",
+    "kind": "improved",
+    "pro": false,
+    "commit": "40ff6c2"
+   },
+   {
     "text": "Getting started: the guide beside a live StackBlitz project for each framework",
     "kind": "improved",
     "pro": false,
