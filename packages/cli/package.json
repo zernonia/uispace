@@ -1,7 +1,7 @@
 {
-  "name": "uispace",
+  "name": "@uispace/cli",
   "version": "0.0.1",
-  "description": "The uispace CLI: add components to any framework. Early placeholder: for now it tells you the command for your project.",
+  "description": "The uispace CLI: add components to any framework. Early version: for now it prints the command for your project.",
   "type": "module",
   "bin": {
     "uispace": "bin/uispace.mjs"

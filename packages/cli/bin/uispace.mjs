@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// uispace CLI, early placeholder. One CLI for every framework is on its way; until then this
+// @uispace/cli, early placeholder. One CLI for every framework is on its way; until then this
 // reads your package.json and prints the command that adds a uispace component in your project.
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
