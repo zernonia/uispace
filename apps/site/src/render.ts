@@ -130,7 +130,7 @@ export function meta(catalog: Entry[], route: Route) {
     case 'styling':
       return { title: 'Styling | uispace', description: 'Style uispace components with data-slot selectors, state attributes and CSS variables, alongside Tailwind, with no !important.' }
     case 'guide':
-      return { title: 'Install, style and change a component | uispace', description: 'A step-by-step guide: add a uispace component with the shadcn CLI, use it, style it with a class or data-slot, tune its springs, change what it does, and keep it up to date, in all six frameworks.' }
+      return { title: 'Install, style and change a component | uispace', description: 'Add a uispace component with the shadcn CLI, then style it, tune its springs, change what it does and keep it updated, in six frameworks.' }
     case 'css-frameworks':
       return { title: 'CSS frameworks | uispace', description: 'Use uispace with Tailwind CSS, UnoCSS, Panda CSS, StyleX, vanilla-extract, CSS Modules or Bootstrap: the one-line setup for each, checked in fresh projects.' }
     case 'animation':
