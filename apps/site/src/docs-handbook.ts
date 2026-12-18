@@ -6,6 +6,7 @@ import { icon, type IconName } from './icons'
 import { snippet, head, next, faqList } from './docs-pages'
 import { PAGE_FAQ } from './seo'
 import springs from '../data/springs.json'
+import cssChecks from '../data/css-frameworks.json'
 
 type Fw = 'react' | 'vue' | 'svelte' | 'solid' | 'angular' | 'web'
 const FWS: Fw[] = ['react', 'vue', 'svelte', 'solid', 'angular', 'web']
@@ -113,6 +114,7 @@ export function styling() {
     ${h2('vars', 'Tune it with variables', 'variables')}
     ${p('Many components read CSS variables you can set from outside instead of overriding rules: the alert\'s tone is <code>--alert-tone</code>, a chart\'s series colours are <code>--us-chart-1</code> to <code>--us-chart-6</code>, the theme\'s radius is <code>--ui-radius</code>. Each component page lists its own under <b>CSS variables</b>; the global ones are on <a href="/themes/">Themes and modes</a>.')}
     ${snippet(`[data-slot="alert"][data-variant="info"] {\n  --alert-tone: oklch(0.6 0.16 280);\n}`, 'app.css')}
+    ${p('UnoCSS, Panda CSS, StyleX, vanilla-extract, CSS Modules and Bootstrap each take one line or none: <a href="/css-frameworks/">CSS frameworks</a> has the setup for each, checked in fresh projects.')}
     ${h2('wind', 'With Tailwind', 'tailwind')}
     ${p('Tailwind v4 also puts its styles in layers, and a later layer wins. Name the order once, before the imports, so Tailwind\'s utilities sit above uispace (the picture at the top):')}
     ${snippet(tailwind, 'app.css')}
@@ -587,6 +589,123 @@ document.querySelector('us-context-menu-root')!
       ['Forms', '/forms/', 'form', 'Value in, change out, with any form library'],
       ['TypeScript', '/typescript/', 'braces', 'Types for props, slots and events'],
       ['Blocks', '/browse/block/', 'blocks', 'Worked examples of composition'],
+    ])}
+  `)
+}
+
+// ================================================================ CSS frameworks
+
+/** Each framework's layers around uispace's, bottom (loses) to top (wins), as the page sets them up. */
+const STACKS: { name: string; below: string[]; above: string[]; note: string }[] = [
+  { name: 'Tailwind CSS', below: ['theme', 'base'], above: ['components', 'utilities'], note: 'one @layer line' },
+  { name: 'UnoCSS', below: ['properties', 'theme', 'base'], above: ['shortcuts', 'default'], note: 'outputToCssLayers + one @layer line' },
+  { name: 'Panda CSS', below: ['reset', 'base'], above: ['tokens', 'recipes', 'utilities'], note: 'one @layer line' },
+  { name: 'StyleX', below: [], above: ['StyleX (no layer)'], note: 'nothing to set up' },
+  { name: 'vanilla-extract, CSS Modules, Sass', below: [], above: ['your CSS (no layer)'], note: 'nothing to set up' },
+  { name: 'Bootstrap', below: ['bootstrap'], above: ['your CSS (no layer)'], note: 'import it into a layer' },
+]
+
+export function cssFrameworks() {
+  const chip = (t: string, cls = '') => `<span class="hb-chip ${cls}">${t}</span>`
+  const stacks = `<figure class="doc-figure hb-stacks" aria-label="Where each framework's layers sit around uispace's">
+    <div class="hb-stack-head"><span>Framework</span><span>below uispace: resets and base styles</span><span></span><span>above uispace: utilities and your classes</span></div>
+    ${STACKS.map((st) => `<div class="hb-stack-row">
+      <b>${st.name}<small>${st.note}</small></b>
+      <span class="hb-stack-side">${st.below.map((l) => chip(l)).join('') || chip('none', 'none')}</span>
+      <span class="hb-stack-side">${chip('uispace', 'us')}</span>
+      <span class="hb-stack-side">${st.above.map((l) => chip(l, 'up')).join('')}</span>
+    </div>`).join('')}
+    <figcaption>Left to right is the order styles win in. A framework's reset goes under the theme, so it can't flatten a component; its utilities go over it, so a class you pass always wins. CSS outside any layer is already over everything.</figcaption>
+  </figure>`
+  const checks = cssChecks as { checked: string; uispace: string; results: Record<string, { label: string; pkg: string; version?: string; without: boolean; themed: boolean; wins: boolean }> }
+  const rows = Object.values(checks.results)
+  const yes = (v: boolean) => (v ? '<span class="hb-yes">yes</span>' : '<span class="hb-no">no</span>')
+  const results = table(['Set up as below', 'Tested with', 'Theme kept', 'Your class wins'], rows.filter((r) => !r.without).map((r) => [r.label, `<code>${r.pkg} ${r.version ?? ''}</code>`, yes(r.themed), yes(r.wins)]))
+  const without = table(['Left out', 'Theme kept', 'Your class wins', 'Why'], rows.filter((r) => r.without).map((r) => [r.label, yes(r.themed), yes(r.wins),
+    r.label.startsWith('Tailwind') ? 'uispace\'s layer comes after <code>utilities</code>, so the theme beats a utility' : r.label.startsWith('UnoCSS') ? 'the reset is outside any layer, so it beats the theme: buttons lose their fill and padding' : 'Bootstrap\'s reset is outside any layer, so it squares off the theme\'s buttons']))
+  const tw = `/* app.css */
+@layer theme, base, uispace-helpers, ui-sdk, uispace, components, utilities;
+@import "tailwindcss";
+@import "@uispace/theme";`
+  const unoCfg = `// uno.config.ts
+import { defineConfig } from 'unocss'
+import presetWind4 from '@unocss/preset-wind4'
+
+export default defineConfig({
+  presets: [presetWind4()],
+  outputToCssLayers: true, // UnoCSS's layers become CSS layers
+})`
+  const unoCss = `/* app.css, imported before virtual:uno.css */
+@layer properties, theme, base, uispace-helpers, ui-sdk, uispace, shortcuts, default;
+@import "@uispace/theme";`
+  const panda = `/* app.css */
+@layer reset, base, uispace-helpers, ui-sdk, uispace, tokens, recipes, utilities;
+@import "@uispace/theme";`
+  const pandaUse = `import { css } from '../styled-system/css'
+
+<StatCard className={css({ borderRadius: '0', mt: '6' })} … />`
+  const stylex = `import * as stylex from '@stylexjs/stylex'
+
+const styles = stylex.create({ card: { borderRadius: 0, marginTop: 24 } })
+
+<StatCard className={stylex.props(styles.card).className} … />`
+  const stylexLayers = `// vite.config.ts: if you turn on StyleX's layers, put uispace's before them
+stylex.vite({ useCSSLayers: { before: ['uispace-helpers', 'ui-sdk', 'uispace'] } })`
+  const ve = `// card.css.ts
+import { style } from '@vanilla-extract/css'
+export const card = style({ borderRadius: 0, marginTop: 24 })
+
+// Page.tsx
+<StatCard className={card} … />`
+  const mod = `/* Card.module.css */
+.card { border-radius: 0; margin-top: 24px; }
+
+/* Page.tsx */
+<StatCard className={styles.card} … />`
+  const bs = `/* app.css */
+@layer bootstrap, uispace-helpers, ui-sdk, uispace;
+@import "bootstrap/dist/css/bootstrap.css" layer(bootstrap);
+@import "@uispace/theme";`
+  return page('hb-css-frameworks', `
+    ${head('CSS frameworks', 'uispace works beside Tailwind CSS, UnoCSS, Panda CSS, StyleX, vanilla-extract, CSS Modules and Bootstrap. One rule covers them all: a framework\'s reset goes below the theme, its utilities above it.')}
+    ${stacks}
+    ${h2('check', 'Checked in fresh projects', 'checked')}
+    ${p(`Each setup on this page was installed into a new Vite project with uispace ${checks.uispace} and built, then two things were measured in a browser: a uispace button still has the theme's fill, padding and radius (the framework's reset didn't flatten it), and a class from the framework on a uispace component beats the theme. Checked on ${checks.checked}; <code>pnpm test:css</code> runs it again.`)}
+    ${results}
+    ${p('And the same projects with the one line this page asks for left out, which is what that line is for:')}
+    ${without}
+    ${h2('layers', 'The rule', 'rule')}
+    ${p('The theme keeps its styles in three cascade layers, <code>uispace-helpers</code>, <code>ui-sdk</code> and <code>uispace</code>. Between layers, the later one wins whatever the specificity, and CSS in no layer wins over every layer (<a href="/styling/#cascade">Styling</a> draws it). So a framework that uses layers needs one <code>@layer</code> line, before any import, naming its reset layers, then uispace\'s, then its utility layers. A framework whose CSS is in no layer needs nothing, unless it ships a reset: then import it into a layer of its own, below uispace.')}
+    ${h2('wind', 'Tailwind CSS', 'tailwind')}
+    ${p('Tailwind v4 declares <code>theme</code>, <code>base</code>, <code>components</code> and <code>utilities</code>, with Preflight, its reset, in <code>base</code> (<a href="https://tailwindcss.com/docs/preflight">Tailwind docs</a>). Declare the order once, then utilities in a component\'s <code>className</code> win:')}
+    ${snippet(tw, 'app.css')}
+    ${h2('layers', 'UnoCSS', 'unocss')}
+    ${p('UnoCSS writes plain, unlayered CSS by default, so its reset beats the theme. Turn on <code>outputToCssLayers</code> and its layers become CSS layers you can order (<a href="https://unocss.dev/config/layers">UnoCSS docs</a>); with <code>presetWind4</code> they are <code>properties</code>, <code>theme</code> and <code>base</code> under the theme, <code>shortcuts</code> and <code>default</code> (the utilities) over it.')}
+    ${snippet(unoCfg, 'uno.config.ts')}
+    ${snippet(unoCss, 'app.css')}
+    ${h2('layers', 'Panda CSS', 'panda')}
+    ${p('Panda puts everything in <code>reset</code>, <code>base</code>, <code>tokens</code>, <code>recipes</code> and <code>utilities</code>, and its entry CSS declares their order (<a href="https://panda-css.com/docs/concepts/cascade-layers">Panda docs</a>). Add uispace\'s layers after <code>base</code>:')}
+    ${snippet(panda, 'app.css')}
+    ${snippet(pandaUse, 'Page.tsx')}
+    ${h2('code', 'StyleX', 'stylex')}
+    ${p('StyleX writes its CSS in no layer by default, so it beats the theme with nothing to set up: pass the class <code>stylex.props()</code> returns to the component.')}
+    ${snippet(stylex, 'Page.tsx')}
+    ${p('With <code>useCSSLayers</code> on, StyleX moves into layers of its own; name uispace\'s in <code>before</code> so StyleX still wins (<a href="https://stylexjs.com/docs/api/configuration/babel-plugin/">StyleX docs</a>).')}
+    ${snippet(stylexLayers, 'vite.config.ts')}
+    ${h2('file', 'vanilla-extract, CSS Modules, Sass and plain CSS', 'unlayered')}
+    ${p('All of these write CSS in no layer, so a class from them beats the theme as it is. vanilla-extract can put styles in layers too (<a href="https://vanilla-extract.style/documentation/api/layer/">vanilla-extract docs</a>); if you do, order them after uispace\'s.')}
+    ${snippet(ve, 'card.css.ts')}
+    ${snippet(mod, 'Card.module.css')}
+    ${h2('package', 'Bootstrap, and frameworks with an unlayered reset', 'bootstrap')}
+    ${p('Bootstrap\'s CSS is in no layer, so its reset would beat the theme. Import it into a layer of its own, declared before uispace\'s; your own classes, in no layer, still win over both. The same works for any framework that ships plain CSS with a reset.')}
+    ${snippet(bs, 'app.css')}
+    ${h2('faq', 'Questions', 'faq')}
+    ${faqList(PAGE_FAQ['css-frameworks'])}
+    ${next([
+      ['Styling', '/styling/', 'palette', 'A class, parts by name, state, variables'],
+      ['Animation', '/animation/', 'animated', 'What moves, and how to change it'],
+      ['Themes and modes', '/themes/', 'sun', 'Colours, radius and springs for everything'],
+      ['Customization', '/customization/', 'wrench', 'Add a variant, change the markup'],
     ])}
   `)
 }

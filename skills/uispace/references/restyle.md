@@ -25,6 +25,18 @@ strings, so there is nothing to merge: no `cn()`, no `tailwind-merge`. With Tail
 `@layer theme, base, uispace-helpers, ui-sdk, uispace, components, utilities;` before the imports
 so utilities win.
 
+## With a CSS framework
+
+Name the framework's reset layers, then uispace's, then its utility layers, once, before any import
+(https://uispace.dev/css-frameworks/):
+
+- Tailwind CSS v4: `@layer theme, base, uispace-helpers, ui-sdk, uispace, components, utilities;`
+- UnoCSS: `outputToCssLayers: true`, then `@layer properties, theme, base, uispace-helpers, ui-sdk, uispace, shortcuts, default;`
+- Panda CSS: `@layer reset, base, uispace-helpers, ui-sdk, uispace, tokens, recipes, utilities;`
+- StyleX, vanilla-extract, CSS Modules, Sass, plain CSS: nothing (unlayered CSS beats layers).
+- Bootstrap or another unlayered reset: `@layer bootstrap, uispace-helpers, ui-sdk, uispace;` and
+  `@import "bootstrap/dist/css/bootstrap.css" layer(bootstrap);`
+
 ## Parts
 
 Every part has a `data-slot`: `[data-slot="pricing-slider-thumb"]`. A part that is a UI SDK

@@ -9747,3 +9747,68 @@ html[data-fw="web"] [data-for-fw~="web"] .fw-yours) { display: inline-block; ani
   & code { justify-self: start; font-size: 12px; }
   & span { color: var(--dim); font-size: 13px; line-height: 1.55; }
 }
+
+/* CSS frameworks: each framework's layers either side of uispace's */
+.hb-stacks {
+  display: grid;
+  gap: 8px;
+}
+
+.hb-stack-head,
+.hb-stack-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.1fr) minmax(0, 1.4fr) auto minmax(0, 1.4fr);
+  gap: 10px;
+  align-items: center;
+
+  /* On a phone each row is the name, then its layers in one line in the order they win. */
+  @media (width < 720px) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    & > b { flex-basis: 100%; }
+    & > .hb-stack-side { display: contents; }
+  }
+}
+
+.hb-stack-head { @media (width < 720px) { display: none; } }
+
+.hb-stack-head {
+  color: var(--dim);
+  font-size: 12px;
+}
+
+.hb-stack-row {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+
+  & b {
+    display: grid;
+    font-size: 13.5px;
+    & small { color: var(--dim); font-size: 12px; font-weight: 400; }
+  }
+}
+
+.hb-stack-side {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hb-chip {
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 12px;
+  white-space: nowrap;
+
+  &.none { border-style: dashed; color: var(--dim); }
+  &.us { border-color: transparent; background: var(--us-selected-bg); color: var(--us-primary-ink); font-weight: 600; }
+  &.up { border-color: transparent; background: color-mix(in oklab, var(--us-ink-ok) 14%, transparent); color: var(--us-ink-ok); }
+}
+
+.hb-yes { color: var(--us-ink-ok); font-weight: 600; }
+.hb-no { color: var(--us-ink-danger); font-weight: 600; }

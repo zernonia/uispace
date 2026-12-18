@@ -130,6 +130,11 @@ export const PAGE_FAQ: Record<string, [string, string][]> = {
     ['How do I pass a class to a uispace component?', 'Give it className in React and class in Vue, Svelte, Solid, Angular and Web Components. It lands on the component’s root element, like on any element.'],
     ['How do I style one part of a component?', 'Select it by its name: data-slot, or data-part for a part that is a UI SDK primitive. Each component page lists its parts in Anatomy and its states in Data attributes.'],
   ],
+  'css-frameworks': [
+    ['Does uispace work with Tailwind CSS?', 'Yes. Declare the layer order once before the imports, @layer theme, base, uispace-helpers, ui-sdk, uispace, components, utilities, and Tailwind utilities in a component’s className win over the theme while Preflight stays under it.'],
+    ['Does uispace work with UnoCSS, Panda CSS or StyleX?', 'Yes. UnoCSS needs outputToCssLayers and one @layer line, Panda CSS one @layer line; StyleX writes unlayered CSS, so its classes win with nothing to set up. Each setup is checked in a fresh project.'],
+    ['Why do uispace buttons lose their style with Bootstrap?', 'Bootstrap’s reset is in no cascade layer, so it beats the theme’s layers. Import Bootstrap into a layer declared before uispace’s: @import "bootstrap/dist/css/bootstrap.css" layer(bootstrap).'],
+  ],
   animation: [
     ['How do I change a uispace component’s animation?', 'Its transitions and entry animations are CSS in the theme. Change the spring tokens on :root to retune every component, or set transition or animation on one part, selected by its name.'],
     ['Can I turn off a component’s entry animation?', 'Yes: set animation: none on the part that animates in. A rule of yours beats the theme’s, which sits in a cascade layer.'],

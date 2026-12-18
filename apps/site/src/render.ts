@@ -7,7 +7,7 @@ import { PRO } from '../flags.mjs'
 import { introduction, themes, skill, accessibility, changelog, compatibility, packageSizes, faqList } from './docs-pages'
 import { philosophy } from './docs-philosophy'
 import { agents } from './docs-agents'
-import { styling, animation, composition, customization, typescript, datesAndTimes, serverRendering } from './docs-handbook'
+import { styling, cssFrameworks, animation, composition, customization, typescript, datesAndTimes, serverRendering } from './docs-handbook'
 import { cli, darkMode, utilities, forms, registry, llmsTxt } from './docs-guides'
 import skillData from '../data/skill.json'
 import { utilPage, utilMeta, sidebarUtils } from './docs-utils'
@@ -29,6 +29,7 @@ export type Route =
   | { page: 'introduction' }
   | { page: 'philosophy' }
   | { page: 'styling' }
+  | { page: 'css-frameworks' }
   | { page: 'animation' }
   | { page: 'composition' }
   | { page: 'customization' }
@@ -81,7 +82,7 @@ export function parse(path: string, search = ''): Route {
 }
 
 /** The Docs pages with no data of their own in the route, by their path segment. */
-export const DOC_PAGES = ['introduction', 'philosophy', 'styling', 'animation', 'composition', 'customization', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'agents', 'accessibility', 'changelog', 'compatibility', 'package-sizes', 'cli', 'dark-mode', 'utilities', 'forms', 'registry', 'llms-txt'] as const
+export const DOC_PAGES = ['introduction', 'philosophy', 'styling', 'css-frameworks', 'animation', 'composition', 'customization', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'agents', 'accessibility', 'changelog', 'compatibility', 'package-sizes', 'cli', 'dark-mode', 'utilities', 'forms', 'registry', 'llms-txt'] as const
 
 export const href = {
   browse: (kind?: Kind) => (kind ? `/browse/${kind}/` : '/'),
@@ -127,6 +128,8 @@ export function meta(catalog: Entry[], route: Route) {
       return { title: 'Philosophy | uispace', description: 'How uispace works: one spec and a framework-free controller per component, generated adapters for six frameworks, springs on anime.js, one layered stylesheet, and what every package holds.' }
     case 'styling':
       return { title: 'Styling | uispace', description: 'Style uispace components with data-slot selectors, state attributes and CSS variables, alongside Tailwind, with no !important.' }
+    case 'css-frameworks':
+      return { title: 'CSS frameworks | uispace', description: 'Use uispace with Tailwind CSS, UnoCSS, Panda CSS, StyleX, vanilla-extract, CSS Modules or Bootstrap: the one-line setup for each, checked in fresh projects.' }
     case 'animation':
       return { title: 'Animation | uispace', description: 'The three theme springs, Motion and Presence in every framework, velocity-keeping springs and reduced motion.' }
     case 'composition':
@@ -266,6 +269,7 @@ export function sidebar(catalog: Entry[], route: Route) {
       <p class="side-heading">Handbook</p>
       <div class="side-docs-items">
         ${doc('Styling', '/styling/', route.page === 'styling', 'palette')}
+        ${doc('CSS frameworks', '/css-frameworks/', route.page === 'css-frameworks', 'layers')}
         ${doc('Themes and modes', '/themes/', route.page === 'themes', 'sun')}
         ${doc('Dark mode', '/dark-mode/', route.page === 'dark-mode', 'scheme')}
         ${doc('Animation', '/animation/', route.page === 'animation', 'animated')}
@@ -837,6 +841,7 @@ function pageBody(catalog: Entry[], route: Route, doc?: Doc) {
     case 'introduction': return introduction(catalog)
     case 'philosophy': return philosophy(catalog)
     case 'styling': return styling()
+    case 'css-frameworks': return cssFrameworks()
     case 'animation': return animation()
     case 'composition': return composition()
     case 'customization': return customization()

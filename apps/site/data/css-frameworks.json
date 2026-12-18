@@ -1,0 +1,94 @@
+{
+  "checked": "2026-12-18",
+  "uispace": "0.3.0",
+  "results": {
+    "tailwind": {
+      "label": "Tailwind CSS",
+      "pkg": "tailwindcss",
+      "version": "4.3.5",
+      "without": false,
+      "themed": true,
+      "wins": true
+    },
+    "unocss": {
+      "label": "UnoCSS",
+      "pkg": "unocss",
+      "version": "66.14.0",
+      "without": false,
+      "themed": true,
+      "wins": true
+    },
+    "panda": {
+      "label": "Panda CSS",
+      "pkg": "@pandacss/dev",
+      "version": "2.7.0",
+      "without": false,
+      "themed": true,
+      "wins": true
+    },
+    "stylex": {
+      "label": "StyleX",
+      "pkg": "@stylexjs/stylex",
+      "version": "0.19.2",
+      "without": false,
+      "themed": true,
+      "wins": true
+    },
+    "stylex-layers": {
+      "label": "StyleX, with useCSSLayers",
+      "pkg": "@stylexjs/stylex",
+      "version": "0.19.2",
+      "without": false,
+      "themed": true,
+      "wins": true
+    },
+    "vanilla-extract": {
+      "label": "vanilla-extract",
+      "pkg": "@vanilla-extract/css",
+      "version": "1.21.3",
+      "without": false,
+      "themed": true,
+      "wins": true
+    },
+    "css-modules": {
+      "label": "CSS Modules",
+      "pkg": "vite",
+      "version": "7.3.8",
+      "without": false,
+      "themed": true,
+      "wins": true
+    },
+    "bootstrap": {
+      "label": "Bootstrap",
+      "pkg": "bootstrap",
+      "version": "5.3.9",
+      "without": false,
+      "themed": true,
+      "wins": true
+    },
+    "tailwind-no-order": {
+      "label": "Tailwind CSS, without the layer order",
+      "pkg": "tailwindcss",
+      "version": "4.3.5",
+      "without": true,
+      "themed": true,
+      "wins": false
+    },
+    "unocss-unlayered": {
+      "label": "UnoCSS, without outputToCssLayers",
+      "pkg": "unocss",
+      "version": "66.14.0",
+      "without": true,
+      "themed": false,
+      "wins": true
+    },
+    "bootstrap-unlayered": {
+      "label": "Bootstrap, without layer()",
+      "pkg": "bootstrap",
+      "version": "5.3.9",
+      "without": true,
+      "themed": false,
+      "wins": true
+    }
+  }
+}
