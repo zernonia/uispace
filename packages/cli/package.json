@@ -1,0 +1,15 @@
+{
+  "name": "uispace",
+  "version": "0.0.1",
+  "description": "The uispace CLI: add components to any framework. Early placeholder: for now it tells you the command for your project.",
+  "type": "module",
+  "bin": { "uispace": "./bin.mjs" },
+  "files": ["bin.mjs", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "license": "MIT",
+  "author": "zernonia",
+  "homepage": "https://uispace.dev",
+  "repository": { "type": "git", "url": "git+https://github.com/zernonia/uispace.git", "directory": "packages/cli" },
+  "keywords": ["uispace", "shadcn", "cli", "components", "react", "vue", "svelte", "solid", "angular", "web-components"],
+  "publishConfig": { "access": "public" }
+}
