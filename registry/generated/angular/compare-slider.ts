@@ -9,7 +9,7 @@ import { createCompareSlider } from '@uispace/core/compare-slider'
   selector: 'us-compare-slider',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="compare-slider" tabindex="0" role="slider" aria-label="Before and after" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="state().rounded" [attr.aria-valuetext]="state().label">
+    <div data-slot="compare-slider" tabindex="0" role="slider" aria-label="Before and after" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="state().rounded" [attr.aria-valuetext]="state().label" [attr.class]="hostClass()">
       <div data-slot="compare-slider-after">
         <ng-content select="[slot=after]">
 
@@ -27,6 +27,8 @@ import { createCompareSlider } from '@uispace/core/compare-slider'
 export class CompareSlider {
   readonly position = input<number>()
   readonly change = output<{ position: number }>()
+  /** The class on <us-compare-slider>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createCompareSlider({
     position: undefined,

@@ -8,6 +8,9 @@ import { createSortableList, type SortableItem } from '@uispace/core/sortable-li
 export interface SortableListProps {
   items: SortableItem[]
   onReorder?: (event: { items: SortableItem[]; item: SortableItem; from: number; to: number }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function SortableList(props: SortableListProps) {
@@ -27,7 +30,7 @@ export function SortableList(props: SortableListProps) {
   }, [controller])
 
   return (
-    <ul data-slot="sortable-list" ref={root}>
+    <ul data-slot="sortable-list" ref={root} className={props.className}>
       {state.items.map((item) => (
         <li key={item.id} data-slot="sortable-item" data-id={item.id}>
           <button type="button" data-slot="sortable-handle" aria-label={'Move ' + item.label + ' (Alt+Arrow keys)'}></button>

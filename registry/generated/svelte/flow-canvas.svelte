@@ -4,7 +4,7 @@
   import { onMount, untrack } from 'svelte'
   import { createFlowCanvas, type FlowNode, type FlowEdge } from '@uispace/core/flow-canvas'
 
-  let { nodes, edges, fitView, background, gap, snapToGrid, minimap, controls, connectionType, panOnScroll, minZoom, maxZoom, onnodeschange, onedgeschange, onconnect, onselectionchange }: {
+  let { nodes, edges, fitView, background, gap, snapToGrid, minimap, controls, connectionType, panOnScroll, minZoom, maxZoom, onnodeschange, onedgeschange, onconnect, onselectionchange, class: className }: {
     nodes: FlowNode[]
     edges: FlowEdge[]
     fitView?: boolean
@@ -21,6 +21,7 @@
     onedgeschange?: (event: { edges: FlowEdge[] }) => void
     onconnect?: (event: { source: string; target: string; edge: FlowEdge }) => void
     onselectionchange?: (event: { nodes: string[]; edges: string[] }) => void
+    class?: string
   } = $props()
 
   const controller = createFlowCanvas({
@@ -68,7 +69,7 @@
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-<div data-slot="flow-canvas" tabindex="0" role="application" aria-roledescription="flow editor" bind:this={root} aria-label={view.summary} data-dragging={view.dragging || undefined} data-connecting={view.connecting ? '' : undefined} data-locked={view.locked ? '' : undefined}>
+<div data-slot="flow-canvas" tabindex="0" role="application" aria-roledescription="flow editor" bind:this={root} aria-label={view.summary} data-dragging={view.dragging || undefined} data-connecting={view.connecting ? '' : undefined} data-locked={view.locked ? '' : undefined} class={className}>
   {#if view.background !== 'none'}
     <div data-slot="flow-canvas-background" aria-hidden="true" data-variant={view.background} style:--gap={view.bg.size} style:--bx={view.bg.x} style:--by={view.bg.y} style:--dot={view.bg.dot}></div>
   {/if}

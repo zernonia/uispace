@@ -15,6 +15,9 @@ export interface GlobeMapProps {
   selected?: string
   list?: boolean
   onSelect?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function GlobeMap(props: GlobeMapProps) {
@@ -42,7 +45,7 @@ export function GlobeMap(props: GlobeMapProps) {
   }, [controller])
 
   return (
-    <figure data-slot="globe-map" ref={root} data-dragging={state.dragging ? '' : undefined}>
+    <figure data-slot="globe-map" ref={root} data-dragging={state.dragging ? '' : undefined} className={props.className}>
       <div data-slot="globe-map-plot" tabIndex={0} role="application" aria-roledescription="map" aria-label={state.summary}>
         <canvas data-slot="globe-map-canvas" aria-hidden="true"></canvas>
         {state.tip ? (

@@ -17,6 +17,12 @@ export class UptimeMonitorElement extends HTMLElement {
     onSelect: (detail) => this.dispatchEvent(new CustomEvent('select', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #heading?: string
   get heading(): string | undefined { return this.#heading }
@@ -52,6 +58,8 @@ export class UptimeMonitorElement extends HTMLElement {
     defineTileMap()
     defineUptimeBars()
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -182,6 +190,7 @@ export class UptimeMonitorElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
+      attr(n0, 'class', this.className)
       n1show(Boolean(state.heading))
       if (n8.status !== (state.overallStatus)) n8.status = state.overallStatus
       if (n8.label !== (state.overall)) n8.label = state.overall
@@ -197,6 +206,7 @@ export class UptimeMonitorElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'uptime-monitor', controller: controller, agent: {'actions':{'select':'Choose a location, in the list and on the map: pass its id.'}} })
     controller.mount(root)
   }
@@ -204,6 +214,7 @@ export class UptimeMonitorElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

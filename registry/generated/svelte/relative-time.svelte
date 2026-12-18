@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createRelativeTime } from '@uispace/core/relative-time'
 
-  let { date, locale }: {
+  let { date, locale, class: className }: {
     date: string | number | Date
     locale?: string
+    class?: string
   } = $props()
 
   const controller = createRelativeTime({
@@ -29,4 +30,4 @@
   })
 </script>
 
-<time data-slot="relative-time" bind:this={root} datetime={view.iso} title={view.title}>{view.text}</time>
+<time data-slot="relative-time" bind:this={root} datetime={view.iso} title={view.title} class={className}>{view.text}</time>

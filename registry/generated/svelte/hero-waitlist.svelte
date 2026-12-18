@@ -4,7 +4,7 @@
   import { onMount, untrack } from 'svelte'
   import { createHeroWaitlist } from '@uispace/core/blocks/hero-waitlist'
 
-  let { heading, subheading, badge, count, avatars, button, onjoin }: {
+  let { heading, subheading, badge, count, avatars, button, onjoin, class: className }: {
     heading: string
     subheading?: string
     badge?: string
@@ -12,6 +12,7 @@
     avatars?: string[]
     button?: string
     onjoin?: (event: { email: string; position: number }) => void
+    class?: string
   } = $props()
 
   const controller = createHeroWaitlist({
@@ -43,7 +44,7 @@
   })
 </script>
 
-<section data-slot="hero-waitlist" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} data-joined={view.joined ? '' : undefined}>
+<section data-slot="hero-waitlist" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} data-joined={view.joined ? '' : undefined} class={className}>
   <div data-slot="hero-waitlist-inner">
     {#if view.badge}
       <p data-slot="hero-waitlist-badge"><i aria-hidden="true"></i>{view.badge}</p>

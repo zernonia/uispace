@@ -11,6 +11,8 @@ export interface CardProps {
   action?: ReactNode
   children?: ReactNode
   footer?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Card(props: CardProps) {
@@ -24,7 +26,7 @@ export function Card(props: CardProps) {
   }, [controller])
 
   return (
-    <div data-slot="card" ref={root}>
+    <div data-slot="card" ref={root} className={props.className}>
       <div data-slot="card-header">
         <div data-slot="card-title">{props.title}</div>
         <div data-slot="card-description">{props.description}</div>

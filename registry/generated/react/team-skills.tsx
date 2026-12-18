@@ -12,6 +12,9 @@ export interface TeamSkillsProps {
   skills: string[]
   person?: string
   onPick?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function TeamSkills(props: TeamSkillsProps) {
@@ -35,7 +38,7 @@ export function TeamSkills(props: TeamSkillsProps) {
   }, [controller])
 
   return (
-    <section data-slot="team-skills" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="team-skills" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

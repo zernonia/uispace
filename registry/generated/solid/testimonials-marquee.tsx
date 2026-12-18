@@ -6,6 +6,9 @@ import { createTestimonialsMarquee, type Testimonial } from '@uispace/core/block
 export interface TestimonialsMarqueeProps {
   title: string
   items: Testimonial[]
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function TestimonialsMarquee(props: TestimonialsMarqueeProps) {
@@ -29,7 +32,7 @@ export function TestimonialsMarquee(props: TestimonialsMarqueeProps) {
   })
 
   return (
-    <section data-slot="testimonials-marquee" data-block="" ref={root}>
+    <section data-slot="testimonials-marquee" data-block="" ref={root} class={props.class}>
       <header data-slot="block-head"><h2>{state().title}</h2></header>
       <For each={state().rows} keyed={(row: any) => row.id}>
         {(row$: () => any) => (

@@ -12,7 +12,7 @@ import { DataTable } from './data-table'
   imports: [ExpandingSearch, NativeSelect, DataTable],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="orders-table" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="orders-table" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -42,6 +42,9 @@ export class OrdersTable {
   readonly subheading = input<string>()
   readonly orders = input.required<OrderRow[]>()
   readonly currency = input<string>()
+
+  /** The class on <us-orders-table>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createOrdersTable({
     heading: undefined,

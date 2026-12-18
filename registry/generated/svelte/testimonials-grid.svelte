@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createTestimonialsGrid, type Review } from '@uispace/core/blocks/testimonials-grid'
 
-  let { title, subtitle, items, limit }: {
+  let { title, subtitle, items, limit, class: className }: {
     title: string
     subtitle?: string
     items: Review[]
     limit?: number
+    class?: string
   } = $props()
 
   const controller = createTestimonialsGrid({
@@ -35,7 +36,7 @@
   })
 </script>
 
-<section data-slot="testimonials-grid" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="testimonials-grid" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
   <div data-slot="testimonials-grid-wall">
     {#each view.cards as c (c.id)}

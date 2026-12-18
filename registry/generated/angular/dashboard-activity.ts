@@ -8,7 +8,7 @@ import { createDashboardActivity, type Activity } from '@uispace/core/blocks/das
   selector: 'us-dashboard-activity',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="dashboard-activity" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.data-live]="state().live ? '' : undefined">
+    <section data-slot="dashboard-activity" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.data-live]="state().live ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="dashboard-activity-card">
         <header data-slot="dashboard-activity-head">
           <h2>{{ state().heading }}</h2>
@@ -42,6 +42,9 @@ export class DashboardActivity {
   readonly items = input.required<Activity[]>()
   readonly incoming = input<Omit<Activity, 'id' | 'time'>[]>()
   readonly interval = input<number>()
+
+  /** The class on <us-dashboard-activity>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createDashboardActivity({
     heading: undefined,

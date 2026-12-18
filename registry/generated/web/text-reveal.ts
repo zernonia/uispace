@@ -2,7 +2,7 @@
 // Text that rises into place word by word (or letter by letter) when it scrolls into view, and again when it changes.
 // <us-text-reveal>: set `text`, `by` as properties, listen for  (the event's detail).
 import { createTextReveal } from '@uispace/core/text-reveal'
-import { keyed, text } from '@uispace/web/render'
+import { attr, keyed, text } from '@uispace/web/render'
 
 export class TextRevealElement extends HTMLElement {
 
@@ -11,6 +11,12 @@ export class TextRevealElement extends HTMLElement {
     by: undefined,
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #text: string = undefined as unknown as string
   get text(): string { return this.#text }
@@ -30,6 +36,8 @@ export class TextRevealElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -59,12 +67,14 @@ export class TextRevealElement extends HTMLElement {
     n0.append(n3)
     const update = () => {
       state = controller.getState()
+      attr(n0, 'class', this.className)
       n2.data = text(state.text)
       n3list(state.parts)
     }
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'text-reveal', controller: controller })
     controller.mount(root)
   }
@@ -72,6 +82,7 @@ export class TextRevealElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

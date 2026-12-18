@@ -6,6 +6,9 @@ import { createBrowserTabs, type BrowserTab } from '@uispace/core/browser-tabs'
 export interface BrowserTabsProps {
   tabs: BrowserTab[]
   onSelect?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function BrowserTabs(props: BrowserTabsProps) {
@@ -28,7 +31,7 @@ export function BrowserTabs(props: BrowserTabsProps) {
   })
 
   return (
-    <div data-slot="browser-tabs" ref={root}>
+    <div data-slot="browser-tabs" ref={root} class={props.class}>
       <div data-slot="browser-tabs-strip">
         <span data-slot="browser-tabs-lights" aria-hidden="true"><i></i><i></i><i></i></span>
         <div data-slot="browser-tabs-list" role="tablist" aria-label="Tabs">

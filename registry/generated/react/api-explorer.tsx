@@ -14,6 +14,9 @@ export interface ApiExplorerProps {
   endpoints: Endpoint[]
   base?: string
   onSend?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function ApiExplorer(props: ApiExplorerProps) {
@@ -36,7 +39,7 @@ export function ApiExplorer(props: ApiExplorerProps) {
   }, [controller])
 
   return (
-    <section data-slot="api-explorer" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="api-explorer" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

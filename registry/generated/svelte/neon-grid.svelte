@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createNeonGrid } from '@uispace/scenes/neon-grid'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createNeonGrid({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="neon-grid" bind:this={root}>
+<div data-slot="neon-grid" bind:this={root} class={className}>
   <canvas data-slot="neon-grid-canvas" aria-hidden="true"></canvas>
   <div data-slot="neon-grid-content">{@render children?.()}</div>
 </div>

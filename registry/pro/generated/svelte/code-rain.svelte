@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createCodeRain } from '@uispace/pro/code-rain'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createCodeRain({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="code-rain" bind:this={root}>
+<div data-slot="code-rain" bind:this={root} class={className}>
   <canvas data-slot="code-rain-canvas" aria-hidden="true"></canvas>
   <div data-slot="code-rain-content">{@render children?.()}</div>
 </div>

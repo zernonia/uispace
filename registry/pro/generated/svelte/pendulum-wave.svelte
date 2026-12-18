@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createPendulumWave } from '@uispace/pro/pendulum-wave'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createPendulumWave({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="pendulum-wave" bind:this={root}>
+<div data-slot="pendulum-wave" bind:this={root} class={className}>
   <canvas data-slot="pendulum-wave-canvas" aria-hidden="true"></canvas>
   <div data-slot="pendulum-wave-content">{@render children?.()}</div>
 </div>

@@ -9,6 +9,9 @@ export interface ScatterChartProps {
   xLabel?: string
   yLabel?: string
   format?: Intl.NumberFormatOptions
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function ScatterChart(props: ScatterChartProps) {
@@ -38,7 +41,7 @@ export function ScatterChart(props: ScatterChartProps) {
   })
 
   return (
-    <figure data-slot="scatter-chart" ref={root}>
+    <figure data-slot="scatter-chart" ref={root} class={props.class}>
       <div data-slot="scatter-chart-legend" role="group" aria-label="Series">
         <For each={state().legend} keyed={(l: any) => l.id}>
           {(l$: () => any) => (

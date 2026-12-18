@@ -7,13 +7,14 @@
   import WeatherCard from './weather-card.svelte'
   import LineChart from './line-chart.svelte'
 
-  let { heading, subheading, cities, unit, city, oncitychange }: {
+  let { heading, subheading, cities, unit, city, oncitychange, class: className }: {
     heading?: string
     subheading?: string
     cities: CityWeather[]
     unit?: 'c' | 'f'
     city?: string
     oncitychange?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createWeatherBoard({
@@ -43,7 +44,7 @@
   })
 </script>
 
-<section data-slot="weather-board" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="weather-board" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

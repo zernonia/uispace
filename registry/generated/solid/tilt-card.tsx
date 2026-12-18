@@ -8,6 +8,8 @@ export interface TiltCardProps {
   max?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function TiltCard(props: TiltCardProps) {
@@ -29,7 +31,7 @@ export function TiltCard(props: TiltCardProps) {
   })
 
   return (
-    <div data-slot="tilt-card" ref={root}>
+    <div data-slot="tilt-card" ref={root} class={props.class}>
       <div data-slot="tilt-card-inner">
         {props.children}
         <span data-slot="tilt-card-glare" aria-hidden="true"></span>

@@ -8,7 +8,7 @@ import { createRouteMap, type MapRoute, type MapMarker, type LngLat, type MapIns
   selector: 'us-route-map',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="route-map" role="group" [attr.aria-label]="state().summary" [attr.data-ready]="state().ready ? '' : undefined" [attr.data-playing]="state().playing ? '' : undefined">
+    <div data-slot="route-map" role="group" [attr.aria-label]="state().summary" [attr.data-ready]="state().ready ? '' : undefined" [attr.data-playing]="state().playing ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="route-map-canvas"></div>
       <div data-slot="route-map-panel">
         <div data-slot="route-map-trip">
@@ -57,6 +57,8 @@ export class RouteMap {
   readonly arrive = output<{ id: string }>()
   readonly viewportChange = output<{ center: LngLat; zoom: number; bearing: number }>()
   readonly mapLoad = output<{ map: MapInstance }>()
+  /** The class on <us-route-map>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createRouteMap({
     routes: [] as MapRoute[],

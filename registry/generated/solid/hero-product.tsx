@@ -13,6 +13,9 @@ export interface HeroProductProps {
   note?: string
   app: AppScreen
   onAction?: (event: HeroAction) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function HeroProduct(props: HeroProductProps) {
@@ -49,7 +52,7 @@ export function HeroProduct(props: HeroProductProps) {
   })
 
   return (
-    <section data-slot="hero-product" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="hero-product" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <div data-slot="hero-product-copy">
         <Show when={state().badge}>
           <span data-slot="hero-product-badge">{state().badge}</span>

@@ -11,7 +11,7 @@ import { BlossomPicker } from './blossom-picker'
   imports: [ThemeToggle, BlossomPicker],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="settings-appearance" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="settings-appearance" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -48,6 +48,8 @@ export class SettingsAppearance {
   readonly dark = input<boolean>()
   readonly selected = input<number>()
   readonly change = output<{ dark: boolean; accent: string }>()
+  /** The class on <us-settings-appearance>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSettingsAppearance({
     heading: undefined,

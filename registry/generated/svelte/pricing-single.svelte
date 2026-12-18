@@ -6,7 +6,7 @@
 
   import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/svelte/segmented-control'
 
-  let { plan, text, monthly, yearly, currency, features, minSeats, onchoose }: {
+  let { plan, text, monthly, yearly, currency, features, minSeats, onchoose, class: className }: {
     plan: string
     text?: string
     monthly: number
@@ -15,6 +15,7 @@
     features: string[]
     minSeats?: number
     onchoose?: (event: { seats: number; yearly: boolean; total: number }) => void
+    class?: string
   } = $props()
 
   const controller = createPricingSingle({
@@ -48,7 +49,7 @@
   })
 </script>
 
-<section data-slot="pricing-single" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="pricing-single" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="pricing-single-card">
     <div data-slot="pricing-single-main">
       <h2>{view.plan}</h2>

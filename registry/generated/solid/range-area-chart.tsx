@@ -8,6 +8,9 @@ export interface RangeAreaChartProps {
   label?: string
   curve?: 'smooth' | 'linear'
   format?: Intl.NumberFormatOptions
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function RangeAreaChart(props: RangeAreaChartProps) {
@@ -35,7 +38,7 @@ export function RangeAreaChart(props: RangeAreaChartProps) {
   })
 
   return (
-    <figure data-slot="range-area-chart" ref={root}>
+    <figure data-slot="range-area-chart" ref={root} class={props.class}>
       <div data-slot="range-area-chart-plot" tabindex="0" role="application" aria-roledescription="chart" aria-label={state().summary}>
         <For each={state().ticks} keyed={(tick: any) => tick.id}>
           {(tick$: () => any) => (

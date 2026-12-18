@@ -9,6 +9,8 @@ export interface NeonGridProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function NeonGrid(props: NeonGridProps) {
@@ -32,7 +34,7 @@ export function NeonGrid(props: NeonGridProps) {
   })
 
   return (
-    <div data-slot="neon-grid" ref={root}>
+    <div data-slot="neon-grid" ref={root} class={props.class}>
       <canvas data-slot="neon-grid-canvas" aria-hidden="true"></canvas>
       <div data-slot="neon-grid-content">{props.children}</div>
     </div>

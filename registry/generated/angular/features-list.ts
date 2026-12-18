@@ -8,7 +8,7 @@ import { createFeaturesList, type ListFeature } from '@uispace/core/blocks/featu
   selector: 'us-features-list',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="features-list" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="features-list" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="features-list-copy">
         @if (state().eyebrow) {
           <p data-slot="block-eyebrow">{{ state().eyebrow }}</p>
@@ -43,6 +43,8 @@ export class FeaturesList {
   readonly items = input.required<ListFeature[]>()
   readonly button = input<string>()
   readonly action = output<Record<string, never>>()
+  /** The class on <us-features-list>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createFeaturesList({
     heading: undefined as unknown as string,

@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createGradientMesh } from '@uispace/scenes/gradient-mesh'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createGradientMesh({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="gradient-mesh" bind:this={root}>
+<div data-slot="gradient-mesh" bind:this={root} class={className}>
   <canvas data-slot="gradient-mesh-canvas" aria-hidden="true"></canvas>
   <div data-slot="gradient-mesh-content">{@render children?.()}</div>
 </div>

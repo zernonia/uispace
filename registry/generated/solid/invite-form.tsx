@@ -7,6 +7,9 @@ export interface InviteFormProps {
   roles?: ('admin' | 'member' | 'viewer')[]
   domain?: string
   onInvite?: (event: { emails: string[]; role: 'admin' | 'member' | 'viewer' }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function InviteForm(props: InviteFormProps) {
@@ -31,7 +34,7 @@ export function InviteForm(props: InviteFormProps) {
   })
 
   return (
-    <section data-slot="invite-form" ref={root}>
+    <section data-slot="invite-form" ref={root} class={props.class}>
       <h3>Invite your team</h3>
       <div data-slot="invite-form-box" data-bad={state().bad ? '' : undefined}>
         <For each={state().chips} keyed={(c: any) => c.id}>

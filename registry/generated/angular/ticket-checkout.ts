@@ -11,7 +11,7 @@ import { CreditCard } from './credit-card'
   imports: [EventTicket, CreditCard],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="ticket-checkout" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="ticket-checkout" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -72,6 +72,8 @@ export class TicketCheckout {
   readonly currency = input<string>()
   readonly seat = input<string>()
   readonly pay = output<{ name: string; total: number }>()
+  /** The class on <us-ticket-checkout>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createTicketCheckout({
     heading: undefined,

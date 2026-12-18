@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createFerrofluid } from '@uispace/pro/ferrofluid'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createFerrofluid({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="ferrofluid" bind:this={root}>
+<div data-slot="ferrofluid" bind:this={root} class={className}>
   <canvas data-slot="ferrofluid-canvas" aria-hidden="true"></canvas>
   <div data-slot="ferrofluid-content">{@render children?.()}</div>
 </div>

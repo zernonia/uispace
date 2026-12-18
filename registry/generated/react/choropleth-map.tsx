@@ -13,6 +13,9 @@ export interface ChoroplethMapProps {
   label?: string
   format?: Intl.NumberFormatOptions
   tint?: string
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function ChoroplethMap(props: ChoroplethMapProps) {
@@ -35,7 +38,7 @@ export function ChoroplethMap(props: ChoroplethMapProps) {
   }, [controller])
 
   return (
-    <figure data-slot="choropleth-map" ref={root} data-shown={state.shown ? '' : undefined} data-zoomed={state.zoomed ? '' : undefined}>
+    <figure data-slot="choropleth-map" ref={root} data-shown={state.shown ? '' : undefined} data-zoomed={state.zoomed ? '' : undefined} className={props.className}>
       <div data-slot="choropleth-map-plot" tabIndex={0} role="application" aria-roledescription="map" aria-label={state.summary} style={{ '--ratio': state.ratio } as CSSProperties}>
         <svg data-slot="choropleth-map-svg" aria-hidden="true" viewBox={state.box}>
           <g data-slot="choropleth-map-view" style={{ '--x': state.view.x, '--y': state.view.y, '--k': state.view.k } as CSSProperties}>

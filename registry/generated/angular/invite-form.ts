@@ -8,7 +8,7 @@ import { createInviteForm } from '@uispace/core/invite-form'
   selector: 'us-invite-form',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="invite-form">
+    <section data-slot="invite-form" [attr.class]="hostClass()">
       <h3>Invite your team</h3>
       <div data-slot="invite-form-box" [attr.data-bad]="state().bad ? '' : undefined">
         @for (c of state().chips; track c.id) {
@@ -44,6 +44,8 @@ export class InviteForm {
   readonly roles = input<('admin' | 'member' | 'viewer')[]>()
   readonly domain = input<string>()
   readonly invite = output<{ emails: string[]; role: 'admin' | 'member' | 'viewer' }>()
+  /** The class on <us-invite-form>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createInviteForm({
     roles: undefined,

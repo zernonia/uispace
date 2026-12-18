@@ -4,7 +4,7 @@
   import { onMount, untrack } from 'svelte'
   import { createHeroRotating } from '@uispace/core/blocks/hero-rotating'
 
-  let { title, words, subtitle, primary, secondary, interval, onaction }: {
+  let { title, words, subtitle, primary, secondary, interval, onaction, class: className }: {
     title: string
     words: string[]
     subtitle?: string
@@ -12,6 +12,7 @@
     secondary?: string
     interval?: number
     onaction?: (event: { action: 'primary' | 'secondary' }) => void
+    class?: string
   } = $props()
 
   const controller = createHeroRotating({
@@ -43,7 +44,7 @@
   })
 </script>
 
-<section data-slot="hero-rotating" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="hero-rotating" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="hero-rotating-layout">
     <h1>
       <span aria-hidden="true">

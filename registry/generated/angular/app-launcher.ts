@@ -11,7 +11,7 @@ import { Dock } from './dock'
   imports: [RadialMenu, Dock],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="app-launcher" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="app-launcher" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -48,6 +48,8 @@ export class AppLauncher {
   readonly apps = input.required<DockItem[]>()
   readonly actions = input.required<RadialItem[]>()
   readonly open = output<{ id: string }>()
+  /** The class on <us-app-launcher>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createAppLauncher({
     heading: undefined,

@@ -8,7 +8,7 @@ import { createNumberTicker } from '@uispace/core/number-ticker'
   selector: 'us-number-ticker',
   host: { style: 'display: contents' },
   template: `
-    <span data-slot="number-ticker" role="img" [attr.aria-label]="state().label">
+    <span data-slot="number-ticker" role="img" [attr.aria-label]="state().label" [attr.class]="hostClass()">
       @for (char of state().chars; track char.key) {
         <span data-slot="number-ticker-char" aria-hidden="true" [attr.data-digit]="char.digit" [style.--digit]="char.digit ?? 0">
           @if (char.digit !== null) {
@@ -28,6 +28,9 @@ import { createNumberTicker } from '@uispace/core/number-ticker'
 export class NumberTicker {
   readonly value = input.required<number>()
   readonly format = input<Intl.NumberFormatOptions>()
+
+  /** The class on <us-number-ticker>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createNumberTicker({
     value: undefined as unknown as number,

@@ -9,6 +9,8 @@ export interface DeskLampProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function DeskLamp(props: DeskLampProps) {
@@ -32,7 +34,7 @@ export function DeskLamp(props: DeskLampProps) {
   })
 
   return (
-    <div data-slot="desk-lamp" ref={root}>
+    <div data-slot="desk-lamp" ref={root} class={props.class}>
       <canvas data-slot="desk-lamp-canvas" aria-hidden="true"></canvas>
       <div data-slot="desk-lamp-content">{props.children}</div>
     </div>

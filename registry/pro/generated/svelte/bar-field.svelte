@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createBarField } from '@uispace/pro/bar-field'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createBarField({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="bar-field" bind:this={root}>
+<div data-slot="bar-field" bind:this={root} class={className}>
   <canvas data-slot="bar-field-canvas" aria-hidden="true"></canvas>
   <div data-slot="bar-field-content">{@render children?.()}</div>
 </div>

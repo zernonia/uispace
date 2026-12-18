@@ -10,6 +10,8 @@ export interface VoxelTextProps {
   text?: string
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function VoxelText(props: VoxelTextProps) {
@@ -35,7 +37,7 @@ export function VoxelText(props: VoxelTextProps) {
   })
 
   return (
-    <div data-slot="voxel-text" ref={root}>
+    <div data-slot="voxel-text" ref={root} class={props.class}>
       <canvas data-slot="voxel-text-canvas" aria-hidden="true"></canvas>
       <div data-slot="voxel-text-content">{props.children}</div>
     </div>

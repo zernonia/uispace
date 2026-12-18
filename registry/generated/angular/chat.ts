@@ -8,7 +8,7 @@ import { createChat, type ChatMessage } from '@uispace/core/chat'
   selector: 'us-chat',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="chat">
+    <div data-slot="chat" [attr.class]="hostClass()">
       <div data-slot="chat-list" role="log" aria-live="polite" aria-label="Messages" tabindex="0">
         @for (row of state().rows; track row.id) {
           <div data-slot="chat-message" [attr.data-from]="row.from" [attr.data-first]="row.first ? '' : undefined" [attr.data-last]="row.last ? '' : undefined">
@@ -35,6 +35,8 @@ export class Chat {
   readonly messages = input.required<ChatMessage[]>()
   readonly typing = input<boolean>()
   readonly send = output<{ text: string }>()
+  /** The class on <us-chat>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createChat({
     messages: [] as ChatMessage[],

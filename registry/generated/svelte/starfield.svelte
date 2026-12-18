@@ -4,9 +4,10 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createStarfield } from '@uispace/scenes/starfield'
 
-  let { color, children }: {
+  let { color, children, class: className }: {
     color?: string
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createStarfield({
@@ -27,7 +28,7 @@
   })
 </script>
 
-<div data-slot="starfield" bind:this={root}>
+<div data-slot="starfield" bind:this={root} class={className}>
   <canvas data-slot="starfield-canvas" aria-hidden="true"></canvas>
   <div data-slot="starfield-content">{@render children?.()}</div>
 </div>

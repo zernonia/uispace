@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createFeaturesScroll, type ScrollFeature } from '@uispace/core/blocks/features-scroll'
 
-  let { heading, subheading, items }: {
+  let { heading, subheading, items, class: className }: {
     heading: string
     subheading?: string
     items: ScrollFeature[]
+    class?: string
   } = $props()
 
   const controller = createFeaturesScroll({
@@ -32,7 +33,7 @@
   })
 </script>
 
-<section data-slot="features-scroll" data-block="" bind:this={root}>
+<section data-slot="features-scroll" data-block="" bind:this={root} class={className}>
   <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   <div data-slot="features-scroll-body">
     <ol data-slot="features-scroll-steps">

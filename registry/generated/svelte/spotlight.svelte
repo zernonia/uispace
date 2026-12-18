@@ -4,8 +4,9 @@
   import { onMount, untrack } from 'svelte'
   import { createSpotlight, type SpotlightItem } from '@uispace/core/spotlight'
 
-  let { items }: {
+  let { items, class: className }: {
     items: SpotlightItem[]
+    class?: string
   } = $props()
 
   const controller = createSpotlight({
@@ -26,7 +27,7 @@
   })
 </script>
 
-<div data-slot="spotlight" bind:this={root}>
+<div data-slot="spotlight" bind:this={root} class={className}>
   {#each view.items as item (item.id)}
     <article data-slot="spotlight-card">
       <h3 data-slot="spotlight-title">{item.title}</h3>

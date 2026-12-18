@@ -8,7 +8,7 @@ import { createHorizonSun } from '@uispace/pro/horizon-sun'
   selector: 'us-horizon-sun',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="horizon-sun">
+    <div data-slot="horizon-sun" [attr.class]="hostClass()">
       <canvas data-slot="horizon-sun-canvas" aria-hidden="true"></canvas>
       <div data-slot="horizon-sun-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createHorizonSun } from '@uispace/pro/horizon-sun'
 export class HorizonSun {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-horizon-sun>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createHorizonSun({
     colors: undefined,

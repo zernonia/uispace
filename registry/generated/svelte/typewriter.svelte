@@ -4,8 +4,9 @@
   import { onMount, untrack } from 'svelte'
   import { createTypewriter } from '@uispace/core/typewriter'
 
-  let { words }: {
+  let { words, class: className }: {
     words: string[]
+    class?: string
   } = $props()
 
   const controller = createTypewriter({
@@ -26,7 +27,7 @@
   })
 </script>
 
-<span data-slot="typewriter" bind:this={root} data-typing={view.typing ? '' : undefined}>
+<span data-slot="typewriter" bind:this={root} data-typing={view.typing ? '' : undefined} class={className}>
   <span data-slot="typewriter-text">{view.text}</span>
   <span data-slot="typewriter-caret" aria-hidden="true"></span>
 </span>

@@ -8,7 +8,7 @@ import { createPinList, type PinItem } from '@uispace/core/pin-list'
   selector: 'us-pin-list',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="pin-list">
+    <div data-slot="pin-list" [attr.class]="hostClass()">
       @if (state().pinned.length) {
         <p data-slot="pin-list-heading">Pinned</p>
       }
@@ -35,6 +35,8 @@ import { createPinList, type PinItem } from '@uispace/core/pin-list'
 export class PinList {
   readonly items = input.required<PinItem[]>()
   readonly pinChange = output<{ item: PinItem; pinned: boolean }>()
+  /** The class on <us-pin-list>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createPinList({
     items: [] as PinItem[],

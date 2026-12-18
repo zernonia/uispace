@@ -9,6 +9,8 @@ export interface ArcadeButtonProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function ArcadeButton(props: ArcadeButtonProps) {
@@ -32,7 +34,7 @@ export function ArcadeButton(props: ArcadeButtonProps) {
   })
 
   return (
-    <div data-slot="arcade-button" ref={root}>
+    <div data-slot="arcade-button" ref={root} class={props.class}>
       <canvas data-slot="arcade-button-canvas" aria-hidden="true"></canvas>
       <div data-slot="arcade-button-content">{props.children}</div>
     </div>

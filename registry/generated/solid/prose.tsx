@@ -7,6 +7,8 @@ import { createProse } from '@uispace/core/prose'
 export interface ProseProps {
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Prose(props: ProseProps) {
@@ -26,6 +28,6 @@ export function Prose(props: ProseProps) {
   })
 
   return (
-    <div data-slot="prose" ref={root}>{props.children}</div>
+    <div data-slot="prose" ref={root} class={props.class}>{props.children}</div>
   )
 }

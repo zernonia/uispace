@@ -8,7 +8,7 @@ import { createFeaturesSteps, type Step } from '@uispace/core/blocks/features-st
   selector: 'us-features-steps',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="features-steps" data-block [attr.data-visible]="state().visible ? '' : undefined" [style.--count]="state().count">
+    <section data-slot="features-steps" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()" [style.--count]="state().count">
       <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
       <ol data-slot="features-steps-list">
         @for (s of state().items; track s.id) {
@@ -26,6 +26,9 @@ export class FeaturesSteps {
   readonly title = input.required<string>()
   readonly subtitle = input<string>()
   readonly items = input.required<Step[]>()
+
+  /** The class on <us-features-steps>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createFeaturesSteps({
     title: undefined as unknown as string,

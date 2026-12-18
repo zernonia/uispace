@@ -9,6 +9,9 @@ export interface ColumnChartProps {
   data: ChartRow[]
   stacked?: boolean
   format?: Intl.NumberFormatOptions
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function ColumnChart(props: ColumnChartProps) {
@@ -27,7 +30,7 @@ export function ColumnChart(props: ColumnChartProps) {
   }, [controller])
 
   return (
-    <figure data-slot="column-chart" ref={root} data-stacked={state.stacked ? '' : undefined}>
+    <figure data-slot="column-chart" ref={root} data-stacked={state.stacked ? '' : undefined} className={props.className}>
       <div data-slot="column-chart-legend" role="group" aria-label="Series">
         {state.legend.map((l) => (
           <button key={l.id} type="button" data-slot="column-chart-legend-item" aria-pressed={l.on ? 'true' : 'false'} onClick={() => controller.toggle(l.id)} style={{ '--c': l.color } as CSSProperties}>

@@ -9,6 +9,8 @@ export interface VoxelWaveProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function VoxelWave(props: VoxelWaveProps) {
@@ -32,7 +34,7 @@ export function VoxelWave(props: VoxelWaveProps) {
   })
 
   return (
-    <div data-slot="voxel-wave" ref={root}>
+    <div data-slot="voxel-wave" ref={root} class={props.class}>
       <canvas data-slot="voxel-wave-canvas" aria-hidden="true"></canvas>
       <div data-slot="voxel-wave-content">{props.children}</div>
     </div>

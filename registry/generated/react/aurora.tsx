@@ -9,6 +9,8 @@ export interface AuroraProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Aurora(props: AuroraProps) {
@@ -24,7 +26,7 @@ export function Aurora(props: AuroraProps) {
   }, [controller])
 
   return (
-    <div data-slot="aurora" ref={root}>
+    <div data-slot="aurora" ref={root} className={props.className}>
       <canvas data-slot="aurora-canvas" aria-hidden="true"></canvas>
       <div data-slot="aurora-content">{props.children}</div>
     </div>

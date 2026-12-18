@@ -11,7 +11,7 @@ import { TextReveal } from './text-reveal'
   imports: [LimelightNav, TextReveal],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="features-limelight" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="features-limelight" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -42,6 +42,8 @@ export class FeaturesLimelight {
   readonly features = input.required<LimelightFeature[]>()
   readonly value = input<string>()
   readonly change = output<{ id: string }>()
+  /** The class on <us-features-limelight>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createFeaturesLimelight({
     heading: undefined,

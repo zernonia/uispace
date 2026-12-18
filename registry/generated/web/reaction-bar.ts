@@ -13,6 +13,12 @@ export class ReactionBarElement extends HTMLElement {
     onReact: (detail) => this.dispatchEvent(new CustomEvent('react', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #reactions: Reaction[] = [] as Reaction[]
   get reactions(): Reaction[] { return this.#reactions }
@@ -32,6 +38,8 @@ export class ReactionBarElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -110,6 +118,7 @@ export class ReactionBarElement extends HTMLElement {
     n0.append(n7)
     const update = () => {
       state = controller.getState()
+      attr(n0, 'class', this.className)
       n1list(state.pills)
       n12list(state.palette)
       if ('open' in n8) { const n8$open = state.open; queueMicrotask(() => { if ((n8 as any).open !== n8$open) (n8 as any).open = n8$open }) } else attr(n8, 'open', state.open)
@@ -117,6 +126,7 @@ export class ReactionBarElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'reaction-bar', controller: controller, agent: {'actions':{'toggle':'Add your reaction, or take it back: pass the emoji.','pick':'Add a new reaction: pass the emoji and its name.','picker':'Open the emoji picker, or close it.'}} })
     controller.mount(root)
   }
@@ -124,6 +134,7 @@ export class ReactionBarElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

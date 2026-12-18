@@ -7,6 +7,9 @@ export interface FeaturesBentoProps {
   title: string
   subtitle?: string
   items: BentoTile[]
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function FeaturesBento(props: FeaturesBentoProps) {
@@ -32,7 +35,7 @@ export function FeaturesBento(props: FeaturesBentoProps) {
   })
 
   return (
-    <section data-slot="features-bento" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="features-bento" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <header data-slot="block-head"><h2>{state().title}</h2><p>{state().subtitle}</p></header>
       <div data-slot="features-bento-grid">
         <For each={state().items} keyed={(t: any) => t.id}>

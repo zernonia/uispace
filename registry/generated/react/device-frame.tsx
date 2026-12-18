@@ -9,6 +9,8 @@ export interface DeviceFrameProps {
   url?: string
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function DeviceFrame(props: DeviceFrameProps) {
@@ -25,7 +27,7 @@ export function DeviceFrame(props: DeviceFrameProps) {
   }, [controller])
 
   return (
-    <div data-slot="device-frame" ref={root} data-device={state.device}>
+    <div data-slot="device-frame" ref={root} data-device={state.device} className={props.className}>
       {state.device === 'browser' ? (
         <div data-slot="device-frame-bar">
           <span data-slot="device-frame-dots" aria-hidden="true"></span>

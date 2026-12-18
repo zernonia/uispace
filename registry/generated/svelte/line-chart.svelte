@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createLineChart, type ChartDatum } from '@uispace/core/line-chart'
 
-  let { data, format }: {
+  let { data, format, class: className }: {
     data: ChartDatum[]
     format?: Intl.NumberFormatOptions
+    class?: string
   } = $props()
 
   const controller = createLineChart({
@@ -29,7 +30,7 @@
   })
 </script>
 
-<figure data-slot="line-chart" bind:this={root}>
+<figure data-slot="line-chart" bind:this={root} class={className}>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div data-slot="line-chart-plot" tabindex="0" role="application" aria-roledescription="chart" aria-label={view.summary}>
     {#each view.ticks as tick (tick.id)}

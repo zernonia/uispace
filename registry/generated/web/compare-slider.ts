@@ -12,6 +12,12 @@ export class CompareSliderElement extends HTMLElement {
     onChange: (detail) => this.dispatchEvent(new CustomEvent('change', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #position?: number
   get position(): number | undefined { return this.#position }
@@ -24,6 +30,8 @@ export class CompareSliderElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
@@ -74,10 +82,12 @@ export class CompareSliderElement extends HTMLElement {
       state = controller.getState()
       attr(n0, 'aria-valuenow', state.rounded)
       attr(n0, 'aria-valuetext', state.label)
+      attr(n0, 'class', this.className)
     }
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'compare-slider', controller: controller })
     controller.mount(root)
   }
@@ -85,6 +95,7 @@ export class CompareSliderElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

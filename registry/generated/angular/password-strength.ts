@@ -8,7 +8,7 @@ import { createPasswordStrength } from '@uispace/core/password-strength'
   selector: 'us-password-strength',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="password-strength" [attr.data-score]="state().score">
+    <div data-slot="password-strength" [attr.data-score]="state().score" [attr.class]="hostClass()">
       <label data-slot="password-strength-label">
         {{ state().label }}
         <span data-slot="password-strength-field">
@@ -34,6 +34,8 @@ export class PasswordStrength {
   readonly label = input<string>()
   readonly minLength = input<number>()
   readonly score = output<{ score: number; strong: boolean }>()
+  /** The class on <us-password-strength>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createPasswordStrength({
     label: undefined,

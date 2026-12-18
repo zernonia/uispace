@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createBirdFlock } from '@uispace/pro/bird-flock'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createBirdFlock({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="bird-flock" bind:this={root}>
+<div data-slot="bird-flock" bind:this={root} class={className}>
   <canvas data-slot="bird-flock-canvas" aria-hidden="true"></canvas>
   <div data-slot="bird-flock-content">{@render children?.()}</div>
 </div>

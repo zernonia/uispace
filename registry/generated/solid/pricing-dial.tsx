@@ -14,6 +14,9 @@ export interface PricingDialProps {
   discount?: number
   currency?: string
   onChange?: (event: { seats: number; yearly: boolean; total: number }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function PricingDial(props: PricingDialProps) {
@@ -46,7 +49,7 @@ export function PricingDial(props: PricingDialProps) {
   })
 
   return (
-    <section data-slot="pricing-dial" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="pricing-dial" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       </Show>

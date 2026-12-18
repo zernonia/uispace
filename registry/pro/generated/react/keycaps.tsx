@@ -9,6 +9,8 @@ export interface KeycapsProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Keycaps(props: KeycapsProps) {
@@ -24,7 +26,7 @@ export function Keycaps(props: KeycapsProps) {
   }, [controller])
 
   return (
-    <div data-slot="keycaps" ref={root}>
+    <div data-slot="keycaps" ref={root} className={props.className}>
       <canvas data-slot="keycaps-canvas" aria-hidden="true"></canvas>
       <div data-slot="keycaps-content">{props.children}</div>
     </div>

@@ -4,9 +4,10 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createOrb } from '@uispace/pro/orb'
 
-  let { color, children }: {
+  let { color, children, class: className }: {
     color?: string
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createOrb({
@@ -27,7 +28,7 @@
   })
 </script>
 
-<div data-slot="orb" bind:this={root}>
+<div data-slot="orb" bind:this={root} class={className}>
   <canvas data-slot="orb-canvas" aria-hidden="true"></canvas>
   <div data-slot="orb-content">{@render children?.()}</div>
 </div>

@@ -79,7 +79,12 @@ Restyle with CSS, not by editing the component:
 
 - **Tokens**: colours, radius and motion are CSS variables (`--ui-primary`, `--ui-radius`,
   `--us-spring-bouncy`, …). Set them on `:root` or on any element to restyle a part of the page.
-- **Parts**: every part has a `data-slot`, e.g. `[data-slot="pricing-slider-thumb"]`.
+- **A class**: every component takes `className` (React) or `class` (the rest) and puts it on its
+  root. No `cn()` or `tailwind-merge`: the component carries no classes of its own to merge with.
+- **Parts**: every part has a `data-slot`, e.g. `[data-slot="pricing-slider-thumb"]`; a part that is
+  a UI SDK primitive (popover, radio group, tabs, tree, menu) is named by `data-part`.
+- **Motion**: transitions and entry animations are theme CSS: change the spring tokens, or set
+  `transition` / `animation` (`none` to turn one off) on a part. Gesture springs are set in core.
 - **Light and dark**: the theme follows `color-scheme`. Force a scheme on part of a page with
   `data-us-scheme="light"` or `"dark"`.
 - The theme sits in a cascade layer, so the project's own CSS always wins without `!important`.

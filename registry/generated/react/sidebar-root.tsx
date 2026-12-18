@@ -12,6 +12,8 @@ export interface SidebarRootProps {
   onValueChange?: (event: { value: string }) => void
   onCollapsedChange?: (event: { collapsed: boolean }) => void
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function SidebarRoot(props: SidebarRootProps) {
@@ -34,7 +36,7 @@ export function SidebarRoot(props: SidebarRootProps) {
 
   return (
     <SidebarContext.Provider value={{ controller, state }}>
-      <aside data-slot="sidebar" ref={root} data-collapsed={state.collapsed ? '' : undefined}>{props.children}</aside>
+      <aside data-slot="sidebar" ref={root} data-collapsed={state.collapsed ? '' : undefined} className={props.className}>{props.children}</aside>
     </SidebarContext.Provider>
   )
 }

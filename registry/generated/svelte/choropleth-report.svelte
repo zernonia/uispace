@@ -7,7 +7,7 @@
   import ChoroplethMap from './choropleth-map.svelte'
   import BarList from './bar-list.svelte'
 
-  let { heading, subheading, geo, metrics, metric, top, onmetricchange }: {
+  let { heading, subheading, geo, metrics, metric, top, onmetricchange, class: className }: {
     heading?: string
     subheading?: string
     geo: GeoInput
@@ -15,6 +15,7 @@
     metric?: string
     top?: number
     onmetricchange?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createChoroplethReport({
@@ -46,7 +47,7 @@
   })
 </script>
 
-<section data-slot="choropleth-report" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="choropleth-report" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

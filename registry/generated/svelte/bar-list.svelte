@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createBarList, type BarListItem } from '@uispace/core/bar-list'
 
-  let { data, limit, valueLabel, format }: {
+  let { data, limit, valueLabel, format, class: className }: {
     data: BarListItem[]
     limit?: number
     valueLabel?: string
     format?: Intl.NumberFormatOptions
+    class?: string
   } = $props()
 
   const controller = createBarList({
@@ -35,7 +36,7 @@
   })
 </script>
 
-<figure data-slot="bar-list" bind:this={root}>
+<figure data-slot="bar-list" bind:this={root} class={className}>
   <ol data-slot="bar-list-rows" aria-label={'Ranked by ' + view.valueLabel}>
     {#each view.rows as r (r.id)}
       <li data-slot="bar-list-row" style:--w={r.width} style:--i={r.index}>

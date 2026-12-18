@@ -15,6 +15,9 @@ export interface ClusterMapProps {
   onSelect?: (event: { id: string }) => void
   onViewportChange?: (event: { center: LngLat; zoom: number; bearing: number }) => void
   onMapLoad?: (event: { map: MapInstance }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function ClusterMap(props: ClusterMapProps) {
@@ -40,7 +43,7 @@ export function ClusterMap(props: ClusterMapProps) {
   }, [controller])
 
   return (
-    <div data-slot="cluster-map" role="group" ref={root} aria-label={state.summary} data-ready={state.ready ? '' : undefined}>
+    <div data-slot="cluster-map" role="group" ref={root} aria-label={state.summary} data-ready={state.ready ? '' : undefined} className={props.className}>
       <div data-slot="cluster-map-canvas"></div>
       <div data-slot="cluster-map-legend">
         <p><b>{state.count}</b><small>{state.label}</small></p>

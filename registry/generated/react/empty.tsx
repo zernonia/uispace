@@ -10,6 +10,8 @@ export interface EmptyProps {
   title?: ReactNode
   children?: ReactNode
   actions?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Empty(props: EmptyProps) {
@@ -23,7 +25,7 @@ export function Empty(props: EmptyProps) {
   }, [controller])
 
   return (
-    <div data-slot="empty" ref={root}>
+    <div data-slot="empty" ref={root} className={props.className}>
       <div data-slot="empty-media" aria-hidden="true">{props.icon}</div>
       <div data-slot="empty-title">{props.title}</div>
       <div data-slot="empty-description">{props.children}</div>

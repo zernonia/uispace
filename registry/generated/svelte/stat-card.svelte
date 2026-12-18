@@ -4,7 +4,7 @@
   import { onMount, untrack } from 'svelte'
   import { createStatCard } from '@uispace/core/stat-card'
 
-  let { label, value, previous, format, currency, points, better, period }: {
+  let { label, value, previous, format, currency, points, better, period, class: className }: {
     label: string
     value: number
     previous?: number
@@ -13,6 +13,7 @@
     points?: number[]
     better?: 'up' | 'down'
     period?: string
+    class?: string
   } = $props()
 
   const controller = createStatCard({
@@ -47,7 +48,7 @@
   })
 </script>
 
-<article data-slot="stat-card" bind:this={root} data-visible={view.visible ? '' : undefined} data-tone={view.tone}>
+<article data-slot="stat-card" bind:this={root} data-visible={view.visible ? '' : undefined} data-tone={view.tone} class={className}>
   <p data-slot="stat-card-label">{view.label}</p>
   <p data-slot="stat-card-value">{view.display}</p>
   <p data-slot="stat-card-delta" data-dir={view.dir}>

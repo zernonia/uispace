@@ -6,6 +6,9 @@ import { createHoverPreview, type PreviewItem } from '@uispace/core/hover-previe
 
 export interface HoverPreviewProps {
   items: PreviewItem[]
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function HoverPreview(props: HoverPreviewProps) {
@@ -21,7 +24,7 @@ export function HoverPreview(props: HoverPreviewProps) {
   }, [controller])
 
   return (
-    <div data-slot="hover-preview" ref={root}>
+    <div data-slot="hover-preview" ref={root} className={props.className}>
       <ul data-slot="hover-preview-list">
         {state.items.map((item) => (
           <li key={item.id} data-slot="hover-preview-item" data-id={item.id} data-active={state.active?.id === item.id ? '' : undefined}>

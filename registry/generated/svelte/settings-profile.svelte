@@ -6,10 +6,11 @@
 
   import { Radio, RadioGroup } from '@ui-sdk/svelte/radio'
 
-  let { profile, hues, onsave }: {
+  let { profile, hues, onsave, class: className }: {
     profile: Profile
     hues?: number[]
     onsave?: (event: Profile) => void
+    class?: string
   } = $props()
 
   const controller = createSettingsProfile({
@@ -33,7 +34,7 @@
   })
 </script>
 
-<section data-slot="settings-profile" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="settings-profile" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <form data-slot="settings-profile-card" data-dirty={view.dirty ? '' : undefined}>
     <header>
       <h2>Profile</h2>

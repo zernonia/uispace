@@ -12,7 +12,7 @@ import { DataList } from './data-list'
   imports: [RouteMap, Steps, DataList],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="delivery-tracker" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="delivery-tracker" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -57,6 +57,8 @@ export class DeliveryTracker {
   readonly stops = input<MapMarker[]>()
   readonly order = input.required<DeliveryOrder>()
   readonly delivered = output<{ id: string }>()
+  /** The class on <us-delivery-tracker>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createDeliveryTracker({
     heading: undefined,

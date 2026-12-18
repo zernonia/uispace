@@ -8,7 +8,7 @@ import { createHeroTerminal } from '@uispace/core/blocks/hero-terminal'
   selector: 'us-hero-terminal',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="hero-terminal" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="hero-terminal" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="hero-terminal-layout">
         <div data-slot="hero-terminal-copy">
           @if (state().badge) {
@@ -52,6 +52,8 @@ export class HeroTerminal {
   readonly primary = input<string>()
   readonly copy = output<{ command: string }>()
   readonly start = output<{ command: string }>()
+  /** The class on <us-hero-terminal>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createHeroTerminal({
     badge: undefined,

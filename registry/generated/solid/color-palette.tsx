@@ -7,6 +7,9 @@ export interface ColorPaletteProps {
   colors: Swatch[]
   heading?: string
   onCopy?: (event: { value: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function ColorPalette(props: ColorPaletteProps) {
@@ -31,7 +34,7 @@ export function ColorPalette(props: ColorPaletteProps) {
   })
 
   return (
-    <div data-slot="color-palette" ref={root}>
+    <div data-slot="color-palette" ref={root} class={props.class}>
       <Show when={state().heading}>
         <p data-slot="color-palette-title">{state().heading}</p>
       </Show>

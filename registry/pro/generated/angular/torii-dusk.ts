@@ -8,7 +8,7 @@ import { createToriiDusk } from '@uispace/pro/torii-dusk'
   selector: 'us-torii-dusk',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="torii-dusk">
+    <div data-slot="torii-dusk" [attr.class]="hostClass()">
       <canvas data-slot="torii-dusk-canvas" aria-hidden="true"></canvas>
       <div data-slot="torii-dusk-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createToriiDusk } from '@uispace/pro/torii-dusk'
 export class ToriiDusk {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-torii-dusk>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createToriiDusk({
     colors: undefined,

@@ -9,6 +9,8 @@ export interface GlassBlobProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function GlassBlob(props: GlassBlobProps) {
@@ -24,7 +26,7 @@ export function GlassBlob(props: GlassBlobProps) {
   }, [controller])
 
   return (
-    <div data-slot="glass-blob" ref={root}>
+    <div data-slot="glass-blob" ref={root} className={props.className}>
       <canvas data-slot="glass-blob-canvas" aria-hidden="true"></canvas>
       <div data-slot="glass-blob-content">{props.children}</div>
     </div>

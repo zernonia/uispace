@@ -5,6 +5,9 @@ import { createFlipClock } from '@uispace/core/flip-clock'
 
 export interface FlipClockProps {
   to?: number
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function FlipClock(props: FlipClockProps) {
@@ -26,7 +29,7 @@ export function FlipClock(props: FlipClockProps) {
   })
 
   return (
-    <div data-slot="flip-clock" role="timer" ref={root} aria-label={state().label}>
+    <div data-slot="flip-clock" role="timer" ref={root} aria-label={state().label} class={props.class}>
       <For each={state().groups} keyed={(group: any) => group.key}>
         {(group$: () => any) => (
           <span data-slot="flip-clock-group" aria-hidden="true">

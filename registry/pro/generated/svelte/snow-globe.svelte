@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createSnowGlobe } from '@uispace/pro/snow-globe'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createSnowGlobe({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="snow-globe" bind:this={root}>
+<div data-slot="snow-globe" bind:this={root} class={className}>
   <canvas data-slot="snow-globe-canvas" aria-hidden="true"></canvas>
   <div data-slot="snow-globe-content">{@render children?.()}</div>
 </div>

@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createVoronoi } from '@uispace/pro/voronoi'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createVoronoi({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="voronoi" bind:this={root}>
+<div data-slot="voronoi" bind:this={root} class={className}>
   <canvas data-slot="voronoi-canvas" aria-hidden="true"></canvas>
   <div data-slot="voronoi-content">{@render children?.()}</div>
 </div>

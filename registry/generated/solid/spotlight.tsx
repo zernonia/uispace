@@ -5,6 +5,9 @@ import { createSpotlight, type SpotlightItem } from '@uispace/core/spotlight'
 
 export interface SpotlightProps {
   items: SpotlightItem[]
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Spotlight(props: SpotlightProps) {
@@ -26,7 +29,7 @@ export function Spotlight(props: SpotlightProps) {
   })
 
   return (
-    <div data-slot="spotlight" ref={root}>
+    <div data-slot="spotlight" ref={root} class={props.class}>
       <For each={state().items} keyed={(item: any) => item.id}>
         {(item$: () => any) => (
           <article data-slot="spotlight-card">

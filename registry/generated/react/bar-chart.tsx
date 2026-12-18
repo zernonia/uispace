@@ -7,6 +7,9 @@ import { createBarChart, type ChartDatum } from '@uispace/core/bar-chart'
 export interface BarChartProps {
   data: ChartDatum[]
   format?: Intl.NumberFormatOptions
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function BarChart(props: BarChartProps) {
@@ -23,7 +26,7 @@ export function BarChart(props: BarChartProps) {
   }, [controller])
 
   return (
-    <figure data-slot="bar-chart" ref={root}>
+    <figure data-slot="bar-chart" ref={root} className={props.className}>
       <div data-slot="bar-chart-grid" aria-hidden="true">
         {state.ticks.map((tick) => (
           <span key={tick.id} data-slot="bar-chart-tick">{tick.label}</span>

@@ -4,7 +4,7 @@
   import { onMount, untrack } from 'svelte'
   import { createHeroTerminal } from '@uispace/core/blocks/hero-terminal'
 
-  let { badge, title, subtitle, command, primary, oncopy, onstart }: {
+  let { badge, title, subtitle, command, primary, oncopy, onstart, class: className }: {
     badge?: string
     title: string
     subtitle?: string
@@ -12,6 +12,7 @@
     primary?: string
     oncopy?: (event: { command: string }) => void
     onstart?: (event: { command: string }) => void
+    class?: string
   } = $props()
 
   const controller = createHeroTerminal({
@@ -42,7 +43,7 @@
   })
 </script>
 
-<section data-slot="hero-terminal" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="hero-terminal" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="hero-terminal-layout">
     <div data-slot="hero-terminal-copy">
       {#if view.badge}

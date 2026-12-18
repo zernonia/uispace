@@ -9,6 +9,8 @@ export interface AnnouncementProps {
 
   tag?: JSX.Element
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Announcement(props: AnnouncementProps) {
@@ -30,7 +32,7 @@ export function Announcement(props: AnnouncementProps) {
   })
 
   return (
-    <a data-slot="announcement" ref={root} href={state().href ?? '#'}>
+    <a data-slot="announcement" ref={root} href={state().href ?? '#'} class={props.class}>
       <span data-slot="announcement-tag">{props.tag}</span>
       <span data-slot="announcement-title">{props.children}</span>
       <span data-slot="announcement-arrow" aria-hidden="true">→</span>

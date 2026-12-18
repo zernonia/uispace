@@ -8,7 +8,7 @@ import { createDotField } from '@uispace/scenes/dot-field'
   selector: 'us-dot-field',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="dot-field">
+    <div data-slot="dot-field" [attr.class]="hostClass()">
       <canvas data-slot="dot-field-canvas" aria-hidden="true"></canvas>
       <div data-slot="dot-field-content">
         <ng-content>
@@ -20,6 +20,9 @@ import { createDotField } from '@uispace/scenes/dot-field'
 })
 export class DotField {
   readonly color = input<string>()
+
+  /** The class on <us-dot-field>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createDotField({
     color: undefined,

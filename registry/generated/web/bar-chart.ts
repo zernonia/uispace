@@ -11,6 +11,12 @@ export class BarChartElement extends HTMLElement {
     format: undefined,
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #data: ChartDatum[] = [] as ChartDatum[]
   get data(): ChartDatum[] { return this.#data }
@@ -30,6 +36,8 @@ export class BarChartElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -93,12 +101,14 @@ export class BarChartElement extends HTMLElement {
     n0.append(n5)
     const update = () => {
       state = controller.getState()
+      attr(n0, 'class', this.className)
       n2list(state.ticks)
       n6list(state.bars)
     }
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'bar-chart', controller: controller })
     controller.mount(root)
   }
@@ -106,6 +116,7 @@ export class BarChartElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

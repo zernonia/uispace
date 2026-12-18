@@ -8,7 +8,7 @@ import { createStatus, type StatusKind } from '@uispace/core/status'
   selector: 'us-status',
   host: { style: 'display: contents' },
   template: `
-    <span data-slot="status" [attr.data-status]="state().status">
+    <span data-slot="status" [attr.data-status]="state().status" [attr.class]="hostClass()">
       <span data-slot="status-dot" aria-hidden="true"></span>
       <span data-slot="status-label">{{ state().text }}</span>
     </span>
@@ -17,6 +17,9 @@ import { createStatus, type StatusKind } from '@uispace/core/status'
 export class Status {
   readonly status = input<StatusKind>()
   readonly label = input<string>()
+
+  /** The class on <us-status>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createStatus({
     status: undefined,

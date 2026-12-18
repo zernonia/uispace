@@ -9,6 +9,8 @@ export interface FlamesProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Flames(props: FlamesProps) {
@@ -32,7 +34,7 @@ export function Flames(props: FlamesProps) {
   })
 
   return (
-    <div data-slot="flames" ref={root}>
+    <div data-slot="flames" ref={root} class={props.class}>
       <canvas data-slot="flames-canvas" aria-hidden="true"></canvas>
       <div data-slot="flames-content">{props.children}</div>
     </div>

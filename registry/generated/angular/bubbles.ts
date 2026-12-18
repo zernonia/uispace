@@ -8,7 +8,7 @@ import { createBubbles } from '@uispace/scenes/bubbles'
   selector: 'us-bubbles',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="bubbles">
+    <div data-slot="bubbles" [attr.class]="hostClass()">
       <canvas data-slot="bubbles-canvas" aria-hidden="true"></canvas>
       <div data-slot="bubbles-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createBubbles } from '@uispace/scenes/bubbles'
 export class Bubbles {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-bubbles>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createBubbles({
     colors: undefined,

@@ -9,6 +9,8 @@ export interface DnaHelixProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function DnaHelix(props: DnaHelixProps) {
@@ -24,7 +26,7 @@ export function DnaHelix(props: DnaHelixProps) {
   }, [controller])
 
   return (
-    <div data-slot="dna-helix" ref={root}>
+    <div data-slot="dna-helix" ref={root} className={props.className}>
       <canvas data-slot="dna-helix-canvas" aria-hidden="true"></canvas>
       <div data-slot="dna-helix-content">{props.children}</div>
     </div>

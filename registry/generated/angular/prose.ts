@@ -1,14 +1,14 @@
 // Generated from registry/prose/prose.spec.mjs: edit the spec, then run `pnpm generate`.
 // Readable typography for rich text you don't control: headings, lists, quotes, code and tables.
 // Content: children of <us-prose>
-import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, inject, input, signal } from '@angular/core'
 import { createProse } from '@uispace/core/prose'
 
 @Component({
   selector: 'us-prose',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="prose">
+    <div data-slot="prose" [attr.class]="hostClass()">
       <ng-content>
 
       </ng-content>
@@ -16,6 +16,9 @@ import { createProse } from '@uispace/core/prose'
   `,
 })
 export class Prose {
+
+  /** The class on <us-prose>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createProse({
   })

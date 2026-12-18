@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createQrCode, type QrLevel } from '@uispace/core/qr-code'
 
-  let { value, level, label }: {
+  let { value, level, label, class: className }: {
     value: string
     level?: QrLevel
     label?: string
+    class?: string
   } = $props()
 
   const controller = createQrCode({
@@ -32,6 +33,6 @@
   })
 </script>
 
-<div data-slot="qr-code" role="img" bind:this={root} aria-label={view.label}>
+<div data-slot="qr-code" role="img" bind:this={root} aria-label={view.label} class={className}>
   <canvas data-slot="qr-code-canvas" aria-hidden="true"></canvas>
 </div>

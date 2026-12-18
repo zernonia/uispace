@@ -7,11 +7,12 @@
   import NativeSelect from './native-select.svelte'
   import DataTable from './data-table.svelte'
 
-  let { heading, subheading, orders, currency }: {
+  let { heading, subheading, orders, currency, class: className }: {
     heading?: string
     subheading?: string
     orders: OrderRow[]
     currency?: string
+    class?: string
   } = $props()
 
   const controller = createOrdersTable({
@@ -38,7 +39,7 @@
   })
 </script>
 
-<section data-slot="orders-table" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="orders-table" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

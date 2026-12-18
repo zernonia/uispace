@@ -5,10 +5,11 @@
   import { createContextMenu, type MenuEntry } from '@uispace/core/context-menu'
   import { setContextMenuContext } from './context-menu-context'
 
-  let { items, onselect, children }: {
+  let { items, onselect, children, class: className }: {
     items?: MenuEntry[]
     onselect?: (event: { item: MenuEntry }) => void
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createContextMenu({
@@ -31,4 +32,4 @@
   })
 </script>
 
-<div data-slot="context-menu" bind:this={root}>{@render children?.()}</div>
+<div data-slot="context-menu" bind:this={root} class={className}>{@render children?.()}</div>

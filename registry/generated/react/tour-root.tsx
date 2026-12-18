@@ -9,6 +9,8 @@ export interface TourRootProps {
   steps: TourStep[]
   onFinish?: (event: { completed: boolean }) => void
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function TourRoot(props: TourRootProps) {
@@ -29,7 +31,7 @@ export function TourRoot(props: TourRootProps) {
 
   return (
     <TourContext.Provider value={{ controller, state }}>
-      <div data-slot="tour" ref={root} data-open={state.open ? '' : undefined}><div data-slot="tour-stage">{props.children}</div></div>
+      <div data-slot="tour" ref={root} data-open={state.open ? '' : undefined} className={props.className}><div data-slot="tour-stage">{props.children}</div></div>
     </TourContext.Provider>
   )
 }

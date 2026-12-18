@@ -8,7 +8,7 @@ import { createContextMenu, type MenuEntry } from '@uispace/core/context-menu'
   selector: 'us-context-menu-root',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="context-menu">
+    <div data-slot="context-menu" [attr.class]="hostClass()">
       <ng-content>
 
       </ng-content>
@@ -18,6 +18,8 @@ import { createContextMenu, type MenuEntry } from '@uispace/core/context-menu'
 export class ContextMenuRoot {
   readonly items = input<MenuEntry[]>()
   readonly select = output<{ item: MenuEntry }>()
+  /** The class on <us-context-menu-root>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   /** Shared with the parts inside. */
   readonly controller = createContextMenu({

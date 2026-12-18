@@ -22,6 +22,12 @@ export class DevIncidentElement extends HTMLElement {
     onResolve: (detail) => this.dispatchEvent(new CustomEvent('resolve', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #heading?: string
   get heading(): string | undefined { return this.#heading }
@@ -86,6 +92,8 @@ export class DevIncidentElement extends HTMLElement {
     defineSteps()
     defineLogViewer()
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -146,6 +154,7 @@ export class DevIncidentElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
+      attr(n0, 'class', this.className)
       n1show(Boolean(state.heading))
       n10.data = text(state.title)
       if (n11.status !== (state.status)) n11.status = state.status
@@ -161,6 +170,7 @@ export class DevIncidentElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'dev-incident', controller: controller, agent: {'actions':{'next':'Post the next update, moving the incident on a stage.'}} })
     controller.mount(root)
   }
@@ -168,6 +178,7 @@ export class DevIncidentElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

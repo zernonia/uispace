@@ -13,6 +13,12 @@ export class ToggleGroupElement extends HTMLElement {
     onValueChange: (detail) => this.dispatchEvent(new CustomEvent('valuechange', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #items: ToggleOption[] = [] as ToggleOption[]
   get items(): ToggleOption[] { return this.#items }
@@ -39,6 +45,8 @@ export class ToggleGroupElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -74,11 +82,13 @@ export class ToggleGroupElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-multiple', state.multiple ? '' : undefined)
+      attr(n0, 'class', this.className)
       n2list(state.items)
     }
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'toggle-group', controller: controller, agent: {'actions':{'toggle':'Switch an option on or off: pass its value.'}} })
     controller.mount(root)
   }
@@ -86,6 +96,7 @@ export class ToggleGroupElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

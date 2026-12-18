@@ -8,7 +8,7 @@ import { createLimelightNav, type LimelightItem } from '@uispace/core/limelight-
   selector: 'us-limelight-nav',
   host: { style: 'display: contents' },
   template: `
-    <nav data-slot="limelight-nav">
+    <nav data-slot="limelight-nav" [attr.class]="hostClass()">
       <span data-slot="limelight-nav-light" aria-hidden="true"></span>
       @for (tab of state().tabs; track tab.id) {
         <button type="button" data-slot="limelight-nav-tab" [attr.data-id]="tab.id" [attr.aria-label]="tab.label" [attr.aria-current]="tab.active ? 'page' : undefined" (click)="controller.select(tab.id)">
@@ -22,6 +22,8 @@ export class LimelightNav {
   readonly items = input.required<LimelightItem[]>()
   readonly value = input<string>()
   readonly valueChange = output<{ value: string }>()
+  /** The class on <us-limelight-nav>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createLimelightNav({
     items: [] as LimelightItem[],

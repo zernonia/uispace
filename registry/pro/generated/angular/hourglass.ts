@@ -8,7 +8,7 @@ import { createHourglass } from '@uispace/pro/hourglass'
   selector: 'us-hourglass',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="hourglass">
+    <div data-slot="hourglass" [attr.class]="hostClass()">
       <canvas data-slot="hourglass-canvas" aria-hidden="true"></canvas>
       <div data-slot="hourglass-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createHourglass } from '@uispace/pro/hourglass'
 export class Hourglass {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-hourglass>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createHourglass({
     colors: undefined,

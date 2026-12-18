@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createThemeToggle } from '@uispace/core/theme-toggle'
 
-  let { dark, onchange }: {
+  let { dark, onchange, class: className }: {
     dark?: boolean
     onchange?: (event: { dark: boolean }) => void
+    class?: string
   } = $props()
 
   const controller = createThemeToggle({
@@ -28,6 +29,6 @@
   })
 </script>
 
-<button type="button" data-slot="theme-toggle" bind:this={root} aria-label={view.label} aria-pressed={view.dark ? 'true' : 'false'} onclick={() => controller.toggle()}>
+<button type="button" data-slot="theme-toggle" bind:this={root} aria-label={view.label} aria-pressed={view.dark ? 'true' : 'false'} class={className} onclick={() => controller.toggle()}>
   <span data-slot="theme-toggle-icon" aria-hidden="true"></span>
 </button>

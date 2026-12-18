@@ -8,7 +8,7 @@ import { createAurora } from '@uispace/scenes/aurora'
   selector: 'us-aurora',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="aurora">
+    <div data-slot="aurora" [attr.class]="hostClass()">
       <canvas data-slot="aurora-canvas" aria-hidden="true"></canvas>
       <div data-slot="aurora-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createAurora } from '@uispace/scenes/aurora'
 export class Aurora {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-aurora>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createAurora({
     colors: undefined,

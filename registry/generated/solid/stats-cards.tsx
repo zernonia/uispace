@@ -6,6 +6,9 @@ import { createStatsCards, type StatCard } from '@uispace/core/blocks/stats-card
 export interface StatsCardsProps {
   heading?: string
   items: StatCard[]
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function StatsCards(props: StatsCardsProps) {
@@ -29,7 +32,7 @@ export function StatsCards(props: StatsCardsProps) {
   })
 
   return (
-    <section data-slot="stats-cards" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="stats-cards" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2></header>
       </Show>

@@ -9,6 +9,9 @@ export interface SettingsProfileProps {
   profile: Profile
   hues?: number[]
   onSave?: (event: Profile) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function SettingsProfile(props: SettingsProfileProps) {
@@ -33,7 +36,7 @@ export function SettingsProfile(props: SettingsProfileProps) {
   })
 
   return (
-    <section data-slot="settings-profile" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="settings-profile" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <form data-slot="settings-profile-card" data-dirty={state().dirty ? '' : undefined}>
         <header>
           <h2>Profile</h2>

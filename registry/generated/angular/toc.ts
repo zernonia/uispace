@@ -8,7 +8,7 @@ import { createToc, type TocEntry } from '@uispace/core/toc'
   selector: 'us-toc',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="toc">
+    <div data-slot="toc" [attr.class]="hostClass()">
       <div data-slot="toc-content" tabindex="0">
         <ng-content>
 
@@ -29,6 +29,8 @@ import { createToc, type TocEntry } from '@uispace/core/toc'
 export class Toc {
   readonly items = input.required<TocEntry[]>()
   readonly navigate = output<{ id: string }>()
+  /** The class on <us-toc>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createToc({
     items: [] as TocEntry[],

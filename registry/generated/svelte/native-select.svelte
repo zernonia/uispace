@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createNativeSelect, type SelectOption } from '@uispace/core/native-select'
 
-  let { options, value, placeholder, onvaluechange }: {
+  let { options, value, placeholder, onvaluechange, class: className }: {
     options: SelectOption[]
     value?: string
     placeholder?: string
     onvaluechange?: (event: { value: string }) => void
+    class?: string
   } = $props()
 
   const controller = createNativeSelect({
@@ -34,7 +35,7 @@
   })
 </script>
 
-<div data-slot="native-select" bind:this={root}>
+<div data-slot="native-select" bind:this={root} class={className}>
   <select data-slot="native-select-field" aria-label={view.placeholder ?? 'Choose'}>
     {#if view.placeholder}
       <option value="" disabled>{view.placeholder}</option>

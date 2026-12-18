@@ -8,7 +8,7 @@ import { createTestimonialsGrid, type Review } from '@uispace/core/blocks/testim
   selector: 'us-testimonials-grid',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="testimonials-grid" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="testimonials-grid" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
       <div data-slot="testimonials-grid-wall">
         @for (c of state().cards; track c.id) {
@@ -43,6 +43,9 @@ export class TestimonialsGrid {
   readonly subtitle = input<string>()
   readonly items = input.required<Review[]>()
   readonly limit = input<number>()
+
+  /** The class on <us-testimonials-grid>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createTestimonialsGrid({
     title: undefined as unknown as string,

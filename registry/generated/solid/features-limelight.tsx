@@ -11,6 +11,9 @@ export interface FeaturesLimelightProps {
   features: LimelightFeature[]
   value?: string
   onChange?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function FeaturesLimelight(props: FeaturesLimelightProps) {
@@ -39,7 +42,7 @@ export function FeaturesLimelight(props: FeaturesLimelightProps) {
   })
 
   return (
-    <section data-slot="features-limelight" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="features-limelight" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       </Show>

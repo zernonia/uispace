@@ -18,6 +18,12 @@ export class WeatherBoardElement extends HTMLElement {
     onCityChange: (detail) => this.dispatchEvent(new CustomEvent('citychange', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #heading?: string
   get heading(): string | undefined { return this.#heading }
@@ -60,6 +66,8 @@ export class WeatherBoardElement extends HTMLElement {
     defineWeatherCard()
     defineLineChart()
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -114,6 +122,7 @@ export class WeatherBoardElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
+      attr(n0, 'class', this.className)
       n1show(Boolean(state.heading))
       if (n7.items !== (state.tabs)) n7.items = state.tabs
       if (n7.value !== (state.cityId)) n7.value = state.cityId
@@ -130,6 +139,7 @@ export class WeatherBoardElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'weather-board', controller: controller, agent: {'actions':{'city':'Show a city’s weather: pass its id.'}} })
     controller.mount(root)
   }
@@ -137,6 +147,7 @@ export class WeatherBoardElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

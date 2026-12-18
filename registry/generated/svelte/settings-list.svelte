@@ -6,9 +6,10 @@
 
   import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/svelte/segmented-control'
 
-  let { groups, onchange }: {
+  let { groups, onchange, class: className }: {
     groups: SettingsGroup[]
     onchange?: (event: { id: string; value: boolean | string }) => void
+    class?: string
   } = $props()
 
   const controller = createSettingsList({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="settings-list" bind:this={root}>
+<div data-slot="settings-list" bind:this={root} class={className}>
   {#each view.groups as g (g.id)}
     <section data-slot="settings-list-group">
       <h4>{g.label}</h4>

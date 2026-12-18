@@ -16,6 +16,8 @@ export interface PromptInputRootProps {
   onValueChange?: (event: { value: string }) => void
   onModelChange?: (event: { model: string }) => void
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function PromptInputRoot(props: PromptInputRootProps) {
@@ -50,7 +52,7 @@ export function PromptInputRoot(props: PromptInputRootProps) {
 
   return (
     <PromptInputContext value={{ controller, state }}>
-      <form data-slot="prompt-input" ref={root} data-loading={state().loading ? '' : undefined}>
+      <form data-slot="prompt-input" ref={root} data-loading={state().loading ? '' : undefined} class={props.class}>
         {props.children}
         <input type="file" multiple="" data-slot="prompt-input-file" tabindex="-1" />
       </form>

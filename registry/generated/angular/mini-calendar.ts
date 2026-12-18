@@ -8,7 +8,7 @@ import { createMiniCalendar } from '@uispace/core/mini-calendar'
   selector: 'us-mini-calendar',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="mini-calendar">
+    <div data-slot="mini-calendar" [attr.class]="hostClass()">
       <div data-slot="mini-calendar-head">
         <span data-slot="mini-calendar-month" aria-live="polite">{{ state().month }}</span>
         <div data-slot="mini-calendar-nav">
@@ -33,6 +33,8 @@ export class MiniCalendar {
   readonly value = input<string>()
   readonly locale = input<string>()
   readonly valueChange = output<{ value: string }>()
+  /** The class on <us-mini-calendar>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createMiniCalendar({
     value: undefined,

@@ -8,6 +8,9 @@ export interface QrCodeProps {
   value: string
   level?: QrLevel
   label?: string
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function QrCode(props: QrCodeProps) {
@@ -25,7 +28,7 @@ export function QrCode(props: QrCodeProps) {
   }, [controller])
 
   return (
-    <div data-slot="qr-code" role="img" ref={root} aria-label={state.label}>
+    <div data-slot="qr-code" role="img" ref={root} aria-label={state.label} className={props.className}>
       <canvas data-slot="qr-code-canvas" aria-hidden="true"></canvas>
     </div>
   )

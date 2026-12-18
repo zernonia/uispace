@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createCommitList, type Commit } from '@uispace/core/commit-list'
 
-  let { commits, branch, oncopy }: {
+  let { commits, branch, oncopy, class: className }: {
     commits: Commit[]
     branch?: string
     oncopy?: (event: { sha: string }) => void
+    class?: string
   } = $props()
 
   const controller = createCommitList({
@@ -31,7 +32,7 @@
   })
 </script>
 
-<section data-slot="commit-list" bind:this={root}>
+<section data-slot="commit-list" bind:this={root} class={className}>
   <header data-slot="commit-list-head">
     <span data-slot="commit-list-branch">{view.branch}</span>
     <small>{view.count}</small>

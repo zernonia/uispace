@@ -9,6 +9,8 @@ export interface RetroTvProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function RetroTv(props: RetroTvProps) {
@@ -24,7 +26,7 @@ export function RetroTv(props: RetroTvProps) {
   }, [controller])
 
   return (
-    <div data-slot="retro-tv" ref={root}>
+    <div data-slot="retro-tv" ref={root} className={props.className}>
       <canvas data-slot="retro-tv-canvas" aria-hidden="true"></canvas>
       <div data-slot="retro-tv-content">{props.children}</div>
     </div>

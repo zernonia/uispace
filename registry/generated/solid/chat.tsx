@@ -7,6 +7,9 @@ export interface ChatProps {
   messages: ChatMessage[]
   typing?: boolean
   onSend?: (event: { text: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Chat(props: ChatProps) {
@@ -31,7 +34,7 @@ export function Chat(props: ChatProps) {
   })
 
   return (
-    <div data-slot="chat" ref={root}>
+    <div data-slot="chat" ref={root} class={props.class}>
       <div data-slot="chat-list" role="log" aria-live="polite" aria-label="Messages" tabindex="0">
         <For each={state().rows} keyed={(row: any) => row.id}>
           {(row$: () => any) => (

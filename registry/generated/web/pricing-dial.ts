@@ -19,6 +19,12 @@ export class PricingDialElement extends HTMLElement {
     onChange: (detail) => this.dispatchEvent(new CustomEvent('change', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #heading?: string
   get heading(): string | undefined { return this.#heading }
@@ -68,6 +74,8 @@ export class PricingDialElement extends HTMLElement {
     defineToggleGroup()
     defineNumberTicker()
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -139,6 +147,7 @@ export class PricingDialElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
+      attr(n0, 'class', this.className)
       n1show(Boolean(state.heading))
       if (n9.value !== (state.angle)) n9.value = state.angle
       if (n9.step !== (6)) n9.step = 6
@@ -153,6 +162,7 @@ export class PricingDialElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-dial', controller: controller, agent: {'actions':{'billing':'Switch billing: pass [\'monthly\'] or [\'yearly\'].'}} })
     controller.mount(root)
   }
@@ -160,6 +170,7 @@ export class PricingDialElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

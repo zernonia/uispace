@@ -8,7 +8,7 @@ import { createTextReveal } from '@uispace/core/text-reveal'
   selector: 'us-text-reveal',
   host: { style: 'display: contents' },
   template: `
-    <span data-slot="text-reveal">
+    <span data-slot="text-reveal" [attr.class]="hostClass()">
       <span data-slot="sr-only">{{ state().text }}</span>
       @for (part of state().parts; track part.key) {
         <span data-slot="text-reveal-part" aria-hidden="true" [style.--i]="part.index">{{ part.text }}</span>
@@ -19,6 +19,9 @@ import { createTextReveal } from '@uispace/core/text-reveal'
 export class TextReveal {
   readonly text = input.required<string>()
   readonly by = input<'word' | 'letter'>()
+
+  /** The class on <us-text-reveal>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createTextReveal({
     text: undefined as unknown as string,

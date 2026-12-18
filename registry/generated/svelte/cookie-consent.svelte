@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createCookieConsent, type CookieKind } from '@uispace/core/blocks/cookie-consent'
 
-  let { title, text, kinds, ondecide }: {
+  let { title, text, kinds, ondecide, class: className }: {
     title: string
     text: string
     kinds: CookieKind[]
     ondecide?: (event: { accepted: string[] }) => void
+    class?: string
   } = $props()
 
   const controller = createCookieConsent({
@@ -34,7 +35,7 @@
   })
 </script>
 
-<section data-slot="cookie-consent" data-block="" bind:this={root}>
+<section data-slot="cookie-consent" data-block="" bind:this={root} class={className}>
   {#if !view.decided}
     <div data-slot="cookie-consent-card" role="region" aria-label={view.title} data-leaving={view.leaving ? '' : undefined} data-open={view.open ? '' : undefined}>
       <h2>{view.title}</h2>

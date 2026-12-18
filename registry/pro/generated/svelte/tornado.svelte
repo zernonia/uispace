@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createTornado } from '@uispace/pro/tornado'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createTornado({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="tornado" bind:this={root}>
+<div data-slot="tornado" bind:this={root} class={className}>
   <canvas data-slot="tornado-canvas" aria-hidden="true"></canvas>
   <div data-slot="tornado-content">{@render children?.()}</div>
 </div>

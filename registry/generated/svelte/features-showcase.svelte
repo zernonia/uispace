@@ -4,12 +4,13 @@
   import { onMount, untrack } from 'svelte'
   import { createFeaturesShowcase, type ShowcaseItem } from '@uispace/core/blocks/features-showcase'
 
-  let { eyebrow, title, subtitle, items, interval }: {
+  let { eyebrow, title, subtitle, items, interval, class: className }: {
     eyebrow?: string
     title: string
     subtitle?: string
     items: ShowcaseItem[]
     interval?: number
+    class?: string
   } = $props()
 
   const controller = createFeaturesShowcase({
@@ -38,7 +39,7 @@
   })
 </script>
 
-<section data-slot="features-showcase" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} data-paused={view.paused ? '' : undefined} data-auto={view.auto ? '' : undefined} style:--duration={view.duration}>
+<section data-slot="features-showcase" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} data-paused={view.paused ? '' : undefined} data-auto={view.auto ? '' : undefined} class={className} style:--duration={view.duration}>
   <header data-slot="features-showcase-head">
     {#if view.eyebrow}
       <p data-slot="block-eyebrow">{view.eyebrow}</p>

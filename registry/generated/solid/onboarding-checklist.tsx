@@ -7,6 +7,9 @@ export interface OnboardingChecklistProps {
   tasks: OnboardingTask[]
   heading?: string
   onComplete?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function OnboardingChecklist(props: OnboardingChecklistProps) {
@@ -31,7 +34,7 @@ export function OnboardingChecklist(props: OnboardingChecklistProps) {
   })
 
   return (
-    <section data-slot="onboarding-checklist" ref={root} data-finished={state().finished ? '' : undefined}>
+    <section data-slot="onboarding-checklist" ref={root} data-finished={state().finished ? '' : undefined} class={props.class}>
       <header data-slot="onboarding-checklist-head">
         <span data-slot="onboarding-checklist-ring" aria-hidden="true" style={{ '--pct': state().pct }}></span>
         <div>

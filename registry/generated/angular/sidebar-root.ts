@@ -8,7 +8,7 @@ import { createSidebar, type SidebarGroup } from '@uispace/core/sidebar'
   selector: 'us-sidebar-root',
   host: { style: 'display: contents' },
   template: `
-    <aside data-slot="sidebar" [attr.data-collapsed]="state().collapsed ? '' : undefined">
+    <aside data-slot="sidebar" [attr.data-collapsed]="state().collapsed ? '' : undefined" [attr.class]="hostClass()">
       <ng-content>
 
       </ng-content>
@@ -21,6 +21,8 @@ export class SidebarRoot {
   readonly collapsed = input<boolean>()
   readonly valueChange = output<{ value: string }>()
   readonly collapsedChange = output<{ collapsed: boolean }>()
+  /** The class on <us-sidebar-root>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   /** Shared with the parts inside. */
   readonly controller = createSidebar({

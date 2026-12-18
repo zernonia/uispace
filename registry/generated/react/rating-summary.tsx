@@ -8,6 +8,9 @@ export interface RatingSummaryProps {
   counts: number[]
   label?: string
   onFilter?: (event: { stars: number | null }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function RatingSummary(props: RatingSummaryProps) {
@@ -28,7 +31,7 @@ export function RatingSummary(props: RatingSummaryProps) {
   }, [controller])
 
   return (
-    <section data-slot="rating-summary" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="rating-summary" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <div data-slot="rating-summary-score">
         <b>{state.average}</b>
         <span data-slot="rating-summary-stars" role="img" aria-label={state.aria}>

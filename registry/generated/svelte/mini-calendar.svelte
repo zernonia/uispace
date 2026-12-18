@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createMiniCalendar } from '@uispace/core/mini-calendar'
 
-  let { value, locale, onvaluechange }: {
+  let { value, locale, onvaluechange, class: className }: {
     value?: string
     locale?: string
     onvaluechange?: (event: { value: string }) => void
+    class?: string
   } = $props()
 
   const controller = createMiniCalendar({
@@ -31,7 +32,7 @@
   })
 </script>
 
-<div data-slot="mini-calendar" bind:this={root}>
+<div data-slot="mini-calendar" bind:this={root} class={className}>
   <div data-slot="mini-calendar-head">
     <span data-slot="mini-calendar-month" aria-live="polite">{view.month}</span>
     <div data-slot="mini-calendar-nav">

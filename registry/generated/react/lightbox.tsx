@@ -8,6 +8,9 @@ import { createLightbox, type LightboxItem } from '@uispace/core/lightbox'
 export interface LightboxProps {
   items: LightboxItem[]
   onOpenChange?: (event: { item: LightboxItem; open: boolean }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Lightbox(props: LightboxProps) {
@@ -27,7 +30,7 @@ export function Lightbox(props: LightboxProps) {
   }, [controller])
 
   return (
-    <div data-slot="lightbox" ref={root}>
+    <div data-slot="lightbox" ref={root} className={props.className}>
       <div data-slot="lightbox-grid">
         {state.items.map((item) => (
           <div key={item.id} data-slot="lightbox-cell" data-id={item.id}>

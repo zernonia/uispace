@@ -8,7 +8,7 @@ import { createHeroCentered, type HeroAction } from '@uispace/core/blocks/hero-c
   selector: 'us-hero-centered',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="hero-centered" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="hero-centered" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="hero-centered-inner">
         @if (state().badge) {
           <span data-slot="hero-centered-badge"><i>New</i>{{ state().badge }}</span>
@@ -38,6 +38,8 @@ export class HeroCentered {
   readonly primary = input<string>()
   readonly secondary = input<string>()
   readonly action = output<HeroAction>()
+  /** The class on <us-hero-centered>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createHeroCentered({
     badge: undefined,

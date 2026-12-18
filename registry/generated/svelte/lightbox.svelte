@@ -4,9 +4,10 @@
   import { flushSync, onMount, untrack } from 'svelte'
   import { createLightbox, type LightboxItem } from '@uispace/core/lightbox'
 
-  let { items, onopenchange }: {
+  let { items, onopenchange, class: className }: {
     items: LightboxItem[]
     onopenchange?: (event: { item: LightboxItem; open: boolean }) => void
+    class?: string
   } = $props()
 
   const controller = createLightbox({
@@ -28,7 +29,7 @@
   })
 </script>
 
-<div data-slot="lightbox" bind:this={root}>
+<div data-slot="lightbox" bind:this={root} class={className}>
   <div data-slot="lightbox-grid">
     {#each view.items as item (item.id)}
       <div data-slot="lightbox-cell" data-id={item.id}>

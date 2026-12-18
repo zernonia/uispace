@@ -8,7 +8,7 @@ import { createTopography } from '@uispace/scenes/topography'
   selector: 'us-topography',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="topography">
+    <div data-slot="topography" [attr.class]="hostClass()">
       <canvas data-slot="topography-canvas" aria-hidden="true"></canvas>
       <div data-slot="topography-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createTopography } from '@uispace/scenes/topography'
 export class Topography {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-topography>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createTopography({
     colors: undefined,

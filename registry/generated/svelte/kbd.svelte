@@ -4,8 +4,9 @@
   import { onMount, untrack } from 'svelte'
   import { createKbd } from '@uispace/core/kbd'
 
-  let { keys }: {
+  let { keys, class: className }: {
     keys: string[] | string
+    class?: string
   } = $props()
 
   const controller = createKbd({
@@ -26,7 +27,7 @@
   })
 </script>
 
-<span data-slot="kbd-group" bind:this={root} data-pressed={view.pressed ? '' : undefined}>
+<span data-slot="kbd-group" bind:this={root} data-pressed={view.pressed ? '' : undefined} class={className}>
   {#each view.keys as key (key.id)}
     <kbd data-slot="kbd">{key.label}</kbd>
   {/each}

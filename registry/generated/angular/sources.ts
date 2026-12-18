@@ -8,7 +8,7 @@ import { createSources, type Source } from '@uispace/core/sources'
   selector: 'us-sources',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="sources" [attr.data-open]="state().open ? '' : undefined">
+    <div data-slot="sources" [attr.data-open]="state().open ? '' : undefined" [attr.class]="hostClass()">
       <button type="button" data-slot="sources-trigger" [attr.aria-expanded]="state().open ? 'true' : 'false'" (click)="controller.toggle()">
         <span data-slot="sources-stack" aria-hidden="true">
           @for (row of state().rows.slice(0, 4); track row.id) {
@@ -36,6 +36,9 @@ import { createSources, type Source } from '@uispace/core/sources'
 export class Sources {
   readonly items = input.required<Source[]>()
   readonly open = input<boolean>()
+
+  /** The class on <us-sources>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSources({
     items: [] as Source[],

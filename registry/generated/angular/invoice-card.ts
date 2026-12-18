@@ -13,7 +13,7 @@ import { Clipboard } from './clipboard'
   imports: [Status, DataTable, QrCode, Clipboard],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="invoice-card" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="invoice-card" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -58,6 +58,8 @@ export class InvoiceCard {
   readonly currency = input<string>()
   readonly link = input<string>()
   readonly paid = output<{ number: string; total: number }>()
+  /** The class on <us-invoice-card>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createInvoiceCard({
     heading: undefined,

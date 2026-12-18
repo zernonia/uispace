@@ -7,7 +7,7 @@
   import CommitList from './commit-list.svelte'
   import LogViewer from './log-viewer.svelte'
 
-  let { heading, subheading, stages, commits, lines, branch, onfinish }: {
+  let { heading, subheading, stages, commits, lines, branch, onfinish, class: className }: {
     heading?: string
     subheading?: string
     stages: Stage[]
@@ -15,6 +15,7 @@
     lines: LogLine[]
     branch?: string
     onfinish?: (event: { ok: boolean; stage?: string }) => void
+    class?: string
   } = $props()
 
   const controller = createDashboardDeploys({
@@ -46,7 +47,7 @@
   })
 </script>
 
-<section data-slot="dashboard-deploys" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="dashboard-deploys" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

@@ -4,12 +4,13 @@
   import { onMount, untrack } from 'svelte'
   import { createEmojiPicker, type EmojiCategory } from '@uispace/core/emoji-picker'
 
-  let { categories, recent, columns, placeholder, onpick }: {
+  let { categories, recent, columns, placeholder, onpick, class: className }: {
     categories?: EmojiCategory[]
     recent?: string[]
     columns?: number
     placeholder?: string
     onpick?: (event: { emoji: string; name: string }) => void
+    class?: string
   } = $props()
 
   const controller = createEmojiPicker({
@@ -37,7 +38,7 @@
   })
 </script>
 
-<div data-slot="emoji-picker" bind:this={root} data-searching={view.searching ? '' : undefined} style:--cols={view.columns} style:--tab={view.tab} style:--tabs={view.tabs.length}>
+<div data-slot="emoji-picker" bind:this={root} data-searching={view.searching ? '' : undefined} class={className} style:--cols={view.columns} style:--tab={view.tab} style:--tabs={view.tabs.length}>
   <input type="search" data-slot="emoji-picker-search" autocomplete="off" placeholder={view.placeholder} aria-label={view.placeholder} />
   <nav data-slot="emoji-picker-tabs" aria-label="Categories">
     {#each view.tabs as t (t.id)}

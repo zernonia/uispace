@@ -6,6 +6,9 @@ import { createAvatarStack, type Avatar } from '@uispace/core/avatar-stack'
 export interface AvatarStackProps {
   items: Avatar[]
   max?: number
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function AvatarStack(props: AvatarStackProps) {
@@ -29,7 +32,7 @@ export function AvatarStack(props: AvatarStackProps) {
   })
 
   return (
-    <div data-slot="avatar-stack" ref={root}>
+    <div data-slot="avatar-stack" ref={root} class={props.class}>
       <For each={state().shown} keyed={(person: any) => person.id}>
         {(person$: () => any) => (
           <span data-slot="avatar-stack-item" role="img" title={person$().name} aria-label={person$().name} style={{ '--avatar-color': person$().color }}>

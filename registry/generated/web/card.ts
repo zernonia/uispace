@@ -2,7 +2,7 @@
 // A surface with a header (title, description, action), content and a footer.
 // <us-card>: set  as properties, listen for  (the event's detail); children fill slot="title", slot="description", slot="action", the content, slot="footer".
 import { createCard } from '@uispace/core/card'
-import { slotted } from '@uispace/web/render'
+import { attr, slotted } from '@uispace/web/render'
 
 export class CardElement extends HTMLElement {
 
@@ -10,11 +10,19 @@ export class CardElement extends HTMLElement {
   #controller = createCard({
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   connectedCallback() {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
     let root!: HTMLElement
@@ -100,10 +108,12 @@ export class CardElement extends HTMLElement {
     n10.append(n11)
     n0.append(n10)
     const update = () => {
+      attr(n0, 'class', this.className)
     }
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'card', controller: controller })
     controller.mount(root)
   }
@@ -111,6 +121,7 @@ export class CardElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

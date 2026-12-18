@@ -8,6 +8,9 @@ export interface ReviewsSummaryProps {
   heading?: string
   reviews: Review[]
   onHelpful?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function ReviewsSummary(props: ReviewsSummaryProps) {
@@ -28,7 +31,7 @@ export function ReviewsSummary(props: ReviewsSummaryProps) {
   }, [controller])
 
   return (
-    <section data-slot="reviews-summary" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="reviews-summary" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <aside data-slot="reviews-summary-side">
         <h2>{state.heading}</h2>
         <p data-slot="reviews-summary-avg">

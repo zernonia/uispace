@@ -12,7 +12,7 @@ import { TodoCheck } from './todo-check'
   imports: [ProgressRing, RelativeTime, TodoCheck],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="release-checklist" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="release-checklist" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -45,6 +45,8 @@ export class ReleaseChecklist {
   readonly items = input.required<Todo[]>()
   readonly last = input<string>()
   readonly release = output<{ version: string }>()
+  /** The class on <us-release-checklist>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createReleaseChecklist({
     heading: undefined,

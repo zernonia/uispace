@@ -6,6 +6,9 @@ import { createAnimatedTooltip, type TooltipPerson } from '@uispace/core/animate
 
 export interface AnimatedTooltipProps {
   items: TooltipPerson[]
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function AnimatedTooltip(props: AnimatedTooltipProps) {
@@ -21,7 +24,7 @@ export function AnimatedTooltip(props: AnimatedTooltipProps) {
   }, [controller])
 
   return (
-    <div data-slot="animated-tooltip" ref={root}>
+    <div data-slot="animated-tooltip" ref={root} className={props.className}>
       {state.items.map((person) => (
         <button key={person.id} type="button" data-slot="animated-tooltip-item" data-id={person.id} onFocus={() => controller.focusItem(person.id)} onBlur={() => controller.focusItem(null)} style={{ '--person-color': person.color } as CSSProperties}>
           {person.image ? (

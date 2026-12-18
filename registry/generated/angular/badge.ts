@@ -8,7 +8,7 @@ import { createBadge, type BadgeVariant } from '@uispace/core/badge'
   selector: 'us-badge',
   host: { style: 'display: contents' },
   template: `
-    <span data-slot="badge" [attr.data-variant]="state().variant ?? 'default'">
+    <span data-slot="badge" [attr.data-variant]="state().variant ?? 'default'" [attr.class]="hostClass()">
       <ng-content>
 
       </ng-content>
@@ -17,6 +17,9 @@ import { createBadge, type BadgeVariant } from '@uispace/core/badge'
 })
 export class Badge {
   readonly variant = input<BadgeVariant>()
+
+  /** The class on <us-badge>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createBadge({
     variant: undefined,

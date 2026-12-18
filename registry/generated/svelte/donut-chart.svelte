@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createDonutChart, type DonutDatum } from '@uispace/core/donut-chart'
 
-  let { data, label, format }: {
+  let { data, label, format, class: className }: {
     data: DonutDatum[]
     label?: string
     format?: Intl.NumberFormatOptions
+    class?: string
   } = $props()
 
   const controller = createDonutChart({
@@ -32,7 +33,7 @@
   })
 </script>
 
-<figure data-slot="donut-chart" bind:this={root}>
+<figure data-slot="donut-chart" bind:this={root} class={className}>
   <div data-slot="donut-chart-ring">
     <svg viewBox="0 0 100 100" role="img" aria-label={view.summary}>
       <circle data-slot="donut-chart-track" cx="50" cy="50" r="40"></circle>

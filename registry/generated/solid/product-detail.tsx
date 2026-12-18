@@ -17,6 +17,9 @@ export interface ProductDetailProps {
   rating?: number
   reviews?: number
   onAdd?: (event: { color: string; size: string; qty: number }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function ProductDetail(props: ProductDetailProps) {
@@ -57,7 +60,7 @@ export function ProductDetail(props: ProductDetailProps) {
   })
 
   return (
-    <section data-slot="product-detail" data-block="" ref={root} data-visible={state().visible ? '' : undefined} style={{ '--hue': state().hue }}>
+    <section data-slot="product-detail" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class} style={{ '--hue': state().hue }}>
       <div data-slot="product-detail-gallery">
         <div data-slot="product-detail-stage" role="group" aria-roledescription="carousel" aria-label="Product photos">
           <div data-slot="product-detail-strip" style={{ '--shift': state().shift }}>

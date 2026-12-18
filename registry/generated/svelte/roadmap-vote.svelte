@@ -6,13 +6,14 @@
   import SortableList from './sortable-list.svelte'
   import Steps from './steps.svelte'
 
-  let { heading, subheading, items, stages, stage, onreorder }: {
+  let { heading, subheading, items, stages, stage, onreorder, class: className }: {
     heading?: string
     subheading?: string
     items: SortableItem[]
     stages: Step[]
     stage?: number
     onreorder?: (event: { ids: string[] }) => void
+    class?: string
   } = $props()
 
   const controller = createRoadmapVote({
@@ -42,7 +43,7 @@
   })
 </script>
 
-<section data-slot="roadmap-vote" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="roadmap-vote" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

@@ -9,6 +9,8 @@ export interface BlackHoleProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function BlackHole(props: BlackHoleProps) {
@@ -32,7 +34,7 @@ export function BlackHole(props: BlackHoleProps) {
   })
 
   return (
-    <div data-slot="black-hole" ref={root}>
+    <div data-slot="black-hole" ref={root} class={props.class}>
       <canvas data-slot="black-hole-canvas" aria-hidden="true"></canvas>
       <div data-slot="black-hole-content">{props.children}</div>
     </div>

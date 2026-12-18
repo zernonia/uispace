@@ -6,6 +6,9 @@ import { createNumberTicker } from '@uispace/core/number-ticker'
 export interface NumberTickerProps {
   value: number
   format?: Intl.NumberFormatOptions
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function NumberTicker(props: NumberTickerProps) {
@@ -29,7 +32,7 @@ export function NumberTicker(props: NumberTickerProps) {
   })
 
   return (
-    <span data-slot="number-ticker" role="img" ref={root} aria-label={state().label}>
+    <span data-slot="number-ticker" role="img" ref={root} aria-label={state().label} class={props.class}>
       <For each={state().chars} keyed={(char: any) => char.key}>
         {(char$: () => any) => (
           <span data-slot="number-ticker-char" aria-hidden="true" data-digit={char$().digit} style={{ '--digit': char$().digit ?? 0 }}>

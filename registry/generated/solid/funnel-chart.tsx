@@ -6,6 +6,9 @@ import { createFunnelChart, type ChartDatum } from '@uispace/core/funnel-chart'
 export interface FunnelChartProps {
   data: ChartDatum[]
   format?: Intl.NumberFormatOptions
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function FunnelChart(props: FunnelChartProps) {
@@ -29,7 +32,7 @@ export function FunnelChart(props: FunnelChartProps) {
   })
 
   return (
-    <figure data-slot="funnel-chart" ref={root}>
+    <figure data-slot="funnel-chart" ref={root} class={props.class}>
       <ol data-slot="funnel-chart-stages">
         <For each={state().stages} keyed={(st: any) => st.id}>
           {(st$: () => any) => (

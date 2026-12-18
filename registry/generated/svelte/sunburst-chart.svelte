@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createSunburstChart, type SunburstNode } from '@uispace/core/sunburst-chart'
 
-  let { data, label, format }: {
+  let { data, label, format, class: className }: {
     data: SunburstNode[]
     label?: string
     format?: Intl.NumberFormatOptions
+    class?: string
   } = $props()
 
   const controller = createSunburstChart({
@@ -32,7 +33,7 @@
   })
 </script>
 
-<figure data-slot="sunburst-chart" bind:this={root} data-focused={view.focused ? '' : undefined}>
+<figure data-slot="sunburst-chart" bind:this={root} data-focused={view.focused ? '' : undefined} class={className}>
   <div data-slot="sunburst-chart-plot" role="group" aria-label={view.summary}>
     <svg data-slot="sunburst-chart-svg" viewBox="0 0 200 200" aria-hidden="true" onpointerleave={() => controller.highlight('')}>
       {#each view.segments as g (g.id)}

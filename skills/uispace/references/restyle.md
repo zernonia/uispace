@@ -17,13 +17,30 @@ to restyle only what is inside it.
 | `--us-selected-bg` | The tinted fill of selected, pressed and current states |
 | `--us-primary-ink`, `--us-ink-ok`, `--us-ink-warn`, `--us-ink-danger` | Coloured text that keeps 4.5:1 |
 
+## A class on the component
+
+Every component takes `className` (React) or `class` (Vue, Svelte, Solid, Angular, Web
+Components) and puts it on its root element. Its look is in the theme's layers, not in class
+strings, so there is nothing to merge: no `cn()`, no `tailwind-merge`. With Tailwind v4, declare
+`@layer theme, base, uispace-helpers, ui-sdk, uispace, components, utilities;` before the imports
+so utilities win.
+
 ## Parts
 
-Every part has a `data-slot`: `[data-slot="pricing-slider-thumb"]`. The component's page lists
-them under Anatomy. State is on attributes: `[data-open]`, `[data-pending]`, `[data-disabled]`,
+Every part has a `data-slot`: `[data-slot="pricing-slider-thumb"]`. A part that is a UI SDK
+primitive (a popover, radio group, tab list, tree or navigation menu inside a component) is named
+by `data-part` instead, since UI SDK owns `data-slot` there. The component's page lists them under
+Anatomy. State is on attributes: `[data-open]`, `[data-pending]`, `[data-disabled]`,
 `[aria-pressed="true"]`, `[data-variant="…"]`, `[data-size="…"]`.
 
 The theme sits in a cascade layer, so the project's own CSS wins without `!important`.
+
+## Motion
+
+Transitions and entry animations are theme CSS. Retune every component with the spring tokens on
+`:root` (inside `@media (prefers-reduced-motion: no-preference)`, so reduced motion still takes
+them to 0), or set `transition` / `animation` on one part (`animation: none` turns an entry off).
+Gesture springs (deck throws, sheet snaps, swipes) are set per component in `@uispace/core`.
 
 ## Light and dark
 

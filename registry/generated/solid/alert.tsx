@@ -10,6 +10,8 @@ export interface AlertProps {
   icon?: JSX.Element
   title?: JSX.Element
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Alert(props: AlertProps) {
@@ -31,7 +33,7 @@ export function Alert(props: AlertProps) {
   })
 
   return (
-    <div role="alert" data-slot="alert" ref={root} data-variant={state().variant ?? 'default'}>
+    <div role="alert" data-slot="alert" ref={root} data-variant={state().variant ?? 'default'} class={props.class}>
       <span data-slot="alert-icon" aria-hidden="true">{props.icon}</span>
       <div data-slot="alert-title">{props.title}</div>
       <div data-slot="alert-description">{props.children}</div>

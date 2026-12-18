@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createFaqSplit, type Faq } from '@uispace/core/blocks/faq-split'
 
-  let { title, subtitle, items, open }: {
+  let { title, subtitle, items, open, class: className }: {
     title: string
     subtitle?: string
     items: Faq[]
     open?: string
+    class?: string
   } = $props()
 
   const controller = createFaqSplit({
@@ -35,7 +36,7 @@
   })
 </script>
 
-<section data-slot="faq-split" data-block="" bind:this={root}>
+<section data-slot="faq-split" data-block="" bind:this={root} class={className}>
   <div data-slot="faq-split-layout">
     <header data-slot="faq-split-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
     <div data-slot="faq-split-list">

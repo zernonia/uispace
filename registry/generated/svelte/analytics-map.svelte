@@ -8,7 +8,7 @@
   import BarList from './bar-list.svelte'
   import DonutChart from './donut-chart.svelte'
 
-  let { heading, subheading, geo, visitors, countries, devices, figures, live, onvisit }: {
+  let { heading, subheading, geo, visitors, countries, devices, figures, live, onvisit, class: className }: {
     heading?: string
     subheading?: string
     geo: GeoInput
@@ -18,6 +18,7 @@
     figures?: VisitorFigure[]
     live?: boolean
     onvisit?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createAnalyticsMap({
@@ -53,7 +54,7 @@
   })
 </script>
 
-<section data-slot="analytics-map" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="analytics-map" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

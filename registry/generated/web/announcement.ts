@@ -11,6 +11,12 @@ export class AnnouncementElement extends HTMLElement {
     href: undefined,
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #href?: string
   get href(): string | undefined { return this.#href }
@@ -23,6 +29,8 @@ export class AnnouncementElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
@@ -69,10 +77,12 @@ export class AnnouncementElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'href', state.href ?? '#')
+      attr(n0, 'class', this.className)
     }
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'announcement', controller: controller })
     controller.mount(root)
   }
@@ -80,6 +90,7 @@ export class AnnouncementElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

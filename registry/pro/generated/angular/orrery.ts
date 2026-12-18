@@ -8,7 +8,7 @@ import { createOrrery } from '@uispace/pro/orrery'
   selector: 'us-orrery',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="orrery">
+    <div data-slot="orrery" [attr.class]="hostClass()">
       <canvas data-slot="orrery-canvas" aria-hidden="true"></canvas>
       <div data-slot="orrery-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createOrrery } from '@uispace/pro/orrery'
 export class Orrery {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-orrery>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createOrrery({
     colors: undefined,

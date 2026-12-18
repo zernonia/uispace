@@ -11,7 +11,7 @@ import { CommitList } from './commit-list'
   imports: [DiffViewer, CommitList],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="dev-review" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="dev-review" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -40,6 +40,8 @@ export class DevReview {
   readonly file = input<string>()
   readonly commits = input.required<Commit[]>()
   readonly review = output<{ verdict: 'approved' | 'changes' }>()
+  /** The class on <us-dev-review>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createDevReview({
     heading: undefined,

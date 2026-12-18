@@ -7,6 +7,9 @@ import { createTodoCheck, type Todo } from '@uispace/core/todo-check'
 export interface TodoCheckProps {
   items: Todo[]
   onToggle?: (event: { item: Todo; done: boolean }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function TodoCheck(props: TodoCheckProps) {
@@ -26,7 +29,7 @@ export function TodoCheck(props: TodoCheckProps) {
   }, [controller])
 
   return (
-    <div data-slot="todo-check" ref={root}>
+    <div data-slot="todo-check" ref={root} className={props.className}>
       <ul data-slot="todo-check-list">
         {state.items.map((item) => (
           <li key={item.id} data-slot="todo-check-item" data-done={item.done ? '' : undefined}>

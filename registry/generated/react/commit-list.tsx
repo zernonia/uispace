@@ -8,6 +8,9 @@ export interface CommitListProps {
   commits: Commit[]
   branch?: string
   onCopy?: (event: { sha: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function CommitList(props: CommitListProps) {
@@ -28,7 +31,7 @@ export function CommitList(props: CommitListProps) {
   }, [controller])
 
   return (
-    <section data-slot="commit-list" ref={root}>
+    <section data-slot="commit-list" ref={root} className={props.className}>
       <header data-slot="commit-list-head">
         <span data-slot="commit-list-branch">{state.branch}</span>
         <small>{state.count}</small>

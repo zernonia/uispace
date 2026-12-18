@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createColorPalette, type Swatch } from '@uispace/core/color-palette'
 
-  let { colors, heading, oncopy }: {
+  let { colors, heading, oncopy, class: className }: {
     colors: Swatch[]
     heading?: string
     oncopy?: (event: { value: string }) => void
+    class?: string
   } = $props()
 
   const controller = createColorPalette({
@@ -31,7 +32,7 @@
   })
 </script>
 
-<div data-slot="color-palette" bind:this={root}>
+<div data-slot="color-palette" bind:this={root} class={className}>
   {#if view.heading}
     <p data-slot="color-palette-title">{view.heading}</p>
   {/if}

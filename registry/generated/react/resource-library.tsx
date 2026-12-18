@@ -11,6 +11,9 @@ export interface ResourceLibraryProps {
   subheading?: string
   resources: Resource[]
   onOpen?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function ResourceLibrary(props: ResourceLibraryProps) {
@@ -32,7 +35,7 @@ export function ResourceLibrary(props: ResourceLibraryProps) {
   }, [controller])
 
   return (
-    <section data-slot="resource-library" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="resource-library" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       <Tabs data-part="resource-library-root" value={state.tabPick} onValueChange={($value: any) => controller.tab($value)}>
         <TabsList data-part="resource-library-tabs" aria-label="Kind" style={{ '--n': state.count } as CSSProperties}>

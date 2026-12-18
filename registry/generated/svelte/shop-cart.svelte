@@ -6,7 +6,7 @@
   import ProductCard from './product-card.svelte'
   import OrderSummary from './order-summary.svelte'
 
-  let { heading, subheading, name, price, compareAt, colors, sizes, rating, reviews, badge, lines, freeOver, onadd, oncheckout }: {
+  let { heading, subheading, name, price, compareAt, colors, sizes, rating, reviews, badge, lines, freeOver, onadd, oncheckout, class: className }: {
     heading?: string
     subheading?: string
     name: string
@@ -21,6 +21,7 @@
     freeOver?: number
     onadd?: (event: { color: string; size: string }) => void
     oncheckout?: (event: { total: number }) => void
+    class?: string
   } = $props()
 
   const controller = createShopCart({
@@ -65,7 +66,7 @@
   })
 </script>
 
-<section data-slot="shop-cart" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="shop-cart" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

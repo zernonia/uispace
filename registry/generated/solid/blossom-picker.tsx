@@ -11,6 +11,9 @@ export interface BlossomPickerProps {
   closed?: boolean
   onChange?: (event: { color: string; hex: string; index: number; shade: number }) => void
   onOpenChange?: (event: { open: boolean }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function BlossomPicker(props: BlossomPickerProps) {
@@ -42,7 +45,7 @@ export function BlossomPicker(props: BlossomPickerProps) {
   })
 
   return (
-    <div data-slot="blossom-picker" ref={root} data-closed={state().open ? undefined : ''} style={{ '--blossom': state().color, '--blossom-base': state().base, '--blossom-light': state().light, '--blossom-dark': state().dark, '--blossom-thumb': state().thumb }}>
+    <div data-slot="blossom-picker" ref={root} data-closed={state().open ? undefined : ''} class={props.class} style={{ '--blossom': state().color, '--blossom-base': state().base, '--blossom-light': state().light, '--blossom-dark': state().dark, '--blossom-thumb': state().thumb }}>
       <div data-slot="blossom-picker-flower" role="radiogroup" aria-label="Colour">
         <For each={state().petals} keyed={(x: any) => x.id}>
           {(x$: () => any) => (

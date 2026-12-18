@@ -16,6 +16,12 @@ export class AnalyticsCardElement extends HTMLElement {
     points: [] as MapPoint[],
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #label?: string
   get label(): string | undefined { return this.#label }
@@ -63,6 +69,8 @@ export class AnalyticsCardElement extends HTMLElement {
     if (this.#unsubscribe) return
     defineDotMap()
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -128,6 +136,7 @@ export class AnalyticsCardElement extends HTMLElement {
     n0.append(n19)
     const update = () => {
       state = controller.getState()
+      attr(n0, 'class', this.className)
       n3.data = text(state.label)
       n6.data = text(state.value)
       n7show(Boolean(state.delta))
@@ -140,6 +149,7 @@ export class AnalyticsCardElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'analytics-card', controller: controller })
     controller.mount(root)
   }
@@ -147,6 +157,7 @@ export class AnalyticsCardElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

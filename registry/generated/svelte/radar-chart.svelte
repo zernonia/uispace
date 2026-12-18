@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createRadarChart, type ChartSeries, type ChartRow } from '@uispace/core/radar-chart'
 
-  let { series, data, max, format }: {
+  let { series, data, max, format, class: className }: {
     series: ChartSeries[]
     data: ChartRow[]
     max?: number
     format?: Intl.NumberFormatOptions
+    class?: string
   } = $props()
 
   const controller = createRadarChart({
@@ -35,7 +36,7 @@
   })
 </script>
 
-<figure data-slot="radar-chart" bind:this={root}>
+<figure data-slot="radar-chart" bind:this={root} class={className}>
   <div data-slot="radar-chart-legend" role="group" aria-label="Series">
     {#each view.legend as l (l.id)}
       <button type="button" data-slot="radar-chart-legend-item" aria-pressed={l.on ? 'true' : 'false'} onclick={() => controller.toggle(l.id)} style:--c={l.color}>

@@ -8,6 +8,8 @@ export interface MagneticProps {
   strength?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Magnetic(props: MagneticProps) {
@@ -29,6 +31,6 @@ export function Magnetic(props: MagneticProps) {
   })
 
   return (
-    <span data-slot="magnetic" ref={root}><span data-slot="magnetic-content">{props.children}</span></span>
+    <span data-slot="magnetic" ref={root} class={props.class}><span data-slot="magnetic-content">{props.children}</span></span>
   )
 }

@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createRadialBarChart, type RadialDatum } from '@uispace/core/radial-bar-chart'
 
-  let { data, max, label, format }: {
+  let { data, max, label, format, class: className }: {
     data: RadialDatum[]
     max?: number
     label?: string
     format?: Intl.NumberFormatOptions
+    class?: string
   } = $props()
 
   const controller = createRadialBarChart({
@@ -35,7 +36,7 @@
   })
 </script>
 
-<figure data-slot="radial-bar-chart" bind:this={root}>
+<figure data-slot="radial-bar-chart" bind:this={root} class={className}>
   <div data-slot="radial-bar-chart-plot" role="img" aria-label={view.summary}>
     <svg data-slot="radial-bar-chart-svg" viewBox="0 0 200 200" aria-hidden="true">
       {#each view.rings as r (r.id)}

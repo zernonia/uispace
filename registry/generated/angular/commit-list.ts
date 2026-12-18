@@ -8,7 +8,7 @@ import { createCommitList, type Commit } from '@uispace/core/commit-list'
   selector: 'us-commit-list',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="commit-list">
+    <section data-slot="commit-list" [attr.class]="hostClass()">
       <header data-slot="commit-list-head">
         <span data-slot="commit-list-branch">{{ state().branch }}</span>
         <small>{{ state().count }}</small>
@@ -55,6 +55,8 @@ export class CommitList {
   readonly commits = input.required<Commit[]>()
   readonly branch = input<string>()
   readonly copy = output<{ sha: string }>()
+  /** The class on <us-commit-list>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createCommitList({
     commits: [] as Commit[],

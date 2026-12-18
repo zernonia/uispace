@@ -9,6 +9,8 @@ export interface CoinFlipProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function CoinFlip(props: CoinFlipProps) {
@@ -24,7 +26,7 @@ export function CoinFlip(props: CoinFlipProps) {
   }, [controller])
 
   return (
-    <div data-slot="coin-flip" ref={root}>
+    <div data-slot="coin-flip" ref={root} className={props.className}>
       <canvas data-slot="coin-flip-canvas" aria-hidden="true"></canvas>
       <div data-slot="coin-flip-content">{props.children}</div>
     </div>

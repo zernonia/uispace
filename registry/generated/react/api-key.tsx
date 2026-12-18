@@ -11,6 +11,9 @@ export interface ApiKeyProps {
   keyPrefix?: string
   onRotate?: (event: { value: string }) => void
   onCopy?: (event: { value: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function ApiKey(props: ApiKeyProps) {
@@ -33,7 +36,7 @@ export function ApiKey(props: ApiKeyProps) {
   }, [controller])
 
   return (
-    <div data-slot="api-key" ref={root} data-rolling={state.rolling ? '' : undefined}>
+    <div data-slot="api-key" ref={root} data-rolling={state.rolling ? '' : undefined} className={props.className}>
       <div data-slot="api-key-head">
         <b>{state.name}</b>
         {state.created ? (

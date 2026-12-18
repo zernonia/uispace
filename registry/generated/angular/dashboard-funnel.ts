@@ -11,7 +11,7 @@ import { DonutChart } from './donut-chart'
   imports: [FunnelChart, DonutChart],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="dashboard-funnel" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="dashboard-funnel" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -45,6 +45,9 @@ export class DashboardFunnel {
   readonly steps = input.required<ChartDatum[]>()
   readonly sources = input.required<DonutDatum[]>()
   readonly sourcesLabel = input<string>()
+
+  /** The class on <us-dashboard-funnel>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createDashboardFunnel({
     heading: undefined,

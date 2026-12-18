@@ -12,7 +12,7 @@ import { CommentThread } from './comment-thread'
   imports: [ReactionBar, Clipboard, CommentThread],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="social-post" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="social-post" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -60,6 +60,8 @@ export class SocialPost {
   readonly comments = input.required<ThreadComment[]>()
   readonly link = input<string>()
   readonly follow = output<{ following: boolean }>()
+  /** The class on <us-social-post>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSocialPost({
     heading: undefined,

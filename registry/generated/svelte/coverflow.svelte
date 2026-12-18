@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createCoverflow, type CoverflowItem } from '@uispace/core/coverflow'
 
-  let { items, onchange }: {
+  let { items, onchange, class: className }: {
     items: CoverflowItem[]
     onchange?: (event: { item: CoverflowItem; index: number }) => void
+    class?: string
   } = $props()
 
   const controller = createCoverflow({
@@ -29,7 +30,7 @@
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-<div data-slot="coverflow" tabindex="0" role="group" aria-roledescription="carousel" bind:this={root}>
+<div data-slot="coverflow" tabindex="0" role="group" aria-roledescription="carousel" bind:this={root} class={className}>
   <div data-slot="coverflow-stage">
     {#each view.items as item (item.id)}
       <div data-slot="coverflow-item" data-id={item.id} aria-label={item.title} style:--coverflow-color={item.color}>

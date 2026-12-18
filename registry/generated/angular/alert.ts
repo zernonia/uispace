@@ -10,7 +10,7 @@ import { createAlert, type AlertVariant } from '@uispace/core/alert'
   selector: 'us-alert',
   host: { style: 'display: contents' },
   template: `
-    <div role="alert" data-slot="alert" [attr.data-variant]="state().variant ?? 'default'">
+    <div role="alert" data-slot="alert" [attr.data-variant]="state().variant ?? 'default'" [attr.class]="hostClass()">
       <span data-slot="alert-icon" aria-hidden="true">
         <ng-content select="[slot=icon]">
 
@@ -31,6 +31,9 @@ import { createAlert, type AlertVariant } from '@uispace/core/alert'
 })
 export class Alert {
   readonly variant = input<AlertVariant>()
+
+  /** The class on <us-alert>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createAlert({
     variant: undefined,

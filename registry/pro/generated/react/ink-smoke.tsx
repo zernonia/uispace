@@ -9,6 +9,8 @@ export interface InkSmokeProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function InkSmoke(props: InkSmokeProps) {
@@ -24,7 +26,7 @@ export function InkSmoke(props: InkSmokeProps) {
   }, [controller])
 
   return (
-    <div data-slot="ink-smoke" ref={root}>
+    <div data-slot="ink-smoke" ref={root} className={props.className}>
       <canvas data-slot="ink-smoke-canvas" aria-hidden="true"></canvas>
       <div data-slot="ink-smoke-content">{props.children}</div>
     </div>

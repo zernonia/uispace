@@ -6,13 +6,14 @@
 
   import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/svelte/segmented-control'
 
-  let { heading, subheading, app, version, platforms, ondownload }: {
+  let { heading, subheading, app, version, platforms, ondownload, class: className }: {
     heading: string
     subheading?: string
     app?: string
     version?: string
     platforms: Platform[]
     ondownload?: (event: { platform: string }) => void
+    class?: string
   } = $props()
 
   const controller = createCtaDownload({
@@ -42,7 +43,7 @@
   })
 </script>
 
-<section data-slot="cta-download" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="cta-download" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="cta-download-panel">
     <div data-slot="cta-download-icon" aria-hidden="true"><b>{view.mark}</b></div>
     <div data-slot="cta-download-copy">

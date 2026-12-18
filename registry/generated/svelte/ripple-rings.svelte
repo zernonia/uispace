@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createRippleRings } from '@uispace/scenes/ripple-rings'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createRippleRings({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="ripple-rings" bind:this={root}>
+<div data-slot="ripple-rings" bind:this={root} class={className}>
   <canvas data-slot="ripple-rings-canvas" aria-hidden="true"></canvas>
   <div data-slot="ripple-rings-content">{@render children?.()}</div>
 </div>

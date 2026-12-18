@@ -11,7 +11,7 @@ import { Steps } from './steps'
   imports: [SortableList, Steps],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="roadmap-vote" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="roadmap-vote" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -42,6 +42,8 @@ export class RoadmapVote {
   readonly stages = input.required<Step[]>()
   readonly stage = input<number>()
   readonly reorder = output<{ ids: string[] }>()
+  /** The class on <us-roadmap-vote>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createRoadmapVote({
     heading: undefined,

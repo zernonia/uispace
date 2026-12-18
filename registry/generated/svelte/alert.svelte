@@ -4,11 +4,12 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createAlert, type AlertVariant } from '@uispace/core/alert'
 
-  let { variant, icon, title, children }: {
+  let { variant, icon, title, children, class: className }: {
     variant?: AlertVariant
     icon?: Snippet
     title?: Snippet
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createAlert({
@@ -29,7 +30,7 @@
   })
 </script>
 
-<div role="alert" data-slot="alert" bind:this={root} data-variant={view.variant ?? 'default'}>
+<div role="alert" data-slot="alert" bind:this={root} data-variant={view.variant ?? 'default'} class={className}>
   <span data-slot="alert-icon" aria-hidden="true">{@render icon?.()}</span>
   <div data-slot="alert-title">{@render title?.()}</div>
   <div data-slot="alert-description">{@render children?.()}</div>

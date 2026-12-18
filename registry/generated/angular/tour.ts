@@ -8,7 +8,7 @@ import { createTour, type TourStep } from '@uispace/core/tour'
   selector: 'us-tour',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="tour" [attr.data-open]="state().open ? '' : undefined">
+    <div data-slot="tour" [attr.data-open]="state().open ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="tour-stage">
         <ng-content>
 
@@ -39,6 +39,8 @@ import { createTour, type TourStep } from '@uispace/core/tour'
 export class Tour {
   readonly steps = input.required<TourStep[]>()
   readonly finish = output<{ completed: boolean }>()
+  /** The class on <us-tour>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createTour({
     steps: [] as TourStep[],

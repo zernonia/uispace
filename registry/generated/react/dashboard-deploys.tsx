@@ -15,6 +15,9 @@ export interface DashboardDeploysProps {
   lines: LogLine[]
   branch?: string
   onFinish?: (event: { ok: boolean; stage?: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function DashboardDeploys(props: DashboardDeploysProps) {
@@ -39,7 +42,7 @@ export function DashboardDeploys(props: DashboardDeploysProps) {
   }, [controller])
 
   return (
-    <section data-slot="dashboard-deploys" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="dashboard-deploys" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

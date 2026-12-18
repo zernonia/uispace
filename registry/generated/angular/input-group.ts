@@ -9,7 +9,7 @@ import { createInputGroup } from '@uispace/core/input-group'
   selector: 'us-input-group',
   host: { style: 'display: contents' },
   template: `
-    <label data-slot="input-group">
+    <label data-slot="input-group" [attr.class]="hostClass()">
       <span data-slot="input-group-addon" data-side="start">
         <ng-content select="[slot=prefix]">
 
@@ -29,6 +29,8 @@ export class InputGroup {
   readonly placeholder = input<string>()
   readonly type = input<string>()
   readonly valueChange = output<{ value: string }>()
+  /** The class on <us-input-group>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createInputGroup({
     value: undefined,

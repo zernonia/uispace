@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createContactForm, type ContactDetail } from '@uispace/core/blocks/contact-form'
 
-  let { title, subtitle, details, onsend }: {
+  let { title, subtitle, details, onsend, class: className }: {
     title: string
     subtitle?: string
     details?: ContactDetail[]
     onsend?: (event: { name: string; email: string; message: string }) => void
+    class?: string
   } = $props()
 
   const controller = createContactForm({
@@ -34,7 +35,7 @@
   })
 </script>
 
-<section data-slot="contact-form" data-block="" bind:this={root}>
+<section data-slot="contact-form" data-block="" bind:this={root} class={className}>
   <div data-slot="contact-form-layout">
     <div data-slot="contact-form-info">
       <h2>{view.title}</h2>

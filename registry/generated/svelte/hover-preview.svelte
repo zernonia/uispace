@@ -4,8 +4,9 @@
   import { onMount, untrack } from 'svelte'
   import { createHoverPreview, type PreviewItem } from '@uispace/core/hover-preview'
 
-  let { items }: {
+  let { items, class: className }: {
     items: PreviewItem[]
+    class?: string
   } = $props()
 
   const controller = createHoverPreview({
@@ -26,7 +27,7 @@
   })
 </script>
 
-<div data-slot="hover-preview" bind:this={root}>
+<div data-slot="hover-preview" bind:this={root} class={className}>
   <ul data-slot="hover-preview-list">
     {#each view.items as item (item.id)}
       <li data-slot="hover-preview-item" data-id={item.id} data-active={view.active?.id === item.id ? '' : undefined}>

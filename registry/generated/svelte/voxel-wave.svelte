@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createVoxelWave } from '@uispace/scenes/voxel-wave'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createVoxelWave({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="voxel-wave" bind:this={root}>
+<div data-slot="voxel-wave" bind:this={root} class={className}>
   <canvas data-slot="voxel-wave-canvas" aria-hidden="true"></canvas>
   <div data-slot="voxel-wave-content">{@render children?.()}</div>
 </div>

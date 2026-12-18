@@ -13,7 +13,7 @@ import { LogViewer } from './log-viewer'
   imports: [Status, AvatarStack, Steps, LogViewer],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="dev-incident" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="dev-incident" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -46,6 +46,8 @@ export class DevIncident {
   readonly responders = input.required<Avatar[]>()
   readonly updates = input<string[]>()
   readonly resolve = output<{ title: string }>()
+  /** The class on <us-dev-incident>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createDevIncident({
     heading: undefined,

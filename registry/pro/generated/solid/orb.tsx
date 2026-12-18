@@ -8,6 +8,8 @@ export interface OrbProps {
   color?: string
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Orb(props: OrbProps) {
@@ -29,7 +31,7 @@ export function Orb(props: OrbProps) {
   })
 
   return (
-    <div data-slot="orb" ref={root}>
+    <div data-slot="orb" ref={root} class={props.class}>
       <canvas data-slot="orb-canvas" aria-hidden="true"></canvas>
       <div data-slot="orb-content">{props.children}</div>
     </div>

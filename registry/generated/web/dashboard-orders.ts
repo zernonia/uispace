@@ -14,6 +14,12 @@ export class DashboardOrdersElement extends HTMLElement {
     onRefund: (detail) => this.dispatchEvent(new CustomEvent('refund', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #heading?: string
   get heading(): string | undefined { return this.#heading }
@@ -40,6 +46,8 @@ export class DashboardOrdersElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -273,6 +281,7 @@ export class DashboardOrdersElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
+      attr(n0, 'class', this.className)
       n4.data = text(state.heading)
       n8list(state.tabs)
       if ('value' in n5) { const n5$value = state.statusPick; queueMicrotask(() => { if ((n5 as any).value !== n5$value) (n5 as any).value = n5$value }) } else attr(n5, 'value', state.statusPick)
@@ -284,6 +293,7 @@ export class DashboardOrdersElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-orders', controller: controller, agent: {'actions':{'status':'Show one status: pass \'paid\', \'pending\', \'refunded\' or \'failed\'; \'\' shows all.','sort':'Sort by \'date\' or \'total\'; the same again reverses.','toggle':'Open or close an order’s lines: pass the order id.','refund':'Refund an order: pass the order id.'},'confirm':{'refund':'Refund an order.'}} })
     controller.mount(root)
   }
@@ -291,6 +301,7 @@ export class DashboardOrdersElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createHologramCard } from '@uispace/pro/hologram-card'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createHologramCard({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="hologram-card" bind:this={root}>
+<div data-slot="hologram-card" bind:this={root} class={className}>
   <canvas data-slot="hologram-card-canvas" aria-hidden="true"></canvas>
   <div data-slot="hologram-card-content">{@render children?.()}</div>
 </div>

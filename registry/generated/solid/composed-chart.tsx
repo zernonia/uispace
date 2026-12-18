@@ -8,6 +8,9 @@ export interface ComposedChartProps {
   data: ChartRow[]
   curve?: 'smooth' | 'linear'
   format?: Intl.NumberFormatOptions
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function ComposedChart(props: ComposedChartProps) {
@@ -35,7 +38,7 @@ export function ComposedChart(props: ComposedChartProps) {
   })
 
   return (
-    <figure data-slot="composed-chart" ref={root}>
+    <figure data-slot="composed-chart" ref={root} class={props.class}>
       <div data-slot="composed-chart-legend" role="group" aria-label="Series">
         <For each={state().legend} keyed={(l: any) => l.id}>
           {(l$: () => any) => (

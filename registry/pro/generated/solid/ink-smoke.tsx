@@ -9,6 +9,8 @@ export interface InkSmokeProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function InkSmoke(props: InkSmokeProps) {
@@ -32,7 +34,7 @@ export function InkSmoke(props: InkSmokeProps) {
   })
 
   return (
-    <div data-slot="ink-smoke" ref={root}>
+    <div data-slot="ink-smoke" ref={root} class={props.class}>
       <canvas data-slot="ink-smoke-canvas" aria-hidden="true"></canvas>
       <div data-slot="ink-smoke-content">{props.children}</div>
     </div>

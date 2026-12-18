@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createDataList, type DataEntry } from '@uispace/core/data-list'
 
-  let { items, orientation }: {
+  let { items, orientation, class: className }: {
     items: DataEntry[]
     orientation?: 'horizontal' | 'vertical'
+    class?: string
   } = $props()
 
   const controller = createDataList({
@@ -29,7 +30,7 @@
   })
 </script>
 
-<dl data-slot="data-list" bind:this={root} data-orientation={view.orientation}>
+<dl data-slot="data-list" bind:this={root} data-orientation={view.orientation} class={className}>
   {#each view.rows as row (row.id)}
     <div data-slot="data-list-item">
       <dt data-slot="data-list-label">{row.label}</dt>

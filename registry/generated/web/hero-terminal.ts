@@ -16,6 +16,12 @@ export class HeroTerminalElement extends HTMLElement {
     onStart: (detail) => this.dispatchEvent(new CustomEvent('start', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #badge?: string
   get badge(): string | undefined { return this.#badge }
@@ -56,6 +62,8 @@ export class HeroTerminalElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -191,6 +199,7 @@ export class HeroTerminalElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
+      attr(n0, 'class', this.className)
       n3show(Boolean(state.badge))
       n7.data = text(state.title)
       n9.data = text(state.subtitle)
@@ -206,6 +215,7 @@ export class HeroTerminalElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'hero-terminal', controller: controller, agent: {'actions':{'copy':'Copy the install command.','start':'Follow the Get started button.'}} })
     controller.mount(root)
   }
@@ -213,6 +223,7 @@ export class HeroTerminalElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

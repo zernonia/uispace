@@ -11,7 +11,7 @@ import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } fro
   imports: [SegmentedControl, SegmentedControlIndicator, SegmentedControlItem],
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="settings-list">
+    <div data-slot="settings-list" [attr.class]="hostClass()">
       @for (g of state().groups; track g.id) {
         <section data-slot="settings-list-group">
           <h4>{{ g.label }}</h4>
@@ -47,6 +47,8 @@ import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } fro
 export class SettingsList {
   readonly groups = input.required<SettingsGroup[]>()
   readonly change = output<{ id: string; value: boolean | string }>()
+  /** The class on <us-settings-list>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSettingsList({
     groups: [] as SettingsGroup[],

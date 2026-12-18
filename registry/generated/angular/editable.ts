@@ -8,7 +8,7 @@ import { createEditable } from '@uispace/core/editable'
   selector: 'us-editable',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="editable" [attr.data-editing]="state().editing ? '' : undefined">
+    <div data-slot="editable" [attr.data-editing]="state().editing ? '' : undefined" [attr.class]="hostClass()">
       @if (state().editing) {
         <input data-slot="editable-input" [attr.aria-label]="state().placeholder" />
       } @else {
@@ -24,6 +24,8 @@ export class Editable {
   readonly value = input.required<string>()
   readonly placeholder = input<string>()
   readonly valueChange = output<{ value: string }>()
+  /** The class on <us-editable>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createEditable({
     value: undefined as unknown as string,

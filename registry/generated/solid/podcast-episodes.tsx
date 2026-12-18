@@ -8,6 +8,9 @@ export interface PodcastEpisodesProps {
   heading?: string
   episodes: Episode[]
   onPlay?: (event: { id: string; playing: boolean }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function PodcastEpisodes(props: PodcastEpisodesProps) {
@@ -34,7 +37,7 @@ export function PodcastEpisodes(props: PodcastEpisodesProps) {
   })
 
   return (
-    <section data-slot="podcast-episodes" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="podcast-episodes" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <header data-slot="podcast-episodes-head">
         <p data-slot="block-eyebrow">{state().show}</p>
         <h2>{state().heading}</h2>

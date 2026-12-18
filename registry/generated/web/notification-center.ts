@@ -17,6 +17,12 @@ export class NotificationCenterElement extends HTMLElement {
     onOpen: (detail) => this.dispatchEvent(new CustomEvent('open', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #heading?: string
   get heading(): string | undefined { return this.#heading }
@@ -52,6 +58,8 @@ export class NotificationCenterElement extends HTMLElement {
     defineNotificationList()
     defineSettingsList()
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -105,6 +113,7 @@ export class NotificationCenterElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
+      attr(n0, 'class', this.className)
       n1show(Boolean(state.heading))
       if (n9.items !== (state.tabs)) n9.items = state.tabs
       if (n9.value !== (state.tab)) n9.value = state.tab
@@ -115,6 +124,7 @@ export class NotificationCenterElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'notification-center', controller: controller, agent: {'actions':{'tab':'Switch between all and unread: pass the tab id.','open':'Open a notification, which marks it read: pass its id.','dismiss':'Remove a notification: pass its id.'}} })
     controller.mount(root)
   }
@@ -122,6 +132,7 @@ export class NotificationCenterElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

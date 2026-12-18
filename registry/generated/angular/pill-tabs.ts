@@ -11,7 +11,7 @@ import { Tabs, TabsList, TabsTab } from '@ui-sdk/angular/tabs'
   imports: [Tabs, TabsList, TabsTab],
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="pill-tabs">
+    <div data-slot="pill-tabs" [attr.class]="hostClass()">
       <span data-slot="pill-tabs-hover" aria-hidden="true"></span>
       <span data-slot="pill-tabs-pill" aria-hidden="true"></span>
       <div uiTabs [value]="state().value" data-part="pill-tabs-root" (valueChange)="controller.select($any($event))">
@@ -28,6 +28,8 @@ export class PillTabs {
   readonly items = input.required<PillTab[]>()
   readonly value = input<string>()
   readonly change = output<{ item: PillTab }>()
+  /** The class on <us-pill-tabs>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createPillTabs({
     items: [] as PillTab[],

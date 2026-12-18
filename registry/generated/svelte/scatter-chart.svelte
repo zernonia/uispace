@@ -4,12 +4,13 @@
   import { onMount, untrack } from 'svelte'
   import { createScatterChart, type ChartSeries, type ScatterPoint } from '@uispace/core/scatter-chart'
 
-  let { series, points, xLabel, yLabel, format }: {
+  let { series, points, xLabel, yLabel, format, class: className }: {
     series: ChartSeries[]
     points: ScatterPoint[]
     xLabel?: string
     yLabel?: string
     format?: Intl.NumberFormatOptions
+    class?: string
   } = $props()
 
   const controller = createScatterChart({
@@ -38,7 +39,7 @@
   })
 </script>
 
-<figure data-slot="scatter-chart" bind:this={root}>
+<figure data-slot="scatter-chart" bind:this={root} class={className}>
   <div data-slot="scatter-chart-legend" role="group" aria-label="Series">
     {#each view.legend as l (l.id)}
       <button type="button" data-slot="scatter-chart-legend-item" aria-pressed={l.on ? 'true' : 'false'} onclick={() => controller.toggle(l.id)} style:--c={l.color}>

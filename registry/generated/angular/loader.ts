@@ -8,7 +8,7 @@ import { createLoader, type LoaderVariant } from '@uispace/core/loader'
   selector: 'us-loader',
   host: { style: 'display: contents' },
   template: `
-    <span role="status" data-slot="loader" [attr.data-size]="state().size">
+    <span role="status" data-slot="loader" [attr.data-size]="state().size" [attr.class]="hostClass()">
       <span data-slot="loader-art" aria-hidden="true" [attr.data-loader]="state().variant" [style.--n]="state().count">
         @for (p of state().parts; track p.i) {
           <i [style.--i]="p.i">{{ p.t }}</i>
@@ -23,6 +23,9 @@ export class Loader {
   readonly label = input<string>()
   readonly text = input<string>()
   readonly size = input<'sm' | 'md' | 'lg'>()
+
+  /** The class on <us-loader>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createLoader({
     variant: undefined,

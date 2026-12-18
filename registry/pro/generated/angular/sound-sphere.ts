@@ -8,7 +8,7 @@ import { createSoundSphere } from '@uispace/pro/sound-sphere'
   selector: 'us-sound-sphere',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="sound-sphere">
+    <div data-slot="sound-sphere" [attr.class]="hostClass()">
       <canvas data-slot="sound-sphere-canvas" aria-hidden="true"></canvas>
       <div data-slot="sound-sphere-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createSoundSphere } from '@uispace/pro/sound-sphere'
 export class SoundSphere {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-sound-sphere>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSoundSphere({
     colors: undefined,

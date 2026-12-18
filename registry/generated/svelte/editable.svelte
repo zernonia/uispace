@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createEditable } from '@uispace/core/editable'
 
-  let { value, placeholder, onvaluechange }: {
+  let { value, placeholder, onvaluechange, class: className }: {
     value: string
     placeholder?: string
     onvaluechange?: (event: { value: string }) => void
+    class?: string
   } = $props()
 
   const controller = createEditable({
@@ -31,7 +32,7 @@
   })
 </script>
 
-<div data-slot="editable" bind:this={root} data-editing={view.editing ? '' : undefined}>
+<div data-slot="editable" bind:this={root} data-editing={view.editing ? '' : undefined} class={className}>
   {#if view.editing}
     <input data-slot="editable-input" aria-label={view.placeholder} />
   {:else}

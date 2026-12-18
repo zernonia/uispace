@@ -7,6 +7,9 @@ export interface ReasoningProps {
   text: string
   streaming?: boolean
   duration?: number
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Reasoning(props: ReasoningProps) {
@@ -32,7 +35,7 @@ export function Reasoning(props: ReasoningProps) {
   })
 
   return (
-    <div data-slot="reasoning" ref={root} data-open={state().open ? '' : undefined} data-streaming={state().streaming ? '' : undefined}>
+    <div data-slot="reasoning" ref={root} data-open={state().open ? '' : undefined} data-streaming={state().streaming ? '' : undefined} class={props.class}>
       <button type="button" data-slot="reasoning-trigger" aria-expanded={state().open ? 'true' : 'false'} onClick={() => controller.toggle()}>
         <span data-slot="reasoning-icon" aria-hidden="true"></span>
         <span data-slot="reasoning-label">{state().label}</span>

@@ -8,7 +8,7 @@ import { createCtaBanner } from '@uispace/core/blocks/cta-banner'
   selector: 'us-cta-banner',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="cta-banner" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="cta-banner" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="cta-banner-panel">
         <h2>{{ state().title }}</h2>
         <p>{{ state().subtitle }}</p>
@@ -28,6 +28,8 @@ export class CtaBanner {
   readonly primary = input<string>()
   readonly secondary = input<string>()
   readonly action = output<{ action: 'primary' | 'secondary' }>()
+  /** The class on <us-cta-banner>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createCtaBanner({
     title: undefined as unknown as string,

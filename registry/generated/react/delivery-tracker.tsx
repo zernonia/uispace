@@ -14,6 +14,9 @@ export interface DeliveryTrackerProps {
   stops?: MapMarker[]
   order: DeliveryOrder
   onDelivered?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function DeliveryTracker(props: DeliveryTrackerProps) {
@@ -37,7 +40,7 @@ export function DeliveryTracker(props: DeliveryTrackerProps) {
   }, [controller])
 
   return (
-    <section data-slot="delivery-tracker" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="delivery-tracker" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

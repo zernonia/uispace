@@ -10,6 +10,8 @@ export interface NeonSignProps {
   text?: string
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function NeonSign(props: NeonSignProps) {
@@ -26,7 +28,7 @@ export function NeonSign(props: NeonSignProps) {
   }, [controller])
 
   return (
-    <div data-slot="neon-sign" ref={root}>
+    <div data-slot="neon-sign" ref={root} className={props.className}>
       <canvas data-slot="neon-sign-canvas" aria-hidden="true"></canvas>
       <div data-slot="neon-sign-content">{props.children}</div>
     </div>

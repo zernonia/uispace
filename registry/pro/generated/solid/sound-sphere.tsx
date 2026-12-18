@@ -9,6 +9,8 @@ export interface SoundSphereProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function SoundSphere(props: SoundSphereProps) {
@@ -32,7 +34,7 @@ export function SoundSphere(props: SoundSphereProps) {
   })
 
   return (
-    <div data-slot="sound-sphere" ref={root}>
+    <div data-slot="sound-sphere" ref={root} class={props.class}>
       <canvas data-slot="sound-sphere-canvas" aria-hidden="true"></canvas>
       <div data-slot="sound-sphere-content">{props.children}</div>
     </div>

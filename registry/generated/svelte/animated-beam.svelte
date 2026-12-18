@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createAnimatedBeam, type BeamNode } from '@uispace/core/animated-beam'
 
-  let { from, to, hub }: {
+  let { from, to, hub, class: className }: {
     from: BeamNode[]
     to: BeamNode[]
     hub?: string
+    class?: string
   } = $props()
 
   const controller = createAnimatedBeam({
@@ -32,7 +33,7 @@
   })
 </script>
 
-<div data-slot="animated-beam" bind:this={root}>
+<div data-slot="animated-beam" bind:this={root} class={className}>
   <svg data-slot="animated-beam-paths" aria-hidden="true" viewBox={'0 0 ' + view.width + ' ' + view.height}>
     {#each view.paths as p (p.id)}
       <g>

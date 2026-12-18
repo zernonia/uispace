@@ -9,6 +9,8 @@ export interface PlasmaProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Plasma(props: PlasmaProps) {
@@ -24,7 +26,7 @@ export function Plasma(props: PlasmaProps) {
   }, [controller])
 
   return (
-    <div data-slot="plasma" ref={root}>
+    <div data-slot="plasma" ref={root} className={props.className}>
       <canvas data-slot="plasma-canvas" aria-hidden="true"></canvas>
       <div data-slot="plasma-content">{props.children}</div>
     </div>

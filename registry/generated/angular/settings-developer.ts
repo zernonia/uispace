@@ -12,7 +12,7 @@ import { UsageMeter } from './usage-meter'
   imports: [ApiKey, CodeBlock, UsageMeter],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="settings-developer" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="settings-developer" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -37,6 +37,8 @@ export class SettingsDeveloper {
   readonly endpoint = input<string>()
   readonly plan = input<string>()
   readonly rotate = output<{ value: string }>()
+  /** The class on <us-settings-developer>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSettingsDeveloper({
     heading: undefined,

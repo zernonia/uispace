@@ -8,7 +8,7 @@ import { createBarChart, type ChartDatum } from '@uispace/core/bar-chart'
   selector: 'us-bar-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="bar-chart">
+    <figure data-slot="bar-chart" [attr.class]="hostClass()">
       <div data-slot="bar-chart-grid" aria-hidden="true">
         @for (tick of state().ticks; track tick.id) {
           <span data-slot="bar-chart-tick">{{ tick.label }}</span>
@@ -28,6 +28,9 @@ import { createBarChart, type ChartDatum } from '@uispace/core/bar-chart'
 export class BarChart {
   readonly data = input.required<ChartDatum[]>()
   readonly format = input<Intl.NumberFormatOptions>()
+
+  /** The class on <us-bar-chart>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createBarChart({
     data: [] as ChartDatum[],

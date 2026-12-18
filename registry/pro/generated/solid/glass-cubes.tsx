@@ -9,6 +9,8 @@ export interface GlassCubesProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function GlassCubes(props: GlassCubesProps) {
@@ -32,7 +34,7 @@ export function GlassCubes(props: GlassCubesProps) {
   })
 
   return (
-    <div data-slot="glass-cubes" ref={root}>
+    <div data-slot="glass-cubes" ref={root} class={props.class}>
       <canvas data-slot="glass-cubes-canvas" aria-hidden="true"></canvas>
       <div data-slot="glass-cubes-content">{props.children}</div>
     </div>

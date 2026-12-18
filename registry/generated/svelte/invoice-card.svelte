@@ -8,7 +8,7 @@
   import QrCode from './qr-code.svelte'
   import Clipboard from './clipboard.svelte'
 
-  let { heading, subheading, number, client, due, lines, tax, currency, link, onpaid }: {
+  let { heading, subheading, number, client, due, lines, tax, currency, link, onpaid, class: className }: {
     heading?: string
     subheading?: string
     number: string
@@ -19,6 +19,7 @@
     currency?: string
     link?: string
     onpaid?: (event: { number: string; total: number }) => void
+    class?: string
   } = $props()
 
   const controller = createInvoiceCard({
@@ -56,7 +57,7 @@
   })
 </script>
 
-<section data-slot="invoice-card" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="invoice-card" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

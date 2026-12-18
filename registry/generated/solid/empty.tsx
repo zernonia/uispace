@@ -10,6 +10,8 @@ export interface EmptyProps {
   title?: JSX.Element
   children?: JSX.Element
   actions?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Empty(props: EmptyProps) {
@@ -29,7 +31,7 @@ export function Empty(props: EmptyProps) {
   })
 
   return (
-    <div data-slot="empty" ref={root}>
+    <div data-slot="empty" ref={root} class={props.class}>
       <div data-slot="empty-media" aria-hidden="true">{props.icon}</div>
       <div data-slot="empty-title">{props.title}</div>
       <div data-slot="empty-description">{props.children}</div>

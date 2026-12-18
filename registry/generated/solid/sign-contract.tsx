@@ -13,6 +13,9 @@ export interface SignContractProps {
   terms?: string[]
   signer?: string
   onSign?: (event: { name: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function SignContract(props: SignContractProps) {
@@ -43,7 +46,7 @@ export function SignContract(props: SignContractProps) {
   })
 
   return (
-    <section data-slot="sign-contract" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="sign-contract" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       </Show>

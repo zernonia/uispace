@@ -4,7 +4,7 @@
   import { onMount, untrack } from 'svelte'
   import { createPromptInput, type PromptModel } from '@uispace/core/prompt-input'
 
-  let { value, placeholder, loading, models, model, onsend, onstop, onvaluechange, onmodelchange }: {
+  let { value, placeholder, loading, models, model, onsend, onstop, onvaluechange, onmodelchange, class: className }: {
     value?: string
     placeholder?: string
     loading?: boolean
@@ -14,6 +14,7 @@
     onstop?: (event: { value: string }) => void
     onvaluechange?: (event: { value: string }) => void
     onmodelchange?: (event: { model: string }) => void
+    class?: string
   } = $props()
 
   const controller = createPromptInput({
@@ -46,7 +47,7 @@
   })
 </script>
 
-<form data-slot="prompt-input" bind:this={root} data-loading={view.loading ? '' : undefined}>
+<form data-slot="prompt-input" bind:this={root} data-loading={view.loading ? '' : undefined} class={className}>
   {#if view.files.length > 0}
     <ul data-slot="prompt-input-files">
       {#each view.files as file (file.id)}

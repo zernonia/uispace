@@ -4,8 +4,9 @@
   import { onMount } from 'svelte'
   import { createSignaturePad } from '@uispace/core/signature-pad'
 
-  let { onchange }: {
+  let { onchange, class: className }: {
     onchange?: (event: { empty: boolean; dataUrl: string }) => void
+    class?: string
   } = $props()
 
   const controller = createSignaturePad({
@@ -26,7 +27,7 @@
   })
 </script>
 
-<div data-slot="signature-pad" bind:this={root} data-empty-pad={view.empty ? '' : undefined}>
+<div data-slot="signature-pad" bind:this={root} data-empty-pad={view.empty ? '' : undefined} class={className}>
   <div data-slot="signature-pad-surface" role="img" aria-label={view.empty ? 'Signature, empty' : 'Signature'}>
     <canvas data-slot="signature-pad-canvas" aria-hidden="true"></canvas>
   </div>

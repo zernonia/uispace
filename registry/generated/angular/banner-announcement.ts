@@ -8,7 +8,7 @@ import { createBannerAnnouncement } from '@uispace/core/blocks/banner-announceme
   selector: 'us-banner-announcement',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="banner-announcement" data-block aria-label="Announcement" [attr.data-closing]="state().closing ? '' : undefined" [attr.data-closed]="state().closed ? '' : undefined">
+    <section data-slot="banner-announcement" data-block aria-label="Announcement" [attr.data-closing]="state().closing ? '' : undefined" [attr.data-closed]="state().closed ? '' : undefined" [attr.class]="hostClass()">
       @if (!state().closed) {
         <div data-slot="banner-announcement-fold">
           <div data-slot="banner-announcement-bar">
@@ -43,6 +43,8 @@ export class BannerAnnouncement {
   readonly persistent = input<boolean>()
   readonly action = output<{ link: string }>()
   readonly dismiss = output<{ text: string }>()
+  /** The class on <us-banner-announcement>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createBannerAnnouncement({
     tag: undefined,

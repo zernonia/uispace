@@ -6,7 +6,7 @@
 
   import { Radio, RadioGroup } from '@ui-sdk/svelte/radio'
 
-  let { name, price, compareAt, currency, description, colors, sizes, details, rating, reviews, onadd }: {
+  let { name, price, compareAt, currency, description, colors, sizes, details, rating, reviews, onadd, class: className }: {
     name: string
     price: number
     compareAt?: number
@@ -18,6 +18,7 @@
     rating?: number
     reviews?: number
     onadd?: (event: { color: string; size: string; qty: number }) => void
+    class?: string
   } = $props()
 
   const controller = createProductDetail({
@@ -57,7 +58,7 @@
   })
 </script>
 
-<section data-slot="product-detail" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} style:--hue={view.hue}>
+<section data-slot="product-detail" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className} style:--hue={view.hue}>
   <div data-slot="product-detail-gallery">
     <div data-slot="product-detail-stage" role="group" aria-roledescription="carousel" aria-label="Product photos">
       <div data-slot="product-detail-strip" style:--shift={view.shift}>

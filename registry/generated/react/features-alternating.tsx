@@ -7,6 +7,9 @@ import { createFeaturesAlternating, type FeatureRow } from '@uispace/core/blocks
 export interface FeaturesAlternatingProps {
   heading?: string
   items: FeatureRow[]
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function FeaturesAlternating(props: FeaturesAlternatingProps) {
@@ -23,7 +26,7 @@ export function FeaturesAlternating(props: FeaturesAlternatingProps) {
   }, [controller])
 
   return (
-    <section data-slot="features-alternating" data-block="" ref={root}>
+    <section data-slot="features-alternating" data-block="" ref={root} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2></header>
       ) : null}

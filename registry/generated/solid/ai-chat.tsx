@@ -12,6 +12,9 @@ export interface AiChatProps {
   replies?: string[]
   sources?: Source[]
   onSend?: (event: { text: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function AiChat(props: AiChatProps) {
@@ -42,7 +45,7 @@ export function AiChat(props: AiChatProps) {
   })
 
   return (
-    <section data-slot="ai-chat" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="ai-chat" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       </Show>

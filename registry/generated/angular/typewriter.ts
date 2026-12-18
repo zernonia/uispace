@@ -8,7 +8,7 @@ import { createTypewriter } from '@uispace/core/typewriter'
   selector: 'us-typewriter',
   host: { style: 'display: contents' },
   template: `
-    <span data-slot="typewriter" [attr.data-typing]="state().typing ? '' : undefined">
+    <span data-slot="typewriter" [attr.data-typing]="state().typing ? '' : undefined" [attr.class]="hostClass()">
       <span data-slot="typewriter-text">{{ state().text }}</span>
       <span data-slot="typewriter-caret" aria-hidden="true"></span>
     </span>
@@ -16,6 +16,9 @@ import { createTypewriter } from '@uispace/core/typewriter'
 })
 export class Typewriter {
   readonly words = input.required<string[]>()
+
+  /** The class on <us-typewriter>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createTypewriter({
     words: [] as string[],

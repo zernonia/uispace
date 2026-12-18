@@ -9,6 +9,8 @@ export interface BlackHoleProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function BlackHole(props: BlackHoleProps) {
@@ -24,7 +26,7 @@ export function BlackHole(props: BlackHoleProps) {
   }, [controller])
 
   return (
-    <div data-slot="black-hole" ref={root}>
+    <div data-slot="black-hole" ref={root} className={props.className}>
       <canvas data-slot="black-hole-canvas" aria-hidden="true"></canvas>
       <div data-slot="black-hole-content">{props.children}</div>
     </div>

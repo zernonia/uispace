@@ -9,6 +9,8 @@ export interface OceanProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Ocean(props: OceanProps) {
@@ -24,7 +26,7 @@ export function Ocean(props: OceanProps) {
   }, [controller])
 
   return (
-    <div data-slot="ocean" ref={root}>
+    <div data-slot="ocean" ref={root} className={props.className}>
       <canvas data-slot="ocean-canvas" aria-hidden="true"></canvas>
       <div data-slot="ocean-content">{props.children}</div>
     </div>

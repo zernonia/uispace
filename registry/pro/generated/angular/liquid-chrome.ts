@@ -8,7 +8,7 @@ import { createLiquidChrome } from '@uispace/pro/liquid-chrome'
   selector: 'us-liquid-chrome',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="liquid-chrome">
+    <div data-slot="liquid-chrome" [attr.class]="hostClass()">
       <canvas data-slot="liquid-chrome-canvas" aria-hidden="true"></canvas>
       <div data-slot="liquid-chrome-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createLiquidChrome } from '@uispace/pro/liquid-chrome'
 export class LiquidChrome {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-liquid-chrome>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createLiquidChrome({
     colors: undefined,

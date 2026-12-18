@@ -17,6 +17,12 @@ export class DashboardRevenueElement extends HTMLElement {
     onRangeChange: (detail) => this.dispatchEvent(new CustomEvent('rangechange', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #heading: string = undefined as unknown as string
   get heading(): string { return this.#heading }
@@ -58,6 +64,8 @@ export class DashboardRevenueElement extends HTMLElement {
     defineAreaChart()
     definePieChart()
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -155,6 +163,7 @@ export class DashboardRevenueElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
+      attr(n0, 'class', this.className)
       n6.data = text(state.heading)
       n9.data = text(state.final)
       n11.data = text(state.total)
@@ -173,6 +182,7 @@ export class DashboardRevenueElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-revenue', controller: controller, agent: {'actions':{'select':'Switch the time range: pass its id.'}} })
     controller.mount(root)
   }
@@ -180,6 +190,7 @@ export class DashboardRevenueElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

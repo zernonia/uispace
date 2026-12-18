@@ -9,6 +9,8 @@ export interface FlamesProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Flames(props: FlamesProps) {
@@ -24,7 +26,7 @@ export function Flames(props: FlamesProps) {
   }, [controller])
 
   return (
-    <div data-slot="flames" ref={root}>
+    <div data-slot="flames" ref={root} className={props.className}>
       <canvas data-slot="flames-canvas" aria-hidden="true"></canvas>
       <div data-slot="flames-content">{props.children}</div>
     </div>

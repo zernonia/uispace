@@ -16,6 +16,9 @@ export interface AiResearchProps {
   placeholder?: string
   models?: PromptModel[]
   onAsk?: (event: { text: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function AiResearch(props: AiResearchProps) {
@@ -41,7 +44,7 @@ export function AiResearch(props: AiResearchProps) {
   }, [controller])
 
   return (
-    <section data-slot="ai-research" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="ai-research" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

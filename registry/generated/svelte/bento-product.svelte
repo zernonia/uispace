@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createBentoProduct, type BentoCard } from '@uispace/core/blocks/bento-product'
 
-  let { eyebrow, title, subtitle, cards }: {
+  let { eyebrow, title, subtitle, cards, class: className }: {
     eyebrow?: string
     title: string
     subtitle?: string
     cards: BentoCard[]
+    class?: string
   } = $props()
 
   const controller = createBentoProduct({
@@ -35,7 +36,7 @@
   })
 </script>
 
-<section data-slot="bento-product" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="bento-product" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="bento-product-head">
     {#if view.eyebrow}
       <p data-slot="block-eyebrow">{view.eyebrow}</p>

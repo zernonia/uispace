@@ -3,7 +3,8 @@
 // what it explains, drawn in HTML and SVG so it pre-renders and follows the theme; code that
 // differs by framework is one snippet per framework, switched by the sidebar's framework picker.
 import { icon, type IconName } from './icons'
-import { snippet, head, next } from './docs-pages'
+import { snippet, head, next, faqList } from './docs-pages'
+import { PAGE_FAQ } from './seo'
 import springs from '../data/springs.json'
 
 type Fw = 'react' | 'vue' | 'svelte' | 'solid' | 'angular' | 'web'
@@ -36,33 +37,67 @@ export function styling() {
     </div>
     <figcaption>Every part carries a <code>data-slot</code> name, and its state is an attribute on it. Those two are the whole styling surface: select them in your CSS and nothing in the component file has to change.</figcaption>
   </figure>`
+  // Where a class lands: the theme's layers at the bottom, then Tailwind's, then your own CSS.
+  const layers = `<figure class="doc-figure hb-layers" aria-label="The order in which styles win">
+    <div class="hb-layer-stack">
+      <div class="hb-layer you"><b>Your CSS, outside any layer</b><span>always wins</span></div>
+      <div class="hb-layer tw"><b><code>utilities</code></b><span>Tailwind, if you use it</span></div>
+      <div class="hb-layer"><b><code>uispace</code></b><span>the theme: every component’s look</span></div>
+      <div class="hb-layer"><b><code>ui-sdk</code></b><span>the primitives’ base styles</span></div>
+      <div class="hb-layer"><b><code>uispace-helpers</code></b><span>resets and helpers</span></div>
+    </div>
+    <div class="hb-layer-why">
+      <div><b>shadcn/ui</b><code>cn(&quot;px-4 py-2 …&quot;, className)</code><span>The look is Tailwind classes in the component, so a class you pass has to be merged over them (<code>tailwind-merge</code>).</span></div>
+      <div><b>uispace</b><code>className</code><span>The look is in the theme’s layers, so a class you pass is simply added, and wins.</span></div>
+    </div>
+    <figcaption>Later layers win, and CSS outside any layer beats them all, whatever the specificity. That is why a uispace component needs no <code>cn()</code>.</figcaption>
+  </figure>`
+  const classUse: Partial<Record<Fw, string>> = {
+    react: `<StatCard className="mt-6 max-w-sm" label="Revenue" value={48210} />`,
+    vue: `<StatCard class="mt-6 max-w-sm" label="Revenue" :value="48210" />`,
+    svelte: `<StatCard class="mt-6 max-w-sm" label="Revenue" value={48210} />`,
+    solid: `<StatCard class="mt-6 max-w-sm" label="Revenue" value={48210} />`,
+    angular: `<us-stat-card class="mt-6 max-w-sm" [label]="'Revenue'" [value]="48210" />`,
+    web: `<us-stat-card class="mt-6 max-w-sm"></us-stat-card>
+<!-- or: card.className = 'mt-6 max-w-sm' -->`,
+  }
   const css = `/* Your stylesheet, loaded after the theme. Unlayered, so it wins. */
 [data-slot="toggle-group"] {
   border-radius: 999px;
 }
-
 [data-slot="toggle-group-item"][aria-pressed="true"] {
   font-weight: 600;
 }
-
-/* One place only: scope it under something of yours. */
+/* One place only: scope it under a class of yours. */
 .settings [data-slot="toggle-group-pill"] {
+  background: var(--us-selected-bg);
+}`
+  const partCss = `/* The reaction bar's picker is a UI SDK popover: its uispace name is data-part. */
+[data-part="reaction-bar-picker"] {
+  border-radius: 16px;
+}
+[data-part="reaction-bar-more"][data-open] {
   background: var(--us-selected-bg);
 }`
   const tailwind = `/* app.css: put the theme's layers between Tailwind's, so utilities still win. */
 @layer theme, base, uispace-helpers, ui-sdk, uispace, components, utilities;
 @import "tailwindcss";
 @import "@uispace/theme";`
-  const tailwindUse = `<!-- Style parts from the outside with arbitrary variants -->
-<div class="**:data-[slot=card-title]:text-lg **:data-[slot=card-footer]:justify-end">
-  <Card title="Usage">…</Card>
-</div>`
+  const tailwindUse = `<!-- A class on the component lands on its root; reach the parts with variants -->
+<Card className="max-w-md **:data-[slot=card-title]:text-lg **:data-[slot=card-footer]:justify-end">…</Card>`
   return page('hb-styling', `
-    ${head('Styling', 'uispace components have no class names to remember and no styling props. Each part has a name, each state is an attribute, and your CSS selects them.')}
-    ${figure}
+    ${head('Styling', 'Style a uispace component the way you style any element: give it a class, select its parts by name, or edit the file. Your CSS always wins, so there is no <code>cn()</code> and nothing to merge.')}
+    ${layers}
+    ${h2('code', 'Give it a class', 'class')}
+    ${p('Every component takes a class, <code>className</code> in React and <code>class</code> everywhere else, and puts it on its root element. The root has no classes of its own, so yours is not merged with anything: it is just there, and because the theme sits in cascade layers, it wins over the theme. Margins, widths, grid placement and Tailwind utilities all work the way they do on a <code>div</code>.')}
+    ${fwSnippet(classUse, { react: 'Page.tsx', vue: 'Page.vue', svelte: '+page.svelte', solid: 'Page.tsx', angular: 'page.ts', web: 'index.html' })}
+    ${p('In Angular and Web Components the element you write (<code>&lt;us-stat-card&gt;</code>) lays out as if it weren’t there (<code>display: contents</code>) and hands its class to the root, so the class styles the card itself, as in the other frameworks.')}
     ${h2('target', 'Target a part by its name', 'parts')}
-    ${p('Every element a component renders that you might want to style has a <code>data-slot</code>: the component\'s name for its root (<code>toggle-group</code>) and <code>name-part</code> for the rest (<code>toggle-group-item</code>). The same names are used in all six frameworks, so one stylesheet styles React, Vue, Svelte, Solid, Angular and Web Components alike. Each component page lists its parts in <b>Anatomy</b>.')}
+    ${figure}
+    ${p('Every element a component renders that you might want to style has a name: <code>data-slot</code>, the component’s name for its root (<code>toggle-group</code>) and <code>name-part</code> for the rest (<code>toggle-group-item</code>). The same names are used in all six frameworks, so one stylesheet styles React, Vue, Svelte, Solid, Angular and Web Components alike. Each component page lists its parts in <b>Anatomy</b>.')}
     ${snippet(css, 'app.css')}
+    ${p('Parts that are a UI SDK primitive (a popover, radio group, tab list, tree or navigation menu inside a component) are named by <code>data-part</code> instead: there <code>data-slot</code> is UI SDK’s own name for the primitive’s part, the same in every component. Anatomy shows whichever the part has.')}
+    ${snippet(partCss, 'app.css')}
     ${h2('flag', 'State lives in attributes', 'state')}
     ${p('When a part changes state the component sets an attribute rather than a class, using the ARIA attribute where one exists. The ones you will meet most:')}
     ${table(['Attribute', 'Means', 'Seen on'], [
@@ -78,22 +113,23 @@ export function styling() {
     ${h2('vars', 'Tune it with variables', 'variables')}
     ${p('Many components read CSS variables you can set from outside instead of overriding rules: the alert\'s tone is <code>--alert-tone</code>, a chart\'s series colours are <code>--us-chart-1</code> to <code>--us-chart-6</code>, the theme\'s radius is <code>--ui-radius</code>. Each component page lists its own under <b>CSS variables</b>; the global ones are on <a href="/themes/">Themes and modes</a>.')}
     ${snippet(`[data-slot="alert"][data-variant="info"] {\n  --alert-tone: oklch(0.6 0.16 280);\n}`, 'app.css')}
-    ${h2('layers', 'Why your CSS wins', 'cascade')}
-    ${p('The theme keeps all of its rules in cascade layers (<code>uispace-helpers</code>, <code>ui-sdk</code>, <code>uispace</code>). Rules outside any layer beat every layer, whatever their specificity, so a plain selector in your own stylesheet overrides the theme without <code>!important</code>. <a href="/philosophy/#styling">Philosophy</a> draws the layers.')}
     ${h2('wind', 'With Tailwind', 'tailwind')}
-    ${p('Tailwind v4 also puts its styles in layers, and a later layer wins. Name the order once, before the imports, so Tailwind\'s utilities sit above uispace:')}
+    ${p('Tailwind v4 also puts its styles in layers, and a later layer wins. Name the order once, before the imports, so Tailwind\'s utilities sit above uispace (the picture at the top):')}
     ${snippet(tailwind, 'app.css')}
-    ${p('Then style parts from a wrapper with Tailwind\'s data and descendant variants, or add classes to the elements in your component file, which is yours to edit.')}
-    ${snippet(tailwindUse, 'Usage.html')}
+    ${p('Then utilities in a component\'s class style its root, and Tailwind\'s data and descendant variants reach its parts:')}
+    ${snippet(tailwindUse, 'Usage.tsx')}
+    ${h2('file', 'Or edit the file', 'file')}
+    ${p('The component file the CLI copies in is yours: put classes on any part, change the markup, add a variant. The behaviour stays in <code>@uispace/core</code>, so editing the file never costs you its fixes. <a href="/customization/">Customization</a> shows how.')}
+    ${h2('faq', 'Questions', 'faq')}
+    ${faqList(PAGE_FAQ.styling)}
     ${next([
+      ['Animation', '/animation/', 'animated', 'What moves, and how to change it'],
       ['Themes and modes', '/themes/', 'palette', 'Colours, radius and springs for everything'],
       ['Customization', '/customization/', 'wrench', 'Add a variant, change the markup'],
       ['Dark mode', '/dark-mode/', 'scheme', 'Follow the system, or let people choose'],
-      ['Animation', '/animation/', 'animated', 'The springs behind every transition'],
     ])}
   `)
 }
-
 // ================================================================ Animation
 
 /** The three theme springs, drawn from the stops the theme ships (apps/site/data/springs.json). */
@@ -114,6 +150,26 @@ const springChart = () => {
 }
 
 export function animation() {
+  const tokensUse = `/* Inside no-preference, so reduced motion still takes every duration to 0 */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    /* Every press, toggle and small move, a little quicker */
+    --us-spring-snappy-duration: 320ms;
+    /* Things that arrive (pills, badges, toasts) without the bounce */
+    --us-spring-bouncy: var(--us-spring-snappy);
+    --us-spring-bouncy-duration: var(--us-spring-snappy-duration);
+  }
+}`
+  const oneUse = `/* Toasts: a slower, plain slide in */
+[data-slot="toast"] {
+  transition-duration: 400ms;
+  transition-timing-function: ease-out;
+}
+/* JSON viewer: rows appear at once instead of fading in */
+[data-part="json-viewer-label"],
+[data-part="json-viewer-close"] {
+  animation: none;
+}`
   const cssUse = `[data-slot="badge"] {
   transition: scale var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
 }
@@ -219,12 +275,25 @@ width.set(240)
 // width.state.value`,
   }
   return page('hb-animation', `
-    ${head('Animation', 'Motion in uispace comes from one place: three springs in the theme for state changes, anime.js for anything driven by a gesture or by you, and reduced motion respected by all of it.')}
+    ${head('Animation', 'Almost everything that moves in a uispace component is CSS in the theme, so you change it the way you change its look: a token for everything, or a rule for one part. Motion that follows your hand runs on anime.js in <code>@uispace/core</code>.')}
     ${springChart()}
-    ${h2('palette', 'Springs in CSS', 'css-springs')}
-    ${p('The theme ships its springs as CSS <code>linear()</code> curves with a matching duration, generated from real spring physics. Use them in your own transitions and your parts will move like the components do:')}
+    ${h2('flow', 'What moves, and where to change it', 'where')}
+    ${table(['What moves', 'For example', 'Change it with'], [
+      ['State changes: transitions in the theme', 'a menu opening, a tab pill sliding, an accordion, a toast', 'the spring tokens for every component; <code>transition</code> on a part for one'],
+      ['Arrivals: entry animations in the theme', 'rows fading in, emoji popping in, a badge landing', '<code>animation</code> on the part: other durations or delays, or <code>none</code>'],
+      ['Gestures: springs in <code>@uispace/core</code>', 'a card thrown off a deck, a sheet snapping, a toast swiped away, coverflow', 'set per component in core, starting at the speed of your hand; reduced motion turns them off'],
+      ['Your own elements', 'anything you build next to the components', '<code>Motion</code>, <code>Presence</code> and <code>useSpring</code>, below'],
+    ])}
+    ${p('The first two rows are most of it, and they are plain CSS in the <code>uispace</code> layer: a rule of yours beats them like any other style (<a href="/styling/#cascade">why</a>).')}
+    ${h2('palette', 'Retune every component at once', 'tokens')}
+    ${p('The theme ships three springs as CSS <code>linear()</code> curves with a duration each, generated from real spring physics, and every transition in the theme uses one of them. Change a token on <code>:root</code> and every component that uses it follows; <a href="/themes/">Themes and modes</a> lists them.')}
+    ${snippet(tokensUse, 'app.css')}
+    ${h2('target', 'Change one component', 'one')}
+    ${p('Select the part by its name (<a href="/styling/#parts">Styling</a>) and set its <code>transition</code> or <code>animation</code>. Each component page lists the parts in its <b>Anatomy</b>, and the states it animates between in <b>Data attributes</b>.')}
+    ${snippet(oneUse, 'app.css')}
+    ${h2('sparkles', 'Springs in your own CSS', 'css-springs')}
+    ${p('Use the same tokens in your own transitions and your parts will move like the components do:')}
     ${snippet(cssUse, 'app.css')}
-    ${p('To retune everything at once, override the curve and duration tokens on <code>:root</code>; <a href="/themes/">Themes and modes</a> lists them.')}
     ${h2('animated', 'Motion and Presence', 'motion')}
     ${p('For your own elements, <code>Motion</code> animates to whatever <code>animate</code> says whenever it changes, and <code>Presence</code> keeps a removed element on the page until its <code>exit</code> animation has finished. It is the same engine the components use, in each framework\'s idiom:')}
     ${fwSnippet(motion, { react: 'Saved.tsx', vue: 'Saved.vue', svelte: 'Saved.svelte', solid: 'Saved.tsx', angular: 'saved.ts', web: 'main.ts' })}
@@ -243,6 +312,8 @@ width.set(240)
     ${p('It is on the <a href="/utilities/">Utilities</a> page with the rest: <code>useInertia</code> for things that glide after a fling, <code>useParallax</code>, and <code>useReducedMotion</code>.')}
     ${h2('a11y', 'Reduced motion', 'reduced-motion')}
     ${p('When someone has asked their system for less motion, the three spring durations become 0 ms, <code>Motion</code> and every spring land on their target at once, loops stop and canvases draw one still frame. The interface still changes state; it just doesn\'t travel there. If you animate something yourself, check <code>useReducedMotion</code> or use the spring tokens, and you get the same behaviour for free.')}
+    ${h2('faq', 'Questions', 'faq')}
+    ${faqList(PAGE_FAQ.animation)}
     ${next([
       ['Philosophy', '/philosophy/#motion', 'compass', 'How gestures and springs fit together'],
       ['Utilities', '/utilities/', 'utils', 'useSpring, useInertia, useReducedMotion'],

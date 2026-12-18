@@ -12,6 +12,12 @@ export class DeployPipelineElement extends HTMLElement {
     onFinish: (detail) => this.dispatchEvent(new CustomEvent('finish', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #stages: Stage[] = [] as Stage[]
   get stages(): Stage[] { return this.#stages }
@@ -31,6 +37,8 @@ export class DeployPipelineElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -90,6 +98,7 @@ export class DeployPipelineElement extends HTMLElement {
       attr(n0, 'data-running', state.running ? '' : undefined)
       attr(n0, 'data-failed', state.failed ? '' : undefined)
       attr(n0, 'data-done', state.done ? '' : undefined)
+      attr(n0, 'class', this.className)
       n3.data = text(state.summary)
       n4.toggleAttribute('disabled', Boolean(state.running))
       n5.data = text(state.action)
@@ -98,6 +107,7 @@ export class DeployPipelineElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'deploy-pipeline', controller: controller, agent: {'actions':{'deploy':'Run the deploy pipeline.'},'confirm':{'deploy':'Run the deploy pipeline.'}} })
     controller.mount(root)
   }
@@ -105,6 +115,7 @@ export class DeployPipelineElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

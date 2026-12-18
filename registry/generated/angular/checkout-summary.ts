@@ -11,7 +11,7 @@ import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
   imports: [Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="checkout-summary" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="checkout-summary" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="checkout-summary-grid" [attr.data-done]="state().done ? '' : undefined">
         <div data-slot="checkout-summary-main">
           @if (!state().done) {
@@ -91,6 +91,8 @@ export class CheckoutSummary {
   readonly currency = input<string>()
   readonly tax = input<number>()
   readonly place = output<{ total: number; delivery: string }>()
+  /** The class on <us-checkout-summary>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createCheckoutSummary({
     lines: [] as CheckoutLine[],

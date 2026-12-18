@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createCommentThread, type ThreadComment } from '@uispace/core/comment-thread'
 
-  let { comments, onlike }: {
+  let { comments, onlike, class: className }: {
     comments: ThreadComment[]
     onlike?: (event: { id: string; liked: boolean }) => void
+    class?: string
   } = $props()
 
   const controller = createCommentThread({
@@ -28,7 +29,7 @@
   })
 </script>
 
-<ul data-slot="comment-thread" bind:this={root}>
+<ul data-slot="comment-thread" bind:this={root} class={className}>
   {#each view.comments as c (c.id)}
     <li data-slot="comment-thread-item" style:--i={c.i}>
       <article data-slot="comment-thread-comment">

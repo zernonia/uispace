@@ -11,6 +11,9 @@ export interface MusicDiscoverProps {
   subheading?: string
   albums: SwipeDeckItem[]
   onKeep?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function MusicDiscover(props: MusicDiscoverProps) {
@@ -32,7 +35,7 @@ export function MusicDiscover(props: MusicDiscoverProps) {
   }, [controller])
 
   return (
-    <section data-slot="music-discover" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="music-discover" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

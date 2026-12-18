@@ -13,6 +13,9 @@ export interface NotificationCenterProps {
   items: Notice[]
   groups: SettingsGroup[]
   onOpen?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function NotificationCenter(props: NotificationCenterProps) {
@@ -35,7 +38,7 @@ export function NotificationCenter(props: NotificationCenterProps) {
   }, [controller])
 
   return (
-    <section data-slot="notification-center" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="notification-center" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

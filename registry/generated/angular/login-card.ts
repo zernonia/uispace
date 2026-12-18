@@ -8,7 +8,7 @@ import { createLoginCard } from '@uispace/core/blocks/login-card'
   selector: 'us-login-card',
   host: { style: 'display: contents' },
   template: `
-    <form data-slot="login-card" data-block novalidate>
+    <form data-slot="login-card" data-block novalidate [attr.class]="hostClass()">
       <span data-slot="login-card-logo" aria-hidden="true"></span>
       <h2>{{ state().heading }}</h2>
       <p data-slot="login-card-subtitle">{{ state().subtitle }}</p>
@@ -54,6 +54,8 @@ export class LoginCard {
   readonly login = output<{ email: string; password: string }>()
   readonly provider = output<{ provider: string }>()
   readonly link = output<{ link: 'forgot' | 'signup' }>()
+  /** The class on <us-login-card>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createLoginCard({
     heading: undefined,

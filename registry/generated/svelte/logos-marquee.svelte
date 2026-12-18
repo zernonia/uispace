@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createLogosMarquee } from '@uispace/core/blocks/logos-marquee'
 
-  let { heading, logos, duration }: {
+  let { heading, logos, duration, class: className }: {
     heading?: string
     logos: string[]
     duration?: number
+    class?: string
   } = $props()
 
   const controller = createLogosMarquee({
@@ -32,7 +33,7 @@
   })
 </script>
 
-<section data-slot="logos-marquee" data-block="" bind:this={root} style:--duration={view.duration}>
+<section data-slot="logos-marquee" data-block="" bind:this={root} class={className} style:--duration={view.duration}>
   {#if view.heading}
     <p data-slot="logos-marquee-heading">{view.heading}</p>
   {/if}

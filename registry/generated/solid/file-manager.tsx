@@ -12,6 +12,9 @@ export interface FileManagerProps {
   files: FileNode[]
   onUpload?: (event: { name: string }) => void
   onOpen?: (event: { id: string; path: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function FileManager(props: FileManagerProps) {
@@ -39,7 +42,7 @@ export function FileManager(props: FileManagerProps) {
   })
 
   return (
-    <section data-slot="file-manager" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="file-manager" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       </Show>

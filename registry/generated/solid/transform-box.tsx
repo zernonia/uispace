@@ -8,6 +8,9 @@ export interface TransformBoxProps {
   disableSnap?: boolean
   onChange?: (event: { items: BoardItem[] }) => void
   onSelect?: (event: { id: string | null }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function TransformBox(props: TransformBoxProps) {
@@ -33,7 +36,7 @@ export function TransformBox(props: TransformBoxProps) {
   })
 
   return (
-    <div data-slot="transform-box" ref={root} data-mode={state().mode || undefined}>
+    <div data-slot="transform-box" ref={root} data-mode={state().mode || undefined} class={props.class}>
       <div data-slot="transform-box-board" tabindex="-1" role="group" aria-roledescription="design board" aria-label={state().summary}>
         <For each={state().items} keyed={(i: any) => i.id}>
           {(i$: () => any) => (

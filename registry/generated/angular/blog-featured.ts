@@ -8,7 +8,7 @@ import { createBlogFeatured, type FeaturedPost } from '@uispace/core/blocks/blog
   selector: 'us-blog-featured',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="blog-featured" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="blog-featured" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="block-head">
         <h2>{{ state().heading }}</h2>
         <p>{{ state().subheading }}</p>
@@ -66,6 +66,8 @@ export class BlogFeatured {
   readonly subheading = input<string>()
   readonly posts = input.required<FeaturedPost[]>()
   readonly open = output<{ id: string }>()
+  /** The class on <us-blog-featured>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createBlogFeatured({
     heading: undefined as unknown as string,

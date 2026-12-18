@@ -4,12 +4,13 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createSwipeDeck, type SwipeDeckItem, type SwipeDeckSwipe } from '@uispace/core/swipe-deck'
 
-  let { items, onswipe, onundo, card, empty }: {
+  let { items, onswipe, onundo, card, empty, class: className }: {
     items: SwipeDeckItem[]
     onswipe?: (event: SwipeDeckSwipe) => void
     onundo?: (event: SwipeDeckSwipe) => void
     card?: Snippet<[SwipeDeckItem]>
     empty?: Snippet
+    class?: string
   } = $props()
 
   const controller = createSwipeDeck({
@@ -32,7 +33,7 @@
   })
 </script>
 
-<div data-slot="swipe-deck">
+<div data-slot="swipe-deck" class={className}>
   <div data-slot="swipe-deck-stack" bind:this={stack}>
     {#each view.cards as item (item.id)}
       <article data-slot="swipe-deck-card" data-card="" data-id={item.id} style:--swipe-deck-card-color={item.color}>

@@ -13,6 +13,9 @@ export interface EventTicketProps {
   code: string
   hue?: number
   onTear?: (event: { code: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function EventTicket(props: EventTicketProps) {
@@ -38,7 +41,7 @@ export function EventTicket(props: EventTicketProps) {
   }, [controller])
 
   return (
-    <div data-slot="event-ticket" ref={root} data-torn={state.torn ? '' : undefined} style={{ '--hue': state.hue } as CSSProperties}>
+    <div data-slot="event-ticket" ref={root} data-torn={state.torn ? '' : undefined} className={props.className} style={{ '--hue': state.hue } as CSSProperties}>
       <div data-slot="event-ticket-card">
         <div data-slot="event-ticket-main">
           <small data-slot="event-ticket-kicker">Admit one</small>

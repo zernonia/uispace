@@ -14,6 +14,9 @@ export interface VideoCourseProps {
   poster?: string
   src?: string
   onComplete?: (event: { id: string; done: number; total: number }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function VideoCourse(props: VideoCourseProps) {
@@ -38,7 +41,7 @@ export function VideoCourse(props: VideoCourseProps) {
   }, [controller])
 
   return (
-    <section data-slot="video-course" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="video-course" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

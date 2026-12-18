@@ -4,9 +4,10 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createDotField } from '@uispace/scenes/dot-field'
 
-  let { color, children }: {
+  let { color, children, class: className }: {
     color?: string
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createDotField({
@@ -27,7 +28,7 @@
   })
 </script>
 
-<div data-slot="dot-field" bind:this={root}>
+<div data-slot="dot-field" bind:this={root} class={className}>
   <canvas data-slot="dot-field-canvas" aria-hidden="true"></canvas>
   <div data-slot="dot-field-content">{@render children?.()}</div>
 </div>

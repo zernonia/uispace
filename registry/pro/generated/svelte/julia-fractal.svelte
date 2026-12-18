@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createJuliaFractal } from '@uispace/pro/julia-fractal'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createJuliaFractal({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="julia-fractal" bind:this={root}>
+<div data-slot="julia-fractal" bind:this={root} class={className}>
   <canvas data-slot="julia-fractal-canvas" aria-hidden="true"></canvas>
   <div data-slot="julia-fractal-content">{@render children?.()}</div>
 </div>

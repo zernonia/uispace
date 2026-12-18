@@ -11,6 +11,9 @@ export interface ProjectTeamProps {
   projects: PreviewItem[]
   people: TooltipPerson[]
   note?: string
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function ProjectTeam(props: ProjectTeamProps) {
@@ -40,7 +43,7 @@ export function ProjectTeam(props: ProjectTeamProps) {
   })
 
   return (
-    <section data-slot="project-team" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="project-team" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       </Show>

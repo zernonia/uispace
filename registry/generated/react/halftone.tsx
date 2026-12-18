@@ -8,6 +8,8 @@ export interface HalftoneProps {
   color?: string
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Halftone(props: HalftoneProps) {
@@ -22,7 +24,7 @@ export function Halftone(props: HalftoneProps) {
   }, [controller])
 
   return (
-    <div data-slot="halftone" ref={root}>
+    <div data-slot="halftone" ref={root} className={props.className}>
       <canvas data-slot="halftone-canvas" aria-hidden="true"></canvas>
       <div data-slot="halftone-content">{props.children}</div>
     </div>

@@ -8,7 +8,7 @@ import { createLowPolyPlanet } from '@uispace/pro/low-poly-planet'
   selector: 'us-low-poly-planet',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="low-poly-planet">
+    <div data-slot="low-poly-planet" [attr.class]="hostClass()">
       <canvas data-slot="low-poly-planet-canvas" aria-hidden="true"></canvas>
       <div data-slot="low-poly-planet-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createLowPolyPlanet } from '@uispace/pro/low-poly-planet'
 export class LowPolyPlanet {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-low-poly-planet>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createLowPolyPlanet({
     colors: undefined,

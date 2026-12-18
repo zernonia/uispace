@@ -11,7 +11,7 @@ import { OnboardingChecklist } from './onboarding-checklist'
   imports: [ProgressRing, OnboardingChecklist],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="onboarding-setup" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="onboarding-setup" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -35,6 +35,8 @@ export class OnboardingSetup {
   readonly tasks = input.required<OnboardingTask[]>()
   readonly listHeading = input<string>()
   readonly complete = output<{ id: string; done: number; total: number }>()
+  /** The class on <us-onboarding-setup>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createOnboardingSetup({
     heading: undefined,

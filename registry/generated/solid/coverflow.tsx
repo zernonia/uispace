@@ -6,6 +6,9 @@ import { createCoverflow, type CoverflowItem } from '@uispace/core/coverflow'
 export interface CoverflowProps {
   items: CoverflowItem[]
   onChange?: (event: { item: CoverflowItem; index: number }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Coverflow(props: CoverflowProps) {
@@ -28,7 +31,7 @@ export function Coverflow(props: CoverflowProps) {
   })
 
   return (
-    <div data-slot="coverflow" tabindex="0" role="group" aria-roledescription="carousel" ref={root}>
+    <div data-slot="coverflow" tabindex="0" role="group" aria-roledescription="carousel" ref={root} class={props.class}>
       <div data-slot="coverflow-stage">
         <For each={state().items} keyed={(item: any) => item.id}>
           {(item$: () => any) => (

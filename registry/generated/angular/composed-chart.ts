@@ -8,7 +8,7 @@ import { createComposedChart, type ComposedSeries, type ChartRow } from '@uispac
   selector: 'us-composed-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="composed-chart">
+    <figure data-slot="composed-chart" [attr.class]="hostClass()">
       <div data-slot="composed-chart-legend" role="group" aria-label="Series">
         @for (l of state().legend; track l.id) {
           <button type="button" data-slot="composed-chart-legend-item" [attr.data-kind]="l.kind" [attr.aria-pressed]="l.on ? 'true' : 'false'" (click)="controller.toggle(l.id)" [style.--c]="l.color">
@@ -81,6 +81,9 @@ export class ComposedChart {
   readonly data = input.required<ChartRow[]>()
   readonly curve = input<'smooth' | 'linear'>()
   readonly format = input<Intl.NumberFormatOptions>()
+
+  /** The class on <us-composed-chart>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createComposedChart({
     series: [] as ComposedSeries[],

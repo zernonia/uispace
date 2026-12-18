@@ -9,7 +9,7 @@
   import ReactionBar from './reaction-bar.svelte'
   import CommentThread from './comment-thread.svelte'
 
-  let { heading, subheading, title, editors, reactions, comments, body, onrename }: {
+  let { heading, subheading, title, editors, reactions, comments, body, onrename, class: className }: {
     heading?: string
     subheading?: string
     title: string
@@ -18,6 +18,7 @@
     comments: ThreadComment[]
     body?: string[]
     onrename?: (event: { title: string }) => void
+    class?: string
   } = $props()
 
   const controller = createCollabDoc({
@@ -51,7 +52,7 @@
   })
 </script>
 
-<section data-slot="collab-doc" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="collab-doc" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

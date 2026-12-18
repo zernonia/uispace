@@ -9,6 +9,8 @@ export interface CardFanProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function CardFan(props: CardFanProps) {
@@ -24,7 +26,7 @@ export function CardFan(props: CardFanProps) {
   }, [controller])
 
   return (
-    <div data-slot="card-fan" ref={root}>
+    <div data-slot="card-fan" ref={root} className={props.className}>
       <canvas data-slot="card-fan-canvas" aria-hidden="true"></canvas>
       <div data-slot="card-fan-content">{props.children}</div>
     </div>

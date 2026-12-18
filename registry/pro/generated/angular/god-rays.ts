@@ -8,7 +8,7 @@ import { createGodRays } from '@uispace/pro/god-rays'
   selector: 'us-god-rays',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="god-rays">
+    <div data-slot="god-rays" [attr.class]="hostClass()">
       <canvas data-slot="god-rays-canvas" aria-hidden="true"></canvas>
       <div data-slot="god-rays-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createGodRays } from '@uispace/pro/god-rays'
 export class GodRays {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-god-rays>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createGodRays({
     colors: undefined,

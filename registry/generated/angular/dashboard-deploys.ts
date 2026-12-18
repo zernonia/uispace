@@ -12,7 +12,7 @@ import { LogViewer } from './log-viewer'
   imports: [DeployPipeline, CommitList, LogViewer],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="dashboard-deploys" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="dashboard-deploys" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -36,6 +36,8 @@ export class DashboardDeploys {
   readonly lines = input.required<LogLine[]>()
   readonly branch = input<string>()
   readonly finish = output<{ ok: boolean; stage?: string }>()
+  /** The class on <us-dashboard-deploys>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createDashboardDeploys({
     heading: undefined,

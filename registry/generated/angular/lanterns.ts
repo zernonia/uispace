@@ -8,7 +8,7 @@ import { createLanterns } from '@uispace/scenes/lanterns'
   selector: 'us-lanterns',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="lanterns">
+    <div data-slot="lanterns" [attr.class]="hostClass()">
       <canvas data-slot="lanterns-canvas" aria-hidden="true"></canvas>
       <div data-slot="lanterns-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createLanterns } from '@uispace/scenes/lanterns'
 export class Lanterns {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-lanterns>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createLanterns({
     colors: undefined,

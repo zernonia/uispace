@@ -6,7 +6,7 @@
   import VideoPlayer from './video-player.svelte'
   import ProgressRing from './progress-ring.svelte'
 
-  let { heading, subheading, course, lessons, poster, src, oncomplete }: {
+  let { heading, subheading, course, lessons, poster, src, oncomplete, class: className }: {
     heading?: string
     subheading?: string
     course: string
@@ -14,6 +14,7 @@
     poster?: string
     src?: string
     oncomplete?: (event: { id: string; done: number; total: number }) => void
+    class?: string
   } = $props()
 
   const controller = createVideoCourse({
@@ -45,7 +46,7 @@
   })
 </script>
 
-<section data-slot="video-course" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="video-course" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

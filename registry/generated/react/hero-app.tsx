@@ -11,6 +11,9 @@ export interface HeroAppProps {
   rating?: string
   interval?: number
   onStore?: (event: { store: 'apple' | 'google' }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function HeroApp(props: HeroAppProps) {
@@ -34,7 +37,7 @@ export function HeroApp(props: HeroAppProps) {
   }, [controller])
 
   return (
-    <section data-slot="hero-app" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="hero-app" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <div data-slot="hero-app-copy">
         <h1>{state.heading}</h1>
         <p>{state.subheading}</p>

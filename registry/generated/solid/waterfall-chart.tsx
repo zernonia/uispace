@@ -6,6 +6,9 @@ import { createWaterfallChart, type WaterfallStep } from '@uispace/core/waterfal
 export interface WaterfallChartProps {
   data: WaterfallStep[]
   format?: Intl.NumberFormatOptions
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function WaterfallChart(props: WaterfallChartProps) {
@@ -29,7 +32,7 @@ export function WaterfallChart(props: WaterfallChartProps) {
   })
 
   return (
-    <figure data-slot="waterfall-chart" ref={root}>
+    <figure data-slot="waterfall-chart" ref={root} class={props.class}>
       <div data-slot="waterfall-chart-key" aria-hidden="true">
         <span data-kind="up">{'Increase'}</span>
         <span data-kind="down">{'Decrease'}</span>

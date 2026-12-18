@@ -13,6 +13,9 @@ export interface DashboardUptimeProps {
   latency: ChartDatum[]
   status?: StatusKind
   label?: string
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function DashboardUptime(props: DashboardUptimeProps) {
@@ -44,7 +47,7 @@ export function DashboardUptime(props: DashboardUptimeProps) {
   })
 
   return (
-    <section data-slot="dashboard-uptime" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="dashboard-uptime" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       </Show>

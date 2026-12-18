@@ -7,7 +7,7 @@
   import Status from './status.svelte'
   import Chat from './chat.svelte'
 
-  let { heading, subheading, messages, agents, quick, answers, onsend }: {
+  let { heading, subheading, messages, agents, quick, answers, onsend, class: className }: {
     heading?: string
     subheading?: string
     messages: ChatMessage[]
@@ -15,6 +15,7 @@
     quick?: string[]
     answers?: Record<string, string>
     onsend?: (event: { text: string }) => void
+    class?: string
   } = $props()
 
   const controller = createSupportChat({
@@ -46,7 +47,7 @@
   })
 </script>
 
-<section data-slot="support-chat" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="support-chat" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

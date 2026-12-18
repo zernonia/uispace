@@ -8,7 +8,7 @@ import { createHeroRotating } from '@uispace/core/blocks/hero-rotating'
   selector: 'us-hero-rotating',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="hero-rotating" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="hero-rotating" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="hero-rotating-layout">
         <h1>
           <span aria-hidden="true">
@@ -41,6 +41,8 @@ export class HeroRotating {
   readonly secondary = input<string>()
   readonly interval = input<number>()
   readonly action = output<{ action: 'primary' | 'secondary' }>()
+  /** The class on <us-hero-rotating>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createHeroRotating({
     title: undefined as unknown as string,

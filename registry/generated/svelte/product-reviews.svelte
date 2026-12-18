@@ -5,11 +5,12 @@
   import { createProductReviews, type ReviewItem } from '@uispace/core/blocks/product-reviews'
   import RatingSummary from './rating-summary.svelte'
 
-  let { heading, subheading, reviews, onfilter }: {
+  let { heading, subheading, reviews, onfilter, class: className }: {
     heading?: string
     subheading?: string
     reviews: ReviewItem[]
     onfilter?: (event: { stars: number | null }) => void
+    class?: string
   } = $props()
 
   const controller = createProductReviews({
@@ -35,7 +36,7 @@
   })
 </script>
 
-<section data-slot="product-reviews" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="product-reviews" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

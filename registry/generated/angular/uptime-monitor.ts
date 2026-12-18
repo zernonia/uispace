@@ -12,7 +12,7 @@ import { UptimeBars } from './uptime-bars'
   imports: [Status, TileMap, UptimeBars],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="uptime-monitor" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="uptime-monitor" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -57,6 +57,8 @@ export class UptimeMonitor {
   readonly regions = input.required<EdgeRegion[]>()
   readonly selected = input<string>()
   readonly select = output<{ id: string }>()
+  /** The class on <us-uptime-monitor>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createUptimeMonitor({
     heading: undefined,

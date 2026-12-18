@@ -8,7 +8,7 @@ import { createInkSmoke } from '@uispace/pro/ink-smoke'
   selector: 'us-ink-smoke',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="ink-smoke">
+    <div data-slot="ink-smoke" [attr.class]="hostClass()">
       <canvas data-slot="ink-smoke-canvas" aria-hidden="true"></canvas>
       <div data-slot="ink-smoke-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createInkSmoke } from '@uispace/pro/ink-smoke'
 export class InkSmoke {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-ink-smoke>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createInkSmoke({
     colors: undefined,

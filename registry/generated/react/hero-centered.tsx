@@ -11,6 +11,9 @@ export interface HeroCenteredProps {
   primary?: string
   secondary?: string
   onAction?: (event: HeroAction) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function HeroCentered(props: HeroCenteredProps) {
@@ -34,7 +37,7 @@ export function HeroCentered(props: HeroCenteredProps) {
   }, [controller])
 
   return (
-    <section data-slot="hero-centered" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="hero-centered" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <div data-slot="hero-centered-inner">
         {state.badge ? (
           <span data-slot="hero-centered-badge"><i>New</i>{state.badge}</span>

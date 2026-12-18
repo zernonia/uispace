@@ -10,6 +10,9 @@ export interface PillTabsProps {
   items: PillTab[]
   value?: string
   onChange?: (event: { item: PillTab }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function PillTabs(props: PillTabsProps) {
@@ -30,7 +33,7 @@ export function PillTabs(props: PillTabsProps) {
   }, [controller])
 
   return (
-    <div data-slot="pill-tabs" ref={root}>
+    <div data-slot="pill-tabs" ref={root} className={props.className}>
       <span data-slot="pill-tabs-hover" aria-hidden="true"></span>
       <span data-slot="pill-tabs-pill" aria-hidden="true"></span>
       <Tabs data-part="pill-tabs-root" value={state.value} onValueChange={($value: any) => controller.select($value)}>

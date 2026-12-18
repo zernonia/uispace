@@ -11,7 +11,7 @@ import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
   imports: [Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="settings-profile" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="settings-profile" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <form data-slot="settings-profile-card" [attr.data-dirty]="state().dirty ? '' : undefined">
         <header>
           <h2>Profile</h2>
@@ -64,6 +64,8 @@ export class SettingsProfile {
   readonly profile = input.required<Profile>()
   readonly hues = input<number[]>()
   readonly save = output<Profile>()
+  /** The class on <us-settings-profile>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSettingsProfile({
     profile: undefined as unknown as Profile,

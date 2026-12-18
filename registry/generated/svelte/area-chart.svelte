@@ -4,12 +4,13 @@
   import { onMount, untrack } from 'svelte'
   import { createAreaChart, type ChartSeries, type ChartRow } from '@uispace/core/area-chart'
 
-  let { series, data, stacked, curve, format }: {
+  let { series, data, stacked, curve, format, class: className }: {
     series: ChartSeries[]
     data: ChartRow[]
     stacked?: boolean
     curve?: 'smooth' | 'linear'
     format?: Intl.NumberFormatOptions
+    class?: string
   } = $props()
 
   const controller = createAreaChart({
@@ -38,7 +39,7 @@
   })
 </script>
 
-<figure data-slot="area-chart" bind:this={root}>
+<figure data-slot="area-chart" bind:this={root} class={className}>
   <div data-slot="area-chart-legend" role="group" aria-label="Series">
     {#each view.legend as l (l.id)}
       <button type="button" data-slot="area-chart-legend-item" aria-pressed={l.on ? 'true' : 'false'} onclick={() => controller.toggle(l.id)} style:--c={l.color}>

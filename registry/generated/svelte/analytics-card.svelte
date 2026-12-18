@@ -5,13 +5,14 @@
   import { createAnalyticsCard, type MapPoint, type GeoInput } from '@uispace/maps/blocks/analytics-card'
   import DotMap from './dot-map.svelte'
 
-  let { label, value, previous, period, geo, points }: {
+  let { label, value, previous, period, geo, points, class: className }: {
     label?: string
     value: number
     previous?: number
     period?: string
     geo: GeoInput
     points: MapPoint[]
+    class?: string
   } = $props()
 
   const controller = createAnalyticsCard({
@@ -42,7 +43,7 @@
   })
 </script>
 
-<article data-slot="analytics-card" bind:this={root}>
+<article data-slot="analytics-card" bind:this={root} class={className}>
   <header data-slot="analytics-card-head">
     <small>{view.label}</small>
     <p>

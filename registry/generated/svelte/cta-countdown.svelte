@@ -4,13 +4,14 @@
   import { onMount, untrack } from 'svelte'
   import { createCtaCountdown } from '@uispace/core/blocks/cta-countdown'
 
-  let { title, subtitle, until, button, live, onaction }: {
+  let { title, subtitle, until, button, live, onaction, class: className }: {
     title: string
     subtitle?: string
     until: number | string
     button?: string
     live?: string
     onaction?: (event: { live: boolean }) => void
+    class?: string
   } = $props()
 
   const controller = createCtaCountdown({
@@ -40,7 +41,7 @@
   })
 </script>
 
-<section data-slot="cta-countdown" data-block="" bind:this={root} data-done={view.done ? '' : undefined}>
+<section data-slot="cta-countdown" data-block="" bind:this={root} data-done={view.done ? '' : undefined} class={className}>
   <div data-slot="cta-countdown-panel">
     <h2>{view.title}</h2>
     <p>{view.subtitle}</p>

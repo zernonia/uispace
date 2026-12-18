@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createPricingCompare, type CompareRow } from '@uispace/core/blocks/pricing-compare'
 
-  let { title, plans, rows }: {
+  let { title, plans, rows, class: className }: {
     title: string
     plans: string[]
     rows: CompareRow[]
+    class?: string
   } = $props()
 
   const controller = createPricingCompare({
@@ -32,7 +33,7 @@
   })
 </script>
 
-<section data-slot="pricing-compare" data-block="" bind:this={root}>
+<section data-slot="pricing-compare" data-block="" bind:this={root} class={className}>
   <header data-slot="block-head"><h2>{view.title}</h2></header>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div data-slot="pricing-compare-scroll" tabindex="0" role="region" aria-label={view.title}>

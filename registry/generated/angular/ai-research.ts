@@ -12,7 +12,7 @@ import { Sources } from './sources'
   imports: [PromptInput, Reasoning, Sources],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="ai-research" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="ai-research" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -46,6 +46,8 @@ export class AiResearch {
   readonly placeholder = input<string>()
   readonly models = input<PromptModel[]>()
   readonly ask = output<{ text: string }>()
+  /** The class on <us-ai-research>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createAiResearch({
     heading: undefined,

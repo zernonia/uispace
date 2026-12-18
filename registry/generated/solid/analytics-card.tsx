@@ -11,6 +11,9 @@ export interface AnalyticsCardProps {
   period?: string
   geo: GeoInput
   points: MapPoint[]
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function AnalyticsCard(props: AnalyticsCardProps) {
@@ -42,7 +45,7 @@ export function AnalyticsCard(props: AnalyticsCardProps) {
   })
 
   return (
-    <article data-slot="analytics-card" ref={root}>
+    <article data-slot="analytics-card" ref={root} class={props.class}>
       <header data-slot="analytics-card-head">
         <small>{state().label}</small>
         <p>

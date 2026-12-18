@@ -8,7 +8,7 @@ import { createFaqSplit, type Faq } from '@uispace/core/blocks/faq-split'
   selector: 'us-faq-split',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="faq-split" data-block>
+    <section data-slot="faq-split" data-block [attr.class]="hostClass()">
       <div data-slot="faq-split-layout">
         <header data-slot="faq-split-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
         <div data-slot="faq-split-list">
@@ -30,6 +30,9 @@ export class FaqSplit {
   readonly subtitle = input<string>()
   readonly items = input.required<Faq[]>()
   readonly open = input<string>()
+
+  /** The class on <us-faq-split>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createFaqSplit({
     title: undefined as unknown as string,

@@ -8,7 +8,7 @@ import { createGearTrain } from '@uispace/pro/gear-train'
   selector: 'us-gear-train',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="gear-train">
+    <div data-slot="gear-train" [attr.class]="hostClass()">
       <canvas data-slot="gear-train-canvas" aria-hidden="true"></canvas>
       <div data-slot="gear-train-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createGearTrain } from '@uispace/pro/gear-train'
 export class GearTrain {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-gear-train>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createGearTrain({
     colors: undefined,

@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createTruchet } from '@uispace/pro/truchet'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createTruchet({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="truchet" bind:this={root}>
+<div data-slot="truchet" bind:this={root} class={className}>
   <canvas data-slot="truchet-canvas" aria-hidden="true"></canvas>
   <div data-slot="truchet-content">{@render children?.()}</div>
 </div>

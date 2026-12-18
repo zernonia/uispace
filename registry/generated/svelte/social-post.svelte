@@ -7,7 +7,7 @@
   import Clipboard from './clipboard.svelte'
   import CommentThread from './comment-thread.svelte'
 
-  let { heading, subheading, author, avatar, byline, time, text, image, reactions, comments, link, onfollow }: {
+  let { heading, subheading, author, avatar, byline, time, text, image, reactions, comments, link, onfollow, class: className }: {
     heading?: string
     subheading?: string
     author: string
@@ -20,6 +20,7 @@
     comments: ThreadComment[]
     link?: string
     onfollow?: (event: { following: boolean }) => void
+    class?: string
   } = $props()
 
   const controller = createSocialPost({
@@ -61,7 +62,7 @@
   })
 </script>
 
-<section data-slot="social-post" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="social-post" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

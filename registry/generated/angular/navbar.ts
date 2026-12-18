@@ -11,7 +11,7 @@ import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuL
   imports: [NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList],
   host: { style: 'display: contents' },
   template: `
-    <header data-slot="navbar" data-block [attr.data-open]="state().open ? '' : undefined">
+    <header data-slot="navbar" data-block [attr.data-open]="state().open ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="navbar-bar">
         <span data-slot="navbar-brand"><i aria-hidden="true"></i>{{ state().brand }}</span>
         <nav uiNavigationMenu data-part="navbar-nav" aria-label="Main">
@@ -38,6 +38,8 @@ export class Navbar {
   readonly cta = input<string>()
   readonly value = input<string>()
   readonly navigate = output<{ id: string }>()
+  /** The class on <us-navbar>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createNavbar({
     brand: undefined as unknown as string,

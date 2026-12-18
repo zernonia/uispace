@@ -8,7 +8,7 @@ import { createJuliaFractal } from '@uispace/pro/julia-fractal'
   selector: 'us-julia-fractal',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="julia-fractal">
+    <div data-slot="julia-fractal" [attr.class]="hostClass()">
       <canvas data-slot="julia-fractal-canvas" aria-hidden="true"></canvas>
       <div data-slot="julia-fractal-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createJuliaFractal } from '@uispace/pro/julia-fractal'
 export class JuliaFractal {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-julia-fractal>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createJuliaFractal({
     colors: undefined,

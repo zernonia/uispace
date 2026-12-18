@@ -8,7 +8,7 @@ import { createContextMenu, type MenuEntry } from '@uispace/core/context-menu'
   selector: 'us-context-menu',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="context-menu">
+    <div data-slot="context-menu" [attr.class]="hostClass()">
       <div data-slot="context-menu-target" tabindex="0" aria-haspopup="menu">
         <ng-content>
 
@@ -38,6 +38,8 @@ import { createContextMenu, type MenuEntry } from '@uispace/core/context-menu'
 export class ContextMenu {
   readonly items = input<MenuEntry[]>()
   readonly select = output<{ item: MenuEntry }>()
+  /** The class on <us-context-menu>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createContextMenu({
     items: undefined,

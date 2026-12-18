@@ -8,7 +8,7 @@ import { createPromptInput, type PromptModel } from '@uispace/core/prompt-input'
   selector: 'us-prompt-input',
   host: { style: 'display: contents' },
   template: `
-    <form data-slot="prompt-input" [attr.data-loading]="state().loading ? '' : undefined">
+    <form data-slot="prompt-input" [attr.data-loading]="state().loading ? '' : undefined" [attr.class]="hostClass()">
       @if (state().files.length > 0) {
         <ul data-slot="prompt-input-files">
           @for (file of state().files; track file.id) {
@@ -45,6 +45,8 @@ export class PromptInput {
   readonly stop = output<{ value: string }>()
   readonly valueChange = output<{ value: string }>()
   readonly modelChange = output<{ model: string }>()
+  /** The class on <us-prompt-input>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createPromptInput({
     value: undefined,

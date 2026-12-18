@@ -14,6 +14,9 @@ export interface GeojsonMapProps {
   onSelect?: (event: { id: string }) => void
   onViewportChange?: (event: { center: LngLat; zoom: number; bearing: number }) => void
   onMapLoad?: (event: { map: MapInstance }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function GeojsonMap(props: GeojsonMapProps) {
@@ -38,7 +41,7 @@ export function GeojsonMap(props: GeojsonMapProps) {
   }, [controller])
 
   return (
-    <div data-slot="geojson-map" role="group" ref={root} aria-label={state.summary} data-ready={state.ready ? '' : undefined}>
+    <div data-slot="geojson-map" role="group" ref={root} aria-label={state.summary} data-ready={state.ready ? '' : undefined} className={props.className}>
       <div data-slot="geojson-map-canvas"></div>
       <div data-slot="geojson-map-legend" role="group" aria-label="Show or hide">
         {state.legend.map((k) => (

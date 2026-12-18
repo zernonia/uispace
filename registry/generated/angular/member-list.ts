@@ -8,7 +8,7 @@ import { createMemberList, type Member } from '@uispace/core/member-list'
   selector: 'us-member-list',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="member-list">
+    <section data-slot="member-list" [attr.class]="hostClass()">
       <header data-slot="member-list-head"><h3>Members</h3><small>{{ state().count }}</small></header>
       <ul>
         @for (m of state().members; track m.id) {
@@ -54,6 +54,8 @@ export class MemberList {
   readonly members = input.required<Member[]>()
   readonly roleChange = output<{ id: string; role: string }>()
   readonly remove = output<{ id: string }>()
+  /** The class on <us-member-list>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createMemberList({
     members: [] as Member[],

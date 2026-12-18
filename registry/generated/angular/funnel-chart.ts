@@ -8,7 +8,7 @@ import { createFunnelChart, type ChartDatum } from '@uispace/core/funnel-chart'
   selector: 'us-funnel-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="funnel-chart">
+    <figure data-slot="funnel-chart" [attr.class]="hostClass()">
       <ol data-slot="funnel-chart-stages">
         @for (st of state().stages; track st.id) {
           <li data-slot="funnel-chart-stage" [style.--i]="st.index" [style.--w]="st.width">
@@ -34,6 +34,9 @@ import { createFunnelChart, type ChartDatum } from '@uispace/core/funnel-chart'
 export class FunnelChart {
   readonly data = input.required<ChartDatum[]>()
   readonly format = input<Intl.NumberFormatOptions>()
+
+  /** The class on <us-funnel-chart>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createFunnelChart({
     data: [] as ChartDatum[],

@@ -9,6 +9,8 @@ export interface NeonRingsProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function NeonRings(props: NeonRingsProps) {
@@ -24,7 +26,7 @@ export function NeonRings(props: NeonRingsProps) {
   }, [controller])
 
   return (
-    <div data-slot="neon-rings" ref={root}>
+    <div data-slot="neon-rings" ref={root} className={props.className}>
       <canvas data-slot="neon-rings-canvas" aria-hidden="true"></canvas>
       <div data-slot="neon-rings-content">{props.children}</div>
     </div>

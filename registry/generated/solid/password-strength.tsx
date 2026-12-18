@@ -7,6 +7,9 @@ export interface PasswordStrengthProps {
   label?: string
   minLength?: number
   onScore?: (event: { score: number; strong: boolean }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function PasswordStrength(props: PasswordStrengthProps) {
@@ -31,7 +34,7 @@ export function PasswordStrength(props: PasswordStrengthProps) {
   })
 
   return (
-    <div data-slot="password-strength" ref={root} data-score={state().score}>
+    <div data-slot="password-strength" ref={root} data-score={state().score} class={props.class}>
       <label data-slot="password-strength-label">
         {state().label}
         <span data-slot="password-strength-field">

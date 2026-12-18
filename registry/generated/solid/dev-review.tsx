@@ -13,6 +13,9 @@ export interface DevReviewProps {
   file?: string
   commits: Commit[]
   onReview?: (event: { verdict: 'approved' | 'changes' }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function DevReview(props: DevReviewProps) {
@@ -45,7 +48,7 @@ export function DevReview(props: DevReviewProps) {
   })
 
   return (
-    <section data-slot="dev-review" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="dev-review" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       </Show>

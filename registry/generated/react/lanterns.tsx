@@ -9,6 +9,8 @@ export interface LanternsProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Lanterns(props: LanternsProps) {
@@ -24,7 +26,7 @@ export function Lanterns(props: LanternsProps) {
   }, [controller])
 
   return (
-    <div data-slot="lanterns" ref={root}>
+    <div data-slot="lanterns" ref={root} className={props.className}>
       <canvas data-slot="lanterns-canvas" aria-hidden="true"></canvas>
       <div data-slot="lanterns-content">{props.children}</div>
     </div>

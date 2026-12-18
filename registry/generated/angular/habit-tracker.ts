@@ -11,7 +11,7 @@ import { Sparkline } from './sparkline'
   imports: [ProgressRing, Sparkline],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="habit-tracker" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="habit-tracker" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -50,6 +50,8 @@ export class HabitTracker {
   readonly habits = input.required<Habit[]>()
   readonly days = input<string[]>()
   readonly toggle = output<{ id: string; day: number; done: boolean }>()
+  /** The class on <us-habit-tracker>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createHabitTracker({
     heading: undefined,

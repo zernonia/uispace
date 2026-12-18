@@ -7,12 +7,13 @@
   import HeatmapChart from './heatmap-chart.svelte'
   import BarList from './bar-list.svelte'
 
-  let { heading, subheading, days, languages, unit }: {
+  let { heading, subheading, days, languages, unit, class: className }: {
     heading?: string
     subheading?: string
     days: HeatDatum[]
     languages: BarListItem[]
     unit?: string
+    class?: string
   } = $props()
 
   const controller = createDashboardContributions({
@@ -41,7 +42,7 @@
   })
 </script>
 
-<section data-slot="dashboard-contributions" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="dashboard-contributions" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

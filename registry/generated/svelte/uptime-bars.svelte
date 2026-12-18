@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createUptimeBars, type Service } from '@uispace/core/uptime-bars'
 
-  let { services, label }: {
+  let { services, label, class: className }: {
     services: Service[]
     label?: string
+    class?: string
   } = $props()
 
   const controller = createUptimeBars({
@@ -29,7 +30,7 @@
   })
 </script>
 
-<section data-slot="uptime-bars" bind:this={root} data-visible={view.visible ? '' : undefined} data-warm={view.warm ? '' : undefined}>
+<section data-slot="uptime-bars" bind:this={root} data-visible={view.visible ? '' : undefined} data-warm={view.warm ? '' : undefined} class={className}>
   <header data-slot="uptime-bars-head" data-ok={view.ok ? '' : undefined}><span aria-hidden="true"></span><b>{view.all}</b></header>
   {#each view.services as s (s.id)}
     <div data-slot="uptime-bars-service">

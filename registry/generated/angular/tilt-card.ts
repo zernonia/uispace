@@ -8,7 +8,7 @@ import { createTiltCard } from '@uispace/core/tilt-card'
   selector: 'us-tilt-card',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="tilt-card">
+    <div data-slot="tilt-card" [attr.class]="hostClass()">
       <div data-slot="tilt-card-inner">
         <ng-content>
 
@@ -20,6 +20,9 @@ import { createTiltCard } from '@uispace/core/tilt-card'
 })
 export class TiltCard {
   readonly max = input<number>()
+
+  /** The class on <us-tilt-card>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createTiltCard({
     max: undefined,

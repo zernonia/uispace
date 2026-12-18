@@ -6,12 +6,13 @@
   import BlossomPicker from './blossom-picker.svelte'
   import ColorPalette from './color-palette.svelte'
 
-  let { heading, subheading, colors, max, onadd }: {
+  let { heading, subheading, colors, max, onadd, class: className }: {
     heading?: string
     subheading?: string
     colors?: Swatch[]
     max?: number
     onadd?: (event: { value: string }) => void
+    class?: string
   } = $props()
 
   const controller = createColorStudio({
@@ -39,7 +40,7 @@
   })
 </script>
 
-<section data-slot="color-studio" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="color-studio" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

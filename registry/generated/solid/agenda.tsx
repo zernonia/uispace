@@ -10,6 +10,9 @@ export interface AgendaProps {
   to?: number
   now?: string
   onSelect?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Agenda(props: AgendaProps) {
@@ -40,7 +43,7 @@ export function Agenda(props: AgendaProps) {
   })
 
   return (
-    <section data-slot="agenda" ref={root}>
+    <section data-slot="agenda" ref={root} class={props.class}>
       <header data-slot="agenda-head"><h3>{state().day}</h3><small>{state().count}</small></header>
       <div data-slot="agenda-grid">
         <For each={state().hours} keyed={(h: any) => h.id}>

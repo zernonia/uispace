@@ -4,7 +4,7 @@
   import { onMount, untrack } from 'svelte'
   import { createRouteMap, type MapRoute, type MapMarker, type LngLat, type MapInstance } from '@uispace/maps/route-map'
 
-  let { routes, stops, selected, mapStyle, playback, onselect, onarrive, onviewportchange, onmapload }: {
+  let { routes, stops, selected, mapStyle, playback, onselect, onarrive, onviewportchange, onmapload, class: className }: {
     routes: MapRoute[]
     stops?: MapMarker[]
     selected?: string
@@ -14,6 +14,7 @@
     onarrive?: (event: { id: string }) => void
     onviewportchange?: (event: { center: LngLat; zoom: number; bearing: number }) => void
     onmapload?: (event: { map: MapInstance }) => void
+    class?: string
   } = $props()
 
   const controller = createRouteMap({
@@ -46,7 +47,7 @@
   })
 </script>
 
-<div data-slot="route-map" role="group" bind:this={root} aria-label={view.summary} data-ready={view.ready ? '' : undefined} data-playing={view.playing ? '' : undefined}>
+<div data-slot="route-map" role="group" bind:this={root} aria-label={view.summary} data-ready={view.ready ? '' : undefined} data-playing={view.playing ? '' : undefined} class={className}>
   <div data-slot="route-map-canvas"></div>
   <div data-slot="route-map-panel">
     <div data-slot="route-map-trip">

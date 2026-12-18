@@ -9,6 +9,8 @@ export interface LavaLampProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function LavaLamp(props: LavaLampProps) {
@@ -32,7 +34,7 @@ export function LavaLamp(props: LavaLampProps) {
   })
 
   return (
-    <div data-slot="lava-lamp" ref={root}>
+    <div data-slot="lava-lamp" ref={root} class={props.class}>
       <canvas data-slot="lava-lamp-canvas" aria-hidden="true"></canvas>
       <div data-slot="lava-lamp-content">{props.children}</div>
     </div>

@@ -8,7 +8,7 @@ import { createMarquee } from '@uispace/core/marquee'
   selector: 'us-marquee',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="marquee">
+    <div data-slot="marquee" [attr.class]="hostClass()">
       <div data-slot="marquee-track">
         @for (entry of state().loop; track entry.key) {
           <span data-slot="marquee-item" [attr.aria-hidden]="entry.copy ? 'true' : undefined">{{ entry.item }}</span>
@@ -20,6 +20,9 @@ import { createMarquee } from '@uispace/core/marquee'
 export class Marquee {
   readonly items = input.required<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-marquee>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createMarquee({
     items: [] as string[],

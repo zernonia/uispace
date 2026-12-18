@@ -8,6 +8,8 @@ export interface DotFieldProps {
   color?: string
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function DotField(props: DotFieldProps) {
@@ -22,7 +24,7 @@ export function DotField(props: DotFieldProps) {
   }, [controller])
 
   return (
-    <div data-slot="dot-field" ref={root}>
+    <div data-slot="dot-field" ref={root} className={props.className}>
       <canvas data-slot="dot-field-canvas" aria-hidden="true"></canvas>
       <div data-slot="dot-field-content">{props.children}</div>
     </div>

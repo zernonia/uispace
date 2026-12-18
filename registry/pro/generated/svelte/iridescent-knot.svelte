@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createIridescentKnot } from '@uispace/pro/iridescent-knot'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createIridescentKnot({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="iridescent-knot" bind:this={root}>
+<div data-slot="iridescent-knot" bind:this={root} class={className}>
   <canvas data-slot="iridescent-knot-canvas" aria-hidden="true"></canvas>
   <div data-slot="iridescent-knot-content">{@render children?.()}</div>
 </div>

@@ -8,7 +8,7 @@ import { createFlames } from '@uispace/pro/flames'
   selector: 'us-flames',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="flames">
+    <div data-slot="flames" [attr.class]="hostClass()">
       <canvas data-slot="flames-canvas" aria-hidden="true"></canvas>
       <div data-slot="flames-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createFlames } from '@uispace/pro/flames'
 export class Flames {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-flames>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createFlames({
     colors: undefined,

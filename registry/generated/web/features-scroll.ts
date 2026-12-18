@@ -12,6 +12,12 @@ export class FeaturesScrollElement extends HTMLElement {
     items: [] as ScrollFeature[],
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #heading: string = undefined as unknown as string
   get heading(): string { return this.#heading }
@@ -38,6 +44,8 @@ export class FeaturesScrollElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -142,6 +150,7 @@ export class FeaturesScrollElement extends HTMLElement {
     n0.append(n6)
     const update = () => {
       state = controller.getState()
+      attr(n0, 'class', this.className)
       n3.data = text(state.heading)
       n5.data = text(state.subheading)
       n8list(state.items)
@@ -151,6 +160,7 @@ export class FeaturesScrollElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'features-scroll', controller: controller, agent: {'actions':{'show':'Show one step in the sticky panel by its index.'}} })
     controller.mount(root)
   }
@@ -158,6 +168,7 @@ export class FeaturesScrollElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

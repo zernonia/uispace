@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createFireflies } from '@uispace/scenes/fireflies'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createFireflies({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="fireflies" bind:this={root}>
+<div data-slot="fireflies" bind:this={root} class={className}>
   <canvas data-slot="fireflies-canvas" aria-hidden="true"></canvas>
   <div data-slot="fireflies-content">{@render children?.()}</div>
 </div>

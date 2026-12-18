@@ -4,8 +4,9 @@
   import { onMount, type Snippet } from 'svelte'
   import { createShineBorder } from '@uispace/core/shine-border'
 
-  let { children }: {
+  let { children, class: className }: {
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createShineBorder({
@@ -24,6 +25,6 @@
   })
 </script>
 
-<div data-slot="shine-border" bind:this={root}>
+<div data-slot="shine-border" bind:this={root} class={className}>
   <div data-slot="shine-border-content">{@render children?.()}</div>
 </div>

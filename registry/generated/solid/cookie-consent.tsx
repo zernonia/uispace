@@ -8,6 +8,9 @@ export interface CookieConsentProps {
   text: string
   kinds: CookieKind[]
   onDecide?: (event: { accepted: string[] }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function CookieConsent(props: CookieConsentProps) {
@@ -34,7 +37,7 @@ export function CookieConsent(props: CookieConsentProps) {
   })
 
   return (
-    <section data-slot="cookie-consent" data-block="" ref={root}>
+    <section data-slot="cookie-consent" data-block="" ref={root} class={props.class}>
       <Show when={!state().decided} fallback={<p data-slot="cookie-consent-saved" role="status">
         {'Your cookie choices are saved. '}
         <button type="button" onClick={() => controller.reopen()}>Change them</button>

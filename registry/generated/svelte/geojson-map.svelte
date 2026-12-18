@@ -4,7 +4,7 @@
   import { onMount, untrack } from 'svelte'
   import { createGeojsonMap, type MapFeatureCollection, type MapKind, type LngLat, type MapInstance } from '@uispace/maps/geojson-map'
 
-  let { data, kinds, center, zoom, selected, mapStyle, onselect, onviewportchange, onmapload }: {
+  let { data, kinds, center, zoom, selected, mapStyle, onselect, onviewportchange, onmapload, class: className }: {
     data: MapFeatureCollection
     kinds?: MapKind[]
     center?: LngLat
@@ -14,6 +14,7 @@
     onselect?: (event: { id: string }) => void
     onviewportchange?: (event: { center: LngLat; zoom: number; bearing: number }) => void
     onmapload?: (event: { map: MapInstance }) => void
+    class?: string
   } = $props()
 
   const controller = createGeojsonMap({
@@ -47,7 +48,7 @@
   })
 </script>
 
-<div data-slot="geojson-map" role="group" bind:this={root} aria-label={view.summary} data-ready={view.ready ? '' : undefined}>
+<div data-slot="geojson-map" role="group" bind:this={root} aria-label={view.summary} data-ready={view.ready ? '' : undefined} class={className}>
   <div data-slot="geojson-map-canvas"></div>
   <div data-slot="geojson-map-legend" role="group" aria-label="Show or hide">
     {#each view.legend as k (k.id)}

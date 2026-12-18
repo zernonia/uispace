@@ -8,7 +8,7 @@ import { createSynthTerrain } from '@uispace/pro/synth-terrain'
   selector: 'us-synth-terrain',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="synth-terrain">
+    <div data-slot="synth-terrain" [attr.class]="hostClass()">
       <canvas data-slot="synth-terrain-canvas" aria-hidden="true"></canvas>
       <div data-slot="synth-terrain-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createSynthTerrain } from '@uispace/pro/synth-terrain'
 export class SynthTerrain {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-synth-terrain>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSynthTerrain({
     colors: undefined,

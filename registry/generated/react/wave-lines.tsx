@@ -8,6 +8,8 @@ export interface WaveLinesProps {
   color?: string
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function WaveLines(props: WaveLinesProps) {
@@ -22,7 +24,7 @@ export function WaveLines(props: WaveLinesProps) {
   }, [controller])
 
   return (
-    <div data-slot="wave-lines" ref={root}>
+    <div data-slot="wave-lines" ref={root} className={props.className}>
       <canvas data-slot="wave-lines-canvas" aria-hidden="true"></canvas>
       <div data-slot="wave-lines-content">{props.children}</div>
     </div>

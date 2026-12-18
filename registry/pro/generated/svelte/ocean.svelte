@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createOcean } from '@uispace/pro/ocean'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createOcean({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="ocean" bind:this={root}>
+<div data-slot="ocean" bind:this={root} class={className}>
   <canvas data-slot="ocean-canvas" aria-hidden="true"></canvas>
   <div data-slot="ocean-content">{@render children?.()}</div>
 </div>

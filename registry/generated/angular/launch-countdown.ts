@@ -11,7 +11,7 @@ import { AvatarStack } from './avatar-stack'
   imports: [FlipClock, AvatarStack],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="launch-countdown" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="launch-countdown" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -46,6 +46,8 @@ export class LaunchCountdown {
   readonly count = input<number>()
   readonly button = input<string>()
   readonly join = output<{ email: string }>()
+  /** The class on <us-launch-countdown>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createLaunchCountdown({
     heading: undefined,

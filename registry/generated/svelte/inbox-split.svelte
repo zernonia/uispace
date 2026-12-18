@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createInboxSplit, type Mail } from '@uispace/core/blocks/inbox-split'
 
-  let { mails, onarchive, onreply }: {
+  let { mails, onarchive, onreply, class: className }: {
     mails: Mail[]
     onarchive?: (event: { id: string }) => void
     onreply?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createInboxSplit({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<section data-slot="inbox-split" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="inbox-split" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="inbox-split-app" data-shown={view.shown ? '' : undefined}>
     <div data-slot="inbox-split-list">
       <header><h2>Inbox</h2><small>{view.unread} unread</small></header>

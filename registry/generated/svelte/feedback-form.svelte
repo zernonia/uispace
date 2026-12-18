@@ -6,11 +6,12 @@
   import ToggleGroup from './toggle-group.svelte'
   import { Radio, RadioGroup } from '@ui-sdk/svelte/radio'
 
-  let { heading, subheading, topics, onsend }: {
+  let { heading, subheading, topics, onsend, class: className }: {
     heading?: string
     subheading?: string
     topics: ToggleOption[]
     onsend?: (event: { mood: number; topics: string[]; note: string }) => void
+    class?: string
   } = $props()
 
   const controller = createFeedbackForm({
@@ -36,7 +37,7 @@
   })
 </script>
 
-<section data-slot="feedback-form" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="feedback-form" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

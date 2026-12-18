@@ -11,7 +11,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/angular/popover
   imports: [Popover, PopoverContent, PopoverTrigger],
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="reaction-bar" role="group" aria-label="Reactions">
+    <div data-slot="reaction-bar" role="group" aria-label="Reactions" [attr.class]="hostClass()">
       @for (r of state().pills; track r.emoji) {
         <button type="button" data-slot="reaction-bar-pill" [attr.aria-pressed]="r.on ? 'true' : 'false'" [attr.aria-label]="r.aria" [attr.data-bump]="r.bump ? '' : undefined" (click)="controller.toggle(r.emoji)">
           <span aria-hidden="true">{{ r.emoji }}</span>
@@ -35,6 +35,8 @@ export class ReactionBar {
   readonly reactions = input.required<Reaction[]>()
   readonly palette = input<{ emoji: string; label: string }[]>()
   readonly react = output<{ emoji: string; on: boolean }>()
+  /** The class on <us-reaction-bar>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createReactionBar({
     reactions: [] as Reaction[],

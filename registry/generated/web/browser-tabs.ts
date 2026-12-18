@@ -11,6 +11,12 @@ export class BrowserTabsElement extends HTMLElement {
     onSelect: (detail) => this.dispatchEvent(new CustomEvent('select', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #tabs: BrowserTab[] = [] as BrowserTab[]
   get tabs(): BrowserTab[] { return this.#tabs }
@@ -23,6 +29,8 @@ export class BrowserTabsElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -133,6 +141,7 @@ export class BrowserTabsElement extends HTMLElement {
     n0.append(n21)
     const update = () => {
       state = controller.getState()
+      attr(n0, 'class', this.className)
       n7list(state.tabs)
       n20.data = text(state.url)
       n22show(Boolean(state.empty))
@@ -140,6 +149,7 @@ export class BrowserTabsElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'browser-tabs', controller: controller, agent: {'actions':{'select':'Switch to a tab: pass its id.','close':'Close a tab: pass its id.','open':'Open a new tab.'}} })
     controller.mount(root)
   }
@@ -147,6 +157,7 @@ export class BrowserTabsElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

@@ -14,6 +14,12 @@ export class FileUploadRootElement extends HTMLElement {
     onUpload: (detail) => this.dispatchEvent(new CustomEvent('upload', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   /** Shared with the parts inside. */
   get controller() { return this.#controller }
@@ -43,6 +49,8 @@ export class FileUploadRootElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
@@ -71,11 +79,13 @@ export class FileUploadRootElement extends HTMLElement {
     n0.append(n2)
     const update = () => {
       state = controller.getState()
+      attr(n0, 'class', this.className)
       attr(n2, 'accept', state.accept)
     }
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     // Once the parts inside have connected and drawn themselves.
     Reflect.set(root, Symbol.for('uispace'), { name: 'file-upload', controller: controller, agent: {'actions':{'remove':'Remove a file from the list: pass its id.'}} })
     queueMicrotask(() => controller.mount(root))
@@ -84,6 +94,7 @@ export class FileUploadRootElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

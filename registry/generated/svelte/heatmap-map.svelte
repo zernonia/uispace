@@ -4,7 +4,7 @@
   import { onMount, untrack } from 'svelte'
   import { createHeatmapMap, type MapPoint, type LngLat, type MapInstance } from '@uispace/maps/heatmap-map'
 
-  let { points, center, zoom, globe, radius, label, format, mapStyle, onselect, onviewportchange, onmapload }: {
+  let { points, center, zoom, globe, radius, label, format, mapStyle, onselect, onviewportchange, onmapload, class: className }: {
     points: MapPoint[]
     center?: LngLat
     zoom?: number
@@ -16,6 +16,7 @@
     onselect?: (event: { id: string }) => void
     onviewportchange?: (event: { center: LngLat; zoom: number; bearing: number }) => void
     onmapload?: (event: { map: MapInstance }) => void
+    class?: string
   } = $props()
 
   const controller = createHeatmapMap({
@@ -53,7 +54,7 @@
   })
 </script>
 
-<div data-slot="heatmap-map" role="group" bind:this={root} aria-label={view.summary} data-ready={view.ready ? '' : undefined} data-globe={view.globe ? '' : undefined}>
+<div data-slot="heatmap-map" role="group" bind:this={root} aria-label={view.summary} data-ready={view.ready ? '' : undefined} data-globe={view.globe ? '' : undefined} class={className}>
   <div data-slot="heatmap-map-canvas"></div>
   <div data-slot="heatmap-map-legend">
     <p><b>{view.count}</b><small>{view.label}</small></p>

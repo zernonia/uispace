@@ -7,13 +7,14 @@
   import ReactionBar from './reaction-bar.svelte'
   import Loader from './loader.svelte'
 
-  let { heading, subheading, items, pageSize, delay, onmore }: {
+  let { heading, subheading, items, pageSize, delay, onmore, class: className }: {
     heading?: string
     subheading?: string
     items: FeedItem[]
     pageSize?: number
     delay?: number
     onmore?: (event: { shown: number }) => void
+    class?: string
   } = $props()
 
   const controller = createActivityFeed({
@@ -43,7 +44,7 @@
   })
 </script>
 
-<section data-slot="activity-feed" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="activity-feed" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

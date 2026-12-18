@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createHeatmapChart, type HeatDatum } from '@uispace/core/heatmap-chart'
 
-  let { data, unit, levels, format }: {
+  let { data, unit, levels, format, class: className }: {
     data: HeatDatum[]
     unit?: string
     levels?: number
     format?: Intl.NumberFormatOptions
+    class?: string
   } = $props()
 
   const controller = createHeatmapChart({
@@ -35,7 +36,7 @@
   })
 </script>
 
-<figure data-slot="heatmap-chart" bind:this={root} data-shown={view.shown ? '' : undefined} style:--weeks={view.weeks}>
+<figure data-slot="heatmap-chart" bind:this={root} data-shown={view.shown ? '' : undefined} class={className} style:--weeks={view.weeks}>
   <div data-slot="heatmap-chart-scroll">
     <div data-slot="heatmap-chart-months" aria-hidden="true">
       {#each view.months as m (m.id)}

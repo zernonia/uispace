@@ -9,6 +9,8 @@ export interface GlassCubesProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function GlassCubes(props: GlassCubesProps) {
@@ -24,7 +26,7 @@ export function GlassCubes(props: GlassCubesProps) {
   }, [controller])
 
   return (
-    <div data-slot="glass-cubes" ref={root}>
+    <div data-slot="glass-cubes" ref={root} className={props.className}>
       <canvas data-slot="glass-cubes-canvas" aria-hidden="true"></canvas>
       <div data-slot="glass-cubes-content">{props.children}</div>
     </div>

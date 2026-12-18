@@ -9,6 +9,8 @@ export interface BirdFlockProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function BirdFlock(props: BirdFlockProps) {
@@ -32,7 +34,7 @@ export function BirdFlock(props: BirdFlockProps) {
   })
 
   return (
-    <div data-slot="bird-flock" ref={root}>
+    <div data-slot="bird-flock" ref={root} class={props.class}>
       <canvas data-slot="bird-flock-canvas" aria-hidden="true"></canvas>
       <div data-slot="bird-flock-content">{props.children}</div>
     </div>

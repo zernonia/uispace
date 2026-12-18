@@ -4,13 +4,14 @@
   import { onMount, untrack } from 'svelte'
   import { createBannerAnnouncement } from '@uispace/core/blocks/banner-announcement'
 
-  let { tag, text, link, persistent, onaction, ondismiss }: {
+  let { tag, text, link, persistent, onaction, ondismiss, class: className }: {
     tag?: string
     text: string
     link?: string
     persistent?: boolean
     onaction?: (event: { link: string }) => void
     ondismiss?: (event: { text: string }) => void
+    class?: string
   } = $props()
 
   const controller = createBannerAnnouncement({
@@ -39,7 +40,7 @@
   })
 </script>
 
-<section data-slot="banner-announcement" data-block="" aria-label="Announcement" bind:this={root} data-closing={view.closing ? '' : undefined} data-closed={view.closed ? '' : undefined}>
+<section data-slot="banner-announcement" data-block="" aria-label="Announcement" bind:this={root} data-closing={view.closing ? '' : undefined} data-closed={view.closed ? '' : undefined} class={className}>
   {#if !view.closed}
     <div data-slot="banner-announcement-fold">
       <div data-slot="banner-announcement-bar">

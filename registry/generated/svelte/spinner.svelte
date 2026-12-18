@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createSpinner } from '@uispace/core/spinner'
 
-  let { size, label }: {
+  let { size, label, class: className }: {
     size?: 'sm' | 'md' | 'lg'
     label?: string
+    class?: string
   } = $props()
 
   const controller = createSpinner({
@@ -29,7 +30,7 @@
   })
 </script>
 
-<span role="status" data-slot="spinner" bind:this={root} data-size={view.size ?? 'md'}>
+<span role="status" data-slot="spinner" bind:this={root} data-size={view.size ?? 'md'} class={className}>
   <span data-slot="spinner-ring" aria-hidden="true"></span>
   <span data-slot="spinner-label">{view.label ?? 'Loading…'}</span>
 </span>

@@ -20,6 +20,12 @@ export class HeatmapMapElement extends HTMLElement {
     onMapLoad: (detail) => this.dispatchEvent(new CustomEvent('mapload', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #points: MapPoint[] = [] as MapPoint[]
   get points(): MapPoint[] { return this.#points }
@@ -81,6 +87,8 @@ export class HeatmapMapElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -244,6 +252,7 @@ export class HeatmapMapElement extends HTMLElement {
       attr(n0, 'aria-label', state.summary)
       attr(n0, 'data-ready', state.ready ? '' : undefined)
       attr(n0, 'data-globe', state.globe ? '' : undefined)
+      attr(n0, 'class', this.className)
       n5.data = text(state.count)
       n7.data = text(state.label)
       n9list(state.steps)
@@ -256,6 +265,7 @@ export class HeatmapMapElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'heatmap-map', controller: controller, agent: {'actions':{'select':'Open one point: pass its id.','zoomIn':'Zoom in.','zoomOut':'Zoom out.','showPoints':'Zoom in to where single points show, around the densest spot.','fitAll':'Fit every point in view.'}} })
     controller.mount(root)
   }
@@ -263,6 +273,7 @@ export class HeatmapMapElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

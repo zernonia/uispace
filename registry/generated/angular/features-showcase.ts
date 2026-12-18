@@ -8,7 +8,7 @@ import { createFeaturesShowcase, type ShowcaseItem } from '@uispace/core/blocks/
   selector: 'us-features-showcase',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="features-showcase" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.data-paused]="state().paused ? '' : undefined" [attr.data-auto]="state().auto ? '' : undefined" [style.--duration]="state().duration">
+    <section data-slot="features-showcase" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.data-paused]="state().paused ? '' : undefined" [attr.data-auto]="state().auto ? '' : undefined" [attr.class]="hostClass()" [style.--duration]="state().duration">
       <header data-slot="features-showcase-head">
         @if (state().eyebrow) {
           <p data-slot="block-eyebrow">{{ state().eyebrow }}</p>
@@ -103,6 +103,9 @@ export class FeaturesShowcase {
   readonly subtitle = input<string>()
   readonly items = input.required<ShowcaseItem[]>()
   readonly interval = input<number>()
+
+  /** The class on <us-features-showcase>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createFeaturesShowcase({
     eyebrow: undefined,

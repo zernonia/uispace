@@ -9,6 +9,8 @@ export interface ToriiDuskProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function ToriiDusk(props: ToriiDuskProps) {
@@ -24,7 +26,7 @@ export function ToriiDusk(props: ToriiDuskProps) {
   }, [controller])
 
   return (
-    <div data-slot="torii-dusk" ref={root}>
+    <div data-slot="torii-dusk" ref={root} className={props.className}>
       <canvas data-slot="torii-dusk-canvas" aria-hidden="true"></canvas>
       <div data-slot="torii-dusk-content">{props.children}</div>
     </div>

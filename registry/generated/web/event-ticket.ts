@@ -17,6 +17,12 @@ export class EventTicketElement extends HTMLElement {
     onTear: (detail) => this.dispatchEvent(new CustomEvent('tear', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #event: string = undefined as unknown as string
   get event(): string { return this.#event }
@@ -71,6 +77,8 @@ export class EventTicketElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -180,6 +188,7 @@ export class EventTicketElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-torn', state.torn ? '' : undefined)
+      attr(n0, 'class', this.className)
       n0.style.setProperty('--hue', text(state.hue))
       n6.data = text(state.event)
       n12.data = text(state.date)
@@ -193,6 +202,7 @@ export class EventTicketElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'event-ticket', controller: controller, agent: {'actions':{'tear':'Tear the stub off the ticket.'}} })
     controller.mount(root)
   }
@@ -200,6 +210,7 @@ export class EventTicketElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

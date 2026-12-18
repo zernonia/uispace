@@ -8,6 +8,8 @@ export interface AspectRatioProps {
   ratio?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function AspectRatio(props: AspectRatioProps) {
@@ -23,6 +25,6 @@ export function AspectRatio(props: AspectRatioProps) {
   }, [controller])
 
   return (
-    <div data-slot="aspect-ratio" ref={root} style={{ '--aspect-ratio': state.ratio ?? 16 / 9 } as CSSProperties}>{props.children}</div>
+    <div data-slot="aspect-ratio" ref={root} className={props.className} style={{ '--aspect-ratio': state.ratio ?? 16 / 9 } as CSSProperties}>{props.children}</div>
   )
 }

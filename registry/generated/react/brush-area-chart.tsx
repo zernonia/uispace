@@ -10,6 +10,9 @@ export interface BrushAreaChartProps {
   range?: [number, number]
   format?: Intl.NumberFormatOptions
   onRangeChange?: (event: { start: number; end: number; from: string; to: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function BrushAreaChart(props: BrushAreaChartProps) {
@@ -32,7 +35,7 @@ export function BrushAreaChart(props: BrushAreaChartProps) {
   }, [controller])
 
   return (
-    <figure data-slot="brush-area-chart" ref={root} data-dragging={state.dragging || undefined}>
+    <figure data-slot="brush-area-chart" ref={root} data-dragging={state.dragging || undefined} className={props.className}>
       <div data-slot="brush-area-chart-legend" role="group" aria-label="Series">
         {state.legend.map((l) => (
           <button key={l.id} type="button" data-slot="brush-area-chart-legend-item" aria-pressed={l.on ? 'true' : 'false'} onClick={() => controller.toggle(l.id)} style={{ '--c': l.color } as CSSProperties}>

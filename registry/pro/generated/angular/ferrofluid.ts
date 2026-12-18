@@ -8,7 +8,7 @@ import { createFerrofluid } from '@uispace/pro/ferrofluid'
   selector: 'us-ferrofluid',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="ferrofluid">
+    <div data-slot="ferrofluid" [attr.class]="hostClass()">
       <canvas data-slot="ferrofluid-canvas" aria-hidden="true"></canvas>
       <div data-slot="ferrofluid-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createFerrofluid } from '@uispace/pro/ferrofluid'
 export class Ferrofluid {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-ferrofluid>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createFerrofluid({
     colors: undefined,

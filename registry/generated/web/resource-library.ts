@@ -14,6 +14,12 @@ export class ResourceLibraryElement extends HTMLElement {
     onOpen: (detail) => this.dispatchEvent(new CustomEvent('open', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #heading: string = undefined as unknown as string
   get heading(): string { return this.#heading }
@@ -40,6 +46,8 @@ export class ResourceLibraryElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -150,6 +158,7 @@ export class ResourceLibraryElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
+      attr(n0, 'class', this.className)
       n3.data = text(state.heading)
       n5.data = text(state.subheading)
       n7.style.setProperty('--n', text(state.count))
@@ -161,6 +170,7 @@ export class ResourceLibraryElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'resource-library', controller: controller, agent: {'actions':{'tab':'Switch the kind of resource: pass the tab id.','open':'Open a resource: pass its id.'}} })
     controller.mount(root)
   }
@@ -168,6 +178,7 @@ export class ResourceLibraryElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

@@ -9,6 +9,8 @@ export interface LighthouseProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Lighthouse(props: LighthouseProps) {
@@ -32,7 +34,7 @@ export function Lighthouse(props: LighthouseProps) {
   })
 
   return (
-    <div data-slot="lighthouse" ref={root}>
+    <div data-slot="lighthouse" ref={root} class={props.class}>
       <canvas data-slot="lighthouse-canvas" aria-hidden="true"></canvas>
       <div data-slot="lighthouse-content">{props.children}</div>
     </div>

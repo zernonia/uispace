@@ -8,7 +8,7 @@ import { createCommentThread, type ThreadComment } from '@uispace/core/comment-t
   selector: 'us-comment-thread',
   host: { style: 'display: contents' },
   template: `
-    <ul data-slot="comment-thread">
+    <ul data-slot="comment-thread" [attr.class]="hostClass()">
       @for (c of state().comments; track c.id) {
         <li data-slot="comment-thread-item" [style.--i]="c.i">
           <article data-slot="comment-thread-comment">
@@ -60,6 +60,8 @@ import { createCommentThread, type ThreadComment } from '@uispace/core/comment-t
 export class CommentThread {
   readonly comments = input.required<ThreadComment[]>()
   readonly like = output<{ id: string; liked: boolean }>()
+  /** The class on <us-comment-thread>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createCommentThread({
     comments: [] as ThreadComment[],

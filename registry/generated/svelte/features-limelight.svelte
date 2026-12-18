@@ -6,12 +6,13 @@
   import LimelightNav from './limelight-nav.svelte'
   import TextReveal from './text-reveal.svelte'
 
-  let { heading, subheading, features, value, onchange }: {
+  let { heading, subheading, features, value, onchange, class: className }: {
     heading?: string
     subheading?: string
     features: LimelightFeature[]
     value?: string
     onchange?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createFeaturesLimelight({
@@ -39,7 +40,7 @@
   })
 </script>
 
-<section data-slot="features-limelight" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="features-limelight" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

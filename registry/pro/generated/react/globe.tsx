@@ -7,6 +7,9 @@ import { createGlobe } from '@uispace/pro/globe'
 export interface GlobeProps {
   color?: string
   speed?: number
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Globe(props: GlobeProps) {
@@ -22,7 +25,7 @@ export function Globe(props: GlobeProps) {
   }, [controller])
 
   return (
-    <div data-slot="globe" role="img" aria-label="A spinning globe" ref={root}>
+    <div data-slot="globe" role="img" aria-label="A spinning globe" ref={root} className={props.className}>
       <canvas data-slot="globe-canvas" aria-hidden="true"></canvas>
     </div>
   )

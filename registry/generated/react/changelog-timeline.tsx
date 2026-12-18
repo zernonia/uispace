@@ -9,6 +9,9 @@ export interface ChangelogTimelineProps {
   subtitle?: string
   items: Release[]
   limit?: number
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function ChangelogTimeline(props: ChangelogTimelineProps) {
@@ -27,7 +30,7 @@ export function ChangelogTimeline(props: ChangelogTimelineProps) {
   }, [controller])
 
   return (
-    <section data-slot="changelog-timeline" data-block="" ref={root} style={{ '--progress': state.progress } as CSSProperties}>
+    <section data-slot="changelog-timeline" data-block="" ref={root} className={props.className} style={{ '--progress': state.progress } as CSSProperties}>
       <header data-slot="block-head"><h2>{state.title}</h2><p>{state.subtitle}</p></header>
       <ol data-slot="changelog-timeline-list">
         {state.entries.map((e) => (

@@ -11,6 +11,12 @@ export class LogViewerElement extends HTMLElement {
     heading: undefined,
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #lines: LogLine[] = [] as LogLine[]
   get lines(): LogLine[] { return this.#lines }
@@ -30,6 +36,8 @@ export class LogViewerElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -136,6 +144,7 @@ export class LogViewerElement extends HTMLElement {
     n0.append(n24)
     const update = () => {
       state = controller.getState()
+      attr(n0, 'class', this.className)
       n3.data = text(state.heading)
       n5list(state.levels)
       n10list(state.lines)
@@ -145,6 +154,7 @@ export class LogViewerElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'log-viewer', controller: controller, agent: {'actions':{'filter':'Show one level: pass \'all\', \'info\', \'warn\' or \'error\'.','search':'Filter the lines: pass the search text.','resume':'Follow new lines again after scrolling up.'}} })
     controller.mount(root)
   }
@@ -152,6 +162,7 @@ export class LogViewerElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

@@ -9,6 +9,8 @@ export interface FirefliesProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Fireflies(props: FirefliesProps) {
@@ -24,7 +26,7 @@ export function Fireflies(props: FirefliesProps) {
   }, [controller])
 
   return (
-    <div data-slot="fireflies" ref={root}>
+    <div data-slot="fireflies" ref={root} className={props.className}>
       <canvas data-slot="fireflies-canvas" aria-hidden="true"></canvas>
       <div data-slot="fireflies-content">{props.children}</div>
     </div>

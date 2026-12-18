@@ -11,6 +11,12 @@ export class AlertElement extends HTMLElement {
     variant: undefined,
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #variant?: AlertVariant
   get variant(): AlertVariant | undefined { return this.#variant }
@@ -23,6 +29,8 @@ export class AlertElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
@@ -80,10 +88,12 @@ export class AlertElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-variant', state.variant ?? 'default')
+      attr(n0, 'class', this.className)
     }
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'alert', controller: controller })
     controller.mount(root)
   }
@@ -91,6 +101,7 @@ export class AlertElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

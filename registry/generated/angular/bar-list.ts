@@ -8,7 +8,7 @@ import { createBarList, type BarListItem } from '@uispace/core/bar-list'
   selector: 'us-bar-list',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="bar-list">
+    <figure data-slot="bar-list" [attr.class]="hostClass()">
       <ol data-slot="bar-list-rows" [attr.aria-label]="'Ranked by ' + state().valueLabel">
         @for (r of state().rows; track r.id) {
           <li data-slot="bar-list-row" [style.--w]="r.width" [style.--i]="r.index">
@@ -34,6 +34,9 @@ export class BarList {
   readonly limit = input<number>()
   readonly valueLabel = input<string>()
   readonly format = input<Intl.NumberFormatOptions>()
+
+  /** The class on <us-bar-list>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createBarList({
     data: [] as BarListItem[],

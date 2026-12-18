@@ -11,6 +11,9 @@ export interface RatioSliderProps {
   disabled?: boolean
   sound?: boolean
   onChange?: (event: { value: number; left: number; right: number }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function RatioSlider(props: RatioSliderProps) {
@@ -43,7 +46,7 @@ export function RatioSlider(props: RatioSliderProps) {
   })
 
   return (
-    <div data-slot="ratio-slider" ref={root} data-disabled={state().disabled ? '' : undefined} data-compact-left={state().compactLeft ? '' : undefined} data-compact-right={state().compactRight ? '' : undefined}>
+    <div data-slot="ratio-slider" ref={root} data-disabled={state().disabled ? '' : undefined} data-compact-left={state().compactLeft ? '' : undefined} data-compact-right={state().compactRight ? '' : undefined} class={props.class}>
       <div data-slot="ratio-slider-bar">
         <div data-slot="ratio-slider-left">
           <span data-slot="ratio-slider-label"><b>{state().leftLabel}</b><small>{state().value}%</small></span>

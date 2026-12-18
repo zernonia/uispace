@@ -13,7 +13,7 @@ import { ColumnChart } from './column-chart'
   imports: [NumberTicker, PillTabs, PieChart, ColumnChart],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="revenue-mix" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="revenue-mix" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -49,6 +49,8 @@ export class RevenueMix {
   readonly views = input.required<MixView[]>()
   readonly current = input<string>()
   readonly viewChange = output<{ view: string }>()
+  /** The class on <us-revenue-mix>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createRevenueMix({
     heading: undefined,

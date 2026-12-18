@@ -8,6 +8,9 @@ export interface BlogFeaturedProps {
   subheading?: string
   posts: FeaturedPost[]
   onOpen?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function BlogFeatured(props: BlogFeaturedProps) {
@@ -34,7 +37,7 @@ export function BlogFeatured(props: BlogFeaturedProps) {
   })
 
   return (
-    <section data-slot="blog-featured" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="blog-featured" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       <div data-slot="blog-featured-grid">
         <For each={state().lead} keyed={(p: any) => p.id}>

@@ -7,6 +7,8 @@ import { createRipple } from '@uispace/core/ripple'
 export interface RippleProps {
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Ripple(props: RippleProps) {
@@ -20,7 +22,7 @@ export function Ripple(props: RippleProps) {
   }, [controller])
 
   return (
-    <span data-slot="ripple" ref={root}>
+    <span data-slot="ripple" ref={root} className={props.className}>
       {props.children}
       <span data-slot="ripple-layer" aria-hidden="true"></span>
     </span>

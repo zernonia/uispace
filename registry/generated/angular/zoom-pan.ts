@@ -8,7 +8,7 @@ import { createZoomPan } from '@uispace/core/zoom-pan'
   selector: 'us-zoom-pan',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="zoom-pan" tabindex="0" role="group" aria-roledescription="zoomable view" aria-label="Drag to pan, wheel or pinch to zoom" [attr.data-dragging]="state().dragging ? '' : undefined">
+    <div data-slot="zoom-pan" tabindex="0" role="group" aria-roledescription="zoomable view" aria-label="Drag to pan, wheel or pinch to zoom" [attr.data-dragging]="state().dragging ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="zoom-pan-content" [style.--x]="state().x" [style.--y]="state().y" [style.--scale]="state().scale">
         <ng-content>
 
@@ -44,6 +44,8 @@ export class ZoomPan {
   readonly controls = input<boolean>()
   readonly free = input<boolean>()
   readonly transform = output<{ x: number; y: number; scale: number }>()
+  /** The class on <us-zoom-pan>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createZoomPan({
     minScale: undefined,

@@ -8,7 +8,7 @@ import { createChangelogTimeline, type Release } from '@uispace/core/blocks/chan
   selector: 'us-changelog-timeline',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="changelog-timeline" data-block [style.--progress]="state().progress">
+    <section data-slot="changelog-timeline" data-block [attr.class]="hostClass()" [style.--progress]="state().progress">
       <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
       <ol data-slot="changelog-timeline-list">
         @for (e of state().entries; track e.id) {
@@ -43,6 +43,9 @@ export class ChangelogTimeline {
   readonly subtitle = input<string>()
   readonly items = input.required<Release[]>()
   readonly limit = input<number>()
+
+  /** The class on <us-changelog-timeline>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createChangelogTimeline({
     title: undefined as unknown as string,

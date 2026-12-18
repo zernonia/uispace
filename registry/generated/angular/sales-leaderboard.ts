@@ -12,7 +12,7 @@ import { BarChart } from './bar-chart'
   imports: [NumberTicker, PillTabs, BarChart],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="sales-leaderboard" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="sales-leaderboard" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -60,6 +60,8 @@ export class SalesLeaderboard {
   readonly period = input<string>()
   readonly currency = input<string>()
   readonly periodChange = output<{ id: string }>()
+  /** The class on <us-sales-leaderboard>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSalesLeaderboard({
     heading: undefined,

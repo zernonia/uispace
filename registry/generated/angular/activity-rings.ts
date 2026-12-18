@@ -12,7 +12,7 @@ import { Sparkline } from './sparkline'
   imports: [PillTabs, RadialBarChart, Sparkline],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="activity-rings" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="activity-rings" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -43,6 +43,8 @@ export class ActivityRings {
   readonly days = input.required<RingDay[]>()
   readonly day = input<string>()
   readonly dayChange = output<{ id: string }>()
+  /** The class on <us-activity-rings>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createActivityRings({
     heading: undefined,

@@ -8,7 +8,7 @@ import { createPhotoCropper, type CropArea, type CropAspect } from '@uispace/cor
   selector: 'us-photo-cropper',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="photo-cropper" [attr.data-moving]="state().moving ? '' : undefined" [attr.data-round]="state().round ? '' : undefined" [attr.data-ready]="state().ready ? '' : undefined">
+    <figure data-slot="photo-cropper" [attr.data-moving]="state().moving ? '' : undefined" [attr.data-round]="state().round ? '' : undefined" [attr.data-ready]="state().ready ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="photo-cropper-stage" tabindex="0" role="group" aria-roledescription="image cropper" aria-label="Drag to move the image, arrow keys to nudge it, + and − to zoom, R to rotate" [style.--fw]="state().frame.w" [style.--fh]="state().frame.h">
         <img data-slot="photo-cropper-image" decoding="async" draggable="false" [attr.src]="state().image" [attr.alt]="state().alt" [style.--w]="state().media.w" [style.--h]="state().media.h" [style.--x]="state().media.x" [style.--y]="state().media.y" [style.--zoom]="state().media.zoom" [style.--scale]="state().media.scale" [style.--rotate]="state().media.rotate" />
         <div data-slot="photo-cropper-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -61,6 +61,8 @@ export class PhotoCropper {
   readonly shape = input<'rect' | 'round'>()
   readonly maxZoom = input<number>()
   readonly cropChange = output<{ pixels: CropArea; percent: CropArea; zoom: number; rotation: number }>()
+  /** The class on <us-photo-cropper>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createPhotoCropper({
     image: undefined as unknown as string,

@@ -8,7 +8,7 @@ import { createMagnetic } from '@uispace/core/magnetic'
   selector: 'us-magnetic',
   host: { style: 'display: contents' },
   template: `
-    <span data-slot="magnetic">
+    <span data-slot="magnetic" [attr.class]="hostClass()">
       <span data-slot="magnetic-content">
         <ng-content>
 
@@ -19,6 +19,9 @@ import { createMagnetic } from '@uispace/core/magnetic'
 })
 export class Magnetic {
   readonly strength = input<number>()
+
+  /** The class on <us-magnetic>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createMagnetic({
     strength: undefined,

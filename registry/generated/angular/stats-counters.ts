@@ -8,7 +8,7 @@ import { createStatsCounters, type Stat } from '@uispace/core/blocks/stats-count
   selector: 'us-stats-counters',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="stats-counters" data-block>
+    <section data-slot="stats-counters" data-block [attr.class]="hostClass()">
       <header data-slot="block-head"><h2>{{ state().heading }}</h2><p>{{ state().subtitle }}</p></header>
       <dl data-slot="stats-counters-list">
         @for (s of state().items; track s.id) {
@@ -28,6 +28,9 @@ export class StatsCounters {
   readonly heading = input<string>()
   readonly subtitle = input<string>()
   readonly items = input.required<Stat[]>()
+
+  /** The class on <us-stats-counters>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createStatsCounters({
     heading: undefined,

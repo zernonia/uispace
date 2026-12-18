@@ -9,6 +9,8 @@ export interface HorizonSunProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function HorizonSun(props: HorizonSunProps) {
@@ -32,7 +34,7 @@ export function HorizonSun(props: HorizonSunProps) {
   })
 
   return (
-    <div data-slot="horizon-sun" ref={root}>
+    <div data-slot="horizon-sun" ref={root} class={props.class}>
       <canvas data-slot="horizon-sun-canvas" aria-hidden="true"></canvas>
       <div data-slot="horizon-sun-content">{props.children}</div>
     </div>

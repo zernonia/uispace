@@ -4,13 +4,14 @@
   import { onMount, untrack } from 'svelte'
   import { createAgenda, type AgendaEvent } from '@uispace/core/agenda'
 
-  let { events, day, from, to, now, onselect }: {
+  let { events, day, from, to, now, onselect, class: className }: {
     events: AgendaEvent[]
     day?: string
     from?: number
     to?: number
     now?: string
     onselect?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createAgenda({
@@ -40,7 +41,7 @@
   })
 </script>
 
-<section data-slot="agenda" bind:this={root}>
+<section data-slot="agenda" bind:this={root} class={className}>
   <header data-slot="agenda-head"><h3>{view.day}</h3><small>{view.count}</small></header>
   <div data-slot="agenda-grid">
     {#each view.hours as h (h.id)}

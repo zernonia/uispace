@@ -7,7 +7,7 @@
   import HeatmapMap from './heatmap-map.svelte'
   import BarList from './bar-list.svelte'
 
-  let { heading, subheading, points, label, thresholds, minimum, onfilter }: {
+  let { heading, subheading, points, label, thresholds, minimum, onfilter, class: className }: {
     heading?: string
     subheading?: string
     points: MapPoint[]
@@ -15,6 +15,7 @@
     thresholds?: number[]
     minimum?: number
     onfilter?: (event: { minimum: number }) => void
+    class?: string
   } = $props()
 
   const controller = createQuakeWatch({
@@ -46,7 +47,7 @@
   })
 </script>
 
-<section data-slot="quake-watch" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="quake-watch" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

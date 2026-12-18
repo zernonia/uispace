@@ -4,7 +4,7 @@
   import { onMount, untrack } from 'svelte'
   import { createNotFound, type PageLink } from '@uispace/core/blocks/not-found'
 
-  let { code, title, subtitle, links, placeholder, onfind, onnavigate }: {
+  let { code, title, subtitle, links, placeholder, onfind, onnavigate, class: className }: {
     code?: string
     title: string
     subtitle?: string
@@ -12,6 +12,7 @@
     placeholder?: string
     onfind?: (event: { query: string }) => void
     onnavigate?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createNotFound({
@@ -42,7 +43,7 @@
   })
 </script>
 
-<section data-slot="not-found" data-block="" bind:this={root}>
+<section data-slot="not-found" data-block="" bind:this={root} class={className}>
   <div data-slot="not-found-layout">
     <p data-slot="not-found-code">
       <span data-slot="sr-only">{'Error ' + view.code}</span>

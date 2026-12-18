@@ -21,6 +21,12 @@ export class HeroTypewriterElement extends HTMLElement {
     onAction: (detail) => this.dispatchEvent(new CustomEvent('action', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #heading?: string
   get heading(): string | undefined { return this.#heading }
@@ -84,6 +90,8 @@ export class HeroTypewriterElement extends HTMLElement {
     defineTypewriter()
     defineMarquee()
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -144,6 +152,7 @@ export class HeroTypewriterElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
+      attr(n0, 'class', this.className)
       if (n2.text !== (state.badge)) n2.text = state.badge
       n4.data = text(state.lead)
       if (n6.words !== (state.words)) n6.words = state.words
@@ -155,6 +164,7 @@ export class HeroTypewriterElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'hero-typewriter', controller: controller, agent: {'actions':{'action':'Follow a button: pass \'primary\' or \'secondary\'.'}} })
     controller.mount(root)
   }
@@ -162,6 +172,7 @@ export class HeroTypewriterElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

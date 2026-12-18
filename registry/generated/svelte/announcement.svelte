@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createAnnouncement } from '@uispace/core/announcement'
 
-  let { href, tag, children }: {
+  let { href, tag, children, class: className }: {
     href?: string
     tag?: Snippet
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createAnnouncement({
@@ -28,7 +29,7 @@
   })
 </script>
 
-<a data-slot="announcement" bind:this={root} href={view.href ?? '#'}>
+<a data-slot="announcement" bind:this={root} href={view.href ?? '#'} class={className}>
   <span data-slot="announcement-tag">{@render tag?.()}</span>
   <span data-slot="announcement-title">{@render children?.()}</span>
   <span data-slot="announcement-arrow" aria-hidden="true">→</span>

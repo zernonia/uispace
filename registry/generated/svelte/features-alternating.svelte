@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createFeaturesAlternating, type FeatureRow } from '@uispace/core/blocks/features-alternating'
 
-  let { heading, items }: {
+  let { heading, items, class: className }: {
     heading?: string
     items: FeatureRow[]
+    class?: string
   } = $props()
 
   const controller = createFeaturesAlternating({
@@ -29,7 +30,7 @@
   })
 </script>
 
-<section data-slot="features-alternating" data-block="" bind:this={root}>
+<section data-slot="features-alternating" data-block="" bind:this={root} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2></header>
   {/if}

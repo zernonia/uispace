@@ -11,6 +11,12 @@ export class UptimeBarsElement extends HTMLElement {
     label: undefined,
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #services: Service[] = [] as Service[]
   get services(): Service[] { return this.#services }
@@ -30,6 +36,8 @@ export class UptimeBarsElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -129,6 +137,7 @@ export class UptimeBarsElement extends HTMLElement {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
       attr(n0, 'data-warm', state.warm ? '' : undefined)
+      attr(n0, 'class', this.className)
       attr(n1, 'data-ok', state.ok ? '' : undefined)
       n4.data = text(state.all)
       n5list(state.services)
@@ -136,6 +145,7 @@ export class UptimeBarsElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'uptime-bars', controller: controller, agent: {'actions':[]} })
     controller.mount(root)
   }
@@ -143,6 +153,7 @@ export class UptimeBarsElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

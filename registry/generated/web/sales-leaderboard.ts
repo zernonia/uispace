@@ -19,6 +19,12 @@ export class SalesLeaderboardElement extends HTMLElement {
     onPeriodChange: (detail) => this.dispatchEvent(new CustomEvent('periodchange', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #heading?: string
   get heading(): string | undefined { return this.#heading }
@@ -68,6 +74,8 @@ export class SalesLeaderboardElement extends HTMLElement {
     definePillTabs()
     defineBarChart()
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -176,6 +184,7 @@ export class SalesLeaderboardElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
+      attr(n0, 'class', this.className)
       n1show(Boolean(state.heading))
       if (n12.value !== (state.total)) n12.value = state.total
       if (n12.format !== (state.format)) n12.format = state.format
@@ -187,6 +196,7 @@ export class SalesLeaderboardElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'sales-leaderboard', controller: controller, agent: {'actions':{'pick':'Switch the period: pass its id.'}} })
     controller.mount(root)
   }
@@ -194,6 +204,7 @@ export class SalesLeaderboardElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

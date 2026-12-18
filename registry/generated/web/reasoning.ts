@@ -12,6 +12,12 @@ export class ReasoningElement extends HTMLElement {
     duration: undefined,
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #text: string = undefined as unknown as string
   get text(): string { return this.#text }
@@ -38,6 +44,8 @@ export class ReasoningElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -76,6 +84,7 @@ export class ReasoningElement extends HTMLElement {
       state = controller.getState()
       attr(n0, 'data-open', state.open ? '' : undefined)
       attr(n0, 'data-streaming', state.streaming ? '' : undefined)
+      attr(n0, 'class', this.className)
       attr(n1, 'aria-expanded', state.open ? 'true' : 'false')
       n4.data = text(state.label)
       n9.data = text(state.text)
@@ -83,6 +92,7 @@ export class ReasoningElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'reasoning', controller: controller, agent: {'actions':{'toggle':'Unfold the thinking, or fold it away.'}} })
     controller.mount(root)
   }
@@ -90,6 +100,7 @@ export class ReasoningElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

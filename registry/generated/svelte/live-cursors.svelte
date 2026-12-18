@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createLiveCursors, type Peer } from '@uispace/core/live-cursors'
 
-  let { peers, you, children }: {
+  let { peers, you, children, class: className }: {
     peers: Peer[]
     you?: string
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createLiveCursors({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="live-cursors" bind:this={root}>
+<div data-slot="live-cursors" bind:this={root} class={className}>
   <div data-slot="live-cursors-area" data-me={view.me ? '' : undefined}>
     {@render children?.()}
     {#each view.peers as p (p.id)}

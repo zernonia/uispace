@@ -8,7 +8,7 @@ import { createCandlestickChart, type Candle } from '@uispace/core/candlestick-c
   selector: 'us-candlestick-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="candlestick-chart">
+    <figure data-slot="candlestick-chart" [attr.class]="hostClass()">
       <div data-slot="candlestick-chart-plot" tabindex="0" role="application" aria-roledescription="chart" [attr.aria-label]="state().summary">
         @for (tick of state().ticks; track tick.id) {
           <span data-slot="candlestick-chart-tick" aria-hidden="true" [style.--y]="tick.y + '%'">{{ tick.label }}</span>
@@ -47,6 +47,9 @@ import { createCandlestickChart, type Candle } from '@uispace/core/candlestick-c
 export class CandlestickChart {
   readonly data = input.required<Candle[]>()
   readonly format = input<Intl.NumberFormatOptions>()
+
+  /** The class on <us-candlestick-chart>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createCandlestickChart({
     data: [] as Candle[],

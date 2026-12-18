@@ -4,8 +4,9 @@
   import { onMount, untrack } from 'svelte'
   import { createAnimatedTooltip, type TooltipPerson } from '@uispace/core/animated-tooltip'
 
-  let { items }: {
+  let { items, class: className }: {
     items: TooltipPerson[]
+    class?: string
   } = $props()
 
   const controller = createAnimatedTooltip({
@@ -26,7 +27,7 @@
   })
 </script>
 
-<div data-slot="animated-tooltip" bind:this={root}>
+<div data-slot="animated-tooltip" bind:this={root} class={className}>
   {#each view.items as person (person.id)}
     <button type="button" data-slot="animated-tooltip-item" data-id={person.id} onfocus={() => controller.focusItem(person.id)} onblur={() => controller.focusItem(null)} style:--person-color={person.color}>
       {#if person.image}

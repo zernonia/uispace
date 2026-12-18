@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createTeamMembers, type Person } from '@uispace/core/blocks/team-members'
 
-  let { heading, subheading, people }: {
+  let { heading, subheading, people, class: className }: {
     heading: string
     subheading?: string
     people: Person[]
+    class?: string
   } = $props()
 
   const controller = createTeamMembers({
@@ -32,7 +33,7 @@
   })
 </script>
 
-<section data-slot="team-members" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="team-members" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   <ul data-slot="team-members-grid">
     {#each view.people as x (x.id)}

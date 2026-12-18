@@ -20,6 +20,12 @@ export class AiResearchElement extends HTMLElement {
     onAsk: (detail) => this.dispatchEvent(new CustomEvent('ask', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #heading?: string
   get heading(): string | undefined { return this.#heading }
@@ -76,6 +82,8 @@ export class AiResearchElement extends HTMLElement {
     defineReasoning()
     defineSources()
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -146,6 +154,7 @@ export class AiResearchElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
+      attr(n0, 'class', this.className)
       n1show(Boolean(state.heading))
       if (n8.placeholder !== (state.placeholder)) n8.placeholder = state.placeholder
       if (n8.loading !== (state.streaming)) n8.loading = state.streaming
@@ -155,6 +164,7 @@ export class AiResearchElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'ai-research', controller: controller, agent: {'actions':{'ask':'Ask a research question: pass the text. The reasoning streams, then the answer and its sources.'}} })
     controller.mount(root)
   }
@@ -162,6 +172,7 @@ export class AiResearchElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

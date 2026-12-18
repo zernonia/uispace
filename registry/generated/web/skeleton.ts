@@ -13,6 +13,12 @@ export class SkeletonElement extends HTMLElement {
     avatar: undefined,
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #loading?: boolean
   get loading(): boolean | undefined { return this.#loading }
@@ -39,6 +45,8 @@ export class SkeletonElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
@@ -101,11 +109,13 @@ export class SkeletonElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'aria-busy', state.loading ? 'true' : 'false')
+      attr(n0, 'class', this.className)
       n1show(Boolean(state.loading))
     }
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'skeleton', controller: controller })
     controller.mount(root)
   }
@@ -113,6 +123,7 @@ export class SkeletonElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

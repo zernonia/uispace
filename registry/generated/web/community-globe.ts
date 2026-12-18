@@ -16,6 +16,12 @@ export class CommunityGlobeElement extends HTMLElement {
     onSelect: (detail) => this.dispatchEvent(new CustomEvent('select', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #heading?: string
   get heading(): string | undefined { return this.#heading }
@@ -56,6 +62,8 @@ export class CommunityGlobeElement extends HTMLElement {
     if (this.#unsubscribe) return
     defineGlobeMap()
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -196,6 +204,7 @@ export class CommunityGlobeElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
+      attr(n0, 'class', this.className)
       n1show(Boolean(state.heading))
       if (n9.geo !== (state.geo)) n9.geo = state.geo
       if (n9.markers !== (state.markers)) n9.markers = state.markers
@@ -210,6 +219,7 @@ export class CommunityGlobeElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'community-globe', controller: controller, agent: {'actions':{'select':'Turn the globe to a member: pass their id.','toggleAwake':'Keep only members in daytime, or show everyone again.'}} })
     controller.mount(root)
   }
@@ -217,6 +227,7 @@ export class CommunityGlobeElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

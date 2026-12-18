@@ -8,6 +8,8 @@ export interface TourProps {
   steps: TourStep[]
   onFinish?: (event: { completed: boolean }) => void
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Tour(props: TourProps) {
@@ -30,7 +32,7 @@ export function Tour(props: TourProps) {
   })
 
   return (
-    <div data-slot="tour" ref={root} data-open={state().open ? '' : undefined}>
+    <div data-slot="tour" ref={root} data-open={state().open ? '' : undefined} class={props.class}>
       <div data-slot="tour-stage">
         {props.children}
         <Show when={state().open} fallback={<button type="button" data-slot="tour-start" onClick={() => controller.start()}>Take the tour</button>}>

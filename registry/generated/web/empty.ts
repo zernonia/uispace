@@ -2,7 +2,7 @@
 // The state shown when there is nothing yet: an icon, a title, a line and actions.
 // <us-empty>: set  as properties, listen for  (the event's detail); children fill slot="icon", slot="title", the content, slot="actions".
 import { createEmpty } from '@uispace/core/empty'
-import { slotted } from '@uispace/web/render'
+import { attr, slotted } from '@uispace/web/render'
 
 export class EmptyElement extends HTMLElement {
 
@@ -10,11 +10,19 @@ export class EmptyElement extends HTMLElement {
   #controller = createEmpty({
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   connectedCallback() {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
     let root!: HTMLElement
@@ -83,10 +91,12 @@ export class EmptyElement extends HTMLElement {
     n7.append(n8)
     n0.append(n7)
     const update = () => {
+      attr(n0, 'class', this.className)
     }
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'empty', controller: controller })
     controller.mount(root)
   }
@@ -94,6 +104,7 @@ export class EmptyElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

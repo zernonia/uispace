@@ -8,7 +8,7 @@ import { createBlossomPicker } from '@uispace/core/blossom-picker'
   selector: 'us-blossom-picker',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="blossom-picker" [attr.data-closed]="state().open ? undefined : ''" [style.--blossom]="state().color" [style.--blossom-base]="state().base" [style.--blossom-light]="state().light" [style.--blossom-dark]="state().dark" [style.--blossom-thumb]="state().thumb">
+    <div data-slot="blossom-picker" [attr.data-closed]="state().open ? undefined : ''" [attr.class]="hostClass()" [style.--blossom]="state().color" [style.--blossom-base]="state().base" [style.--blossom-light]="state().light" [style.--blossom-dark]="state().dark" [style.--blossom-thumb]="state().thumb">
       <div data-slot="blossom-picker-flower" role="radiogroup" aria-label="Colour">
         @for (x of state().petals; track x.id) {
           <button type="button" data-slot="blossom-picker-petal" role="radio" [attr.aria-hidden]="state().open ? undefined : 'true'" [attr.data-ring]="x.ring" [attr.aria-checked]="x.on ? 'true' : 'false'" [attr.aria-label]="x.label" [attr.title]="x.label" [attr.tabindex]="x.tab" (click)="controller.pick(x.i)" [style.--angle]="x.angle" [style.--petal]="x.color" [style.--din]="x.din" [style.--dout]="x.dout"></button>
@@ -34,6 +34,8 @@ export class BlossomPicker {
   readonly closed = input<boolean>()
   readonly change = output<{ color: string; hex: string; index: number; shade: number }>()
   readonly openChange = output<{ open: boolean }>()
+  /** The class on <us-blossom-picker>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createBlossomPicker({
     hues: undefined,

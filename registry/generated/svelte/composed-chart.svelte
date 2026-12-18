@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createComposedChart, type ComposedSeries, type ChartRow } from '@uispace/core/composed-chart'
 
-  let { series, data, curve, format }: {
+  let { series, data, curve, format, class: className }: {
     series: ComposedSeries[]
     data: ChartRow[]
     curve?: 'smooth' | 'linear'
     format?: Intl.NumberFormatOptions
+    class?: string
   } = $props()
 
   const controller = createComposedChart({
@@ -35,7 +36,7 @@
   })
 </script>
 
-<figure data-slot="composed-chart" bind:this={root}>
+<figure data-slot="composed-chart" bind:this={root} class={className}>
   <div data-slot="composed-chart-legend" role="group" aria-label="Series">
     {#each view.legend as l (l.id)}
       <button type="button" data-slot="composed-chart-legend-item" data-kind={l.kind} aria-pressed={l.on ? 'true' : 'false'} onclick={() => controller.toggle(l.id)} style:--c={l.color}>

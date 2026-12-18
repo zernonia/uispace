@@ -8,7 +8,7 @@ import { createJellyfish } from '@uispace/pro/jellyfish'
   selector: 'us-jellyfish',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="jellyfish">
+    <div data-slot="jellyfish" [attr.class]="hostClass()">
       <canvas data-slot="jellyfish-canvas" aria-hidden="true"></canvas>
       <div data-slot="jellyfish-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createJellyfish } from '@uispace/pro/jellyfish'
 export class Jellyfish {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-jellyfish>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createJellyfish({
     colors: undefined,

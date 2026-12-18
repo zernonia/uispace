@@ -12,6 +12,9 @@ export interface StatCardProps {
   points?: number[]
   better?: 'up' | 'down'
   period?: string
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function StatCard(props: StatCardProps) {
@@ -47,7 +50,7 @@ export function StatCard(props: StatCardProps) {
   })
 
   return (
-    <article data-slot="stat-card" ref={root} data-visible={state().visible ? '' : undefined} data-tone={state().tone}>
+    <article data-slot="stat-card" ref={root} data-visible={state().visible ? '' : undefined} data-tone={state().tone} class={props.class}>
       <p data-slot="stat-card-label">{state().label}</p>
       <p data-slot="stat-card-value">{state().display}</p>
       <p data-slot="stat-card-delta" data-dir={state().dir}>

@@ -7,6 +7,9 @@ export interface AngleSliderProps {
   value?: number
   step?: number
   onValueChange?: (event: { value: number }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function AngleSlider(props: AngleSliderProps) {
@@ -31,7 +34,7 @@ export function AngleSlider(props: AngleSliderProps) {
   })
 
   return (
-    <div data-slot="angle-slider" ref={root} data-dragging={state().dragging ? '' : undefined} style={{ '--angle': state().value + 'deg' }}>
+    <div data-slot="angle-slider" ref={root} data-dragging={state().dragging ? '' : undefined} class={props.class} style={{ '--angle': state().value + 'deg' }}>
       <div data-slot="angle-slider-dial">
         <span data-slot="angle-slider-arc" aria-hidden="true"></span>
         <span data-slot="angle-slider-hand">

@@ -8,12 +8,13 @@
   import AreaChart from './area-chart.svelte'
   import BarList from './bar-list.svelte'
 
-  let { heading, subheading, ranges, range, onrangechange }: {
+  let { heading, subheading, ranges, range, onrangechange, class: className }: {
     heading?: string
     subheading?: string
     ranges: OverviewRange[]
     range?: string
     onrangechange?: (event: { range: string }) => void
+    class?: string
   } = $props()
 
   const controller = createDashboardOverview({
@@ -41,7 +42,7 @@
   })
 </script>
 
-<section data-slot="dashboard-overview" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="dashboard-overview" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

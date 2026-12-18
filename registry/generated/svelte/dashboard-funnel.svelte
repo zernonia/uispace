@@ -6,12 +6,13 @@
   import FunnelChart from './funnel-chart.svelte'
   import DonutChart from './donut-chart.svelte'
 
-  let { heading, subheading, steps, sources, sourcesLabel }: {
+  let { heading, subheading, steps, sources, sourcesLabel, class: className }: {
     heading?: string
     subheading?: string
     steps: ChartDatum[]
     sources: DonutDatum[]
     sourcesLabel?: string
+    class?: string
   } = $props()
 
   const controller = createDashboardFunnel({
@@ -40,7 +41,7 @@
   })
 </script>
 
-<section data-slot="dashboard-funnel" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="dashboard-funnel" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

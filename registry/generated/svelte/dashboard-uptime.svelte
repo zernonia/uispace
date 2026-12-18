@@ -7,13 +7,14 @@
   import UptimeBars from './uptime-bars.svelte'
   import LineChart from './line-chart.svelte'
 
-  let { heading, subheading, services, latency, status, label }: {
+  let { heading, subheading, services, latency, status, label, class: className }: {
     heading?: string
     subheading?: string
     services: Service[]
     latency: ChartDatum[]
     status?: StatusKind
     label?: string
+    class?: string
   } = $props()
 
   const controller = createDashboardUptime({
@@ -44,7 +45,7 @@
   })
 </script>
 
-<section data-slot="dashboard-uptime" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="dashboard-uptime" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

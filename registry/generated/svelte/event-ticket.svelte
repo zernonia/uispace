@@ -4,7 +4,7 @@
   import { onMount, untrack } from 'svelte'
   import { createEventTicket } from '@uispace/core/event-ticket'
 
-  let { event, date, venue, seat, holder, code, hue, ontear }: {
+  let { event, date, venue, seat, holder, code, hue, ontear, class: className }: {
     event: string
     date: string
     venue: string
@@ -13,6 +13,7 @@
     code: string
     hue?: number
     ontear?: (event: { code: string }) => void
+    class?: string
   } = $props()
 
   const controller = createEventTicket({
@@ -46,7 +47,7 @@
   })
 </script>
 
-<div data-slot="event-ticket" bind:this={root} data-torn={view.torn ? '' : undefined} style:--hue={view.hue}>
+<div data-slot="event-ticket" bind:this={root} data-torn={view.torn ? '' : undefined} class={className} style:--hue={view.hue}>
   <div data-slot="event-ticket-card">
     <div data-slot="event-ticket-main">
       <small data-slot="event-ticket-kicker">Admit one</small>

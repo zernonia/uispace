@@ -5,7 +5,7 @@
   import { createPromptInput, type PromptModel } from '@uispace/core/prompt-input'
   import { setPromptInputContext } from './prompt-input-context'
 
-  let { value, placeholder, loading, models, model, onsend, onstop, onvaluechange, onmodelchange, children }: {
+  let { value, placeholder, loading, models, model, onsend, onstop, onvaluechange, onmodelchange, children, class: className }: {
     value?: string
     placeholder?: string
     loading?: boolean
@@ -16,6 +16,7 @@
     onvaluechange?: (event: { value: string }) => void
     onmodelchange?: (event: { model: string }) => void
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createPromptInput({
@@ -49,7 +50,7 @@
   })
 </script>
 
-<form data-slot="prompt-input" bind:this={root} data-loading={view.loading ? '' : undefined}>
+<form data-slot="prompt-input" bind:this={root} data-loading={view.loading ? '' : undefined} class={className}>
   {@render children?.()}
   <input type="file" multiple data-slot="prompt-input-file" tabindex="-1" />
 </form>

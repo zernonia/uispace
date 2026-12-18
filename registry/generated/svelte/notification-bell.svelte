@@ -6,9 +6,10 @@
 
   import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/svelte/popover'
 
-  let { items, onopen }: {
+  let { items, onopen, class: className }: {
     items: Notice[]
     onopen?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createNotificationBell({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="notification-bell" bind:this={root} data-open={view.open ? '' : undefined}>
+<div data-slot="notification-bell" bind:this={root} data-open={view.open ? '' : undefined} class={className}>
   <Popover open={view.open} onOpenChange={($value: any) => controller.setOpen($value)}>
     <PopoverTrigger data-part="notification-bell-button" aria-label={view.label} data-ringing={view.ringing ? '' : undefined}>
       <span data-slot="notification-bell-icon" aria-hidden="true"></span>

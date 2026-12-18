@@ -14,6 +14,9 @@ export interface DashboardOverviewProps {
   ranges: OverviewRange[]
   range?: string
   onRangeChange?: (event: { range: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function DashboardOverview(props: DashboardOverviewProps) {
@@ -36,7 +39,7 @@ export function DashboardOverview(props: DashboardOverviewProps) {
   }, [controller])
 
   return (
-    <section data-slot="dashboard-overview" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="dashboard-overview" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

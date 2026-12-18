@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createProgressRing } from '@uispace/core/progress-ring'
 
-  let { value, max }: {
+  let { value, max, class: className }: {
     value: number
     max?: number
+    class?: string
   } = $props()
 
   const controller = createProgressRing({
@@ -29,4 +30,4 @@
   })
 </script>
 
-<div data-slot="progress-ring" role="progressbar" aria-label="Progress" aria-valuemin="0" bind:this={root} aria-valuemax={view.max} aria-valuenow={view.value}><span data-slot="progress-ring-value">{view.label}</span></div>
+<div data-slot="progress-ring" role="progressbar" aria-label="Progress" aria-valuemin="0" bind:this={root} aria-valuemax={view.max} aria-valuenow={view.value} class={className}><span data-slot="progress-ring-value">{view.label}</span></div>

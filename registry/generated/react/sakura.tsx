@@ -9,6 +9,8 @@ export interface SakuraProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Sakura(props: SakuraProps) {
@@ -24,7 +26,7 @@ export function Sakura(props: SakuraProps) {
   }, [controller])
 
   return (
-    <div data-slot="sakura" ref={root}>
+    <div data-slot="sakura" ref={root} className={props.className}>
       <canvas data-slot="sakura-canvas" aria-hidden="true"></canvas>
       <div data-slot="sakura-content">{props.children}</div>
     </div>

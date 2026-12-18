@@ -13,6 +13,9 @@ export interface DealsPipelineProps {
   deals: Deal[]
   currency?: string
   onFilter?: (event: { owner: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function DealsPipeline(props: DealsPipelineProps) {
@@ -35,7 +38,7 @@ export function DealsPipeline(props: DealsPipelineProps) {
   }, [controller])
 
   return (
-    <section data-slot="deals-pipeline" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="deals-pipeline" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

@@ -252,6 +252,7 @@ export interface ${N}Props {
 ${[...spec.props, ...(spec.partProps ?? [])].map((p) => `  ${p.name}${opt(p)}: ${p.type}`).join('\n')}
 ${spec.events.map((e) => `  on${cap(e.name)}?: (event: ${e.type}) => void`).join('\n')}
 ${spec.slots.map((s) => `  ${jsxSlotType(s, 'ReactNode')}`).join('\n')}
+${spec.rootClass ? '  /** Added to the root element\'s classes. */\n  className?: string' : ''}
 }
 
 export function ${N}(${part && !spec.slots.length && !spec.partProps.length ? '' : `props: ${N}Props`}) {
@@ -434,8 +435,8 @@ ${markup(spec.template, f)}
 ${spec.role === 'root' ? `  import { set${B}Context } from './${spec.base.slug}-context'\n` : ''}${usesOf(spec.template).map((c) => `  import ${c.name} from './${c.slug}.svelte'`).join('\n')}
 ${indent(primImports(spec, 'svelte'), 2)}
 
-  let { ${[...spec.props.map((p) => p.name), ...spec.events.map((e) => `on${lower(e.name)}`), ...spec.slots.map((s) => sv(s.name))].join(', ')} }: {
-    ${propsType.join('\n    ')}
+  let { ${[...spec.props.map((p) => p.name), ...spec.events.map((e) => `on${lower(e.name)}`), ...spec.slots.map((s) => sv(s.name)), ...(spec.rootClass ? ['class: className'] : [])].join(', ')} }: {
+    ${[...propsType, ...(spec.rootClass ? ['class?: string'] : [])].join('\n    ')}
   } = $props()
 
   const controller = ${spec.controller.create}({
@@ -515,6 +516,7 @@ export interface ${N}Props {
 ${[...spec.props, ...(spec.partProps ?? [])].map((p) => `  ${p.name}${opt(p)}: ${p.type}`).join('\n')}
 ${spec.events.map((e) => `  on${cap(e.name)}?: (event: ${e.type}) => void`).join('\n')}
 ${spec.slots.map((s) => `  ${jsxSlotType(s, 'JSX.Element')}`).join('\n')}
+${spec.rootClass ? '  /** Added to the root element\'s classes. */\n  class?: string' : ''}
 }
 
 export function ${N}(${part && !spec.slots.length && !spec.partProps.length ? '' : `props: ${N}Props`}) {
@@ -608,6 +610,7 @@ ${indent(markup(spec.template, f).replace(/`/g, '\\`'), 4)}
 export class ${N} {
 ${spec.props.map((p) => (p.optional ? `  readonly ${p.name} = input<${p.type}>()` : `  readonly ${p.name} = input.required<${p.type}>()`)).join('\n')}
 ${spec.events.map((e) => `  readonly ${e.name} = output<${e.type}>()`).join('\n')}
+${spec.rootClass ? "  /** The class on <us-" + spec.slug + ">, added to the root element's (the host lays out as display: contents). */\n  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })" : ''}
 ${spec.slots.filter((s) => s.arg).map((s) => `  readonly ${s.name}Template = contentChild<TemplateRef<${s.arg ? `{ $implicit: ${s.arg.type} }` : 'unknown'}>>('${s.name}')`).join('\n')}
 ${part ? `${spec.partProps.map((p) => (p.optional ? `  readonly ${p.name} = input<${p.type}>()` : `  readonly ${p.name} = input.required<${p.type}>()`)).join('\n')}
 ${ctxNames(spec).map((n) => `  protected readonly ${n} = inject(${R}).${n}`).join('\n')}
@@ -841,7 +844,13 @@ ${spec.slots.filter((s) => s.arg).map((s) => `  render${cap(s.name)}?: (${s.arg.
     ${spec.events.map((e) => `${e.option}: (detail) => this.dispatchEvent(new CustomEvent('${lower(e.name)}', { detail })),`).join('\n    ')}
   })
   #unsubscribe?: () => void
-${spec.role === 'root' ? '\n  /** Shared with the parts inside. */\n  get controller() { return this.#controller }\n' : ''}${spec.props.map((p) => `
+${spec.rootClass ? `  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
+` : ''}${spec.role === 'root' ? '\n  /** Shared with the parts inside. */\n  get controller() { return this.#controller }\n' : ''}${spec.props.map((p) => `
   #${p.name}${p.optional ? `?: ${p.type}` : `: ${p.type} = ${blank(p)}`}
   get ${p.name}(): ${p.type}${p.optional ? ' | undefined' : ''} { return this.#${p.name} }
   set ${p.name}(value: ${p.type}${p.optional ? ' | undefined' : ''}) {
@@ -853,6 +862,8 @@ ${spec.role === 'root' ? '\n  /** Shared with the parts inside. */\n  get contro
     if (this.#unsubscribe) return
 ${usesOf(spec.template).map((c) => `    define${c.name}()`).join('\n')}
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
@@ -864,7 +875,7 @@ ${indent(u.join('\n'), 6)}
     }
     update()
     this.replaceChildren(${rootVar})
-    this.#unsubscribe = controller.subscribe(update)
+    this.#unsubscribe = controller.subscribe(update)${spec.rootClass ? '\n    this.#update = update' : ''}
 ${spec.role === 'root' ? `    // Once the parts inside have connected and drawn themselves.
     ${mark(spec.mount, spec)}
     queueMicrotask(() => controller.mount(${spec.mount}${spec.controller.flush ? ', () => {}' : ''}))` : `    ${mark(spec.mount, spec)}
@@ -873,7 +884,7 @@ ${spec.role === 'root' ? `    // Once the parts inside have connected and drawn 
 
   disconnectedCallback() {
     this.#unsubscribe?.()
-    this.#unsubscribe = undefined
+    this.#unsubscribe = undefined${spec.rootClass ? '\n    this.#update = undefined' : ''}
     this.#controller.destroy()
   }
 }
@@ -958,6 +969,20 @@ const tidy = (code) => pruneImports(pruneState(pruneWeb(pruneAngular(code))))
   .replace(/\n\n+(?=[ \t]*[}\]])/g, '\n')
   .replace(/\n{3,}/g, '\n\n')
 
+// Like any element, a component takes the caller's class (className in React) on its root,
+// added to its own. Vue does this by itself (attribute fallthrough); Angular and Web
+// Components put it on a host that lays out as `display: contents`, so they pass it on.
+const HOST_CLASS = { react: 'props.className', svelte: 'className', solid: 'props.class', angular: 'props.hostClass', web: 'this.className' }
+function classed(spec, fw) {
+  const e = HOST_CLASS[fw]
+  if (!e || spec.role === 'part' || spec.template?.t !== 'el') return spec
+  const props = { ...spec.template.props }
+  const fixed = props.class, bound = props[':class']
+  delete props.class
+  props[':class'] = bound ? `(${e} ? (${bound}) + ' ' + ${e} : (${bound}))` : fixed ? `(${e} ? '${fixed} ' + ${e} : '${fixed}')` : e
+  return { ...spec, rootClass: true, template: { ...spec.template, props } }
+}
+
 const EMITTERS = { react: [react, 'tsx'], vue: [vue, 'vue'], svelte: [svelte, 'svelte'], solid: [solid, 'tsx'], angular: [angular, 'ts'], web: [web, 'ts'] }
 // Open components live in registry/<slug>/ and generate to registry/generated/; Pro ones
 // live in registry/pro/<slug>/ and generate to registry/pro/generated/, so the whole Pro
@@ -973,7 +998,7 @@ for (const [base, target] of [[registry, out], [join(registry, 'pro'), join(regi
     spec.source = relative(root, join(base, slug, `${slug}.spec.mjs`))
     for (const [fw, [emit, ext]] of Object.entries(EMITTERS)) {
       mkdirSync(join(target, fw), { recursive: true })
-      writeFileSync(join(target, fw, `${slug}.${ext}`), tidy(fw === 'svelte' ? renameSvelteState(emit(spec)) : emit(spec)))
+      writeFileSync(join(target, fw, `${slug}.${ext}`), tidy(fw === 'svelte' ? renameSvelteState(emit(classed(spec, fw))) : emit(classed(spec, fw))))
     }
     if (spec.parts) {
       const specs = partSpecs(spec)
@@ -985,7 +1010,7 @@ for (const [base, target] of [[registry, out], [join(registry, 'pro'), join(regi
         }
         const context = contextFile(fw, spec)
         if (context) put(`${slug}-context.ts`, context)
-        for (const s of specs) put(`${s.slug}.${ext}`, tidy(fw === 'svelte' ? renameSvelteState(emit(s)) : emit(s)))
+        for (const s of specs) put(`${s.slug}.${ext}`, tidy(fw === 'svelte' ? renameSvelteState(emit(classed(s, fw))) : emit(classed(s, fw))))
         put(`${slug}-parts.ts`, indexFile(fw, spec, specs))
         ;(partsIndex[slug] ??= {})[fw] = files
       }

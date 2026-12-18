@@ -6,13 +6,14 @@
   import Chat from './chat.svelte'
   import Sources from './sources.svelte'
 
-  let { heading, subheading, messages, replies, sources, onsend }: {
+  let { heading, subheading, messages, replies, sources, onsend, class: className }: {
     heading?: string
     subheading?: string
     messages: ChatMessage[]
     replies?: string[]
     sources?: Source[]
     onsend?: (event: { text: string }) => void
+    class?: string
   } = $props()
 
   const controller = createAiChat({
@@ -42,7 +43,7 @@
   })
 </script>
 
-<section data-slot="ai-chat" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="ai-chat" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

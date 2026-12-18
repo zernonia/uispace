@@ -11,6 +11,9 @@ export interface DashboardOrdersProps {
   orders: Order[]
   currency?: string
   onRefund?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function DashboardOrders(props: DashboardOrdersProps) {
@@ -32,7 +35,7 @@ export function DashboardOrders(props: DashboardOrdersProps) {
   }, [controller])
 
   return (
-    <section data-slot="dashboard-orders" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="dashboard-orders" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <div data-slot="dashboard-orders-card">
         <header data-slot="dashboard-orders-head">
           <h2>{state.heading}</h2>

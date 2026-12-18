@@ -11,7 +11,7 @@ import { Tabs, TabsIndicator, TabsList, TabsTab } from '@ui-sdk/angular/tabs'
   imports: [Tabs, TabsIndicator, TabsList, TabsTab],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="dashboard-orders" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="dashboard-orders" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="dashboard-orders-card">
         <header data-slot="dashboard-orders-head">
           <h2>{{ state().heading }}</h2>
@@ -82,6 +82,8 @@ export class DashboardOrders {
   readonly orders = input.required<Order[]>()
   readonly currency = input<string>()
   readonly refund = output<{ id: string }>()
+  /** The class on <us-dashboard-orders>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createDashboardOrders({
     heading: undefined,

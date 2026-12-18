@@ -4,9 +4,10 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createButtonGroup } from '@uispace/core/button-group'
 
-  let { orientation, children }: {
+  let { orientation, children, class: className }: {
     orientation?: 'horizontal' | 'vertical'
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createButtonGroup({
@@ -27,4 +28,4 @@
   })
 </script>
 
-<div role="group" data-slot="button-group" bind:this={root} data-orientation={view.orientation ?? 'horizontal'}>{@render children?.()}</div>
+<div role="group" data-slot="button-group" bind:this={root} data-orientation={view.orientation ?? 'horizontal'} class={className}>{@render children?.()}</div>

@@ -8,7 +8,7 @@ import { createAngleSlider } from '@uispace/core/angle-slider'
   selector: 'us-angle-slider',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="angle-slider" [attr.data-dragging]="state().dragging ? '' : undefined" [style.--angle]="state().value + 'deg'">
+    <div data-slot="angle-slider" [attr.data-dragging]="state().dragging ? '' : undefined" [attr.class]="hostClass()" [style.--angle]="state().value + 'deg'">
       <div data-slot="angle-slider-dial">
         <span data-slot="angle-slider-arc" aria-hidden="true"></span>
         <span data-slot="angle-slider-hand">
@@ -23,6 +23,8 @@ export class AngleSlider {
   readonly value = input<number>()
   readonly step = input<number>()
   readonly valueChange = output<{ value: number }>()
+  /** The class on <us-angle-slider>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createAngleSlider({
     value: undefined,

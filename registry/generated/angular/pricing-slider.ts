@@ -8,7 +8,7 @@ import { createPricingSlider, type PriceStop } from '@uispace/core/blocks/pricin
   selector: 'us-pricing-slider',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="pricing-slider" data-block>
+    <section data-slot="pricing-slider" data-block [attr.class]="hostClass()">
       <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
       <div data-slot="pricing-slider-card">
         <div data-slot="pricing-slider-top">
@@ -44,6 +44,8 @@ export class PricingSlider {
   readonly cta = input<string>()
   readonly features = input<string[]>()
   readonly select = output<{ value: number; price: number }>()
+  /** The class on <us-pricing-slider>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createPricingSlider({
     title: undefined as unknown as string,

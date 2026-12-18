@@ -7,6 +7,9 @@ export interface DataTableProps {
   columns: TableColumn[]
   rows: TableRow[]
   onSort?: (event: { key: string | null; direction: 'ascending' | 'descending' | null }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function DataTable(props: DataTableProps) {
@@ -31,7 +34,7 @@ export function DataTable(props: DataTableProps) {
   })
 
   return (
-    <div data-slot="data-table" ref={root}>
+    <div data-slot="data-table" ref={root} class={props.class}>
       <table data-slot="table">
         <thead>
           <tr>

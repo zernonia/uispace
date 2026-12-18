@@ -8,7 +8,7 @@ import { createAnimatedTooltip, type TooltipPerson } from '@uispace/core/animate
   selector: 'us-animated-tooltip',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="animated-tooltip">
+    <div data-slot="animated-tooltip" [attr.class]="hostClass()">
       @for (person of state().items; track person.id) {
         <button type="button" data-slot="animated-tooltip-item" [attr.data-id]="person.id" (focus)="controller.focusItem(person.id)" (blur)="controller.focusItem(null)" [style.--person-color]="person.color">
           @if (person.image) {
@@ -26,6 +26,9 @@ import { createAnimatedTooltip, type TooltipPerson } from '@uispace/core/animate
 })
 export class AnimatedTooltip {
   readonly items = input.required<TooltipPerson[]>()
+
+  /** The class on <us-animated-tooltip>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createAnimatedTooltip({
     items: [] as TooltipPerson[],

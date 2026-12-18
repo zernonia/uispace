@@ -10,7 +10,7 @@ import { DotMap } from './dot-map'
   imports: [DotMap],
   host: { style: 'display: contents' },
   template: `
-    <article data-slot="analytics-card">
+    <article data-slot="analytics-card" [attr.class]="hostClass()">
       <header data-slot="analytics-card-head">
         <small>{{ state().label }}</small>
         <p>
@@ -39,6 +39,9 @@ export class AnalyticsCard {
   readonly period = input<string>()
   readonly geo = input.required<GeoInput>()
   readonly points = input.required<MapPoint[]>()
+
+  /** The class on <us-analytics-card>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createAnalyticsCard({
     label: undefined,

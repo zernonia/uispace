@@ -2,7 +2,7 @@
 // A light that runs around the border of whatever is inside.
 // <us-shine-border>: set  as properties, listen for  (the event's detail); children fill the content.
 import { createShineBorder } from '@uispace/core/shine-border'
-import { slotted } from '@uispace/web/render'
+import { attr, slotted } from '@uispace/web/render'
 
 export class ShineBorderElement extends HTMLElement {
 
@@ -10,11 +10,19 @@ export class ShineBorderElement extends HTMLElement {
   #controller = createShineBorder({
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   connectedCallback() {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
     let root!: HTMLElement
@@ -37,10 +45,12 @@ export class ShineBorderElement extends HTMLElement {
     n1.append(n2)
     n0.append(n1)
     const update = () => {
+      attr(n0, 'class', this.className)
     }
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'shine-border', controller: controller })
     controller.mount(root)
   }
@@ -48,6 +58,7 @@ export class ShineBorderElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

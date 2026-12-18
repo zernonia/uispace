@@ -8,7 +8,7 @@ import { createFooterColumns, type FooterColumn } from '@uispace/core/blocks/foo
   selector: 'us-footer-columns',
   host: { style: 'display: contents' },
   template: `
-    <footer data-slot="footer-columns" data-block>
+    <footer data-slot="footer-columns" data-block [attr.class]="hostClass()">
       <div data-slot="footer-columns-top">
         <div data-slot="footer-columns-brand">
           <b><i aria-hidden="true"></i>{{ state().brand }}</b>
@@ -43,6 +43,9 @@ export class FooterColumns {
   readonly tagline = input<string>()
   readonly columns = input.required<FooterColumn[]>()
   readonly legal = input<string>()
+
+  /** The class on <us-footer-columns>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createFooterColumns({
     brand: undefined as unknown as string,

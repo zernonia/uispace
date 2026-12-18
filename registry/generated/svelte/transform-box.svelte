@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createTransformBox, type BoardItem } from '@uispace/core/transform-box'
 
-  let { items, disableSnap, onchange, onselect }: {
+  let { items, disableSnap, onchange, onselect, class: className }: {
     items: BoardItem[]
     disableSnap?: boolean
     onchange?: (event: { items: BoardItem[] }) => void
     onselect?: (event: { id: string | null }) => void
+    class?: string
   } = $props()
 
   const controller = createTransformBox({
@@ -33,7 +34,7 @@
   })
 </script>
 
-<div data-slot="transform-box" bind:this={root} data-mode={view.mode || undefined}>
+<div data-slot="transform-box" bind:this={root} data-mode={view.mode || undefined} class={className}>
   <div data-slot="transform-box-board" tabindex="-1" role="group" aria-roledescription="design board" aria-label={view.summary}>
     {#each view.items as i (i.id)}
       <div data-slot="transform-box-item" tabindex="0" role="button" data-id={i.id} data-kind={i.kind} aria-pressed={i.selected ? 'true' : 'false'} aria-label={i.aria} style:--x={i.x} style:--y={i.y} style:--w={i.w} style:--h={i.h} style:--rotate={i.rotate} style:--c={i.color} style:--z={i.z}>

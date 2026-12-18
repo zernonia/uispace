@@ -8,7 +8,7 @@ import { createCoverflow, type CoverflowItem } from '@uispace/core/coverflow'
   selector: 'us-coverflow',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="coverflow" tabindex="0" role="group" aria-roledescription="carousel">
+    <div data-slot="coverflow" tabindex="0" role="group" aria-roledescription="carousel" [attr.class]="hostClass()">
       <div data-slot="coverflow-stage">
         @for (item of state().items; track item.id) {
           <div data-slot="coverflow-item" [attr.data-id]="item.id" [attr.aria-label]="item.title" [style.--coverflow-color]="item.color">
@@ -26,6 +26,8 @@ import { createCoverflow, type CoverflowItem } from '@uispace/core/coverflow'
 export class Coverflow {
   readonly items = input.required<CoverflowItem[]>()
   readonly change = output<{ item: CoverflowItem; index: number }>()
+  /** The class on <us-coverflow>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createCoverflow({
     items: [] as CoverflowItem[],

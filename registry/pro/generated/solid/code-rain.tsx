@@ -9,6 +9,8 @@ export interface CodeRainProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function CodeRain(props: CodeRainProps) {
@@ -32,7 +34,7 @@ export function CodeRain(props: CodeRainProps) {
   })
 
   return (
-    <div data-slot="code-rain" ref={root}>
+    <div data-slot="code-rain" ref={root} class={props.class}>
       <canvas data-slot="code-rain-canvas" aria-hidden="true"></canvas>
       <div data-slot="code-rain-content">{props.children}</div>
     </div>

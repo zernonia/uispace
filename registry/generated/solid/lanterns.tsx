@@ -9,6 +9,8 @@ export interface LanternsProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Lanterns(props: LanternsProps) {
@@ -32,7 +34,7 @@ export function Lanterns(props: LanternsProps) {
   })
 
   return (
-    <div data-slot="lanterns" ref={root}>
+    <div data-slot="lanterns" ref={root} class={props.class}>
       <canvas data-slot="lanterns-canvas" aria-hidden="true"></canvas>
       <div data-slot="lanterns-content">{props.children}</div>
     </div>

@@ -9,6 +9,9 @@ import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } fro
 export interface SettingsListProps {
   groups: SettingsGroup[]
   onChange?: (event: { id: string; value: boolean | string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function SettingsList(props: SettingsListProps) {
@@ -28,7 +31,7 @@ export function SettingsList(props: SettingsListProps) {
   }, [controller])
 
   return (
-    <div data-slot="settings-list" ref={root}>
+    <div data-slot="settings-list" ref={root} className={props.className}>
       {state.groups.map((g) => (
         <section key={g.id} data-slot="settings-list-group">
           <h4>{g.label}</h4>

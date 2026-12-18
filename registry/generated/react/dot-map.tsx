@@ -13,6 +13,9 @@ export interface DotMapProps {
   top?: number
   label?: string
   format?: Intl.NumberFormatOptions
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function DotMap(props: DotMapProps) {
@@ -35,7 +38,7 @@ export function DotMap(props: DotMapProps) {
   }, [controller])
 
   return (
-    <figure data-slot="dot-map" ref={root} data-shown={state.shown ? '' : undefined}>
+    <figure data-slot="dot-map" ref={root} data-shown={state.shown ? '' : undefined} className={props.className}>
       <div data-slot="dot-map-plot" tabIndex={0} role="application" aria-roledescription="map" aria-label={state.summary} style={{ '--ratio': state.ratio } as CSSProperties}>
         <svg data-slot="dot-map-svg" aria-hidden="true" viewBox={state.box}>
           <path data-slot="dot-map-dots" d={state.dots}></path>

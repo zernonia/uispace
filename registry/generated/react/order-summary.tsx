@@ -11,6 +11,9 @@ export interface OrderSummaryProps {
   shipping?: number
   codes?: Record<string, number>
   onCheckout?: (event: { total: number }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function OrderSummary(props: OrderSummaryProps) {
@@ -34,7 +37,7 @@ export function OrderSummary(props: OrderSummaryProps) {
   }, [controller])
 
   return (
-    <section data-slot="order-summary" ref={root}>
+    <section data-slot="order-summary" ref={root} className={props.className}>
       <header data-slot="order-summary-head"><h3>Your order</h3><small>{state.count}</small></header>
       <ul data-slot="order-summary-lines">
         {state.lines.map((x) => (

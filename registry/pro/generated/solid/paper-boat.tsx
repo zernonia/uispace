@@ -9,6 +9,8 @@ export interface PaperBoatProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function PaperBoat(props: PaperBoatProps) {
@@ -32,7 +34,7 @@ export function PaperBoat(props: PaperBoatProps) {
   })
 
   return (
-    <div data-slot="paper-boat" ref={root}>
+    <div data-slot="paper-boat" ref={root} class={props.class}>
       <canvas data-slot="paper-boat-canvas" aria-hidden="true"></canvas>
       <div data-slot="paper-boat-content">{props.children}</div>
     </div>

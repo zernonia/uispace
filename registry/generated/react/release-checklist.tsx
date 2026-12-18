@@ -14,6 +14,9 @@ export interface ReleaseChecklistProps {
   items: Todo[]
   last?: string
   onRelease?: (event: { version: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function ReleaseChecklist(props: ReleaseChecklistProps) {
@@ -37,7 +40,7 @@ export function ReleaseChecklist(props: ReleaseChecklistProps) {
   }, [controller])
 
   return (
-    <section data-slot="release-checklist" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="release-checklist" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

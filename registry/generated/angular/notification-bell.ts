@@ -11,7 +11,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/angular/popover
   imports: [Popover, PopoverContent, PopoverTrigger],
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="notification-bell" [attr.data-open]="state().open ? '' : undefined">
+    <div data-slot="notification-bell" [attr.data-open]="state().open ? '' : undefined" [attr.class]="hostClass()">
       <ng-container uiPopover [open]="state().open" (openChange)="controller.setOpen($any($event))">
         <button uiPopoverTrigger data-part="notification-bell-button" [attr.aria-label]="state().label" [attr.data-ringing]="state().ringing ? '' : undefined">
           <span data-slot="notification-bell-icon" aria-hidden="true"></span>
@@ -36,6 +36,8 @@ import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/angular/popover
 export class NotificationBell {
   readonly items = input.required<Notice[]>()
   readonly open = output<{ id: string }>()
+  /** The class on <us-notification-bell>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createNotificationBell({
     items: [] as Notice[],

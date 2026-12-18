@@ -24,7 +24,7 @@ const add = (tag: string, props: Record<string, unknown> = {}, style = '') => {
   return el
 }
 add('ui-button').textContent = 'UI SDK button'
-add('us-stat-card', { label: 'Revenue', value: 48210, previous: 42000, format: 'currency', points: [1, 3, 2, 5, 4, 6] })
+add('us-stat-card', { className: 'install-class', label: 'Revenue', value: 48210, previous: 42000, format: 'currency', points: [1, 3, 2, 5, 4, 6] })
 add('us-theme-toggle')
 add('us-area-chart', { series, data })
 add('us-pricing-slider', { title: 'Pricing', unit: 'events', stops })

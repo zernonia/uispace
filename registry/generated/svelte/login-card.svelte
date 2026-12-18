@@ -4,7 +4,7 @@
   import { onMount, untrack } from 'svelte'
   import { createLoginCard } from '@uispace/core/blocks/login-card'
 
-  let { heading, subtitle, providers, error, loading, onlogin, onprovider, onlink }: {
+  let { heading, subtitle, providers, error, loading, onlogin, onprovider, onlink, class: className }: {
     heading?: string
     subtitle?: string
     providers?: string[]
@@ -13,6 +13,7 @@
     onlogin?: (event: { email: string; password: string }) => void
     onprovider?: (event: { provider: string }) => void
     onlink?: (event: { link: 'forgot' | 'signup' }) => void
+    class?: string
   } = $props()
 
   const controller = createLoginCard({
@@ -44,7 +45,7 @@
   })
 </script>
 
-<form data-slot="login-card" data-block="" novalidate bind:this={root}>
+<form data-slot="login-card" data-block="" novalidate bind:this={root} class={className}>
   <span data-slot="login-card-logo" aria-hidden="true"></span>
   <h2>{view.heading}</h2>
   <p data-slot="login-card-subtitle">{view.subtitle}</p>

@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createCrystal } from '@uispace/pro/crystal'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createCrystal({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="crystal" bind:this={root}>
+<div data-slot="crystal" bind:this={root} class={className}>
   <canvas data-slot="crystal-canvas" aria-hidden="true"></canvas>
   <div data-slot="crystal-content">{@render children?.()}</div>
 </div>

@@ -8,7 +8,7 @@ import { createBreadcrumb, type Crumb } from '@uispace/core/breadcrumb'
   selector: 'us-breadcrumb',
   host: { style: 'display: contents' },
   template: `
-    <nav aria-label="Breadcrumb" data-slot="breadcrumb-nav">
+    <nav aria-label="Breadcrumb" data-slot="breadcrumb-nav" [attr.class]="hostClass()">
       <ol data-slot="breadcrumb">
         @for (crumb of state().entries; track crumb.id) {
           <li data-slot="breadcrumb-item">
@@ -30,6 +30,9 @@ import { createBreadcrumb, type Crumb } from '@uispace/core/breadcrumb'
 export class Breadcrumb {
   readonly items = input.required<Crumb[]>()
   readonly max = input<number>()
+
+  /** The class on <us-breadcrumb>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createBreadcrumb({
     items: [] as Crumb[],

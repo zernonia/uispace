@@ -8,7 +8,7 @@ import { createPodcastEpisodes, type Episode } from '@uispace/core/blocks/podcas
   selector: 'us-podcast-episodes',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="podcast-episodes" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="podcast-episodes" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="podcast-episodes-head">
         <p data-slot="block-eyebrow">{{ state().show }}</p>
         <h2>{{ state().heading }}</h2>
@@ -61,6 +61,8 @@ export class PodcastEpisodes {
   readonly heading = input<string>()
   readonly episodes = input.required<Episode[]>()
   readonly play = output<{ id: string; playing: boolean }>()
+  /** The class on <us-podcast-episodes>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createPodcastEpisodes({
     show: undefined as unknown as string,

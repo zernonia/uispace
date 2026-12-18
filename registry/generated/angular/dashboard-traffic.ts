@@ -11,7 +11,7 @@ import { BarList } from './bar-list'
   imports: [ColumnChart, BarList],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="dashboard-traffic" data-block>
+    <section data-slot="dashboard-traffic" data-block [attr.class]="hostClass()">
       <div data-slot="dashboard-traffic-layout">
         <div data-slot="dashboard-card">
           <header data-slot="dashboard-card-head">
@@ -45,6 +45,9 @@ export class DashboardTraffic {
   readonly series = input.required<ChartSeries[]>()
   readonly days = input.required<ChartRow[]>()
   readonly lists = input.required<TrafficList[]>()
+
+  /** The class on <us-dashboard-traffic>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createDashboardTraffic({
     heading: undefined as unknown as string,

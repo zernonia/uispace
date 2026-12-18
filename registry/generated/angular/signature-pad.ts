@@ -1,14 +1,14 @@
 // Generated from registry/signature-pad/signature-pad.spec.mjs: edit the spec, then run `pnpm generate`.
 // Sign with a mouse, pen or finger: smoothed strokes that thin with speed and follow pen pressure; undo and clear.
 
-import { afterNextRender, Component, DestroyRef, ElementRef, inject, output, signal } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, inject, input, output, signal } from '@angular/core'
 import { createSignaturePad } from '@uispace/core/signature-pad'
 
 @Component({
   selector: 'us-signature-pad',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="signature-pad" [attr.data-empty-pad]="state().empty ? '' : undefined">
+    <div data-slot="signature-pad" [attr.data-empty-pad]="state().empty ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="signature-pad-surface" role="img" [attr.aria-label]="state().empty ? 'Signature, empty' : 'Signature'">
         <canvas data-slot="signature-pad-canvas" aria-hidden="true"></canvas>
       </div>
@@ -26,6 +26,8 @@ import { createSignaturePad } from '@uispace/core/signature-pad'
 export class SignaturePad {
 
   readonly change = output<{ empty: boolean; dataUrl: string }>()
+  /** The class on <us-signature-pad>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSignaturePad({
 

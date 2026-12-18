@@ -4,9 +4,10 @@
   import { flushSync, onMount, untrack } from 'svelte'
   import { createSortableList, type SortableItem } from '@uispace/core/sortable-list'
 
-  let { items, onreorder }: {
+  let { items, onreorder, class: className }: {
     items: SortableItem[]
     onreorder?: (event: { items: SortableItem[]; item: SortableItem; from: number; to: number }) => void
+    class?: string
   } = $props()
 
   const controller = createSortableList({
@@ -28,7 +29,7 @@
   })
 </script>
 
-<ul data-slot="sortable-list" bind:this={root}>
+<ul data-slot="sortable-list" bind:this={root} class={className}>
   {#each view.items as item (item.id)}
     <li data-slot="sortable-item" data-id={item.id}>
       <button type="button" data-slot="sortable-handle" aria-label={'Move ' + item.label + ' (Alt+Arrow keys)'}></button>

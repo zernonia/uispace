@@ -12,6 +12,9 @@ export interface OrdersTableProps {
   subheading?: string
   orders: OrderRow[]
   currency?: string
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function OrdersTable(props: OrdersTableProps) {
@@ -30,7 +33,7 @@ export function OrdersTable(props: OrdersTableProps) {
   }, [controller])
 
   return (
-    <section data-slot="orders-table" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="orders-table" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

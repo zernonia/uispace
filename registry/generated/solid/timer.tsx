@@ -6,6 +6,9 @@ import { createTimer } from '@uispace/core/timer'
 export interface TimerProps {
   duration: number
   onComplete?: (event: { duration: number }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Timer(props: TimerProps) {
@@ -28,7 +31,7 @@ export function Timer(props: TimerProps) {
   })
 
   return (
-    <div data-slot="timer" ref={root} data-running={state().running ? '' : undefined} data-done={state().done ? '' : undefined} style={{ '--timer-progress': state().progress }}>
+    <div data-slot="timer" ref={root} data-running={state().running ? '' : undefined} data-done={state().done ? '' : undefined} class={props.class} style={{ '--timer-progress': state().progress }}>
       <div data-slot="timer-face" role="timer" aria-label={state().label}>
         <span data-slot="timer-ring" aria-hidden="true"></span>
         <span data-slot="timer-text">{state().text}</span>

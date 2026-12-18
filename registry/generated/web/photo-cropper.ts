@@ -16,6 +16,12 @@ export class PhotoCropperElement extends HTMLElement {
     onCropChange: (detail) => this.dispatchEvent(new CustomEvent('cropchange', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #image: string = undefined as unknown as string
   get image(): string { return this.#image }
@@ -63,6 +69,8 @@ export class PhotoCropperElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -219,6 +227,7 @@ export class PhotoCropperElement extends HTMLElement {
       attr(n0, 'data-moving', state.moving ? '' : undefined)
       attr(n0, 'data-round', state.round ? '' : undefined)
       attr(n0, 'data-ready', state.ready ? '' : undefined)
+      attr(n0, 'class', this.className)
       n1.style.setProperty('--fw', text(state.frame.w))
       n1.style.setProperty('--fh', text(state.frame.h))
       attr(n2, 'src', state.image)
@@ -240,6 +249,7 @@ export class PhotoCropperElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'photo-cropper', controller: controller, agent: {'actions':{'rotate':'Turn the image a quarter turn; pass degrees in multiples of 90 for more, or -90 to turn back.','reset':'Go back to the whole image, unturned.','getCrop':'Read the crop as it is.'}} })
     controller.mount(root)
   }
@@ -247,6 +257,7 @@ export class PhotoCropperElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

@@ -9,6 +9,8 @@ export interface SakuraProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Sakura(props: SakuraProps) {
@@ -32,7 +34,7 @@ export function Sakura(props: SakuraProps) {
   })
 
   return (
-    <div data-slot="sakura" ref={root}>
+    <div data-slot="sakura" ref={root} class={props.class}>
       <canvas data-slot="sakura-canvas" aria-hidden="true"></canvas>
       <div data-slot="sakura-content">{props.children}</div>
     </div>

@@ -6,12 +6,13 @@
   import ColumnChart from './column-chart.svelte'
   import BarList from './bar-list.svelte'
 
-  let { heading, subtitle, series, days, lists }: {
+  let { heading, subtitle, series, days, lists, class: className }: {
     heading: string
     subtitle?: string
     series: ChartSeries[]
     days: ChartRow[]
     lists: TrafficList[]
+    class?: string
   } = $props()
 
   const controller = createDashboardTraffic({
@@ -40,7 +41,7 @@
   })
 </script>
 
-<section data-slot="dashboard-traffic" data-block="" bind:this={root}>
+<section data-slot="dashboard-traffic" data-block="" bind:this={root} class={className}>
   <div data-slot="dashboard-traffic-layout">
     <div data-slot="dashboard-card">
       <header data-slot="dashboard-card-head">

@@ -6,10 +6,11 @@
 
   import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/svelte/popover'
 
-  let { reactions, palette, onreact }: {
+  let { reactions, palette, onreact, class: className }: {
     reactions: Reaction[]
     palette?: { emoji: string; label: string }[]
     onreact?: (event: { emoji: string; on: boolean }) => void
+    class?: string
   } = $props()
 
   const controller = createReactionBar({
@@ -33,7 +34,7 @@
   })
 </script>
 
-<div data-slot="reaction-bar" role="group" aria-label="Reactions" bind:this={root}>
+<div data-slot="reaction-bar" role="group" aria-label="Reactions" bind:this={root} class={className}>
   {#each view.pills as r (r.emoji)}
     <button type="button" data-slot="reaction-bar-pill" aria-pressed={r.on ? 'true' : 'false'} aria-label={r.aria} data-bump={r.bump ? '' : undefined} onclick={() => controller.toggle(r.emoji)}>
       <span aria-hidden="true">{r.emoji}</span>

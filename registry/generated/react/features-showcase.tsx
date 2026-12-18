@@ -10,6 +10,9 @@ export interface FeaturesShowcaseProps {
   subtitle?: string
   items: ShowcaseItem[]
   interval?: number
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function FeaturesShowcase(props: FeaturesShowcaseProps) {
@@ -29,7 +32,7 @@ export function FeaturesShowcase(props: FeaturesShowcaseProps) {
   }, [controller])
 
   return (
-    <section data-slot="features-showcase" data-block="" ref={root} data-visible={state.visible ? '' : undefined} data-paused={state.paused ? '' : undefined} data-auto={state.auto ? '' : undefined} style={{ '--duration': state.duration } as CSSProperties}>
+    <section data-slot="features-showcase" data-block="" ref={root} data-visible={state.visible ? '' : undefined} data-paused={state.paused ? '' : undefined} data-auto={state.auto ? '' : undefined} className={props.className} style={{ '--duration': state.duration } as CSSProperties}>
       <header data-slot="features-showcase-head">
         {state.eyebrow ? (
           <p data-slot="block-eyebrow">{state.eyebrow}</p>

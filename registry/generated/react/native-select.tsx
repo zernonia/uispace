@@ -9,6 +9,9 @@ export interface NativeSelectProps {
   value?: string
   placeholder?: string
   onValueChange?: (event: { value: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function NativeSelect(props: NativeSelectProps) {
@@ -30,7 +33,7 @@ export function NativeSelect(props: NativeSelectProps) {
   }, [controller])
 
   return (
-    <div data-slot="native-select" ref={root}>
+    <div data-slot="native-select" ref={root} className={props.className}>
       <select data-slot="native-select-field" aria-label={state.placeholder ?? 'Choose'}>
         {state.placeholder ? (
           <option value="" disabled>{state.placeholder}</option>

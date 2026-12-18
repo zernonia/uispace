@@ -8,7 +8,7 @@ import { createReviewsSummary, type Review } from '@uispace/core/blocks/reviews-
   selector: 'us-reviews-summary',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="reviews-summary" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="reviews-summary" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <aside data-slot="reviews-summary-side">
         <h2>{{ state().heading }}</h2>
         <p data-slot="reviews-summary-avg">
@@ -58,6 +58,8 @@ export class ReviewsSummary {
   readonly heading = input<string>()
   readonly reviews = input.required<Review[]>()
   readonly helpful = output<{ id: string }>()
+  /** The class on <us-reviews-summary>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createReviewsSummary({
     heading: undefined,

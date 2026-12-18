@@ -9,6 +9,8 @@ export interface ConstellationProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Constellation(props: ConstellationProps) {
@@ -32,7 +34,7 @@ export function Constellation(props: ConstellationProps) {
   })
 
   return (
-    <div data-slot="constellation" ref={root}>
+    <div data-slot="constellation" ref={root} class={props.class}>
       <canvas data-slot="constellation-canvas" aria-hidden="true"></canvas>
       <div data-slot="constellation-content">{props.children}</div>
     </div>

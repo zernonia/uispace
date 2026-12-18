@@ -8,7 +8,7 @@ import { createAreaChart, type ChartSeries, type ChartRow } from '@uispace/core/
   selector: 'us-area-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="area-chart">
+    <figure data-slot="area-chart" [attr.class]="hostClass()">
       <div data-slot="area-chart-legend" role="group" aria-label="Series">
         @for (l of state().legend; track l.id) {
           <button type="button" data-slot="area-chart-legend-item" [attr.aria-pressed]="l.on ? 'true' : 'false'" (click)="controller.toggle(l.id)" [style.--c]="l.color">
@@ -69,6 +69,9 @@ export class AreaChart {
   readonly stacked = input<boolean>()
   readonly curve = input<'smooth' | 'linear'>()
   readonly format = input<Intl.NumberFormatOptions>()
+
+  /** The class on <us-area-chart>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createAreaChart({
     series: [] as ChartSeries[],

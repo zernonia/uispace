@@ -10,6 +10,9 @@ export interface BlogGridProps {
   posts: Post[]
   all?: string
   onOpen?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function BlogGrid(props: BlogGridProps) {
@@ -32,7 +35,7 @@ export function BlogGrid(props: BlogGridProps) {
   }, [controller])
 
   return (
-    <section data-slot="blog-grid" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="blog-grid" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <header data-slot="block-head"><h2>{state.title}</h2><p>{state.subtitle}</p></header>
       <div data-slot="blog-grid-chips" role="group" aria-label="Categories">
         {state.chips.map((c) => (

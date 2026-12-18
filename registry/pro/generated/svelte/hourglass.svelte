@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createHourglass } from '@uispace/pro/hourglass'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createHourglass({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="hourglass" bind:this={root}>
+<div data-slot="hourglass" bind:this={root} class={className}>
   <canvas data-slot="hourglass-canvas" aria-hidden="true"></canvas>
   <div data-slot="hourglass-content">{@render children?.()}</div>
 </div>

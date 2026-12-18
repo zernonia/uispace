@@ -13,6 +13,12 @@ export class JsonViewerElement extends HTMLElement {
     label: undefined,
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #data: unknown = undefined as unknown as unknown
   get data(): unknown { return this.#data }
@@ -39,6 +45,8 @@ export class JsonViewerElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -148,6 +156,7 @@ export class JsonViewerElement extends HTMLElement {
     n0.append(n1)
     const update = () => {
       state = controller.getState()
+      attr(n0, 'class', this.className)
       n2list(state.rows)
       if ('items' in n1) { const n1$items = state.items; queueMicrotask(() => { if ((n1 as any).items !== n1$items) (n1 as any).items = n1$items }) } else attr(n1, 'items', state.items)
       if ('expanded' in n1) { const n1$expanded = state.expanded; queueMicrotask(() => { if ((n1 as any).expanded !== n1$expanded) (n1 as any).expanded = n1$expanded }) } else attr(n1, 'expanded', state.expanded)
@@ -155,6 +164,7 @@ export class JsonViewerElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'json-viewer', controller: controller, agent: {'actions':{'toggle':'Fold or unfold a node: pass its path.'}} })
     controller.mount(root)
   }
@@ -162,6 +172,7 @@ export class JsonViewerElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

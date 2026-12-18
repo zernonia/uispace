@@ -8,7 +8,7 @@ import { createFireflies } from '@uispace/scenes/fireflies'
   selector: 'us-fireflies',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="fireflies">
+    <div data-slot="fireflies" [attr.class]="hostClass()">
       <canvas data-slot="fireflies-canvas" aria-hidden="true"></canvas>
       <div data-slot="fireflies-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createFireflies } from '@uispace/scenes/fireflies'
 export class Fireflies {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-fireflies>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createFireflies({
     colors: undefined,

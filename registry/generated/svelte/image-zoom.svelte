@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createImageZoom } from '@uispace/core/image-zoom'
 
-  let { src, alt, zoom }: {
+  let { src, alt, zoom, class: className }: {
     src: string
     alt?: string
     zoom?: number
+    class?: string
   } = $props()
 
   const controller = createImageZoom({
@@ -32,7 +33,7 @@
   })
 </script>
 
-<div data-slot="image-zoom" bind:this={root} data-active={view.active ? '' : undefined}>
+<div data-slot="image-zoom" bind:this={root} data-active={view.active ? '' : undefined} class={className}>
   <img data-slot="image-zoom-image" draggable="false" src={view.src} alt={view.alt} />
   {#if view.active}
     <div data-slot="image-zoom-lens" aria-hidden="true"><span data-slot="image-zoom-level">{view.zoom}×</span></div>

@@ -8,7 +8,7 @@ import { createClusterMap, type MapPoint, type LngLat, type MapInstance } from '
   selector: 'us-cluster-map',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="cluster-map" role="group" [attr.aria-label]="state().summary" [attr.data-ready]="state().ready ? '' : undefined">
+    <div data-slot="cluster-map" role="group" [attr.aria-label]="state().summary" [attr.data-ready]="state().ready ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="cluster-map-canvas"></div>
       <div data-slot="cluster-map-legend">
         <p>
@@ -63,6 +63,8 @@ export class ClusterMap {
   readonly select = output<{ id: string }>()
   readonly viewportChange = output<{ center: LngLat; zoom: number; bearing: number }>()
   readonly mapLoad = output<{ map: MapInstance }>()
+  /** The class on <us-cluster-map>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createClusterMap({
     points: [] as MapPoint[],

@@ -13,6 +13,12 @@ export class TransformBoxElement extends HTMLElement {
     onSelect: (detail) => this.dispatchEvent(new CustomEvent('select', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #items: BoardItem[] = [] as BoardItem[]
   get items(): BoardItem[] { return this.#items }
@@ -32,6 +38,8 @@ export class TransformBoxElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -222,6 +230,7 @@ export class TransformBoxElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-mode', state.mode || undefined)
+      attr(n0, 'class', this.className)
       attr(n1, 'aria-label', state.summary)
       n2list(state.items)
       n9list(state.guides)
@@ -231,6 +240,7 @@ export class TransformBoxElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'transform-box', controller: controller, agent: {'actions':{'select':'Select an item: pass its id, or null for none.','remove':'Delete the selected item.','duplicate':'Copy the selected item and select the copy.','bringToFront':'Bring the selected item in front of the others.'},'confirm':{'remove':'Delete the selected item.'}} })
     controller.mount(root)
   }
@@ -238,6 +248,7 @@ export class TransformBoxElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

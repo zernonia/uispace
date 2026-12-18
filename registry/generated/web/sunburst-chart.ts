@@ -12,6 +12,12 @@ export class SunburstChartElement extends HTMLElement {
     format: undefined,
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #data: SunburstNode[] = [] as SunburstNode[]
   get data(): SunburstNode[] { return this.#data }
@@ -38,6 +44,8 @@ export class SunburstChartElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -162,6 +170,7 @@ export class SunburstChartElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-focused', state.focused ? '' : undefined)
+      attr(n0, 'class', this.className)
       attr(n1, 'aria-label', state.summary)
       n3list(state.segments)
       n5.toggleAttribute('disabled', Boolean(!state.focused))
@@ -175,6 +184,7 @@ export class SunburstChartElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'sunburst-chart', controller: controller, agent: {'actions':{'highlight':'Light a segment’s path: pass its id, or \'\' to clear.','open':'Open a segment that has children: pass its id.','back':'Go one level back out.'}} })
     controller.mount(root)
   }
@@ -182,6 +192,7 @@ export class SunburstChartElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

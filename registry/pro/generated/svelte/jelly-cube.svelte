@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createJellyCube } from '@uispace/pro/jelly-cube'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createJellyCube({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="jelly-cube" bind:this={root}>
+<div data-slot="jelly-cube" bind:this={root} class={className}>
   <canvas data-slot="jelly-cube-canvas" aria-hidden="true"></canvas>
   <div data-slot="jelly-cube-content">{@render children?.()}</div>
 </div>

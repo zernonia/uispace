@@ -8,7 +8,7 @@ import { createAvatarStack, type Avatar } from '@uispace/core/avatar-stack'
   selector: 'us-avatar-stack',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="avatar-stack">
+    <div data-slot="avatar-stack" [attr.class]="hostClass()">
       @for (person of state().shown; track person.id) {
         <span data-slot="avatar-stack-item" role="img" [attr.title]="person.name" [attr.aria-label]="person.name" [style.--avatar-color]="person.color">
           @if (person.src) {
@@ -26,6 +26,9 @@ import { createAvatarStack, type Avatar } from '@uispace/core/avatar-stack'
 export class AvatarStack {
   readonly items = input.required<Avatar[]>()
   readonly max = input<number>()
+
+  /** The class on <us-avatar-stack>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createAvatarStack({
     items: [] as Avatar[],

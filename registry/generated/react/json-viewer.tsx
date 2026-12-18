@@ -10,6 +10,9 @@ export interface JsonViewerProps {
   data: unknown
   expand?: number
   label?: string
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function JsonViewer(props: JsonViewerProps) {
@@ -27,7 +30,7 @@ export function JsonViewer(props: JsonViewerProps) {
   }, [controller])
 
   return (
-    <div data-slot="json-viewer" ref={root}>
+    <div data-slot="json-viewer" ref={root} className={props.className}>
       <Tree data-part="json-viewer-tree" aria-label="JSON" mode="none" items={state.items} expanded={state.expanded} onExpandedChange={($value: any) => controller.setExpanded($value)}>
         {state.rows.map((r) => (
           <TreeItem key={r.id} data-part="json-viewer-row" style={{ '--depth': r.depth, '--i': r.i } as CSSProperties} value={r.path}>

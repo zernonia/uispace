@@ -12,6 +12,12 @@ export class PasswordStrengthElement extends HTMLElement {
     onScore: (detail) => this.dispatchEvent(new CustomEvent('score', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #label?: string
   get label(): string | undefined { return this.#label }
@@ -31,6 +37,8 @@ export class PasswordStrengthElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -96,6 +104,7 @@ export class PasswordStrengthElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-score', state.score)
+      attr(n0, 'class', this.className)
       n2.data = text(state.label)
       attr(n4, 'type', state.type)
       attr(n5, 'aria-label', state.toggle)
@@ -107,6 +116,7 @@ export class PasswordStrengthElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'password-strength', controller: controller, agent: {'actions':{'reveal':'Show or hide the password.'}} })
     controller.mount(root)
   }
@@ -114,6 +124,7 @@ export class PasswordStrengthElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

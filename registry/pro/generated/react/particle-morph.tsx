@@ -9,6 +9,8 @@ export interface ParticleMorphProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function ParticleMorph(props: ParticleMorphProps) {
@@ -24,7 +26,7 @@ export function ParticleMorph(props: ParticleMorphProps) {
   }, [controller])
 
   return (
-    <div data-slot="particle-morph" ref={root}>
+    <div data-slot="particle-morph" ref={root} className={props.className}>
       <canvas data-slot="particle-morph-canvas" aria-hidden="true"></canvas>
       <div data-slot="particle-morph-content">{props.children}</div>
     </div>

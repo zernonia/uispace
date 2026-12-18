@@ -8,7 +8,7 @@ import { createTeamGrid, type Member } from '@uispace/core/blocks/team-grid'
   selector: 'us-team-grid',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="team-grid" data-block>
+    <section data-slot="team-grid" data-block [attr.class]="hostClass()">
       <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
       <ul data-slot="team-grid-list">
         @for (m of state().members; track m.id) {
@@ -36,6 +36,9 @@ export class TeamGrid {
   readonly title = input.required<string>()
   readonly subtitle = input<string>()
   readonly members = input.required<Member[]>()
+
+  /** The class on <us-team-grid>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createTeamGrid({
     title: undefined as unknown as string,

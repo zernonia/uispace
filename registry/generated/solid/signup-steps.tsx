@@ -8,6 +8,9 @@ export interface SignupStepsProps {
   roles: string[]
   plans: SignupPlan[]
   onComplete?: (event: SignupDone) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function SignupSteps(props: SignupStepsProps) {
@@ -34,7 +37,7 @@ export function SignupSteps(props: SignupStepsProps) {
   })
 
   return (
-    <section data-slot="signup-steps" data-block="" ref={root} data-direction={state().direction}>
+    <section data-slot="signup-steps" data-block="" ref={root} data-direction={state().direction} class={props.class}>
       <div data-slot="signup-steps-card">
         <h2>{state().title}</h2>
         <ol data-slot="signup-steps-progress">

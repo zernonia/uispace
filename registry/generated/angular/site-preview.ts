@@ -10,7 +10,7 @@ import { BrowserTabs } from './browser-tabs'
   imports: [BrowserTabs],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="site-preview" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="site-preview" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -34,6 +34,8 @@ export class SitePreview {
   readonly subheading = input<string>()
   readonly pages = input.required<PreviewPage[]>()
   readonly open = output<{ id: string }>()
+  /** The class on <us-site-preview>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSitePreview({
     heading: undefined,

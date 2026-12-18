@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createGlobe } from '@uispace/pro/globe'
 
-  let { color, speed }: {
+  let { color, speed, class: className }: {
     color?: string
     speed?: number
+    class?: string
   } = $props()
 
   const controller = createGlobe({
@@ -29,6 +30,6 @@
   })
 </script>
 
-<div data-slot="globe" role="img" aria-label="A spinning globe" bind:this={root}>
+<div data-slot="globe" role="img" aria-label="A spinning globe" bind:this={root} class={className}>
   <canvas data-slot="globe-canvas" aria-hidden="true"></canvas>
 </div>

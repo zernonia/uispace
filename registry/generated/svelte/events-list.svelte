@@ -6,11 +6,12 @@
 
   import { Radio, RadioGroup } from '@ui-sdk/svelte/radio'
 
-  let { heading, subheading, events, onrsvp }: {
+  let { heading, subheading, events, onrsvp, class: className }: {
     heading: string
     subheading?: string
     events: EventItem[]
     onrsvp?: (event: { id: string; going: boolean }) => void
+    class?: string
   } = $props()
 
   const controller = createEventsList({
@@ -36,7 +37,7 @@
   })
 </script>
 
-<section data-slot="events-list" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="events-list" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   <RadioGroup data-part="events-list-chips" data-variant="chips" aria-label="Where" value={view.filterPick} onValueChange={($value: any) => controller.filter($value)}>
     {#each view.chips as c (c.id)}

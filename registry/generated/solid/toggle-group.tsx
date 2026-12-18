@@ -8,6 +8,9 @@ export interface ToggleGroupProps {
   value?: string[]
   multiple?: boolean
   onValueChange?: (event: { value: string[] }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function ToggleGroup(props: ToggleGroupProps) {
@@ -34,7 +37,7 @@ export function ToggleGroup(props: ToggleGroupProps) {
   })
 
   return (
-    <div role="group" data-slot="toggle-group" data-us="" ref={root} data-multiple={state().multiple ? '' : undefined}>
+    <div role="group" data-slot="toggle-group" data-us="" ref={root} data-multiple={state().multiple ? '' : undefined} class={props.class}>
       <span data-slot="toggle-group-pill" aria-hidden="true"></span>
       <For each={state().items} keyed={(item: any) => item.value}>
         {(item$: () => any) => (

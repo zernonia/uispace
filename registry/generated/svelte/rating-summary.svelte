@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createRatingSummary } from '@uispace/core/rating-summary'
 
-  let { counts, label, onfilter }: {
+  let { counts, label, onfilter, class: className }: {
     counts: number[]
     label?: string
     onfilter?: (event: { stars: number | null }) => void
+    class?: string
   } = $props()
 
   const controller = createRatingSummary({
@@ -31,7 +32,7 @@
   })
 </script>
 
-<section data-slot="rating-summary" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="rating-summary" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="rating-summary-score">
     <b>{view.average}</b>
     <span data-slot="rating-summary-stars" role="img" aria-label={view.aria}>

@@ -9,6 +9,8 @@ export interface BreathingSphereProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function BreathingSphere(props: BreathingSphereProps) {
@@ -24,7 +26,7 @@ export function BreathingSphere(props: BreathingSphereProps) {
   }, [controller])
 
   return (
-    <div data-slot="breathing-sphere" ref={root}>
+    <div data-slot="breathing-sphere" ref={root} className={props.className}>
       <canvas data-slot="breathing-sphere-canvas" aria-hidden="true"></canvas>
       <div data-slot="breathing-sphere-content">{props.children}</div>
     </div>

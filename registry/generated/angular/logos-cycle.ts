@@ -8,7 +8,7 @@ import { createLogosCycle } from '@uispace/core/blocks/logos-cycle'
   selector: 'us-logos-cycle',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="logos-cycle" data-block>
+    <section data-slot="logos-cycle" data-block [attr.class]="hostClass()">
       <p data-slot="logos-cycle-title">{{ state().heading }}</p>
       <ul data-slot="logos-cycle-grid">
         @for (c of state().cells; track c.key) {
@@ -22,6 +22,9 @@ export class LogosCycle {
   readonly heading = input<string>()
   readonly logos = input.required<string[]>()
   readonly visible = input<number>()
+
+  /** The class on <us-logos-cycle>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createLogosCycle({
     heading: undefined,

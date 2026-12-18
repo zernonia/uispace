@@ -8,12 +8,15 @@ import { createRelativeTime } from '@uispace/core/relative-time'
   selector: 'us-relative-time',
   host: { style: 'display: contents' },
   template: `
-    <time data-slot="relative-time" [attr.datetime]="state().iso" [attr.title]="state().title">{{ state().text }}</time>
+    <time data-slot="relative-time" [attr.datetime]="state().iso" [attr.title]="state().title" [attr.class]="hostClass()">{{ state().text }}</time>
   `,
 })
 export class RelativeTime {
   readonly date = input.required<string | number | Date>()
   readonly locale = input<string>()
+
+  /** The class on <us-relative-time>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createRelativeTime({
     date: undefined as unknown as string | number | Date,

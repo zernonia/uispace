@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createBlogFeatured, type FeaturedPost } from '@uispace/core/blocks/blog-featured'
 
-  let { heading, subheading, posts, onopen }: {
+  let { heading, subheading, posts, onopen, class: className }: {
     heading: string
     subheading?: string
     posts: FeaturedPost[]
     onopen?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createBlogFeatured({
@@ -34,7 +35,7 @@
   })
 </script>
 
-<section data-slot="blog-featured" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="blog-featured" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   <div data-slot="blog-featured-grid">
     {#each view.lead as p (p.id)}

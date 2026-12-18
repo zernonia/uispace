@@ -6,6 +6,9 @@ import { createShortcutList, type ShortcutGroup } from '@uispace/core/shortcut-l
 export interface ShortcutListProps {
   groups: ShortcutGroup[]
   placeholder?: string
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function ShortcutList(props: ShortcutListProps) {
@@ -29,7 +32,7 @@ export function ShortcutList(props: ShortcutListProps) {
   })
 
   return (
-    <div data-slot="shortcut-list" ref={root}>
+    <div data-slot="shortcut-list" ref={root} class={props.class}>
       <input type="search" data-slot="shortcut-list-search" placeholder={state().placeholder} aria-label={state().placeholder} />
       <For each={state().groups} keyed={(g: any) => g.id}>
         {(g$: () => any) => (

@@ -6,6 +6,9 @@ import { createSignaturePad } from '@uispace/core/signature-pad'
 export interface SignaturePadProps {
 
   onChange?: (event: { empty: boolean; dataUrl: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function SignaturePad(props: SignaturePadProps) {
@@ -27,7 +30,7 @@ export function SignaturePad(props: SignaturePadProps) {
   })
 
   return (
-    <div data-slot="signature-pad" ref={root} data-empty-pad={state().empty ? '' : undefined}>
+    <div data-slot="signature-pad" ref={root} data-empty-pad={state().empty ? '' : undefined} class={props.class}>
       <div data-slot="signature-pad-surface" role="img" aria-label={state().empty ? 'Signature, empty' : 'Signature'}>
         <canvas data-slot="signature-pad-canvas" aria-hidden="true"></canvas>
       </div>

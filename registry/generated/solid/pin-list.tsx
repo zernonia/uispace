@@ -6,6 +6,9 @@ import { createPinList, type PinItem } from '@uispace/core/pin-list'
 export interface PinListProps {
   items: PinItem[]
   onPinChange?: (event: { item: PinItem; pinned: boolean }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function PinList(props: PinListProps) {
@@ -28,7 +31,7 @@ export function PinList(props: PinListProps) {
   })
 
   return (
-    <div data-slot="pin-list" ref={root}>
+    <div data-slot="pin-list" ref={root} class={props.class}>
       <Show when={state().pinned.length}>
         <p data-slot="pin-list-heading">Pinned</p>
       </Show>

@@ -8,7 +8,7 @@ import { createBlackHole } from '@uispace/pro/black-hole'
   selector: 'us-black-hole',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="black-hole">
+    <div data-slot="black-hole" [attr.class]="hostClass()">
       <canvas data-slot="black-hole-canvas" aria-hidden="true"></canvas>
       <div data-slot="black-hole-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createBlackHole } from '@uispace/pro/black-hole'
 export class BlackHole {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-black-hole>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createBlackHole({
     colors: undefined,

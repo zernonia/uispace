@@ -8,7 +8,7 @@ import { createVideoPlayer } from '@uispace/core/video-player'
   selector: 'us-video-player',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="video-player" [attr.data-playing]="state().playing ? '' : undefined" [attr.data-started]="state().started ? '' : undefined">
+    <figure data-slot="video-player" [attr.data-playing]="state().playing ? '' : undefined" [attr.data-started]="state().started ? '' : undefined" [attr.class]="hostClass()">
       @if (state().hasSrc) {
         <video data-slot="video-player-video" preload="metadata" [attr.src]="state().src" [attr.poster]="state().poster">
           @if (state().captions) {
@@ -40,6 +40,8 @@ export class VideoPlayer {
   readonly captionsLang = input<string>()
   readonly duration = input<number>()
   readonly playChange = output<{ playing: boolean }>()
+  /** The class on <us-video-player>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createVideoPlayer({
     src: undefined,

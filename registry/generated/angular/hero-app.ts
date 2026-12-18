@@ -8,7 +8,7 @@ import { createHeroApp, type PhoneScreen } from '@uispace/core/blocks/hero-app'
   selector: 'us-hero-app',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="hero-app" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="hero-app" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="hero-app-copy">
         <h1>{{ state().heading }}</h1>
         <p>{{ state().subheading }}</p>
@@ -54,6 +54,8 @@ export class HeroApp {
   readonly rating = input<string>()
   readonly interval = input<number>()
   readonly store = output<{ store: 'apple' | 'google' }>()
+  /** The class on <us-hero-app>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createHeroApp({
     heading: undefined as unknown as string,

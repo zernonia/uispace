@@ -7,7 +7,7 @@
   import ToggleGroup from './toggle-group.svelte'
   import NumberTicker from './number-ticker.svelte'
 
-  let { heading, subheading, perSeat, maxSeats, discount, currency, onchange }: {
+  let { heading, subheading, perSeat, maxSeats, discount, currency, onchange, class: className }: {
     heading?: string
     subheading?: string
     perSeat: number
@@ -15,6 +15,7 @@
     discount?: number
     currency?: string
     onchange?: (event: { seats: number; yearly: boolean; total: number }) => void
+    class?: string
   } = $props()
 
   const controller = createPricingDial({
@@ -46,7 +47,7 @@
   })
 </script>
 
-<section data-slot="pricing-dial" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="pricing-dial" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

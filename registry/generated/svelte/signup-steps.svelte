@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createSignupSteps, type SignupPlan, type SignupDone } from '@uispace/core/blocks/signup-steps'
 
-  let { title, roles, plans, oncomplete }: {
+  let { title, roles, plans, oncomplete, class: className }: {
     title: string
     roles: string[]
     plans: SignupPlan[]
     oncomplete?: (event: SignupDone) => void
+    class?: string
   } = $props()
 
   const controller = createSignupSteps({
@@ -34,7 +35,7 @@
   })
 </script>
 
-<section data-slot="signup-steps" data-block="" bind:this={root} data-direction={view.direction}>
+<section data-slot="signup-steps" data-block="" bind:this={root} data-direction={view.direction} class={className}>
   <div data-slot="signup-steps-card">
     <h2>{view.title}</h2>
     <ol data-slot="signup-steps-progress">

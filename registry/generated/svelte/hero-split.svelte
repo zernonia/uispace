@@ -4,12 +4,13 @@
   import { onMount, untrack } from 'svelte'
   import { createHeroSplit } from '@uispace/core/blocks/hero-split'
 
-  let { title, subtitle, points, cta, onaction }: {
+  let { title, subtitle, points, cta, onaction, class: className }: {
     title: string
     subtitle?: string
     points?: string[]
     cta?: string
     onaction?: (event: { action: 'primary' }) => void
+    class?: string
   } = $props()
 
   const controller = createHeroSplit({
@@ -37,7 +38,7 @@
   })
 </script>
 
-<section data-slot="hero-split" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="hero-split" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="hero-split-layout">
     <div data-slot="hero-split-copy">
       <h1 data-slot="hero-split-title">{view.title}</h1>

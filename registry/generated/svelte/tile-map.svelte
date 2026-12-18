@@ -4,7 +4,7 @@
   import { onMount, untrack } from 'svelte'
   import { createTileMap, type MapMarker, type LngLat, type MapInstance } from '@uispace/maps/tile-map'
 
-  let { markers, center, zoom, selected, mapStyle, onselect, onviewportchange, onmapload }: {
+  let { markers, center, zoom, selected, mapStyle, onselect, onviewportchange, onmapload, class: className }: {
     markers?: MapMarker[]
     center?: LngLat
     zoom?: number
@@ -13,6 +13,7 @@
     onselect?: (event: { id: string }) => void
     onviewportchange?: (event: { center: LngLat; zoom: number; bearing: number }) => void
     onmapload?: (event: { map: MapInstance }) => void
+    class?: string
   } = $props()
 
   const controller = createTileMap({
@@ -44,7 +45,7 @@
   })
 </script>
 
-<div data-slot="tile-map" role="group" bind:this={root} aria-label={view.summary} data-ready={view.ready ? '' : undefined}>
+<div data-slot="tile-map" role="group" bind:this={root} aria-label={view.summary} data-ready={view.ready ? '' : undefined} class={className}>
   <div data-slot="tile-map-canvas"></div>
   <div data-slot="tile-map-controls">
     <button type="button" aria-label="Zoom in" disabled={view.zoomedIn} onclick={() => controller.zoomIn()}>

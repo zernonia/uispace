@@ -4,7 +4,7 @@
   import { onMount, untrack } from 'svelte'
   import { createPricingSlider, type PriceStop } from '@uispace/core/blocks/pricing-slider'
 
-  let { title, subtitle, unit, stops, index, currency, cta, features, onselect }: {
+  let { title, subtitle, unit, stops, index, currency, cta, features, onselect, class: className }: {
     title: string
     subtitle?: string
     unit: string
@@ -14,6 +14,7 @@
     cta?: string
     features?: string[]
     onselect?: (event: { value: number; price: number }) => void
+    class?: string
   } = $props()
 
   const controller = createPricingSlider({
@@ -49,7 +50,7 @@
   })
 </script>
 
-<section data-slot="pricing-slider" data-block="" bind:this={root}>
+<section data-slot="pricing-slider" data-block="" bind:this={root} class={className}>
   <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
   <div data-slot="pricing-slider-card">
     <div data-slot="pricing-slider-top">

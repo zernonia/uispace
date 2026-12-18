@@ -8,7 +8,7 @@ import { createClothFlag } from '@uispace/pro/cloth-flag'
   selector: 'us-cloth-flag',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="cloth-flag">
+    <div data-slot="cloth-flag" [attr.class]="hostClass()">
       <canvas data-slot="cloth-flag-canvas" aria-hidden="true"></canvas>
       <div data-slot="cloth-flag-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createClothFlag } from '@uispace/pro/cloth-flag'
 export class ClothFlag {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-cloth-flag>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createClothFlag({
     colors: undefined,

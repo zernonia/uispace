@@ -9,6 +9,8 @@ export interface SilkProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Silk(props: SilkProps) {
@@ -24,7 +26,7 @@ export function Silk(props: SilkProps) {
   }, [controller])
 
   return (
-    <div data-slot="silk" ref={root}>
+    <div data-slot="silk" ref={root} className={props.className}>
       <canvas data-slot="silk-canvas" aria-hidden="true"></canvas>
       <div data-slot="silk-content">{props.children}</div>
     </div>

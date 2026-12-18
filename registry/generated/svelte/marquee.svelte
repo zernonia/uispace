@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createMarquee } from '@uispace/core/marquee'
 
-  let { items, speed }: {
+  let { items, speed, class: className }: {
     items: string[]
     speed?: number
+    class?: string
   } = $props()
 
   const controller = createMarquee({
@@ -29,7 +30,7 @@
   })
 </script>
 
-<div data-slot="marquee" bind:this={root}>
+<div data-slot="marquee" bind:this={root} class={className}>
   <div data-slot="marquee-track">
     {#each view.loop as entry (entry.key)}
       <span data-slot="marquee-item" aria-hidden={entry.copy ? 'true' : undefined}>{entry.item}</span>

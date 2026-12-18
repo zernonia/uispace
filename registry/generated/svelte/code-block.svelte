@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createCodeBlock } from '@uispace/core/code-block'
 
-  let { code, filename, highlight, oncopied }: {
+  let { code, filename, highlight, oncopied, class: className }: {
     code: string
     filename?: string
     highlight?: string
     oncopied?: (event: { code: string }) => void
+    class?: string
   } = $props()
 
   const controller = createCodeBlock({
@@ -34,7 +35,7 @@
   })
 </script>
 
-<figure data-slot="code-block" bind:this={root} data-clipped={view.clipped ? '' : undefined}>
+<figure data-slot="code-block" bind:this={root} data-clipped={view.clipped ? '' : undefined} class={className}>
   <figcaption data-slot="code-block-head">
     <span data-slot="code-block-name">{view.filename}</span>
     <button type="button" data-slot="code-block-copy" aria-label={view.copied ? 'Copied' : 'Copy code'} data-copied={view.copied ? '' : undefined} onclick={() => controller.copy()}><span data-slot="clipboard-icon" aria-hidden="true"></span></button>

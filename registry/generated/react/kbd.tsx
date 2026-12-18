@@ -6,6 +6,9 @@ import { createKbd } from '@uispace/core/kbd'
 
 export interface KbdProps {
   keys: string[] | string
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Kbd(props: KbdProps) {
@@ -21,7 +24,7 @@ export function Kbd(props: KbdProps) {
   }, [controller])
 
   return (
-    <span data-slot="kbd-group" ref={root} data-pressed={state.pressed ? '' : undefined}>
+    <span data-slot="kbd-group" ref={root} data-pressed={state.pressed ? '' : undefined} className={props.className}>
       {state.keys.map((key) => (
         <kbd key={key.id} data-slot="kbd">{key.label}</kbd>
       ))}

@@ -8,7 +8,7 @@ import { createFileUpload } from '@uispace/core/file-upload'
   selector: 'us-file-upload-root',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="file-upload">
+    <div data-slot="file-upload" [attr.class]="hostClass()">
       <ng-content>
 
       </ng-content>
@@ -21,6 +21,8 @@ export class FileUploadRoot {
   readonly maxMb = input<number>()
   readonly hint = input<string>()
   readonly upload = output<{ name: string }>()
+  /** The class on <us-file-upload-root>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   /** Shared with the parts inside. */
   readonly controller = createFileUpload({

@@ -16,6 +16,12 @@ export class RatioSliderElement extends HTMLElement {
     onChange: (detail) => this.dispatchEvent(new CustomEvent('change', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #value?: number
   get value(): number | undefined { return this.#value }
@@ -63,6 +69,8 @@ export class RatioSliderElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -115,6 +123,7 @@ export class RatioSliderElement extends HTMLElement {
       attr(n0, 'data-disabled', state.disabled ? '' : undefined)
       attr(n0, 'data-compact-left', state.compactLeft ? '' : undefined)
       attr(n0, 'data-compact-right', state.compactRight ? '' : undefined)
+      attr(n0, 'class', this.className)
       n5.data = text(state.leftLabel)
       n7.data = text(state.value)
       attr(n9, 'tabindex', state.disabled ? -1 : 0)
@@ -128,6 +137,7 @@ export class RatioSliderElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'ratio-slider', controller: controller, agent: {'actions':{'to':'Set the ratio, 0 to 100.'}} })
     controller.mount(root)
   }
@@ -135,6 +145,7 @@ export class RatioSliderElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

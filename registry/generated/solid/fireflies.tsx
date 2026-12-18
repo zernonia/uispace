@@ -9,6 +9,8 @@ export interface FirefliesProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Fireflies(props: FirefliesProps) {
@@ -32,7 +34,7 @@ export function Fireflies(props: FirefliesProps) {
   })
 
   return (
-    <div data-slot="fireflies" ref={root}>
+    <div data-slot="fireflies" ref={root} class={props.class}>
       <canvas data-slot="fireflies-canvas" aria-hidden="true"></canvas>
       <div data-slot="fireflies-content">{props.children}</div>
     </div>

@@ -10,6 +10,9 @@ export interface FeaturesCompareProps {
   us?: string
   them?: string
   rows: CompareRow[]
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function FeaturesCompare(props: FeaturesCompareProps) {
@@ -29,7 +32,7 @@ export function FeaturesCompare(props: FeaturesCompareProps) {
   }, [controller])
 
   return (
-    <section data-slot="features-compare" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="features-compare" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       <div data-slot="features-compare-card">
         <div data-slot="features-compare-bar">

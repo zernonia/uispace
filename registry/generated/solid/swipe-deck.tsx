@@ -10,6 +10,8 @@ export interface SwipeDeckProps {
   onUndo?: (event: SwipeDeckSwipe) => void
   renderCard?: (item: SwipeDeckItem) => JSX.Element
   empty?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function SwipeDeck(props: SwipeDeckProps) {
@@ -33,7 +35,7 @@ export function SwipeDeck(props: SwipeDeckProps) {
   })
 
   return (
-    <div data-slot="swipe-deck">
+    <div data-slot="swipe-deck" class={props.class}>
       <div data-slot="swipe-deck-stack" ref={stack}>
         <For each={state().cards} keyed={(item: any) => item.id}>
           {(item$: () => any) => (

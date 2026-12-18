@@ -7,12 +7,13 @@
   import ScatterChart from './scatter-chart.svelte'
   import DataTable from './data-table.svelte'
 
-  let { heading, subheading, deals, currency, onfilter }: {
+  let { heading, subheading, deals, currency, onfilter, class: className }: {
     heading?: string
     subheading?: string
     deals: Deal[]
     currency?: string
     onfilter?: (event: { owner: string }) => void
+    class?: string
   } = $props()
 
   const controller = createDealsPipeline({
@@ -40,7 +41,7 @@
   })
 </script>
 
-<section data-slot="deals-pipeline" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="deals-pipeline" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

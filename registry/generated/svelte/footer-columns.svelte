@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createFooterColumns, type FooterColumn } from '@uispace/core/blocks/footer-columns'
 
-  let { brand, tagline, columns, legal }: {
+  let { brand, tagline, columns, legal, class: className }: {
     brand: string
     tagline?: string
     columns: FooterColumn[]
     legal?: string
+    class?: string
   } = $props()
 
   const controller = createFooterColumns({
@@ -35,7 +36,7 @@
   })
 </script>
 
-<footer data-slot="footer-columns" data-block="" bind:this={root}>
+<footer data-slot="footer-columns" data-block="" bind:this={root} class={className}>
   <div data-slot="footer-columns-top">
     <div data-slot="footer-columns-brand">
       <b><i aria-hidden="true"></i>{view.brand}</b>

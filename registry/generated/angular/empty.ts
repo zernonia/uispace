@@ -4,14 +4,14 @@
 // Slot "title": an element with slot="title"
 // Content: children of <us-empty>
 // Slot "actions": an element with slot="actions"
-import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, inject, input, signal } from '@angular/core'
 import { createEmpty } from '@uispace/core/empty'
 
 @Component({
   selector: 'us-empty',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="empty">
+    <div data-slot="empty" [attr.class]="hostClass()">
       <div data-slot="empty-media" aria-hidden="true">
         <ng-content select="[slot=icon]">
 
@@ -36,6 +36,9 @@ import { createEmpty } from '@uispace/core/empty'
   `,
 })
 export class Empty {
+
+  /** The class on <us-empty>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createEmpty({
   })

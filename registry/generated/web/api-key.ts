@@ -15,6 +15,12 @@ export class ApiKeyElement extends HTMLElement {
     onCopy: (detail) => this.dispatchEvent(new CustomEvent('copy', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #value: string = undefined as unknown as string
   get value(): string { return this.#value }
@@ -48,6 +54,8 @@ export class ApiKeyElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -104,6 +112,7 @@ export class ApiKeyElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-rolling', state.rolling ? '' : undefined)
+      attr(n0, 'class', this.className)
       n3.data = text(state.name)
       n4show(Boolean(state.created))
       attr(n8, 'data-shown', state.shown ? '' : undefined)
@@ -116,6 +125,7 @@ export class ApiKeyElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'api-key', controller: controller, agent: {'actions':{'reveal':'Show or mask the key.','copy':'Copy the key to the clipboard.','rotate':'Replace the API key with a new one. The old key stops being shown.'},'confirm':{'rotate':'Replace the API key with a new one.'}} })
     controller.mount(root)
   }
@@ -123,6 +133,7 @@ export class ApiKeyElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

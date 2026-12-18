@@ -11,7 +11,7 @@ import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } fro
   imports: [SegmentedControl, SegmentedControlIndicator, SegmentedControlItem],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="pricing-toggle" data-block>
+    <section data-slot="pricing-toggle" data-block [attr.class]="hostClass()">
       <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
       <div uiSegmentedControl [value]="state().yearly ? 'yearly' : 'monthly'" data-part="pricing-toggle-switch" aria-label="Billing period" [attr.data-yearly]="state().yearly ? '' : undefined" (valueChange)="controller.toggle($any($event) === 'yearly')">
         <span uiSegmentedControlIndicator></span>
@@ -46,6 +46,8 @@ export class PricingToggle {
   readonly yearly = input<boolean>()
   readonly currency = input<string>()
   readonly select = output<{ plan: string; yearly: boolean }>()
+  /** The class on <us-pricing-toggle>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createPricingToggle({
     title: undefined as unknown as string,

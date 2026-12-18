@@ -7,6 +7,9 @@ import { createMarquee } from '@uispace/core/marquee'
 export interface MarqueeProps {
   items: string[]
   speed?: number
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Marquee(props: MarqueeProps) {
@@ -23,7 +26,7 @@ export function Marquee(props: MarqueeProps) {
   }, [controller])
 
   return (
-    <div data-slot="marquee" ref={root}>
+    <div data-slot="marquee" ref={root} className={props.className}>
       <div data-slot="marquee-track">
         {state.loop.map((entry) => (
           <span key={entry.key} data-slot="marquee-item" aria-hidden={entry.copy ? 'true' : undefined}>{entry.item}</span>

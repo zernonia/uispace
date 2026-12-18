@@ -11,7 +11,7 @@ import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
   imports: [Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="settings-billing" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="settings-billing" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="settings-billing-grid">
         <div data-slot="settings-billing-plan" [attr.data-changing]="state().changing ? '' : undefined">
           <div data-slot="settings-billing-current">
@@ -89,6 +89,8 @@ export class SettingsBilling {
   readonly currency = input<string>()
   readonly changePlan = output<{ id: string }>()
   readonly download = output<{ id: string }>()
+  /** The class on <us-settings-billing>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSettingsBilling({
     plans: [] as BillingPlan[],

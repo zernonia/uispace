@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createChangelogTimeline, type Release } from '@uispace/core/blocks/changelog-timeline'
 
-  let { title, subtitle, items, limit }: {
+  let { title, subtitle, items, limit, class: className }: {
     title: string
     subtitle?: string
     items: Release[]
     limit?: number
+    class?: string
   } = $props()
 
   const controller = createChangelogTimeline({
@@ -35,7 +36,7 @@
   })
 </script>
 
-<section data-slot="changelog-timeline" data-block="" bind:this={root} style:--progress={view.progress}>
+<section data-slot="changelog-timeline" data-block="" bind:this={root} class={className} style:--progress={view.progress}>
   <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
   <ol data-slot="changelog-timeline-list">
     {#each view.entries as e (e.id)}

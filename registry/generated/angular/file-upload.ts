@@ -8,7 +8,7 @@ import { createFileUpload } from '@uispace/core/file-upload'
   selector: 'us-file-upload',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="file-upload">
+    <div data-slot="file-upload" [attr.class]="hostClass()">
       <div data-slot="file-upload-zone" [attr.data-over]="state().over ? '' : undefined">
         <span data-slot="file-upload-icon" aria-hidden="true"></span>
         <p data-slot="file-upload-prompt">
@@ -42,6 +42,8 @@ export class FileUpload {
   readonly maxMb = input<number>()
   readonly hint = input<string>()
   readonly upload = output<{ name: string }>()
+  /** The class on <us-file-upload>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createFileUpload({
     accept: undefined,

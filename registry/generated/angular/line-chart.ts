@@ -8,7 +8,7 @@ import { createLineChart, type ChartDatum } from '@uispace/core/line-chart'
   selector: 'us-line-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="line-chart">
+    <figure data-slot="line-chart" [attr.class]="hostClass()">
       <div data-slot="line-chart-plot" tabindex="0" role="application" aria-roledescription="chart" [attr.aria-label]="state().summary">
         @for (tick of state().ticks; track tick.id) {
           <span data-slot="line-chart-tick" aria-hidden="true" [style.--y]="tick.y + '%'">{{ tick.label }}</span>
@@ -44,6 +44,9 @@ import { createLineChart, type ChartDatum } from '@uispace/core/line-chart'
 export class LineChart {
   readonly data = input.required<ChartDatum[]>()
   readonly format = input<Intl.NumberFormatOptions>()
+
+  /** The class on <us-line-chart>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createLineChart({
     data: [] as ChartDatum[],

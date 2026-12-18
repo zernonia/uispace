@@ -5,11 +5,12 @@
   import { createGalleryCoverflow, type GalleryItem } from '@uispace/core/blocks/gallery-coverflow'
   import Coverflow from './coverflow.svelte'
 
-  let { heading, subheading, items, onchange }: {
+  let { heading, subheading, items, onchange, class: className }: {
     heading?: string
     subheading?: string
     items: GalleryItem[]
     onchange?: (event: { id: string; index: number }) => void
+    class?: string
   } = $props()
 
   const controller = createGalleryCoverflow({
@@ -35,7 +36,7 @@
   })
 </script>
 
-<section data-slot="gallery-coverflow" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="gallery-coverflow" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

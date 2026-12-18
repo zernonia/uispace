@@ -6,13 +6,14 @@
   import InputGroup from './input-group.svelte'
   import TileMap from './tile-map.svelte'
 
-  let { heading, subheading, stores, query, selected, onselect }: {
+  let { heading, subheading, stores, query, selected, onselect, class: className }: {
     heading?: string
     subheading?: string
     stores: StoreLocation[]
     query?: string
     selected?: string
     onselect?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createStoreLocator({
@@ -42,7 +43,7 @@
   })
 </script>
 
-<section data-slot="store-locator" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="store-locator" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

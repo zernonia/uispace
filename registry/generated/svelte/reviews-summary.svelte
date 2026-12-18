@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createReviewsSummary, type Review } from '@uispace/core/blocks/reviews-summary'
 
-  let { heading, reviews, onhelpful }: {
+  let { heading, reviews, onhelpful, class: className }: {
     heading?: string
     reviews: Review[]
     onhelpful?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createReviewsSummary({
@@ -31,7 +32,7 @@
   })
 </script>
 
-<section data-slot="reviews-summary" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="reviews-summary" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <aside data-slot="reviews-summary-side">
     <h2>{view.heading}</h2>
     <p data-slot="reviews-summary-avg">

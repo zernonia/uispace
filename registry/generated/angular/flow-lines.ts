@@ -8,7 +8,7 @@ import { createFlowLines } from '@uispace/scenes/flow-lines'
   selector: 'us-flow-lines',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="flow-lines">
+    <div data-slot="flow-lines" [attr.class]="hostClass()">
       <canvas data-slot="flow-lines-canvas" aria-hidden="true"></canvas>
       <div data-slot="flow-lines-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createFlowLines } from '@uispace/scenes/flow-lines'
 export class FlowLines {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-flow-lines>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createFlowLines({
     colors: undefined,

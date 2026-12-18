@@ -8,7 +8,7 @@ import { createInboxSplit, type Mail } from '@uispace/core/blocks/inbox-split'
   selector: 'us-inbox-split',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="inbox-split" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="inbox-split" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="inbox-split-app" [attr.data-shown]="state().shown ? '' : undefined">
         <div data-slot="inbox-split-list">
           <header><h2>Inbox</h2><small>{{ state().unread }} unread</small></header>
@@ -76,6 +76,8 @@ export class InboxSplit {
   readonly mails = input.required<Mail[]>()
   readonly archive = output<{ id: string }>()
   readonly reply = output<{ id: string }>()
+  /** The class on <us-inbox-split>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createInboxSplit({
     mails: [] as Mail[],

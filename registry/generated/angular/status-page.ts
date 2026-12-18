@@ -8,7 +8,7 @@ import { createStatusPage, type StatusComponent, type Incident } from '@uispace/
   selector: 'us-status-page',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="status-page" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="status-page" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="status-page-head">
         <b>{{ state().brand }} status</b>
         <button type="button" data-slot="button" data-variant="outline" data-size="sm" [disabled]="state().subscribed" (click)="controller.follow()">
@@ -75,6 +75,8 @@ export class StatusPage {
   readonly components = input.required<StatusComponent[]>()
   readonly incidents = input<Incident[]>()
   readonly subscribe = output<Record<string, never>>()
+  /** The class on <us-status-page>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createStatusPage({
     brand: undefined as unknown as string,

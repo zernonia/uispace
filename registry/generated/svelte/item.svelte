@@ -4,12 +4,13 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createItem } from '@uispace/core/item'
 
-  let { variant, media, title, children, actions }: {
+  let { variant, media, title, children, actions, class: className }: {
     variant?: 'default' | 'outline' | 'muted'
     media?: Snippet
     title?: Snippet
     children?: Snippet
     actions?: Snippet
+    class?: string
   } = $props()
 
   const controller = createItem({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="item" bind:this={root} data-variant={view.variant ?? 'outline'}>
+<div data-slot="item" bind:this={root} data-variant={view.variant ?? 'outline'} class={className}>
   <div data-slot="item-media">{@render media?.()}</div>
   <div data-slot="item-content">
     <div data-slot="item-title">{@render title?.()}</div>

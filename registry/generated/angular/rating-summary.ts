@@ -8,7 +8,7 @@ import { createRatingSummary } from '@uispace/core/rating-summary'
   selector: 'us-rating-summary',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="rating-summary" [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="rating-summary" [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="rating-summary-score">
         <b>{{ state().average }}</b>
         <span data-slot="rating-summary-stars" role="img" [attr.aria-label]="state().aria">
@@ -38,6 +38,8 @@ export class RatingSummary {
   readonly counts = input.required<number[]>()
   readonly label = input<string>()
   readonly filter = output<{ stars: number | null }>()
+  /** The class on <us-rating-summary>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createRatingSummary({
     counts: [] as number[],

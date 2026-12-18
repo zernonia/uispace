@@ -13,6 +13,9 @@ export interface ActivityRingsProps {
   days: RingDay[]
   day?: string
   onDayChange?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function ActivityRings(props: ActivityRingsProps) {
@@ -35,7 +38,7 @@ export function ActivityRings(props: ActivityRingsProps) {
   }, [controller])
 
   return (
-    <section data-slot="activity-rings" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="activity-rings" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

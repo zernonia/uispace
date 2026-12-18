@@ -11,6 +11,9 @@ export interface FlowMapProps {
   projection?: MapProjection
   label?: string
   format?: Intl.NumberFormatOptions
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function FlowMap(props: FlowMapProps) {
@@ -44,7 +47,7 @@ export function FlowMap(props: FlowMapProps) {
   })
 
   return (
-    <figure data-slot="flow-map" ref={root} data-shown={state().shown ? '' : undefined}>
+    <figure data-slot="flow-map" ref={root} data-shown={state().shown ? '' : undefined} class={props.class}>
       <div data-slot="flow-map-plot" tabindex="0" role="application" aria-roledescription="map" aria-label={state().summary} style={{ '--ratio': state().ratio }}>
         <svg data-slot="flow-map-svg" aria-hidden="true" viewBox={state().box}>
           <g data-slot="flow-map-land">

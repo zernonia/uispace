@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createPodcastEpisodes, type Episode } from '@uispace/core/blocks/podcast-episodes'
 
-  let { show, heading, episodes, onplay }: {
+  let { show, heading, episodes, onplay, class: className }: {
     show: string
     heading?: string
     episodes: Episode[]
     onplay?: (event: { id: string; playing: boolean }) => void
+    class?: string
   } = $props()
 
   const controller = createPodcastEpisodes({
@@ -34,7 +35,7 @@
   })
 </script>
 
-<section data-slot="podcast-episodes" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="podcast-episodes" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="podcast-episodes-head">
     <p data-slot="block-eyebrow">{view.show}</p>
     <h2>{view.heading}</h2>

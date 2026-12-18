@@ -6,7 +6,7 @@
   import DiffViewer from './diff-viewer.svelte'
   import CommitList from './commit-list.svelte'
 
-  let { heading, subheading, original, changed, file, commits, onreview }: {
+  let { heading, subheading, original, changed, file, commits, onreview, class: className }: {
     heading?: string
     subheading?: string
     original: string
@@ -14,6 +14,7 @@
     file?: string
     commits: Commit[]
     onreview?: (event: { verdict: 'approved' | 'changes' }) => void
+    class?: string
   } = $props()
 
   const controller = createDevReview({
@@ -45,7 +46,7 @@
   })
 </script>
 
-<section data-slot="dev-review" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="dev-review" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

@@ -8,7 +8,7 @@ import { createGridLayout, type GridItem } from '@uispace/core/grid-layout'
   selector: 'us-grid-layout',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="grid-layout" [attr.data-dragging]="state().dragging || undefined">
+    <div data-slot="grid-layout" [attr.data-dragging]="state().dragging || undefined" [attr.class]="hostClass()">
       <div data-slot="grid-layout-board" [style.--cols]="state().cols" [style.--col]="state().col" [style.--row]="state().row" [style.--gap]="state().gap" [style.--height]="state().height">
         @if (state().placeholder) {
           <div data-slot="grid-layout-placeholder" aria-hidden="true" [style.--x]="state().placeholder?.x ?? '0'" [style.--y]="state().placeholder?.y ?? '0'" [style.--w]="state().placeholder?.w ?? '1'" [style.--h]="state().placeholder?.h ?? '1'"></div>
@@ -40,6 +40,8 @@ export class GridLayout {
   readonly rowHeight = input<number>()
   readonly gap = input<number>()
   readonly layoutChange = output<{ items: GridItem[] }>()
+  /** The class on <us-grid-layout>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createGridLayout({
     items: [] as GridItem[],

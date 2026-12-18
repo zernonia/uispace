@@ -8,7 +8,7 @@ import { createKbd } from '@uispace/core/kbd'
   selector: 'us-kbd',
   host: { style: 'display: contents' },
   template: `
-    <span data-slot="kbd-group" [attr.data-pressed]="state().pressed ? '' : undefined">
+    <span data-slot="kbd-group" [attr.data-pressed]="state().pressed ? '' : undefined" [attr.class]="hostClass()">
       @for (key of state().keys; track key.id) {
         <kbd data-slot="kbd">{{ key.label }}</kbd>
       }
@@ -17,6 +17,9 @@ import { createKbd } from '@uispace/core/kbd'
 })
 export class Kbd {
   readonly keys = input.required<string[] | string>()
+
+  /** The class on <us-kbd>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createKbd({
     keys: undefined as unknown as string[] | string,

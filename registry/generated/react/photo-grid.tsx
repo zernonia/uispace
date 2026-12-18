@@ -14,6 +14,9 @@ export interface PhotoGridProps {
   photos: LightboxItem[]
   story?: string
   onOpen?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function PhotoGrid(props: PhotoGridProps) {
@@ -38,7 +41,7 @@ export function PhotoGrid(props: PhotoGridProps) {
   }, [controller])
 
   return (
-    <section data-slot="photo-grid" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="photo-grid" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

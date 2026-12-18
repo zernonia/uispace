@@ -11,6 +11,8 @@ export interface FileUploadRootProps {
   hint?: string
   onUpload?: (event: { name: string }) => void
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function FileUploadRoot(props: FileUploadRootProps) {
@@ -38,7 +40,7 @@ export function FileUploadRoot(props: FileUploadRootProps) {
 
   return (
     <FileUploadContext value={{ controller, state }}>
-      <div data-slot="file-upload" ref={root}>
+      <div data-slot="file-upload" ref={root} class={props.class}>
         {props.children}
         <input type="file" multiple="" hidden="" data-slot="file-upload-input" tabindex="-1" accept={state().accept} />
       </div>

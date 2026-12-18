@@ -15,6 +15,9 @@ export interface LaunchCountdownProps {
   count?: number
   button?: string
   onJoin?: (event: { email: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function LaunchCountdown(props: LaunchCountdownProps) {
@@ -40,7 +43,7 @@ export function LaunchCountdown(props: LaunchCountdownProps) {
   }, [controller])
 
   return (
-    <section data-slot="launch-countdown" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="launch-countdown" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

@@ -8,6 +8,9 @@ export interface StatusPageProps {
   components: StatusComponent[]
   incidents?: Incident[]
   onSubscribe?: (event: Record<string, never>) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function StatusPage(props: StatusPageProps) {
@@ -34,7 +37,7 @@ export function StatusPage(props: StatusPageProps) {
   })
 
   return (
-    <section data-slot="status-page" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="status-page" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <header data-slot="status-page-head">
         <b>{state().brand}{' status'}</b>
         <button type="button" data-slot="button" data-variant="outline" data-size="sm" disabled={state().subscribed} onClick={() => controller.follow()}>

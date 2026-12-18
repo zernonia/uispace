@@ -19,6 +19,12 @@ export class QuakeWatchElement extends HTMLElement {
     onFilter: (detail) => this.dispatchEvent(new CustomEvent('filter', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #heading?: string
   get heading(): string | undefined { return this.#heading }
@@ -68,6 +74,8 @@ export class QuakeWatchElement extends HTMLElement {
     defineHeatmapMap()
     defineBarList()
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -147,6 +155,7 @@ export class QuakeWatchElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
+      attr(n0, 'class', this.className)
       n1show(Boolean(state.heading))
       if (n8.items !== (state.filters)) n8.items = state.filters
       if (n8.value !== (state.filter)) n8.value = state.filter
@@ -163,6 +172,7 @@ export class QuakeWatchElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'quake-watch', controller: controller, agent: {'actions':{'filter':'Keep earthquakes of at least a magnitude: pass it in a list, like [\'5\'].'}} })
     controller.mount(root)
   }
@@ -170,6 +180,7 @@ export class QuakeWatchElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

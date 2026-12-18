@@ -7,6 +7,9 @@ export interface LogosCycleProps {
   heading?: string
   logos: string[]
   visible?: number
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function LogosCycle(props: LogosCycleProps) {
@@ -32,7 +35,7 @@ export function LogosCycle(props: LogosCycleProps) {
   })
 
   return (
-    <section data-slot="logos-cycle" data-block="" ref={root}>
+    <section data-slot="logos-cycle" data-block="" ref={root} class={props.class}>
       <p data-slot="logos-cycle-title">{state().heading}</p>
       <ul data-slot="logos-cycle-grid">
         <For each={state().cells} keyed={(c: any) => c.key}>

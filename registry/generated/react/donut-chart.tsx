@@ -8,6 +8,9 @@ export interface DonutChartProps {
   data: DonutDatum[]
   label?: string
   format?: Intl.NumberFormatOptions
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function DonutChart(props: DonutChartProps) {
@@ -25,7 +28,7 @@ export function DonutChart(props: DonutChartProps) {
   }, [controller])
 
   return (
-    <figure data-slot="donut-chart" ref={root}>
+    <figure data-slot="donut-chart" ref={root} className={props.className}>
       <div data-slot="donut-chart-ring">
         <svg viewBox="0 0 100 100" role="img" aria-label={state.summary}>
           <circle data-slot="donut-chart-track" cx="50" cy="50" r="40"></circle>

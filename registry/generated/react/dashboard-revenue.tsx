@@ -13,6 +13,9 @@ export interface DashboardRevenueProps {
   range?: string
   currency?: string
   onRangeChange?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function DashboardRevenue(props: DashboardRevenueProps) {
@@ -36,7 +39,7 @@ export function DashboardRevenue(props: DashboardRevenueProps) {
   }, [controller])
 
   return (
-    <section data-slot="dashboard-revenue" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="dashboard-revenue" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <div data-slot="dashboard-revenue-layout">
         <div data-slot="dashboard-card" data-wide="">
           <header data-slot="dashboard-card-head">

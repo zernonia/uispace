@@ -12,7 +12,7 @@ import { FileUpload } from './file-upload'
   imports: [FileTree, DataList, FileUpload],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="file-manager" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="file-manager" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -51,6 +51,8 @@ export class FileManager {
   readonly files = input.required<FileNode[]>()
   readonly upload = output<{ name: string }>()
   readonly open = output<{ id: string; path: string }>()
+  /** The class on <us-file-manager>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createFileManager({
     heading: undefined,

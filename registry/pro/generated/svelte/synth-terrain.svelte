@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createSynthTerrain } from '@uispace/pro/synth-terrain'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createSynthTerrain({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="synth-terrain" bind:this={root}>
+<div data-slot="synth-terrain" bind:this={root} class={className}>
   <canvas data-slot="synth-terrain-canvas" aria-hidden="true"></canvas>
   <div data-slot="synth-terrain-content">{@render children?.()}</div>
 </div>

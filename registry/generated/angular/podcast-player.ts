@@ -10,7 +10,7 @@ import { AudioPlayer } from './audio-player'
   imports: [AudioPlayer],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="podcast-player" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="podcast-player" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -56,6 +56,8 @@ export class PodcastPlayer {
   readonly episodes = input.required<PlayerEpisode[]>()
   readonly current = input<string>()
   readonly pick = output<{ id: string }>()
+  /** The class on <us-podcast-player>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createPodcastPlayer({
     heading: undefined,

@@ -11,6 +11,9 @@ export interface OnboardingSetupProps {
   tasks: OnboardingTask[]
   listHeading?: string
   onComplete?: (event: { id: string; done: number; total: number }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function OnboardingSetup(props: OnboardingSetupProps) {
@@ -39,7 +42,7 @@ export function OnboardingSetup(props: OnboardingSetupProps) {
   })
 
   return (
-    <section data-slot="onboarding-setup" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="onboarding-setup" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       </Show>

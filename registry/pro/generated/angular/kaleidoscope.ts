@@ -8,7 +8,7 @@ import { createKaleidoscope } from '@uispace/pro/kaleidoscope'
   selector: 'us-kaleidoscope',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="kaleidoscope">
+    <div data-slot="kaleidoscope" [attr.class]="hostClass()">
       <canvas data-slot="kaleidoscope-canvas" aria-hidden="true"></canvas>
       <div data-slot="kaleidoscope-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createKaleidoscope } from '@uispace/pro/kaleidoscope'
 export class Kaleidoscope {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-kaleidoscope>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createKaleidoscope({
     colors: undefined,

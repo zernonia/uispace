@@ -2,7 +2,7 @@
 // A grid of cards a soft light follows across, lighting borders and surfaces as it passes.
 // <us-spotlight>: set `items` as properties, listen for  (the event's detail).
 import { createSpotlight, type SpotlightItem } from '@uispace/core/spotlight'
-import { keyed, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class SpotlightElement extends HTMLElement {
 
@@ -10,6 +10,12 @@ export class SpotlightElement extends HTMLElement {
     items: [] as SpotlightItem[],
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #items: SpotlightItem[] = [] as SpotlightItem[]
   get items(): SpotlightItem[] { return this.#items }
@@ -22,6 +28,8 @@ export class SpotlightElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -59,11 +67,13 @@ export class SpotlightElement extends HTMLElement {
     n0.append(n1)
     const update = () => {
       state = controller.getState()
+      attr(n0, 'class', this.className)
       n1list(state.items)
     }
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'spotlight', controller: controller })
     controller.mount(root)
   }
@@ -71,6 +81,7 @@ export class SpotlightElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

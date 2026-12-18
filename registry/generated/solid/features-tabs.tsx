@@ -8,6 +8,9 @@ export interface FeaturesTabsProps {
   subtitle?: string
   items: FeatureTab[]
   interval?: number
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function FeaturesTabs(props: FeaturesTabsProps) {
@@ -35,7 +38,7 @@ export function FeaturesTabs(props: FeaturesTabsProps) {
   })
 
   return (
-    <section data-slot="features-tabs" data-block="" ref={root} data-visible={state().visible ? '' : undefined} data-paused={state().paused ? '' : undefined} data-auto={state().auto ? '' : undefined} style={{ '--duration': state().duration }}>
+    <section data-slot="features-tabs" data-block="" ref={root} data-visible={state().visible ? '' : undefined} data-paused={state().paused ? '' : undefined} data-auto={state().auto ? '' : undefined} class={props.class} style={{ '--duration': state().duration }}>
       <header data-slot="block-head"><h2>{state().title}</h2><p>{state().subtitle}</p></header>
       <div data-slot="features-tabs-layout">
         <div data-slot="features-tabs-list" role="tablist" aria-label="Features" aria-orientation="vertical">

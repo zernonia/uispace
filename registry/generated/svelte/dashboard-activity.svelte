@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createDashboardActivity, type Activity } from '@uispace/core/blocks/dashboard-activity'
 
-  let { heading, items, incoming, interval }: {
+  let { heading, items, incoming, interval, class: className }: {
     heading?: string
     items: Activity[]
     incoming?: Omit<Activity, 'id' | 'time'>[]
     interval?: number
+    class?: string
   } = $props()
 
   const controller = createDashboardActivity({
@@ -35,7 +36,7 @@
   })
 </script>
 
-<section data-slot="dashboard-activity" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} data-live={view.live ? '' : undefined}>
+<section data-slot="dashboard-activity" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} data-live={view.live ? '' : undefined} class={className}>
   <div data-slot="dashboard-activity-card">
     <header data-slot="dashboard-activity-head">
       <h2>{view.heading}</h2>

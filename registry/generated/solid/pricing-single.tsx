@@ -14,6 +14,9 @@ export interface PricingSingleProps {
   features: string[]
   minSeats?: number
   onChoose?: (event: { seats: number; yearly: boolean; total: number }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function PricingSingle(props: PricingSingleProps) {
@@ -48,7 +51,7 @@ export function PricingSingle(props: PricingSingleProps) {
   })
 
   return (
-    <section data-slot="pricing-single" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="pricing-single" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <div data-slot="pricing-single-card">
         <div data-slot="pricing-single-main">
           <h2>{state().plan}</h2>

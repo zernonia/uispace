@@ -6,7 +6,7 @@
   import MiniCalendar from './mini-calendar.svelte'
   import Agenda from './agenda.svelte'
 
-  let { heading, subheading, days, value, from, to, onselect }: {
+  let { heading, subheading, days, value, from, to, onselect, class: className }: {
     heading?: string
     subheading?: string
     days: Record<string, AgendaEvent[]>
@@ -14,6 +14,7 @@
     from?: number
     to?: number
     onselect?: (event: { date: string }) => void
+    class?: string
   } = $props()
 
   const controller = createCalendarPlanner({
@@ -45,7 +46,7 @@
   })
 </script>
 
-<section data-slot="calendar-planner" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="calendar-planner" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

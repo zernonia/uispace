@@ -9,6 +9,8 @@ export interface LowPolyPlanetProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function LowPolyPlanet(props: LowPolyPlanetProps) {
@@ -24,7 +26,7 @@ export function LowPolyPlanet(props: LowPolyPlanetProps) {
   }, [controller])
 
   return (
-    <div data-slot="low-poly-planet" ref={root}>
+    <div data-slot="low-poly-planet" ref={root} className={props.className}>
       <canvas data-slot="low-poly-planet-canvas" aria-hidden="true"></canvas>
       <div data-slot="low-poly-planet-content">{props.children}</div>
     </div>

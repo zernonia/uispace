@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createTeamGrid, type Member } from '@uispace/core/blocks/team-grid'
 
-  let { title, subtitle, members }: {
+  let { title, subtitle, members, class: className }: {
     title: string
     subtitle?: string
     members: Member[]
+    class?: string
   } = $props()
 
   const controller = createTeamGrid({
@@ -32,7 +33,7 @@
   })
 </script>
 
-<section data-slot="team-grid" data-block="" bind:this={root}>
+<section data-slot="team-grid" data-block="" bind:this={root} class={className}>
   <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
   <ul data-slot="team-grid-list">
     {#each view.members as m (m.id)}

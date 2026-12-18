@@ -5,6 +5,9 @@ import { createTypewriter } from '@uispace/core/typewriter'
 
 export interface TypewriterProps {
   words: string[]
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Typewriter(props: TypewriterProps) {
@@ -26,7 +29,7 @@ export function Typewriter(props: TypewriterProps) {
   })
 
   return (
-    <span data-slot="typewriter" ref={root} data-typing={state().typing ? '' : undefined}>
+    <span data-slot="typewriter" ref={root} data-typing={state().typing ? '' : undefined} class={props.class}>
       <span data-slot="typewriter-text">{state().text}</span>
       <span data-slot="typewriter-caret" aria-hidden="true"></span>
     </span>

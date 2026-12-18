@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createLogosCycle } from '@uispace/core/blocks/logos-cycle'
 
-  let { heading, logos, visible }: {
+  let { heading, logos, visible, class: className }: {
     heading?: string
     logos: string[]
     visible?: number
+    class?: string
   } = $props()
 
   const controller = createLogosCycle({
@@ -32,7 +33,7 @@
   })
 </script>
 
-<section data-slot="logos-cycle" data-block="" bind:this={root}>
+<section data-slot="logos-cycle" data-block="" bind:this={root} class={className}>
   <p data-slot="logos-cycle-title">{view.heading}</p>
   <ul data-slot="logos-cycle-grid">
     {#each view.cells as c (c.key)}

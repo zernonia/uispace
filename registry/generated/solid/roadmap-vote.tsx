@@ -12,6 +12,9 @@ export interface RoadmapVoteProps {
   stages: Step[]
   stage?: number
   onReorder?: (event: { ids: string[] }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function RoadmapVote(props: RoadmapVoteProps) {
@@ -42,7 +45,7 @@ export function RoadmapVote(props: RoadmapVoteProps) {
   })
 
   return (
-    <section data-slot="roadmap-vote" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="roadmap-vote" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       </Show>

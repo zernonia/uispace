@@ -11,7 +11,7 @@ import { ColorPalette } from './color-palette'
   imports: [BlossomPicker, ColorPalette],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="color-studio" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="color-studio" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -35,6 +35,8 @@ export class ColorStudio {
   readonly colors = input<Swatch[]>()
   readonly max = input<number>()
   readonly add = output<{ value: string }>()
+  /** The class on <us-color-studio>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createColorStudio({
     heading: undefined,

@@ -15,6 +15,9 @@ export interface TicketCheckoutProps {
   currency?: string
   seat?: string
   onPay?: (event: { name: string; total: number }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function TicketCheckout(props: TicketCheckoutProps) {
@@ -51,7 +54,7 @@ export function TicketCheckout(props: TicketCheckoutProps) {
   })
 
   return (
-    <section data-slot="ticket-checkout" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="ticket-checkout" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       </Show>

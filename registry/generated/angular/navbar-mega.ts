@@ -11,7 +11,7 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
   imports: [NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger, NavigationMenuViewport],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="navbar-mega" data-block [attr.data-open]="state().open ? '' : undefined" [attr.data-mobile]="state().mobile ? '' : undefined">
+    <section data-slot="navbar-mega" data-block [attr.data-open]="state().open ? '' : undefined" [attr.data-mobile]="state().mobile ? '' : undefined" [attr.class]="hostClass()">
       <nav uiNavigationMenu [value]="state().openId" data-part="navbar-mega-bar" aria-label="Main" (valueChange)="controller.setOpen($any($event))">
         <button type="button" data-slot="navbar-mega-brand" (click)="controller.navigate('home')">
           <i aria-hidden="true">{{ state().mark }}</i>
@@ -71,6 +71,8 @@ export class NavbarMega {
   readonly links = input<string[]>()
   readonly cta = input<string>()
   readonly navigate = output<{ id: string }>()
+  /** The class on <us-navbar-mega>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createNavbarMega({
     brand: undefined as unknown as string,

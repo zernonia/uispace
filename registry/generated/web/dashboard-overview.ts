@@ -18,6 +18,12 @@ export class DashboardOverviewElement extends HTMLElement {
     onRangeChange: (detail) => this.dispatchEvent(new CustomEvent('rangechange', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #heading?: string
   get heading(): string | undefined { return this.#heading }
@@ -54,6 +60,8 @@ export class DashboardOverviewElement extends HTMLElement {
     defineAreaChart()
     defineBarList()
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -144,6 +152,7 @@ export class DashboardOverviewElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
+      attr(n0, 'class', this.className)
       n1show(Boolean(state.heading))
       if (n10.items !== (state.tabs)) n10.items = state.tabs
       if (n10.value !== (state.rangeId)) n10.value = state.rangeId
@@ -155,6 +164,7 @@ export class DashboardOverviewElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-overview', controller: controller, agent: {'actions':{'range':'Switch the time range: pass its id.'}} })
     controller.mount(root)
   }
@@ -162,6 +172,7 @@ export class DashboardOverviewElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

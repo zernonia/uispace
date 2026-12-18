@@ -12,6 +12,9 @@ export interface LoginCardProps {
   onLogin?: (event: { email: string; password: string }) => void
   onProvider?: (event: { provider: string }) => void
   onLink?: (event: { link: 'forgot' | 'signup' }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function LoginCard(props: LoginCardProps) {
@@ -44,7 +47,7 @@ export function LoginCard(props: LoginCardProps) {
   })
 
   return (
-    <form data-slot="login-card" data-block="" novalidate="" ref={root}>
+    <form data-slot="login-card" data-block="" novalidate="" ref={root} class={props.class}>
       <span data-slot="login-card-logo" aria-hidden="true"></span>
       <h2>{state().heading}</h2>
       <p data-slot="login-card-subtitle">{state().subtitle}</p>

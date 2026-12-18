@@ -19,6 +19,9 @@ export interface SocialPostProps {
   comments: ThreadComment[]
   link?: string
   onFollow?: (event: { following: boolean }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function SocialPost(props: SocialPostProps) {
@@ -61,7 +64,7 @@ export function SocialPost(props: SocialPostProps) {
   })
 
   return (
-    <section data-slot="social-post" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="social-post" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       </Show>

@@ -8,7 +8,7 @@ import { createLighthouse } from '@uispace/pro/lighthouse'
   selector: 'us-lighthouse',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="lighthouse">
+    <div data-slot="lighthouse" [attr.class]="hostClass()">
       <canvas data-slot="lighthouse-canvas" aria-hidden="true"></canvas>
       <div data-slot="lighthouse-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createLighthouse } from '@uispace/pro/lighthouse'
 export class Lighthouse {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-lighthouse>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createLighthouse({
     colors: undefined,

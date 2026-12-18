@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createTreemapChart, type TreemapNode } from '@uispace/core/treemap-chart'
 
-  let { data, label, format }: {
+  let { data, label, format, class: className }: {
     data: TreemapNode[]
     label?: string
     format?: Intl.NumberFormatOptions
+    class?: string
   } = $props()
 
   const controller = createTreemapChart({
@@ -32,7 +33,7 @@
   })
 </script>
 
-<figure data-slot="treemap-chart" bind:this={root} data-shown={view.shown ? '' : undefined}>
+<figure data-slot="treemap-chart" bind:this={root} data-shown={view.shown ? '' : undefined} class={className}>
   <nav data-slot="treemap-chart-crumbs" aria-label="Level">
     {#each view.crumbs as c (c.id)}
       <button type="button" data-slot="treemap-chart-crumb" aria-current={c.last ? 'true' : undefined} disabled={c.last} onclick={() => controller.up(c.depth)}>{c.label}</button>

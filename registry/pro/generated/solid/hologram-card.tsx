@@ -9,6 +9,8 @@ export interface HologramCardProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function HologramCard(props: HologramCardProps) {
@@ -32,7 +34,7 @@ export function HologramCard(props: HologramCardProps) {
   })
 
   return (
-    <div data-slot="hologram-card" ref={root}>
+    <div data-slot="hologram-card" ref={root} class={props.class}>
       <canvas data-slot="hologram-card-canvas" aria-hidden="true"></canvas>
       <div data-slot="hologram-card-content">{props.children}</div>
     </div>

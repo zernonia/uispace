@@ -7,6 +7,9 @@ export interface LimelightNavProps {
   items: LimelightItem[]
   value?: string
   onValueChange?: (event: { value: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function LimelightNav(props: LimelightNavProps) {
@@ -31,7 +34,7 @@ export function LimelightNav(props: LimelightNavProps) {
   })
 
   return (
-    <nav data-slot="limelight-nav" ref={root}>
+    <nav data-slot="limelight-nav" ref={root} class={props.class}>
       <span data-slot="limelight-nav-light" aria-hidden="true"></span>
       <For each={state().tabs} keyed={(tab: any) => tab.id}>
         {(tab$: () => any) => (

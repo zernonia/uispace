@@ -18,6 +18,12 @@ export class PricingSingleElement extends HTMLElement {
     onChoose: (detail) => this.dispatchEvent(new CustomEvent('choose', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #plan: string = undefined as unknown as string
   get plan(): string { return this.#plan }
@@ -72,6 +78,8 @@ export class PricingSingleElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -211,6 +219,7 @@ export class PricingSingleElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
+      attr(n0, 'class', this.className)
       n4.data = text(state.plan)
       n6.data = text(state.text)
       n13show(Boolean(state.save))
@@ -225,6 +234,7 @@ export class PricingSingleElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-single', controller: controller, agent: {'actions':{'period':'Bill yearly (true) or monthly (false).','seats':'Add or take away seats: pass how many, negative to take away.','choose':'Choose the plan as it is set.'}} })
     controller.mount(root)
   }
@@ -232,6 +242,7 @@ export class PricingSingleElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

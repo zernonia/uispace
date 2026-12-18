@@ -7,6 +7,9 @@ export interface DeployPipelineProps {
   stages: Stage[]
   speed?: number
   onFinish?: (event: { ok: boolean; stage?: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function DeployPipeline(props: DeployPipelineProps) {
@@ -31,7 +34,7 @@ export function DeployPipeline(props: DeployPipelineProps) {
   })
 
   return (
-    <section data-slot="deploy-pipeline" ref={root} data-running={state().running ? '' : undefined} data-failed={state().failed ? '' : undefined} data-done={state().done ? '' : undefined}>
+    <section data-slot="deploy-pipeline" ref={root} data-running={state().running ? '' : undefined} data-failed={state().failed ? '' : undefined} data-done={state().done ? '' : undefined} class={props.class}>
       <header data-slot="deploy-pipeline-head">
         <p aria-live="polite">{state().summary}</p>
         <button type="button" data-slot="button" data-variant="solid" data-size="sm" disabled={state().running} onClick={() => controller.deploy()}>{state().action}</button>

@@ -8,7 +8,7 @@ import { createIntegrationsGrid, type Integration } from '@uispace/core/blocks/i
   selector: 'us-integrations-grid',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="integrations-grid" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="integrations-grid" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
       <div data-slot="integrations-grid-toolbar">
         <div data-slot="integrations-grid-field">
@@ -51,6 +51,8 @@ export class IntegrationsGrid {
   readonly subtitle = input<string>()
   readonly items = input.required<Integration[]>()
   readonly connect = output<{ id: string; connected: boolean }>()
+  /** The class on <us-integrations-grid>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createIntegrationsGrid({
     title: undefined as unknown as string,

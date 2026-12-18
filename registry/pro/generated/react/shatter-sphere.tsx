@@ -9,6 +9,8 @@ export interface ShatterSphereProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function ShatterSphere(props: ShatterSphereProps) {
@@ -24,7 +26,7 @@ export function ShatterSphere(props: ShatterSphereProps) {
   }, [controller])
 
   return (
-    <div data-slot="shatter-sphere" ref={root}>
+    <div data-slot="shatter-sphere" ref={root} className={props.className}>
       <canvas data-slot="shatter-sphere-canvas" aria-hidden="true"></canvas>
       <div data-slot="shatter-sphere-content">{props.children}</div>
     </div>

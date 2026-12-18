@@ -6,12 +6,13 @@
 
   import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger, NavigationMenuViewport } from '@ui-sdk/svelte/navigation-menu'
 
-  let { brand, menus, links, cta, onnavigate }: {
+  let { brand, menus, links, cta, onnavigate, class: className }: {
     brand: string
     menus: MegaMenu[]
     links?: string[]
     cta?: string
     onnavigate?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createNavbarMega({
@@ -39,7 +40,7 @@
   })
 </script>
 
-<section data-slot="navbar-mega" data-block="" bind:this={root} data-open={view.open ? '' : undefined} data-mobile={view.mobile ? '' : undefined}>
+<section data-slot="navbar-mega" data-block="" bind:this={root} data-open={view.open ? '' : undefined} data-mobile={view.mobile ? '' : undefined} class={className}>
   <NavigationMenu data-part="navbar-mega-bar" aria-label="Main" value={view.openId} onValueChange={($value: any) => controller.setOpen($value)}>
     <button type="button" data-slot="navbar-mega-brand" onclick={() => controller.navigate('home')}><i aria-hidden="true">{view.mark}</i>{view.brand}</button>
     <NavigationMenuList data-part="navbar-mega-menus">

@@ -8,7 +8,7 @@ import { createLogViewer, type LogLine } from '@uispace/core/log-viewer'
   selector: 'us-log-viewer',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="log-viewer">
+    <section data-slot="log-viewer" [attr.class]="hostClass()">
       <header data-slot="log-viewer-head">
         <b>{{ state().heading }}</b>
         <div data-slot="log-viewer-levels" role="group" aria-label="Level">
@@ -39,6 +39,9 @@ import { createLogViewer, type LogLine } from '@uispace/core/log-viewer'
 export class LogViewer {
   readonly lines = input.required<LogLine[]>()
   readonly heading = input<string>()
+
+  /** The class on <us-log-viewer>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createLogViewer({
     lines: [] as LogLine[],

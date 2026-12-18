@@ -6,7 +6,7 @@
 
   import { Radio, RadioGroup } from '@ui-sdk/svelte/radio'
 
-  let { name, price, compareAt, currency, colors, sizes, rating, reviews, badge, onadd }: {
+  let { name, price, compareAt, currency, colors, sizes, rating, reviews, badge, onadd, class: className }: {
     name: string
     price: number
     compareAt?: number
@@ -17,6 +17,7 @@
     reviews?: number
     badge?: string
     onadd?: (event: { color: string; size: string }) => void
+    class?: string
   } = $props()
 
   const controller = createProductCard({
@@ -54,7 +55,7 @@
   })
 </script>
 
-<article data-slot="product-card" bind:this={root} style:--hue={view.hue}>
+<article data-slot="product-card" bind:this={root} class={className} style:--hue={view.hue}>
   <div data-slot="product-card-media">
     <div data-slot="product-card-strip" aria-hidden="true" style:--shift={view.shift}>
       {#each view.colors as c (c.id)}

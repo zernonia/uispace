@@ -8,7 +8,7 @@ import { createNeonRings } from '@uispace/pro/neon-rings'
   selector: 'us-neon-rings',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="neon-rings">
+    <div data-slot="neon-rings" [attr.class]="hostClass()">
       <canvas data-slot="neon-rings-canvas" aria-hidden="true"></canvas>
       <div data-slot="neon-rings-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createNeonRings } from '@uispace/pro/neon-rings'
 export class NeonRings {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-neon-rings>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createNeonRings({
     colors: undefined,

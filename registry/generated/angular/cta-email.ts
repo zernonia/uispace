@@ -8,7 +8,7 @@ import { createCtaEmail } from '@uispace/core/blocks/cta-email'
   selector: 'us-cta-email',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="cta-email" data-block [attr.data-done]="state().done ? '' : undefined">
+    <section data-slot="cta-email" data-block [attr.data-done]="state().done ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="cta-email-panel">
         <h2>{{ state().title }}</h2>
         <p>{{ state().subtitle }}</p>
@@ -36,6 +36,8 @@ export class CtaEmail {
   readonly placeholder = input<string>()
   readonly button = input<string>()
   readonly subscribe = output<{ email: string }>()
+  /** The class on <us-cta-email>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createCtaEmail({
     title: undefined as unknown as string,

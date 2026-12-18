@@ -4,13 +4,14 @@
   import { onMount, untrack } from 'svelte'
   import { createApiKey } from '@uispace/core/api-key'
 
-  let { value, name, created, keyPrefix, onrotate, oncopy }: {
+  let { value, name, created, keyPrefix, onrotate, oncopy, class: className }: {
     value: string
     name?: string
     created?: string
     keyPrefix?: string
     onrotate?: (event: { value: string }) => void
     oncopy?: (event: { value: string }) => void
+    class?: string
   } = $props()
 
   const controller = createApiKey({
@@ -39,7 +40,7 @@
   })
 </script>
 
-<div data-slot="api-key" bind:this={root} data-rolling={view.rolling ? '' : undefined}>
+<div data-slot="api-key" bind:this={root} data-rolling={view.rolling ? '' : undefined} class={className}>
   <div data-slot="api-key-head">
     <b>{view.name}</b>
     {#if view.created}

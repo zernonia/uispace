@@ -7,6 +7,9 @@ export interface FeaturesGridProps {
   title: string
   subtitle?: string
   items: Feature[]
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function FeaturesGrid(props: FeaturesGridProps) {
@@ -32,7 +35,7 @@ export function FeaturesGrid(props: FeaturesGridProps) {
   })
 
   return (
-    <section data-slot="features-grid" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="features-grid" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <header data-slot="block-head"><h2>{state().title}</h2><p>{state().subtitle}</p></header>
       <ul data-slot="features-grid-list">
         <For each={state().items} keyed={(f: any) => f.id}>

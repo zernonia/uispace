@@ -7,6 +7,9 @@ import { createCommentThread, type ThreadComment } from '@uispace/core/comment-t
 export interface CommentThreadProps {
   comments: ThreadComment[]
   onLike?: (event: { id: string; liked: boolean }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function CommentThread(props: CommentThreadProps) {
@@ -26,7 +29,7 @@ export function CommentThread(props: CommentThreadProps) {
   }, [controller])
 
   return (
-    <ul data-slot="comment-thread" ref={root}>
+    <ul data-slot="comment-thread" ref={root} className={props.className}>
       {state.comments.map((c) => (
         <li key={c.id} data-slot="comment-thread-item" style={{ '--i': c.i } as CSSProperties}>
           <article data-slot="comment-thread-comment">

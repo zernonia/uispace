@@ -9,6 +9,8 @@ export interface TopographyProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Topography(props: TopographyProps) {
@@ -24,7 +26,7 @@ export function Topography(props: TopographyProps) {
   }, [controller])
 
   return (
-    <div data-slot="topography" ref={root}>
+    <div data-slot="topography" ref={root} className={props.className}>
       <canvas data-slot="topography-canvas" aria-hidden="true"></canvas>
       <div data-slot="topography-content">{props.children}</div>
     </div>

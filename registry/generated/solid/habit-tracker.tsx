@@ -11,6 +11,9 @@ export interface HabitTrackerProps {
   habits: Habit[]
   days?: string[]
   onToggle?: (event: { id: string; day: number; done: boolean }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function HabitTracker(props: HabitTrackerProps) {
@@ -39,7 +42,7 @@ export function HabitTracker(props: HabitTrackerProps) {
   })
 
   return (
-    <section data-slot="habit-tracker" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="habit-tracker" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       </Show>

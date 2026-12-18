@@ -12,6 +12,9 @@ export interface ColorStudioProps {
   colors?: Swatch[]
   max?: number
   onAdd?: (event: { value: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function ColorStudio(props: ColorStudioProps) {
@@ -34,7 +37,7 @@ export function ColorStudio(props: ColorStudioProps) {
   }, [controller])
 
   return (
-    <section data-slot="color-studio" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="color-studio" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

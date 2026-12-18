@@ -12,6 +12,9 @@ export interface DashboardFunnelProps {
   steps: ChartDatum[]
   sources: DonutDatum[]
   sourcesLabel?: string
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function DashboardFunnel(props: DashboardFunnelProps) {
@@ -31,7 +34,7 @@ export function DashboardFunnel(props: DashboardFunnelProps) {
   }, [controller])
 
   return (
-    <section data-slot="dashboard-funnel" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="dashboard-funnel" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

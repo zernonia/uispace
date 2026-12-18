@@ -10,7 +10,7 @@ import { RatingSummary } from './rating-summary'
   imports: [RatingSummary],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="product-reviews" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="product-reviews" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -52,6 +52,8 @@ export class ProductReviews {
   readonly subheading = input<string>()
   readonly reviews = input.required<ReviewItem[]>()
   readonly filter = output<{ stars: number | null }>()
+  /** The class on <us-product-reviews>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createProductReviews({
     heading: undefined,

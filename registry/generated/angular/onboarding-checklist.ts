@@ -8,7 +8,7 @@ import { createOnboardingChecklist, type OnboardingTask } from '@uispace/core/on
   selector: 'us-onboarding-checklist',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="onboarding-checklist" [attr.data-finished]="state().finished ? '' : undefined">
+    <section data-slot="onboarding-checklist" [attr.data-finished]="state().finished ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="onboarding-checklist-head">
         <span data-slot="onboarding-checklist-ring" aria-hidden="true" [style.--pct]="state().pct"></span>
         <div>
@@ -47,6 +47,8 @@ export class OnboardingChecklist {
   readonly tasks = input.required<OnboardingTask[]>()
   readonly heading = input<string>()
   readonly complete = output<{ id: string }>()
+  /** The class on <us-onboarding-checklist>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createOnboardingChecklist({
     tasks: [] as OnboardingTask[],

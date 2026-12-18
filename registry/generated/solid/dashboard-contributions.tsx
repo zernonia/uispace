@@ -12,6 +12,9 @@ export interface DashboardContributionsProps {
   days: HeatDatum[]
   languages: BarListItem[]
   unit?: string
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function DashboardContributions(props: DashboardContributionsProps) {
@@ -41,7 +44,7 @@ export function DashboardContributions(props: DashboardContributionsProps) {
   })
 
   return (
-    <section data-slot="dashboard-contributions" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="dashboard-contributions" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       </Show>

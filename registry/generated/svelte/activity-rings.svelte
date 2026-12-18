@@ -7,12 +7,13 @@
   import RadialBarChart from './radial-bar-chart.svelte'
   import Sparkline from './sparkline.svelte'
 
-  let { heading, subheading, days, day, ondaychange }: {
+  let { heading, subheading, days, day, ondaychange, class: className }: {
     heading?: string
     subheading?: string
     days: RingDay[]
     day?: string
     ondaychange?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createActivityRings({
@@ -40,7 +41,7 @@
   })
 </script>
 
-<section data-slot="activity-rings" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="activity-rings" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

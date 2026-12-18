@@ -8,7 +8,7 @@ import { createGlobeMap, type MapPoint, type GlobeArc, type GeoInput } from '@ui
   selector: 'us-globe-map',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="globe-map" [attr.data-dragging]="state().dragging ? '' : undefined">
+    <figure data-slot="globe-map" [attr.data-dragging]="state().dragging ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="globe-map-plot" tabindex="0" role="application" aria-roledescription="map" [attr.aria-label]="state().summary">
         <canvas data-slot="globe-map-canvas" aria-hidden="true"></canvas>
         @if (state().tip) {
@@ -49,6 +49,8 @@ export class GlobeMap {
   readonly selected = input<string>()
   readonly list = input<boolean>()
   readonly select = output<{ id: string }>()
+  /** The class on <us-globe-map>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createGlobeMap({
     geo: undefined as unknown as GeoInput,

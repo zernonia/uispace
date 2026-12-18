@@ -7,7 +7,7 @@
   import Typewriter from './typewriter.svelte'
   import Marquee from './marquee.svelte'
 
-  let { heading, subheading, lead, words, badge, logos, primary, secondary, onaction }: {
+  let { heading, subheading, lead, words, badge, logos, primary, secondary, onaction, class: className }: {
     heading?: string
     subheading?: string
     lead: string
@@ -17,6 +17,7 @@
     primary?: string
     secondary?: string
     onaction?: (event: { action: 'primary' | 'secondary' }) => void
+    class?: string
   } = $props()
 
   const controller = createHeroTypewriter({
@@ -52,7 +53,7 @@
   })
 </script>
 
-<section data-slot="hero-typewriter" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="hero-typewriter" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <p data-slot="hero-typewriter-badge"><ScrambleText text={view.badge} /></p>
   <h1>{view.lead} <Typewriter words={view.words} /></h1>
   {#if view.subheading}

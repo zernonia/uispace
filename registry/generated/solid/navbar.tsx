@@ -11,6 +11,9 @@ export interface NavbarProps {
   cta?: string
   value?: string
   onNavigate?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Navbar(props: NavbarProps) {
@@ -39,7 +42,7 @@ export function Navbar(props: NavbarProps) {
   })
 
   return (
-    <header data-slot="navbar" data-block="" ref={root} data-open={state().open ? '' : undefined}>
+    <header data-slot="navbar" data-block="" ref={root} data-open={state().open ? '' : undefined} class={props.class}>
       <div data-slot="navbar-bar">
         <span data-slot="navbar-brand"><i aria-hidden="true"></i>{state().brand}</span>
         <NavigationMenu data-part="navbar-nav" aria-label="Main">

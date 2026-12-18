@@ -14,6 +14,12 @@ export class OnboardingWelcomeElement extends HTMLElement {
     onFinish: (detail) => this.dispatchEvent(new CustomEvent('finish', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #product?: string
   get product(): string | undefined { return this.#product }
@@ -40,6 +46,8 @@ export class OnboardingWelcomeElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -239,6 +247,7 @@ export class OnboardingWelcomeElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
+      attr(n0, 'class', this.className)
       attr(n1, 'data-last', state.last ? '' : undefined)
       attr(n3, 'aria-valuenow', state.step + 1)
       n3.style.setProperty('--pct', text(state.pct))
@@ -259,6 +268,7 @@ export class OnboardingWelcomeElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'onboarding-welcome', controller: controller, agent: {'actions':{'role':'Choose what you do: pass the role id.','interest':'Add or remove an interest: pass its id.','next':'Go to the next step.','back':'Go back a step.','restart':'Start the welcome again.'}} })
     controller.mount(root)
   }
@@ -266,6 +276,7 @@ export class OnboardingWelcomeElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

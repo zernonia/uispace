@@ -11,6 +11,12 @@ export class FileTreeElement extends HTMLElement {
     onSelect: (detail) => this.dispatchEvent(new CustomEvent('select', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #items: FileNode[] = [] as FileNode[]
   get items(): FileNode[] { return this.#items }
@@ -23,6 +29,8 @@ export class FileTreeElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -64,11 +72,13 @@ export class FileTreeElement extends HTMLElement {
     n0.append(n1)
     const update = () => {
       state = controller.getState()
+      attr(n0, 'class', this.className)
       n1list(state.rows)
     }
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'file-tree', controller: controller, agent: {'actions':{'choose':'Pick a file: pass its id.'}} })
     controller.mount(root)
   }
@@ -76,6 +86,7 @@ export class FileTreeElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

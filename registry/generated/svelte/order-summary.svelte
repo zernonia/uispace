@@ -4,13 +4,14 @@
   import { onMount, untrack } from 'svelte'
   import { createOrderSummary, type OrderLine } from '@uispace/core/order-summary'
 
-  let { lines, currency, freeOver, shipping, codes, oncheckout }: {
+  let { lines, currency, freeOver, shipping, codes, oncheckout, class: className }: {
     lines: OrderLine[]
     currency?: string
     freeOver?: number
     shipping?: number
     codes?: Record<string, number>
     oncheckout?: (event: { total: number }) => void
+    class?: string
   } = $props()
 
   const controller = createOrderSummary({
@@ -40,7 +41,7 @@
   })
 </script>
 
-<section data-slot="order-summary" bind:this={root}>
+<section data-slot="order-summary" bind:this={root} class={className}>
   <header data-slot="order-summary-head"><h3>Your order</h3><small>{view.count}</small></header>
   <ul data-slot="order-summary-lines">
     {#each view.lines as x (x.id)}

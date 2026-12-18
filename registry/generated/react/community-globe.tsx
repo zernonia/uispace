@@ -12,6 +12,9 @@ export interface CommunityGlobeProps {
   members: CommunityMember[]
   awakeOnly?: boolean
   onSelect?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function CommunityGlobe(props: CommunityGlobeProps) {
@@ -35,7 +38,7 @@ export function CommunityGlobe(props: CommunityGlobeProps) {
   }, [controller])
 
   return (
-    <section data-slot="community-globe" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="community-globe" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

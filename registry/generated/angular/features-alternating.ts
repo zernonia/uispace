@@ -8,7 +8,7 @@ import { createFeaturesAlternating, type FeatureRow } from '@uispace/core/blocks
   selector: 'us-features-alternating',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="features-alternating" data-block>
+    <section data-slot="features-alternating" data-block [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head"><h2>{{ state().heading }}</h2></header>
       }
@@ -43,6 +43,9 @@ import { createFeaturesAlternating, type FeatureRow } from '@uispace/core/blocks
 export class FeaturesAlternating {
   readonly heading = input<string>()
   readonly items = input.required<FeatureRow[]>()
+
+  /** The class on <us-features-alternating>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createFeaturesAlternating({
     heading: undefined,

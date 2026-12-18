@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createHorizonSun } from '@uispace/pro/horizon-sun'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createHorizonSun({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="horizon-sun" bind:this={root}>
+<div data-slot="horizon-sun" bind:this={root} class={className}>
   <canvas data-slot="horizon-sun-canvas" aria-hidden="true"></canvas>
   <div data-slot="horizon-sun-content">{@render children?.()}</div>
 </div>

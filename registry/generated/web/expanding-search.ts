@@ -11,11 +11,19 @@ export class ExpandingSearchElement extends HTMLElement {
     onSearch: (detail) => this.dispatchEvent(new CustomEvent('query', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   connectedCallback() {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -37,6 +45,7 @@ export class ExpandingSearchElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-open', state.open ? '' : undefined)
+      attr(n0, 'class', this.className)
       attr(n1, 'aria-label', state.open ? 'Close search' : 'Search')
       attr(n1, 'aria-expanded', state.open ? 'true' : 'false')
       attr(n2, 'tabindex', state.open ? 0 : -1)
@@ -44,6 +53,7 @@ export class ExpandingSearchElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'expanding-search', controller: controller, agent: {'actions':{'open':'Open the search field.','close':'Close the search field.','toggle':'Open the search field, or close it.'}} })
     controller.mount(root)
   }
@@ -51,6 +61,7 @@ export class ExpandingSearchElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

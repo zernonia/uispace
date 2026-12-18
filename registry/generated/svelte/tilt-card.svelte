@@ -4,9 +4,10 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createTiltCard } from '@uispace/core/tilt-card'
 
-  let { max, children }: {
+  let { max, children, class: className }: {
     max?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createTiltCard({
@@ -27,7 +28,7 @@
   })
 </script>
 
-<div data-slot="tilt-card" bind:this={root}>
+<div data-slot="tilt-card" bind:this={root} class={className}>
   <div data-slot="tilt-card-inner">
     {@render children?.()}
     <span data-slot="tilt-card-glare" aria-hidden="true"></span>

@@ -7,7 +7,7 @@
   import InviteForm from './invite-form.svelte'
   import MemberList from './member-list.svelte'
 
-  let { heading, subheading, members, seats, domain, oninvite, onremove }: {
+  let { heading, subheading, members, seats, domain, oninvite, onremove, class: className }: {
     heading?: string
     subheading?: string
     members: Member[]
@@ -15,6 +15,7 @@
     domain?: string
     oninvite?: (event: { emails: string[]; role: 'admin' | 'member' | 'viewer' }) => void
     onremove?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createSettingsTeam({
@@ -45,7 +46,7 @@
   })
 </script>
 
-<section data-slot="settings-team" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="settings-team" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

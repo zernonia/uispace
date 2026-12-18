@@ -8,6 +8,9 @@ export interface DashboardActivityProps {
   items: Activity[]
   incoming?: Omit<Activity, 'id' | 'time'>[]
   interval?: number
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function DashboardActivity(props: DashboardActivityProps) {
@@ -35,7 +38,7 @@ export function DashboardActivity(props: DashboardActivityProps) {
   })
 
   return (
-    <section data-slot="dashboard-activity" data-block="" ref={root} data-visible={state().visible ? '' : undefined} data-live={state().live ? '' : undefined}>
+    <section data-slot="dashboard-activity" data-block="" ref={root} data-visible={state().visible ? '' : undefined} data-live={state().live ? '' : undefined} class={props.class}>
       <div data-slot="dashboard-activity-card">
         <header data-slot="dashboard-activity-head">
           <h2>{state().heading}</h2>

@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createReasoning } from '@uispace/core/reasoning'
 
-  let { text, streaming, duration }: {
+  let { text, streaming, duration, class: className }: {
     text: string
     streaming?: boolean
     duration?: number
+    class?: string
   } = $props()
 
   const controller = createReasoning({
@@ -32,7 +33,7 @@
   })
 </script>
 
-<div data-slot="reasoning" bind:this={root} data-open={view.open ? '' : undefined} data-streaming={view.streaming ? '' : undefined}>
+<div data-slot="reasoning" bind:this={root} data-open={view.open ? '' : undefined} data-streaming={view.streaming ? '' : undefined} class={className}>
   <button type="button" data-slot="reasoning-trigger" aria-expanded={view.open ? 'true' : 'false'} onclick={() => controller.toggle()}>
     <span data-slot="reasoning-icon" aria-hidden="true"></span>
     <span data-slot="reasoning-label">{view.label}</span>

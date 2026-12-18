@@ -4,8 +4,9 @@
   import { onMount, untrack } from 'svelte'
   import { createScrambleText } from '@uispace/core/scramble-text'
 
-  let { text }: {
+  let { text, class: className }: {
     text: string
+    class?: string
   } = $props()
 
   const controller = createScrambleText({
@@ -26,7 +27,7 @@
   })
 </script>
 
-<span data-slot="scramble-text" bind:this={root}>
+<span data-slot="scramble-text" bind:this={root} class={className}>
   <span data-slot="sr-only">{view.text}</span>
   {#each view.chars as char (char.key)}
     <span data-slot="scramble-text-char" aria-hidden="true" data-settled={char.settled ? '' : undefined}>{char.char}</span>

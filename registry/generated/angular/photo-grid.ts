@@ -11,7 +11,7 @@ import { Lightbox } from './lightbox'
   imports: [ImageZoom, Lightbox],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="photo-grid" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="photo-grid" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -39,6 +39,8 @@ export class PhotoGrid {
   readonly photos = input.required<LightboxItem[]>()
   readonly story = input<string>()
   readonly open = output<{ id: string }>()
+  /** The class on <us-photo-grid>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createPhotoGrid({
     heading: undefined,

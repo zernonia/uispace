@@ -6,6 +6,9 @@ import { createScrambleText } from '@uispace/core/scramble-text'
 
 export interface ScrambleTextProps {
   text: string
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function ScrambleText(props: ScrambleTextProps) {
@@ -21,7 +24,7 @@ export function ScrambleText(props: ScrambleTextProps) {
   }, [controller])
 
   return (
-    <span data-slot="scramble-text" ref={root}>
+    <span data-slot="scramble-text" ref={root} className={props.className}>
       <span data-slot="sr-only">{state.text}</span>
       {state.chars.map((char) => (
         <span key={char.key} data-slot="scramble-text-char" aria-hidden="true" data-settled={char.settled ? '' : undefined}>{char.char}</span>

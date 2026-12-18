@@ -15,6 +15,9 @@ export interface QuakeWatchProps {
   thresholds?: number[]
   minimum?: number
   onFilter?: (event: { minimum: number }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function QuakeWatch(props: QuakeWatchProps) {
@@ -39,7 +42,7 @@ export function QuakeWatch(props: QuakeWatchProps) {
   }, [controller])
 
   return (
-    <section data-slot="quake-watch" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="quake-watch" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

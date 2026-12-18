@@ -12,6 +12,9 @@ export interface HeroWaitlistProps {
   avatars?: string[]
   button?: string
   onJoin?: (event: { email: string; position: number }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function HeroWaitlist(props: HeroWaitlistProps) {
@@ -36,7 +39,7 @@ export function HeroWaitlist(props: HeroWaitlistProps) {
   }, [controller])
 
   return (
-    <section data-slot="hero-waitlist" data-block="" ref={root} data-visible={state.visible ? '' : undefined} data-joined={state.joined ? '' : undefined}>
+    <section data-slot="hero-waitlist" data-block="" ref={root} data-visible={state.visible ? '' : undefined} data-joined={state.joined ? '' : undefined} className={props.className}>
       <div data-slot="hero-waitlist-inner">
         {state.badge ? (
           <p data-slot="hero-waitlist-badge"><i aria-hidden="true"></i>{state.badge}</p>

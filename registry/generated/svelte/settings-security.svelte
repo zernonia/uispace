@@ -7,13 +7,14 @@
   import QrCode from './qr-code.svelte'
   import SettingsList from './settings-list.svelte'
 
-  let { heading, subheading, groups, issuer, account, onsave }: {
+  let { heading, subheading, groups, issuer, account, onsave, class: className }: {
     heading?: string
     subheading?: string
     groups: SettingsGroup[]
     issuer?: string
     account?: string
     onsave?: (event: { score: number }) => void
+    class?: string
   } = $props()
 
   const controller = createSettingsSecurity({
@@ -43,7 +44,7 @@
   })
 </script>
 
-<section data-slot="settings-security" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="settings-security" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

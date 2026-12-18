@@ -8,6 +8,9 @@ export interface PyramidChartProps {
   left?: string
   right?: string
   format?: Intl.NumberFormatOptions
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function PyramidChart(props: PyramidChartProps) {
@@ -35,7 +38,7 @@ export function PyramidChart(props: PyramidChartProps) {
   })
 
   return (
-    <figure data-slot="pyramid-chart" ref={root}>
+    <figure data-slot="pyramid-chart" ref={root} class={props.class}>
       <div data-slot="pyramid-chart-sides" role="group" aria-label="Sides">
         <For each={state().sides} keyed={(s: any) => s.id}>
           {(s$: () => any) => (

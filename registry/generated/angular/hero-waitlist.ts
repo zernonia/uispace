@@ -8,7 +8,7 @@ import { createHeroWaitlist } from '@uispace/core/blocks/hero-waitlist'
   selector: 'us-hero-waitlist',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="hero-waitlist" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.data-joined]="state().joined ? '' : undefined">
+    <section data-slot="hero-waitlist" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.data-joined]="state().joined ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="hero-waitlist-inner">
         @if (state().badge) {
           <p data-slot="hero-waitlist-badge"><i aria-hidden="true"></i>{{ state().badge }}</p>
@@ -54,6 +54,8 @@ export class HeroWaitlist {
   readonly avatars = input<string[]>()
   readonly button = input<string>()
   readonly join = output<{ email: string; position: number }>()
+  /** The class on <us-hero-waitlist>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createHeroWaitlist({
     heading: undefined as unknown as string,

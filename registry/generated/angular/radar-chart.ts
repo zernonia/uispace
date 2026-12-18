@@ -8,7 +8,7 @@ import { createRadarChart, type ChartSeries, type ChartRow } from '@uispace/core
   selector: 'us-radar-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="radar-chart">
+    <figure data-slot="radar-chart" [attr.class]="hostClass()">
       <div data-slot="radar-chart-legend" role="group" aria-label="Series">
         @for (l of state().legend; track l.id) {
           <button type="button" data-slot="radar-chart-legend-item" [attr.aria-pressed]="l.on ? 'true' : 'false'" (click)="controller.toggle(l.id)" [style.--c]="l.color">
@@ -58,6 +58,9 @@ export class RadarChart {
   readonly data = input.required<ChartRow[]>()
   readonly max = input<number>()
   readonly format = input<Intl.NumberFormatOptions>()
+
+  /** The class on <us-radar-chart>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createRadarChart({
     series: [] as ChartSeries[],

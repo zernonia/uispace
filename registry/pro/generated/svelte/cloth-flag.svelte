@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createClothFlag } from '@uispace/pro/cloth-flag'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createClothFlag({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="cloth-flag" bind:this={root}>
+<div data-slot="cloth-flag" bind:this={root} class={className}>
   <canvas data-slot="cloth-flag-canvas" aria-hidden="true"></canvas>
   <div data-slot="cloth-flag-content">{@render children?.()}</div>
 </div>

@@ -8,6 +8,9 @@ export interface ColumnChartProps {
   data: ChartRow[]
   stacked?: boolean
   format?: Intl.NumberFormatOptions
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function ColumnChart(props: ColumnChartProps) {
@@ -35,7 +38,7 @@ export function ColumnChart(props: ColumnChartProps) {
   })
 
   return (
-    <figure data-slot="column-chart" ref={root} data-stacked={state().stacked ? '' : undefined}>
+    <figure data-slot="column-chart" ref={root} data-stacked={state().stacked ? '' : undefined} class={props.class}>
       <div data-slot="column-chart-legend" role="group" aria-label="Series">
         <For each={state().legend} keyed={(l: any) => l.id}>
           {(l$: () => any) => (

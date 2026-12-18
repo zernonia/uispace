@@ -14,6 +14,9 @@ export interface ActivityFeedProps {
   pageSize?: number
   delay?: number
   onMore?: (event: { shown: number }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function ActivityFeed(props: ActivityFeedProps) {
@@ -37,7 +40,7 @@ export function ActivityFeed(props: ActivityFeedProps) {
   }, [controller])
 
   return (
-    <section data-slot="activity-feed" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="activity-feed" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

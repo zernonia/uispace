@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createAudioPlayer } from '@uispace/core/audio-player'
 
-  let { src, track, onplaychange }: {
+  let { src, track, onplaychange, class: className }: {
     src: string
     track?: string
     onplaychange?: (event: { playing: boolean }) => void
+    class?: string
   } = $props()
 
   const controller = createAudioPlayer({
@@ -31,7 +32,7 @@
   })
 </script>
 
-<div data-slot="audio-player" bind:this={root} data-playing={view.playing ? '' : undefined}>
+<div data-slot="audio-player" bind:this={root} data-playing={view.playing ? '' : undefined} class={className}>
   <button type="button" data-slot="audio-player-toggle" aria-label={view.playing ? 'Pause' : 'Play'} onclick={() => controller.toggle()}>
     <span data-slot="audio-player-icon" aria-hidden="true"></span>
   </button>

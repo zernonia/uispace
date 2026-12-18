@@ -7,13 +7,14 @@
   import Breadcrumb from './breadcrumb.svelte'
   import CodeBlock from './code-block.svelte'
 
-  let { heading, subheading, files, contents, open, onselect }: {
+  let { heading, subheading, files, contents, open, onselect, class: className }: {
     heading?: string
     subheading?: string
     files: FileNode[]
     contents: Record<string, string>
     open?: string
     onselect?: (event: { id: string; path: string }) => void
+    class?: string
   } = $props()
 
   const controller = createDevExplorer({
@@ -43,7 +44,7 @@
   })
 </script>
 
-<section data-slot="dev-explorer" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="dev-explorer" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

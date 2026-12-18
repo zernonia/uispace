@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createSources, type Source } from '@uispace/core/sources'
 
-  let { items, open }: {
+  let { items, open, class: className }: {
     items: Source[]
     open?: boolean
+    class?: string
   } = $props()
 
   const controller = createSources({
@@ -29,7 +30,7 @@
   })
 </script>
 
-<div data-slot="sources" bind:this={root} data-open={view.open ? '' : undefined}>
+<div data-slot="sources" bind:this={root} data-open={view.open ? '' : undefined} class={className}>
   <button type="button" data-slot="sources-trigger" aria-expanded={view.open ? 'true' : 'false'} onclick={() => controller.toggle()}>
     <span data-slot="sources-stack" aria-hidden="true">
       {#each view.rows.slice(0, 4) as row (row.id)}

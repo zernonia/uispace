@@ -6,6 +6,9 @@ import { createSteps, type Step } from '@uispace/core/steps'
 export interface StepsProps {
   items: Step[]
   current?: number
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Steps(props: StepsProps) {
@@ -29,7 +32,7 @@ export function Steps(props: StepsProps) {
   })
 
   return (
-    <ol data-slot="steps" ref={root}>
+    <ol data-slot="steps" ref={root} class={props.class}>
       <span data-slot="steps-line" aria-hidden="true"></span>
       <For each={state().steps} keyed={(step: any) => step.id}>
         {(step$: () => any) => (

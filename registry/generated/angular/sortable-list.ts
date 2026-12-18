@@ -8,7 +8,7 @@ import { createSortableList, type SortableItem } from '@uispace/core/sortable-li
   selector: 'us-sortable-list',
   host: { style: 'display: contents' },
   template: `
-    <ul data-slot="sortable-list">
+    <ul data-slot="sortable-list" [attr.class]="hostClass()">
       @for (item of state().items; track item.id) {
         <li data-slot="sortable-item" [attr.data-id]="item.id">
           <button type="button" data-slot="sortable-handle" [attr.aria-label]="'Move ' + item.label + ' (Alt+Arrow keys)'"></button>
@@ -21,6 +21,8 @@ import { createSortableList, type SortableItem } from '@uispace/core/sortable-li
 export class SortableList {
   readonly items = input.required<SortableItem[]>()
   readonly reorder = output<{ items: SortableItem[]; item: SortableItem; from: number; to: number }>()
+  /** The class on <us-sortable-list>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSortableList({
     items: [] as SortableItem[],

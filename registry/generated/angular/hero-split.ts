@@ -8,7 +8,7 @@ import { createHeroSplit } from '@uispace/core/blocks/hero-split'
   selector: 'us-hero-split',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="hero-split" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="hero-split" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="hero-split-layout">
         <div data-slot="hero-split-copy">
           <h1 data-slot="hero-split-title">{{ state().title }}</h1>
@@ -41,6 +41,8 @@ export class HeroSplit {
   readonly points = input<string[]>()
   readonly cta = input<string>()
   readonly action = output<{ action: 'primary' }>()
+  /** The class on <us-hero-split>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createHeroSplit({
     title: undefined as unknown as string,

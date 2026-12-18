@@ -131,8 +131,8 @@
     }
   ],
   "theme": {
-    "bytes": 676706,
-    "gzip": 111884,
+    "bytes": 676810,
+    "gzip": 111907,
     "files": [
       {
         "file": "blocks-4.css",
@@ -141,8 +141,8 @@
       },
       {
         "file": "ui-4.css",
-        "bytes": 82895,
-        "gzip": 15529
+        "bytes": 82999,
+        "gzip": 15553
       },
       {
         "file": "ui.css",
@@ -264,15 +264,15 @@
   "packages": [
     {
       "name": "@uispace/core",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "Framework-free motion and gesture core for uispace.",
-      "packed": 472220,
-      "unpacked": 2246377,
+      "packed": 472712,
+      "unpacked": 2247870,
       "files": 598,
       "parts": {
         "code": 1116675,
         "docs": 1074935,
-        "skill": 13205,
+        "skill": 14698,
         "other": 41562
       },
       "dependencies": [
@@ -286,13 +286,13 @@
     },
     {
       "name": "@uispace/theme",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "uispace's soft, tactile theme for UI SDK components in every framework, with spring motion built in.",
-      "packed": 138967,
-      "unpacked": 845429,
+      "packed": 139130,
+      "unpacked": 845800,
       "files": 29,
       "parts": {
-        "code": 842655,
+        "code": 843026,
         "docs": 0,
         "skill": 0,
         "other": 2774
@@ -305,7 +305,7 @@
     },
     {
       "name": "@uispace/scenes",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "uispace scenes: open WebGL and Three.js backgrounds and objects, and the engine they share (one WebGL context for any number of scenes).",
       "packed": 31171,
       "unpacked": 109112,
@@ -327,9 +327,9 @@
     },
     {
       "name": "@uispace/maps",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "uispace maps: drawn world maps (d3-geo) and tile maps (MapLibre), and the blocks built on them.",
-      "packed": 33321,
+      "packed": 33327,
       "unpacked": 143122,
       "files": 49,
       "parts": {
@@ -353,7 +353,7 @@
     },
     {
       "name": "@uispace/web",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "uispace adapter for Web Components (no framework).",
       "packed": 3621,
       "unpacked": 8529,
@@ -372,9 +372,9 @@
     },
     {
       "name": "@uispace/react",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "uispace for React: Motion helpers and reactive utilities (useDark, useMagicKeys, useSpring…).",
-      "packed": 4046,
+      "packed": 4048,
       "unpacked": 13208,
       "files": 7,
       "parts": {
@@ -393,7 +393,7 @@
     },
     {
       "name": "@uispace/vue",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "uispace for Vue: Motion helpers and reactive utilities (useDark, useMagicKeys, useSpring…).",
       "packed": 4389,
       "unpacked": 15789,
@@ -414,9 +414,9 @@
     },
     {
       "name": "@uispace/svelte",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "uispace for Svelte: Motion helpers and reactive utilities (useDark, useMagicKeys, useSpring…).",
-      "packed": 3771,
+      "packed": 3770,
       "unpacked": 12357,
       "files": 11,
       "parts": {
@@ -435,7 +435,7 @@
     },
     {
       "name": "@uispace/solid",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "uispace for Solid: Motion helpers and reactive utilities (useDark, useMagicKeys, useSpring…).",
       "packed": 3860,
       "unpacked": 12688,
@@ -458,9 +458,9 @@
     },
     {
       "name": "@uispace/angular",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "uispace for Angular: Motion helpers and reactive utilities (injectDark, injectMagicKeys, injectSpring…).",
-      "packed": 6803,
+      "packed": 6801,
       "unpacked": 27218,
       "files": 8,
       "parts": {
@@ -483,32 +483,32 @@
     {
       "label": "Number ticker in React",
       "note": "A small one: the generated component and its controller (it counts without anime.js)",
-      "bytes": 1460,
-      "gzip": 762
+      "bytes": 1482,
+      "gzip": 772
     },
     {
       "label": "Dock in React",
       "note": "A springy one: the component, its controller and the parts of anime.js it animates with",
-      "bytes": 38710,
-      "gzip": 15640
+      "bytes": 38732,
+      "gzip": 15651
     },
     {
       "label": "Swipe deck in React",
       "note": "A gesture one: drag, fling and spring from UI SDK and anime.js",
-      "bytes": 48871,
-      "gzip": 19499
+      "bytes": 48893,
+      "gzip": 19509
     },
     {
       "label": "Dock and swipe deck together",
       "note": "Both at once: anime.js and UI SDK are paid for once, then shared",
-      "bytes": 51268,
-      "gzip": 20346
+      "bytes": 51312,
+      "gzip": 20358
     },
     {
       "label": "Dock as a Web Component",
       "note": "The springy one again, with no framework at all",
-      "bytes": 39763,
-      "gzip": 15990
+      "bytes": 39929,
+      "gzip": 16070
     },
     {
       "label": "anime.js, as uispace uses it",

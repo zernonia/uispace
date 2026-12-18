@@ -11,7 +11,7 @@ import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
   imports: [ToggleGroup, Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="feedback-form" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="feedback-form" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -48,6 +48,8 @@ export class FeedbackForm {
   readonly subheading = input<string>()
   readonly topics = input.required<ToggleOption[]>()
   readonly send = output<{ mood: number; topics: string[]; note: string }>()
+  /** The class on <us-feedback-form>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createFeedbackForm({
     heading: undefined,

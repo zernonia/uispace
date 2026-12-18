@@ -11,6 +11,9 @@ export interface DashboardTrafficProps {
   series: ChartSeries[]
   days: ChartRow[]
   lists: TrafficList[]
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function DashboardTraffic(props: DashboardTrafficProps) {
@@ -40,7 +43,7 @@ export function DashboardTraffic(props: DashboardTrafficProps) {
   })
 
   return (
-    <section data-slot="dashboard-traffic" data-block="" ref={root}>
+    <section data-slot="dashboard-traffic" data-block="" ref={root} class={props.class}>
       <div data-slot="dashboard-traffic-layout">
         <div data-slot="dashboard-card">
           <header data-slot="dashboard-card-head">

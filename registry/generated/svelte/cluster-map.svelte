@@ -4,7 +4,7 @@
   import { onMount, untrack } from 'svelte'
   import { createClusterMap, type MapPoint, type LngLat, type MapInstance } from '@uispace/maps/cluster-map'
 
-  let { points, center, zoom, radius, label, format, mapStyle, onselect, onviewportchange, onmapload }: {
+  let { points, center, zoom, radius, label, format, mapStyle, onselect, onviewportchange, onmapload, class: className }: {
     points: MapPoint[]
     center?: LngLat
     zoom?: number
@@ -15,6 +15,7 @@
     onselect?: (event: { id: string }) => void
     onviewportchange?: (event: { center: LngLat; zoom: number; bearing: number }) => void
     onmapload?: (event: { map: MapInstance }) => void
+    class?: string
   } = $props()
 
   const controller = createClusterMap({
@@ -50,7 +51,7 @@
   })
 </script>
 
-<div data-slot="cluster-map" role="group" bind:this={root} aria-label={view.summary} data-ready={view.ready ? '' : undefined}>
+<div data-slot="cluster-map" role="group" bind:this={root} aria-label={view.summary} data-ready={view.ready ? '' : undefined} class={className}>
   <div data-slot="cluster-map-canvas"></div>
   <div data-slot="cluster-map-legend">
     <p><b>{view.count}</b><small>{view.label}</small></p>

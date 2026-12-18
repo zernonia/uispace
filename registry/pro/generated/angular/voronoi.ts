@@ -8,7 +8,7 @@ import { createVoronoi } from '@uispace/pro/voronoi'
   selector: 'us-voronoi',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="voronoi">
+    <div data-slot="voronoi" [attr.class]="hostClass()">
       <canvas data-slot="voronoi-canvas" aria-hidden="true"></canvas>
       <div data-slot="voronoi-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createVoronoi } from '@uispace/pro/voronoi'
 export class Voronoi {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-voronoi>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createVoronoi({
     colors: undefined,

@@ -8,7 +8,7 @@ import { createFeaturesBento, type BentoTile } from '@uispace/core/blocks/featur
   selector: 'us-features-bento',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="features-bento" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="features-bento" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
       <div data-slot="features-bento-grid">
         @for (t of state().items; track t.id) {
@@ -28,6 +28,9 @@ export class FeaturesBento {
   readonly title = input.required<string>()
   readonly subtitle = input<string>()
   readonly items = input.required<BentoTile[]>()
+
+  /** The class on <us-features-bento>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createFeaturesBento({
     title: undefined as unknown as string,

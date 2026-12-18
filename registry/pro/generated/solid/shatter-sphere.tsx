@@ -9,6 +9,8 @@ export interface ShatterSphereProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function ShatterSphere(props: ShatterSphereProps) {
@@ -32,7 +34,7 @@ export function ShatterSphere(props: ShatterSphereProps) {
   })
 
   return (
-    <div data-slot="shatter-sphere" ref={root}>
+    <div data-slot="shatter-sphere" ref={root} class={props.class}>
       <canvas data-slot="shatter-sphere-canvas" aria-hidden="true"></canvas>
       <div data-slot="shatter-sphere-content">{props.children}</div>
     </div>

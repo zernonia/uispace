@@ -7,6 +7,9 @@ export interface TreemapChartProps {
   data: TreemapNode[]
   label?: string
   format?: Intl.NumberFormatOptions
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function TreemapChart(props: TreemapChartProps) {
@@ -32,7 +35,7 @@ export function TreemapChart(props: TreemapChartProps) {
   })
 
   return (
-    <figure data-slot="treemap-chart" ref={root} data-shown={state().shown ? '' : undefined}>
+    <figure data-slot="treemap-chart" ref={root} data-shown={state().shown ? '' : undefined} class={props.class}>
       <nav data-slot="treemap-chart-crumbs" aria-label="Level">
         <For each={state().crumbs} keyed={(c: any) => c.id}>
           {(c$: () => any) => (

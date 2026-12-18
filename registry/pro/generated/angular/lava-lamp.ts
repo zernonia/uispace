@@ -8,7 +8,7 @@ import { createLavaLamp } from '@uispace/pro/lava-lamp'
   selector: 'us-lava-lamp',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="lava-lamp">
+    <div data-slot="lava-lamp" [attr.class]="hostClass()">
       <canvas data-slot="lava-lamp-canvas" aria-hidden="true"></canvas>
       <div data-slot="lava-lamp-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createLavaLamp } from '@uispace/pro/lava-lamp'
 export class LavaLamp {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-lava-lamp>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createLavaLamp({
     colors: undefined,

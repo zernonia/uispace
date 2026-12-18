@@ -7,6 +7,9 @@ import { createUptimeBars, type Service } from '@uispace/core/uptime-bars'
 export interface UptimeBarsProps {
   services: Service[]
   label?: string
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function UptimeBars(props: UptimeBarsProps) {
@@ -23,7 +26,7 @@ export function UptimeBars(props: UptimeBarsProps) {
   }, [controller])
 
   return (
-    <section data-slot="uptime-bars" ref={root} data-visible={state.visible ? '' : undefined} data-warm={state.warm ? '' : undefined}>
+    <section data-slot="uptime-bars" ref={root} data-visible={state.visible ? '' : undefined} data-warm={state.warm ? '' : undefined} className={props.className}>
       <header data-slot="uptime-bars-head" data-ok={state.ok ? '' : undefined}><span aria-hidden="true"></span><b>{state.all}</b></header>
       {state.services.map((s) => (
         <div key={s.id} data-slot="uptime-bars-service">

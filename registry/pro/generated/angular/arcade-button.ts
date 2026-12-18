@@ -8,7 +8,7 @@ import { createArcadeButton } from '@uispace/pro/arcade-button'
   selector: 'us-arcade-button',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="arcade-button">
+    <div data-slot="arcade-button" [attr.class]="hostClass()">
       <canvas data-slot="arcade-button-canvas" aria-hidden="true"></canvas>
       <div data-slot="arcade-button-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createArcadeButton } from '@uispace/pro/arcade-button'
 export class ArcadeButton {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-arcade-button>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createArcadeButton({
     colors: undefined,

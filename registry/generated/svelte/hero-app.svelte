@@ -4,13 +4,14 @@
   import { onMount, untrack } from 'svelte'
   import { createHeroApp, type PhoneScreen } from '@uispace/core/blocks/hero-app'
 
-  let { heading, subheading, screens, rating, interval, onstore }: {
+  let { heading, subheading, screens, rating, interval, onstore, class: className }: {
     heading: string
     subheading?: string
     screens: PhoneScreen[]
     rating?: string
     interval?: number
     onstore?: (event: { store: 'apple' | 'google' }) => void
+    class?: string
   } = $props()
 
   const controller = createHeroApp({
@@ -40,7 +41,7 @@
   })
 </script>
 
-<section data-slot="hero-app" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="hero-app" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="hero-app-copy">
     <h1>{view.heading}</h1>
     <p>{view.subheading}</p>

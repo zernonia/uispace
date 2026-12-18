@@ -5,10 +5,11 @@
   import { createTour, type TourStep } from '@uispace/core/tour'
   import { setTourContext } from './tour-context'
 
-  let { steps, onfinish, children }: {
+  let { steps, onfinish, children, class: className }: {
     steps: TourStep[]
     onfinish?: (event: { completed: boolean }) => void
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createTour({
@@ -31,4 +32,4 @@
   })
 </script>
 
-<div data-slot="tour" bind:this={root} data-open={view.open ? '' : undefined}><div data-slot="tour-stage">{@render children?.()}</div></div>
+<div data-slot="tour" bind:this={root} data-open={view.open ? '' : undefined} class={className}><div data-slot="tour-stage">{@render children?.()}</div></div>

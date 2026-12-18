@@ -7,12 +7,13 @@
   import ProgressRing from './progress-ring.svelte'
   import TodoCheck from './todo-check.svelte'
 
-  let { heading, subheading, tasks, minutes, onsession }: {
+  let { heading, subheading, tasks, minutes, onsession, class: className }: {
     heading?: string
     subheading?: string
     tasks: Todo[]
     minutes?: number
     onsession?: (event: { sessions: number }) => void
+    class?: string
   } = $props()
 
   const controller = createFocusSession({
@@ -40,7 +41,7 @@
   })
 </script>
 
-<section data-slot="focus-session" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="focus-session" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

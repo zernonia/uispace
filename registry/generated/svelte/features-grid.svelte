@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createFeaturesGrid, type Feature } from '@uispace/core/blocks/features-grid'
 
-  let { title, subtitle, items }: {
+  let { title, subtitle, items, class: className }: {
     title: string
     subtitle?: string
     items: Feature[]
+    class?: string
   } = $props()
 
   const controller = createFeaturesGrid({
@@ -32,7 +33,7 @@
   })
 </script>
 
-<section data-slot="features-grid" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="features-grid" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
   <ul data-slot="features-grid-list">
     {#each view.items as f (f.id)}

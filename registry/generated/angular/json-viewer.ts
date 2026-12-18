@@ -11,7 +11,7 @@ import { Tree, TreeItem, TreeItemIndicator, TreeItemLabel } from '@ui-sdk/angula
   imports: [Tree, TreeItem, TreeItemIndicator, TreeItemLabel],
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="json-viewer">
+    <div data-slot="json-viewer" [attr.class]="hostClass()">
       <div uiTree mode="none" [items]="state().items" [expanded]="state().expanded" data-part="json-viewer-tree" aria-label="JSON" (expandedChange)="controller.setExpanded($any($event))">
         @for (r of state().rows; track r.id) {
           <div uiTreeItem [value]="r.path" data-part="json-viewer-row" [style.--depth]="r.depth" [style.--i]="r.i">
@@ -47,6 +47,9 @@ export class JsonViewer {
   readonly data = input.required<unknown>()
   readonly expand = input<number>()
   readonly label = input<string>()
+
+  /** The class on <us-json-viewer>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createJsonViewer({
     data: undefined as unknown as unknown,

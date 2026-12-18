@@ -8,7 +8,7 @@ import { createShatterSphere } from '@uispace/pro/shatter-sphere'
   selector: 'us-shatter-sphere',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="shatter-sphere">
+    <div data-slot="shatter-sphere" [attr.class]="hostClass()">
       <canvas data-slot="shatter-sphere-canvas" aria-hidden="true"></canvas>
       <div data-slot="shatter-sphere-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createShatterSphere } from '@uispace/pro/shatter-sphere'
 export class ShatterSphere {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-shatter-sphere>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createShatterSphere({
     colors: undefined,

@@ -4,12 +4,13 @@
   import { onMount, untrack } from 'svelte'
   import { createFeaturesCompare, type CompareRow } from '@uispace/core/blocks/features-compare'
 
-  let { heading, subheading, us, them, rows }: {
+  let { heading, subheading, us, them, rows, class: className }: {
     heading: string
     subheading?: string
     us?: string
     them?: string
     rows: CompareRow[]
+    class?: string
   } = $props()
 
   const controller = createFeaturesCompare({
@@ -38,7 +39,7 @@
   })
 </script>
 
-<section data-slot="features-compare" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="features-compare" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   <div data-slot="features-compare-card">
     <div data-slot="features-compare-bar">

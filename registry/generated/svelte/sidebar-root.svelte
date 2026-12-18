@@ -5,13 +5,14 @@
   import { createSidebar, type SidebarGroup } from '@uispace/core/sidebar'
   import { setSidebarContext } from './sidebar-context'
 
-  let { groups, value, collapsed, onvaluechange, oncollapsedchange, children }: {
+  let { groups, value, collapsed, onvaluechange, oncollapsedchange, children, class: className }: {
     groups?: SidebarGroup[]
     value?: string
     collapsed?: boolean
     onvaluechange?: (event: { value: string }) => void
     oncollapsedchange?: (event: { collapsed: boolean }) => void
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createSidebar({
@@ -39,4 +40,4 @@
   })
 </script>
 
-<aside data-slot="sidebar" bind:this={root} data-collapsed={view.collapsed ? '' : undefined}>{@render children?.()}</aside>
+<aside data-slot="sidebar" bind:this={root} data-collapsed={view.collapsed ? '' : undefined} class={className}>{@render children?.()}</aside>

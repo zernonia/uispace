@@ -14,6 +14,12 @@ export class DiffViewerElement extends HTMLElement {
     context: undefined,
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #original: string = undefined as unknown as string
   get original(): string { return this.#original }
@@ -54,6 +60,8 @@ export class DiffViewerElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -195,6 +203,7 @@ export class DiffViewerElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-mode', state.split ? 'split' : 'unified')
+      attr(n0, 'class', this.className)
       n3.data = text(state.file)
       n6.data = text(state.added)
       n8.data = text(state.removed)
@@ -205,6 +214,7 @@ export class DiffViewerElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'diff-viewer', controller: controller, agent: {'actions':{'unfold':'Open a folded run of unchanged lines: pass its index.'}} })
     controller.mount(root)
   }
@@ -212,6 +222,7 @@ export class DiffViewerElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

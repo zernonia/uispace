@@ -8,7 +8,7 @@ import { createCardFan } from '@uispace/pro/card-fan'
   selector: 'us-card-fan',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="card-fan">
+    <div data-slot="card-fan" [attr.class]="hostClass()">
       <canvas data-slot="card-fan-canvas" aria-hidden="true"></canvas>
       <div data-slot="card-fan-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createCardFan } from '@uispace/pro/card-fan'
 export class CardFan {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-card-fan>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createCardFan({
     colors: undefined,

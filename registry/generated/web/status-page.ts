@@ -13,6 +13,12 @@ export class StatusPageElement extends HTMLElement {
     onSubscribe: (detail) => this.dispatchEvent(new CustomEvent('subscribe', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #brand: string = undefined as unknown as string
   get brand(): string { return this.#brand }
@@ -39,6 +45,8 @@ export class StatusPageElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -254,6 +262,7 @@ export class StatusPageElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
+      attr(n0, 'class', this.className)
       n3.data = text(state.brand)
       n5.toggleAttribute('disabled', Boolean(state.subscribed))
       n6show(Boolean(state.subscribed))
@@ -266,6 +275,7 @@ export class StatusPageElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'status-page', controller: controller, agent: {'actions':{'toggle':'Unfold or fold an incident’s earlier updates: pass its id.','follow':'Subscribe to status updates.'}} })
     controller.mount(root)
   }
@@ -273,6 +283,7 @@ export class StatusPageElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

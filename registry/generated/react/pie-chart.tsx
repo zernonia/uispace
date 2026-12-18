@@ -7,6 +7,9 @@ import { createPieChart, type PieDatum } from '@uispace/core/pie-chart'
 export interface PieChartProps {
   data: PieDatum[]
   format?: Intl.NumberFormatOptions
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function PieChart(props: PieChartProps) {
@@ -23,7 +26,7 @@ export function PieChart(props: PieChartProps) {
   }, [controller])
 
   return (
-    <figure data-slot="pie-chart" ref={root}>
+    <figure data-slot="pie-chart" ref={root} className={props.className}>
       <div data-slot="pie-chart-plot" tabIndex={0} role="application" aria-roledescription="chart" aria-label={state.summary}>
         <svg data-slot="pie-chart-svg" viewBox="0 0 200 200" aria-hidden="true">
           {state.slices.map((s) => (

@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createNotificationList, type Notice } from '@uispace/core/notification-list'
 
-  let { items, heading, onopen, ondismiss }: {
+  let { items, heading, onopen, ondismiss, class: className }: {
     items: Notice[]
     heading?: string
     onopen?: (event: { id: string }) => void
     ondismiss?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createNotificationList({
@@ -33,7 +34,7 @@
   })
 </script>
 
-<section data-slot="notification-list" aria-label="Notifications" bind:this={root}>
+<section data-slot="notification-list" aria-label="Notifications" bind:this={root} class={className}>
   <header data-slot="notification-list-head">
     <h3>{view.heading}</h3>
     <span data-slot="notification-list-count" data-unread={view.unread ? '' : undefined}>{view.count}</span>

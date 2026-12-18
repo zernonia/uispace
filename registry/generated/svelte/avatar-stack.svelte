@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createAvatarStack, type Avatar } from '@uispace/core/avatar-stack'
 
-  let { items, max }: {
+  let { items, max, class: className }: {
     items: Avatar[]
     max?: number
+    class?: string
   } = $props()
 
   const controller = createAvatarStack({
@@ -29,7 +30,7 @@
   })
 </script>
 
-<div data-slot="avatar-stack" bind:this={root}>
+<div data-slot="avatar-stack" bind:this={root} class={className}>
   {#each view.shown as person (person.id)}
     <span data-slot="avatar-stack-item" role="img" title={person.name} aria-label={person.name} style:--avatar-color={person.color}>
       {#if person.src}

@@ -14,6 +14,12 @@ export class GridLayoutElement extends HTMLElement {
     onLayoutChange: (detail) => this.dispatchEvent(new CustomEvent('layoutchange', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #items: GridItem[] = [] as GridItem[]
   get items(): GridItem[] { return this.#items }
@@ -47,6 +53,8 @@ export class GridLayoutElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -147,6 +155,7 @@ export class GridLayoutElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-dragging', state.dragging || undefined)
+      attr(n0, 'class', this.className)
       n1.style.setProperty('--cols', text(state.cols))
       n1.style.setProperty('--col', text(state.col))
       n1.style.setProperty('--row', text(state.row))
@@ -158,6 +167,7 @@ export class GridLayoutElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'grid-layout', controller: controller })
     controller.mount(root)
   }
@@ -165,6 +175,7 @@ export class GridLayoutElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

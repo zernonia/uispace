@@ -7,13 +7,14 @@
   import Steps from './steps.svelte'
   import SignaturePad from './signature-pad.svelte'
 
-  let { heading, subheading, title, terms, signer, onsign }: {
+  let { heading, subheading, title, terms, signer, onsign, class: className }: {
     heading?: string
     subheading?: string
     title: string
     terms?: string[]
     signer?: string
     onsign?: (event: { name: string }) => void
+    class?: string
   } = $props()
 
   const controller = createSignContract({
@@ -43,7 +44,7 @@
   })
 </script>
 
-<section data-slot="sign-contract" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="sign-contract" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

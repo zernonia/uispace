@@ -8,7 +8,7 @@ import { createTerminal, type TerminalLine } from '@uispace/core/terminal'
   selector: 'us-terminal',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="terminal" [attr.data-done]="state().done ? '' : undefined">
+    <div data-slot="terminal" [attr.data-done]="state().done ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="terminal-bar">
         <span data-slot="terminal-dots" aria-hidden="true"></span>
         <span data-slot="terminal-title">{{ state().title }}</span>
@@ -28,6 +28,9 @@ import { createTerminal, type TerminalLine } from '@uispace/core/terminal'
 export class Terminal {
   readonly lines = input.required<TerminalLine[]>()
   readonly heading = input<string>()
+
+  /** The class on <us-terminal>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createTerminal({
     lines: [] as TerminalLine[],

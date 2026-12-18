@@ -9,6 +9,8 @@ export interface LiveCursorsProps {
   you?: string
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function LiveCursors(props: LiveCursorsProps) {
@@ -32,7 +34,7 @@ export function LiveCursors(props: LiveCursorsProps) {
   })
 
   return (
-    <div data-slot="live-cursors" ref={root}>
+    <div data-slot="live-cursors" ref={root} class={props.class}>
       <div data-slot="live-cursors-area" data-me={state().me ? '' : undefined}>
         {props.children}
         <For each={state().peers} keyed={(p: any) => p.id}>

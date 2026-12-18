@@ -7,13 +7,14 @@
   import RelativeTime from './relative-time.svelte'
   import TodoCheck from './todo-check.svelte'
 
-  let { heading, subheading, version, items, last, onrelease }: {
+  let { heading, subheading, version, items, last, onrelease, class: className }: {
     heading?: string
     subheading?: string
     version: string
     items: Todo[]
     last?: string
     onrelease?: (event: { version: string }) => void
+    class?: string
   } = $props()
 
   const controller = createReleaseChecklist({
@@ -43,7 +44,7 @@
   })
 </script>
 
-<section data-slot="release-checklist" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="release-checklist" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

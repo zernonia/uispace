@@ -8,6 +8,9 @@ export interface CodeBlockProps {
   filename?: string
   highlight?: string
   onCopied?: (event: { code: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function CodeBlock(props: CodeBlockProps) {
@@ -34,7 +37,7 @@ export function CodeBlock(props: CodeBlockProps) {
   })
 
   return (
-    <figure data-slot="code-block" ref={root} data-clipped={state().clipped ? '' : undefined}>
+    <figure data-slot="code-block" ref={root} data-clipped={state().clipped ? '' : undefined} class={props.class}>
       <figcaption data-slot="code-block-head">
         <span data-slot="code-block-name">{state().filename}</span>
         <button type="button" data-slot="code-block-copy" aria-label={state().copied ? 'Copied' : 'Copy code'} data-copied={state().copied ? '' : undefined} onClick={() => controller.copy()}><span data-slot="clipboard-icon" aria-hidden="true"></span></button>

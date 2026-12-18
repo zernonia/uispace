@@ -4,8 +4,9 @@
   import { onMount } from 'svelte'
   import { createExpandingSearch } from '@uispace/core/expanding-search'
 
-  let { onquery }: {
+  let { onquery, class: className }: {
     onquery?: (event: { query: string }) => void
+    class?: string
   } = $props()
 
   const controller = createExpandingSearch({
@@ -26,7 +27,7 @@
   })
 </script>
 
-<div data-slot="expanding-search" role="search" bind:this={root} data-open={view.open ? '' : undefined}>
+<div data-slot="expanding-search" role="search" bind:this={root} data-open={view.open ? '' : undefined} class={className}>
   <button type="button" data-slot="expanding-search-button" aria-label={view.open ? 'Close search' : 'Search'} aria-expanded={view.open ? 'true' : 'false'} onclick={() => controller.toggle()}></button>
   <input type="search" data-slot="expanding-search-input" placeholder="Search…" aria-label="Search" tabindex={view.open ? 0 : -1} />
 </div>

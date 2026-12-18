@@ -11,7 +11,7 @@ import { DonutChart } from './donut-chart'
   imports: [RatioSlider, DonutChart],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="budget-planner" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="budget-planner" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -54,6 +54,8 @@ export class BudgetPlanner {
   readonly needs = input<number>()
   readonly currency = input<string>()
   readonly change = output<{ needs: number; wants: number; savings: number }>()
+  /** The class on <us-budget-planner>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createBudgetPlanner({
     heading: undefined,

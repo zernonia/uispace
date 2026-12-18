@@ -8,7 +8,7 @@ import { createParticleMorph } from '@uispace/pro/particle-morph'
   selector: 'us-particle-morph',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="particle-morph">
+    <div data-slot="particle-morph" [attr.class]="hostClass()">
       <canvas data-slot="particle-morph-canvas" aria-hidden="true"></canvas>
       <div data-slot="particle-morph-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createParticleMorph } from '@uispace/pro/particle-morph'
 export class ParticleMorph {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-particle-morph>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createParticleMorph({
     colors: undefined,

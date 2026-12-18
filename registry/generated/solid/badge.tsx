@@ -8,6 +8,8 @@ export interface BadgeProps {
   variant?: BadgeVariant
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Badge(props: BadgeProps) {
@@ -29,6 +31,6 @@ export function Badge(props: BadgeProps) {
   })
 
   return (
-    <span data-slot="badge" ref={root} data-variant={state().variant ?? 'default'}>{props.children}</span>
+    <span data-slot="badge" ref={root} data-variant={state().variant ?? 'default'} class={props.class}>{props.children}</span>
   )
 }

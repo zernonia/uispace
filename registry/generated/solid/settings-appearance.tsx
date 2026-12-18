@@ -11,6 +11,9 @@ export interface SettingsAppearanceProps {
   dark?: boolean
   selected?: number
   onChange?: (event: { dark: boolean; accent: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function SettingsAppearance(props: SettingsAppearanceProps) {
@@ -39,7 +42,7 @@ export function SettingsAppearance(props: SettingsAppearanceProps) {
   })
 
   return (
-    <section data-slot="settings-appearance" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="settings-appearance" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       </Show>

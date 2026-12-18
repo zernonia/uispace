@@ -14,6 +14,12 @@ export class BrushAreaChartElement extends HTMLElement {
     onRangeChange: (detail) => this.dispatchEvent(new CustomEvent('rangechange', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #series: BrushSeries[] = [] as BrushSeries[]
   get series(): BrushSeries[] { return this.#series }
@@ -47,6 +53,8 @@ export class BrushAreaChartElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -334,6 +342,7 @@ export class BrushAreaChartElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-dragging', state.dragging || undefined)
+      attr(n0, 'class', this.className)
       n2list(state.legend)
       attr(n6, 'aria-label', state.summary)
       n7list(state.ticks)
@@ -360,6 +369,7 @@ export class BrushAreaChartElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'brush-area-chart', controller: controller, agent: {'actions':{'zoom':'Show only rows from a start index to an end index.','reset':'Show the whole series again.','toggle':'Hide or show one series: pass its id.'}} })
     controller.mount(root)
   }
@@ -367,6 +377,7 @@ export class BrushAreaChartElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

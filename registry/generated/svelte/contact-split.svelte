@@ -6,13 +6,14 @@
 
   import { Radio, RadioGroup } from '@ui-sdk/svelte/radio'
 
-  let { heading, subheading, ways, topics, city, onsend }: {
+  let { heading, subheading, ways, topics, city, onsend, class: className }: {
     heading: string
     subheading?: string
     ways: ContactWay[]
     topics?: string[]
     city?: string
     onsend?: (event: { topic: string; name: string; email: string; message: string }) => void
+    class?: string
   } = $props()
 
   const controller = createContactSplit({
@@ -42,7 +43,7 @@
   })
 </script>
 
-<section data-slot="contact-split" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="contact-split" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="contact-split-card">
     <div data-slot="contact-split-info">
       <h2>{view.heading}</h2>

@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createFunnelChart, type ChartDatum } from '@uispace/core/funnel-chart'
 
-  let { data, format }: {
+  let { data, format, class: className }: {
     data: ChartDatum[]
     format?: Intl.NumberFormatOptions
+    class?: string
   } = $props()
 
   const controller = createFunnelChart({
@@ -29,7 +30,7 @@
   })
 </script>
 
-<figure data-slot="funnel-chart" bind:this={root}>
+<figure data-slot="funnel-chart" bind:this={root} class={className}>
   <ol data-slot="funnel-chart-stages">
     {#each view.stages as st (st.id)}
       <li data-slot="funnel-chart-stage" style:--i={st.index} style:--w={st.width}>

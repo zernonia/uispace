@@ -4,7 +4,7 @@
   import { onMount, untrack } from 'svelte'
   import { createVideoPlayer } from '@uispace/core/video-player'
 
-  let { src, poster, caption, captions, captionsLang, duration, onplaychange }: {
+  let { src, poster, caption, captions, captionsLang, duration, onplaychange, class: className }: {
     src?: string
     poster?: string
     caption?: string
@@ -12,6 +12,7 @@
     captionsLang?: string
     duration?: number
     onplaychange?: (event: { playing: boolean }) => void
+    class?: string
   } = $props()
 
   const controller = createVideoPlayer({
@@ -43,7 +44,7 @@
   })
 </script>
 
-<figure data-slot="video-player" bind:this={root} data-playing={view.playing ? '' : undefined} data-started={view.started ? '' : undefined}>
+<figure data-slot="video-player" bind:this={root} data-playing={view.playing ? '' : undefined} data-started={view.started ? '' : undefined} class={className}>
   {#if view.hasSrc}
     <!-- svelte-ignore a11y_media_has_caption -->
     <video data-slot="video-player-video" preload="metadata" src={view.src} poster={view.poster}>

@@ -8,7 +8,7 @@ import { createTeamMembers, type Person } from '@uispace/core/blocks/team-member
   selector: 'us-team-members',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="team-members" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="team-members" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="block-head">
         <h2>{{ state().heading }}</h2>
         <p>{{ state().subheading }}</p>
@@ -46,6 +46,9 @@ export class TeamMembers {
   readonly heading = input.required<string>()
   readonly subheading = input<string>()
   readonly people = input.required<Person[]>()
+
+  /** The class on <us-team-members>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createTeamMembers({
     heading: undefined as unknown as string,

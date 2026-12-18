@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createCandlestickChart, type Candle } from '@uispace/core/candlestick-chart'
 
-  let { data, format }: {
+  let { data, format, class: className }: {
     data: Candle[]
     format?: Intl.NumberFormatOptions
+    class?: string
   } = $props()
 
   const controller = createCandlestickChart({
@@ -29,7 +30,7 @@
   })
 </script>
 
-<figure data-slot="candlestick-chart" bind:this={root}>
+<figure data-slot="candlestick-chart" bind:this={root} class={className}>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div data-slot="candlestick-chart-plot" tabindex="0" role="application" aria-roledescription="chart" aria-label={view.summary}>
     {#each view.ticks as tick (tick.id)}

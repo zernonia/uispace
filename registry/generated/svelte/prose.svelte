@@ -4,8 +4,9 @@
   import { onMount, type Snippet } from 'svelte'
   import { createProse } from '@uispace/core/prose'
 
-  let { children }: {
+  let { children, class: className }: {
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createProse({
@@ -24,4 +25,4 @@
   })
 </script>
 
-<div data-slot="prose" bind:this={root}>{@render children?.()}</div>
+<div data-slot="prose" bind:this={root} class={className}>{@render children?.()}</div>

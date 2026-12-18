@@ -4,7 +4,7 @@
   import { onMount, untrack } from 'svelte'
   import { createChoroplethMap, type MapValue, type GeoInput, type MapProjection } from '@uispace/maps/choropleth-map'
 
-  let { geo, data, object, projection, steps, label, format, tint }: {
+  let { geo, data, object, projection, steps, label, format, tint, class: className }: {
     geo: GeoInput
     data?: MapValue[]
     object?: string
@@ -13,6 +13,7 @@
     label?: string
     format?: Intl.NumberFormatOptions
     tint?: string
+    class?: string
   } = $props()
 
   const controller = createChoroplethMap({
@@ -47,7 +48,7 @@
   })
 </script>
 
-<figure data-slot="choropleth-map" bind:this={root} data-shown={view.shown ? '' : undefined} data-zoomed={view.zoomed ? '' : undefined}>
+<figure data-slot="choropleth-map" bind:this={root} data-shown={view.shown ? '' : undefined} data-zoomed={view.zoomed ? '' : undefined} class={className}>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div data-slot="choropleth-map-plot" tabindex="0" role="application" aria-roledescription="map" aria-label={view.summary} style:--ratio={view.ratio}>
     <svg data-slot="choropleth-map-svg" aria-hidden="true" viewBox={view.box}>

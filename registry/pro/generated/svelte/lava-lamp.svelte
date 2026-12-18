@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createLavaLamp } from '@uispace/pro/lava-lamp'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createLavaLamp({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="lava-lamp" bind:this={root}>
+<div data-slot="lava-lamp" bind:this={root} class={className}>
   <canvas data-slot="lava-lamp-canvas" aria-hidden="true"></canvas>
   <div data-slot="lava-lamp-content">{@render children?.()}</div>
 </div>

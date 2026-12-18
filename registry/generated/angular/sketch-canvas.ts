@@ -11,7 +11,7 @@ import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
   imports: [Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="sketch-canvas" [attr.data-tool]="state().tool">
+    <figure data-slot="sketch-canvas" [attr.data-tool]="state().tool" [attr.class]="hostClass()">
       <div data-slot="sketch-canvas-toolbar" role="toolbar" aria-label="Drawing tools">
         <div data-slot="sketch-canvas-group" role="group" aria-label="Tool">
           <button type="button" data-slot="sketch-canvas-button" aria-label="Pen (P)" title="Pen (P)" [attr.aria-pressed]="state().tool === 'pen' ? 'true' : 'false'" (click)="controller.setTool('pen')">
@@ -98,6 +98,8 @@ export class SketchCanvas {
   readonly sizes = input<number[]>()
   readonly background = input<string>()
   readonly change = output<{ strokes: SketchStroke[] }>()
+  /** The class on <us-sketch-canvas>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSketchCanvas({
     strokes: undefined,

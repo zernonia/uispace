@@ -8,7 +8,7 @@ import { createSidebar, type SidebarGroup } from '@uispace/core/sidebar'
   selector: 'us-sidebar',
   host: { style: 'display: contents' },
   template: `
-    <aside data-slot="sidebar" [attr.data-collapsed]="state().collapsed ? '' : undefined">
+    <aside data-slot="sidebar" [attr.data-collapsed]="state().collapsed ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="sidebar-head">
         <span data-slot="sidebar-brand"><i aria-hidden="true"></i><b>Northwind</b></span>
         <button type="button" data-slot="sidebar-toggle" [attr.aria-label]="state().toggleLabel" [attr.aria-expanded]="state().collapsed ? 'false' : 'true'" (click)="controller.toggle()"></button>
@@ -57,6 +57,8 @@ export class Sidebar {
   readonly collapsed = input<boolean>()
   readonly valueChange = output<{ value: string }>()
   readonly collapsedChange = output<{ collapsed: boolean }>()
+  /** The class on <us-sidebar>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSidebar({
     groups: undefined,

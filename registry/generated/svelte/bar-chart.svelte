@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createBarChart, type ChartDatum } from '@uispace/core/bar-chart'
 
-  let { data, format }: {
+  let { data, format, class: className }: {
     data: ChartDatum[]
     format?: Intl.NumberFormatOptions
+    class?: string
   } = $props()
 
   const controller = createBarChart({
@@ -29,7 +30,7 @@
   })
 </script>
 
-<figure data-slot="bar-chart" bind:this={root}>
+<figure data-slot="bar-chart" bind:this={root} class={className}>
   <div data-slot="bar-chart-grid" aria-hidden="true">
     {#each view.ticks as tick (tick.id)}
       <span data-slot="bar-chart-tick">{tick.label}</span>

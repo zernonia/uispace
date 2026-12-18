@@ -10,6 +10,9 @@ export interface BannerAnnouncementProps {
   persistent?: boolean
   onAction?: (event: { link: string }) => void
   onDismiss?: (event: { text: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function BannerAnnouncement(props: BannerAnnouncementProps) {
@@ -39,7 +42,7 @@ export function BannerAnnouncement(props: BannerAnnouncementProps) {
   })
 
   return (
-    <section data-slot="banner-announcement" data-block="" aria-label="Announcement" ref={root} data-closing={state().closing ? '' : undefined} data-closed={state().closed ? '' : undefined}>
+    <section data-slot="banner-announcement" data-block="" aria-label="Announcement" ref={root} data-closing={state().closing ? '' : undefined} data-closed={state().closed ? '' : undefined} class={props.class}>
       <Show when={!state().closed}>
         <div data-slot="banner-announcement-fold">
           <div data-slot="banner-announcement-bar">

@@ -4,11 +4,12 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createSkeleton } from '@uispace/core/skeleton'
 
-  let { loading, lines, avatar, children }: {
+  let { loading, lines, avatar, children, class: className }: {
     loading?: boolean
     lines?: number
     avatar?: boolean
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createSkeleton({
@@ -33,7 +34,7 @@
   })
 </script>
 
-<div data-slot="skeleton-block" bind:this={root} aria-busy={view.loading ? 'true' : 'false'}>
+<div data-slot="skeleton-block" bind:this={root} aria-busy={view.loading ? 'true' : 'false'} class={className}>
   {#if view.loading}
     <div data-slot="skeleton-placeholder" aria-hidden="true">
       {#if view.avatar}

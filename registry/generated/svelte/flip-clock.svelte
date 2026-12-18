@@ -4,8 +4,9 @@
   import { onMount, untrack } from 'svelte'
   import { createFlipClock } from '@uispace/core/flip-clock'
 
-  let { to }: {
+  let { to, class: className }: {
     to?: number
+    class?: string
   } = $props()
 
   const controller = createFlipClock({
@@ -26,7 +27,7 @@
   })
 </script>
 
-<div data-slot="flip-clock" role="timer" bind:this={root} aria-label={view.label}>
+<div data-slot="flip-clock" role="timer" bind:this={root} aria-label={view.label} class={className}>
   {#each view.groups as group (group.key)}
     <span data-slot="flip-clock-group" aria-hidden="true">
       {#each group.digits as d (d.key)}

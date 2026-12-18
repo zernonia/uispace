@@ -8,7 +8,7 @@ import { createNativeSelect, type SelectOption } from '@uispace/core/native-sele
   selector: 'us-native-select',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="native-select">
+    <div data-slot="native-select" [attr.class]="hostClass()">
       <select data-slot="native-select-field" [attr.aria-label]="state().placeholder ?? 'Choose'">
         @if (state().placeholder) {
           <option value disabled>{{ state().placeholder }}</option>
@@ -25,6 +25,8 @@ export class NativeSelect {
   readonly value = input<string>()
   readonly placeholder = input<string>()
   readonly valueChange = output<{ value: string }>()
+  /** The class on <us-native-select>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createNativeSelect({
     options: [] as SelectOption[],

@@ -6,11 +6,12 @@
 
   import { Radio, RadioGroup } from '@ui-sdk/svelte/radio'
 
-  let { heading, subheading, jobs, onapply }: {
+  let { heading, subheading, jobs, onapply, class: className }: {
     heading: string
     subheading?: string
     jobs: Job[]
     onapply?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createCareersList({
@@ -36,7 +37,7 @@
   })
 </script>
 
-<section data-slot="careers-list" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="careers-list" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   <div data-slot="careers-list-tools">
     <RadioGroup data-part="careers-list-teams" data-variant="chips" aria-label="Team" value={view.teamPick} onValueChange={($value: any) => controller.team($value)}>

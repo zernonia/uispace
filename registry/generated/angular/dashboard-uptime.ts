@@ -12,7 +12,7 @@ import { LineChart } from './line-chart'
   imports: [Status, UptimeBars, LineChart],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="dashboard-uptime" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="dashboard-uptime" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -44,6 +44,9 @@ export class DashboardUptime {
   readonly latency = input.required<ChartDatum[]>()
   readonly status = input<StatusKind>()
   readonly label = input<string>()
+
+  /** The class on <us-dashboard-uptime>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createDashboardUptime({
     heading: undefined,

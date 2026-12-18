@@ -8,7 +8,7 @@ import { createEmojiPicker, type EmojiCategory } from '@uispace/core/emoji-picke
   selector: 'us-emoji-picker-root',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="emoji-picker" [attr.data-searching]="state().searching ? '' : undefined" [style.--cols]="state().columns" [style.--tab]="state().tab" [style.--tabs]="state().tabs.length">
+    <div data-slot="emoji-picker" [attr.data-searching]="state().searching ? '' : undefined" [attr.class]="hostClass()" [style.--cols]="state().columns" [style.--tab]="state().tab" [style.--tabs]="state().tabs.length">
       <ng-content>
 
       </ng-content>
@@ -21,6 +21,8 @@ export class EmojiPickerRoot {
   readonly columns = input<number>()
   readonly placeholder = input<string>()
   readonly pick = output<{ emoji: string; name: string }>()
+  /** The class on <us-emoji-picker-root>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   /** Shared with the parts inside. */
   readonly controller = createEmojiPicker({

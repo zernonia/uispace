@@ -12,6 +12,12 @@ export class TreemapChartElement extends HTMLElement {
     format: undefined,
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #data: TreemapNode[] = [] as TreemapNode[]
   get data(): TreemapNode[] { return this.#data }
@@ -38,6 +44,8 @@ export class TreemapChartElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -164,6 +172,7 @@ export class TreemapChartElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-shown', state.shown ? '' : undefined)
+      attr(n0, 'class', this.className)
       n2list(state.crumbs)
       n6.data = text(state.total)
       attr(n7, 'aria-label', state.summary)
@@ -174,6 +183,7 @@ export class TreemapChartElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'treemap-chart', controller: controller, agent: {'actions':{'open':'Open a tile that has children by its index.','up':'Go back up to a depth; 0 is the root.','highlight':'Light one tile by its index; -1 clears it.'}} })
     controller.mount(root)
   }
@@ -181,6 +191,7 @@ export class TreemapChartElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

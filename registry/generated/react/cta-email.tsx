@@ -10,6 +10,9 @@ export interface CtaEmailProps {
   placeholder?: string
   button?: string
   onSubscribe?: (event: { email: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function CtaEmail(props: CtaEmailProps) {
@@ -32,7 +35,7 @@ export function CtaEmail(props: CtaEmailProps) {
   }, [controller])
 
   return (
-    <section data-slot="cta-email" data-block="" ref={root} data-done={state.done ? '' : undefined}>
+    <section data-slot="cta-email" data-block="" ref={root} data-done={state.done ? '' : undefined} className={props.className}>
       <div data-slot="cta-email-panel">
         <h2>{state.title}</h2>
         <p>{state.subtitle}</p>

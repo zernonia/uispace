@@ -7,6 +7,9 @@ export interface ImageZoomProps {
   src: string
   alt?: string
   zoom?: number
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function ImageZoom(props: ImageZoomProps) {
@@ -32,7 +35,7 @@ export function ImageZoom(props: ImageZoomProps) {
   })
 
   return (
-    <div data-slot="image-zoom" ref={root} data-active={state().active ? '' : undefined}>
+    <div data-slot="image-zoom" ref={root} data-active={state().active ? '' : undefined} class={props.class}>
       <img data-slot="image-zoom-image" draggable="false" src={state().src} alt={state().alt} />
       <Show when={state().active}>
         <div data-slot="image-zoom-lens" aria-hidden="true"><span data-slot="image-zoom-level">{state().zoom}×</span></div>

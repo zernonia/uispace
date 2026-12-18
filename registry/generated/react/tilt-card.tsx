@@ -8,6 +8,8 @@ export interface TiltCardProps {
   max?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function TiltCard(props: TiltCardProps) {
@@ -22,7 +24,7 @@ export function TiltCard(props: TiltCardProps) {
   }, [controller])
 
   return (
-    <div data-slot="tilt-card" ref={root}>
+    <div data-slot="tilt-card" ref={root} className={props.className}>
       <div data-slot="tilt-card-inner">
         {props.children}
         <span data-slot="tilt-card-glare" aria-hidden="true"></span>

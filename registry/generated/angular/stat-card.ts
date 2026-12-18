@@ -8,7 +8,7 @@ import { createStatCard } from '@uispace/core/stat-card'
   selector: 'us-stat-card',
   host: { style: 'display: contents' },
   template: `
-    <article data-slot="stat-card" [attr.data-visible]="state().visible ? '' : undefined" [attr.data-tone]="state().tone">
+    <article data-slot="stat-card" [attr.data-visible]="state().visible ? '' : undefined" [attr.data-tone]="state().tone" [attr.class]="hostClass()">
       <p data-slot="stat-card-label">{{ state().label }}</p>
       <p data-slot="stat-card-value">{{ state().display }}</p>
       <p data-slot="stat-card-delta" [attr.data-dir]="state().dir">
@@ -32,6 +32,9 @@ export class StatCard {
   readonly points = input<number[]>()
   readonly better = input<'up' | 'down'>()
   readonly period = input<string>()
+
+  /** The class on <us-stat-card>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createStatCard({
     label: undefined as unknown as string,

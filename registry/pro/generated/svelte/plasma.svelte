@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createPlasma } from '@uispace/pro/plasma'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createPlasma({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="plasma" bind:this={root}>
+<div data-slot="plasma" bind:this={root} class={className}>
   <canvas data-slot="plasma-canvas" aria-hidden="true"></canvas>
   <div data-slot="plasma-content">{@render children?.()}</div>
 </div>

@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createChat, type ChatMessage } from '@uispace/core/chat'
 
-  let { messages, typing, onsend }: {
+  let { messages, typing, onsend, class: className }: {
     messages: ChatMessage[]
     typing?: boolean
     onsend?: (event: { text: string }) => void
+    class?: string
   } = $props()
 
   const controller = createChat({
@@ -31,7 +32,7 @@
   })
 </script>
 
-<div data-slot="chat" bind:this={root}>
+<div data-slot="chat" bind:this={root} class={className}>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div data-slot="chat-list" role="log" aria-live="polite" aria-label="Messages" tabindex="0">
     {#each view.rows as row (row.id)}

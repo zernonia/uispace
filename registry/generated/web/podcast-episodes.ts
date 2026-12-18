@@ -13,6 +13,12 @@ export class PodcastEpisodesElement extends HTMLElement {
     onPlay: (detail) => this.dispatchEvent(new CustomEvent('play', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #show: string = undefined as unknown as string
   get show(): string { return this.#show }
@@ -39,6 +45,8 @@ export class PodcastEpisodesElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -233,6 +241,7 @@ export class PodcastEpisodesElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
+      attr(n0, 'class', this.className)
       n3.data = text(state.show)
       n5.data = text(state.heading)
       n6list(state.lead)
@@ -241,6 +250,7 @@ export class PodcastEpisodesElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'podcast-episodes', controller: controller, agent: {'actions':{'toggle':'Play or pause an episode: pass its id.'}} })
     controller.mount(root)
   }
@@ -248,6 +258,7 @@ export class PodcastEpisodesElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

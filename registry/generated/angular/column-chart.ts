@@ -8,7 +8,7 @@ import { createColumnChart, type ChartSeries, type ChartRow } from '@uispace/cor
   selector: 'us-column-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="column-chart" [attr.data-stacked]="state().stacked ? '' : undefined">
+    <figure data-slot="column-chart" [attr.data-stacked]="state().stacked ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="column-chart-legend" role="group" aria-label="Series">
         @for (l of state().legend; track l.id) {
           <button type="button" data-slot="column-chart-legend-item" [attr.aria-pressed]="l.on ? 'true' : 'false'" (click)="controller.toggle(l.id)" [style.--c]="l.color">
@@ -54,6 +54,9 @@ export class ColumnChart {
   readonly data = input.required<ChartRow[]>()
   readonly stacked = input<boolean>()
   readonly format = input<Intl.NumberFormatOptions>()
+
+  /** The class on <us-column-chart>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createColumnChart({
     series: [] as ChartSeries[],

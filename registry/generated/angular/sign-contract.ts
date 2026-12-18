@@ -12,7 +12,7 @@ import { SignaturePad } from './signature-pad'
   imports: [Status, Steps, SignaturePad],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="sign-contract" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="sign-contract" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -48,6 +48,8 @@ export class SignContract {
   readonly terms = input<string[]>()
   readonly signer = input<string>()
   readonly sign = output<{ name: string }>()
+  /** The class on <us-sign-contract>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSignContract({
     heading: undefined,

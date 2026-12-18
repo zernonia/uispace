@@ -6,12 +6,13 @@
   import ProgressRing from './progress-ring.svelte'
   import Sparkline from './sparkline.svelte'
 
-  let { heading, subheading, habits, days, ontoggle }: {
+  let { heading, subheading, habits, days, ontoggle, class: className }: {
     heading?: string
     subheading?: string
     habits: Habit[]
     days?: string[]
     ontoggle?: (event: { id: string; day: number; done: boolean }) => void
+    class?: string
   } = $props()
 
   const controller = createHabitTracker({
@@ -39,7 +40,7 @@
   })
 </script>
 
-<section data-slot="habit-tracker" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="habit-tracker" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

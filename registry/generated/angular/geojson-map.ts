@@ -8,7 +8,7 @@ import { createGeojsonMap, type MapFeatureCollection, type MapKind, type LngLat,
   selector: 'us-geojson-map',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="geojson-map" role="group" [attr.aria-label]="state().summary" [attr.data-ready]="state().ready ? '' : undefined">
+    <div data-slot="geojson-map" role="group" [attr.aria-label]="state().summary" [attr.data-ready]="state().ready ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="geojson-map-canvas"></div>
       <div data-slot="geojson-map-legend" role="group" aria-label="Show or hide">
         @for (k of state().legend; track k.id) {
@@ -70,6 +70,8 @@ export class GeojsonMap {
   readonly select = output<{ id: string }>()
   readonly viewportChange = output<{ center: LngLat; zoom: number; bearing: number }>()
   readonly mapLoad = output<{ map: MapInstance }>()
+  /** The class on <us-geojson-map>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createGeojsonMap({
     data: undefined as unknown as MapFeatureCollection,

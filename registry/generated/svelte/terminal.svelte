@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createTerminal, type TerminalLine } from '@uispace/core/terminal'
 
-  let { lines, heading }: {
+  let { lines, heading, class: className }: {
     lines: TerminalLine[]
     heading?: string
+    class?: string
   } = $props()
 
   const controller = createTerminal({
@@ -29,7 +30,7 @@
   })
 </script>
 
-<div data-slot="terminal" bind:this={root} data-done={view.done ? '' : undefined}>
+<div data-slot="terminal" bind:this={root} data-done={view.done ? '' : undefined} class={className}>
   <div data-slot="terminal-bar">
     <span data-slot="terminal-dots" aria-hidden="true"></span>
     <span data-slot="terminal-title">{view.title}</span>

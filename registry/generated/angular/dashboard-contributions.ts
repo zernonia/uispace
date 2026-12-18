@@ -12,7 +12,7 @@ import { BarList } from './bar-list'
   imports: [NumberTicker, HeatmapChart, BarList],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="dashboard-contributions" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="dashboard-contributions" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -49,6 +49,9 @@ export class DashboardContributions {
   readonly days = input.required<HeatDatum[]>()
   readonly languages = input.required<BarListItem[]>()
   readonly unit = input<string>()
+
+  /** The class on <us-dashboard-contributions>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createDashboardContributions({
     heading: undefined,

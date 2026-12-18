@@ -15,6 +15,12 @@ export class HeroCenteredElement extends HTMLElement {
     onAction: (detail) => this.dispatchEvent(new CustomEvent('action', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #badge?: string
   get badge(): string | undefined { return this.#badge }
@@ -55,6 +61,8 @@ export class HeroCenteredElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -139,6 +147,7 @@ export class HeroCenteredElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
+      attr(n0, 'class', this.className)
       n2show(Boolean(state.badge))
       attr(n7, 'aria-label', state.title)
       n8list(state.words)
@@ -149,6 +158,7 @@ export class HeroCenteredElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'hero-centered', controller: controller, agent: {'actions':{'act':'Follow a button: pass \'primary\' or \'secondary\'.'}} })
     controller.mount(root)
   }
@@ -156,6 +166,7 @@ export class HeroCenteredElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

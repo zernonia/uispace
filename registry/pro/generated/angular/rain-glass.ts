@@ -8,7 +8,7 @@ import { createRainGlass } from '@uispace/pro/rain-glass'
   selector: 'us-rain-glass',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="rain-glass">
+    <div data-slot="rain-glass" [attr.class]="hostClass()">
       <canvas data-slot="rain-glass-canvas" aria-hidden="true"></canvas>
       <div data-slot="rain-glass-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createRainGlass } from '@uispace/pro/rain-glass'
 export class RainGlass {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-rain-glass>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createRainGlass({
     colors: undefined,

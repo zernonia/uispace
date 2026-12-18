@@ -11,6 +11,8 @@ export interface ItemProps {
   title?: JSX.Element
   children?: JSX.Element
   actions?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Item(props: ItemProps) {
@@ -32,7 +34,7 @@ export function Item(props: ItemProps) {
   })
 
   return (
-    <div data-slot="item" ref={root} data-variant={state().variant ?? 'outline'}>
+    <div data-slot="item" ref={root} data-variant={state().variant ?? 'outline'} class={props.class}>
       <div data-slot="item-media">{props.media}</div>
       <div data-slot="item-content">
         <div data-slot="item-title">{props.title}</div>

@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createDnaHelix } from '@uispace/pro/dna-helix'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createDnaHelix({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="dna-helix" bind:this={root}>
+<div data-slot="dna-helix" bind:this={root} class={className}>
   <canvas data-slot="dna-helix-canvas" aria-hidden="true"></canvas>
   <div data-slot="dna-helix-content">{@render children?.()}</div>
 </div>

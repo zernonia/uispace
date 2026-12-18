@@ -7,12 +7,13 @@
   import ToggleGroup from './toggle-group.svelte'
   import ShortcutList from './shortcut-list.svelte'
 
-  let { heading, subheading, groups, platform, onplatformchange }: {
+  let { heading, subheading, groups, platform, onplatformchange, class: className }: {
     heading?: string
     subheading?: string
     groups: ShortcutGroup[]
     platform?: 'mac' | 'windows'
     onplatformchange?: (event: { platform: string }) => void
+    class?: string
   } = $props()
 
   const controller = createShortcutsPanel({
@@ -40,7 +41,7 @@
   })
 </script>
 
-<section data-slot="shortcuts-panel" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="shortcuts-panel" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

@@ -6,12 +6,13 @@
   import RadialMenu from './radial-menu.svelte'
   import Dock from './dock.svelte'
 
-  let { heading, subheading, apps, actions, onopen }: {
+  let { heading, subheading, apps, actions, onopen, class: className }: {
     heading?: string
     subheading?: string
     apps: DockItem[]
     actions: RadialItem[]
     onopen?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createAppLauncher({
@@ -39,7 +40,7 @@
   })
 </script>
 
-<section data-slot="app-launcher" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="app-launcher" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

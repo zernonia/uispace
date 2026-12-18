@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createAurora } from '@uispace/scenes/aurora'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createAurora({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="aurora" bind:this={root}>
+<div data-slot="aurora" bind:this={root} class={className}>
   <canvas data-slot="aurora-canvas" aria-hidden="true"></canvas>
   <div data-slot="aurora-content">{@render children?.()}</div>
 </div>

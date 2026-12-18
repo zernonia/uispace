@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createBlackHole } from '@uispace/pro/black-hole'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createBlackHole({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="black-hole" bind:this={root}>
+<div data-slot="black-hole" bind:this={root} class={className}>
   <canvas data-slot="black-hole-canvas" aria-hidden="true"></canvas>
   <div data-slot="black-hole-content">{@render children?.()}</div>
 </div>

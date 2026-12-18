@@ -6,12 +6,13 @@
   import HoverPreview from './hover-preview.svelte'
   import AnimatedTooltip from './animated-tooltip.svelte'
 
-  let { heading, subheading, projects, people, note }: {
+  let { heading, subheading, projects, people, note, class: className }: {
     heading?: string
     subheading?: string
     projects: PreviewItem[]
     people: TooltipPerson[]
     note?: string
+    class?: string
   } = $props()
 
   const controller = createProjectTeam({
@@ -40,7 +41,7 @@
   })
 </script>
 
-<section data-slot="project-team" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="project-team" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

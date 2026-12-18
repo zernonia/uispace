@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createGlassCubes } from '@uispace/pro/glass-cubes'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createGlassCubes({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="glass-cubes" bind:this={root}>
+<div data-slot="glass-cubes" bind:this={root} class={className}>
   <canvas data-slot="glass-cubes-canvas" aria-hidden="true"></canvas>
   <div data-slot="glass-cubes-content">{@render children?.()}</div>
 </div>

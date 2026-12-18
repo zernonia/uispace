@@ -10,6 +10,9 @@ export interface AreaChartProps {
   stacked?: boolean
   curve?: 'smooth' | 'linear'
   format?: Intl.NumberFormatOptions
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function AreaChart(props: AreaChartProps) {
@@ -29,7 +32,7 @@ export function AreaChart(props: AreaChartProps) {
   }, [controller])
 
   return (
-    <figure data-slot="area-chart" ref={root}>
+    <figure data-slot="area-chart" ref={root} className={props.className}>
       <div data-slot="area-chart-legend" role="group" aria-label="Series">
         {state.legend.map((l) => (
           <button key={l.id} type="button" data-slot="area-chart-legend-item" aria-pressed={l.on ? 'true' : 'false'} onClick={() => controller.toggle(l.id)} style={{ '--c': l.color } as CSSProperties}>

@@ -8,7 +8,7 @@ import { createHoverPreview, type PreviewItem } from '@uispace/core/hover-previe
   selector: 'us-hover-preview',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="hover-preview">
+    <div data-slot="hover-preview" [attr.class]="hostClass()">
       <ul data-slot="hover-preview-list">
         @for (item of state().items; track item.id) {
           <li data-slot="hover-preview-item" [attr.data-id]="item.id" [attr.data-active]="state().active?.id === item.id ? '' : undefined">
@@ -30,6 +30,9 @@ import { createHoverPreview, type PreviewItem } from '@uispace/core/hover-previe
 })
 export class HoverPreview {
   readonly items = input.required<PreviewItem[]>()
+
+  /** The class on <us-hover-preview>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createHoverPreview({
     items: [] as PreviewItem[],

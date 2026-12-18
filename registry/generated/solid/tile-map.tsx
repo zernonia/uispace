@@ -12,6 +12,9 @@ export interface TileMapProps {
   onSelect?: (event: { id: string }) => void
   onViewportChange?: (event: { center: LngLat; zoom: number; bearing: number }) => void
   onMapLoad?: (event: { map: MapInstance }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function TileMap(props: TileMapProps) {
@@ -44,7 +47,7 @@ export function TileMap(props: TileMapProps) {
   })
 
   return (
-    <div data-slot="tile-map" role="group" ref={root} aria-label={state().summary} data-ready={state().ready ? '' : undefined}>
+    <div data-slot="tile-map" role="group" ref={root} aria-label={state().summary} data-ready={state().ready ? '' : undefined} class={props.class}>
       <div data-slot="tile-map-canvas"></div>
       <div data-slot="tile-map-controls">
         <button type="button" aria-label="Zoom in" disabled={state().zoomedIn} onClick={() => controller.zoomIn()}>

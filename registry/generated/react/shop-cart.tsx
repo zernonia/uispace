@@ -21,6 +21,9 @@ export interface ShopCartProps {
   freeOver?: number
   onAdd?: (event: { color: string; size: string }) => void
   onCheckout?: (event: { total: number }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function ShopCart(props: ShopCartProps) {
@@ -51,7 +54,7 @@ export function ShopCart(props: ShopCartProps) {
   }, [controller])
 
   return (
-    <section data-slot="shop-cart" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="shop-cart" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

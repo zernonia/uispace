@@ -4,7 +4,7 @@
   import { onMount, untrack } from 'svelte'
   import { createHeroProduct, type HeroAction, type AppScreen } from '@uispace/core/blocks/hero-product'
 
-  let { badge, title, highlight, subtitle, primary, secondary, note, app, onaction }: {
+  let { badge, title, highlight, subtitle, primary, secondary, note, app, onaction, class: className }: {
     badge?: string
     title: string
     highlight?: string
@@ -14,6 +14,7 @@
     note?: string
     app: AppScreen
     onaction?: (event: HeroAction) => void
+    class?: string
   } = $props()
 
   const controller = createHeroProduct({
@@ -49,7 +50,7 @@
   })
 </script>
 
-<section data-slot="hero-product" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="hero-product" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="hero-product-copy">
     {#if view.badge}
       <span data-slot="hero-product-badge">{view.badge}</span>

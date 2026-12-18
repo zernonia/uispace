@@ -8,7 +8,7 @@ import { createFlowMap, type MapPoint, type MapFlow, type GeoInput, type MapProj
   selector: 'us-flow-map',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="flow-map" [attr.data-shown]="state().shown ? '' : undefined">
+    <figure data-slot="flow-map" [attr.data-shown]="state().shown ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="flow-map-plot" tabindex="0" role="application" aria-roledescription="map" [attr.aria-label]="state().summary" [style.--ratio]="state().ratio">
         <svg data-slot="flow-map-svg" aria-hidden="true" [attr.viewBox]="state().box">
           <g data-slot="flow-map-land">
@@ -50,6 +50,9 @@ export class FlowMap {
   readonly projection = input<MapProjection>()
   readonly label = input<string>()
   readonly format = input<Intl.NumberFormatOptions>()
+
+  /** The class on <us-flow-map>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createFlowMap({
     geo: undefined as unknown as GeoInput,

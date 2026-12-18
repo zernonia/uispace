@@ -8,7 +8,7 @@ import { createSteps, type Step } from '@uispace/core/steps'
   selector: 'us-steps',
   host: { style: 'display: contents' },
   template: `
-    <ol data-slot="steps">
+    <ol data-slot="steps" [attr.class]="hostClass()">
       <span data-slot="steps-line" aria-hidden="true"></span>
       @for (step of state().steps; track step.id) {
         <li data-slot="steps-item" [attr.data-status]="step.status" [attr.aria-current]="step.status === 'current' ? 'step' : undefined">
@@ -22,6 +22,9 @@ import { createSteps, type Step } from '@uispace/core/steps'
 export class Steps {
   readonly items = input.required<Step[]>()
   readonly current = input<number>()
+
+  /** The class on <us-steps>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSteps({
     items: [] as Step[],

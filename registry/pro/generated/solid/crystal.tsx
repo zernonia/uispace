@@ -9,6 +9,8 @@ export interface CrystalProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Crystal(props: CrystalProps) {
@@ -32,7 +34,7 @@ export function Crystal(props: CrystalProps) {
   })
 
   return (
-    <div data-slot="crystal" ref={root}>
+    <div data-slot="crystal" ref={root} class={props.class}>
       <canvas data-slot="crystal-canvas" aria-hidden="true"></canvas>
       <div data-slot="crystal-content">{props.children}</div>
     </div>

@@ -8,7 +8,7 @@ import { createAgenda, type AgendaEvent } from '@uispace/core/agenda'
   selector: 'us-agenda',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="agenda">
+    <section data-slot="agenda" [attr.class]="hostClass()">
       <header data-slot="agenda-head">
         <h3>{{ state().day }}</h3>
         <small>{{ state().count }}</small>
@@ -43,6 +43,8 @@ export class Agenda {
   readonly to = input<number>()
   readonly now = input<string>()
   readonly select = output<{ id: string }>()
+  /** The class on <us-agenda>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createAgenda({
     events: [] as AgendaEvent[],

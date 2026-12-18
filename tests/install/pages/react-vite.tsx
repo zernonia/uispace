@@ -18,7 +18,7 @@ export default function App() {
     <main style={{ display: 'grid', gap: 24, padding: 24, maxWidth: 900 }}>
       <Card><CardHeader><CardTitle>shadcn card</CardTitle></CardHeader><CardContent><ShadcnButton>shadcn button</ShadcnButton></CardContent></Card>
       <Button data-testid="sdk-button">UI SDK button</Button>
-      <StatCard label="Revenue" value={48210} previous={42000} format="currency" points={[1, 3, 2, 5, 4, 6]} />
+      <StatCard className="install-class" label="Revenue" value={48210} previous={42000} format="currency" points={[1, 3, 2, 5, 4, 6]} />
       <ThemeToggle onChange={(e) => console.log('toggle', e)} />
       <AreaChart series={series} data={data} />
       <PricingSlider title="Pricing" unit="events" stops={stops} />

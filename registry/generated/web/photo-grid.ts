@@ -18,6 +18,12 @@ export class PhotoGridElement extends HTMLElement {
     onOpen: (detail) => this.dispatchEvent(new CustomEvent('open', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #heading?: string
   get heading(): string | undefined { return this.#heading }
@@ -66,6 +72,8 @@ export class PhotoGridElement extends HTMLElement {
     defineImageZoom()
     defineLightbox()
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -118,6 +126,7 @@ export class PhotoGridElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
+      attr(n0, 'class', this.className)
       n1show(Boolean(state.heading))
       if (n9.src !== (state.cover)) n9.src = state.cover
       if (n9.alt !== (state.coverAlt)) n9.alt = state.coverAlt
@@ -128,6 +137,7 @@ export class PhotoGridElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'photo-grid', controller: controller, agent: {'actions':[]} })
     controller.mount(root)
   }
@@ -135,6 +145,7 @@ export class PhotoGridElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

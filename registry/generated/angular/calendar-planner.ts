@@ -11,7 +11,7 @@ import { Agenda } from './agenda'
   imports: [MiniCalendar, Agenda],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="calendar-planner" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="calendar-planner" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -43,6 +43,8 @@ export class CalendarPlanner {
   readonly from = input<number>()
   readonly to = input<number>()
   readonly select = output<{ date: string }>()
+  /** The class on <us-calendar-planner>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createCalendarPlanner({
     heading: undefined,

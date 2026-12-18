@@ -4,12 +4,13 @@
   import { onMount, untrack } from 'svelte'
   import { createCtaBanner } from '@uispace/core/blocks/cta-banner'
 
-  let { title, subtitle, primary, secondary, onaction }: {
+  let { title, subtitle, primary, secondary, onaction, class: className }: {
     title: string
     subtitle?: string
     primary?: string
     secondary?: string
     onaction?: (event: { action: 'primary' | 'secondary' }) => void
+    class?: string
   } = $props()
 
   const controller = createCtaBanner({
@@ -37,7 +38,7 @@
   })
 </script>
 
-<section data-slot="cta-banner" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="cta-banner" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="cta-banner-panel">
     <h2>{view.title}</h2>
     <p>{view.subtitle}</p>

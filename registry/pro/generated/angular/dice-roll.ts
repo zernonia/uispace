@@ -8,7 +8,7 @@ import { createDiceRoll } from '@uispace/pro/dice-roll'
   selector: 'us-dice-roll',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="dice-roll">
+    <div data-slot="dice-roll" [attr.class]="hostClass()">
       <canvas data-slot="dice-roll-canvas" aria-hidden="true"></canvas>
       <div data-slot="dice-roll-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createDiceRoll } from '@uispace/pro/dice-roll'
 export class DiceRoll {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-dice-roll>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createDiceRoll({
     colors: undefined,

@@ -9,6 +9,8 @@ export interface PlasmaBallProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function PlasmaBall(props: PlasmaBallProps) {
@@ -32,7 +34,7 @@ export function PlasmaBall(props: PlasmaBallProps) {
   })
 
   return (
-    <div data-slot="plasma-ball" ref={root}>
+    <div data-slot="plasma-ball" ref={root} class={props.class}>
       <canvas data-slot="plasma-ball-canvas" aria-hidden="true"></canvas>
       <div data-slot="plasma-ball-content">{props.children}</div>
     </div>

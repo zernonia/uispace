@@ -18,6 +18,9 @@ export interface DevIncidentProps {
   responders: Avatar[]
   updates?: string[]
   onResolve?: (event: { title: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function DevIncident(props: DevIncidentProps) {
@@ -44,7 +47,7 @@ export function DevIncident(props: DevIncidentProps) {
   }, [controller])
 
   return (
-    <section data-slot="dev-incident" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="dev-incident" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

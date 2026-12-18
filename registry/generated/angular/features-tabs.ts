@@ -8,7 +8,7 @@ import { createFeaturesTabs, type FeatureTab } from '@uispace/core/blocks/featur
   selector: 'us-features-tabs',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="features-tabs" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.data-paused]="state().paused ? '' : undefined" [attr.data-auto]="state().auto ? '' : undefined" [style.--duration]="state().duration">
+    <section data-slot="features-tabs" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.data-paused]="state().paused ? '' : undefined" [attr.data-auto]="state().auto ? '' : undefined" [attr.class]="hostClass()" [style.--duration]="state().duration">
       <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
       <div data-slot="features-tabs-layout">
         <div data-slot="features-tabs-list" role="tablist" aria-label="Features" aria-orientation="vertical">
@@ -42,6 +42,9 @@ export class FeaturesTabs {
   readonly subtitle = input<string>()
   readonly items = input.required<FeatureTab[]>()
   readonly interval = input<number>()
+
+  /** The class on <us-features-tabs>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createFeaturesTabs({
     title: undefined as unknown as string,

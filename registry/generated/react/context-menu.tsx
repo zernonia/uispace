@@ -8,6 +8,8 @@ export interface ContextMenuProps {
   items?: MenuEntry[]
   onSelect?: (event: { item: MenuEntry }) => void
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function ContextMenu(props: ContextMenuProps) {
@@ -27,7 +29,7 @@ export function ContextMenu(props: ContextMenuProps) {
   }, [controller])
 
   return (
-    <div data-slot="context-menu" ref={root}>
+    <div data-slot="context-menu" ref={root} className={props.className}>
       <div data-slot="context-menu-target" tabIndex={0} aria-haspopup="menu">{props.children}</div>
       {state.open ? (
         <div role="menu" tabIndex={-1} data-slot="context-menu-content" style={{ '--menu-x': state.x + 'px', '--menu-y': state.y + 'px' } as CSSProperties}>

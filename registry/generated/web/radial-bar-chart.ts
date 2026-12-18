@@ -13,6 +13,12 @@ export class RadialBarChartElement extends HTMLElement {
     format: undefined,
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #data: RadialDatum[] = [] as RadialDatum[]
   get data(): RadialDatum[] { return this.#data }
@@ -46,6 +52,8 @@ export class RadialBarChartElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -146,6 +154,7 @@ export class RadialBarChartElement extends HTMLElement {
     n0.append(n12)
     const update = () => {
       state = controller.getState()
+      attr(n0, 'class', this.className)
       attr(n1, 'aria-label', state.summary)
       n3list(state.rings)
       n9.data = text(state.center)
@@ -155,6 +164,7 @@ export class RadialBarChartElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'radial-bar-chart', controller: controller, agent: {'actions':{'highlight':'Lift one ring and show its value: pass its label, or null to clear.'}} })
     controller.mount(root)
   }
@@ -162,6 +172,7 @@ export class RadialBarChartElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

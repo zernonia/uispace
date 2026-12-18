@@ -8,7 +8,7 @@ import { createDiffViewer } from '@uispace/core/diff-viewer'
   selector: 'us-diff-viewer',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="diff-viewer" [attr.data-mode]="state().split ? 'split' : 'unified'">
+    <section data-slot="diff-viewer" [attr.data-mode]="state().split ? 'split' : 'unified'" [attr.class]="hostClass()">
       <header data-slot="diff-viewer-head">
         <b>{{ state().file }}</b>
         <span data-slot="diff-viewer-stats">
@@ -54,6 +54,9 @@ export class DiffViewer {
   readonly file = input<string>()
   readonly mode = input<'unified' | 'split'>()
   readonly context = input<number>()
+
+  /** The class on <us-diff-viewer>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createDiffViewer({
     original: undefined as unknown as string,

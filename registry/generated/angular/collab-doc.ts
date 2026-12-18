@@ -14,7 +14,7 @@ import { CommentThread } from './comment-thread'
   imports: [Editable, Status, AvatarStack, ReactionBar, CommentThread],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="collab-doc" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="collab-doc" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -51,6 +51,8 @@ export class CollabDoc {
   readonly comments = input.required<ThreadComment[]>()
   readonly body = input<string[]>()
   readonly rename = output<{ title: string }>()
+  /** The class on <us-collab-doc>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createCollabDoc({
     heading: undefined,

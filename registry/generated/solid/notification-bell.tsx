@@ -8,6 +8,9 @@ import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/solid/popover'
 export interface NotificationBellProps {
   items: Notice[]
   onOpen?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function NotificationBell(props: NotificationBellProps) {
@@ -30,7 +33,7 @@ export function NotificationBell(props: NotificationBellProps) {
   })
 
   return (
-    <div data-slot="notification-bell" ref={root} data-open={state().open ? '' : undefined}>
+    <div data-slot="notification-bell" ref={root} data-open={state().open ? '' : undefined} class={props.class}>
       <Popover open={state().open} onOpenChange={($value: any) => controller.setOpen($value)}>
         <PopoverTrigger data-part="notification-bell-button" aria-label={state().label} data-ringing={state().ringing ? '' : undefined}>
           <span data-slot="notification-bell-icon" aria-hidden="true"></span>

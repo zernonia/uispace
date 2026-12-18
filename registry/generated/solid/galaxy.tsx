@@ -9,6 +9,8 @@ export interface GalaxyProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Galaxy(props: GalaxyProps) {
@@ -32,7 +34,7 @@ export function Galaxy(props: GalaxyProps) {
   })
 
   return (
-    <div data-slot="galaxy" ref={root}>
+    <div data-slot="galaxy" ref={root} class={props.class}>
       <canvas data-slot="galaxy-canvas" aria-hidden="true"></canvas>
       <div data-slot="galaxy-content">{props.children}</div>
     </div>

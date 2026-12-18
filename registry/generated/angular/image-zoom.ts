@@ -8,7 +8,7 @@ import { createImageZoom } from '@uispace/core/image-zoom'
   selector: 'us-image-zoom',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="image-zoom" [attr.data-active]="state().active ? '' : undefined">
+    <div data-slot="image-zoom" [attr.data-active]="state().active ? '' : undefined" [attr.class]="hostClass()">
       <img data-slot="image-zoom-image" draggable="false" [attr.src]="state().src" [attr.alt]="state().alt" />
       @if (state().active) {
         <div data-slot="image-zoom-lens" aria-hidden="true">
@@ -22,6 +22,9 @@ export class ImageZoom {
   readonly src = input.required<string>()
   readonly alt = input<string>()
   readonly zoom = input<number>()
+
+  /** The class on <us-image-zoom>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createImageZoom({
     src: undefined as unknown as string,

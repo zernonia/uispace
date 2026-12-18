@@ -8,7 +8,7 @@ import { createSunburstChart, type SunburstNode } from '@uispace/core/sunburst-c
   selector: 'us-sunburst-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="sunburst-chart" [attr.data-focused]="state().focused ? '' : undefined">
+    <figure data-slot="sunburst-chart" [attr.data-focused]="state().focused ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="sunburst-chart-plot" role="group" [attr.aria-label]="state().summary">
         <svg data-slot="sunburst-chart-svg" viewBox="0 0 200 200" aria-hidden="true" (pointerleave)="controller.highlight('')">
           @for (g of state().segments; track g.id) {
@@ -47,6 +47,9 @@ export class SunburstChart {
   readonly data = input.required<SunburstNode[]>()
   readonly label = input<string>()
   readonly format = input<Intl.NumberFormatOptions>()
+
+  /** The class on <us-sunburst-chart>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSunburstChart({
     data: [] as SunburstNode[],

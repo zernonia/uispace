@@ -9,6 +9,8 @@ export interface ContextMenuRootProps {
   items?: MenuEntry[]
   onSelect?: (event: { item: MenuEntry }) => void
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function ContextMenuRoot(props: ContextMenuRootProps) {
@@ -32,7 +34,7 @@ export function ContextMenuRoot(props: ContextMenuRootProps) {
 
   return (
     <ContextMenuContext value={{ controller, state }}>
-      <div data-slot="context-menu" ref={root}>{props.children}</div>
+      <div data-slot="context-menu" ref={root} class={props.class}>{props.children}</div>
     </ContextMenuContext>
   )
 }

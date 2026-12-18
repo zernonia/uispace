@@ -8,7 +8,7 @@ import { createDonutChart, type DonutDatum } from '@uispace/core/donut-chart'
   selector: 'us-donut-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="donut-chart">
+    <figure data-slot="donut-chart" [attr.class]="hostClass()">
       <div data-slot="donut-chart-ring">
         <svg viewBox="0 0 100 100" role="img" [attr.aria-label]="state().summary">
           <circle data-slot="donut-chart-track" cx="50" cy="50" r="40"></circle>
@@ -39,6 +39,9 @@ export class DonutChart {
   readonly data = input.required<DonutDatum[]>()
   readonly label = input<string>()
   readonly format = input<Intl.NumberFormatOptions>()
+
+  /** The class on <us-donut-chart>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createDonutChart({
     data: [] as DonutDatum[],

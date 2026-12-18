@@ -9,6 +9,8 @@ export interface DeviceFrameProps {
   url?: string
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function DeviceFrame(props: DeviceFrameProps) {
@@ -32,7 +34,7 @@ export function DeviceFrame(props: DeviceFrameProps) {
   })
 
   return (
-    <div data-slot="device-frame" ref={root} data-device={state().device}>
+    <div data-slot="device-frame" ref={root} data-device={state().device} class={props.class}>
       <Show when={state().device === 'browser'} fallback={<span data-slot="device-frame-notch" aria-hidden="true"></span>}>
         <div data-slot="device-frame-bar">
           <span data-slot="device-frame-dots" aria-hidden="true"></span>

@@ -11,6 +11,12 @@ export class CommentThreadElement extends HTMLElement {
     onLike: (detail) => this.dispatchEvent(new CustomEvent('like', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #comments: ThreadComment[] = [] as ThreadComment[]
   get comments(): ThreadComment[] { return this.#comments }
@@ -23,6 +29,8 @@ export class CommentThreadElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -206,11 +214,13 @@ export class CommentThreadElement extends HTMLElement {
     n0.append(n1)
     const update = () => {
       state = controller.getState()
+      attr(n0, 'class', this.className)
       n1list(state.comments)
     }
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'comment-thread', controller: controller, agent: {'actions':{'toggle':'Unfold or fold the replies under a comment: pass its id.','like':'Like or unlike a comment: pass its id.'}} })
     controller.mount(root)
   }
@@ -218,6 +228,7 @@ export class CommentThreadElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

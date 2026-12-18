@@ -8,7 +8,7 @@ import { createRadialBarChart, type RadialDatum } from '@uispace/core/radial-bar
   selector: 'us-radial-bar-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="radial-bar-chart">
+    <figure data-slot="radial-bar-chart" [attr.class]="hostClass()">
       <div data-slot="radial-bar-chart-plot" role="img" [attr.aria-label]="state().summary">
         <svg data-slot="radial-bar-chart-svg" viewBox="0 0 200 200" aria-hidden="true">
           @for (r of state().rings; track r.id) {
@@ -43,6 +43,9 @@ export class RadialBarChart {
   readonly max = input<number>()
   readonly label = input<string>()
   readonly format = input<Intl.NumberFormatOptions>()
+
+  /** The class on <us-radial-bar-chart>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createRadialBarChart({
     data: [] as RadialDatum[],

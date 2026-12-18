@@ -15,6 +15,9 @@ export interface ChoroplethReportProps {
   metric?: string
   top?: number
   onMetricChange?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function ChoroplethReport(props: ChoroplethReportProps) {
@@ -39,7 +42,7 @@ export function ChoroplethReport(props: ChoroplethReportProps) {
   }, [controller])
 
   return (
-    <section data-slot="choropleth-report" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="choropleth-report" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

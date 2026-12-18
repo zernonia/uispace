@@ -12,6 +12,12 @@ export class MemberListElement extends HTMLElement {
     onRemove: (detail) => this.dispatchEvent(new CustomEvent('remove', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #members: Member[] = [] as Member[]
   get members(): Member[] { return this.#members }
@@ -24,6 +30,8 @@ export class MemberListElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -169,6 +177,7 @@ export class MemberListElement extends HTMLElement {
     n0.append(n31)
     const update = () => {
       state = controller.getState()
+      attr(n0, 'class', this.className)
       n5.data = text(state.count)
       n7list(state.members)
       n31show(Boolean(state.undo))
@@ -176,6 +185,7 @@ export class MemberListElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'member-list', controller: controller, agent: {'actions':{'setRole':'Give a member (by id) a role, by its name.','remove':'Remove a member by id. It can be undone for a few seconds.','undo':'Bring back the member just removed.'}} })
     controller.mount(root)
   }
@@ -183,6 +193,7 @@ export class MemberListElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

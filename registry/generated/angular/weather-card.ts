@@ -8,7 +8,7 @@ import { createWeatherCard, type Sky, type WeatherHour } from '@uispace/core/wea
   selector: 'us-weather-card',
   host: { style: 'display: contents' },
   template: `
-    <article data-slot="weather-card" [attr.data-sky]="state().sky">
+    <article data-slot="weather-card" [attr.data-sky]="state().sky" [attr.class]="hostClass()">
       <div data-slot="weather-card-sky" aria-hidden="true">
         <span data-slot="weather-card-sun"></span>
         <span data-slot="weather-card-cloud"></span>
@@ -46,6 +46,9 @@ export class WeatherCard {
   readonly low = input.required<number>()
   readonly hours = input<WeatherHour[]>()
   readonly unit = input<'c' | 'f'>()
+
+  /** The class on <us-weather-card>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createWeatherCard({
     city: undefined as unknown as string,

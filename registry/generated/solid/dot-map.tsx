@@ -12,6 +12,9 @@ export interface DotMapProps {
   top?: number
   label?: string
   format?: Intl.NumberFormatOptions
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function DotMap(props: DotMapProps) {
@@ -47,7 +50,7 @@ export function DotMap(props: DotMapProps) {
   })
 
   return (
-    <figure data-slot="dot-map" ref={root} data-shown={state().shown ? '' : undefined}>
+    <figure data-slot="dot-map" ref={root} data-shown={state().shown ? '' : undefined} class={props.class}>
       <div data-slot="dot-map-plot" tabindex="0" role="application" aria-roledescription="map" aria-label={state().summary} style={{ '--ratio': state().ratio }}>
         <svg data-slot="dot-map-svg" aria-hidden="true" viewBox={state().box}>
           <path data-slot="dot-map-dots" d={state().dots}></path>

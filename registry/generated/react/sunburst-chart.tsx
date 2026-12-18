@@ -8,6 +8,9 @@ export interface SunburstChartProps {
   data: SunburstNode[]
   label?: string
   format?: Intl.NumberFormatOptions
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function SunburstChart(props: SunburstChartProps) {
@@ -25,7 +28,7 @@ export function SunburstChart(props: SunburstChartProps) {
   }, [controller])
 
   return (
-    <figure data-slot="sunburst-chart" ref={root} data-focused={state.focused ? '' : undefined}>
+    <figure data-slot="sunburst-chart" ref={root} data-focused={state.focused ? '' : undefined} className={props.className}>
       <div data-slot="sunburst-chart-plot" role="group" aria-label={state.summary}>
         <svg data-slot="sunburst-chart-svg" viewBox="0 0 200 200" aria-hidden="true" onPointerLeave={() => controller.highlight('')}>
           {state.segments.map((g) => (

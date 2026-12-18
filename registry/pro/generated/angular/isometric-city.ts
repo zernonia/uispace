@@ -8,7 +8,7 @@ import { createIsometricCity } from '@uispace/pro/isometric-city'
   selector: 'us-isometric-city',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="isometric-city">
+    <div data-slot="isometric-city" [attr.class]="hostClass()">
       <canvas data-slot="isometric-city-canvas" aria-hidden="true"></canvas>
       <div data-slot="isometric-city-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createIsometricCity } from '@uispace/pro/isometric-city'
 export class IsometricCity {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-isometric-city>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createIsometricCity({
     colors: undefined,

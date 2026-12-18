@@ -8,7 +8,7 @@ import { createTodoCheck, type Todo } from '@uispace/core/todo-check'
   selector: 'us-todo-check',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="todo-check">
+    <div data-slot="todo-check" [attr.class]="hostClass()">
       <ul data-slot="todo-check-list">
         @for (item of state().items; track item.id) {
           <li data-slot="todo-check-item" [attr.data-done]="item.done ? '' : undefined">
@@ -24,6 +24,8 @@ import { createTodoCheck, type Todo } from '@uispace/core/todo-check'
 export class TodoCheck {
   readonly items = input.required<Todo[]>()
   readonly toggle = output<{ item: Todo; done: boolean }>()
+  /** The class on <us-todo-check>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createTodoCheck({
     items: [] as Todo[],

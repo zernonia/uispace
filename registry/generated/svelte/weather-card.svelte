@@ -4,7 +4,7 @@
   import { onMount, untrack } from 'svelte'
   import { createWeatherCard, type Sky, type WeatherHour } from '@uispace/core/weather-card'
 
-  let { city, temp, sky, high, low, hours, unit }: {
+  let { city, temp, sky, high, low, hours, unit, class: className }: {
     city: string
     temp: number
     sky: Sky
@@ -12,6 +12,7 @@
     low: number
     hours?: WeatherHour[]
     unit?: 'c' | 'f'
+    class?: string
   } = $props()
 
   const controller = createWeatherCard({
@@ -44,7 +45,7 @@
   })
 </script>
 
-<article data-slot="weather-card" bind:this={root} data-sky={view.sky}>
+<article data-slot="weather-card" bind:this={root} data-sky={view.sky} class={className}>
   <div data-slot="weather-card-sky" aria-hidden="true">
     <span data-slot="weather-card-sun"></span>
     <span data-slot="weather-card-cloud"></span>

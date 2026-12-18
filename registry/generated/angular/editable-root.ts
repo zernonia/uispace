@@ -8,7 +8,7 @@ import { createEditable } from '@uispace/core/editable'
   selector: 'us-editable-root',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="editable" [attr.data-editing]="state().editing ? '' : undefined">
+    <div data-slot="editable" [attr.data-editing]="state().editing ? '' : undefined" [attr.class]="hostClass()">
       <ng-content>
 
       </ng-content>
@@ -19,6 +19,8 @@ export class EditableRoot {
   readonly value = input.required<string>()
   readonly placeholder = input<string>()
   readonly valueChange = output<{ value: string }>()
+  /** The class on <us-editable-root>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   /** Shared with the parts inside. */
   readonly controller = createEditable({

@@ -9,6 +9,8 @@ export interface RainGlassProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function RainGlass(props: RainGlassProps) {
@@ -24,7 +26,7 @@ export function RainGlass(props: RainGlassProps) {
   }, [controller])
 
   return (
-    <div data-slot="rain-glass" ref={root}>
+    <div data-slot="rain-glass" ref={root} className={props.className}>
       <canvas data-slot="rain-glass-canvas" aria-hidden="true"></canvas>
       <div data-slot="rain-glass-content">{props.children}</div>
     </div>

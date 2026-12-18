@@ -10,7 +10,7 @@ import { Sparkline } from './sparkline'
   imports: [Sparkline],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="dashboard-kpis" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="dashboard-kpis" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <h2 data-slot="dashboard-heading">{{ state().heading }}</h2>
       }
@@ -41,6 +41,9 @@ import { Sparkline } from './sparkline'
 export class DashboardKpis {
   readonly heading = input<string>()
   readonly items = input.required<Kpi[]>()
+
+  /** The class on <us-dashboard-kpis>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createDashboardKpis({
     heading: undefined,

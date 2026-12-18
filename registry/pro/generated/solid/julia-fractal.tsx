@@ -9,6 +9,8 @@ export interface JuliaFractalProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function JuliaFractal(props: JuliaFractalProps) {
@@ -32,7 +34,7 @@ export function JuliaFractal(props: JuliaFractalProps) {
   })
 
   return (
-    <div data-slot="julia-fractal" ref={root}>
+    <div data-slot="julia-fractal" ref={root} class={props.class}>
       <canvas data-slot="julia-fractal-canvas" aria-hidden="true"></canvas>
       <div data-slot="julia-fractal-content">{props.children}</div>
     </div>

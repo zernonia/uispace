@@ -8,7 +8,7 @@ import { createStarfield } from '@uispace/scenes/starfield'
   selector: 'us-starfield',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="starfield">
+    <div data-slot="starfield" [attr.class]="hostClass()">
       <canvas data-slot="starfield-canvas" aria-hidden="true"></canvas>
       <div data-slot="starfield-content">
         <ng-content>
@@ -20,6 +20,9 @@ import { createStarfield } from '@uispace/scenes/starfield'
 })
 export class Starfield {
   readonly color = input<string>()
+
+  /** The class on <us-starfield>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createStarfield({
     color: undefined,

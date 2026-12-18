@@ -8,7 +8,7 @@ import { createSkeleton } from '@uispace/core/skeleton'
   selector: 'us-skeleton',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="skeleton-block" [attr.aria-busy]="state().loading ? 'true' : 'false'">
+    <div data-slot="skeleton-block" [attr.aria-busy]="state().loading ? 'true' : 'false'" [attr.class]="hostClass()">
       @if (state().loading) {
         <div data-slot="skeleton-placeholder" aria-hidden="true">
           @if (state().avatar) {
@@ -34,6 +34,9 @@ export class Skeleton {
   readonly loading = input<boolean>()
   readonly lines = input<number>()
   readonly avatar = input<boolean>()
+
+  /** The class on <us-skeleton>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSkeleton({
     loading: undefined,

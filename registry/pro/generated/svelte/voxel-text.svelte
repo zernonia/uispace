@@ -4,11 +4,12 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createVoxelText } from '@uispace/pro/voxel-text'
 
-  let { colors, speed, text, children }: {
+  let { colors, speed, text, children, class: className }: {
     colors?: string[]
     speed?: number
     text?: string
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createVoxelText({
@@ -33,7 +34,7 @@
   })
 </script>
 
-<div data-slot="voxel-text" bind:this={root}>
+<div data-slot="voxel-text" bind:this={root} class={className}>
   <canvas data-slot="voxel-text-canvas" aria-hidden="true"></canvas>
   <div data-slot="voxel-text-content">{@render children?.()}</div>
 </div>

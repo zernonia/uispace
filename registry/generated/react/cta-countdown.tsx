@@ -11,6 +11,9 @@ export interface CtaCountdownProps {
   button?: string
   live?: string
   onAction?: (event: { live: boolean }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function CtaCountdown(props: CtaCountdownProps) {
@@ -34,7 +37,7 @@ export function CtaCountdown(props: CtaCountdownProps) {
   }, [controller])
 
   return (
-    <section data-slot="cta-countdown" data-block="" ref={root} data-done={state.done ? '' : undefined}>
+    <section data-slot="cta-countdown" data-block="" ref={root} data-done={state.done ? '' : undefined} className={props.className}>
       <div data-slot="cta-countdown-panel">
         <h2>{state.title}</h2>
         <p>{state.subtitle}</p>

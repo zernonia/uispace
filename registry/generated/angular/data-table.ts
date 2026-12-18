@@ -8,7 +8,7 @@ import { createDataTable, type TableColumn, type TableRow } from '@uispace/core/
   selector: 'us-data-table',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="data-table">
+    <div data-slot="data-table" [attr.class]="hostClass()">
       <table data-slot="table">
         <thead>
           <tr>
@@ -43,6 +43,8 @@ export class DataTable {
   readonly columns = input.required<TableColumn[]>()
   readonly rows = input.required<TableRow[]>()
   readonly sort = output<{ key: string | null; direction: 'ascending' | 'descending' | null }>()
+  /** The class on <us-data-table>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createDataTable({
     columns: [] as TableColumn[],

@@ -9,6 +9,8 @@ export interface KaleidoscopeProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Kaleidoscope(props: KaleidoscopeProps) {
@@ -24,7 +26,7 @@ export function Kaleidoscope(props: KaleidoscopeProps) {
   }, [controller])
 
   return (
-    <div data-slot="kaleidoscope" ref={root}>
+    <div data-slot="kaleidoscope" ref={root} className={props.className}>
       <canvas data-slot="kaleidoscope-canvas" aria-hidden="true"></canvas>
       <div data-slot="kaleidoscope-content">{props.children}</div>
     </div>

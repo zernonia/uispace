@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createContextMenu, type MenuEntry } from '@uispace/core/context-menu'
 
-  let { items, onselect, children }: {
+  let { items, onselect, children, class: className }: {
     items?: MenuEntry[]
     onselect?: (event: { item: MenuEntry }) => void
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createContextMenu({
@@ -29,7 +30,7 @@
   })
 </script>
 
-<div data-slot="context-menu" bind:this={root}>
+<div data-slot="context-menu" bind:this={root} class={className}>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div data-slot="context-menu-target" tabindex="0" aria-haspopup="menu">{@render children?.()}</div>
   {#if view.open}

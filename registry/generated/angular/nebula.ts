@@ -8,7 +8,7 @@ import { createNebula } from '@uispace/scenes/nebula'
   selector: 'us-nebula',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="nebula">
+    <div data-slot="nebula" [attr.class]="hostClass()">
       <canvas data-slot="nebula-canvas" aria-hidden="true"></canvas>
       <div data-slot="nebula-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createNebula } from '@uispace/scenes/nebula'
 export class Nebula {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-nebula>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createNebula({
     colors: undefined,

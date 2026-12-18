@@ -8,7 +8,7 @@ import { createUptimeBars, type Service } from '@uispace/core/uptime-bars'
   selector: 'us-uptime-bars',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="uptime-bars" [attr.data-visible]="state().visible ? '' : undefined" [attr.data-warm]="state().warm ? '' : undefined">
+    <section data-slot="uptime-bars" [attr.data-visible]="state().visible ? '' : undefined" [attr.data-warm]="state().warm ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="uptime-bars-head" [attr.data-ok]="state().ok ? '' : undefined"><span aria-hidden="true"></span><b>{{ state().all }}</b></header>
       @for (s of state().services; track s.id) {
         <div data-slot="uptime-bars-service">
@@ -38,6 +38,9 @@ import { createUptimeBars, type Service } from '@uispace/core/uptime-bars'
 export class UptimeBars {
   readonly services = input.required<Service[]>()
   readonly label = input<string>()
+
+  /** The class on <us-uptime-bars>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createUptimeBars({
     services: [] as Service[],

@@ -8,6 +8,9 @@ export interface FeaturesScrollProps {
   heading: string
   subheading?: string
   items: ScrollFeature[]
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function FeaturesScroll(props: FeaturesScrollProps) {
@@ -25,7 +28,7 @@ export function FeaturesScroll(props: FeaturesScrollProps) {
   }, [controller])
 
   return (
-    <section data-slot="features-scroll" data-block="" ref={root}>
+    <section data-slot="features-scroll" data-block="" ref={root} className={props.className}>
       <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       <div data-slot="features-scroll-body">
         <ol data-slot="features-scroll-steps">

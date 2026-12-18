@@ -7,6 +7,9 @@ export interface MiniCalendarProps {
   value?: string
   locale?: string
   onValueChange?: (event: { value: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function MiniCalendar(props: MiniCalendarProps) {
@@ -31,7 +34,7 @@ export function MiniCalendar(props: MiniCalendarProps) {
   })
 
   return (
-    <div data-slot="mini-calendar" ref={root}>
+    <div data-slot="mini-calendar" ref={root} class={props.class}>
       <div data-slot="mini-calendar-head">
         <span data-slot="mini-calendar-month" aria-live="polite">{state().month}</span>
         <div data-slot="mini-calendar-nav">

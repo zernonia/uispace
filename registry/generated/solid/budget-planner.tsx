@@ -13,6 +13,9 @@ export interface BudgetPlannerProps {
   needs?: number
   currency?: string
   onChange?: (event: { needs: number; wants: number; savings: number }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function BudgetPlanner(props: BudgetPlannerProps) {
@@ -45,7 +48,7 @@ export function BudgetPlanner(props: BudgetPlannerProps) {
   })
 
   return (
-    <section data-slot="budget-planner" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="budget-planner" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       </Show>

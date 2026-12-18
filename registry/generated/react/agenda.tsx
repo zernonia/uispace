@@ -11,6 +11,9 @@ export interface AgendaProps {
   to?: number
   now?: string
   onSelect?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Agenda(props: AgendaProps) {
@@ -34,7 +37,7 @@ export function Agenda(props: AgendaProps) {
   }, [controller])
 
   return (
-    <section data-slot="agenda" ref={root}>
+    <section data-slot="agenda" ref={root} className={props.className}>
       <header data-slot="agenda-head"><h3>{state.day}</h3><small>{state.count}</small></header>
       <div data-slot="agenda-grid">
         {state.hours.map((h) => (

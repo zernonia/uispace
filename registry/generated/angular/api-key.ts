@@ -8,7 +8,7 @@ import { createApiKey } from '@uispace/core/api-key'
   selector: 'us-api-key',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="api-key" [attr.data-rolling]="state().rolling ? '' : undefined">
+    <div data-slot="api-key" [attr.data-rolling]="state().rolling ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="api-key-head">
         <b>{{ state().name }}</b>
         @if (state().created) {
@@ -31,6 +31,8 @@ export class ApiKey {
   readonly keyPrefix = input<string>()
   readonly rotate = output<{ value: string }>()
   readonly copy = output<{ value: string }>()
+  /** The class on <us-api-key>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createApiKey({
     value: undefined as unknown as string,

@@ -7,6 +7,9 @@ import { createTextReveal } from '@uispace/core/text-reveal'
 export interface TextRevealProps {
   text: string
   by?: 'word' | 'letter'
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function TextReveal(props: TextRevealProps) {
@@ -23,7 +26,7 @@ export function TextReveal(props: TextRevealProps) {
   }, [controller])
 
   return (
-    <span data-slot="text-reveal" ref={root}>
+    <span data-slot="text-reveal" ref={root} className={props.className}>
       <span data-slot="sr-only">{state.text}</span>
       {state.parts.map((part) => (
         <span key={part.key} data-slot="text-reveal-part" aria-hidden="true" style={{ '--i': part.index } as CSSProperties}>{part.text}</span>

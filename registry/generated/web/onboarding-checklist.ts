@@ -12,6 +12,12 @@ export class OnboardingChecklistElement extends HTMLElement {
     onComplete: (detail) => this.dispatchEvent(new CustomEvent('complete', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #tasks: OnboardingTask[] = [] as OnboardingTask[]
   get tasks(): OnboardingTask[] { return this.#tasks }
@@ -31,6 +37,8 @@ export class OnboardingChecklistElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -141,6 +149,7 @@ export class OnboardingChecklistElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-finished', state.finished ? '' : undefined)
+      attr(n0, 'class', this.className)
       n2.style.setProperty('--pct', text(state.pct))
       n5.data = text(state.heading)
       n7.data = text(state.count)
@@ -149,6 +158,7 @@ export class OnboardingChecklistElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'onboarding-checklist', controller: controller, agent: {'actions':{'choose':'Open a step by its id, to show its detail.','complete':'Mark a step done by its id.','reset':'Mark every step not done.'}} })
     controller.mount(root)
   }
@@ -156,6 +166,7 @@ export class OnboardingChecklistElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

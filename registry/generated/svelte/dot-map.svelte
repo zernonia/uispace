@@ -4,7 +4,7 @@
   import { onMount, untrack } from 'svelte'
   import { createDotMap, type MapPoint, type GeoInput, type MapProjection } from '@uispace/maps/dot-map'
 
-  let { geo, points, object, projection, spacing, top, label, format }: {
+  let { geo, points, object, projection, spacing, top, label, format, class: className }: {
     geo: GeoInput
     points?: MapPoint[]
     object?: string
@@ -13,6 +13,7 @@
     top?: number
     label?: string
     format?: Intl.NumberFormatOptions
+    class?: string
   } = $props()
 
   const controller = createDotMap({
@@ -47,7 +48,7 @@
   })
 </script>
 
-<figure data-slot="dot-map" bind:this={root} data-shown={view.shown ? '' : undefined}>
+<figure data-slot="dot-map" bind:this={root} data-shown={view.shown ? '' : undefined} class={className}>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div data-slot="dot-map-plot" tabindex="0" role="application" aria-roledescription="map" aria-label={view.summary} style:--ratio={view.ratio}>
     <svg data-slot="dot-map-svg" aria-hidden="true" viewBox={view.box}>

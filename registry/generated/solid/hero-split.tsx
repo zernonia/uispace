@@ -9,6 +9,9 @@ export interface HeroSplitProps {
   points?: string[]
   cta?: string
   onAction?: (event: { action: 'primary' }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function HeroSplit(props: HeroSplitProps) {
@@ -37,7 +40,7 @@ export function HeroSplit(props: HeroSplitProps) {
   })
 
   return (
-    <section data-slot="hero-split" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="hero-split" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <div data-slot="hero-split-layout">
         <div data-slot="hero-split-copy">
           <h1 data-slot="hero-split-title">{state().title}</h1>

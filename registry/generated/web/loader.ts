@@ -13,6 +13,12 @@ export class LoaderElement extends HTMLElement {
     size: undefined,
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #variant?: LoaderVariant
   get variant(): LoaderVariant | undefined { return this.#variant }
@@ -46,6 +52,8 @@ export class LoaderElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -79,6 +87,7 @@ export class LoaderElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-size', state.size)
+      attr(n0, 'class', this.className)
       attr(n1, 'data-loader', state.variant)
       n1.style.setProperty('--n', text(state.count))
       n2list(state.parts)
@@ -87,6 +96,7 @@ export class LoaderElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'loader', controller: controller })
     controller.mount(root)
   }
@@ -94,6 +104,7 @@ export class LoaderElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

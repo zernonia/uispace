@@ -13,6 +13,9 @@ export interface DevExplorerProps {
   contents: Record<string, string>
   open?: string
   onSelect?: (event: { id: string; path: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function DevExplorer(props: DevExplorerProps) {
@@ -43,7 +46,7 @@ export function DevExplorer(props: DevExplorerProps) {
   })
 
   return (
-    <section data-slot="dev-explorer" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="dev-explorer" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       </Show>

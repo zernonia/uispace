@@ -9,6 +9,8 @@ export interface GearTrainProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function GearTrain(props: GearTrainProps) {
@@ -32,7 +34,7 @@ export function GearTrain(props: GearTrainProps) {
   })
 
   return (
-    <div data-slot="gear-train" ref={root}>
+    <div data-slot="gear-train" ref={root} class={props.class}>
       <canvas data-slot="gear-train-canvas" aria-hidden="true"></canvas>
       <div data-slot="gear-train-content">{props.children}</div>
     </div>

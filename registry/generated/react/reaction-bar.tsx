@@ -10,6 +10,9 @@ export interface ReactionBarProps {
   reactions: Reaction[]
   palette?: { emoji: string; label: string }[]
   onReact?: (event: { emoji: string; on: boolean }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function ReactionBar(props: ReactionBarProps) {
@@ -30,7 +33,7 @@ export function ReactionBar(props: ReactionBarProps) {
   }, [controller])
 
   return (
-    <div data-slot="reaction-bar" role="group" aria-label="Reactions" ref={root}>
+    <div data-slot="reaction-bar" role="group" aria-label="Reactions" ref={root} className={props.className}>
       {state.pills.map((r) => (
         <button key={r.emoji} type="button" data-slot="reaction-bar-pill" aria-pressed={r.on ? 'true' : 'false'} aria-label={r.aria} data-bump={r.bump ? '' : undefined} onClick={() => controller.toggle(r.emoji)}>
           <span aria-hidden="true">{r.emoji}</span>

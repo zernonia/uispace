@@ -14,6 +14,9 @@ export interface SalesLeaderboardProps {
   period?: string
   currency?: string
   onPeriodChange?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function SalesLeaderboard(props: SalesLeaderboardProps) {
@@ -46,7 +49,7 @@ export function SalesLeaderboard(props: SalesLeaderboardProps) {
   })
 
   return (
-    <section data-slot="sales-leaderboard" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="sales-leaderboard" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       </Show>

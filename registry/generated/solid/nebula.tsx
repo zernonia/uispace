@@ -9,6 +9,8 @@ export interface NebulaProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Nebula(props: NebulaProps) {
@@ -32,7 +34,7 @@ export function Nebula(props: NebulaProps) {
   })
 
   return (
-    <div data-slot="nebula" ref={root}>
+    <div data-slot="nebula" ref={root} class={props.class}>
       <canvas data-slot="nebula-canvas" aria-hidden="true"></canvas>
       <div data-slot="nebula-content">{props.children}</div>
     </div>

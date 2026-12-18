@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createLoader, type LoaderVariant } from '@uispace/core/loader'
 
-  let { variant, label, text, size }: {
+  let { variant, label, text, size, class: className }: {
     variant?: LoaderVariant
     label?: string
     text?: string
     size?: 'sm' | 'md' | 'lg'
+    class?: string
   } = $props()
 
   const controller = createLoader({
@@ -35,7 +36,7 @@
   })
 </script>
 
-<span role="status" data-slot="loader" bind:this={root} data-size={view.size}>
+<span role="status" data-slot="loader" bind:this={root} data-size={view.size} class={className}>
   <span data-slot="loader-art" aria-hidden="true" data-loader={view.variant} style:--n={view.count}>
     {#each view.parts as p (p.i)}
       <i style:--i={p.i}>{p.t}</i>

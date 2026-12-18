@@ -8,6 +8,9 @@ export interface LoaderProps {
   label?: string
   text?: string
   size?: 'sm' | 'md' | 'lg'
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Loader(props: LoaderProps) {
@@ -35,7 +38,7 @@ export function Loader(props: LoaderProps) {
   })
 
   return (
-    <span role="status" data-slot="loader" ref={root} data-size={state().size}>
+    <span role="status" data-slot="loader" ref={root} data-size={state().size} class={props.class}>
       <span data-slot="loader-art" aria-hidden="true" data-loader={state().variant} style={{ '--n': state().count }}>
         <For each={state().parts} keyed={(p: any) => p.i}>
           {(p$: () => any) => (

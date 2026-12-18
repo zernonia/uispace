@@ -8,7 +8,7 @@ import { createParticleText } from '@uispace/pro/particle-text'
   selector: 'us-particle-text',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="particle-text" role="img" [attr.aria-label]="state().text">
+    <div data-slot="particle-text" role="img" [attr.aria-label]="state().text" [attr.class]="hostClass()">
       <canvas data-slot="particle-text-canvas" aria-hidden="true"></canvas>
     </div>
   `,
@@ -16,6 +16,9 @@ import { createParticleText } from '@uispace/pro/particle-text'
 export class ParticleText {
   readonly text = input.required<string>()
   readonly color = input<string>()
+
+  /** The class on <us-particle-text>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createParticleText({
     text: undefined as unknown as string,

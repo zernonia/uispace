@@ -4,13 +4,14 @@
   import { onMount, untrack } from 'svelte'
   import { createGaugeChart, type GaugeZone } from '@uispace/core/gauge-chart'
 
-  let { value, min, max, label, zones, format }: {
+  let { value, min, max, label, zones, format, class: className }: {
     value: number
     min?: number
     max?: number
     label?: string
     zones?: GaugeZone[]
     format?: Intl.NumberFormatOptions
+    class?: string
   } = $props()
 
   const controller = createGaugeChart({
@@ -41,7 +42,7 @@
   })
 </script>
 
-<figure data-slot="gauge-chart" role="meter" bind:this={root} aria-label={view.label || 'Gauge'} aria-valuenow={view.valueNow} aria-valuemin={view.valueMin} aria-valuemax={view.valueMax} aria-valuetext={view.valueText} data-tone={view.tone}>
+<figure data-slot="gauge-chart" role="meter" bind:this={root} aria-label={view.label || 'Gauge'} aria-valuenow={view.valueNow} aria-valuemin={view.valueMin} aria-valuemax={view.valueMax} aria-valuetext={view.valueText} data-tone={view.tone} class={className}>
   <svg data-slot="gauge-chart-svg" viewBox="0 0 200 112" aria-hidden="true">
     <path data-slot="gauge-chart-track" d="M20,100 A80,80 0 0 1 180,100"></path>
     {#each view.arcs as z (z.id)}

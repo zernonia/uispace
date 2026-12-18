@@ -8,7 +8,7 @@ import { createTransformBox, type BoardItem } from '@uispace/core/transform-box'
   selector: 'us-transform-box',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="transform-box" [attr.data-mode]="state().mode || undefined">
+    <div data-slot="transform-box" [attr.data-mode]="state().mode || undefined" [attr.class]="hostClass()">
       <div data-slot="transform-box-board" tabindex="-1" role="group" aria-roledescription="design board" [attr.aria-label]="state().summary">
         @for (i of state().items; track i.id) {
           <div data-slot="transform-box-item" tabindex="0" role="button" [attr.data-id]="i.id" [attr.data-kind]="i.kind" [attr.aria-pressed]="i.selected ? 'true' : 'false'" [attr.aria-label]="i.aria" [style.--x]="i.x" [style.--y]="i.y" [style.--w]="i.w" [style.--h]="i.h" [style.--rotate]="i.rotate" [style.--c]="i.color" [style.--z]="i.z">
@@ -66,6 +66,8 @@ export class TransformBox {
   readonly disableSnap = input<boolean>()
   readonly change = output<{ items: BoardItem[] }>()
   readonly select = output<{ id: string | null }>()
+  /** The class on <us-transform-box>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createTransformBox({
     items: [] as BoardItem[],

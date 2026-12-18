@@ -6,6 +6,9 @@ import { createLineChart, type ChartDatum } from '@uispace/core/line-chart'
 export interface LineChartProps {
   data: ChartDatum[]
   format?: Intl.NumberFormatOptions
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function LineChart(props: LineChartProps) {
@@ -29,7 +32,7 @@ export function LineChart(props: LineChartProps) {
   })
 
   return (
-    <figure data-slot="line-chart" ref={root}>
+    <figure data-slot="line-chart" ref={root} class={props.class}>
       <div data-slot="line-chart-plot" tabindex="0" role="application" aria-roledescription="chart" aria-label={state().summary}>
         <For each={state().ticks} keyed={(tick: any) => tick.id}>
           {(tick$: () => any) => (

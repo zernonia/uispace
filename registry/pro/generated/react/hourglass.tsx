@@ -9,6 +9,8 @@ export interface HourglassProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Hourglass(props: HourglassProps) {
@@ -24,7 +26,7 @@ export function Hourglass(props: HourglassProps) {
   }, [controller])
 
   return (
-    <div data-slot="hourglass" ref={root}>
+    <div data-slot="hourglass" ref={root} className={props.className}>
       <canvas data-slot="hourglass-canvas" aria-hidden="true"></canvas>
       <div data-slot="hourglass-content">{props.children}</div>
     </div>

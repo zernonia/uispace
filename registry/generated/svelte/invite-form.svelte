@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createInviteForm } from '@uispace/core/invite-form'
 
-  let { roles, domain, oninvite }: {
+  let { roles, domain, oninvite, class: className }: {
     roles?: ('admin' | 'member' | 'viewer')[]
     domain?: string
     oninvite?: (event: { emails: string[]; role: 'admin' | 'member' | 'viewer' }) => void
+    class?: string
   } = $props()
 
   const controller = createInviteForm({
@@ -31,7 +32,7 @@
   })
 </script>
 
-<section data-slot="invite-form" bind:this={root}>
+<section data-slot="invite-form" bind:this={root} class={className}>
   <h3>Invite your team</h3>
   <div data-slot="invite-form-box" data-bad={view.bad ? '' : undefined}>
     {#each view.chips as c (c.id)}

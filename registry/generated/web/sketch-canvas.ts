@@ -15,6 +15,12 @@ export class SketchCanvasElement extends HTMLElement {
     onChange: (detail) => this.dispatchEvent(new CustomEvent('change', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #strokes?: SketchStroke[]
   get strokes(): SketchStroke[] | undefined { return this.#strokes }
@@ -48,6 +54,8 @@ export class SketchCanvasElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -308,6 +316,7 @@ export class SketchCanvasElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-tool', state.tool)
+      attr(n0, 'class', this.className)
       attr(n3, 'aria-pressed', state.tool === 'pen' ? 'true' : 'false')
       attr(n7, 'aria-pressed', state.tool === 'highlighter' ? 'true' : 'false')
       attr(n11, 'aria-pressed', state.tool === 'eraser' ? 'true' : 'false')
@@ -328,6 +337,7 @@ export class SketchCanvasElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'sketch-canvas', controller: controller, agent: {'actions':{'undo':'Take back the last stroke.','redo':'Put back a stroke that was taken back.','clear':'Clear the sketch.','toPng':'Read the sketch as a PNG data URL.','download':'Download the sketch as a PNG.'}} })
     controller.mount(root)
   }
@@ -335,6 +345,7 @@ export class SketchCanvasElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

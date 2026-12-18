@@ -8,7 +8,7 @@ import { createSpotlight, type SpotlightItem } from '@uispace/core/spotlight'
   selector: 'us-spotlight',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="spotlight">
+    <div data-slot="spotlight" [attr.class]="hostClass()">
       @for (item of state().items; track item.id) {
         <article data-slot="spotlight-card">
           <h3 data-slot="spotlight-title">{{ item.title }}</h3>
@@ -22,6 +22,9 @@ import { createSpotlight, type SpotlightItem } from '@uispace/core/spotlight'
 })
 export class Spotlight {
   readonly items = input.required<SpotlightItem[]>()
+
+  /** The class on <us-spotlight>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSpotlight({
     items: [] as SpotlightItem[],

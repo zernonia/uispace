@@ -11,7 +11,7 @@ import { PinList } from './pin-list'
   imports: [SwipeDeck, PinList],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="music-discover" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="music-discover" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -40,6 +40,8 @@ export class MusicDiscover {
   readonly subheading = input<string>()
   readonly albums = input.required<SwipeDeckItem[]>()
   readonly keep = output<{ id: string }>()
+  /** The class on <us-music-discover>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createMusicDiscover({
     heading: undefined,

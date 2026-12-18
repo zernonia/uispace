@@ -22,6 +22,12 @@ export class CollabDocElement extends HTMLElement {
     onRename: (detail) => this.dispatchEvent(new CustomEvent('rename', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #heading?: string
   get heading(): string | undefined { return this.#heading }
@@ -80,6 +86,8 @@ export class CollabDocElement extends HTMLElement {
     defineReactionBar()
     defineCommentThread()
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -144,6 +152,7 @@ export class CollabDocElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
+      attr(n0, 'class', this.className)
       n1show(Boolean(state.heading))
       if (n10.value !== (state.title)) n10.value = state.title
       if (n12.status !== (state.status)) n12.status = state.status
@@ -157,6 +166,7 @@ export class CollabDocElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'collab-doc', controller: controller, agent: {'actions':{'rename':'Rename the document: pass the new title.'}} })
     controller.mount(root)
   }
@@ -164,6 +174,7 @@ export class CollabDocElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

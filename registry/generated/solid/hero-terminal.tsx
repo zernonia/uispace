@@ -11,6 +11,9 @@ export interface HeroTerminalProps {
   primary?: string
   onCopy?: (event: { command: string }) => void
   onStart?: (event: { command: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function HeroTerminal(props: HeroTerminalProps) {
@@ -42,7 +45,7 @@ export function HeroTerminal(props: HeroTerminalProps) {
   })
 
   return (
-    <section data-slot="hero-terminal" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="hero-terminal" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <div data-slot="hero-terminal-layout">
         <div data-slot="hero-terminal-copy">
           <Show when={state().badge}>

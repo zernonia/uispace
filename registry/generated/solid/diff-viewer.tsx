@@ -9,6 +9,9 @@ export interface DiffViewerProps {
   file?: string
   mode?: 'unified' | 'split'
   context?: number
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function DiffViewer(props: DiffViewerProps) {
@@ -38,7 +41,7 @@ export function DiffViewer(props: DiffViewerProps) {
   })
 
   return (
-    <section data-slot="diff-viewer" ref={root} data-mode={state().split ? 'split' : 'unified'}>
+    <section data-slot="diff-viewer" ref={root} data-mode={state().split ? 'split' : 'unified'} class={props.class}>
       <header data-slot="diff-viewer-head">
         <b>{state().file}</b>
         <span data-slot="diff-viewer-stats"><ins>{state().added}</ins><del>{state().removed}</del></span>

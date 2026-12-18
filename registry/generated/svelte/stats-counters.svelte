@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createStatsCounters, type Stat } from '@uispace/core/blocks/stats-counters'
 
-  let { heading, subtitle, items }: {
+  let { heading, subtitle, items, class: className }: {
     heading?: string
     subtitle?: string
     items: Stat[]
+    class?: string
   } = $props()
 
   const controller = createStatsCounters({
@@ -32,7 +33,7 @@
   })
 </script>
 
-<section data-slot="stats-counters" data-block="" bind:this={root}>
+<section data-slot="stats-counters" data-block="" bind:this={root} class={className}>
   <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subtitle}</p></header>
   <dl data-slot="stats-counters-list">
     {#each view.items as s (s.id)}

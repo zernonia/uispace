@@ -9,6 +9,8 @@ export interface PointWaveProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function PointWave(props: PointWaveProps) {
@@ -32,7 +34,7 @@ export function PointWave(props: PointWaveProps) {
   })
 
   return (
-    <div data-slot="point-wave" ref={root}>
+    <div data-slot="point-wave" ref={root} class={props.class}>
       <canvas data-slot="point-wave-canvas" aria-hidden="true"></canvas>
       <div data-slot="point-wave-content">{props.children}</div>
     </div>

@@ -8,6 +8,8 @@ export interface OrbProps {
   color?: string
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Orb(props: OrbProps) {
@@ -22,7 +24,7 @@ export function Orb(props: OrbProps) {
   }, [controller])
 
   return (
-    <div data-slot="orb" ref={root}>
+    <div data-slot="orb" ref={root} className={props.className}>
       <canvas data-slot="orb-canvas" aria-hidden="true"></canvas>
       <div data-slot="orb-content">{props.children}</div>
     </div>

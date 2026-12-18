@@ -7,6 +7,9 @@ import { createParticleText } from '@uispace/pro/particle-text'
 export interface ParticleTextProps {
   text: string
   color?: string
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function ParticleText(props: ParticleTextProps) {
@@ -23,7 +26,7 @@ export function ParticleText(props: ParticleTextProps) {
   }, [controller])
 
   return (
-    <div data-slot="particle-text" role="img" ref={root} aria-label={state.text}>
+    <div data-slot="particle-text" role="img" ref={root} aria-label={state.text} className={props.className}>
       <canvas data-slot="particle-text-canvas" aria-hidden="true"></canvas>
     </div>
   )

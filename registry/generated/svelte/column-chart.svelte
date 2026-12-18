@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createColumnChart, type ChartSeries, type ChartRow } from '@uispace/core/column-chart'
 
-  let { series, data, stacked, format }: {
+  let { series, data, stacked, format, class: className }: {
     series: ChartSeries[]
     data: ChartRow[]
     stacked?: boolean
     format?: Intl.NumberFormatOptions
+    class?: string
   } = $props()
 
   const controller = createColumnChart({
@@ -35,7 +36,7 @@
   })
 </script>
 
-<figure data-slot="column-chart" bind:this={root} data-stacked={view.stacked ? '' : undefined}>
+<figure data-slot="column-chart" bind:this={root} data-stacked={view.stacked ? '' : undefined} class={className}>
   <div data-slot="column-chart-legend" role="group" aria-label="Series">
     {#each view.legend as l (l.id)}
       <button type="button" data-slot="column-chart-legend-item" aria-pressed={l.on ? 'true' : 'false'} onclick={() => controller.toggle(l.id)} style:--c={l.color}>

@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createFlames } from '@uispace/pro/flames'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createFlames({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="flames" bind:this={root}>
+<div data-slot="flames" bind:this={root} class={className}>
   <canvas data-slot="flames-canvas" aria-hidden="true"></canvas>
   <div data-slot="flames-content">{@render children?.()}</div>
 </div>

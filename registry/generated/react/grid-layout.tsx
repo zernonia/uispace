@@ -10,6 +10,9 @@ export interface GridLayoutProps {
   rowHeight?: number
   gap?: number
   onLayoutChange?: (event: { items: GridItem[] }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function GridLayout(props: GridLayoutProps) {
@@ -32,7 +35,7 @@ export function GridLayout(props: GridLayoutProps) {
   }, [controller])
 
   return (
-    <div data-slot="grid-layout" ref={root} data-dragging={state.dragging || undefined}>
+    <div data-slot="grid-layout" ref={root} data-dragging={state.dragging || undefined} className={props.className}>
       <div data-slot="grid-layout-board" style={{ '--cols': state.cols, '--col': state.col, '--row': state.row, '--gap': state.gap, '--height': state.height } as CSSProperties}>
         {state.placeholder ? (
           <div data-slot="grid-layout-placeholder" aria-hidden="true" style={{ '--x': state.placeholder?.x ?? '0', '--y': state.placeholder?.y ?? '0', '--w': state.placeholder?.w ?? '1', '--h': state.placeholder?.h ?? '1' } as CSSProperties}></div>

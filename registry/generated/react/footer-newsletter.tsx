@@ -11,6 +11,9 @@ export interface FooterNewsletterProps {
   note?: string
   onSubscribe?: (event: { email: string }) => void
   onNavigate?: (event: { label: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function FooterNewsletter(props: FooterNewsletterProps) {
@@ -33,7 +36,7 @@ export function FooterNewsletter(props: FooterNewsletterProps) {
   }, [controller])
 
   return (
-    <footer data-slot="footer-newsletter" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <footer data-slot="footer-newsletter" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <div data-slot="footer-newsletter-signup">
         <div>
           <h2>Get the monthly drop</h2>

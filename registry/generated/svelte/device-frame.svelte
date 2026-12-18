@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createDeviceFrame, type Device } from '@uispace/core/device-frame'
 
-  let { device, url, children }: {
+  let { device, url, children, class: className }: {
     device?: Device
     url?: string
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createDeviceFrame({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="device-frame" bind:this={root} data-device={view.device}>
+<div data-slot="device-frame" bind:this={root} data-device={view.device} class={className}>
   {#if view.device === 'browser'}
     <div data-slot="device-frame-bar">
       <span data-slot="device-frame-dots" aria-hidden="true"></span>

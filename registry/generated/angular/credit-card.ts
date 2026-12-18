@@ -8,7 +8,7 @@ import { createCreditCard } from '@uispace/core/credit-card'
   selector: 'us-credit-card',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="credit-card" [attr.data-flipped]="state().flipped ? '' : undefined" [attr.data-brand]="state().brand">
+    <div data-slot="credit-card" [attr.data-flipped]="state().flipped ? '' : undefined" [attr.data-brand]="state().brand" [attr.class]="hostClass()">
       <div data-slot="credit-card-inner">
         <div data-slot="credit-card-front" [attr.aria-hidden]="state().flipped ? 'true' : 'false'">
           <span data-slot="credit-card-chip" aria-hidden="true"></span>
@@ -35,6 +35,9 @@ export class CreditCard {
   readonly expiry = input<string>()
   readonly cvc = input<string>()
   readonly flipped = input<boolean>()
+
+  /** The class on <us-credit-card>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createCreditCard({
     number: undefined,

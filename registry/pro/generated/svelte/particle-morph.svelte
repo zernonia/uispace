@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createParticleMorph } from '@uispace/pro/particle-morph'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createParticleMorph({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="particle-morph" bind:this={root}>
+<div data-slot="particle-morph" bind:this={root} class={className}>
   <canvas data-slot="particle-morph-canvas" aria-hidden="true"></canvas>
   <div data-slot="particle-morph-content">{@render children?.()}</div>
 </div>

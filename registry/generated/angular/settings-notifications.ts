@@ -8,7 +8,7 @@ import { createSettingsNotifications, type NotifyEvent } from '@uispace/core/blo
   selector: 'us-settings-notifications',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="settings-notifications" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.data-paused]="state().paused ? '' : undefined">
+    <section data-slot="settings-notifications" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.data-paused]="state().paused ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="settings-notifications-card">
         <header>
           <div>
@@ -49,6 +49,8 @@ export class SettingsNotifications {
   readonly channels = input<string[]>()
   readonly value = input<Record<string, string[]>>()
   readonly change = output<{ value: Record<string, string[]>; paused: boolean }>()
+  /** The class on <us-settings-notifications>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSettingsNotifications({
     events: [] as NotifyEvent[],

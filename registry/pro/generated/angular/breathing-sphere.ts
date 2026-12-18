@@ -8,7 +8,7 @@ import { createBreathingSphere } from '@uispace/pro/breathing-sphere'
   selector: 'us-breathing-sphere',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="breathing-sphere">
+    <div data-slot="breathing-sphere" [attr.class]="hostClass()">
       <canvas data-slot="breathing-sphere-canvas" aria-hidden="true"></canvas>
       <div data-slot="breathing-sphere-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createBreathingSphere } from '@uispace/pro/breathing-sphere'
 export class BreathingSphere {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-breathing-sphere>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createBreathingSphere({
     colors: undefined,

@@ -12,7 +12,7 @@ import { DataTable } from './data-table'
   imports: [NativeSelect, ScatterChart, DataTable],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="deals-pipeline" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="deals-pipeline" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -46,6 +46,8 @@ export class DealsPipeline {
   readonly deals = input.required<Deal[]>()
   readonly currency = input<string>()
   readonly filter = output<{ owner: string }>()
+  /** The class on <us-deals-pipeline>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createDealsPipeline({
     heading: undefined,

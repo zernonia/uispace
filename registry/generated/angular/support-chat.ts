@@ -12,7 +12,7 @@ import { Chat } from './chat'
   imports: [AvatarStack, Status, Chat],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="support-chat" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="support-chat" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -43,6 +43,8 @@ export class SupportChat {
   readonly quick = input<string[]>()
   readonly answers = input<Record<string, string>>()
   readonly send = output<{ text: string }>()
+  /** The class on <us-support-chat>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSupportChat({
     heading: undefined,

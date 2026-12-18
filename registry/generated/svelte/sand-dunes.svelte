@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createSandDunes } from '@uispace/scenes/sand-dunes'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createSandDunes({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="sand-dunes" bind:this={root}>
+<div data-slot="sand-dunes" bind:this={root} class={className}>
   <canvas data-slot="sand-dunes-canvas" aria-hidden="true"></canvas>
   <div data-slot="sand-dunes-content">{@render children?.()}</div>
 </div>

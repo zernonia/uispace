@@ -8,7 +8,7 @@ import { createMetaballs } from '@uispace/pro/metaballs'
   selector: 'us-metaballs',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="metaballs">
+    <div data-slot="metaballs" [attr.class]="hostClass()">
       <canvas data-slot="metaballs-canvas" aria-hidden="true"></canvas>
       <div data-slot="metaballs-content">
         <ng-content>
@@ -20,6 +20,9 @@ import { createMetaballs } from '@uispace/pro/metaballs'
 })
 export class Metaballs {
   readonly colors = input<string[]>()
+
+  /** The class on <us-metaballs>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createMetaballs({
     colors: undefined,

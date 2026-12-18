@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createInkSmoke } from '@uispace/pro/ink-smoke'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createInkSmoke({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="ink-smoke" bind:this={root}>
+<div data-slot="ink-smoke" bind:this={root} class={className}>
   <canvas data-slot="ink-smoke-canvas" aria-hidden="true"></canvas>
   <div data-slot="ink-smoke-content">{@render children?.()}</div>
 </div>

@@ -8,7 +8,7 @@ import { createDnaHelix } from '@uispace/pro/dna-helix'
   selector: 'us-dna-helix',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="dna-helix">
+    <div data-slot="dna-helix" [attr.class]="hostClass()">
       <canvas data-slot="dna-helix-canvas" aria-hidden="true"></canvas>
       <div data-slot="dna-helix-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createDnaHelix } from '@uispace/pro/dna-helix'
 export class DnaHelix {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-dna-helix>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createDnaHelix({
     colors: undefined,

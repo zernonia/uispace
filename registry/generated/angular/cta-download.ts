@@ -11,7 +11,7 @@ import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } fro
   imports: [SegmentedControl, SegmentedControlIndicator, SegmentedControlItem],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="cta-download" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="cta-download" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="cta-download-panel">
         <div data-slot="cta-download-icon" aria-hidden="true"><b>{{ state().mark }}</b></div>
         <div data-slot="cta-download-copy">
@@ -48,6 +48,8 @@ export class CtaDownload {
   readonly version = input<string>()
   readonly platforms = input.required<Platform[]>()
   readonly download = output<{ platform: string }>()
+  /** The class on <us-cta-download>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createCtaDownload({
     heading: undefined as unknown as string,

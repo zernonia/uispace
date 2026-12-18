@@ -9,6 +9,9 @@ export interface SidebarProps {
   collapsed?: boolean
   onValueChange?: (event: { value: string }) => void
   onCollapsedChange?: (event: { collapsed: boolean }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Sidebar(props: SidebarProps) {
@@ -36,7 +39,7 @@ export function Sidebar(props: SidebarProps) {
   })
 
   return (
-    <aside data-slot="sidebar" ref={root} data-collapsed={state().collapsed ? '' : undefined}>
+    <aside data-slot="sidebar" ref={root} data-collapsed={state().collapsed ? '' : undefined} class={props.class}>
       <div data-slot="sidebar-head">
         <span data-slot="sidebar-brand"><i aria-hidden="true"></i><b>Northwind</b></span>
         <button type="button" data-slot="sidebar-toggle" aria-label={state().toggleLabel} aria-expanded={state().collapsed ? 'false' : 'true'} onClick={() => controller.toggle()}></button>

@@ -12,6 +12,9 @@ export interface SketchCanvasProps {
   sizes?: number[]
   background?: string
   onChange?: (event: { strokes: SketchStroke[] }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function SketchCanvas(props: SketchCanvasProps) {
@@ -34,7 +37,7 @@ export function SketchCanvas(props: SketchCanvasProps) {
   }, [controller])
 
   return (
-    <figure data-slot="sketch-canvas" ref={root} data-tool={state.tool}>
+    <figure data-slot="sketch-canvas" ref={root} data-tool={state.tool} className={props.className}>
       <div data-slot="sketch-canvas-toolbar" role="toolbar" aria-label="Drawing tools">
         <div data-slot="sketch-canvas-group" role="group" aria-label="Tool">
           <button type="button" data-slot="sketch-canvas-button" aria-label="Pen (P)" title="Pen (P)" aria-pressed={state.tool === 'pen' ? 'true' : 'false'} onClick={() => controller.setTool('pen')}>

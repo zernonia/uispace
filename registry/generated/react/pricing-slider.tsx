@@ -14,6 +14,9 @@ export interface PricingSliderProps {
   cta?: string
   features?: string[]
   onSelect?: (event: { value: number; price: number }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function PricingSlider(props: PricingSliderProps) {
@@ -40,7 +43,7 @@ export function PricingSlider(props: PricingSliderProps) {
   }, [controller])
 
   return (
-    <section data-slot="pricing-slider" data-block="" ref={root}>
+    <section data-slot="pricing-slider" data-block="" ref={root} className={props.className}>
       <header data-slot="block-head"><h2>{state.title}</h2><p>{state.subtitle}</p></header>
       <div data-slot="pricing-slider-card">
         <div data-slot="pricing-slider-top">

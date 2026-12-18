@@ -18,6 +18,12 @@ export class ApiExplorerElement extends HTMLElement {
     onSend: (detail) => this.dispatchEvent(new CustomEvent('send', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #heading?: string
   get heading(): string | undefined { return this.#heading }
@@ -54,6 +60,8 @@ export class ApiExplorerElement extends HTMLElement {
     defineCodeBlock()
     defineJsonViewer()
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -136,6 +144,7 @@ export class ApiExplorerElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
+      attr(n0, 'class', this.className)
       n1show(Boolean(state.heading))
       if (n8.options !== (state.options)) n8.options = state.options
       if (n8.value !== (state.id)) n8.value = state.id
@@ -148,6 +157,7 @@ export class ApiExplorerElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'api-explorer', controller: controller, agent: {'actions':{'pick':'Choose an endpoint: pass its id.','send':'Send the request for the chosen endpoint and show the response.'}} })
     controller.mount(root)
   }
@@ -155,6 +165,7 @@ export class ApiExplorerElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

@@ -7,6 +7,9 @@ import { createProgressRing } from '@uispace/core/progress-ring'
 export interface ProgressRingProps {
   value: number
   max?: number
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function ProgressRing(props: ProgressRingProps) {
@@ -23,6 +26,6 @@ export function ProgressRing(props: ProgressRingProps) {
   }, [controller])
 
   return (
-    <div data-slot="progress-ring" role="progressbar" aria-label="Progress" aria-valuemin={0} ref={root} aria-valuemax={state.max} aria-valuenow={state.value}><span data-slot="progress-ring-value">{state.label}</span></div>
+    <div data-slot="progress-ring" role="progressbar" aria-label="Progress" aria-valuemin={0} ref={root} aria-valuemax={state.max} aria-valuenow={state.value} className={props.className}><span data-slot="progress-ring-value">{state.label}</span></div>
   )
 }

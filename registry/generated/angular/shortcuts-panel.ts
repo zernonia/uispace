@@ -12,7 +12,7 @@ import { ShortcutList } from './shortcut-list'
   imports: [Kbd, ToggleGroup, ShortcutList],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="shortcuts-panel" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="shortcuts-panel" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -37,6 +37,8 @@ export class ShortcutsPanel {
   readonly groups = input.required<ShortcutGroup[]>()
   readonly platform = input<'mac' | 'windows'>()
   readonly platformChange = output<{ platform: string }>()
+  /** The class on <us-shortcuts-panel>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createShortcutsPanel({
     heading: undefined,

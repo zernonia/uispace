@@ -8,7 +8,7 @@ import { createTestimonialsCarousel, type Quote } from '@uispace/core/blocks/tes
   selector: 'us-testimonials-carousel',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="testimonials-carousel" data-block aria-roledescription="carousel" aria-label="Testimonials" [attr.data-direction]="state().direction">
+    <section data-slot="testimonials-carousel" data-block aria-roledescription="carousel" aria-label="Testimonials" [attr.data-direction]="state().direction" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head"><h2>{{ state().heading }}</h2></header>
       }
@@ -48,6 +48,9 @@ export class TestimonialsCarousel {
   readonly heading = input<string>()
   readonly items = input.required<Quote[]>()
   readonly interval = input<number>()
+
+  /** The class on <us-testimonials-carousel>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createTestimonialsCarousel({
     heading: undefined,

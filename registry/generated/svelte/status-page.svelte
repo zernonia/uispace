@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createStatusPage, type StatusComponent, type Incident } from '@uispace/core/blocks/status-page'
 
-  let { brand, components, incidents, onsubscribe }: {
+  let { brand, components, incidents, onsubscribe, class: className }: {
     brand: string
     components: StatusComponent[]
     incidents?: Incident[]
     onsubscribe?: (event: Record<string, never>) => void
+    class?: string
   } = $props()
 
   const controller = createStatusPage({
@@ -34,7 +35,7 @@
   })
 </script>
 
-<section data-slot="status-page" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="status-page" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="status-page-head">
     <b>{view.brand} status</b>
     <button type="button" data-slot="button" data-variant="outline" data-size="sm" disabled={view.subscribed} onclick={() => controller.follow()}>

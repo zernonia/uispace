@@ -9,6 +9,8 @@ export interface FerrofluidProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Ferrofluid(props: FerrofluidProps) {
@@ -24,7 +26,7 @@ export function Ferrofluid(props: FerrofluidProps) {
   }, [controller])
 
   return (
-    <div data-slot="ferrofluid" ref={root}>
+    <div data-slot="ferrofluid" ref={root} className={props.className}>
       <canvas data-slot="ferrofluid-canvas" aria-hidden="true"></canvas>
       <div data-slot="ferrofluid-content">{props.children}</div>
     </div>

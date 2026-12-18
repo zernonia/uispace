@@ -12,7 +12,7 @@ import { SettingsList } from './settings-list'
   imports: [PillTabs, NotificationList, SettingsList],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="notification-center" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="notification-center" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -38,6 +38,8 @@ export class NotificationCenter {
   readonly items = input.required<Notice[]>()
   readonly groups = input.required<SettingsGroup[]>()
   readonly open = output<{ id: string }>()
+  /** The class on <us-notification-center>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createNotificationCenter({
     heading: undefined,

@@ -13,6 +13,9 @@ export interface DashboardGoalsProps {
   score: number
   scoreLabel?: string
   zones?: GaugeZone[]
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function DashboardGoals(props: DashboardGoalsProps) {
@@ -33,7 +36,7 @@ export function DashboardGoals(props: DashboardGoalsProps) {
   }, [controller])
 
   return (
-    <section data-slot="dashboard-goals" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="dashboard-goals" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

@@ -8,7 +8,7 @@ import { createExpandingSearch } from '@uispace/core/expanding-search'
   selector: 'us-expanding-search',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="expanding-search" role="search" [attr.data-open]="state().open ? '' : undefined">
+    <div data-slot="expanding-search" role="search" [attr.data-open]="state().open ? '' : undefined" [attr.class]="hostClass()">
       <button type="button" data-slot="expanding-search-button" [attr.aria-label]="state().open ? 'Close search' : 'Search'" [attr.aria-expanded]="state().open ? 'true' : 'false'" (click)="controller.toggle()"></button>
       <input type="search" data-slot="expanding-search-input" placeholder="Search…" aria-label="Search" [attr.tabindex]="state().open ? 0 : -1" />
     </div>
@@ -17,6 +17,8 @@ import { createExpandingSearch } from '@uispace/core/expanding-search'
 export class ExpandingSearch {
 
   readonly query = output<{ query: string }>()
+  /** The class on <us-expanding-search>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createExpandingSearch({
 

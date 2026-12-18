@@ -8,7 +8,7 @@ import { createJellyCube } from '@uispace/pro/jelly-cube'
   selector: 'us-jelly-cube',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="jelly-cube">
+    <div data-slot="jelly-cube" [attr.class]="hostClass()">
       <canvas data-slot="jelly-cube-canvas" aria-hidden="true"></canvas>
       <div data-slot="jelly-cube-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createJellyCube } from '@uispace/pro/jelly-cube'
 export class JellyCube {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-jelly-cube>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createJellyCube({
     colors: undefined,

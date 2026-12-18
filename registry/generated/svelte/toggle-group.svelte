@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createToggleGroup, type ToggleOption } from '@uispace/core/toggle-group'
 
-  let { items, value, multiple, onvaluechange }: {
+  let { items, value, multiple, onvaluechange, class: className }: {
     items: ToggleOption[]
     value?: string[]
     multiple?: boolean
     onvaluechange?: (event: { value: string[] }) => void
+    class?: string
   } = $props()
 
   const controller = createToggleGroup({
@@ -34,7 +35,7 @@
   })
 </script>
 
-<div role="group" data-slot="toggle-group" data-us="" bind:this={root} data-multiple={view.multiple ? '' : undefined}>
+<div role="group" data-slot="toggle-group" data-us="" bind:this={root} data-multiple={view.multiple ? '' : undefined} class={className}>
   <span data-slot="toggle-group-pill" aria-hidden="true"></span>
   {#each view.items as item (item.value)}
     <button type="button" data-slot="toggle-group-item" data-value={item.value} aria-pressed={item.on ? 'true' : 'false'} tabindex={item.tabindex} disabled={item.disabled} onclick={() => controller.toggle(item.value)}>{item.label}</button>

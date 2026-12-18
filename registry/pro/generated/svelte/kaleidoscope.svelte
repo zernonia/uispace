@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createKaleidoscope } from '@uispace/pro/kaleidoscope'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createKaleidoscope({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="kaleidoscope" bind:this={root}>
+<div data-slot="kaleidoscope" bind:this={root} class={className}>
   <canvas data-slot="kaleidoscope-canvas" aria-hidden="true"></canvas>
   <div data-slot="kaleidoscope-content">{@render children?.()}</div>
 </div>

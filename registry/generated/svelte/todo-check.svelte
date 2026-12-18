@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createTodoCheck, type Todo } from '@uispace/core/todo-check'
 
-  let { items, ontoggle }: {
+  let { items, ontoggle, class: className }: {
     items: Todo[]
     ontoggle?: (event: { item: Todo; done: boolean }) => void
+    class?: string
   } = $props()
 
   const controller = createTodoCheck({
@@ -28,7 +29,7 @@
   })
 </script>
 
-<div data-slot="todo-check" bind:this={root}>
+<div data-slot="todo-check" bind:this={root} class={className}>
   <ul data-slot="todo-check-list">
     {#each view.items as item (item.id)}
       <li data-slot="todo-check-item" data-done={item.done ? '' : undefined}>

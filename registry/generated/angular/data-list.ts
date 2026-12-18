@@ -8,7 +8,7 @@ import { createDataList, type DataEntry } from '@uispace/core/data-list'
   selector: 'us-data-list',
   host: { style: 'display: contents' },
   template: `
-    <dl data-slot="data-list" [attr.data-orientation]="state().orientation">
+    <dl data-slot="data-list" [attr.data-orientation]="state().orientation" [attr.class]="hostClass()">
       @for (row of state().rows; track row.id) {
         <div data-slot="data-list-item">
           <dt data-slot="data-list-label">{{ row.label }}</dt>
@@ -26,6 +26,9 @@ import { createDataList, type DataEntry } from '@uispace/core/data-list'
 export class DataList {
   readonly items = input.required<DataEntry[]>()
   readonly orientation = input<'horizontal' | 'vertical'>()
+
+  /** The class on <us-data-list>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createDataList({
     items: [] as DataEntry[],

@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createParticleText } from '@uispace/pro/particle-text'
 
-  let { text, color }: {
+  let { text, color, class: className }: {
     text: string
     color?: string
+    class?: string
   } = $props()
 
   const controller = createParticleText({
@@ -29,6 +30,6 @@
   })
 </script>
 
-<div data-slot="particle-text" role="img" bind:this={root} aria-label={view.text}>
+<div data-slot="particle-text" role="img" bind:this={root} aria-label={view.text} class={className}>
   <canvas data-slot="particle-text-canvas" aria-hidden="true"></canvas>
 </div>

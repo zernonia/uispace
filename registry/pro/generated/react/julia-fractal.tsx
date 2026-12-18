@@ -9,6 +9,8 @@ export interface JuliaFractalProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function JuliaFractal(props: JuliaFractalProps) {
@@ -24,7 +26,7 @@ export function JuliaFractal(props: JuliaFractalProps) {
   }, [controller])
 
   return (
-    <div data-slot="julia-fractal" ref={root}>
+    <div data-slot="julia-fractal" ref={root} className={props.className}>
       <canvas data-slot="julia-fractal-canvas" aria-hidden="true"></canvas>
       <div data-slot="julia-fractal-content">{props.children}</div>
     </div>

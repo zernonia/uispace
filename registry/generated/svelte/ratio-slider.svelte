@@ -4,7 +4,7 @@
   import { onMount, untrack } from 'svelte'
   import { createRatioSlider } from '@uispace/core/ratio-slider'
 
-  let { value, leftLabel, rightLabel, step, disabled, sound, onchange }: {
+  let { value, leftLabel, rightLabel, step, disabled, sound, onchange, class: className }: {
     value?: number
     leftLabel?: string
     rightLabel?: string
@@ -12,6 +12,7 @@
     disabled?: boolean
     sound?: boolean
     onchange?: (event: { value: number; left: number; right: number }) => void
+    class?: string
   } = $props()
 
   const controller = createRatioSlider({
@@ -43,7 +44,7 @@
   })
 </script>
 
-<div data-slot="ratio-slider" bind:this={root} data-disabled={view.disabled ? '' : undefined} data-compact-left={view.compactLeft ? '' : undefined} data-compact-right={view.compactRight ? '' : undefined}>
+<div data-slot="ratio-slider" bind:this={root} data-disabled={view.disabled ? '' : undefined} data-compact-left={view.compactLeft ? '' : undefined} data-compact-right={view.compactRight ? '' : undefined} class={className}>
   <div data-slot="ratio-slider-bar">
     <div data-slot="ratio-slider-left">
       <span data-slot="ratio-slider-label"><b>{view.leftLabel}</b><small>{view.value}%</small></span>

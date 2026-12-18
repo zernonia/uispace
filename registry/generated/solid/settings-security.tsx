@@ -13,6 +13,9 @@ export interface SettingsSecurityProps {
   issuer?: string
   account?: string
   onSave?: (event: { score: number }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function SettingsSecurity(props: SettingsSecurityProps) {
@@ -43,7 +46,7 @@ export function SettingsSecurity(props: SettingsSecurityProps) {
   })
 
   return (
-    <section data-slot="settings-security" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="settings-security" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       </Show>

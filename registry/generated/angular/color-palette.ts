@@ -8,7 +8,7 @@ import { createColorPalette, type Swatch } from '@uispace/core/color-palette'
   selector: 'us-color-palette',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="color-palette">
+    <div data-slot="color-palette" [attr.class]="hostClass()">
       @if (state().heading) {
         <p data-slot="color-palette-title">{{ state().heading }}</p>
       }
@@ -26,6 +26,8 @@ export class ColorPalette {
   readonly colors = input.required<Swatch[]>()
   readonly heading = input<string>()
   readonly copy = output<{ value: string }>()
+  /** The class on <us-color-palette>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createColorPalette({
     colors: [] as Swatch[],

@@ -9,6 +9,8 @@ export interface GlassBlobProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function GlassBlob(props: GlassBlobProps) {
@@ -32,7 +34,7 @@ export function GlassBlob(props: GlassBlobProps) {
   })
 
   return (
-    <div data-slot="glass-blob" ref={root}>
+    <div data-slot="glass-blob" ref={root} class={props.class}>
       <canvas data-slot="glass-blob-canvas" aria-hidden="true"></canvas>
       <div data-slot="glass-blob-content">{props.children}</div>
     </div>

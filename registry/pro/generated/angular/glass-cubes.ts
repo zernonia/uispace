@@ -8,7 +8,7 @@ import { createGlassCubes } from '@uispace/pro/glass-cubes'
   selector: 'us-glass-cubes',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="glass-cubes">
+    <div data-slot="glass-cubes" [attr.class]="hostClass()">
       <canvas data-slot="glass-cubes-canvas" aria-hidden="true"></canvas>
       <div data-slot="glass-cubes-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createGlassCubes } from '@uispace/pro/glass-cubes'
 export class GlassCubes {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-glass-cubes>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createGlassCubes({
     colors: undefined,

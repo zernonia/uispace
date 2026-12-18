@@ -7,6 +7,9 @@ export interface BoxPlotChartProps {
   data: BoxGroup[]
   label?: string
   format?: Intl.NumberFormatOptions
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function BoxPlotChart(props: BoxPlotChartProps) {
@@ -32,7 +35,7 @@ export function BoxPlotChart(props: BoxPlotChartProps) {
   })
 
   return (
-    <figure data-slot="box-plot-chart" ref={root}>
+    <figure data-slot="box-plot-chart" ref={root} class={props.class}>
       <div data-slot="box-plot-chart-plot" tabindex="0" role="application" aria-roledescription="chart" aria-label={state().summary}>
         <For each={state().ticks} keyed={(tick: any) => tick.id}>
           {(tick$: () => any) => (

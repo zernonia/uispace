@@ -8,7 +8,7 @@ import { createAnimatedBeam, type BeamNode } from '@uispace/core/animated-beam'
   selector: 'us-animated-beam',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="animated-beam">
+    <div data-slot="animated-beam" [attr.class]="hostClass()">
       <svg data-slot="animated-beam-paths" aria-hidden="true" [attr.viewBox]="'0 0 ' + state().width + ' ' + state().height">
         @for (p of state().paths; track p.id) {
           <g>
@@ -41,6 +41,9 @@ export class AnimatedBeam {
   readonly from = input.required<BeamNode[]>()
   readonly to = input.required<BeamNode[]>()
   readonly hub = input<string>()
+
+  /** The class on <us-animated-beam>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createAnimatedBeam({
     from: [] as BeamNode[],

@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createPuzzleCube } from '@uispace/pro/puzzle-cube'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createPuzzleCube({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="puzzle-cube" bind:this={root}>
+<div data-slot="puzzle-cube" bind:this={root} class={className}>
   <canvas data-slot="puzzle-cube-canvas" aria-hidden="true"></canvas>
   <div data-slot="puzzle-cube-content">{@render children?.()}</div>
 </div>

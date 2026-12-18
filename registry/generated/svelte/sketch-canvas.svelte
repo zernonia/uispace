@@ -6,12 +6,13 @@
 
   import { Radio, RadioGroup } from '@ui-sdk/svelte/radio'
 
-  let { strokes, colors, sizes, background, onchange }: {
+  let { strokes, colors, sizes, background, onchange, class: className }: {
     strokes?: SketchStroke[]
     colors?: string[]
     sizes?: number[]
     background?: string
     onchange?: (event: { strokes: SketchStroke[] }) => void
+    class?: string
   } = $props()
 
   const controller = createSketchCanvas({
@@ -39,7 +40,7 @@
   })
 </script>
 
-<figure data-slot="sketch-canvas" bind:this={root} data-tool={view.tool}>
+<figure data-slot="sketch-canvas" bind:this={root} data-tool={view.tool} class={className}>
   <div data-slot="sketch-canvas-toolbar" role="toolbar" aria-label="Drawing tools">
     <div data-slot="sketch-canvas-group" role="group" aria-label="Tool">
       <button type="button" data-slot="sketch-canvas-button" aria-label="Pen (P)" title="Pen (P)" aria-pressed={view.tool === 'pen' ? 'true' : 'false'} onclick={() => controller.setTool('pen')}>

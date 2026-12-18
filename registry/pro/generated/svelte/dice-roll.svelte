@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createDiceRoll } from '@uispace/pro/dice-roll'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createDiceRoll({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="dice-roll" bind:this={root}>
+<div data-slot="dice-roll" bind:this={root} class={className}>
   <canvas data-slot="dice-roll-canvas" aria-hidden="true"></canvas>
   <div data-slot="dice-roll-content">{@render children?.()}</div>
 </div>

@@ -5,13 +5,14 @@
   import { createEmojiPicker, type EmojiCategory } from '@uispace/core/emoji-picker'
   import { setEmojiPickerContext } from './emoji-picker-context'
 
-  let { categories, recent, columns, placeholder, onpick, children }: {
+  let { categories, recent, columns, placeholder, onpick, children, class: className }: {
     categories?: EmojiCategory[]
     recent?: string[]
     columns?: number
     placeholder?: string
     onpick?: (event: { emoji: string; name: string }) => void
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createEmojiPicker({
@@ -40,4 +41,4 @@
   })
 </script>
 
-<div data-slot="emoji-picker" bind:this={root} data-searching={view.searching ? '' : undefined} style:--cols={view.columns} style:--tab={view.tab} style:--tabs={view.tabs.length}>{@render children?.()}</div>
+<div data-slot="emoji-picker" bind:this={root} data-searching={view.searching ? '' : undefined} class={className} style:--cols={view.columns} style:--tab={view.tab} style:--tabs={view.tabs.length}>{@render children?.()}</div>

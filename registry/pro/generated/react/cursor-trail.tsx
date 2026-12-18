@@ -8,6 +8,8 @@ export interface CursorTrailProps {
   color?: string
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function CursorTrail(props: CursorTrailProps) {
@@ -22,7 +24,7 @@ export function CursorTrail(props: CursorTrailProps) {
   }, [controller])
 
   return (
-    <div data-slot="cursor-trail" ref={root}>
+    <div data-slot="cursor-trail" ref={root} className={props.className}>
       <canvas data-slot="cursor-trail-canvas" aria-hidden="true"></canvas>
       <div data-slot="cursor-trail-content">{props.children}</div>
     </div>

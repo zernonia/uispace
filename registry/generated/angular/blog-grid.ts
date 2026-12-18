@@ -8,7 +8,7 @@ import { createBlogGrid, type Post } from '@uispace/core/blocks/blog-grid'
   selector: 'us-blog-grid',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="blog-grid" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="blog-grid" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
       <div data-slot="blog-grid-chips" role="group" aria-label="Categories">
         @for (c of state().chips; track c.id) {
@@ -44,6 +44,8 @@ export class BlogGrid {
   readonly posts = input.required<Post[]>()
   readonly all = input<string>()
   readonly open = output<{ id: string }>()
+  /** The class on <us-blog-grid>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createBlogGrid({
     title: undefined as unknown as string,

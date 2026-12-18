@@ -18,6 +18,12 @@ export class SettingsBillingElement extends HTMLElement {
     onDownload: (detail) => this.dispatchEvent(new CustomEvent('download', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #plans: BillingPlan[] = [] as BillingPlan[]
   get plans(): BillingPlan[] { return this.#plans }
@@ -65,6 +71,8 @@ export class SettingsBillingElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -287,6 +295,7 @@ export class SettingsBillingElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
+      attr(n0, 'class', this.className)
       attr(n2, 'data-changing', state.changing ? '' : undefined)
       n8.data = text(state.name)
       n10.data = text(state.price)
@@ -300,6 +309,7 @@ export class SettingsBillingElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'settings-billing', controller: controller, agent: {'actions':{'change':'Open the plan switcher.','pick':'Choose a plan in the switcher: pass its id.','confirm':'Change the subscription to the chosen plan.','download':'Download an invoice: pass its id.'},'confirm':{'confirm':'Change the subscription to the chosen plan.'}} })
     controller.mount(root)
   }
@@ -307,6 +317,7 @@ export class SettingsBillingElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

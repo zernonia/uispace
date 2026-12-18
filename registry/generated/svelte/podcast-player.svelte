@@ -5,7 +5,7 @@
   import { createPodcastPlayer, type PlayerEpisode } from '@uispace/core/blocks/podcast-player'
   import AudioPlayer from './audio-player.svelte'
 
-  let { heading, subheading, show, src, episodes, current, onpick }: {
+  let { heading, subheading, show, src, episodes, current, onpick, class: className }: {
     heading?: string
     subheading?: string
     show: string
@@ -13,6 +13,7 @@
     episodes: PlayerEpisode[]
     current?: string
     onpick?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createPodcastPlayer({
@@ -44,7 +45,7 @@
   })
 </script>
 
-<section data-slot="podcast-player" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="podcast-player" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

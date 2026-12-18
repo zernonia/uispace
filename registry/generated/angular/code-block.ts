@@ -8,7 +8,7 @@ import { createCodeBlock } from '@uispace/core/code-block'
   selector: 'us-code-block',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="code-block" [attr.data-clipped]="state().clipped ? '' : undefined">
+    <figure data-slot="code-block" [attr.data-clipped]="state().clipped ? '' : undefined" [attr.class]="hostClass()">
       <figcaption data-slot="code-block-head">
         <span data-slot="code-block-name">{{ state().filename }}</span>
         <button type="button" data-slot="code-block-copy" [attr.aria-label]="state().copied ? 'Copied' : 'Copy code'" [attr.data-copied]="state().copied ? '' : undefined" (click)="controller.copy()"><span data-slot="clipboard-icon" aria-hidden="true"></span></button>
@@ -34,6 +34,8 @@ export class CodeBlock {
   readonly filename = input<string>()
   readonly highlight = input<string>()
   readonly copied = output<{ code: string }>()
+  /** The class on <us-code-block>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createCodeBlock({
     code: undefined as unknown as string,

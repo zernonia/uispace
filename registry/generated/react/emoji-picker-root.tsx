@@ -12,6 +12,8 @@ export interface EmojiPickerRootProps {
   placeholder?: string
   onPick?: (event: { emoji: string; name: string }) => void
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function EmojiPickerRoot(props: EmojiPickerRootProps) {
@@ -35,7 +37,7 @@ export function EmojiPickerRoot(props: EmojiPickerRootProps) {
 
   return (
     <EmojiPickerContext.Provider value={{ controller, state }}>
-      <div data-slot="emoji-picker" ref={root} data-searching={state.searching ? '' : undefined} style={{ '--cols': state.columns, '--tab': state.tab, '--tabs': state.tabs.length } as CSSProperties}>{props.children}</div>
+      <div data-slot="emoji-picker" ref={root} data-searching={state.searching ? '' : undefined} className={props.className} style={{ '--cols': state.columns, '--tab': state.tab, '--tabs': state.tabs.length } as CSSProperties}>{props.children}</div>
     </EmojiPickerContext.Provider>
   )
 }

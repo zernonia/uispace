@@ -8,7 +8,7 @@ import { createOrderSummary, type OrderLine } from '@uispace/core/order-summary'
   selector: 'us-order-summary',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="order-summary">
+    <section data-slot="order-summary" [attr.class]="hostClass()">
       <header data-slot="order-summary-head"><h3>Your order</h3><small>{{ state().count }}</small></header>
       <ul data-slot="order-summary-lines">
         @for (x of state().lines; track x.id) {
@@ -73,6 +73,8 @@ export class OrderSummary {
   readonly shipping = input<number>()
   readonly codes = input<Record<string, number>>()
   readonly checkout = output<{ total: number }>()
+  /** The class on <us-order-summary>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createOrderSummary({
     lines: [] as OrderLine[],

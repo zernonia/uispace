@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createTextReveal } from '@uispace/core/text-reveal'
 
-  let { text, by }: {
+  let { text, by, class: className }: {
     text: string
     by?: 'word' | 'letter'
+    class?: string
   } = $props()
 
   const controller = createTextReveal({
@@ -29,7 +30,7 @@
   })
 </script>
 
-<span data-slot="text-reveal" bind:this={root}>
+<span data-slot="text-reveal" bind:this={root} class={className}>
   <span data-slot="sr-only">{view.text}</span>
   {#each view.parts as part (part.key)}
     <span data-slot="text-reveal-part" aria-hidden="true" style:--i={part.index}>{part.text}</span>

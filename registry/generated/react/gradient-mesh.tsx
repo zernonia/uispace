@@ -9,6 +9,8 @@ export interface GradientMeshProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function GradientMesh(props: GradientMeshProps) {
@@ -24,7 +26,7 @@ export function GradientMesh(props: GradientMeshProps) {
   }, [controller])
 
   return (
-    <div data-slot="gradient-mesh" ref={root}>
+    <div data-slot="gradient-mesh" ref={root} className={props.className}>
       <canvas data-slot="gradient-mesh-canvas" aria-hidden="true"></canvas>
       <div data-slot="gradient-mesh-content">{props.children}</div>
     </div>

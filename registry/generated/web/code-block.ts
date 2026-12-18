@@ -13,6 +13,12 @@ export class CodeBlockElement extends HTMLElement {
     onCopy: (detail) => this.dispatchEvent(new CustomEvent('copied', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #code: string = undefined as unknown as string
   get code(): string { return this.#code }
@@ -39,6 +45,8 @@ export class CodeBlockElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -109,6 +117,7 @@ export class CodeBlockElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-clipped', state.clipped ? '' : undefined)
+      attr(n0, 'class', this.className)
       n3.data = text(state.filename)
       attr(n4, 'aria-label', state.copied ? 'Copied' : 'Copy code')
       attr(n4, 'data-copied', state.copied ? '' : undefined)
@@ -118,6 +127,7 @@ export class CodeBlockElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'code-block', controller: controller, agent: {'actions':{'toggleExpand':'Unfold a long block, or fold it again.','copy':'Copy the code to the clipboard.'}} })
     controller.mount(root)
   }
@@ -125,6 +135,7 @@ export class CodeBlockElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

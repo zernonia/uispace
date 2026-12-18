@@ -8,7 +8,7 @@ import { createUsageMeter, type Usage } from '@uispace/core/usage-meter'
   selector: 'us-usage-meter',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="usage-meter" [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="usage-meter" [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="usage-meter-head">
         <div>
           <h3>{{ state().plan }}</h3>
@@ -37,6 +37,8 @@ export class UsageMeter {
   readonly plan = input<string>()
   readonly resets = input<string>()
   readonly upgrade = output<Record<string, never>>()
+  /** The class on <us-usage-meter>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createUsageMeter({
     items: [] as Usage[],

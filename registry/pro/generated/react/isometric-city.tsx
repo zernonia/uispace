@@ -9,6 +9,8 @@ export interface IsometricCityProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function IsometricCity(props: IsometricCityProps) {
@@ -24,7 +26,7 @@ export function IsometricCity(props: IsometricCityProps) {
   }, [controller])
 
   return (
-    <div data-slot="isometric-city" ref={root}>
+    <div data-slot="isometric-city" ref={root} className={props.className}>
       <canvas data-slot="isometric-city-canvas" aria-hidden="true"></canvas>
       <div data-slot="isometric-city-content">{props.children}</div>
     </div>

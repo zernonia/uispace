@@ -4,13 +4,14 @@
   import { onMount, untrack } from 'svelte'
   import { createFooterNewsletter, type FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 
-  let { brand, tagline, columns, note, onsubscribe, onnavigate }: {
+  let { brand, tagline, columns, note, onsubscribe, onnavigate, class: className }: {
     brand: string
     tagline?: string
     columns: FooterColumn[]
     note?: string
     onsubscribe?: (event: { email: string }) => void
     onnavigate?: (event: { label: string }) => void
+    class?: string
   } = $props()
 
   const controller = createFooterNewsletter({
@@ -39,7 +40,7 @@
   })
 </script>
 
-<footer data-slot="footer-newsletter" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<footer data-slot="footer-newsletter" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="footer-newsletter-signup">
     <div>
       <h2>Get the monthly drop</h2>

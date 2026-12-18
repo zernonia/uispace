@@ -8,7 +8,7 @@ import { createLogosMarquee } from '@uispace/core/blocks/logos-marquee'
   selector: 'us-logos-marquee',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="logos-marquee" data-block [style.--duration]="state().duration">
+    <section data-slot="logos-marquee" data-block [attr.class]="hostClass()" [style.--duration]="state().duration">
       @if (state().heading) {
         <p data-slot="logos-marquee-heading">{{ state().heading }}</p>
       }
@@ -26,6 +26,9 @@ export class LogosMarquee {
   readonly heading = input<string>()
   readonly logos = input.required<string[]>()
   readonly duration = input<number>()
+
+  /** The class on <us-logos-marquee>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createLogosMarquee({
     heading: undefined,

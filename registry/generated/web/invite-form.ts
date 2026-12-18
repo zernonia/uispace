@@ -12,6 +12,12 @@ export class InviteFormElement extends HTMLElement {
     onInvite: (detail) => this.dispatchEvent(new CustomEvent('invite', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #roles?: ('admin' | 'member' | 'viewer')[]
   get roles(): ('admin' | 'member' | 'viewer')[] | undefined { return this.#roles }
@@ -31,6 +37,8 @@ export class InviteFormElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -138,6 +146,7 @@ export class InviteFormElement extends HTMLElement {
     n0.append(n17)
     const update = () => {
       state = controller.getState()
+      attr(n0, 'class', this.className)
       attr(n3, 'data-bad', state.bad ? '' : undefined)
       n4list(state.chips)
       attr(n9, 'placeholder', state.placeholder)
@@ -149,6 +158,7 @@ export class InviteFormElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'invite-form', controller: controller, agent: {'actions':{'add':'Add an email address (or several, separated by commas) to the invitations.','remove':'Take an email address off the list.','setRoleTo':'The role the invited people get, by its name.','send':'Send the invitations.'},'confirm':{'send':'Send the invitations.'}} })
     controller.mount(root)
   }
@@ -156,6 +166,7 @@ export class InviteFormElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

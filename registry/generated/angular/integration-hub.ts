@@ -10,7 +10,7 @@ import { AnimatedBeam } from './animated-beam'
   imports: [AnimatedBeam],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="integration-hub" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="integration-hub" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -45,6 +45,8 @@ export class IntegrationHub {
   readonly hub = input<string>()
   readonly outputs = input<BeamNode[]>()
   readonly toggle = output<{ id: string; on: boolean }>()
+  /** The class on <us-integration-hub>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createIntegrationHub({
     heading: undefined,

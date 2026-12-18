@@ -5,13 +5,14 @@
   import { createIntegrationHub, type Integration, type BeamNode } from '@uispace/core/blocks/integration-hub'
   import AnimatedBeam from './animated-beam.svelte'
 
-  let { heading, subheading, integrations, hub, outputs, ontoggle }: {
+  let { heading, subheading, integrations, hub, outputs, ontoggle, class: className }: {
     heading?: string
     subheading?: string
     integrations: Integration[]
     hub?: string
     outputs?: BeamNode[]
     ontoggle?: (event: { id: string; on: boolean }) => void
+    class?: string
   } = $props()
 
   const controller = createIntegrationHub({
@@ -41,7 +42,7 @@
   })
 </script>
 
-<section data-slot="integration-hub" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="integration-hub" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

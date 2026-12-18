@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createIsometricCity } from '@uispace/pro/isometric-city'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createIsometricCity({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="isometric-city" bind:this={root}>
+<div data-slot="isometric-city" bind:this={root} class={className}>
   <canvas data-slot="isometric-city-canvas" aria-hidden="true"></canvas>
   <div data-slot="isometric-city-content">{@render children?.()}</div>
 </div>

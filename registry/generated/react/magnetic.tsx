@@ -8,6 +8,8 @@ export interface MagneticProps {
   strength?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Magnetic(props: MagneticProps) {
@@ -22,6 +24,6 @@ export function Magnetic(props: MagneticProps) {
   }, [controller])
 
   return (
-    <span data-slot="magnetic" ref={root}><span data-slot="magnetic-content">{props.children}</span></span>
+    <span data-slot="magnetic" ref={root} className={props.className}><span data-slot="magnetic-content">{props.children}</span></span>
   )
 }

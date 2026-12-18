@@ -4,12 +4,13 @@
   import { onMount, untrack } from 'svelte'
   import { createSidebar, type SidebarGroup } from '@uispace/core/sidebar'
 
-  let { groups, value, collapsed, onvaluechange, oncollapsedchange }: {
+  let { groups, value, collapsed, onvaluechange, oncollapsedchange, class: className }: {
     groups?: SidebarGroup[]
     value?: string
     collapsed?: boolean
     onvaluechange?: (event: { value: string }) => void
     oncollapsedchange?: (event: { collapsed: boolean }) => void
+    class?: string
   } = $props()
 
   const controller = createSidebar({
@@ -36,7 +37,7 @@
   })
 </script>
 
-<aside data-slot="sidebar" bind:this={root} data-collapsed={view.collapsed ? '' : undefined}>
+<aside data-slot="sidebar" bind:this={root} data-collapsed={view.collapsed ? '' : undefined} class={className}>
   <div data-slot="sidebar-head">
     <span data-slot="sidebar-brand"><i aria-hidden="true"></i><b>Northwind</b></span>
     <button type="button" data-slot="sidebar-toggle" aria-label={view.toggleLabel} aria-expanded={view.collapsed ? 'false' : 'true'} onclick={() => controller.toggle()}></button>

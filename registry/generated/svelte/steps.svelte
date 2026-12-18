@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createSteps, type Step } from '@uispace/core/steps'
 
-  let { items, current }: {
+  let { items, current, class: className }: {
     items: Step[]
     current?: number
+    class?: string
   } = $props()
 
   const controller = createSteps({
@@ -29,7 +30,7 @@
   })
 </script>
 
-<ol data-slot="steps" bind:this={root}>
+<ol data-slot="steps" bind:this={root} class={className}>
   <span data-slot="steps-line" aria-hidden="true"></span>
   {#each view.steps as step (step.id)}
     <li data-slot="steps-item" data-status={step.status} aria-current={step.status === 'current' ? 'step' : undefined}>

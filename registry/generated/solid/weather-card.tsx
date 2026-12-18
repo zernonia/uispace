@@ -11,6 +11,9 @@ export interface WeatherCardProps {
   low: number
   hours?: WeatherHour[]
   unit?: 'c' | 'f'
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function WeatherCard(props: WeatherCardProps) {
@@ -44,7 +47,7 @@ export function WeatherCard(props: WeatherCardProps) {
   })
 
   return (
-    <article data-slot="weather-card" ref={root} data-sky={state().sky}>
+    <article data-slot="weather-card" ref={root} data-sky={state().sky} class={props.class}>
       <div data-slot="weather-card-sky" aria-hidden="true">
         <span data-slot="weather-card-sun"></span>
         <span data-slot="weather-card-cloud"></span>

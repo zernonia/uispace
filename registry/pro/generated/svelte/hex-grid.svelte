@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createHexGrid } from '@uispace/pro/hex-grid'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createHexGrid({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="hex-grid" bind:this={root}>
+<div data-slot="hex-grid" bind:this={root} class={className}>
   <canvas data-slot="hex-grid-canvas" aria-hidden="true"></canvas>
   <div data-slot="hex-grid-content">{@render children?.()}</div>
 </div>

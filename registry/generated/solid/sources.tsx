@@ -6,6 +6,9 @@ import { createSources, type Source } from '@uispace/core/sources'
 export interface SourcesProps {
   items: Source[]
   open?: boolean
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Sources(props: SourcesProps) {
@@ -29,7 +32,7 @@ export function Sources(props: SourcesProps) {
   })
 
   return (
-    <div data-slot="sources" ref={root} data-open={state().open ? '' : undefined}>
+    <div data-slot="sources" ref={root} data-open={state().open ? '' : undefined} class={props.class}>
       <button type="button" data-slot="sources-trigger" aria-expanded={state().open ? 'true' : 'false'} onClick={() => controller.toggle()}>
         <span data-slot="sources-stack" aria-hidden="true">
           <For each={state().rows.slice(0, 4)} keyed={(row: any) => row.id}>

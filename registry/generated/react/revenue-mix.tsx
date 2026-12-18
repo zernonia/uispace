@@ -14,6 +14,9 @@ export interface RevenueMixProps {
   views: MixView[]
   current?: string
   onViewChange?: (event: { view: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function RevenueMix(props: RevenueMixProps) {
@@ -36,7 +39,7 @@ export function RevenueMix(props: RevenueMixProps) {
   }, [controller])
 
   return (
-    <section data-slot="revenue-mix" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="revenue-mix" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

@@ -8,7 +8,7 @@ import { createTimer } from '@uispace/core/timer'
   selector: 'us-timer',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="timer" [attr.data-running]="state().running ? '' : undefined" [attr.data-done]="state().done ? '' : undefined" [style.--timer-progress]="state().progress">
+    <div data-slot="timer" [attr.data-running]="state().running ? '' : undefined" [attr.data-done]="state().done ? '' : undefined" [attr.class]="hostClass()" [style.--timer-progress]="state().progress">
       <div data-slot="timer-face" role="timer" [attr.aria-label]="state().label">
         <span data-slot="timer-ring" aria-hidden="true"></span>
         <span data-slot="timer-text">{{ state().text }}</span>
@@ -23,6 +23,8 @@ import { createTimer } from '@uispace/core/timer'
 export class Timer {
   readonly duration = input.required<number>()
   readonly complete = output<{ duration: number }>()
+  /** The class on <us-timer>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createTimer({
     duration: undefined as unknown as number,

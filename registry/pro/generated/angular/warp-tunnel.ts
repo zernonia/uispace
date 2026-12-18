@@ -8,7 +8,7 @@ import { createWarpTunnel } from '@uispace/pro/warp-tunnel'
   selector: 'us-warp-tunnel',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="warp-tunnel">
+    <div data-slot="warp-tunnel" [attr.class]="hostClass()">
       <canvas data-slot="warp-tunnel-canvas" aria-hidden="true"></canvas>
       <div data-slot="warp-tunnel-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createWarpTunnel } from '@uispace/pro/warp-tunnel'
 export class WarpTunnel {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-warp-tunnel>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createWarpTunnel({
     colors: undefined,

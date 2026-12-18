@@ -8,7 +8,7 @@ import { createNeonGrid } from '@uispace/scenes/neon-grid'
   selector: 'us-neon-grid',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="neon-grid">
+    <div data-slot="neon-grid" [attr.class]="hostClass()">
       <canvas data-slot="neon-grid-canvas" aria-hidden="true"></canvas>
       <div data-slot="neon-grid-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createNeonGrid } from '@uispace/scenes/neon-grid'
 export class NeonGrid {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-neon-grid>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createNeonGrid({
     colors: undefined,

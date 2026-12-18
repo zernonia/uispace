@@ -8,7 +8,7 @@ import { createWaterfallChart, type WaterfallStep } from '@uispace/core/waterfal
   selector: 'us-waterfall-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="waterfall-chart">
+    <figure data-slot="waterfall-chart" [attr.class]="hostClass()">
       <div data-slot="waterfall-chart-key" aria-hidden="true">
         <span data-kind="up">{{ 'Increase' }}</span>
         <span data-kind="down">{{ 'Decrease' }}</span>
@@ -43,6 +43,9 @@ import { createWaterfallChart, type WaterfallStep } from '@uispace/core/waterfal
 export class WaterfallChart {
   readonly data = input.required<WaterfallStep[]>()
   readonly format = input<Intl.NumberFormatOptions>()
+
+  /** The class on <us-waterfall-chart>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createWaterfallChart({
     data: [] as WaterfallStep[],

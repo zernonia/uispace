@@ -8,7 +8,7 @@ import { createNeonSign } from '@uispace/pro/neon-sign'
   selector: 'us-neon-sign',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="neon-sign">
+    <div data-slot="neon-sign" [attr.class]="hostClass()">
       <canvas data-slot="neon-sign-canvas" aria-hidden="true"></canvas>
       <div data-slot="neon-sign-content">
         <ng-content>
@@ -22,6 +22,9 @@ export class NeonSign {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
   readonly text = input<string>()
+
+  /** The class on <us-neon-sign>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createNeonSign({
     colors: undefined,

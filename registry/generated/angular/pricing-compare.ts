@@ -8,7 +8,7 @@ import { createPricingCompare, type CompareRow } from '@uispace/core/blocks/pric
   selector: 'us-pricing-compare',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="pricing-compare" data-block>
+    <section data-slot="pricing-compare" data-block [attr.class]="hostClass()">
       <header data-slot="block-head"><h2>{{ state().title }}</h2></header>
       <div data-slot="pricing-compare-scroll" tabindex="0" role="region" [attr.aria-label]="state().title">
         <table data-slot="pricing-compare-table">
@@ -49,6 +49,9 @@ export class PricingCompare {
   readonly title = input.required<string>()
   readonly plans = input.required<string[]>()
   readonly rows = input.required<CompareRow[]>()
+
+  /** The class on <us-pricing-compare>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createPricingCompare({
     title: undefined as unknown as string,

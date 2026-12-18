@@ -11,7 +11,7 @@ import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
   imports: [Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="contact-split" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="contact-split" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="contact-split-card">
         <div data-slot="contact-split-info">
           <h2>{{ state().heading }}</h2>
@@ -71,6 +71,8 @@ export class ContactSplit {
   readonly topics = input<string[]>()
   readonly city = input<string>()
   readonly send = output<{ topic: string; name: string; email: string; message: string }>()
+  /** The class on <us-contact-split>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createContactSplit({
     heading: undefined as unknown as string,

@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createShortcutList, type ShortcutGroup } from '@uispace/core/shortcut-list'
 
-  let { groups, placeholder }: {
+  let { groups, placeholder, class: className }: {
     groups: ShortcutGroup[]
     placeholder?: string
+    class?: string
   } = $props()
 
   const controller = createShortcutList({
@@ -29,7 +30,7 @@
   })
 </script>
 
-<div data-slot="shortcut-list" bind:this={root}>
+<div data-slot="shortcut-list" bind:this={root} class={className}>
   <input type="search" data-slot="shortcut-list-search" placeholder={view.placeholder} aria-label={view.placeholder} />
   {#each view.groups as g (g.id)}
     <section data-slot="shortcut-list-group">

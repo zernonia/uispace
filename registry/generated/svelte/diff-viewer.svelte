@@ -4,12 +4,13 @@
   import { onMount, untrack } from 'svelte'
   import { createDiffViewer } from '@uispace/core/diff-viewer'
 
-  let { original, changed, file, mode, context }: {
+  let { original, changed, file, mode, context, class: className }: {
     original: string
     changed: string
     file?: string
     mode?: 'unified' | 'split'
     context?: number
+    class?: string
   } = $props()
 
   const controller = createDiffViewer({
@@ -38,7 +39,7 @@
   })
 </script>
 
-<section data-slot="diff-viewer" bind:this={root} data-mode={view.split ? 'split' : 'unified'}>
+<section data-slot="diff-viewer" bind:this={root} data-mode={view.split ? 'split' : 'unified'} class={className}>
   <header data-slot="diff-viewer-head">
     <b>{view.file}</b>
     <span data-slot="diff-viewer-stats"><ins>{view.added}</ins><del>{view.removed}</del></span>

@@ -6,6 +6,9 @@ import { createDataList, type DataEntry } from '@uispace/core/data-list'
 export interface DataListProps {
   items: DataEntry[]
   orientation?: 'horizontal' | 'vertical'
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function DataList(props: DataListProps) {
@@ -29,7 +32,7 @@ export function DataList(props: DataListProps) {
   })
 
   return (
-    <dl data-slot="data-list" ref={root} data-orientation={state().orientation}>
+    <dl data-slot="data-list" ref={root} data-orientation={state().orientation} class={props.class}>
       <For each={state().rows} keyed={(row: any) => row.id}>
         {(row$: () => any) => (
           <div data-slot="data-list-item">

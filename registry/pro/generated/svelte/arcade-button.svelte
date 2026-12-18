@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createArcadeButton } from '@uispace/pro/arcade-button'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createArcadeButton({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="arcade-button" bind:this={root}>
+<div data-slot="arcade-button" bind:this={root} class={className}>
   <canvas data-slot="arcade-button-canvas" aria-hidden="true"></canvas>
   <div data-slot="arcade-button-content">{@render children?.()}</div>
 </div>

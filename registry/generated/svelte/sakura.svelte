@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createSakura } from '@uispace/scenes/sakura'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createSakura({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="sakura" bind:this={root}>
+<div data-slot="sakura" bind:this={root} class={className}>
   <canvas data-slot="sakura-canvas" aria-hidden="true"></canvas>
   <div data-slot="sakura-content">{@render children?.()}</div>
 </div>

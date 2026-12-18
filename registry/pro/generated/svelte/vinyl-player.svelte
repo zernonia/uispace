@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createVinylPlayer } from '@uispace/pro/vinyl-player'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createVinylPlayer({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="vinyl-player" bind:this={root}>
+<div data-slot="vinyl-player" bind:this={root} class={className}>
   <canvas data-slot="vinyl-player-canvas" aria-hidden="true"></canvas>
   <div data-slot="vinyl-player-content">{@render children?.()}</div>
 </div>

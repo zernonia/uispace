@@ -14,6 +14,12 @@ export class EmojiPickerElement extends HTMLElement {
     onPick: (detail) => this.dispatchEvent(new CustomEvent('pick', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #categories?: EmojiCategory[]
   get categories(): EmojiCategory[] | undefined { return this.#categories }
@@ -47,6 +53,8 @@ export class EmojiPickerElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -166,6 +174,7 @@ export class EmojiPickerElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-searching', state.searching ? '' : undefined)
+      attr(n0, 'class', this.className)
       n0.style.setProperty('--cols', text(state.columns))
       n0.style.setProperty('--tab', text(state.tab))
       n0.style.setProperty('--tabs', text(state.tabs.length))
@@ -180,6 +189,7 @@ export class EmojiPickerElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'emoji-picker', controller: controller, agent: {'actions':{'search':'Filter the emoji: pass the search text.','go':'Scroll to a category: pass its id.','pick':'Choose an emoji: pass its id.'}} })
     controller.mount(root)
   }
@@ -187,6 +197,7 @@ export class EmojiPickerElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

@@ -9,6 +9,8 @@ export interface VoronoiProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Voronoi(props: VoronoiProps) {
@@ -32,7 +34,7 @@ export function Voronoi(props: VoronoiProps) {
   })
 
   return (
-    <div data-slot="voronoi" ref={root}>
+    <div data-slot="voronoi" ref={root} class={props.class}>
       <canvas data-slot="voronoi-canvas" aria-hidden="true"></canvas>
       <div data-slot="voronoi-content">{props.children}</div>
     </div>

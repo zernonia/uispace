@@ -8,7 +8,7 @@ import { createIridescentKnot } from '@uispace/pro/iridescent-knot'
   selector: 'us-iridescent-knot',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="iridescent-knot">
+    <div data-slot="iridescent-knot" [attr.class]="hostClass()">
       <canvas data-slot="iridescent-knot-canvas" aria-hidden="true"></canvas>
       <div data-slot="iridescent-knot-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createIridescentKnot } from '@uispace/pro/iridescent-knot'
 export class IridescentKnot {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-iridescent-knot>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createIridescentKnot({
     colors: undefined,

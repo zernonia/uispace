@@ -8,7 +8,7 @@ import { createCookieConsent, type CookieKind } from '@uispace/core/blocks/cooki
   selector: 'us-cookie-consent',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="cookie-consent" data-block>
+    <section data-slot="cookie-consent" data-block [attr.class]="hostClass()">
       @if (!state().decided) {
         <div data-slot="cookie-consent-card" role="region" [attr.aria-label]="state().title" [attr.data-leaving]="state().leaving ? '' : undefined" [attr.data-open]="state().open ? '' : undefined">
           <h2>{{ state().title }}</h2>
@@ -47,6 +47,8 @@ export class CookieConsent {
   readonly text = input.required<string>()
   readonly kinds = input.required<CookieKind[]>()
   readonly decide = output<{ accepted: string[] }>()
+  /** The class on <us-cookie-consent>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createCookieConsent({
     title: undefined as unknown as string,

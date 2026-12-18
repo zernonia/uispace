@@ -11,6 +11,8 @@ export interface InputGroupProps {
   onValueChange?: (event: { value: string }) => void
   prefix?: ReactNode
   suffix?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function InputGroup(props: InputGroupProps) {
@@ -32,7 +34,7 @@ export function InputGroup(props: InputGroupProps) {
   }, [controller])
 
   return (
-    <label data-slot="input-group" ref={root}>
+    <label data-slot="input-group" ref={root} className={props.className}>
       <span data-slot="input-group-addon" data-side="start">{props.prefix}</span>
       <input data-slot="input" type={state.type} placeholder={state.placeholder} />
       <span data-slot="input-group-addon" data-side="end">{props.suffix}</span>

@@ -12,6 +12,9 @@ export interface VideoPlayerProps {
   captionsLang?: string
   duration?: number
   onPlayChange?: (event: { playing: boolean }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function VideoPlayer(props: VideoPlayerProps) {
@@ -36,7 +39,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
   }, [controller])
 
   return (
-    <figure data-slot="video-player" ref={root} data-playing={state.playing ? '' : undefined} data-started={state.started ? '' : undefined}>
+    <figure data-slot="video-player" ref={root} data-playing={state.playing ? '' : undefined} data-started={state.started ? '' : undefined} className={props.className}>
       {state.hasSrc ? (
         <video data-slot="video-player-video" preload="metadata" src={state.src} poster={state.poster}>
           {state.captions ? (

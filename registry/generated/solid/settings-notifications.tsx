@@ -8,6 +8,9 @@ export interface SettingsNotificationsProps {
   channels?: string[]
   value?: Record<string, string[]>
   onChange?: (event: { value: Record<string, string[]>; paused: boolean }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function SettingsNotifications(props: SettingsNotificationsProps) {
@@ -34,7 +37,7 @@ export function SettingsNotifications(props: SettingsNotificationsProps) {
   })
 
   return (
-    <section data-slot="settings-notifications" data-block="" ref={root} data-visible={state().visible ? '' : undefined} data-paused={state().paused ? '' : undefined}>
+    <section data-slot="settings-notifications" data-block="" ref={root} data-visible={state().visible ? '' : undefined} data-paused={state().paused ? '' : undefined} class={props.class}>
       <div data-slot="settings-notifications-card">
         <header>
           <div>

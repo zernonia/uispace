@@ -8,7 +8,7 @@ import { createConfetti } from '@uispace/core/confetti'
   selector: 'us-confetti',
   host: { style: 'display: contents' },
   template: `
-    <span data-slot="confetti">
+    <span data-slot="confetti" [attr.class]="hostClass()">
       <canvas data-slot="confetti-canvas" aria-hidden="true"></canvas>
       <ng-content>
 
@@ -18,6 +18,9 @@ import { createConfetti } from '@uispace/core/confetti'
 })
 export class Confetti {
   readonly colors = input<string[]>()
+
+  /** The class on <us-confetti>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createConfetti({
     colors: undefined,

@@ -9,6 +9,8 @@ export interface JellyfishProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Jellyfish(props: JellyfishProps) {
@@ -24,7 +26,7 @@ export function Jellyfish(props: JellyfishProps) {
   }, [controller])
 
   return (
-    <div data-slot="jellyfish" ref={root}>
+    <div data-slot="jellyfish" ref={root} className={props.className}>
       <canvas data-slot="jellyfish-canvas" aria-hidden="true"></canvas>
       <div data-slot="jellyfish-content">{props.children}</div>
     </div>

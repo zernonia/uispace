@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createSilk } from '@uispace/scenes/silk'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createSilk({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="silk" bind:this={root}>
+<div data-slot="silk" bind:this={root} class={className}>
   <canvas data-slot="silk-canvas" aria-hidden="true"></canvas>
   <div data-slot="silk-content">{@render children?.()}</div>
 </div>

@@ -8,7 +8,7 @@ import { createVoxelWave } from '@uispace/scenes/voxel-wave'
   selector: 'us-voxel-wave',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="voxel-wave">
+    <div data-slot="voxel-wave" [attr.class]="hostClass()">
       <canvas data-slot="voxel-wave-canvas" aria-hidden="true"></canvas>
       <div data-slot="voxel-wave-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createVoxelWave } from '@uispace/scenes/voxel-wave'
 export class VoxelWave {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-voxel-wave>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createVoxelWave({
     colors: undefined,

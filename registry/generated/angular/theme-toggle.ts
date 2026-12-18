@@ -8,7 +8,7 @@ import { createThemeToggle } from '@uispace/core/theme-toggle'
   selector: 'us-theme-toggle',
   host: { style: 'display: contents' },
   template: `
-    <button type="button" data-slot="theme-toggle" [attr.aria-label]="state().label" [attr.aria-pressed]="state().dark ? 'true' : 'false'" (click)="controller.toggle()">
+    <button type="button" data-slot="theme-toggle" [attr.aria-label]="state().label" [attr.aria-pressed]="state().dark ? 'true' : 'false'" [attr.class]="hostClass()" (click)="controller.toggle()">
       <span data-slot="theme-toggle-icon" aria-hidden="true"></span>
     </button>
   `,
@@ -16,6 +16,8 @@ import { createThemeToggle } from '@uispace/core/theme-toggle'
 export class ThemeToggle {
   readonly dark = input<boolean>()
   readonly change = output<{ dark: boolean }>()
+  /** The class on <us-theme-toggle>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createThemeToggle({
     dark: undefined,

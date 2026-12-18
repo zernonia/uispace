@@ -9,6 +9,8 @@ export interface TornadoProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Tornado(props: TornadoProps) {
@@ -24,7 +26,7 @@ export function Tornado(props: TornadoProps) {
   }, [controller])
 
   return (
-    <div data-slot="tornado" ref={root}>
+    <div data-slot="tornado" ref={root} className={props.className}>
       <canvas data-slot="tornado-canvas" aria-hidden="true"></canvas>
       <div data-slot="tornado-content">{props.children}</div>
     </div>

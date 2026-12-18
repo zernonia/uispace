@@ -17,6 +17,12 @@ export class ShortcutsPanelElement extends HTMLElement {
     onPlatformChange: (detail) => this.dispatchEvent(new CustomEvent('platformchange', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #heading?: string
   get heading(): string | undefined { return this.#heading }
@@ -52,6 +58,8 @@ export class ShortcutsPanelElement extends HTMLElement {
     defineToggleGroup()
     defineShortcutList()
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -100,6 +108,7 @@ export class ShortcutsPanelElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
+      attr(n0, 'class', this.className)
       n1show(Boolean(state.heading))
       if (n10.keys !== (state.hint)) n10.keys = state.hint
       if (n11.items !== (state.platforms)) n11.items = state.platforms
@@ -110,6 +119,7 @@ export class ShortcutsPanelElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'shortcuts-panel', controller: controller, agent: {'actions':{'platform':'Show the keys for a platform: pass [\'mac\'] or [\'windows\'].'}} })
     controller.mount(root)
   }
@@ -117,6 +127,7 @@ export class ShortcutsPanelElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

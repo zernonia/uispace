@@ -9,6 +9,8 @@ export interface JellyCubeProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function JellyCube(props: JellyCubeProps) {
@@ -32,7 +34,7 @@ export function JellyCube(props: JellyCubeProps) {
   })
 
   return (
-    <div data-slot="jelly-cube" ref={root}>
+    <div data-slot="jelly-cube" ref={root} class={props.class}>
       <canvas data-slot="jelly-cube-canvas" aria-hidden="true"></canvas>
       <div data-slot="jelly-cube-content">{props.children}</div>
     </div>

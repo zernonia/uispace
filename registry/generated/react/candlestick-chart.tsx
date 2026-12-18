@@ -7,6 +7,9 @@ import { createCandlestickChart, type Candle } from '@uispace/core/candlestick-c
 export interface CandlestickChartProps {
   data: Candle[]
   format?: Intl.NumberFormatOptions
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function CandlestickChart(props: CandlestickChartProps) {
@@ -23,7 +26,7 @@ export function CandlestickChart(props: CandlestickChartProps) {
   }, [controller])
 
   return (
-    <figure data-slot="candlestick-chart" ref={root}>
+    <figure data-slot="candlestick-chart" ref={root} className={props.className}>
       <div data-slot="candlestick-chart-plot" tabIndex={0} role="application" aria-roledescription="chart" aria-label={state.summary}>
         {state.ticks.map((tick) => (
           <span key={tick.id} data-slot="candlestick-chart-tick" aria-hidden="true" style={{ '--y': tick.y + '%' } as CSSProperties}>{tick.label}</span>

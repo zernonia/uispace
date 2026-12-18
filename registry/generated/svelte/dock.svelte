@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createDock, type DockItem } from '@uispace/core/dock'
 
-  let { items, onselect }: {
+  let { items, onselect, class: className }: {
     items: DockItem[]
     onselect?: (event: { item: DockItem }) => void
+    class?: string
   } = $props()
 
   const controller = createDock({
@@ -28,7 +29,7 @@
   })
 </script>
 
-<nav data-slot="dock" bind:this={root}>
+<nav data-slot="dock" bind:this={root} class={className}>
   {#each view.items as item (item.id)}
     <button type="button" data-slot="dock-item" data-id={item.id} aria-label={item.label} onclick={() => controller.select(item.id)} style:--dock-color={item.color}>
       <span data-slot="dock-icon" aria-hidden="true">{item.icon}</span>

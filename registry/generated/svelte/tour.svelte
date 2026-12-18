@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createTour, type TourStep } from '@uispace/core/tour'
 
-  let { steps, onfinish, children }: {
+  let { steps, onfinish, children, class: className }: {
     steps: TourStep[]
     onfinish?: (event: { completed: boolean }) => void
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createTour({
@@ -29,7 +30,7 @@
   })
 </script>
 
-<div data-slot="tour" bind:this={root} data-open={view.open ? '' : undefined}>
+<div data-slot="tour" bind:this={root} data-open={view.open ? '' : undefined} class={className}>
   <div data-slot="tour-stage">
     {@render children?.()}
     {#if view.open}

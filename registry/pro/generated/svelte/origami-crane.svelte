@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createOrigamiCrane } from '@uispace/pro/origami-crane'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createOrigamiCrane({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="origami-crane" bind:this={root}>
+<div data-slot="origami-crane" bind:this={root} class={className}>
   <canvas data-slot="origami-crane-canvas" aria-hidden="true"></canvas>
   <div data-slot="origami-crane-content">{@render children?.()}</div>
 </div>

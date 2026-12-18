@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createDataTable, type TableColumn, type TableRow } from '@uispace/core/data-table'
 
-  let { columns, rows, onsort }: {
+  let { columns, rows, onsort, class: className }: {
     columns: TableColumn[]
     rows: TableRow[]
     onsort?: (event: { key: string | null; direction: 'ascending' | 'descending' | null }) => void
+    class?: string
   } = $props()
 
   const controller = createDataTable({
@@ -31,7 +32,7 @@
   })
 </script>
 
-<div data-slot="data-table" bind:this={root}>
+<div data-slot="data-table" bind:this={root} class={className}>
   <table data-slot="table">
     <thead>
       <tr>

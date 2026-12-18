@@ -5,9 +5,10 @@
   import { createDashboardKpis, type Kpi } from '@uispace/core/blocks/dashboard-kpis'
   import Sparkline from './sparkline.svelte'
 
-  let { heading, items }: {
+  let { heading, items, class: className }: {
     heading?: string
     items: Kpi[]
+    class?: string
   } = $props()
 
   const controller = createDashboardKpis({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<section data-slot="dashboard-kpis" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="dashboard-kpis" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <h2 data-slot="dashboard-heading">{view.heading}</h2>
   {/if}

@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createRingedPlanet } from '@uispace/pro/ringed-planet'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createRingedPlanet({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="ringed-planet" bind:this={root}>
+<div data-slot="ringed-planet" bind:this={root} class={className}>
   <canvas data-slot="ringed-planet-canvas" aria-hidden="true"></canvas>
   <div data-slot="ringed-planet-content">{@render children?.()}</div>
 </div>

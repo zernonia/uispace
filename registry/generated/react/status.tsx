@@ -7,6 +7,9 @@ import { createStatus, type StatusKind } from '@uispace/core/status'
 export interface StatusProps {
   status?: StatusKind
   label?: string
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Status(props: StatusProps) {
@@ -23,7 +26,7 @@ export function Status(props: StatusProps) {
   }, [controller])
 
   return (
-    <span data-slot="status" ref={root} data-status={state.status}>
+    <span data-slot="status" ref={root} data-status={state.status} className={props.className}>
       <span data-slot="status-dot" aria-hidden="true"></span>
       <span data-slot="status-label">{state.text}</span>
     </span>

@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createRadialMenu, type RadialItem } from '@uispace/core/radial-menu'
 
-  let { items, onselect }: {
+  let { items, onselect, class: className }: {
     items: RadialItem[]
     onselect?: (event: { item: RadialItem }) => void
+    class?: string
   } = $props()
 
   const controller = createRadialMenu({
@@ -28,7 +29,7 @@
   })
 </script>
 
-<div data-slot="radial-menu" bind:this={root} data-open={view.open ? '' : undefined}>
+<div data-slot="radial-menu" bind:this={root} data-open={view.open ? '' : undefined} class={className}>
   {#each view.items as item (item.id)}
     <button type="button" data-slot="radial-menu-item" aria-label={item.label} title={item.label} tabindex={view.open ? 0 : -1} onclick={() => controller.select(item.id)} style:--angle={item.angle} style:--i={item.i}>{item.icon}</button>
   {/each}

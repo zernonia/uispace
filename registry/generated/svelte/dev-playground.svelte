@@ -6,13 +6,14 @@
   import CodeBlock from './code-block.svelte'
   import Terminal from './terminal.svelte'
 
-  let { heading, subheading, code, filename, output, onrun }: {
+  let { heading, subheading, code, filename, output, onrun, class: className }: {
     heading?: string
     subheading?: string
     code: string
     filename?: string
     output: TerminalLine[]
     onrun?: (event: { runs: number }) => void
+    class?: string
   } = $props()
 
   const controller = createDevPlayground({
@@ -42,7 +43,7 @@
   })
 </script>
 
-<section data-slot="dev-playground" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="dev-playground" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

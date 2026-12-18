@@ -8,7 +8,7 @@ import { createQrCode, type QrLevel } from '@uispace/core/qr-code'
   selector: 'us-qr-code',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="qr-code" role="img" [attr.aria-label]="state().label">
+    <div data-slot="qr-code" role="img" [attr.aria-label]="state().label" [attr.class]="hostClass()">
       <canvas data-slot="qr-code-canvas" aria-hidden="true"></canvas>
     </div>
   `,
@@ -17,6 +17,9 @@ export class QrCode {
   readonly value = input.required<string>()
   readonly level = input<QrLevel>()
   readonly label = input<string>()
+
+  /** The class on <us-qr-code>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createQrCode({
     value: undefined as unknown as string,

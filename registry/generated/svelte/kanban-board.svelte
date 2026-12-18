@@ -6,12 +6,13 @@
   import AvatarStack from './avatar-stack.svelte'
   import Kanban from './kanban.svelte'
 
-  let { heading, subheading, columns, people, onmove }: {
+  let { heading, subheading, columns, people, onmove, class: className }: {
     heading?: string
     subheading?: string
     columns: KanbanColumn[]
     people?: Avatar[]
     onmove?: (event: { card: string; from: string; to: string }) => void
+    class?: string
   } = $props()
 
   const controller = createKanbanBoard({
@@ -39,7 +40,7 @@
   })
 </script>
 
-<section data-slot="kanban-board" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="kanban-board" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

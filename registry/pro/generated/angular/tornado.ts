@@ -8,7 +8,7 @@ import { createTornado } from '@uispace/pro/tornado'
   selector: 'us-tornado',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="tornado">
+    <div data-slot="tornado" [attr.class]="hostClass()">
       <canvas data-slot="tornado-canvas" aria-hidden="true"></canvas>
       <div data-slot="tornado-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createTornado } from '@uispace/pro/tornado'
 export class Tornado {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-tornado>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createTornado({
     colors: undefined,

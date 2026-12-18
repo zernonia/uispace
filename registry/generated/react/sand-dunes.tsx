@@ -9,6 +9,8 @@ export interface SandDunesProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function SandDunes(props: SandDunesProps) {
@@ -24,7 +26,7 @@ export function SandDunes(props: SandDunesProps) {
   }, [controller])
 
   return (
-    <div data-slot="sand-dunes" ref={root}>
+    <div data-slot="sand-dunes" ref={root} className={props.className}>
       <canvas data-slot="sand-dunes-canvas" aria-hidden="true"></canvas>
       <div data-slot="sand-dunes-content">{props.children}</div>
     </div>

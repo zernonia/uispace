@@ -11,6 +11,12 @@ export class RelativeTimeElement extends HTMLElement {
     locale: undefined,
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #date: string | number | Date = undefined as unknown as string | number | Date
   get date(): string | number | Date { return this.#date }
@@ -30,6 +36,8 @@ export class RelativeTimeElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -42,11 +50,13 @@ export class RelativeTimeElement extends HTMLElement {
       state = controller.getState()
       attr(n0, 'datetime', state.iso)
       attr(n0, 'title', state.title)
+      attr(n0, 'class', this.className)
       n1.data = text(state.text)
     }
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'relative-time', controller: controller })
     controller.mount(root)
   }
@@ -54,6 +64,7 @@ export class RelativeTimeElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

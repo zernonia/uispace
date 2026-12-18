@@ -11,6 +11,9 @@ export interface IntegrationHubProps {
   hub?: string
   outputs?: BeamNode[]
   onToggle?: (event: { id: string; on: boolean }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function IntegrationHub(props: IntegrationHubProps) {
@@ -41,7 +44,7 @@ export function IntegrationHub(props: IntegrationHubProps) {
   })
 
   return (
-    <section data-slot="integration-hub" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="integration-hub" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       </Show>

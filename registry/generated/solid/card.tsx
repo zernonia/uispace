@@ -11,6 +11,8 @@ export interface CardProps {
   action?: JSX.Element
   children?: JSX.Element
   footer?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Card(props: CardProps) {
@@ -30,7 +32,7 @@ export function Card(props: CardProps) {
   })
 
   return (
-    <div data-slot="card" ref={root}>
+    <div data-slot="card" ref={root} class={props.class}>
       <div data-slot="card-header">
         <div data-slot="card-title">{props.title}</div>
         <div data-slot="card-description">{props.description}</div>

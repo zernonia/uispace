@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createGodRays } from '@uispace/pro/god-rays'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createGodRays({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="god-rays" bind:this={root}>
+<div data-slot="god-rays" bind:this={root} class={className}>
   <canvas data-slot="god-rays-canvas" aria-hidden="true"></canvas>
   <div data-slot="god-rays-content">{@render children?.()}</div>
 </div>

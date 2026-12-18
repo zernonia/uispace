@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createBreathingSphere } from '@uispace/pro/breathing-sphere'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createBreathingSphere({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="breathing-sphere" bind:this={root}>
+<div data-slot="breathing-sphere" bind:this={root} class={className}>
   <canvas data-slot="breathing-sphere-canvas" aria-hidden="true"></canvas>
   <div data-slot="breathing-sphere-content">{@render children?.()}</div>
 </div>

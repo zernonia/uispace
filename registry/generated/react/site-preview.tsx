@@ -10,6 +10,9 @@ export interface SitePreviewProps {
   subheading?: string
   pages: PreviewPage[]
   onOpen?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function SitePreview(props: SitePreviewProps) {
@@ -31,7 +34,7 @@ export function SitePreview(props: SitePreviewProps) {
   }, [controller])
 
   return (
-    <section data-slot="site-preview" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="site-preview" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

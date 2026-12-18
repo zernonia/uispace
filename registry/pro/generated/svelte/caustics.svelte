@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createCaustics } from '@uispace/pro/caustics'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createCaustics({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="caustics" bind:this={root}>
+<div data-slot="caustics" bind:this={root} class={className}>
   <canvas data-slot="caustics-canvas" aria-hidden="true"></canvas>
   <div data-slot="caustics-content">{@render children?.()}</div>
 </div>

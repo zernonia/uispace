@@ -9,6 +9,8 @@ export interface LavaLampProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function LavaLamp(props: LavaLampProps) {
@@ -24,7 +26,7 @@ export function LavaLamp(props: LavaLampProps) {
   }, [controller])
 
   return (
-    <div data-slot="lava-lamp" ref={root}>
+    <div data-slot="lava-lamp" ref={root} className={props.className}>
       <canvas data-slot="lava-lamp-canvas" aria-hidden="true"></canvas>
       <div data-slot="lava-lamp-content">{props.children}</div>
     </div>

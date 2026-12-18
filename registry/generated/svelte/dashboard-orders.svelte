@@ -6,11 +6,12 @@
 
   import { Tabs, TabsIndicator, TabsList, TabsTab } from '@ui-sdk/svelte/tabs'
 
-  let { heading, orders, currency, onrefund }: {
+  let { heading, orders, currency, onrefund, class: className }: {
     heading?: string
     orders: Order[]
     currency?: string
     onrefund?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createDashboardOrders({
@@ -36,7 +37,7 @@
   })
 </script>
 
-<section data-slot="dashboard-orders" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="dashboard-orders" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="dashboard-orders-card">
     <header data-slot="dashboard-orders-head">
       <h2>{view.heading}</h2>

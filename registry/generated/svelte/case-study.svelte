@@ -4,7 +4,7 @@
   import { onMount, untrack } from 'svelte'
   import { createCaseStudy, type CaseMetric } from '@uispace/core/blocks/case-study'
 
-  let { company, quote, author, byline, metrics, hue, link, onread }: {
+  let { company, quote, author, byline, metrics, hue, link, onread, class: className }: {
     company: string
     quote: string
     author: string
@@ -13,6 +13,7 @@
     hue?: number
     link?: string
     onread?: (event: Record<string, never>) => void
+    class?: string
   } = $props()
 
   const controller = createCaseStudy({
@@ -46,7 +47,7 @@
   })
 </script>
 
-<section data-slot="case-study" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} style:--hue={view.hue}>
+<section data-slot="case-study" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className} style:--hue={view.hue}>
   <div data-slot="case-study-card">
     <div data-slot="case-study-quote">
       <p data-slot="case-study-company"><i aria-hidden="true">{view.mark}</i>{view.company}</p>

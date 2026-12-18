@@ -8,7 +8,7 @@ import { createCrystal } from '@uispace/pro/crystal'
   selector: 'us-crystal',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="crystal">
+    <div data-slot="crystal" [attr.class]="hostClass()">
       <canvas data-slot="crystal-canvas" aria-hidden="true"></canvas>
       <div data-slot="crystal-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createCrystal } from '@uispace/pro/crystal'
 export class Crystal {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-crystal>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createCrystal({
     colors: undefined,

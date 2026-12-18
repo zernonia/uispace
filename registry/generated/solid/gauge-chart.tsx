@@ -10,6 +10,9 @@ export interface GaugeChartProps {
   label?: string
   zones?: GaugeZone[]
   format?: Intl.NumberFormatOptions
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function GaugeChart(props: GaugeChartProps) {
@@ -41,7 +44,7 @@ export function GaugeChart(props: GaugeChartProps) {
   })
 
   return (
-    <figure data-slot="gauge-chart" role="meter" ref={root} aria-label={state().label || 'Gauge'} aria-valuenow={state().valueNow} aria-valuemin={state().valueMin} aria-valuemax={state().valueMax} aria-valuetext={state().valueText} data-tone={state().tone}>
+    <figure data-slot="gauge-chart" role="meter" ref={root} aria-label={state().label || 'Gauge'} aria-valuenow={state().valueNow} aria-valuemin={state().valueMin} aria-valuemax={state().valueMax} aria-valuetext={state().valueText} data-tone={state().tone} class={props.class}>
       <svg data-slot="gauge-chart-svg" viewBox="0 0 200 112" aria-hidden="true">
         <path data-slot="gauge-chart-track" d="M20,100 A80,80 0 0 1 180,100"></path>
         <For each={state().arcs} keyed={(z: any) => z.id}>

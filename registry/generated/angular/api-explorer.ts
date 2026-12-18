@@ -13,7 +13,7 @@ import { JsonViewer } from './json-viewer'
   imports: [NativeSelect, Spinner, CodeBlock, JsonViewer],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="api-explorer" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="api-explorer" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -47,6 +47,8 @@ export class ApiExplorer {
   readonly endpoints = input.required<Endpoint[]>()
   readonly base = input<string>()
   readonly send = output<{ id: string }>()
+  /** The class on <us-api-explorer>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createApiExplorer({
     heading: undefined,

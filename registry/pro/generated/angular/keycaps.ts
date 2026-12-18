@@ -8,7 +8,7 @@ import { createKeycaps } from '@uispace/pro/keycaps'
   selector: 'us-keycaps',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="keycaps">
+    <div data-slot="keycaps" [attr.class]="hostClass()">
       <canvas data-slot="keycaps-canvas" aria-hidden="true"></canvas>
       <div data-slot="keycaps-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createKeycaps } from '@uispace/pro/keycaps'
 export class Keycaps {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-keycaps>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createKeycaps({
     colors: undefined,

@@ -7,6 +7,9 @@ import { createTerminal, type TerminalLine } from '@uispace/core/terminal'
 export interface TerminalProps {
   lines: TerminalLine[]
   heading?: string
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Terminal(props: TerminalProps) {
@@ -23,7 +26,7 @@ export function Terminal(props: TerminalProps) {
   }, [controller])
 
   return (
-    <div data-slot="terminal" ref={root} data-done={state.done ? '' : undefined}>
+    <div data-slot="terminal" ref={root} data-done={state.done ? '' : undefined} className={props.className}>
       <div data-slot="terminal-bar">
         <span data-slot="terminal-dots" aria-hidden="true"></span>
         <span data-slot="terminal-title">{state.title}</span>

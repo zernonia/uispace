@@ -7,6 +7,9 @@ export interface LogosMarqueeProps {
   heading?: string
   logos: string[]
   duration?: number
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function LogosMarquee(props: LogosMarqueeProps) {
@@ -32,7 +35,7 @@ export function LogosMarquee(props: LogosMarqueeProps) {
   })
 
   return (
-    <section data-slot="logos-marquee" data-block="" ref={root} style={{ '--duration': state().duration }}>
+    <section data-slot="logos-marquee" data-block="" ref={root} class={props.class} style={{ '--duration': state().duration }}>
       <Show when={state().heading}>
         <p data-slot="logos-marquee-heading">{state().heading}</p>
       </Show>

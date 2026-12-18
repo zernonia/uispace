@@ -8,6 +8,9 @@ export interface TeamGridProps {
   title: string
   subtitle?: string
   members: Member[]
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function TeamGrid(props: TeamGridProps) {
@@ -25,7 +28,7 @@ export function TeamGrid(props: TeamGridProps) {
   }, [controller])
 
   return (
-    <section data-slot="team-grid" data-block="" ref={root}>
+    <section data-slot="team-grid" data-block="" ref={root} className={props.className}>
       <header data-slot="block-head"><h2>{state.title}</h2><p>{state.subtitle}</p></header>
       <ul data-slot="team-grid-list">
         {state.members.map((m) => (

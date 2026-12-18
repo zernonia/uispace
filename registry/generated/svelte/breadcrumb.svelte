@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createBreadcrumb, type Crumb } from '@uispace/core/breadcrumb'
 
-  let { items, max }: {
+  let { items, max, class: className }: {
     items: Crumb[]
     max?: number
+    class?: string
   } = $props()
 
   const controller = createBreadcrumb({
@@ -29,7 +30,7 @@
   })
 </script>
 
-<nav aria-label="Breadcrumb" data-slot="breadcrumb-nav" bind:this={root}>
+<nav aria-label="Breadcrumb" data-slot="breadcrumb-nav" bind:this={root} class={className}>
   <ol data-slot="breadcrumb">
     {#each view.entries as crumb (crumb.id)}
       <li data-slot="breadcrumb-item">

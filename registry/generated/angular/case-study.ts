@@ -8,7 +8,7 @@ import { createCaseStudy, type CaseMetric } from '@uispace/core/blocks/case-stud
   selector: 'us-case-study',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="case-study" data-block [attr.data-visible]="state().visible ? '' : undefined" [style.--hue]="state().hue">
+    <section data-slot="case-study" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()" [style.--hue]="state().hue">
       <div data-slot="case-study-card">
         <div data-slot="case-study-quote">
           <p data-slot="case-study-company">
@@ -47,6 +47,8 @@ export class CaseStudy {
   readonly hue = input<number>()
   readonly link = input<string>()
   readonly read = output<Record<string, never>>()
+  /** The class on <us-case-study>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createCaseStudy({
     company: undefined as unknown as string,

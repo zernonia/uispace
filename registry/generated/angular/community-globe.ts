@@ -10,7 +10,7 @@ import { GlobeMap } from './globe-map'
   imports: [GlobeMap],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="community-globe" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="community-globe" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -59,6 +59,8 @@ export class CommunityGlobe {
   readonly members = input.required<CommunityMember[]>()
   readonly awakeOnly = input<boolean>()
   readonly select = output<{ id: string }>()
+  /** The class on <us-community-globe>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createCommunityGlobe({
     heading: undefined,

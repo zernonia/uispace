@@ -8,7 +8,7 @@ import { createWaveLines } from '@uispace/scenes/wave-lines'
   selector: 'us-wave-lines',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="wave-lines">
+    <div data-slot="wave-lines" [attr.class]="hostClass()">
       <canvas data-slot="wave-lines-canvas" aria-hidden="true"></canvas>
       <div data-slot="wave-lines-content">
         <ng-content>
@@ -20,6 +20,9 @@ import { createWaveLines } from '@uispace/scenes/wave-lines'
 })
 export class WaveLines {
   readonly color = input<string>()
+
+  /** The class on <us-wave-lines>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createWaveLines({
     color: undefined,

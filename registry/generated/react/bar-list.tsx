@@ -9,6 +9,9 @@ export interface BarListProps {
   limit?: number
   valueLabel?: string
   format?: Intl.NumberFormatOptions
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function BarList(props: BarListProps) {
@@ -27,7 +30,7 @@ export function BarList(props: BarListProps) {
   }, [controller])
 
   return (
-    <figure data-slot="bar-list" ref={root}>
+    <figure data-slot="bar-list" ref={root} className={props.className}>
       <ol data-slot="bar-list-rows" aria-label={'Ranked by ' + state.valueLabel}>
         {state.rows.map((r) => (
           <li key={r.id} data-slot="bar-list-row" style={{ '--w': r.width, '--i': r.index } as CSSProperties}>

@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createWaterfallChart, type WaterfallStep } from '@uispace/core/waterfall-chart'
 
-  let { data, format }: {
+  let { data, format, class: className }: {
     data: WaterfallStep[]
     format?: Intl.NumberFormatOptions
+    class?: string
   } = $props()
 
   const controller = createWaterfallChart({
@@ -29,7 +30,7 @@
   })
 </script>
 
-<figure data-slot="waterfall-chart" bind:this={root}>
+<figure data-slot="waterfall-chart" bind:this={root} class={className}>
   <div data-slot="waterfall-chart-key" aria-hidden="true">
     <span data-kind="up">{'Increase'}</span>
     <span data-kind="down">{'Decrease'}</span>

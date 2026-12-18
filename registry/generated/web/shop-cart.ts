@@ -25,6 +25,12 @@ export class ShopCartElement extends HTMLElement {
     onCheckout: (detail) => this.dispatchEvent(new CustomEvent('checkout', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #heading?: string
   get heading(): string | undefined { return this.#heading }
@@ -115,6 +121,8 @@ export class ShopCartElement extends HTMLElement {
     defineProductCard()
     defineOrderSummary()
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -152,6 +160,7 @@ export class ShopCartElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
+      attr(n0, 'class', this.className)
       n1show(Boolean(state.heading))
       if (n8.name !== (state.name)) n8.name = state.name
       if (n8.price !== (state.price)) n8.price = state.price
@@ -167,6 +176,7 @@ export class ShopCartElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'shop-cart', controller: controller, agent: {'actions':{'add':'Put the product in the cart: pass the colour and the size.'}} })
     controller.mount(root)
   }
@@ -174,6 +184,7 @@ export class ShopCartElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

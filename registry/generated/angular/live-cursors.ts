@@ -8,7 +8,7 @@ import { createLiveCursors, type Peer } from '@uispace/core/live-cursors'
   selector: 'us-live-cursors',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="live-cursors">
+    <div data-slot="live-cursors" [attr.class]="hostClass()">
       <div data-slot="live-cursors-area" [attr.data-me]="state().me ? '' : undefined">
         <ng-content>
 
@@ -24,6 +24,9 @@ import { createLiveCursors, type Peer } from '@uispace/core/live-cursors'
 export class LiveCursors {
   readonly peers = input.required<Peer[]>()
   readonly you = input<string>()
+
+  /** The class on <us-live-cursors>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createLiveCursors({
     peers: [] as Peer[],

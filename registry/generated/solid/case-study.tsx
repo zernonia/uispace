@@ -12,6 +12,9 @@ export interface CaseStudyProps {
   hue?: number
   link?: string
   onRead?: (event: Record<string, never>) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function CaseStudy(props: CaseStudyProps) {
@@ -46,7 +49,7 @@ export function CaseStudy(props: CaseStudyProps) {
   })
 
   return (
-    <section data-slot="case-study" data-block="" ref={root} data-visible={state().visible ? '' : undefined} style={{ '--hue': state().hue }}>
+    <section data-slot="case-study" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class} style={{ '--hue': state().hue }}>
       <div data-slot="case-study-card">
         <div data-slot="case-study-quote">
           <p data-slot="case-study-company"><i aria-hidden="true">{state().mark}</i>{state().company}</p>

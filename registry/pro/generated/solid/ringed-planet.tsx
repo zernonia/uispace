@@ -9,6 +9,8 @@ export interface RingedPlanetProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function RingedPlanet(props: RingedPlanetProps) {
@@ -32,7 +34,7 @@ export function RingedPlanet(props: RingedPlanetProps) {
   })
 
   return (
-    <div data-slot="ringed-planet" ref={root}>
+    <div data-slot="ringed-planet" ref={root} class={props.class}>
       <canvas data-slot="ringed-planet-canvas" aria-hidden="true"></canvas>
       <div data-slot="ringed-planet-content">{props.children}</div>
     </div>

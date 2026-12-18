@@ -4,11 +4,12 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createCompareSlider } from '@uispace/core/compare-slider'
 
-  let { position, onchange, before, after }: {
+  let { position, onchange, before, after, class: className }: {
     position?: number
     onchange?: (event: { position: number }) => void
     before?: Snippet
     after?: Snippet
+    class?: string
   } = $props()
 
   const controller = createCompareSlider({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="compare-slider" tabindex="0" role="slider" aria-label="Before and after" aria-valuemin="0" aria-valuemax="100" bind:this={root} aria-valuenow={view.rounded} aria-valuetext={view.label}>
+<div data-slot="compare-slider" tabindex="0" role="slider" aria-label="Before and after" aria-valuemin="0" aria-valuemax="100" bind:this={root} aria-valuenow={view.rounded} aria-valuetext={view.label} class={className}>
   <div data-slot="compare-slider-after">{@render after?.()}</div>
   <div data-slot="compare-slider-before">{@render before?.()}</div>
   <span data-slot="compare-slider-handle" aria-hidden="true"></span>

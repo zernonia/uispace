@@ -11,7 +11,7 @@ import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
   imports: [Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="onboarding-welcome" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="onboarding-welcome" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="onboarding-welcome-card" [attr.data-last]="state().last ? '' : undefined">
         <div data-slot="onboarding-welcome-top">
           <span data-slot="onboarding-welcome-progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-label="Progress" [attr.aria-valuenow]="state().step + 1" [style.--pct]="state().pct"></span>
@@ -74,6 +74,8 @@ export class OnboardingWelcome {
   readonly roles = input.required<Choice[]>()
   readonly interests = input.required<Choice[]>()
   readonly finish = output<{ role: string; interests: string[] }>()
+  /** The class on <us-onboarding-welcome>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createOnboardingWelcome({
     product: undefined,

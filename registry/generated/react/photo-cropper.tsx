@@ -12,6 +12,9 @@ export interface PhotoCropperProps {
   shape?: 'rect' | 'round'
   maxZoom?: number
   onCropChange?: (event: { pixels: CropArea; percent: CropArea; zoom: number; rotation: number }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function PhotoCropper(props: PhotoCropperProps) {
@@ -36,7 +39,7 @@ export function PhotoCropper(props: PhotoCropperProps) {
   }, [controller])
 
   return (
-    <figure data-slot="photo-cropper" ref={root} data-moving={state.moving ? '' : undefined} data-round={state.round ? '' : undefined} data-ready={state.ready ? '' : undefined}>
+    <figure data-slot="photo-cropper" ref={root} data-moving={state.moving ? '' : undefined} data-round={state.round ? '' : undefined} data-ready={state.ready ? '' : undefined} className={props.className}>
       <div data-slot="photo-cropper-stage" tabIndex={0} role="group" aria-roledescription="image cropper" aria-label="Drag to move the image, arrow keys to nudge it, + and − to zoom, R to rotate" style={{ '--fw': state.frame.w, '--fh': state.frame.h } as CSSProperties}>
         <img data-slot="photo-cropper-image" decoding="async" draggable="false" src={state.image} alt={state.alt} style={{ '--w': state.media.w, '--h': state.media.h, '--x': state.media.x, '--y': state.media.y, '--zoom': state.media.zoom, '--scale': state.media.scale, '--rotate': state.media.rotate } as CSSProperties} />
         <div data-slot="photo-cropper-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>

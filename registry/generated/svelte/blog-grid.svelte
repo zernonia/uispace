@@ -4,12 +4,13 @@
   import { onMount, untrack } from 'svelte'
   import { createBlogGrid, type Post } from '@uispace/core/blocks/blog-grid'
 
-  let { title, subtitle, posts, all, onopen }: {
+  let { title, subtitle, posts, all, onopen, class: className }: {
     title: string
     subtitle?: string
     posts: Post[]
     all?: string
     onopen?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createBlogGrid({
@@ -37,7 +38,7 @@
   })
 </script>
 
-<section data-slot="blog-grid" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="blog-grid" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
   <div data-slot="blog-grid-chips" role="group" aria-label="Categories">
     {#each view.chips as c (c.id)}

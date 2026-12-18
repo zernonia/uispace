@@ -6,6 +6,9 @@ import { createBreadcrumb, type Crumb } from '@uispace/core/breadcrumb'
 export interface BreadcrumbProps {
   items: Crumb[]
   max?: number
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Breadcrumb(props: BreadcrumbProps) {
@@ -29,7 +32,7 @@ export function Breadcrumb(props: BreadcrumbProps) {
   })
 
   return (
-    <nav aria-label="Breadcrumb" data-slot="breadcrumb-nav" ref={root}>
+    <nav aria-label="Breadcrumb" data-slot="breadcrumb-nav" ref={root} class={props.class}>
       <ol data-slot="breadcrumb">
         <For each={state().entries} keyed={(crumb: any) => crumb.id}>
           {(crumb$: () => any) => (

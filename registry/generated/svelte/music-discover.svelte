@@ -6,11 +6,12 @@
   import SwipeDeck from './swipe-deck.svelte'
   import PinList from './pin-list.svelte'
 
-  let { heading, subheading, albums, onkeep }: {
+  let { heading, subheading, albums, onkeep, class: className }: {
     heading?: string
     subheading?: string
     albums: SwipeDeckItem[]
     onkeep?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createMusicDiscover({
@@ -36,7 +37,7 @@
   })
 </script>
 
-<section data-slot="music-discover" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="music-discover" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

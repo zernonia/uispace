@@ -8,7 +8,7 @@ import { createVinylPlayer } from '@uispace/pro/vinyl-player'
   selector: 'us-vinyl-player',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="vinyl-player">
+    <div data-slot="vinyl-player" [attr.class]="hostClass()">
       <canvas data-slot="vinyl-player-canvas" aria-hidden="true"></canvas>
       <div data-slot="vinyl-player-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createVinylPlayer } from '@uispace/pro/vinyl-player'
 export class VinylPlayer {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-vinyl-player>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createVinylPlayer({
     colors: undefined,

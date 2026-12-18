@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createFileUpload } from '@uispace/core/file-upload'
 
-  let { accept, maxMb, hint, onupload }: {
+  let { accept, maxMb, hint, onupload, class: className }: {
     accept?: string
     maxMb?: number
     hint?: string
     onupload?: (event: { name: string }) => void
+    class?: string
   } = $props()
 
   const controller = createFileUpload({
@@ -34,7 +35,7 @@
   })
 </script>
 
-<div data-slot="file-upload" bind:this={root}>
+<div data-slot="file-upload" bind:this={root} class={className}>
   <div data-slot="file-upload-zone" data-over={view.over ? '' : undefined}>
     <span data-slot="file-upload-icon" aria-hidden="true"></span>
     <p data-slot="file-upload-prompt">

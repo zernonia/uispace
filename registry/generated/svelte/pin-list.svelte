@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createPinList, type PinItem } from '@uispace/core/pin-list'
 
-  let { items, onpinchange }: {
+  let { items, onpinchange, class: className }: {
     items: PinItem[]
     onpinchange?: (event: { item: PinItem; pinned: boolean }) => void
+    class?: string
   } = $props()
 
   const controller = createPinList({
@@ -28,7 +29,7 @@
   })
 </script>
 
-<div data-slot="pin-list" bind:this={root}>
+<div data-slot="pin-list" bind:this={root} class={className}>
   {#if view.pinned.length}
     <p data-slot="pin-list-heading">Pinned</p>
   {/if}

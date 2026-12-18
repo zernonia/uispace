@@ -318,7 +318,9 @@ async function render(browser, url) {
     mounted: Object.fromEntries(want.map((s) => [s, !!document.querySelector(`[data-slot="${s}"]`)])),
     blocks: document.querySelectorAll('[data-template] [data-slot="template-section"]').length,
     themed: !!getComputedStyle(document.documentElement).getPropertyValue('--us-spring-snappy-duration').trim(),
-  }), MOUNTED).catch(() => ({ mounted: {}, blocks: 0, themed: false }))
+    // The page gives the stat card a class: it lands on the card's root, as on any element.
+    classed: !!document.querySelector('[data-slot="stat-card"].install-class'),
+  }), MOUNTED).catch(() => ({ mounted: {}, blocks: 0, themed: false, classed: false }))
   await page.close()
   return { status, errors, ...found }
 }
@@ -374,8 +376,8 @@ for (const p of PROJECTS.filter((x) => !ONLY.length || ONLY.includes(x.id))) {
       try { process.kill(-child.pid) } catch {}
     }
     const missing = Object.entries(view.mounted).filter(([, m]) => !m).map(([s]) => s)
-    ok = view.status === 200 && !view.errors.length && !missing.length && view.blocks === 11 && view.themed
-    log(`  ${ok ? '✓' : '✗'} Render: HTTP ${view.status}, ${MOUNTED.length - missing.length}/${MOUNTED.length} mounted, template ${view.blocks}/11 blocks, theme ${view.themed ? 'loaded' : 'missing'}${view.errors.length ? `, errors:\n      ${view.errors.join('\n      ')}` : ''}${missing.length ? `, missing: ${missing.join(', ')}` : ''}`)
+    ok = view.status === 200 && !view.errors.length && !missing.length && view.blocks === 11 && view.themed && view.classed
+    log(`  ${ok ? '✓' : '✗'} Render: HTTP ${view.status}, ${MOUNTED.length - missing.length}/${MOUNTED.length} mounted, template ${view.blocks}/11 blocks, theme ${view.themed ? 'loaded' : 'missing'}, class on the root ${view.classed ? 'yes' : 'no'}${view.errors.length ? `, errors:\n      ${view.errors.join('\n      ')}` : ''}${missing.length ? `, missing: ${missing.join(', ')}` : ''}`)
   }
   results.push({
     id: p.id, framework: p.framework, state: p.state, stack: p.stack, via: p.via, ok,

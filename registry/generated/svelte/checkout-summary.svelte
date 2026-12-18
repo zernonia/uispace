@@ -6,12 +6,13 @@
 
   import { Radio, RadioGroup } from '@ui-sdk/svelte/radio'
 
-  let { lines, deliveries, currency, tax, onplace }: {
+  let { lines, deliveries, currency, tax, onplace, class: className }: {
     lines: CheckoutLine[]
     deliveries: Delivery[]
     currency?: string
     tax?: number
     onplace?: (event: { total: number; delivery: string }) => void
+    class?: string
   } = $props()
 
   const controller = createCheckoutSummary({
@@ -39,7 +40,7 @@
   })
 </script>
 
-<section data-slot="checkout-summary" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="checkout-summary" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="checkout-summary-grid" data-done={view.done ? '' : undefined}>
     <div data-slot="checkout-summary-main">
       {#if !view.done}

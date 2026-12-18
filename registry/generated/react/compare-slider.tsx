@@ -9,6 +9,8 @@ export interface CompareSliderProps {
   onChange?: (event: { position: number }) => void
   before?: ReactNode
   after?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function CompareSlider(props: CompareSliderProps) {
@@ -28,7 +30,7 @@ export function CompareSlider(props: CompareSliderProps) {
   }, [controller])
 
   return (
-    <div data-slot="compare-slider" tabIndex={0} role="slider" aria-label="Before and after" aria-valuemin={0} aria-valuemax={100} ref={root} aria-valuenow={state.rounded} aria-valuetext={state.label}>
+    <div data-slot="compare-slider" tabIndex={0} role="slider" aria-label="Before and after" aria-valuemin={0} aria-valuemax={100} ref={root} aria-valuenow={state.rounded} aria-valuetext={state.label} className={props.className}>
       <div data-slot="compare-slider-after">{props.after}</div>
       <div data-slot="compare-slider-before">{props.before}</div>
       <span data-slot="compare-slider-handle" aria-hidden="true"></span>

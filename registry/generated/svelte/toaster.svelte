@@ -4,8 +4,9 @@
   import { onMount, untrack } from 'svelte'
   import { createToaster, type ToastStore } from '@uispace/core/toaster'
 
-  let { store }: {
+  let { store, class: className }: {
     store?: ToastStore
+    class?: string
   } = $props()
 
   const controller = createToaster({
@@ -26,7 +27,7 @@
   })
 </script>
 
-<section data-slot="toaster" aria-label="Notifications" aria-live="polite" bind:this={root} data-expanded={view.expanded ? '' : undefined}>
+<section data-slot="toaster" aria-label="Notifications" aria-live="polite" bind:this={root} data-expanded={view.expanded ? '' : undefined} class={className}>
   {#each view.toasts as item (item.id)}
     <div data-slot="toaster-toast" role="status" data-toast-id={item.id} data-leaving={item.leaving ? '' : undefined}>
       <div data-slot="toaster-toast-title">{item.title}</div>

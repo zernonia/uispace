@@ -11,7 +11,7 @@ import { TileMap } from './tile-map'
   imports: [InputGroup, TileMap],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="store-locator" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="store-locator" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -54,6 +54,8 @@ export class StoreLocator {
   readonly query = input<string>()
   readonly selected = input<string>()
   readonly select = output<{ id: string }>()
+  /** The class on <us-store-locator>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createStoreLocator({
     heading: undefined,

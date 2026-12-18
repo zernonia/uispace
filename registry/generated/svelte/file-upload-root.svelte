@@ -5,12 +5,13 @@
   import { createFileUpload } from '@uispace/core/file-upload'
   import { setFileUploadContext } from './file-upload-context'
 
-  let { accept, maxMb, hint, onupload, children }: {
+  let { accept, maxMb, hint, onupload, children, class: className }: {
     accept?: string
     maxMb?: number
     hint?: string
     onupload?: (event: { name: string }) => void
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createFileUpload({
@@ -37,7 +38,7 @@
   })
 </script>
 
-<div data-slot="file-upload" bind:this={root}>
+<div data-slot="file-upload" bind:this={root} class={className}>
   {@render children?.()}
   <input type="file" multiple hidden data-slot="file-upload-input" tabindex="-1" accept={view.accept} />
 </div>

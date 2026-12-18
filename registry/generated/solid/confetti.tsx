@@ -8,6 +8,8 @@ export interface ConfettiProps {
   colors?: string[]
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Confetti(props: ConfettiProps) {
@@ -29,7 +31,7 @@ export function Confetti(props: ConfettiProps) {
   })
 
   return (
-    <span data-slot="confetti" ref={root}>
+    <span data-slot="confetti" ref={root} class={props.class}>
       <canvas data-slot="confetti-canvas" aria-hidden="true"></canvas>
       {props.children}
     </span>

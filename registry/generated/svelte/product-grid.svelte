@@ -6,12 +6,13 @@
 
   import { Radio, RadioGroup } from '@ui-sdk/svelte/radio'
 
-  let { heading, subheading, items, currency, onadd }: {
+  let { heading, subheading, items, currency, onadd, class: className }: {
     heading: string
     subheading?: string
     items: ShopItem[]
     currency?: string
     onadd?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createProductGrid({
@@ -39,7 +40,7 @@
   })
 </script>
 
-<section data-slot="product-grid" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="product-grid" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="product-grid-head">
     <div><h2>{view.heading}</h2><p>{view.subheading}</p></div>
     <RadioGroup data-part="product-grid-sort" data-variant="chips" aria-label="Sort" value={view.sortPick} onValueChange={($value: any) => controller.sort($value)}>

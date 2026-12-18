@@ -9,6 +9,9 @@ export interface UsageMeterProps {
   plan?: string
   resets?: string
   onUpgrade?: (event: Record<string, never>) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function UsageMeter(props: UsageMeterProps) {
@@ -30,7 +33,7 @@ export function UsageMeter(props: UsageMeterProps) {
   }, [controller])
 
   return (
-    <section data-slot="usage-meter" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="usage-meter" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <header data-slot="usage-meter-head">
         <div>
           <h3>{state.plan}</h3>

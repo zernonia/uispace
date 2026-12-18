@@ -11,6 +11,9 @@ export interface NotFoundProps {
   placeholder?: string
   onFind?: (event: { query: string }) => void
   onNavigate?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function NotFound(props: NotFoundProps) {
@@ -42,7 +45,7 @@ export function NotFound(props: NotFoundProps) {
   })
 
   return (
-    <section data-slot="not-found" data-block="" ref={root}>
+    <section data-slot="not-found" data-block="" ref={root} class={props.class}>
       <div data-slot="not-found-layout">
         <p data-slot="not-found-code">
           <span data-slot="sr-only">{'Error ' + state().code}</span>

@@ -8,7 +8,7 @@ import { createSandDunes } from '@uispace/scenes/sand-dunes'
   selector: 'us-sand-dunes',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="sand-dunes">
+    <div data-slot="sand-dunes" [attr.class]="hostClass()">
       <canvas data-slot="sand-dunes-canvas" aria-hidden="true"></canvas>
       <div data-slot="sand-dunes-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createSandDunes } from '@uispace/scenes/sand-dunes'
 export class SandDunes {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-sand-dunes>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSandDunes({
     colors: undefined,

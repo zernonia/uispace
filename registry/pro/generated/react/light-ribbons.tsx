@@ -9,6 +9,8 @@ export interface LightRibbonsProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function LightRibbons(props: LightRibbonsProps) {
@@ -24,7 +26,7 @@ export function LightRibbons(props: LightRibbonsProps) {
   }, [controller])
 
   return (
-    <div data-slot="light-ribbons" ref={root}>
+    <div data-slot="light-ribbons" ref={root} className={props.className}>
       <canvas data-slot="light-ribbons-canvas" aria-hidden="true"></canvas>
       <div data-slot="light-ribbons-content">{props.children}</div>
     </div>

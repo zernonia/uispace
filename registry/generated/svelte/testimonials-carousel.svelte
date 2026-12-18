@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createTestimonialsCarousel, type Quote } from '@uispace/core/blocks/testimonials-carousel'
 
-  let { heading, items, interval }: {
+  let { heading, items, interval, class: className }: {
     heading?: string
     items: Quote[]
     interval?: number
+    class?: string
   } = $props()
 
   const controller = createTestimonialsCarousel({
@@ -32,7 +33,7 @@
   })
 </script>
 
-<section data-slot="testimonials-carousel" data-block="" aria-roledescription="carousel" aria-label="Testimonials" bind:this={root} data-direction={view.direction}>
+<section data-slot="testimonials-carousel" data-block="" aria-roledescription="carousel" aria-label="Testimonials" bind:this={root} data-direction={view.direction} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2></header>
   {/if}

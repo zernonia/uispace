@@ -8,7 +8,7 @@ import { createFileTree, type FileNode } from '@uispace/core/file-tree'
   selector: 'us-file-tree',
   host: { style: 'display: contents' },
   template: `
-    <div role="tree" aria-label="Files" data-slot="file-tree">
+    <div role="tree" aria-label="Files" data-slot="file-tree" [attr.class]="hostClass()">
       @for (row of state().rows; track row.id) {
         <button type="button" role="treeitem" data-slot="file-tree-row" [attr.data-id]="row.id" [attr.data-kind]="row.folder ? 'folder' : 'file'" [attr.data-ext]="row.ext" [attr.aria-expanded]="row.folder ? (row.open ? 'true' : 'false') : undefined" [attr.aria-selected]="row.selected ? 'true' : 'false'" [attr.tabindex]="row.tabindex" (click)="controller.choose(row.id)" [style.--depth]="row.depth">
           <span data-slot="file-tree-icon" aria-hidden="true"></span>
@@ -21,6 +21,8 @@ import { createFileTree, type FileNode } from '@uispace/core/file-tree'
 export class FileTree {
   readonly items = input.required<FileNode[]>()
   readonly select = output<{ id: string; path: string }>()
+  /** The class on <us-file-tree>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createFileTree({
     items: [] as FileNode[],

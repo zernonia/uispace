@@ -6,6 +6,9 @@ import { createSortableList, type SortableItem } from '@uispace/core/sortable-li
 export interface SortableListProps {
   items: SortableItem[]
   onReorder?: (event: { items: SortableItem[]; item: SortableItem; from: number; to: number }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function SortableList(props: SortableListProps) {
@@ -28,7 +31,7 @@ export function SortableList(props: SortableListProps) {
   })
 
   return (
-    <ul data-slot="sortable-list" ref={root}>
+    <ul data-slot="sortable-list" ref={root} class={props.class}>
       <For each={state().items} keyed={(item: any) => item.id}>
         {(item$: () => any) => (
           <li data-slot="sortable-item" data-id={item$().id}>

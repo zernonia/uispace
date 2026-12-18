@@ -11,7 +11,7 @@ import { ProgressRing } from './progress-ring'
   imports: [VideoPlayer, ProgressRing],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="video-course" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="video-course" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -55,6 +55,8 @@ export class VideoCourse {
   readonly poster = input<string>()
   readonly src = input<string>()
   readonly complete = output<{ id: string; done: number; total: number }>()
+  /** The class on <us-video-course>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createVideoCourse({
     heading: undefined,

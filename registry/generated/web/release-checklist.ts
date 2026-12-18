@@ -18,6 +18,12 @@ export class ReleaseChecklistElement extends HTMLElement {
     onRelease: (detail) => this.dispatchEvent(new CustomEvent('release', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #heading?: string
   get heading(): string | undefined { return this.#heading }
@@ -60,6 +66,8 @@ export class ReleaseChecklistElement extends HTMLElement {
     defineRelativeTime()
     defineTodoCheck()
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -124,6 +132,7 @@ export class ReleaseChecklistElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
+      attr(n0, 'class', this.className)
       n1show(Boolean(state.heading))
       attr(n7, 'data-released', state.released ? '' : undefined)
       if (n9.value !== (state.percent)) n9.value = state.percent
@@ -138,6 +147,7 @@ export class ReleaseChecklistElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'release-checklist', controller: controller, agent: {'actions':{'toggle':'Tick or untick a step: pass its id and true or false.','release':'Release. Every step must be ticked first.'},'confirm':{'release':'Release.'}} })
     controller.mount(root)
   }
@@ -145,6 +155,7 @@ export class ReleaseChecklistElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

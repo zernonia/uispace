@@ -8,7 +8,7 @@ import { createSparkline } from '@uispace/core/sparkline'
   selector: 'us-sparkline',
   host: { style: 'display: contents' },
   template: `
-    <span data-slot="sparkline" role="img" [attr.aria-label]="state().aria" [attr.data-tone]="state().tone">
+    <span data-slot="sparkline" role="img" [attr.aria-label]="state().aria" [attr.data-tone]="state().tone" [attr.class]="hostClass()">
       <svg data-slot="sparkline-svg" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
         <path data-slot="sparkline-area" [attr.d]="state().area"></path>
         <path data-slot="sparkline-line" [attr.d]="state().line"></path>
@@ -22,6 +22,9 @@ export class Sparkline {
   readonly label = input<string>()
   readonly tone = input<'auto' | 'neutral' | 'up' | 'down'>()
   readonly format = input<Intl.NumberFormatOptions>()
+
+  /** The class on <us-sparkline>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSparkline({
     data: [] as number[],

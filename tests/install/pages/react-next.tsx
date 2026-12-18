@@ -16,7 +16,7 @@ export default function Page() {
   return (
     <main style={{ display: 'grid', gap: 24, padding: 24, maxWidth: 900 }}>
       <Button>UI SDK button</Button>
-      <StatCard label="Revenue" value={48210} previous={42000} format="currency" points={[1, 3, 2, 5, 4, 6]} />
+      <StatCard className="install-class" label="Revenue" value={48210} previous={42000} format="currency" points={[1, 3, 2, 5, 4, 6]} />
       <ThemeToggle />
       <AreaChart series={series} data={data} />
       <PricingSlider title="Pricing" unit="events" stops={stops} />

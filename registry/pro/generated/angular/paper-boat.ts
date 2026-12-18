@@ -8,7 +8,7 @@ import { createPaperBoat } from '@uispace/pro/paper-boat'
   selector: 'us-paper-boat',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="paper-boat">
+    <div data-slot="paper-boat" [attr.class]="hostClass()">
       <canvas data-slot="paper-boat-canvas" aria-hidden="true"></canvas>
       <div data-slot="paper-boat-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createPaperBoat } from '@uispace/pro/paper-boat'
 export class PaperBoat {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-paper-boat>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createPaperBoat({
     colors: undefined,

@@ -8,7 +8,7 @@ import { createSnowGlobe } from '@uispace/pro/snow-globe'
   selector: 'us-snow-globe',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="snow-globe">
+    <div data-slot="snow-globe" [attr.class]="hostClass()">
       <canvas data-slot="snow-globe-canvas" aria-hidden="true"></canvas>
       <div data-slot="snow-globe-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createSnowGlobe } from '@uispace/pro/snow-globe'
 export class SnowGlobe {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-snow-globe>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSnowGlobe({
     colors: undefined,

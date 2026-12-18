@@ -12,7 +12,7 @@ import { BarList } from './bar-list'
   imports: [ToggleGroup, HeatmapMap, BarList],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="quake-watch" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="quake-watch" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -47,6 +47,8 @@ export class QuakeWatch {
   readonly thresholds = input<number[]>()
   readonly minimum = input<number>()
   readonly filter = output<{ minimum: number }>()
+  /** The class on <us-quake-watch>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createQuakeWatch({
     heading: undefined,

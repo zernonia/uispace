@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createDeployPipeline, type Stage } from '@uispace/core/deploy-pipeline'
 
-  let { stages, speed, onfinish }: {
+  let { stages, speed, onfinish, class: className }: {
     stages: Stage[]
     speed?: number
     onfinish?: (event: { ok: boolean; stage?: string }) => void
+    class?: string
   } = $props()
 
   const controller = createDeployPipeline({
@@ -31,7 +32,7 @@
   })
 </script>
 
-<section data-slot="deploy-pipeline" bind:this={root} data-running={view.running ? '' : undefined} data-failed={view.failed ? '' : undefined} data-done={view.done ? '' : undefined}>
+<section data-slot="deploy-pipeline" bind:this={root} data-running={view.running ? '' : undefined} data-failed={view.failed ? '' : undefined} data-done={view.done ? '' : undefined} class={className}>
   <header data-slot="deploy-pipeline-head">
     <p aria-live="polite">{view.summary}</p>
     <button type="button" data-slot="button" data-variant="solid" data-size="sm" disabled={view.running} onclick={() => controller.deploy()}>{view.action}</button>

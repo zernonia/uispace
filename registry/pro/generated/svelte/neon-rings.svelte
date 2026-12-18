@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createNeonRings } from '@uispace/pro/neon-rings'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createNeonRings({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="neon-rings" bind:this={root}>
+<div data-slot="neon-rings" bind:this={root} class={className}>
   <canvas data-slot="neon-rings-canvas" aria-hidden="true"></canvas>
   <div data-slot="neon-rings-content">{@render children?.()}</div>
 </div>

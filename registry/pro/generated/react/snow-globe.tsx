@@ -9,6 +9,8 @@ export interface SnowGlobeProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function SnowGlobe(props: SnowGlobeProps) {
@@ -24,7 +26,7 @@ export function SnowGlobe(props: SnowGlobeProps) {
   }, [controller])
 
   return (
-    <div data-slot="snow-globe" ref={root}>
+    <div data-slot="snow-globe" ref={root} className={props.className}>
       <canvas data-slot="snow-globe-canvas" aria-hidden="true"></canvas>
       <div data-slot="snow-globe-content">{props.children}</div>
     </div>

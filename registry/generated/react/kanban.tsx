@@ -9,6 +9,8 @@ export interface KanbanProps {
   onMove?: (event: { card: KanbanCard; from: string; to: string; index: number }) => void
   renderCard?: (card: KanbanCard) => ReactNode
   renderHeader?: (column: KanbanColumn) => ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Kanban(props: KanbanProps) {
@@ -28,7 +30,7 @@ export function Kanban(props: KanbanProps) {
   }, [controller])
 
   return (
-    <div data-slot="kanban" ref={root}>
+    <div data-slot="kanban" ref={root} className={props.className}>
       {state.columns.map((col) => (
         <section key={col.id} data-slot="kanban-column" data-id={col.id} aria-label={col.title}>
           <header data-slot="kanban-column-head">

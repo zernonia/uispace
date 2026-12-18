@@ -2,7 +2,7 @@
 // Wrap a button: clicking it bursts confetti from the click, tumbling and falling around it.
 // <us-confetti>: set `colors` as properties, listen for  (the event's detail); children fill the content.
 import { createConfetti } from '@uispace/core/confetti'
-import { slotted } from '@uispace/web/render'
+import { attr, slotted } from '@uispace/web/render'
 
 export class ConfettiElement extends HTMLElement {
 
@@ -11,6 +11,12 @@ export class ConfettiElement extends HTMLElement {
     colors: undefined,
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #colors?: string[]
   get colors(): string[] | undefined { return this.#colors }
@@ -23,6 +29,8 @@ export class ConfettiElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
     let root!: HTMLElement
@@ -46,10 +54,12 @@ export class ConfettiElement extends HTMLElement {
     if (n2render) n2.append(...[n2render()].flat())
     n0.append(n2)
     const update = () => {
+      attr(n0, 'class', this.className)
     }
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'confetti', controller: controller, agent: {'actions':{'burst':'Fire a burst of confetti from the centre.'}} })
     controller.mount(root)
   }
@@ -57,6 +67,7 @@ export class ConfettiElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

@@ -8,6 +8,9 @@ export interface HeatmapChartProps {
   unit?: string
   levels?: number
   format?: Intl.NumberFormatOptions
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function HeatmapChart(props: HeatmapChartProps) {
@@ -35,7 +38,7 @@ export function HeatmapChart(props: HeatmapChartProps) {
   })
 
   return (
-    <figure data-slot="heatmap-chart" ref={root} data-shown={state().shown ? '' : undefined} style={{ '--weeks': state().weeks }}>
+    <figure data-slot="heatmap-chart" ref={root} data-shown={state().shown ? '' : undefined} class={props.class} style={{ '--weeks': state().weeks }}>
       <div data-slot="heatmap-chart-scroll">
         <div data-slot="heatmap-chart-months" aria-hidden="true">
           <For each={state().months} keyed={(m: any) => m.id}>

@@ -12,6 +12,9 @@ export interface HeroRotatingProps {
   secondary?: string
   interval?: number
   onAction?: (event: { action: 'primary' | 'secondary' }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function HeroRotating(props: HeroRotatingProps) {
@@ -36,7 +39,7 @@ export function HeroRotating(props: HeroRotatingProps) {
   }, [controller])
 
   return (
-    <section data-slot="hero-rotating" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="hero-rotating" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <div data-slot="hero-rotating-layout">
         <h1>
           <span aria-hidden="true">

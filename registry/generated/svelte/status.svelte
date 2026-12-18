@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createStatus, type StatusKind } from '@uispace/core/status'
 
-  let { status, label }: {
+  let { status, label, class: className }: {
     status?: StatusKind
     label?: string
+    class?: string
   } = $props()
 
   const controller = createStatus({
@@ -29,7 +30,7 @@
   })
 </script>
 
-<span data-slot="status" bind:this={root} data-status={view.status}>
+<span data-slot="status" bind:this={root} data-status={view.status} class={className}>
   <span data-slot="status-dot" aria-hidden="true"></span>
   <span data-slot="status-label">{view.text}</span>
 </span>

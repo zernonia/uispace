@@ -9,6 +9,8 @@ export interface GelButtonProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function GelButton(props: GelButtonProps) {
@@ -32,7 +34,7 @@ export function GelButton(props: GelButtonProps) {
   })
 
   return (
-    <div data-slot="gel-button" ref={root}>
+    <div data-slot="gel-button" ref={root} class={props.class}>
       <canvas data-slot="gel-button-canvas" aria-hidden="true"></canvas>
       <div data-slot="gel-button-content">{props.children}</div>
     </div>

@@ -2,7 +2,7 @@
 // Stars rushing past; the pointer steers, and holding it down engages warp.
 // <us-starfield>: set `color` as properties, listen for  (the event's detail); children fill the content.
 import { createStarfield } from '@uispace/scenes/starfield'
-import { slotted } from '@uispace/web/render'
+import { attr, slotted } from '@uispace/web/render'
 
 export class StarfieldElement extends HTMLElement {
 
@@ -11,6 +11,12 @@ export class StarfieldElement extends HTMLElement {
     color: undefined,
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #color?: string
   get color(): string | undefined { return this.#color }
@@ -23,6 +29,8 @@ export class StarfieldElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
     let root!: HTMLElement
@@ -49,10 +57,12 @@ export class StarfieldElement extends HTMLElement {
     n2.append(n3)
     n0.append(n2)
     const update = () => {
+      attr(n0, 'class', this.className)
     }
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'starfield', controller: controller })
     controller.mount(root)
   }
@@ -60,6 +70,7 @@ export class StarfieldElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

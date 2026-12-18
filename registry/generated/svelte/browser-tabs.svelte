@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createBrowserTabs, type BrowserTab } from '@uispace/core/browser-tabs'
 
-  let { tabs, onselect }: {
+  let { tabs, onselect, class: className }: {
     tabs: BrowserTab[]
     onselect?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createBrowserTabs({
@@ -28,7 +29,7 @@
   })
 </script>
 
-<div data-slot="browser-tabs" bind:this={root}>
+<div data-slot="browser-tabs" bind:this={root} class={className}>
   <div data-slot="browser-tabs-strip">
     <span data-slot="browser-tabs-lights" aria-hidden="true"><i></i><i></i><i></i></span>
     <div data-slot="browser-tabs-list" role="tablist" aria-label="Tabs">

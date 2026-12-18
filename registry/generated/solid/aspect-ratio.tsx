@@ -8,6 +8,8 @@ export interface AspectRatioProps {
   ratio?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function AspectRatio(props: AspectRatioProps) {
@@ -29,6 +31,6 @@ export function AspectRatio(props: AspectRatioProps) {
   })
 
   return (
-    <div data-slot="aspect-ratio" ref={root} style={{ '--aspect-ratio': state().ratio ?? 16 / 9 }}>{props.children}</div>
+    <div data-slot="aspect-ratio" ref={root} class={props.class} style={{ '--aspect-ratio': state().ratio ?? 16 / 9 }}>{props.children}</div>
   )
 }

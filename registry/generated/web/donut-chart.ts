@@ -12,6 +12,12 @@ export class DonutChartElement extends HTMLElement {
     format: undefined,
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #data: DonutDatum[] = [] as DonutDatum[]
   get data(): DonutDatum[] { return this.#data }
@@ -38,6 +44,8 @@ export class DonutChartElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -129,6 +137,7 @@ export class DonutChartElement extends HTMLElement {
     n0.append(n11)
     const update = () => {
       state = controller.getState()
+      attr(n0, 'class', this.className)
       attr(n2, 'aria-label', state.summary)
       n4list(state.segments)
       n8.data = text(state.center)
@@ -138,6 +147,7 @@ export class DonutChartElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'donut-chart', controller: controller, agent: {'actions':{'focus':'Lift one segment and show its share: pass its id, or null to clear.'}} })
     controller.mount(root)
   }
@@ -145,6 +155,7 @@ export class DonutChartElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

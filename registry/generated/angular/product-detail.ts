@@ -11,7 +11,7 @@ import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
   imports: [Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="product-detail" data-block [attr.data-visible]="state().visible ? '' : undefined" [style.--hue]="state().hue">
+    <section data-slot="product-detail" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()" [style.--hue]="state().hue">
       <div data-slot="product-detail-gallery">
         <div data-slot="product-detail-stage" role="group" aria-roledescription="carousel" aria-label="Product photos">
           <div data-slot="product-detail-strip" [style.--shift]="state().shift">
@@ -111,6 +111,8 @@ export class ProductDetail {
   readonly rating = input<number>()
   readonly reviews = input<number>()
   readonly add = output<{ color: string; size: string; qty: number }>()
+  /** The class on <us-product-detail>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createProductDetail({
     name: undefined as unknown as string,

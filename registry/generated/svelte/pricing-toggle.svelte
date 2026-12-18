@@ -6,13 +6,14 @@
 
   import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/svelte/segmented-control'
 
-  let { title, subtitle, plans, yearly, currency, onselect }: {
+  let { title, subtitle, plans, yearly, currency, onselect, class: className }: {
     title: string
     subtitle?: string
     plans: Plan[]
     yearly?: boolean
     currency?: string
     onselect?: (event: { plan: string; yearly: boolean }) => void
+    class?: string
   } = $props()
 
   const controller = createPricingToggle({
@@ -42,7 +43,7 @@
   })
 </script>
 
-<section data-slot="pricing-toggle" data-block="" bind:this={root}>
+<section data-slot="pricing-toggle" data-block="" bind:this={root} class={className}>
   <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
   <SegmentedControl data-part="pricing-toggle-switch" aria-label="Billing period" data-yearly={view.yearly ? '' : undefined} value={view.yearly ? 'yearly' : 'monthly'} onValueChange={($value: any) => controller.toggle($value === 'yearly')}>
     <SegmentedControlIndicator></SegmentedControlIndicator>

@@ -9,6 +9,8 @@ export interface BubblesProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Bubbles(props: BubblesProps) {
@@ -32,7 +34,7 @@ export function Bubbles(props: BubblesProps) {
   })
 
   return (
-    <div data-slot="bubbles" ref={root}>
+    <div data-slot="bubbles" ref={root} class={props.class}>
       <canvas data-slot="bubbles-canvas" aria-hidden="true"></canvas>
       <div data-slot="bubbles-content">{props.children}</div>
     </div>

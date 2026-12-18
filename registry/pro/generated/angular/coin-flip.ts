@@ -8,7 +8,7 @@ import { createCoinFlip } from '@uispace/pro/coin-flip'
   selector: 'us-coin-flip',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="coin-flip">
+    <div data-slot="coin-flip" [attr.class]="hostClass()">
       <canvas data-slot="coin-flip-canvas" aria-hidden="true"></canvas>
       <div data-slot="coin-flip-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createCoinFlip } from '@uispace/pro/coin-flip'
 export class CoinFlip {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-coin-flip>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createCoinFlip({
     colors: undefined,

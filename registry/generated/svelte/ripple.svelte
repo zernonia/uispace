@@ -4,8 +4,9 @@
   import { onMount, type Snippet } from 'svelte'
   import { createRipple } from '@uispace/core/ripple'
 
-  let { children }: {
+  let { children, class: className }: {
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createRipple({
@@ -24,7 +25,7 @@
   })
 </script>
 
-<span data-slot="ripple" bind:this={root}>
+<span data-slot="ripple" bind:this={root} class={className}>
   {@render children?.()}
   <span data-slot="ripple-layer" aria-hidden="true"></span>
 </span>

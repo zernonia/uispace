@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createLightRibbons } from '@uispace/pro/light-ribbons'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createLightRibbons({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="light-ribbons" bind:this={root}>
+<div data-slot="light-ribbons" bind:this={root} class={className}>
   <canvas data-slot="light-ribbons-canvas" aria-hidden="true"></canvas>
   <div data-slot="light-ribbons-content">{@render children?.()}</div>
 </div>

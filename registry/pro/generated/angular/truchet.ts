@@ -8,7 +8,7 @@ import { createTruchet } from '@uispace/pro/truchet'
   selector: 'us-truchet',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="truchet">
+    <div data-slot="truchet" [attr.class]="hostClass()">
       <canvas data-slot="truchet-canvas" aria-hidden="true"></canvas>
       <div data-slot="truchet-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createTruchet } from '@uispace/pro/truchet'
 export class Truchet {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-truchet>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createTruchet({
     colors: undefined,

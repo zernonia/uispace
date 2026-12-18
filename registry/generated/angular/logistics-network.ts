@@ -11,7 +11,7 @@ import { BarList } from './bar-list'
   imports: [FlowMap, BarList],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="logistics-network" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="logistics-network" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -54,6 +54,9 @@ export class LogisticsNetwork {
   readonly lanes = input.required<MapFlow[]>()
   readonly figures = input<NetworkFigure[]>()
   readonly unit = input<string>()
+
+  /** The class on <us-logistics-network>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createLogisticsNetwork({
     heading: undefined,

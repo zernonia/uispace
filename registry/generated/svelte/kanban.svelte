@@ -4,11 +4,12 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createKanban, type KanbanColumn, type KanbanCard } from '@uispace/core/kanban'
 
-  let { columns, onmove, card, header }: {
+  let { columns, onmove, card, header, class: className }: {
     columns: KanbanColumn[]
     onmove?: (event: { card: KanbanCard; from: string; to: string; index: number }) => void
     card?: Snippet<[KanbanCard]>
     header?: Snippet<[KanbanColumn]>
+    class?: string
   } = $props()
 
   const controller = createKanban({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="kanban" bind:this={root}>
+<div data-slot="kanban" bind:this={root} class={className}>
   {#each view.columns as col (col.id)}
     <section data-slot="kanban-column" data-id={col.id} aria-label={col.title}>
       <header data-slot="kanban-column-head">

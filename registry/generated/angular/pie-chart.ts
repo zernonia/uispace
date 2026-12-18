@@ -8,7 +8,7 @@ import { createPieChart, type PieDatum } from '@uispace/core/pie-chart'
   selector: 'us-pie-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="pie-chart">
+    <figure data-slot="pie-chart" [attr.class]="hostClass()">
       <div data-slot="pie-chart-plot" tabindex="0" role="application" aria-roledescription="chart" [attr.aria-label]="state().summary">
         <svg data-slot="pie-chart-svg" viewBox="0 0 200 200" aria-hidden="true">
           @for (s of state().slices; track s.id) {
@@ -40,6 +40,9 @@ import { createPieChart, type PieDatum } from '@uispace/core/pie-chart'
 export class PieChart {
   readonly data = input.required<PieDatum[]>()
   readonly format = input<Intl.NumberFormatOptions>()
+
+  /** The class on <us-pie-chart>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createPieChart({
     data: [] as PieDatum[],

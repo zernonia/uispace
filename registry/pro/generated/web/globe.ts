@@ -2,6 +2,7 @@
 // A WebGL globe of dots that turns on its own; drag to spin it and it keeps your spin before easing back.
 // <us-globe>: set `color`, `speed` as properties, listen for  (the event's detail).
 import { createGlobe } from '@uispace/pro/globe'
+import { attr } from '@uispace/web/render'
 
 export class GlobeElement extends HTMLElement {
 
@@ -10,6 +11,12 @@ export class GlobeElement extends HTMLElement {
     speed: undefined,
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #color?: string
   get color(): string | undefined { return this.#color }
@@ -29,6 +36,8 @@ export class GlobeElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let root!: HTMLElement
     const n0 = document.createElement('div')
@@ -41,10 +50,12 @@ export class GlobeElement extends HTMLElement {
     n1.setAttribute('aria-hidden', "true")
     n0.append(n1)
     const update = () => {
+      attr(n0, 'class', this.className)
     }
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'globe', controller: controller })
     controller.mount(root)
   }
@@ -52,6 +63,7 @@ export class GlobeElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

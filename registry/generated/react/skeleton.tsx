@@ -10,6 +10,8 @@ export interface SkeletonProps {
   avatar?: boolean
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Skeleton(props: SkeletonProps) {
@@ -27,7 +29,7 @@ export function Skeleton(props: SkeletonProps) {
   }, [controller])
 
   return (
-    <div data-slot="skeleton-block" ref={root} aria-busy={state.loading ? 'true' : 'false'}>
+    <div data-slot="skeleton-block" ref={root} aria-busy={state.loading ? 'true' : 'false'} className={props.className}>
       {state.loading ? (
         <div data-slot="skeleton-placeholder" aria-hidden="true">
           {state.avatar ? (

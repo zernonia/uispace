@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createConstellation } from '@uispace/scenes/constellation'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createConstellation({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="constellation" bind:this={root}>
+<div data-slot="constellation" bind:this={root} class={className}>
   <canvas data-slot="constellation-canvas" aria-hidden="true"></canvas>
   <div data-slot="constellation-content">{@render children?.()}</div>
 </div>

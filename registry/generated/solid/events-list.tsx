@@ -10,6 +10,9 @@ export interface EventsListProps {
   subheading?: string
   events: EventItem[]
   onRsvp?: (event: { id: string; going: boolean }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function EventsList(props: EventsListProps) {
@@ -36,7 +39,7 @@ export function EventsList(props: EventsListProps) {
   })
 
   return (
-    <section data-slot="events-list" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="events-list" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       <RadioGroup data-part="events-list-chips" data-variant="chips" aria-label="Where" value={state().filterPick} onValueChange={($value: any) => controller.filter($value)}>
         <For each={state().chips} keyed={(c: any) => c.id}>

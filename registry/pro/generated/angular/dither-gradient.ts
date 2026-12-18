@@ -8,7 +8,7 @@ import { createDitherGradient } from '@uispace/pro/dither-gradient'
   selector: 'us-dither-gradient',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="dither-gradient">
+    <div data-slot="dither-gradient" [attr.class]="hostClass()">
       <canvas data-slot="dither-gradient-canvas" aria-hidden="true"></canvas>
       <div data-slot="dither-gradient-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createDitherGradient } from '@uispace/pro/dither-gradient'
 export class DitherGradient {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-dither-gradient>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createDitherGradient({
     colors: undefined,

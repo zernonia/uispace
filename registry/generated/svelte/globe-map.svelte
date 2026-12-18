@@ -4,7 +4,7 @@
   import { onMount, untrack } from 'svelte'
   import { createGlobeMap, type MapPoint, type GlobeArc, type GeoInput } from '@uispace/maps/globe-map'
 
-  let { geo, markers, arcs, object, still, speed, format, selected, list, onselect }: {
+  let { geo, markers, arcs, object, still, speed, format, selected, list, onselect, class: className }: {
     geo: GeoInput
     markers?: MapPoint[]
     arcs?: GlobeArc[]
@@ -15,6 +15,7 @@
     selected?: string
     list?: boolean
     onselect?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createGlobeMap({
@@ -52,7 +53,7 @@
   })
 </script>
 
-<figure data-slot="globe-map" bind:this={root} data-dragging={view.dragging ? '' : undefined}>
+<figure data-slot="globe-map" bind:this={root} data-dragging={view.dragging ? '' : undefined} class={className}>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div data-slot="globe-map-plot" tabindex="0" role="application" aria-roledescription="map" aria-label={view.summary}>
     <canvas data-slot="globe-map-canvas" aria-hidden="true"></canvas>

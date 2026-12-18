@@ -8,7 +8,7 @@ import { createCaustics } from '@uispace/pro/caustics'
   selector: 'us-caustics',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="caustics">
+    <div data-slot="caustics" [attr.class]="hostClass()">
       <canvas data-slot="caustics-canvas" aria-hidden="true"></canvas>
       <div data-slot="caustics-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createCaustics } from '@uispace/pro/caustics'
 export class Caustics {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-caustics>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createCaustics({
     colors: undefined,

@@ -9,6 +9,8 @@ export interface DitherGradientProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function DitherGradient(props: DitherGradientProps) {
@@ -24,7 +26,7 @@ export function DitherGradient(props: DitherGradientProps) {
   }, [controller])
 
   return (
-    <div data-slot="dither-gradient" ref={root}>
+    <div data-slot="dither-gradient" ref={root} className={props.className}>
       <canvas data-slot="dither-gradient-canvas" aria-hidden="true"></canvas>
       <div data-slot="dither-gradient-content">{props.children}</div>
     </div>

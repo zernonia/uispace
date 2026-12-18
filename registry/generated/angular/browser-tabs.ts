@@ -8,7 +8,7 @@ import { createBrowserTabs, type BrowserTab } from '@uispace/core/browser-tabs'
   selector: 'us-browser-tabs',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="browser-tabs">
+    <div data-slot="browser-tabs" [attr.class]="hostClass()">
       <div data-slot="browser-tabs-strip">
         <span data-slot="browser-tabs-lights" aria-hidden="true"><i></i><i></i><i></i></span>
         <div data-slot="browser-tabs-list" role="tablist" aria-label="Tabs">
@@ -38,6 +38,8 @@ import { createBrowserTabs, type BrowserTab } from '@uispace/core/browser-tabs'
 export class BrowserTabs {
   readonly tabs = input.required<BrowserTab[]>()
   readonly select = output<{ id: string }>()
+  /** The class on <us-browser-tabs>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createBrowserTabs({
     tabs: [] as BrowserTab[],

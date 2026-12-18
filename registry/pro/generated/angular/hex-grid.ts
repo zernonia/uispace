@@ -8,7 +8,7 @@ import { createHexGrid } from '@uispace/pro/hex-grid'
   selector: 'us-hex-grid',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="hex-grid">
+    <div data-slot="hex-grid" [attr.class]="hostClass()">
       <canvas data-slot="hex-grid-canvas" aria-hidden="true"></canvas>
       <div data-slot="hex-grid-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createHexGrid } from '@uispace/pro/hex-grid'
 export class HexGrid {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-hex-grid>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createHexGrid({
     colors: undefined,

@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createUsageMeter, type Usage } from '@uispace/core/usage-meter'
 
-  let { items, plan, resets, onupgrade }: {
+  let { items, plan, resets, onupgrade, class: className }: {
     items: Usage[]
     plan?: string
     resets?: string
     onupgrade?: (event: Record<string, never>) => void
+    class?: string
   } = $props()
 
   const controller = createUsageMeter({
@@ -34,7 +35,7 @@
   })
 </script>
 
-<section data-slot="usage-meter" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="usage-meter" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="usage-meter-head">
     <div>
       <h3>{view.plan}</h3>

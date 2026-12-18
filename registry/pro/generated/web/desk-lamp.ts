@@ -2,7 +2,7 @@
 // An articulated desk lamp that turns its head to watch the pointer, casting a warm pool of light on the desk; a click switches it off and on.
 // <us-desk-lamp>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createDeskLamp } from '@uispace/pro/desk-lamp'
-import { slotted } from '@uispace/web/render'
+import { attr, slotted } from '@uispace/web/render'
 
 export class DeskLampElement extends HTMLElement {
 
@@ -12,6 +12,12 @@ export class DeskLampElement extends HTMLElement {
     speed: undefined,
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #colors?: string[]
   get colors(): string[] | undefined { return this.#colors }
@@ -31,6 +37,8 @@ export class DeskLampElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
     let root!: HTMLElement
@@ -57,10 +65,12 @@ export class DeskLampElement extends HTMLElement {
     n2.append(n3)
     n0.append(n2)
     const update = () => {
+      attr(n0, 'class', this.className)
     }
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'desk-lamp', controller: controller })
     controller.mount(root)
   }
@@ -68,6 +78,7 @@ export class DeskLampElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

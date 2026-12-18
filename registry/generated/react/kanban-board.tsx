@@ -12,6 +12,9 @@ export interface KanbanBoardProps {
   columns: KanbanColumn[]
   people?: Avatar[]
   onMove?: (event: { card: string; from: string; to: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function KanbanBoard(props: KanbanBoardProps) {
@@ -34,7 +37,7 @@ export function KanbanBoard(props: KanbanBoardProps) {
   }, [controller])
 
   return (
-    <section data-slot="kanban-board" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="kanban-board" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

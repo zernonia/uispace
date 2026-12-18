@@ -8,7 +8,7 @@ import { createFaqSearch, type FaqEntry } from '@uispace/core/blocks/faq-search'
   selector: 'us-faq-search',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="faq-search" data-block>
+    <section data-slot="faq-search" data-block [attr.class]="hostClass()">
       <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
       <div data-slot="faq-search-body">
         <div data-slot="faq-search-field">
@@ -62,6 +62,9 @@ export class FaqSearch {
   readonly subtitle = input<string>()
   readonly items = input.required<FaqEntry[]>()
   readonly placeholder = input<string>()
+
+  /** The class on <us-faq-search>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createFaqSearch({
     title: undefined as unknown as string,

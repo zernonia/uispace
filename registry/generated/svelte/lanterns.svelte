@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createLanterns } from '@uispace/scenes/lanterns'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createLanterns({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="lanterns" bind:this={root}>
+<div data-slot="lanterns" bind:this={root} class={className}>
   <canvas data-slot="lanterns-canvas" aria-hidden="true"></canvas>
   <div data-slot="lanterns-content">{@render children?.()}</div>
 </div>

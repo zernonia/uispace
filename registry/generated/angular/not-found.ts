@@ -8,7 +8,7 @@ import { createNotFound, type PageLink } from '@uispace/core/blocks/not-found'
   selector: 'us-not-found',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="not-found" data-block>
+    <section data-slot="not-found" data-block [attr.class]="hostClass()">
       <div data-slot="not-found-layout">
         <p data-slot="not-found-code">
           <span data-slot="sr-only">{{ 'Error ' + state().code }}</span>
@@ -43,6 +43,8 @@ export class NotFound {
   readonly placeholder = input<string>()
   readonly find = output<{ query: string }>()
   readonly navigate = output<{ id: string }>()
+  /** The class on <us-not-found>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createNotFound({
     code: undefined,

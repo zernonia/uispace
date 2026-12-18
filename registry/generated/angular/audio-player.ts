@@ -8,7 +8,7 @@ import { createAudioPlayer } from '@uispace/core/audio-player'
   selector: 'us-audio-player',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="audio-player" [attr.data-playing]="state().playing ? '' : undefined">
+    <div data-slot="audio-player" [attr.data-playing]="state().playing ? '' : undefined" [attr.class]="hostClass()">
       <button type="button" data-slot="audio-player-toggle" [attr.aria-label]="state().playing ? 'Pause' : 'Play'" (click)="controller.toggle()">
         <span data-slot="audio-player-icon" aria-hidden="true"></span>
       </button>
@@ -30,6 +30,8 @@ export class AudioPlayer {
   readonly src = input.required<string>()
   readonly track = input<string>()
   readonly playChange = output<{ playing: boolean }>()
+  /** The class on <us-audio-player>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createAudioPlayer({
     src: undefined as unknown as string,

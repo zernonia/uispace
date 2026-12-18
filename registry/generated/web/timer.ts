@@ -11,6 +11,12 @@ export class TimerElement extends HTMLElement {
     onComplete: (detail) => this.dispatchEvent(new CustomEvent('complete', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #duration: number = undefined as unknown as number
   get duration(): number { return this.#duration }
@@ -23,6 +29,8 @@ export class TimerElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -63,6 +71,7 @@ export class TimerElement extends HTMLElement {
       state = controller.getState()
       attr(n0, 'data-running', state.running ? '' : undefined)
       attr(n0, 'data-done', state.done ? '' : undefined)
+      attr(n0, 'class', this.className)
       n0.style.setProperty('--timer-progress', text(state.progress))
       attr(n1, 'aria-label', state.label)
       n4.data = text(state.text)
@@ -71,6 +80,7 @@ export class TimerElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'timer', controller: controller, agent: {'actions':{'toggle':'Start the countdown, or pause it.','reset':'Put the countdown back to the start.'}} })
     controller.mount(root)
   }
@@ -78,6 +88,7 @@ export class TimerElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

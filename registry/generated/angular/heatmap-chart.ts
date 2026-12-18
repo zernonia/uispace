@@ -8,7 +8,7 @@ import { createHeatmapChart, type HeatDatum } from '@uispace/core/heatmap-chart'
   selector: 'us-heatmap-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="heatmap-chart" [attr.data-shown]="state().shown ? '' : undefined" [style.--weeks]="state().weeks">
+    <figure data-slot="heatmap-chart" [attr.data-shown]="state().shown ? '' : undefined" [attr.class]="hostClass()" [style.--weeks]="state().weeks">
       <div data-slot="heatmap-chart-scroll">
         <div data-slot="heatmap-chart-months" aria-hidden="true">
           @for (m of state().months; track m.id) {
@@ -56,6 +56,9 @@ export class HeatmapChart {
   readonly unit = input<string>()
   readonly levels = input<number>()
   readonly format = input<Intl.NumberFormatOptions>()
+
+  /** The class on <us-heatmap-chart>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createHeatmapChart({
     data: [] as HeatDatum[],

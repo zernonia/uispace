@@ -9,6 +9,8 @@ export interface CardFanProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function CardFan(props: CardFanProps) {
@@ -32,7 +34,7 @@ export function CardFan(props: CardFanProps) {
   })
 
   return (
-    <div data-slot="card-fan" ref={root}>
+    <div data-slot="card-fan" ref={root} class={props.class}>
       <canvas data-slot="card-fan-canvas" aria-hidden="true"></canvas>
       <div data-slot="card-fan-content">{props.children}</div>
     </div>

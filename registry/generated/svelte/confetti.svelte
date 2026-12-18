@@ -4,9 +4,10 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createConfetti } from '@uispace/core/confetti'
 
-  let { colors, children }: {
+  let { colors, children, class: className }: {
     colors?: string[]
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createConfetti({
@@ -27,7 +28,7 @@
   })
 </script>
 
-<span data-slot="confetti" bind:this={root}>
+<span data-slot="confetti" bind:this={root} class={className}>
   <canvas data-slot="confetti-canvas" aria-hidden="true"></canvas>
   {@render children?.()}
 </span>

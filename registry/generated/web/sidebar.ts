@@ -14,6 +14,12 @@ export class SidebarElement extends HTMLElement {
     onCollapsedChange: (detail) => this.dispatchEvent(new CustomEvent('collapsedchange', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #groups?: SidebarGroup[]
   get groups(): SidebarGroup[] | undefined { return this.#groups }
@@ -40,6 +46,8 @@ export class SidebarElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -183,6 +191,7 @@ export class SidebarElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-collapsed', state.collapsed ? '' : undefined)
+      attr(n0, 'class', this.className)
       attr(n6, 'aria-label', state.toggleLabel)
       attr(n6, 'aria-expanded', state.collapsed ? 'false' : 'true')
       n9list(state.groups)
@@ -190,6 +199,7 @@ export class SidebarElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'sidebar', controller: controller, agent: {'actions':{'select':'Go to a page: pass the item id.','expand':'Open or close a sub-menu: pass its id.','toggle':'Collapse the sidebar to icons, or expand it.'}} })
     controller.mount(root)
   }
@@ -197,6 +207,7 @@ export class SidebarElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

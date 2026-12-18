@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createNumberTicker } from '@uispace/core/number-ticker'
 
-  let { value, format }: {
+  let { value, format, class: className }: {
     value: number
     format?: Intl.NumberFormatOptions
+    class?: string
   } = $props()
 
   const controller = createNumberTicker({
@@ -29,7 +30,7 @@
   })
 </script>
 
-<span data-slot="number-ticker" role="img" bind:this={root} aria-label={view.label}>
+<span data-slot="number-ticker" role="img" bind:this={root} aria-label={view.label} class={className}>
   {#each view.chars as char (char.key)}
     <span data-slot="number-ticker-char" aria-hidden="true" data-digit={char.digit} style:--digit={char.digit ?? 0}>
       {#if char.digit !== null}

@@ -9,6 +9,8 @@ export interface PuzzleCubeProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function PuzzleCube(props: PuzzleCubeProps) {
@@ -32,7 +34,7 @@ export function PuzzleCube(props: PuzzleCubeProps) {
   })
 
   return (
-    <div data-slot="puzzle-cube" ref={root}>
+    <div data-slot="puzzle-cube" ref={root} class={props.class}>
       <canvas data-slot="puzzle-cube-canvas" aria-hidden="true"></canvas>
       <div data-slot="puzzle-cube-content">{props.children}</div>
     </div>

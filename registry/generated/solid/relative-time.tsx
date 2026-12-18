@@ -6,6 +6,9 @@ import { createRelativeTime } from '@uispace/core/relative-time'
 export interface RelativeTimeProps {
   date: string | number | Date
   locale?: string
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function RelativeTime(props: RelativeTimeProps) {
@@ -29,6 +32,6 @@ export function RelativeTime(props: RelativeTimeProps) {
   })
 
   return (
-    <time data-slot="relative-time" ref={root} datetime={state().iso} title={state().title}>{state().text}</time>
+    <time data-slot="relative-time" ref={root} datetime={state().iso} title={state().title} class={props.class}>{state().text}</time>
   )
 }

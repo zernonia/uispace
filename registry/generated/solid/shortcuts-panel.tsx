@@ -12,6 +12,9 @@ export interface ShortcutsPanelProps {
   groups: ShortcutGroup[]
   platform?: 'mac' | 'windows'
   onPlatformChange?: (event: { platform: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function ShortcutsPanel(props: ShortcutsPanelProps) {
@@ -40,7 +43,7 @@ export function ShortcutsPanel(props: ShortcutsPanelProps) {
   })
 
   return (
-    <section data-slot="shortcuts-panel" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="shortcuts-panel" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       </Show>

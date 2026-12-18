@@ -8,6 +8,8 @@ export interface TocProps {
   items: TocEntry[]
   onNavigate?: (event: { id: string }) => void
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Toc(props: TocProps) {
@@ -30,7 +32,7 @@ export function Toc(props: TocProps) {
   })
 
   return (
-    <div data-slot="toc" ref={root}>
+    <div data-slot="toc" ref={root} class={props.class}>
       <div data-slot="toc-content" tabindex="0">{props.children}</div>
       <nav aria-label="On this page" data-slot="toc-nav">
         <p data-slot="toc-heading">On this page</p>

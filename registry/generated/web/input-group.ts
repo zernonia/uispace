@@ -14,6 +14,12 @@ export class InputGroupElement extends HTMLElement {
     onValueChange: (detail) => this.dispatchEvent(new CustomEvent('valuechange', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #value?: string
   get value(): string | undefined { return this.#value }
@@ -40,6 +46,8 @@ export class InputGroupElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
@@ -84,12 +92,14 @@ export class InputGroupElement extends HTMLElement {
     n0.append(n4)
     const update = () => {
       state = controller.getState()
+      attr(n0, 'class', this.className)
       attr(n3, 'type', state.type)
       attr(n3, 'placeholder', state.placeholder)
     }
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'input-group', controller: controller })
     controller.mount(root)
   }
@@ -97,6 +107,7 @@ export class InputGroupElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

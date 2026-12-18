@@ -25,6 +25,12 @@ export class FlowCanvasElement extends HTMLElement {
     onSelectionChange: (detail) => this.dispatchEvent(new CustomEvent('selectionchange', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #nodes: FlowNode[] = [] as FlowNode[]
   get nodes(): FlowNode[] { return this.#nodes }
@@ -114,6 +120,8 @@ export class FlowCanvasElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -447,6 +455,7 @@ export class FlowCanvasElement extends HTMLElement {
       attr(n0, 'data-dragging', state.dragging || undefined)
       attr(n0, 'data-connecting', state.connecting ? '' : undefined)
       attr(n0, 'data-locked', state.locked ? '' : undefined)
+      attr(n0, 'class', this.className)
       n1show(Boolean(state.background !== 'none'))
       n3.style.setProperty('--vx', text(state.viewport.x))
       n3.style.setProperty('--vy', text(state.viewport.y))
@@ -464,6 +473,7 @@ export class FlowCanvasElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'flow-canvas', controller: controller, agent: {'actions':{'zoomIn':'Zoom in.','zoomOut':'Zoom out.','fitView':'Fit every node in view.','toggleLock':'Lock the canvas against edits, or unlock it.','deleteSelected':'Delete the selected nodes and edges.','getViewport':'Read the pan and zoom.'},'confirm':{'deleteSelected':'Delete the selected nodes and edges.'}} })
     controller.mount(root)
   }
@@ -471,6 +481,7 @@ export class FlowCanvasElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

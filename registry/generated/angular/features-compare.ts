@@ -8,7 +8,7 @@ import { createFeaturesCompare, type CompareRow } from '@uispace/core/blocks/fea
   selector: 'us-features-compare',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="features-compare" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="features-compare" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="block-head">
         <h2>{{ state().heading }}</h2>
         <p>{{ state().subheading }}</p>
@@ -47,6 +47,9 @@ export class FeaturesCompare {
   readonly us = input<string>()
   readonly them = input<string>()
   readonly rows = input.required<CompareRow[]>()
+
+  /** The class on <us-features-compare>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createFeaturesCompare({
     heading: undefined as unknown as string,

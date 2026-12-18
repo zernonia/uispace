@@ -13,6 +13,9 @@ export interface RouteMapProps {
   onArrive?: (event: { id: string }) => void
   onViewportChange?: (event: { center: LngLat; zoom: number; bearing: number }) => void
   onMapLoad?: (event: { map: MapInstance }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function RouteMap(props: RouteMapProps) {
@@ -46,7 +49,7 @@ export function RouteMap(props: RouteMapProps) {
   })
 
   return (
-    <div data-slot="route-map" role="group" ref={root} aria-label={state().summary} data-ready={state().ready ? '' : undefined} data-playing={state().playing ? '' : undefined}>
+    <div data-slot="route-map" role="group" ref={root} aria-label={state().summary} data-ready={state().ready ? '' : undefined} data-playing={state().playing ? '' : undefined} class={props.class}>
       <div data-slot="route-map-canvas"></div>
       <div data-slot="route-map-panel">
         <div data-slot="route-map-trip">

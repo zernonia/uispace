@@ -17,6 +17,12 @@ export class LoginCardElement extends HTMLElement {
     onLink: (detail) => this.dispatchEvent(new CustomEvent('link', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #heading?: string
   get heading(): string | undefined { return this.#heading }
@@ -57,6 +63,8 @@ export class LoginCardElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -190,6 +198,7 @@ export class LoginCardElement extends HTMLElement {
     n0.append(n33)
     const update = () => {
       state = controller.getState()
+      attr(n0, 'class', this.className)
       n3.data = text(state.heading)
       n5.data = text(state.subtitle)
       n6show(Boolean(state.providers.length > 0))
@@ -204,6 +213,7 @@ export class LoginCardElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'login-card', controller: controller, agent: {'actions':{'toggleReveal':'Show or hide the password.','link':'Follow a link: pass \'forgot\' or \'signup\'.','provider':'Sign in with another provider: pass its id.'}} })
     controller.mount(root)
   }
@@ -211,6 +221,7 @@ export class LoginCardElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

@@ -9,6 +9,9 @@ export interface NotificationListProps {
   heading?: string
   onOpen?: (event: { id: string }) => void
   onDismiss?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function NotificationList(props: NotificationListProps) {
@@ -29,7 +32,7 @@ export function NotificationList(props: NotificationListProps) {
   }, [controller])
 
   return (
-    <section data-slot="notification-list" aria-label="Notifications" ref={root}>
+    <section data-slot="notification-list" aria-label="Notifications" ref={root} className={props.className}>
       <header data-slot="notification-list-head">
         <h3>{state.heading}</h3>
         <span data-slot="notification-list-count" data-unread={state.unread ? '' : undefined}>{state.count}</span>

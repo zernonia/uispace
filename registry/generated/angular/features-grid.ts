@@ -8,7 +8,7 @@ import { createFeaturesGrid, type Feature } from '@uispace/core/blocks/features-
   selector: 'us-features-grid',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="features-grid" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="features-grid" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
       <ul data-slot="features-grid-list">
         @for (f of state().items; track f.id) {
@@ -26,6 +26,9 @@ export class FeaturesGrid {
   readonly title = input.required<string>()
   readonly subtitle = input<string>()
   readonly items = input.required<Feature[]>()
+
+  /** The class on <us-features-grid>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createFeaturesGrid({
     title: undefined as unknown as string,

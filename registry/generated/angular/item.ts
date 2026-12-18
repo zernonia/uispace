@@ -11,7 +11,7 @@ import { createItem } from '@uispace/core/item'
   selector: 'us-item',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="item" [attr.data-variant]="state().variant ?? 'outline'">
+    <div data-slot="item" [attr.data-variant]="state().variant ?? 'outline'" [attr.class]="hostClass()">
       <div data-slot="item-media">
         <ng-content select="[slot=media]">
 
@@ -39,6 +39,9 @@ import { createItem } from '@uispace/core/item'
 })
 export class Item {
   readonly variant = input<'default' | 'outline' | 'muted'>()
+
+  /** The class on <us-item>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createItem({
     variant: undefined,

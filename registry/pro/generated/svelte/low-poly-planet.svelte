@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createLowPolyPlanet } from '@uispace/pro/low-poly-planet'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createLowPolyPlanet({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="low-poly-planet" bind:this={root}>
+<div data-slot="low-poly-planet" bind:this={root} class={className}>
   <canvas data-slot="low-poly-planet-canvas" aria-hidden="true"></canvas>
   <div data-slot="low-poly-planet-content">{@render children?.()}</div>
 </div>

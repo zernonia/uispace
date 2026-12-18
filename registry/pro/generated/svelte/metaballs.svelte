@@ -4,9 +4,10 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createMetaballs } from '@uispace/pro/metaballs'
 
-  let { colors, children }: {
+  let { colors, children, class: className }: {
     colors?: string[]
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createMetaballs({
@@ -27,7 +28,7 @@
   })
 </script>
 
-<div data-slot="metaballs" bind:this={root}>
+<div data-slot="metaballs" bind:this={root} class={className}>
   <canvas data-slot="metaballs-canvas" aria-hidden="true"></canvas>
   <div data-slot="metaballs-content">{@render children?.()}</div>
 </div>

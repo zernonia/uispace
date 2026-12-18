@@ -13,7 +13,7 @@ import { BarList } from './bar-list'
   imports: [PillTabs, StatCard, AreaChart, BarList],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="dashboard-overview" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="dashboard-overview" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -50,6 +50,8 @@ export class DashboardOverview {
   readonly ranges = input.required<OverviewRange[]>()
   readonly range = input<string>()
   readonly rangeChange = output<{ range: string }>()
+  /** The class on <us-dashboard-overview>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createDashboardOverview({
     heading: undefined,

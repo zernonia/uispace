@@ -8,7 +8,7 @@ import { createOrigamiCrane } from '@uispace/pro/origami-crane'
   selector: 'us-origami-crane',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="origami-crane">
+    <div data-slot="origami-crane" [attr.class]="hostClass()">
       <canvas data-slot="origami-crane-canvas" aria-hidden="true"></canvas>
       <div data-slot="origami-crane-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createOrigamiCrane } from '@uispace/pro/origami-crane'
 export class OrigamiCrane {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-origami-crane>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createOrigamiCrane({
     colors: undefined,

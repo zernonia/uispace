@@ -8,6 +8,8 @@ export interface MetaballsProps {
   colors?: string[]
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Metaballs(props: MetaballsProps) {
@@ -22,7 +24,7 @@ export function Metaballs(props: MetaballsProps) {
   }, [controller])
 
   return (
-    <div data-slot="metaballs" ref={root}>
+    <div data-slot="metaballs" ref={root} className={props.className}>
       <canvas data-slot="metaballs-canvas" aria-hidden="true"></canvas>
       <div data-slot="metaballs-content">{props.children}</div>
     </div>

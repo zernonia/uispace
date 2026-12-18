@@ -9,6 +9,8 @@ export interface OrreryProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Orrery(props: OrreryProps) {
@@ -32,7 +34,7 @@ export function Orrery(props: OrreryProps) {
   })
 
   return (
-    <div data-slot="orrery" ref={root}>
+    <div data-slot="orrery" ref={root} class={props.class}>
       <canvas data-slot="orrery-canvas" aria-hidden="true"></canvas>
       <div data-slot="orrery-content">{props.children}</div>
     </div>

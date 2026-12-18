@@ -8,6 +8,8 @@ export interface ButtonGroupProps {
   orientation?: 'horizontal' | 'vertical'
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function ButtonGroup(props: ButtonGroupProps) {
@@ -23,6 +25,6 @@ export function ButtonGroup(props: ButtonGroupProps) {
   }, [controller])
 
   return (
-    <div role="group" data-slot="button-group" ref={root} data-orientation={state.orientation ?? 'horizontal'}>{props.children}</div>
+    <div role="group" data-slot="button-group" ref={root} data-orientation={state.orientation ?? 'horizontal'} className={props.className}>{props.children}</div>
   )
 }

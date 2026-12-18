@@ -2,7 +2,7 @@
 // Stages as bars as wide as their share of the first, growing out from the centre one after another, with the conversion between each pair.
 // <us-funnel-chart>: set `data`, `format` as properties, listen for  (the event's detail).
 import { createFunnelChart, type ChartDatum } from '@uispace/core/funnel-chart'
-import { keyed, text, toggle } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class FunnelChartElement extends HTMLElement {
 
@@ -11,6 +11,12 @@ export class FunnelChartElement extends HTMLElement {
     format: undefined,
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #data: ChartDatum[] = [] as ChartDatum[]
   get data(): ChartDatum[] { return this.#data }
@@ -30,6 +36,8 @@ export class FunnelChartElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -113,12 +121,14 @@ export class FunnelChartElement extends HTMLElement {
     n0.append(n20)
     const update = () => {
       state = controller.getState()
+      attr(n0, 'class', this.className)
       n2list(state.stages)
       n20show(Boolean(state.overall))
     }
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'funnel-chart', controller: controller, agent: {'actions':{'highlight':'Light one stage by its index; -1 clears it.'}} })
     controller.mount(root)
   }
@@ -126,6 +136,7 @@ export class FunnelChartElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

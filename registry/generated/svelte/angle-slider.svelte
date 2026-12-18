@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createAngleSlider } from '@uispace/core/angle-slider'
 
-  let { value, step, onvaluechange }: {
+  let { value, step, onvaluechange, class: className }: {
     value?: number
     step?: number
     onvaluechange?: (event: { value: number }) => void
+    class?: string
   } = $props()
 
   const controller = createAngleSlider({
@@ -31,7 +32,7 @@
   })
 </script>
 
-<div data-slot="angle-slider" bind:this={root} data-dragging={view.dragging ? '' : undefined} style:--angle={view.value + 'deg'}>
+<div data-slot="angle-slider" bind:this={root} data-dragging={view.dragging ? '' : undefined} class={className} style:--angle={view.value + 'deg'}>
   <div data-slot="angle-slider-dial">
     <span data-slot="angle-slider-arc" aria-hidden="true"></span>
     <span data-slot="angle-slider-hand">

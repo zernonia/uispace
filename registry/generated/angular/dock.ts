@@ -8,7 +8,7 @@ import { createDock, type DockItem } from '@uispace/core/dock'
   selector: 'us-dock',
   host: { style: 'display: contents' },
   template: `
-    <nav data-slot="dock">
+    <nav data-slot="dock" [attr.class]="hostClass()">
       @for (item of state().items; track item.id) {
         <button type="button" data-slot="dock-item" [attr.data-id]="item.id" [attr.aria-label]="item.label" (click)="controller.select(item.id)" [style.--dock-color]="item.color">
           <span data-slot="dock-icon" aria-hidden="true">{{ item.icon }}</span>
@@ -21,6 +21,8 @@ import { createDock, type DockItem } from '@uispace/core/dock'
 export class Dock {
   readonly items = input.required<DockItem[]>()
   readonly select = output<{ item: DockItem }>()
+  /** The class on <us-dock>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createDock({
     items: [] as DockItem[],

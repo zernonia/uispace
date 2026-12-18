@@ -7,6 +7,9 @@ import { createSteps, type Step } from '@uispace/core/steps'
 export interface StepsProps {
   items: Step[]
   current?: number
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Steps(props: StepsProps) {
@@ -23,7 +26,7 @@ export function Steps(props: StepsProps) {
   }, [controller])
 
   return (
-    <ol data-slot="steps" ref={root}>
+    <ol data-slot="steps" ref={root} className={props.className}>
       <span data-slot="steps-line" aria-hidden="true"></span>
       {state.steps.map((step) => (
         <li key={step.id} data-slot="steps-item" data-status={step.status} aria-current={step.status === 'current' ? 'step' : undefined}>

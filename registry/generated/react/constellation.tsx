@@ -9,6 +9,8 @@ export interface ConstellationProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Constellation(props: ConstellationProps) {
@@ -24,7 +26,7 @@ export function Constellation(props: ConstellationProps) {
   }, [controller])
 
   return (
-    <div data-slot="constellation" ref={root}>
+    <div data-slot="constellation" ref={root} className={props.className}>
       <canvas data-slot="constellation-canvas" aria-hidden="true"></canvas>
       <div data-slot="constellation-content">{props.children}</div>
     </div>

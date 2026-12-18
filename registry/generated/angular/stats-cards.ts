@@ -8,7 +8,7 @@ import { createStatsCards, type StatCard } from '@uispace/core/blocks/stats-card
   selector: 'us-stats-cards',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="stats-cards" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="stats-cards" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head"><h2>{{ state().heading }}</h2></header>
       }
@@ -37,6 +37,9 @@ import { createStatsCards, type StatCard } from '@uispace/core/blocks/stats-card
 export class StatsCards {
   readonly heading = input<string>()
   readonly items = input.required<StatCard[]>()
+
+  /** The class on <us-stats-cards>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createStatsCards({
     heading: undefined,

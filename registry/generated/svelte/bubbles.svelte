@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createBubbles } from '@uispace/scenes/bubbles'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createBubbles({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="bubbles" bind:this={root}>
+<div data-slot="bubbles" bind:this={root} class={className}>
   <canvas data-slot="bubbles-canvas" aria-hidden="true"></canvas>
   <div data-slot="bubbles-content">{@render children?.()}</div>
 </div>

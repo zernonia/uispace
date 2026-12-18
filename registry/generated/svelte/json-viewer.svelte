@@ -6,10 +6,11 @@
 
   import { Tree, TreeItem, TreeItemIndicator, TreeItemLabel } from '@ui-sdk/svelte/tree'
 
-  let { data, expand, label }: {
+  let { data, expand, label, class: className }: {
     data: unknown
     expand?: number
     label?: string
+    class?: string
   } = $props()
 
   const controller = createJsonViewer({
@@ -34,7 +35,7 @@
   })
 </script>
 
-<div data-slot="json-viewer" bind:this={root}>
+<div data-slot="json-viewer" bind:this={root} class={className}>
   <Tree data-part="json-viewer-tree" aria-label="JSON" mode="none" items={view.items} expanded={view.expanded} onExpandedChange={($value: any) => controller.setExpanded($value)}>
     {#each view.rows as r (r.id)}
       <TreeItem data-part="json-viewer-row" style={`--depth: ${r.depth}; --i: ${r.i}`} value={r.path}>

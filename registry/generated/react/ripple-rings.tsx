@@ -9,6 +9,8 @@ export interface RippleRingsProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function RippleRings(props: RippleRingsProps) {
@@ -24,7 +26,7 @@ export function RippleRings(props: RippleRingsProps) {
   }, [controller])
 
   return (
-    <div data-slot="ripple-rings" ref={root}>
+    <div data-slot="ripple-rings" ref={root} className={props.className}>
       <canvas data-slot="ripple-rings-canvas" aria-hidden="true"></canvas>
       <div data-slot="ripple-rings-content">{props.children}</div>
     </div>

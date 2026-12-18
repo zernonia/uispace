@@ -13,6 +13,9 @@ export interface PromptInputProps {
   onStop?: (event: { value: string }) => void
   onValueChange?: (event: { value: string }) => void
   onModelChange?: (event: { model: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function PromptInput(props: PromptInputProps) {
@@ -46,7 +49,7 @@ export function PromptInput(props: PromptInputProps) {
   })
 
   return (
-    <form data-slot="prompt-input" ref={root} data-loading={state().loading ? '' : undefined}>
+    <form data-slot="prompt-input" ref={root} data-loading={state().loading ? '' : undefined} class={props.class}>
       <Show when={state().files.length > 0}>
         <ul data-slot="prompt-input-files">
           <For each={state().files} keyed={(file: any) => file.id}>

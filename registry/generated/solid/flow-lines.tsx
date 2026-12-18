@@ -9,6 +9,8 @@ export interface FlowLinesProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function FlowLines(props: FlowLinesProps) {
@@ -32,7 +34,7 @@ export function FlowLines(props: FlowLinesProps) {
   })
 
   return (
-    <div data-slot="flow-lines" ref={root}>
+    <div data-slot="flow-lines" ref={root} class={props.class}>
       <canvas data-slot="flow-lines-canvas" aria-hidden="true"></canvas>
       <div data-slot="flow-lines-content">{props.children}</div>
     </div>

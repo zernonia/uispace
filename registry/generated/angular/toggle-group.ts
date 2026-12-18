@@ -8,7 +8,7 @@ import { createToggleGroup, type ToggleOption } from '@uispace/core/toggle-group
   selector: 'us-toggle-group',
   host: { style: 'display: contents' },
   template: `
-    <div role="group" data-slot="toggle-group" data-us [attr.data-multiple]="state().multiple ? '' : undefined">
+    <div role="group" data-slot="toggle-group" data-us [attr.data-multiple]="state().multiple ? '' : undefined" [attr.class]="hostClass()">
       <span data-slot="toggle-group-pill" aria-hidden="true"></span>
       @for (item of state().items; track item.value) {
         <button type="button" data-slot="toggle-group-item" [attr.data-value]="item.value" [attr.aria-pressed]="item.on ? 'true' : 'false'" [attr.tabindex]="item.tabindex" [disabled]="item.disabled" (click)="controller.toggle(item.value)">{{ item.label }}</button>
@@ -21,6 +21,8 @@ export class ToggleGroup {
   readonly value = input<string[]>()
   readonly multiple = input<boolean>()
   readonly valueChange = output<{ value: string[] }>()
+  /** The class on <us-toggle-group>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createToggleGroup({
     items: [] as ToggleOption[],

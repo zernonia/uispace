@@ -4,13 +4,14 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createInputGroup } from '@uispace/core/input-group'
 
-  let { value, placeholder, type, onvaluechange, prefix, suffix }: {
+  let { value, placeholder, type, onvaluechange, prefix, suffix, class: className }: {
     value?: string
     placeholder?: string
     type?: string
     onvaluechange?: (event: { value: string }) => void
     prefix?: Snippet
     suffix?: Snippet
+    class?: string
   } = $props()
 
   const controller = createInputGroup({
@@ -36,7 +37,7 @@
   })
 </script>
 
-<label data-slot="input-group" bind:this={root}>
+<label data-slot="input-group" bind:this={root} class={className}>
   <span data-slot="input-group-addon" data-side="start">{@render prefix?.()}</span>
   <input data-slot="input" type={view.type} placeholder={view.placeholder} />
   <span data-slot="input-group-addon" data-side="end">{@render suffix?.()}</span>

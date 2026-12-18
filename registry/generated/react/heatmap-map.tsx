@@ -16,6 +16,9 @@ export interface HeatmapMapProps {
   onSelect?: (event: { id: string }) => void
   onViewportChange?: (event: { center: LngLat; zoom: number; bearing: number }) => void
   onMapLoad?: (event: { map: MapInstance }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function HeatmapMap(props: HeatmapMapProps) {
@@ -42,7 +45,7 @@ export function HeatmapMap(props: HeatmapMapProps) {
   }, [controller])
 
   return (
-    <div data-slot="heatmap-map" role="group" ref={root} aria-label={state.summary} data-ready={state.ready ? '' : undefined} data-globe={state.globe ? '' : undefined}>
+    <div data-slot="heatmap-map" role="group" ref={root} aria-label={state.summary} data-ready={state.ready ? '' : undefined} data-globe={state.globe ? '' : undefined} className={props.className}>
       <div data-slot="heatmap-map-canvas"></div>
       <div data-slot="heatmap-map-legend">
         <p><b>{state.count}</b><small>{state.label}</small></p>

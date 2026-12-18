@@ -4,13 +4,14 @@
   import { onMount, untrack } from 'svelte'
   import { createHeroSearch } from '@uispace/core/blocks/hero-search'
 
-  let { heading, subheading, examples, popular, button, onsearch }: {
+  let { heading, subheading, examples, popular, button, onsearch, class: className }: {
     heading: string
     subheading?: string
     examples?: string[]
     popular?: string[]
     button?: string
     onsearch?: (event: { query: string }) => void
+    class?: string
   } = $props()
 
   const controller = createHeroSearch({
@@ -40,7 +41,7 @@
   })
 </script>
 
-<section data-slot="hero-search" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="hero-search" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <h1>{view.heading}</h1>
   <p data-slot="hero-search-sub">{view.subheading}</p>
   <form data-slot="hero-search-form" role="search">

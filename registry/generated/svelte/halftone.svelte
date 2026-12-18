@@ -4,9 +4,10 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createHalftone } from '@uispace/scenes/halftone'
 
-  let { color, children }: {
+  let { color, children, class: className }: {
     color?: string
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createHalftone({
@@ -27,7 +28,7 @@
   })
 </script>
 
-<div data-slot="halftone" bind:this={root}>
+<div data-slot="halftone" bind:this={root} class={className}>
   <canvas data-slot="halftone-canvas" aria-hidden="true"></canvas>
   <div data-slot="halftone-content">{@render children?.()}</div>
 </div>

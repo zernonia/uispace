@@ -6,7 +6,7 @@
   import ImageZoom from './image-zoom.svelte'
   import Lightbox from './lightbox.svelte'
 
-  let { heading, subheading, cover, coverAlt, photos, story, onopen }: {
+  let { heading, subheading, cover, coverAlt, photos, story, onopen, class: className }: {
     heading?: string
     subheading?: string
     cover: string
@@ -14,6 +14,7 @@
     photos: LightboxItem[]
     story?: string
     onopen?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createPhotoGrid({
@@ -45,7 +46,7 @@
   })
 </script>
 
-<section data-slot="photo-grid" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="photo-grid" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

@@ -8,6 +8,8 @@ export interface StarfieldProps {
   color?: string
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Starfield(props: StarfieldProps) {
@@ -22,7 +24,7 @@ export function Starfield(props: StarfieldProps) {
   }, [controller])
 
   return (
-    <div data-slot="starfield" ref={root}>
+    <div data-slot="starfield" ref={root} className={props.className}>
       <canvas data-slot="starfield-canvas" aria-hidden="true"></canvas>
       <div data-slot="starfield-content">{props.children}</div>
     </div>

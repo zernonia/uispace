@@ -15,6 +15,12 @@ export class GaugeChartElement extends HTMLElement {
     format: undefined,
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #value: number = undefined as unknown as number
   get value(): number { return this.#value }
@@ -62,6 +68,8 @@ export class GaugeChartElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -151,6 +159,7 @@ export class GaugeChartElement extends HTMLElement {
       attr(n0, 'aria-valuemax', state.valueMax)
       attr(n0, 'aria-valuetext', state.valueText)
       attr(n0, 'data-tone', state.tone)
+      attr(n0, 'class', this.className)
       n3list(state.arcs)
       attr(n5, 'stroke-dasharray', state.fill)
       n6.style.setProperty('--a', text(state.angle))
@@ -162,6 +171,7 @@ export class GaugeChartElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'gauge-chart', controller: controller })
     controller.mount(root)
   }
@@ -169,6 +179,7 @@ export class GaugeChartElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

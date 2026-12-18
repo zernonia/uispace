@@ -13,7 +13,7 @@ import { DonutChart } from './donut-chart'
   imports: [StatCard, DotMap, BarList, DonutChart],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="analytics-map" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="analytics-map" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -59,6 +59,8 @@ export class AnalyticsMap {
   readonly figures = input<VisitorFigure[]>()
   readonly live = input<boolean>()
   readonly visit = output<{ id: string }>()
+  /** The class on <us-analytics-map>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createAnalyticsMap({
     heading: undefined,

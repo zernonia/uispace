@@ -8,7 +8,7 @@ import { createTestimonialsMarquee, type Testimonial } from '@uispace/core/block
   selector: 'us-testimonials-marquee',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="testimonials-marquee" data-block>
+    <section data-slot="testimonials-marquee" data-block [attr.class]="hostClass()">
       <header data-slot="block-head"><h2>{{ state().title }}</h2></header>
       @for (row of state().rows; track row.id) {
         <div data-slot="testimonials-marquee-row" [attr.data-row]="row.id">
@@ -36,6 +36,9 @@ import { createTestimonialsMarquee, type Testimonial } from '@uispace/core/block
 export class TestimonialsMarquee {
   readonly title = input.required<string>()
   readonly items = input.required<Testimonial[]>()
+
+  /** The class on <us-testimonials-marquee>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createTestimonialsMarquee({
     title: undefined as unknown as string,

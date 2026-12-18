@@ -11,7 +11,7 @@ import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
   imports: [Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
-    <article data-slot="product-card" [style.--hue]="state().hue">
+    <article data-slot="product-card" [attr.class]="hostClass()" [style.--hue]="state().hue">
       <div data-slot="product-card-media">
         <div data-slot="product-card-strip" aria-hidden="true" [style.--shift]="state().shift">
           @for (c of state().colors; track c.id) {
@@ -71,6 +71,8 @@ export class ProductCard {
   readonly reviews = input<number>()
   readonly badge = input<string>()
   readonly add = output<{ color: string; size: string }>()
+  /** The class on <us-product-card>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createProductCard({
     name: undefined as unknown as string,

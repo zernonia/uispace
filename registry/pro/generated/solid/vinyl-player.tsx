@@ -9,6 +9,8 @@ export interface VinylPlayerProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function VinylPlayer(props: VinylPlayerProps) {
@@ -32,7 +34,7 @@ export function VinylPlayer(props: VinylPlayerProps) {
   })
 
   return (
-    <div data-slot="vinyl-player" ref={root}>
+    <div data-slot="vinyl-player" ref={root} class={props.class}>
       <canvas data-slot="vinyl-player-canvas" aria-hidden="true"></canvas>
       <div data-slot="vinyl-player-content">{props.children}</div>
     </div>

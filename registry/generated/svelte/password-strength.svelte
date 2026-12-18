@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createPasswordStrength } from '@uispace/core/password-strength'
 
-  let { label, minLength, onscore }: {
+  let { label, minLength, onscore, class: className }: {
     label?: string
     minLength?: number
     onscore?: (event: { score: number; strong: boolean }) => void
+    class?: string
   } = $props()
 
   const controller = createPasswordStrength({
@@ -31,7 +32,7 @@
   })
 </script>
 
-<div data-slot="password-strength" bind:this={root} data-score={view.score}>
+<div data-slot="password-strength" bind:this={root} data-score={view.score} class={className}>
   <label data-slot="password-strength-label">
     {view.label}
     <span data-slot="password-strength-field">

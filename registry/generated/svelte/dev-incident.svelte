@@ -8,7 +8,7 @@
   import Steps from './steps.svelte'
   import LogViewer from './log-viewer.svelte'
 
-  let { heading, subheading, title, steps, current, lines, responders, updates, onresolve }: {
+  let { heading, subheading, title, steps, current, lines, responders, updates, onresolve, class: className }: {
     heading?: string
     subheading?: string
     title: string
@@ -18,6 +18,7 @@
     responders: Avatar[]
     updates?: string[]
     onresolve?: (event: { title: string }) => void
+    class?: string
   } = $props()
 
   const controller = createDevIncident({
@@ -53,7 +54,7 @@
   })
 </script>
 
-<section data-slot="dev-incident" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="dev-incident" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

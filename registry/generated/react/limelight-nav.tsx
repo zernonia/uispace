@@ -8,6 +8,9 @@ export interface LimelightNavProps {
   items: LimelightItem[]
   value?: string
   onValueChange?: (event: { value: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function LimelightNav(props: LimelightNavProps) {
@@ -28,7 +31,7 @@ export function LimelightNav(props: LimelightNavProps) {
   }, [controller])
 
   return (
-    <nav data-slot="limelight-nav" ref={root}>
+    <nav data-slot="limelight-nav" ref={root} className={props.className}>
       <span data-slot="limelight-nav-light" aria-hidden="true"></span>
       {state.tabs.map((tab) => (
         <button key={tab.id} type="button" data-slot="limelight-nav-tab" data-id={tab.id} aria-label={tab.label} aria-current={tab.active ? 'page' : undefined} onClick={() => controller.select(tab.id)}>

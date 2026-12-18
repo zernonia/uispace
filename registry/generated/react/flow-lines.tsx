@@ -9,6 +9,8 @@ export interface FlowLinesProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function FlowLines(props: FlowLinesProps) {
@@ -24,7 +26,7 @@ export function FlowLines(props: FlowLinesProps) {
   }, [controller])
 
   return (
-    <div data-slot="flow-lines" ref={root}>
+    <div data-slot="flow-lines" ref={root} className={props.className}>
       <canvas data-slot="flow-lines-canvas" aria-hidden="true"></canvas>
       <div data-slot="flow-lines-content">{props.children}</div>
     </div>

@@ -8,6 +8,9 @@ export interface EditableProps {
   value: string
   placeholder?: string
   onValueChange?: (event: { value: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Editable(props: EditableProps) {
@@ -28,7 +31,7 @@ export function Editable(props: EditableProps) {
   }, [controller])
 
   return (
-    <div data-slot="editable" ref={root} data-editing={state.editing ? '' : undefined}>
+    <div data-slot="editable" ref={root} data-editing={state.editing ? '' : undefined} className={props.className}>
       {state.editing ? (
         <input data-slot="editable-input" aria-label={state.placeholder} />
       ) : (

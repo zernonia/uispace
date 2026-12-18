@@ -8,7 +8,7 @@ import { createCodeRain } from '@uispace/pro/code-rain'
   selector: 'us-code-rain',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="code-rain">
+    <div data-slot="code-rain" [attr.class]="hostClass()">
       <canvas data-slot="code-rain-canvas" aria-hidden="true"></canvas>
       <div data-slot="code-rain-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createCodeRain } from '@uispace/pro/code-rain'
 export class CodeRain {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-code-rain>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createCodeRain({
     colors: undefined,

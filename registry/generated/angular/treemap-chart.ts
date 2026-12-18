@@ -8,7 +8,7 @@ import { createTreemapChart, type TreemapNode } from '@uispace/core/treemap-char
   selector: 'us-treemap-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="treemap-chart" [attr.data-shown]="state().shown ? '' : undefined">
+    <figure data-slot="treemap-chart" [attr.data-shown]="state().shown ? '' : undefined" [attr.class]="hostClass()">
       <nav data-slot="treemap-chart-crumbs" aria-label="Level">
         @for (c of state().crumbs; track c.id) {
           <button type="button" data-slot="treemap-chart-crumb" [attr.aria-current]="c.last ? 'true' : undefined" [disabled]="c.last" (click)="controller.up(c.depth)">{{ c.label }}</button>
@@ -43,6 +43,9 @@ export class TreemapChart {
   readonly data = input.required<TreemapNode[]>()
   readonly label = input<string>()
   readonly format = input<Intl.NumberFormatOptions>()
+
+  /** The class on <us-treemap-chart>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createTreemapChart({
     data: [] as TreemapNode[],

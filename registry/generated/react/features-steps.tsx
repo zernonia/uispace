@@ -8,6 +8,9 @@ export interface FeaturesStepsProps {
   title: string
   subtitle?: string
   items: Step[]
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function FeaturesSteps(props: FeaturesStepsProps) {
@@ -25,7 +28,7 @@ export function FeaturesSteps(props: FeaturesStepsProps) {
   }, [controller])
 
   return (
-    <section data-slot="features-steps" data-block="" ref={root} data-visible={state.visible ? '' : undefined} style={{ '--count': state.count } as CSSProperties}>
+    <section data-slot="features-steps" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className} style={{ '--count': state.count } as CSSProperties}>
       <header data-slot="block-head"><h2>{state.title}</h2><p>{state.subtitle}</p></header>
       <ol data-slot="features-steps-list">
         {state.items.map((s) => (

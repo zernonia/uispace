@@ -8,7 +8,7 @@ import { createGaugeChart, type GaugeZone } from '@uispace/core/gauge-chart'
   selector: 'us-gauge-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="gauge-chart" role="meter" [attr.aria-label]="state().label || 'Gauge'" [attr.aria-valuenow]="state().valueNow" [attr.aria-valuemin]="state().valueMin" [attr.aria-valuemax]="state().valueMax" [attr.aria-valuetext]="state().valueText" [attr.data-tone]="state().tone">
+    <figure data-slot="gauge-chart" role="meter" [attr.aria-label]="state().label || 'Gauge'" [attr.aria-valuenow]="state().valueNow" [attr.aria-valuemin]="state().valueMin" [attr.aria-valuemax]="state().valueMax" [attr.aria-valuetext]="state().valueText" [attr.data-tone]="state().tone" [attr.class]="hostClass()">
       <svg data-slot="gauge-chart-svg" viewBox="0 0 200 112" aria-hidden="true">
         <path data-slot="gauge-chart-track" d="M20,100 A80,80 0 0 1 180,100"></path>
         @for (z of state().arcs; track z.id) {
@@ -40,6 +40,9 @@ export class GaugeChart {
   readonly label = input<string>()
   readonly zones = input<GaugeZone[]>()
   readonly format = input<Intl.NumberFormatOptions>()
+
+  /** The class on <us-gauge-chart>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createGaugeChart({
     value: undefined as unknown as number,

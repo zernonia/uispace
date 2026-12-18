@@ -14,6 +14,9 @@ export interface SettingsSecurityProps {
   issuer?: string
   account?: string
   onSave?: (event: { score: number }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function SettingsSecurity(props: SettingsSecurityProps) {
@@ -37,7 +40,7 @@ export function SettingsSecurity(props: SettingsSecurityProps) {
   }, [controller])
 
   return (
-    <section data-slot="settings-security" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="settings-security" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

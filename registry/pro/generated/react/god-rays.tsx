@@ -9,6 +9,8 @@ export interface GodRaysProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function GodRays(props: GodRaysProps) {
@@ -24,7 +26,7 @@ export function GodRays(props: GodRaysProps) {
   }, [controller])
 
   return (
-    <div data-slot="god-rays" ref={root}>
+    <div data-slot="god-rays" ref={root} className={props.className}>
       <canvas data-slot="god-rays-canvas" aria-hidden="true"></canvas>
       <div data-slot="god-rays-content">{props.children}</div>
     </div>

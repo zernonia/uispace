@@ -10,6 +10,9 @@ export interface ProductReviewsProps {
   subheading?: string
   reviews: ReviewItem[]
   onFilter?: (event: { stars: number | null }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function ProductReviews(props: ProductReviewsProps) {
@@ -31,7 +34,7 @@ export function ProductReviews(props: ProductReviewsProps) {
   }, [controller])
 
   return (
-    <section data-slot="product-reviews" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="product-reviews" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createDitherGradient } from '@uispace/pro/dither-gradient'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createDitherGradient({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="dither-gradient" bind:this={root}>
+<div data-slot="dither-gradient" bind:this={root} class={className}>
   <canvas data-slot="dither-gradient-canvas" aria-hidden="true"></canvas>
   <div data-slot="dither-gradient-content">{@render children?.()}</div>
 </div>

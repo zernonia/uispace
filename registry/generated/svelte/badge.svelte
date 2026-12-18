@@ -4,9 +4,10 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createBadge, type BadgeVariant } from '@uispace/core/badge'
 
-  let { variant, children }: {
+  let { variant, children, class: className }: {
     variant?: BadgeVariant
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createBadge({
@@ -27,4 +28,4 @@
   })
 </script>
 
-<span data-slot="badge" bind:this={root} data-variant={view.variant ?? 'default'}>{@render children?.()}</span>
+<span data-slot="badge" bind:this={root} data-variant={view.variant ?? 'default'} class={className}>{@render children?.()}</span>

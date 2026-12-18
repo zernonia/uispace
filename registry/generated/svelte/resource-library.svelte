@@ -6,11 +6,12 @@
 
   import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from '@ui-sdk/svelte/tabs'
 
-  let { heading, subheading, resources, onopen }: {
+  let { heading, subheading, resources, onopen, class: className }: {
     heading: string
     subheading?: string
     resources: Resource[]
     onopen?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createResourceLibrary({
@@ -36,7 +37,7 @@
   })
 </script>
 
-<section data-slot="resource-library" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="resource-library" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   <Tabs data-part="resource-library-root" value={view.tabPick} onValueChange={($value: any) => controller.tab($value)}>
     <TabsList data-part="resource-library-tabs" aria-label="Kind" style={`--n: ${view.count}`}>

@@ -8,7 +8,7 @@ import { createReasoning } from '@uispace/core/reasoning'
   selector: 'us-reasoning',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="reasoning" [attr.data-open]="state().open ? '' : undefined" [attr.data-streaming]="state().streaming ? '' : undefined">
+    <div data-slot="reasoning" [attr.data-open]="state().open ? '' : undefined" [attr.data-streaming]="state().streaming ? '' : undefined" [attr.class]="hostClass()">
       <button type="button" data-slot="reasoning-trigger" [attr.aria-expanded]="state().open ? 'true' : 'false'" (click)="controller.toggle()">
         <span data-slot="reasoning-icon" aria-hidden="true"></span>
         <span data-slot="reasoning-label">{{ state().label }}</span>
@@ -24,6 +24,9 @@ export class Reasoning {
   readonly text = input.required<string>()
   readonly streaming = input<boolean>()
   readonly duration = input<number>()
+
+  /** The class on <us-reasoning>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createReasoning({
     text: undefined as unknown as string,

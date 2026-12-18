@@ -4,9 +4,10 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createWaveLines } from '@uispace/scenes/wave-lines'
 
-  let { color, children }: {
+  let { color, children, class: className }: {
     color?: string
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createWaveLines({
@@ -27,7 +28,7 @@
   })
 </script>
 
-<div data-slot="wave-lines" bind:this={root}>
+<div data-slot="wave-lines" bind:this={root} class={className}>
   <canvas data-slot="wave-lines-canvas" aria-hidden="true"></canvas>
   <div data-slot="wave-lines-content">{@render children?.()}</div>
 </div>

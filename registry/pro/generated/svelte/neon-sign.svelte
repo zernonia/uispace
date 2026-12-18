@@ -4,11 +4,12 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createNeonSign } from '@uispace/pro/neon-sign'
 
-  let { colors, speed, text, children }: {
+  let { colors, speed, text, children, class: className }: {
     colors?: string[]
     speed?: number
     text?: string
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createNeonSign({
@@ -33,7 +34,7 @@
   })
 </script>
 
-<div data-slot="neon-sign" bind:this={root}>
+<div data-slot="neon-sign" bind:this={root} class={className}>
   <canvas data-slot="neon-sign-canvas" aria-hidden="true"></canvas>
   <div data-slot="neon-sign-content">{@render children?.()}</div>
 </div>

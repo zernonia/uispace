@@ -9,6 +9,8 @@ export interface TruchetProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Truchet(props: TruchetProps) {
@@ -24,7 +26,7 @@ export function Truchet(props: TruchetProps) {
   }, [controller])
 
   return (
-    <div data-slot="truchet" ref={root}>
+    <div data-slot="truchet" ref={root} className={props.className}>
       <canvas data-slot="truchet-canvas" aria-hidden="true"></canvas>
       <div data-slot="truchet-content">{props.children}</div>
     </div>

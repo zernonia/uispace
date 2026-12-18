@@ -19,6 +19,9 @@ export interface InvoiceCardProps {
   currency?: string
   link?: string
   onPaid?: (event: { number: string; total: number }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function InvoiceCard(props: InvoiceCardProps) {
@@ -46,7 +49,7 @@ export function InvoiceCard(props: InvoiceCardProps) {
   }, [controller])
 
   return (
-    <section data-slot="invoice-card" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="invoice-card" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

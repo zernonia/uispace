@@ -8,7 +8,7 @@ import { createScrambleText } from '@uispace/core/scramble-text'
   selector: 'us-scramble-text',
   host: { style: 'display: contents' },
   template: `
-    <span data-slot="scramble-text">
+    <span data-slot="scramble-text" [attr.class]="hostClass()">
       <span data-slot="sr-only">{{ state().text }}</span>
       @for (char of state().chars; track char.key) {
         <span data-slot="scramble-text-char" aria-hidden="true" [attr.data-settled]="char.settled ? '' : undefined">{{ char.char }}</span>
@@ -18,6 +18,9 @@ import { createScrambleText } from '@uispace/core/scramble-text'
 })
 export class ScrambleText {
   readonly text = input.required<string>()
+
+  /** The class on <us-scramble-text>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createScrambleText({
     text: undefined as unknown as string,

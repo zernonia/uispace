@@ -9,7 +9,7 @@ import { createAnnouncement } from '@uispace/core/announcement'
   selector: 'us-announcement',
   host: { style: 'display: contents' },
   template: `
-    <a data-slot="announcement" [attr.href]="state().href ?? '#'">
+    <a data-slot="announcement" [attr.href]="state().href ?? '#'" [attr.class]="hostClass()">
       <span data-slot="announcement-tag">
         <ng-content select="[slot=tag]">
 
@@ -26,6 +26,9 @@ import { createAnnouncement } from '@uispace/core/announcement'
 })
 export class Announcement {
   readonly href = input<string>()
+
+  /** The class on <us-announcement>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createAnnouncement({
     href: undefined,

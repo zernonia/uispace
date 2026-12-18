@@ -7,13 +7,14 @@
   import Steps from './steps.svelte'
   import DataList from './data-list.svelte'
 
-  let { heading, subheading, route, stops, order, ondelivered }: {
+  let { heading, subheading, route, stops, order, ondelivered, class: className }: {
     heading?: string
     subheading?: string
     route: MapRoute
     stops?: MapMarker[]
     order: DeliveryOrder
     ondelivered?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createDeliveryTracker({
@@ -43,7 +44,7 @@
   })
 </script>
 
-<section data-slot="delivery-tracker" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="delivery-tracker" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

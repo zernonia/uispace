@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createSoundSphere } from '@uispace/pro/sound-sphere'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createSoundSphere({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="sound-sphere" bind:this={root}>
+<div data-slot="sound-sphere" bind:this={root} class={className}>
   <canvas data-slot="sound-sphere-canvas" aria-hidden="true"></canvas>
   <div data-slot="sound-sphere-content">{@render children?.()}</div>
 </div>

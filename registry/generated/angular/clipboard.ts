@@ -8,7 +8,7 @@ import { createClipboard } from '@uispace/core/clipboard'
   selector: 'us-clipboard',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="clipboard" [attr.data-copied]="state().copied ? '' : undefined">
+    <div data-slot="clipboard" [attr.data-copied]="state().copied ? '' : undefined" [attr.class]="hostClass()">
       <code data-slot="clipboard-value">{{ state().value }}</code>
       <button type="button" data-slot="clipboard-button" [attr.aria-label]="state().label" (click)="controller.copy()"><span data-slot="clipboard-icon" aria-hidden="true"></span></button>
       <span data-slot="clipboard-status" aria-live="polite">{{ state().copied ? 'Copied' : '' }}</span>
@@ -18,6 +18,8 @@ import { createClipboard } from '@uispace/core/clipboard'
 export class Clipboard {
   readonly value = input.required<string>()
   readonly copied = output<{ value: string }>()
+  /** The class on <us-clipboard>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createClipboard({
     value: undefined as unknown as string,

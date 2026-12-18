@@ -8,7 +8,7 @@ import { createFooterNewsletter, type FooterColumn } from '@uispace/core/blocks/
   selector: 'us-footer-newsletter',
   host: { style: 'display: contents' },
   template: `
-    <footer data-slot="footer-newsletter" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <footer data-slot="footer-newsletter" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="footer-newsletter-signup">
         <div>
           <h2>Get the monthly drop</h2>
@@ -72,6 +72,8 @@ export class FooterNewsletter {
   readonly note = input<string>()
   readonly subscribe = output<{ email: string }>()
   readonly navigate = output<{ label: string }>()
+  /** The class on <us-footer-newsletter>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createFooterNewsletter({
     brand: undefined as unknown as string,

@@ -10,6 +10,9 @@ export interface CtaBannerProps {
   primary?: string
   secondary?: string
   onAction?: (event: { action: 'primary' | 'secondary' }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function CtaBanner(props: CtaBannerProps) {
@@ -32,7 +35,7 @@ export function CtaBanner(props: CtaBannerProps) {
   }, [controller])
 
   return (
-    <section data-slot="cta-banner" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="cta-banner" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <div data-slot="cta-banner-panel">
         <h2>{state.title}</h2>
         <p>{state.subtitle}</p>

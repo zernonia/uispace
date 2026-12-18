@@ -6,7 +6,7 @@
   import RatioSlider from './ratio-slider.svelte'
   import DonutChart from './donut-chart.svelte'
 
-  let { heading, subheading, income, save, needs, currency, onchange }: {
+  let { heading, subheading, income, save, needs, currency, onchange, class: className }: {
     heading?: string
     subheading?: string
     income: number
@@ -14,6 +14,7 @@
     needs?: number
     currency?: string
     onchange?: (event: { needs: number; wants: number; savings: number }) => void
+    class?: string
   } = $props()
 
   const controller = createBudgetPlanner({
@@ -45,7 +46,7 @@
   })
 </script>
 
-<section data-slot="budget-planner" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="budget-planner" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

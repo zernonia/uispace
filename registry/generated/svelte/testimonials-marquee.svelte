@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createTestimonialsMarquee, type Testimonial } from '@uispace/core/blocks/testimonials-marquee'
 
-  let { title, items }: {
+  let { title, items, class: className }: {
     title: string
     items: Testimonial[]
+    class?: string
   } = $props()
 
   const controller = createTestimonialsMarquee({
@@ -29,7 +30,7 @@
   })
 </script>
 
-<section data-slot="testimonials-marquee" data-block="" bind:this={root}>
+<section data-slot="testimonials-marquee" data-block="" bind:this={root} class={className}>
   <header data-slot="block-head"><h2>{view.title}</h2></header>
   {#each view.rows as row (row.id)}
     <div data-slot="testimonials-marquee-row" data-row={row.id}>

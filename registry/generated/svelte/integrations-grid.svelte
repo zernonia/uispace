@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createIntegrationsGrid, type Integration } from '@uispace/core/blocks/integrations-grid'
 
-  let { title, subtitle, items, onconnect }: {
+  let { title, subtitle, items, onconnect, class: className }: {
     title: string
     subtitle?: string
     items: Integration[]
     onconnect?: (event: { id: string; connected: boolean }) => void
+    class?: string
   } = $props()
 
   const controller = createIntegrationsGrid({
@@ -34,7 +35,7 @@
   })
 </script>
 
-<section data-slot="integrations-grid" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="integrations-grid" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
   <div data-slot="integrations-grid-toolbar">
     <div data-slot="integrations-grid-field">

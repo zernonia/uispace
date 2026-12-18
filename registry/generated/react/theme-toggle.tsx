@@ -7,6 +7,9 @@ import { createThemeToggle } from '@uispace/core/theme-toggle'
 export interface ThemeToggleProps {
   dark?: boolean
   onChange?: (event: { dark: boolean }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function ThemeToggle(props: ThemeToggleProps) {
@@ -26,7 +29,7 @@ export function ThemeToggle(props: ThemeToggleProps) {
   }, [controller])
 
   return (
-    <button type="button" data-slot="theme-toggle" ref={root} aria-label={state.label} aria-pressed={state.dark ? 'true' : 'false'} onClick={() => controller.toggle()}>
+    <button type="button" data-slot="theme-toggle" ref={root} aria-label={state.label} aria-pressed={state.dark ? 'true' : 'false'} className={props.className} onClick={() => controller.toggle()}>
       <span data-slot="theme-toggle-icon" aria-hidden="true"></span>
     </button>
   )

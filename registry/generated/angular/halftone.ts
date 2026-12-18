@@ -8,7 +8,7 @@ import { createHalftone } from '@uispace/scenes/halftone'
   selector: 'us-halftone',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="halftone">
+    <div data-slot="halftone" [attr.class]="hostClass()">
       <canvas data-slot="halftone-canvas" aria-hidden="true"></canvas>
       <div data-slot="halftone-content">
         <ng-content>
@@ -20,6 +20,9 @@ import { createHalftone } from '@uispace/scenes/halftone'
 })
 export class Halftone {
   readonly color = input<string>()
+
+  /** The class on <us-halftone>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createHalftone({
     color: undefined,

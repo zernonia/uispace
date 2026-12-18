@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createToriiDusk } from '@uispace/pro/torii-dusk'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createToriiDusk({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="torii-dusk" bind:this={root}>
+<div data-slot="torii-dusk" bind:this={root} class={className}>
   <canvas data-slot="torii-dusk-canvas" aria-hidden="true"></canvas>
   <div data-slot="torii-dusk-content">{@render children?.()}</div>
 </div>

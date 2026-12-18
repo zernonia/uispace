@@ -6,6 +6,9 @@ import { createDock, type DockItem } from '@uispace/core/dock'
 export interface DockProps {
   items: DockItem[]
   onSelect?: (event: { item: DockItem }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Dock(props: DockProps) {
@@ -28,7 +31,7 @@ export function Dock(props: DockProps) {
   })
 
   return (
-    <nav data-slot="dock" ref={root}>
+    <nav data-slot="dock" ref={root} class={props.class}>
       <For each={state().items} keyed={(item: any) => item.id}>
         {(item$: () => any) => (
           <button type="button" data-slot="dock-item" data-id={item$().id} aria-label={item$().label} onClick={() => controller.select(item$().id)} style={{ '--dock-color': item$().color }}>

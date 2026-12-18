@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createSettingsNotifications, type NotifyEvent } from '@uispace/core/blocks/settings-notifications'
 
-  let { events, channels, value, onchange }: {
+  let { events, channels, value, onchange, class: className }: {
     events: NotifyEvent[]
     channels?: string[]
     value?: Record<string, string[]>
     onchange?: (event: { value: Record<string, string[]>; paused: boolean }) => void
+    class?: string
   } = $props()
 
   const controller = createSettingsNotifications({
@@ -34,7 +35,7 @@
   })
 </script>
 
-<section data-slot="settings-notifications" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} data-paused={view.paused ? '' : undefined}>
+<section data-slot="settings-notifications" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} data-paused={view.paused ? '' : undefined} class={className}>
   <div data-slot="settings-notifications-card">
     <header>
       <div>

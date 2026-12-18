@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createGelButton } from '@uispace/pro/gel-button'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createGelButton({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="gel-button" bind:this={root}>
+<div data-slot="gel-button" bind:this={root} class={className}>
   <canvas data-slot="gel-button-canvas" aria-hidden="true"></canvas>
   <div data-slot="gel-button-content">{@render children?.()}</div>
 </div>

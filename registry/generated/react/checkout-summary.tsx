@@ -12,6 +12,9 @@ export interface CheckoutSummaryProps {
   currency?: string
   tax?: number
   onPlace?: (event: { total: number; delivery: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function CheckoutSummary(props: CheckoutSummaryProps) {
@@ -34,7 +37,7 @@ export function CheckoutSummary(props: CheckoutSummaryProps) {
   }, [controller])
 
   return (
-    <section data-slot="checkout-summary" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="checkout-summary" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <div data-slot="checkout-summary-grid" data-done={state.done ? '' : undefined}>
         <div data-slot="checkout-summary-main">
           {!state.done ? (

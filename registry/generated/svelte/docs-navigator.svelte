@@ -7,13 +7,14 @@
   import Breadcrumb from './breadcrumb.svelte'
   import RelativeTime from './relative-time.svelte'
 
-  let { heading, subheading, groups, pages, page, onnavigate }: {
+  let { heading, subheading, groups, pages, page, onnavigate, class: className }: {
     heading?: string
     subheading?: string
     groups: SidebarGroup[]
     pages: DocPage[]
     page?: string
     onnavigate?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createDocsNavigator({
@@ -43,7 +44,7 @@
   })
 </script>
 
-<section data-slot="docs-navigator" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="docs-navigator" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

@@ -12,7 +12,7 @@ import { CodeBlock } from './code-block'
   imports: [FileTree, Breadcrumb, CodeBlock],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="dev-explorer" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="dev-explorer" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -40,6 +40,8 @@ export class DevExplorer {
   readonly contents = input.required<Record<string, string>>()
   readonly open = input<string>()
   readonly select = output<{ id: string; path: string }>()
+  /** The class on <us-dev-explorer>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createDevExplorer({
     heading: undefined,

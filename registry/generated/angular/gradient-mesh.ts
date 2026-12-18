@@ -8,7 +8,7 @@ import { createGradientMesh } from '@uispace/scenes/gradient-mesh'
   selector: 'us-gradient-mesh',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="gradient-mesh">
+    <div data-slot="gradient-mesh" [attr.class]="hostClass()">
       <canvas data-slot="gradient-mesh-canvas" aria-hidden="true"></canvas>
       <div data-slot="gradient-mesh-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createGradientMesh } from '@uispace/scenes/gradient-mesh'
 export class GradientMesh {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-gradient-mesh>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createGradientMesh({
     colors: undefined,

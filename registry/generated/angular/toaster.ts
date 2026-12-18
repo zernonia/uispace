@@ -8,7 +8,7 @@ import { createToaster, type ToastStore } from '@uispace/core/toaster'
   selector: 'us-toaster',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="toaster" aria-label="Notifications" aria-live="polite" [attr.data-expanded]="state().expanded ? '' : undefined">
+    <section data-slot="toaster" aria-label="Notifications" aria-live="polite" [attr.data-expanded]="state().expanded ? '' : undefined" [attr.class]="hostClass()">
       @for (item of state().toasts; track item.id) {
         <div data-slot="toaster-toast" role="status" [attr.data-toast-id]="item.id" [attr.data-leaving]="item.leaving ? '' : undefined">
           <div data-slot="toaster-toast-title">{{ item.title }}</div>
@@ -23,6 +23,9 @@ import { createToaster, type ToastStore } from '@uispace/core/toaster'
 })
 export class Toaster {
   readonly store = input<ToastStore>()
+
+  /** The class on <us-toaster>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createToaster({
     store: undefined,

@@ -11,7 +11,7 @@ import { Kanban } from './kanban'
   imports: [AvatarStack, Kanban],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="kanban-board" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="kanban-board" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -41,6 +41,8 @@ export class KanbanBoard {
   readonly columns = input.required<KanbanColumn[]>()
   readonly people = input<Avatar[]>()
   readonly move = output<{ card: string; from: string; to: string }>()
+  /** The class on <us-kanban-board>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createKanbanBoard({
     heading: undefined,

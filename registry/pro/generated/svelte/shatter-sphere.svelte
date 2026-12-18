@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createShatterSphere } from '@uispace/pro/shatter-sphere'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createShatterSphere({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="shatter-sphere" bind:this={root}>
+<div data-slot="shatter-sphere" bind:this={root} class={className}>
   <canvas data-slot="shatter-sphere-canvas" aria-hidden="true"></canvas>
   <div data-slot="shatter-sphere-content">{@render children?.()}</div>
 </div>

@@ -6,11 +6,12 @@
 
   import { Radio, RadioGroup } from '@ui-sdk/svelte/radio'
 
-  let { product, roles, interests, onfinish }: {
+  let { product, roles, interests, onfinish, class: className }: {
     product?: string
     roles: Choice[]
     interests: Choice[]
     onfinish?: (event: { role: string; interests: string[] }) => void
+    class?: string
   } = $props()
 
   const controller = createOnboardingWelcome({
@@ -36,7 +37,7 @@
   })
 </script>
 
-<section data-slot="onboarding-welcome" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="onboarding-welcome" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="onboarding-welcome-card" data-last={view.last ? '' : undefined}>
     <div data-slot="onboarding-welcome-top">
       <span data-slot="onboarding-welcome-progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-label="Progress" aria-valuenow={view.step + 1} style:--pct={view.pct}></span>

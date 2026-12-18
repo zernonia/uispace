@@ -8,7 +8,7 @@ import { createFlipClock } from '@uispace/core/flip-clock'
   selector: 'us-flip-clock',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="flip-clock" role="timer" [attr.aria-label]="state().label">
+    <div data-slot="flip-clock" role="timer" [attr.aria-label]="state().label" [attr.class]="hostClass()">
       @for (group of state().groups; track group.key) {
         <span data-slot="flip-clock-group" aria-hidden="true">
           @for (d of group.digits; track d.key) {
@@ -26,6 +26,9 @@ import { createFlipClock } from '@uispace/core/flip-clock'
 })
 export class FlipClock {
   readonly to = input<number>()
+
+  /** The class on <us-flip-clock>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createFlipClock({
     to: undefined,

@@ -12,6 +12,9 @@ export interface CtaDownloadProps {
   version?: string
   platforms: Platform[]
   onDownload?: (event: { platform: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function CtaDownload(props: CtaDownloadProps) {
@@ -42,7 +45,7 @@ export function CtaDownload(props: CtaDownloadProps) {
   })
 
   return (
-    <section data-slot="cta-download" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="cta-download" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <div data-slot="cta-download-panel">
         <div data-slot="cta-download-icon" aria-hidden="true"><b>{state().mark}</b></div>
         <div data-slot="cta-download-copy">

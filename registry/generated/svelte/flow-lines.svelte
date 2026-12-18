@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createFlowLines } from '@uispace/scenes/flow-lines'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createFlowLines({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="flow-lines" bind:this={root}>
+<div data-slot="flow-lines" bind:this={root} class={className}>
   <canvas data-slot="flow-lines-canvas" aria-hidden="true"></canvas>
   <div data-slot="flow-lines-content">{@render children?.()}</div>
 </div>

@@ -4,13 +4,14 @@
   import { onMount, untrack } from 'svelte'
   import { createFeaturesList, type ListFeature } from '@uispace/core/blocks/features-list'
 
-  let { heading, subheading, eyebrow, items, button, onaction }: {
+  let { heading, subheading, eyebrow, items, button, onaction, class: className }: {
     heading: string
     subheading?: string
     eyebrow?: string
     items: ListFeature[]
     button?: string
     onaction?: (event: Record<string, never>) => void
+    class?: string
   } = $props()
 
   const controller = createFeaturesList({
@@ -40,7 +41,7 @@
   })
 </script>
 
-<section data-slot="features-list" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="features-list" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="features-list-copy">
     {#if view.eyebrow}
       <p data-slot="block-eyebrow">{view.eyebrow}</p>

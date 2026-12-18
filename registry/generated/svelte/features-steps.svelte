@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createFeaturesSteps, type Step } from '@uispace/core/blocks/features-steps'
 
-  let { title, subtitle, items }: {
+  let { title, subtitle, items, class: className }: {
     title: string
     subtitle?: string
     items: Step[]
+    class?: string
   } = $props()
 
   const controller = createFeaturesSteps({
@@ -32,7 +33,7 @@
   })
 </script>
 
-<section data-slot="features-steps" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} style:--count={view.count}>
+<section data-slot="features-steps" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className} style:--count={view.count}>
   <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
   <ol data-slot="features-steps-list">
     {#each view.items as s (s.id)}

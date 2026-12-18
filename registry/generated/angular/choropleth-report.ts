@@ -12,7 +12,7 @@ import { BarList } from './bar-list'
   imports: [PillTabs, ChoroplethMap, BarList],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="choropleth-report" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="choropleth-report" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -48,6 +48,8 @@ export class ChoroplethReport {
   readonly metric = input<string>()
   readonly top = input<number>()
   readonly metricChange = output<{ id: string }>()
+  /** The class on <us-choropleth-report>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createChoroplethReport({
     heading: undefined,

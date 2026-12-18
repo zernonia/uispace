@@ -8,7 +8,7 @@ import { createNotificationList, type Notice } from '@uispace/core/notification-
   selector: 'us-notification-list',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="notification-list" aria-label="Notifications">
+    <section data-slot="notification-list" aria-label="Notifications" [attr.class]="hostClass()">
       <header data-slot="notification-list-head">
         <h3>{{ state().heading }}</h3>
         <span data-slot="notification-list-count" [attr.data-unread]="state().unread ? '' : undefined">{{ state().count }}</span>
@@ -39,6 +39,8 @@ export class NotificationList {
   readonly heading = input<string>()
   readonly open = output<{ id: string }>()
   readonly dismiss = output<{ id: string }>()
+  /** The class on <us-notification-list>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createNotificationList({
     items: [] as Notice[],

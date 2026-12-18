@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createToc, type TocEntry } from '@uispace/core/toc'
 
-  let { items, onnavigate, children }: {
+  let { items, onnavigate, children, class: className }: {
     items: TocEntry[]
     onnavigate?: (event: { id: string }) => void
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createToc({
@@ -29,7 +30,7 @@
   })
 </script>
 
-<div data-slot="toc" bind:this={root}>
+<div data-slot="toc" bind:this={root} class={className}>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div data-slot="toc-content" tabindex="0">{@render children?.()}</div>
   <nav aria-label="On this page" data-slot="toc-nav">

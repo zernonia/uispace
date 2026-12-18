@@ -6,13 +6,14 @@
   import GaugeChart from './gauge-chart.svelte'
   import ProgressRing from './progress-ring.svelte'
 
-  let { heading, subheading, goals, score, scoreLabel, zones }: {
+  let { heading, subheading, goals, score, scoreLabel, zones, class: className }: {
     heading?: string
     subheading?: string
     goals: GoalItem[]
     score: number
     scoreLabel?: string
     zones?: GaugeZone[]
+    class?: string
   } = $props()
 
   const controller = createDashboardGoals({
@@ -43,7 +44,7 @@
   })
 </script>
 
-<section data-slot="dashboard-goals" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="dashboard-goals" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createLimelightNav, type LimelightItem } from '@uispace/core/limelight-nav'
 
-  let { items, value, onvaluechange }: {
+  let { items, value, onvaluechange, class: className }: {
     items: LimelightItem[]
     value?: string
     onvaluechange?: (event: { value: string }) => void
+    class?: string
   } = $props()
 
   const controller = createLimelightNav({
@@ -31,7 +32,7 @@
   })
 </script>
 
-<nav data-slot="limelight-nav" bind:this={root}>
+<nav data-slot="limelight-nav" bind:this={root} class={className}>
   <span data-slot="limelight-nav-light" aria-hidden="true"></span>
   {#each view.tabs as tab (tab.id)}
     <button type="button" data-slot="limelight-nav-tab" data-id={tab.id} aria-label={tab.label} aria-current={tab.active ? 'page' : undefined} onclick={() => controller.select(tab.id)}>

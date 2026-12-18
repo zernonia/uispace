@@ -8,6 +8,9 @@ export interface LogosCycleProps {
   heading?: string
   logos: string[]
   visible?: number
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function LogosCycle(props: LogosCycleProps) {
@@ -25,7 +28,7 @@ export function LogosCycle(props: LogosCycleProps) {
   }, [controller])
 
   return (
-    <section data-slot="logos-cycle" data-block="" ref={root}>
+    <section data-slot="logos-cycle" data-block="" ref={root} className={props.className}>
       <p data-slot="logos-cycle-title">{state.heading}</p>
       <ul data-slot="logos-cycle-grid">
         {state.cells.map((c) => (

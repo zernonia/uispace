@@ -11,7 +11,7 @@ import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
   imports: [Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="product-grid" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="product-grid" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="product-grid-head">
         <div>
           <h2>{{ state().heading }}</h2>
@@ -69,6 +69,8 @@ export class ProductGrid {
   readonly items = input.required<ShopItem[]>()
   readonly currency = input<string>()
   readonly add = output<{ id: string }>()
+  /** The class on <us-product-grid>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createProductGrid({
     heading: undefined as unknown as string,

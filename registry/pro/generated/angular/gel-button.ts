@@ -8,7 +8,7 @@ import { createGelButton } from '@uispace/pro/gel-button'
   selector: 'us-gel-button',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="gel-button">
+    <div data-slot="gel-button" [attr.class]="hostClass()">
       <canvas data-slot="gel-button-canvas" aria-hidden="true"></canvas>
       <div data-slot="gel-button-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createGelButton } from '@uispace/pro/gel-button'
 export class GelButton {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-gel-button>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createGelButton({
     colors: undefined,

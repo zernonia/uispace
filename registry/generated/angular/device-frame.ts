@@ -8,7 +8,7 @@ import { createDeviceFrame, type Device } from '@uispace/core/device-frame'
   selector: 'us-device-frame',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="device-frame" [attr.data-device]="state().device">
+    <div data-slot="device-frame" [attr.data-device]="state().device" [attr.class]="hostClass()">
       @if (state().device === 'browser') {
         <div data-slot="device-frame-bar">
           <span data-slot="device-frame-dots" aria-hidden="true"></span>
@@ -28,6 +28,9 @@ import { createDeviceFrame, type Device } from '@uispace/core/device-frame'
 export class DeviceFrame {
   readonly device = input<Device>()
   readonly url = input<string>()
+
+  /** The class on <us-device-frame>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createDeviceFrame({
     device: undefined,

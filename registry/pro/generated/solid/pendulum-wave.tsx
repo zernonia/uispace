@@ -9,6 +9,8 @@ export interface PendulumWaveProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function PendulumWave(props: PendulumWaveProps) {
@@ -32,7 +34,7 @@ export function PendulumWave(props: PendulumWaveProps) {
   })
 
   return (
-    <div data-slot="pendulum-wave" ref={root}>
+    <div data-slot="pendulum-wave" ref={root} class={props.class}>
       <canvas data-slot="pendulum-wave-canvas" aria-hidden="true"></canvas>
       <div data-slot="pendulum-wave-content">{props.children}</div>
     </div>

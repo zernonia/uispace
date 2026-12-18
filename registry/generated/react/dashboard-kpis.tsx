@@ -8,6 +8,9 @@ import { Sparkline } from './sparkline'
 export interface DashboardKpisProps {
   heading?: string
   items: Kpi[]
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function DashboardKpis(props: DashboardKpisProps) {
@@ -24,7 +27,7 @@ export function DashboardKpis(props: DashboardKpisProps) {
   }, [controller])
 
   return (
-    <section data-slot="dashboard-kpis" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="dashboard-kpis" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <h2 data-slot="dashboard-heading">{state.heading}</h2>
       ) : null}

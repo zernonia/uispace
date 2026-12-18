@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createDeskLamp } from '@uispace/pro/desk-lamp'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createDeskLamp({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="desk-lamp" bind:this={root}>
+<div data-slot="desk-lamp" bind:this={root} class={className}>
   <canvas data-slot="desk-lamp-canvas" aria-hidden="true"></canvas>
   <div data-slot="desk-lamp-content">{@render children?.()}</div>
 </div>

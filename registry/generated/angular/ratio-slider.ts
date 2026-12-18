@@ -8,7 +8,7 @@ import { createRatioSlider } from '@uispace/core/ratio-slider'
   selector: 'us-ratio-slider',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="ratio-slider" [attr.data-disabled]="state().disabled ? '' : undefined" [attr.data-compact-left]="state().compactLeft ? '' : undefined" [attr.data-compact-right]="state().compactRight ? '' : undefined">
+    <div data-slot="ratio-slider" [attr.data-disabled]="state().disabled ? '' : undefined" [attr.data-compact-left]="state().compactLeft ? '' : undefined" [attr.data-compact-right]="state().compactRight ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="ratio-slider-bar">
         <div data-slot="ratio-slider-left">
           <span data-slot="ratio-slider-label">
@@ -35,6 +35,8 @@ export class RatioSlider {
   readonly disabled = input<boolean>()
   readonly sound = input<boolean>()
   readonly change = output<{ value: number; left: number; right: number }>()
+  /** The class on <us-ratio-slider>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createRatioSlider({
     value: undefined,

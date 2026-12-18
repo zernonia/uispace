@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createPyramidChart, type PyramidRow } from '@uispace/core/pyramid-chart'
 
-  let { data, left, right, format }: {
+  let { data, left, right, format, class: className }: {
     data: PyramidRow[]
     left?: string
     right?: string
     format?: Intl.NumberFormatOptions
+    class?: string
   } = $props()
 
   const controller = createPyramidChart({
@@ -35,7 +36,7 @@
   })
 </script>
 
-<figure data-slot="pyramid-chart" bind:this={root}>
+<figure data-slot="pyramid-chart" bind:this={root} class={className}>
   <div data-slot="pyramid-chart-sides" role="group" aria-label="Sides">
     {#each view.sides as s (s.id)}
       <button type="button" data-slot="pyramid-chart-side" data-side={s.id} aria-pressed={s.on ? 'true' : 'false'} onclick={() => controller.toggle(s.id)} style:--c={s.color}>

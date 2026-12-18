@@ -6,7 +6,7 @@
   import FlowMap from './flow-map.svelte'
   import BarList from './bar-list.svelte'
 
-  let { heading, subheading, geo, hubs, lanes, figures, unit }: {
+  let { heading, subheading, geo, hubs, lanes, figures, unit, class: className }: {
     heading?: string
     subheading?: string
     geo: GeoInput
@@ -14,6 +14,7 @@
     lanes: MapFlow[]
     figures?: NetworkFigure[]
     unit?: string
+    class?: string
   } = $props()
 
   const controller = createLogisticsNetwork({
@@ -46,7 +47,7 @@
   })
 </script>
 
-<section data-slot="logistics-network" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="logistics-network" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

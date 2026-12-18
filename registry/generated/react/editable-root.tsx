@@ -10,6 +10,8 @@ export interface EditableRootProps {
   placeholder?: string
   onValueChange?: (event: { value: string }) => void
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function EditableRoot(props: EditableRootProps) {
@@ -31,7 +33,7 @@ export function EditableRoot(props: EditableRootProps) {
 
   return (
     <EditableContext.Provider value={{ controller, state }}>
-      <div data-slot="editable" ref={root} data-editing={state.editing ? '' : undefined}>{props.children}</div>
+      <div data-slot="editable" ref={root} data-editing={state.editing ? '' : undefined} className={props.className}>{props.children}</div>
     </EditableContext.Provider>
   )
 }

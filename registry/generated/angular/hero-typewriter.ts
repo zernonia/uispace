@@ -12,7 +12,7 @@ import { Marquee } from './marquee'
   imports: [ScrambleText, Typewriter, Marquee],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="hero-typewriter" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="hero-typewriter" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <p data-slot="hero-typewriter-badge">
         <us-scramble-text [text]="state().badge"></us-scramble-text>
       </p>
@@ -44,6 +44,8 @@ export class HeroTypewriter {
   readonly primary = input<string>()
   readonly secondary = input<string>()
   readonly action = output<{ action: 'primary' | 'secondary' }>()
+  /** The class on <us-hero-typewriter>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createHeroTypewriter({
     heading: undefined,

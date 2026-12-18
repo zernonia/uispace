@@ -8,7 +8,7 @@ import { createOrb } from '@uispace/pro/orb'
   selector: 'us-orb',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="orb">
+    <div data-slot="orb" [attr.class]="hostClass()">
       <canvas data-slot="orb-canvas" aria-hidden="true"></canvas>
       <div data-slot="orb-content">
         <ng-content>
@@ -20,6 +20,9 @@ import { createOrb } from '@uispace/pro/orb'
 })
 export class Orb {
   readonly color = input<string>()
+
+  /** The class on <us-orb>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createOrb({
     color: undefined,

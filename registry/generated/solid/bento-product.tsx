@@ -8,6 +8,9 @@ export interface BentoProductProps {
   title: string
   subtitle?: string
   cards: BentoCard[]
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function BentoProduct(props: BentoProductProps) {
@@ -35,7 +38,7 @@ export function BentoProduct(props: BentoProductProps) {
   })
 
   return (
-    <section data-slot="bento-product" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="bento-product" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <header data-slot="bento-product-head">
         <Show when={state().eyebrow}>
           <p data-slot="block-eyebrow">{state().eyebrow}</p>

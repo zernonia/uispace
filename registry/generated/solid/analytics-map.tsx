@@ -17,6 +17,9 @@ export interface AnalyticsMapProps {
   figures?: VisitorFigure[]
   live?: boolean
   onVisit?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function AnalyticsMap(props: AnalyticsMapProps) {
@@ -53,7 +56,7 @@ export function AnalyticsMap(props: AnalyticsMapProps) {
   })
 
   return (
-    <section data-slot="analytics-map" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="analytics-map" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       </Show>

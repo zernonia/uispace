@@ -12,6 +12,8 @@ export interface EmojiPickerRootProps {
   placeholder?: string
   onPick?: (event: { emoji: string; name: string }) => void
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function EmojiPickerRoot(props: EmojiPickerRootProps) {
@@ -41,7 +43,7 @@ export function EmojiPickerRoot(props: EmojiPickerRootProps) {
 
   return (
     <EmojiPickerContext value={{ controller, state }}>
-      <div data-slot="emoji-picker" ref={root} data-searching={state().searching ? '' : undefined} style={{ '--cols': state().columns, '--tab': state().tab, '--tabs': state().tabs.length }}>{props.children}</div>
+      <div data-slot="emoji-picker" ref={root} data-searching={state().searching ? '' : undefined} class={props.class} style={{ '--cols': state().columns, '--tab': state().tab, '--tabs': state().tabs.length }}>{props.children}</div>
     </EmojiPickerContext>
   )
 }

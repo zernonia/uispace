@@ -4,12 +4,13 @@
   import { onMount, type Snippet } from 'svelte'
   import { createCard } from '@uispace/core/card'
 
-  let { title, description, action, children, footer }: {
+  let { title, description, action, children, footer, class: className }: {
     title?: Snippet
     description?: Snippet
     action?: Snippet
     children?: Snippet
     footer?: Snippet
+    class?: string
   } = $props()
 
   const controller = createCard({
@@ -28,7 +29,7 @@
   })
 </script>
 
-<div data-slot="card" bind:this={root}>
+<div data-slot="card" bind:this={root} class={className}>
   <div data-slot="card-header">
     <div data-slot="card-title">{@render title?.()}</div>
     <div data-slot="card-description">{@render description?.()}</div>

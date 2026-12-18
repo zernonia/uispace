@@ -8,6 +8,9 @@ export interface FileUploadProps {
   maxMb?: number
   hint?: string
   onUpload?: (event: { name: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function FileUpload(props: FileUploadProps) {
@@ -34,7 +37,7 @@ export function FileUpload(props: FileUploadProps) {
   })
 
   return (
-    <div data-slot="file-upload" ref={root}>
+    <div data-slot="file-upload" ref={root} class={props.class}>
       <div data-slot="file-upload-zone" data-over={state().over ? '' : undefined}>
         <span data-slot="file-upload-icon" aria-hidden="true"></span>
         <p data-slot="file-upload-prompt">

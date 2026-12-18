@@ -4,9 +4,10 @@
   import { onMount, untrack } from 'svelte'
   import { createLogViewer, type LogLine } from '@uispace/core/log-viewer'
 
-  let { lines, heading }: {
+  let { lines, heading, class: className }: {
     lines: LogLine[]
     heading?: string
+    class?: string
   } = $props()
 
   const controller = createLogViewer({
@@ -29,7 +30,7 @@
   })
 </script>
 
-<section data-slot="log-viewer" bind:this={root}>
+<section data-slot="log-viewer" bind:this={root} class={className}>
   <header data-slot="log-viewer-head">
     <b>{view.heading}</b>
     <div data-slot="log-viewer-levels" role="group" aria-label="Level">

@@ -7,12 +7,13 @@
   import DataList from './data-list.svelte'
   import FileUpload from './file-upload.svelte'
 
-  let { heading, subheading, files, onupload, onopen }: {
+  let { heading, subheading, files, onupload, onopen, class: className }: {
     heading?: string
     subheading?: string
     files: FileNode[]
     onupload?: (event: { name: string }) => void
     onopen?: (event: { id: string; path: string }) => void
+    class?: string
   } = $props()
 
   const controller = createFileManager({
@@ -39,7 +40,7 @@
   })
 </script>
 
-<section data-slot="file-manager" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="file-manager" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

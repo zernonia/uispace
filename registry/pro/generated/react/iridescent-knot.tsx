@@ -9,6 +9,8 @@ export interface IridescentKnotProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function IridescentKnot(props: IridescentKnotProps) {
@@ -24,7 +26,7 @@ export function IridescentKnot(props: IridescentKnotProps) {
   }, [controller])
 
   return (
-    <div data-slot="iridescent-knot" ref={root}>
+    <div data-slot="iridescent-knot" ref={root} className={props.className}>
       <canvas data-slot="iridescent-knot-canvas" aria-hidden="true"></canvas>
       <div data-slot="iridescent-knot-content">{props.children}</div>
     </div>

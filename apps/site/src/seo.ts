@@ -125,6 +125,16 @@ export function seoHead(opts: { site: string; repo: string; page: SeoPage; route
 
 /** Questions a docs page answers on the page itself (its FAQ section prints these same pairs). */
 export const PAGE_FAQ: Record<string, [string, string][]> = {
+  styling: [
+    ['Do uispace components need cn() or tailwind-merge?', 'No. A uispace component’s look lives in the theme stylesheet, in cascade layers, not in class strings inside the component. A class you pass is added to its root and wins over the theme, so there is nothing to merge.'],
+    ['How do I pass a class to a uispace component?', 'Give it className in React and class in Vue, Svelte, Solid, Angular and Web Components. It lands on the component’s root element, like on any element.'],
+    ['How do I style one part of a component?', 'Select it by its name: data-slot, or data-part for a part that is a UI SDK primitive. Each component page lists its parts in Anatomy and its states in Data attributes.'],
+  ],
+  animation: [
+    ['How do I change a uispace component’s animation?', 'Its transitions and entry animations are CSS in the theme. Change the spring tokens on :root to retune every component, or set transition or animation on one part, selected by its name.'],
+    ['Can I turn off a component’s entry animation?', 'Yes: set animation: none on the part that animates in. A rule of yours beats the theme’s, which sits in a cascade layer.'],
+    ['Does uispace respect reduced motion?', 'Yes. Under prefers-reduced-motion the spring durations become 0 ms, gesture springs land on their target at once, and loops stop.'],
+  ],
   introduction: [
     ['What is uispace?', 'uispace is an open-source library of components, blocks, charts, maps and page templates that look and move the same in React, Vue, Svelte, Solid, Angular and Web Components. Each one is written once, as a spec and a framework-free controller, and the file for every framework is generated from it.'],
     ['Is uispace free?', 'Yes. The components on this site are free and MIT licensed, for personal and commercial projects.'],

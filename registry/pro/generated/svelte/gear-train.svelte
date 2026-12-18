@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createGearTrain } from '@uispace/pro/gear-train'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createGearTrain({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="gear-train" bind:this={root}>
+<div data-slot="gear-train" bind:this={root} class={className}>
   <canvas data-slot="gear-train-canvas" aria-hidden="true"></canvas>
   <div data-slot="gear-train-content">{@render children?.()}</div>
 </div>

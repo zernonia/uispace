@@ -12,7 +12,7 @@ import { MemberList } from './member-list'
   imports: [AvatarStack, InviteForm, MemberList],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="settings-team" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="settings-team" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -41,6 +41,8 @@ export class SettingsTeam {
   readonly domain = input<string>()
   readonly invite = output<{ emails: string[]; role: 'admin' | 'member' | 'viewer' }>()
   readonly remove = output<{ id: string }>()
+  /** The class on <us-settings-team>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSettingsTeam({
     heading: undefined,

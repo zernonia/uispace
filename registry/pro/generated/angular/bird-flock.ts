@@ -8,7 +8,7 @@ import { createBirdFlock } from '@uispace/pro/bird-flock'
   selector: 'us-bird-flock',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="bird-flock">
+    <div data-slot="bird-flock" [attr.class]="hostClass()">
       <canvas data-slot="bird-flock-canvas" aria-hidden="true"></canvas>
       <div data-slot="bird-flock-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createBirdFlock } from '@uispace/pro/bird-flock'
 export class BirdFlock {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-bird-flock>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createBirdFlock({
     colors: undefined,

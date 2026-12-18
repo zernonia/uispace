@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createPaperBoat } from '@uispace/pro/paper-boat'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createPaperBoat({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="paper-boat" bind:this={root}>
+<div data-slot="paper-boat" bind:this={root} class={className}>
   <canvas data-slot="paper-boat-canvas" aria-hidden="true"></canvas>
   <div data-slot="paper-boat-content">{@render children?.()}</div>
 </div>

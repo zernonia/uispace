@@ -13,6 +13,12 @@ export class PillTabsElement extends HTMLElement {
     onChange: (detail) => this.dispatchEvent(new CustomEvent('change', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #items: PillTab[] = [] as PillTab[]
   get items(): PillTab[] { return this.#items }
@@ -32,6 +38,8 @@ export class PillTabsElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -73,12 +81,14 @@ export class PillTabsElement extends HTMLElement {
     n0.append(n3)
     const update = () => {
       state = controller.getState()
+      attr(n0, 'class', this.className)
       n5list(state.items)
       if ('value' in n3) { const n3$value = state.value; queueMicrotask(() => { if ((n3 as any).value !== n3$value) (n3 as any).value = n3$value }) } else attr(n3, 'value', state.value)
     }
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'pill-tabs', controller: controller, agent: {'actions':{'select':'Switch to a tab: pass its id.'}} })
     controller.mount(root)
   }
@@ -86,6 +96,7 @@ export class PillTabsElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

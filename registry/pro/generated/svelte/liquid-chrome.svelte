@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createLiquidChrome } from '@uispace/pro/liquid-chrome'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createLiquidChrome({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="liquid-chrome" bind:this={root}>
+<div data-slot="liquid-chrome" bind:this={root} class={className}>
   <canvas data-slot="liquid-chrome-canvas" aria-hidden="true"></canvas>
   <div data-slot="liquid-chrome-content">{@render children?.()}</div>
 </div>

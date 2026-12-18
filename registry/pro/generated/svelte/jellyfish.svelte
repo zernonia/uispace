@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createJellyfish } from '@uispace/pro/jellyfish'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createJellyfish({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="jellyfish" bind:this={root}>
+<div data-slot="jellyfish" bind:this={root} class={className}>
   <canvas data-slot="jellyfish-canvas" aria-hidden="true"></canvas>
   <div data-slot="jellyfish-content">{@render children?.()}</div>
 </div>

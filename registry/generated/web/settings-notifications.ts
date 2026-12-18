@@ -13,6 +13,12 @@ export class SettingsNotificationsElement extends HTMLElement {
     onChange: (detail) => this.dispatchEvent(new CustomEvent('change', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #events: NotifyEvent[] = [] as NotifyEvent[]
   get events(): NotifyEvent[] { return this.#events }
@@ -39,6 +45,8 @@ export class SettingsNotificationsElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -160,6 +168,7 @@ export class SettingsNotificationsElement extends HTMLElement {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
       attr(n0, 'data-paused', state.paused ? '' : undefined)
+      attr(n0, 'class', this.className)
       attr(n10, 'aria-checked', state.paused ? 'true' : 'false')
       n16list(state.channels)
       n20list(state.rows)
@@ -167,6 +176,7 @@ export class SettingsNotificationsElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'settings-notifications', controller: controller, agent: {'actions':{'flip':'Switch one event on a channel on or off: pass the event id and the channel id.','column':'Switch a whole channel on or off: pass the channel id.','pause':'Pause every notification, or resume them. The choices are kept.'}} })
     controller.mount(root)
   }
@@ -174,6 +184,7 @@ export class SettingsNotificationsElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

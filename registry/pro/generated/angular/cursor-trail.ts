@@ -8,7 +8,7 @@ import { createCursorTrail } from '@uispace/pro/cursor-trail'
   selector: 'us-cursor-trail',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="cursor-trail">
+    <div data-slot="cursor-trail" [attr.class]="hostClass()">
       <canvas data-slot="cursor-trail-canvas" aria-hidden="true"></canvas>
       <div data-slot="cursor-trail-content">
         <ng-content>
@@ -20,6 +20,9 @@ import { createCursorTrail } from '@uispace/pro/cursor-trail'
 })
 export class CursorTrail {
   readonly color = input<string>()
+
+  /** The class on <us-cursor-trail>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createCursorTrail({
     color: undefined,

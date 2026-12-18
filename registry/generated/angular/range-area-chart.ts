@@ -8,7 +8,7 @@ import { createRangeAreaChart, type RangePoint } from '@uispace/core/range-area-
   selector: 'us-range-area-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="range-area-chart">
+    <figure data-slot="range-area-chart" [attr.class]="hostClass()">
       <div data-slot="range-area-chart-plot" tabindex="0" role="application" aria-roledescription="chart" [attr.aria-label]="state().summary">
         @for (tick of state().ticks; track tick.id) {
           <span data-slot="range-area-chart-tick" aria-hidden="true" [style.--y]="tick.y + '%'">{{ tick.label }}</span>
@@ -52,6 +52,9 @@ export class RangeAreaChart {
   readonly label = input<string>()
   readonly curve = input<'smooth' | 'linear'>()
   readonly format = input<Intl.NumberFormatOptions>()
+
+  /** The class on <us-range-area-chart>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createRangeAreaChart({
     data: [] as RangePoint[],

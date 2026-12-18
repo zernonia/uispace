@@ -12,7 +12,7 @@ import { Loader } from './loader'
   imports: [RelativeTime, ReactionBar, Loader],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="activity-feed" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="activity-feed" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>
@@ -57,6 +57,8 @@ export class ActivityFeed {
   readonly pageSize = input<number>()
   readonly delay = input<number>()
   readonly more = output<{ shown: number }>()
+  /** The class on <us-activity-feed>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createActivityFeed({
     heading: undefined,

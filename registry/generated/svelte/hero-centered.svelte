@@ -4,13 +4,14 @@
   import { onMount, untrack } from 'svelte'
   import { createHeroCentered, type HeroAction } from '@uispace/core/blocks/hero-centered'
 
-  let { badge, title, subtitle, primary, secondary, onaction }: {
+  let { badge, title, subtitle, primary, secondary, onaction, class: className }: {
     badge?: string
     title: string
     subtitle?: string
     primary?: string
     secondary?: string
     onaction?: (event: HeroAction) => void
+    class?: string
   } = $props()
 
   const controller = createHeroCentered({
@@ -40,7 +41,7 @@
   })
 </script>
 
-<section data-slot="hero-centered" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="hero-centered" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="hero-centered-inner">
     {#if view.badge}
       <span data-slot="hero-centered-badge"><i>New</i>{view.badge}</span>

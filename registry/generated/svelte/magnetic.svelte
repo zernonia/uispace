@@ -4,9 +4,10 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createMagnetic } from '@uispace/core/magnetic'
 
-  let { strength, children }: {
+  let { strength, children, class: className }: {
     strength?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createMagnetic({
@@ -27,6 +28,6 @@
   })
 </script>
 
-<span data-slot="magnetic" bind:this={root}>
+<span data-slot="magnetic" bind:this={root} class={className}>
   <span data-slot="magnetic-content">{@render children?.()}</span>
 </span>

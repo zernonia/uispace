@@ -6,12 +6,13 @@
 
   import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from '@ui-sdk/svelte/navigation-menu'
 
-  let { brand, links, cta, value, onnavigate }: {
+  let { brand, links, cta, value, onnavigate, class: className }: {
     brand: string
     links: NavLink[]
     cta?: string
     value?: string
     onnavigate?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createNavbar({
@@ -39,7 +40,7 @@
   })
 </script>
 
-<header data-slot="navbar" data-block="" bind:this={root} data-open={view.open ? '' : undefined}>
+<header data-slot="navbar" data-block="" bind:this={root} data-open={view.open ? '' : undefined} class={className}>
   <div data-slot="navbar-bar">
     <span data-slot="navbar-brand"><i aria-hidden="true"></i>{view.brand}</span>
     <NavigationMenu data-part="navbar-nav" aria-label="Main">

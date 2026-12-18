@@ -5,13 +5,14 @@
   import { createTeamSkills, type SkillPerson } from '@uispace/core/blocks/team-skills'
   import RadarChart from './radar-chart.svelte'
 
-  let { heading, subheading, people, skills, person, onpick }: {
+  let { heading, subheading, people, skills, person, onpick, class: className }: {
     heading?: string
     subheading?: string
     people: SkillPerson[]
     skills: string[]
     person?: string
     onpick?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createTeamSkills({
@@ -41,7 +42,7 @@
   })
 </script>
 
-<section data-slot="team-skills" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="team-skills" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

@@ -16,6 +16,12 @@ export class VideoPlayerElement extends HTMLElement {
     onPlayChange: (detail) => this.dispatchEvent(new CustomEvent('playchange', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #src?: string
   get src(): string | undefined { return this.#src }
@@ -63,6 +69,8 @@ export class VideoPlayerElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -163,6 +171,7 @@ export class VideoPlayerElement extends HTMLElement {
       state = controller.getState()
       attr(n0, 'data-playing', state.playing ? '' : undefined)
       attr(n0, 'data-started', state.started ? '' : undefined)
+      attr(n0, 'class', this.className)
       n1show(Boolean(state.hasSrc))
       n9show(Boolean(state.caption))
       attr(n12, 'aria-label', state.label)
@@ -179,6 +188,7 @@ export class VideoPlayerElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'video-player', controller: controller, agent: {'actions':{'toggle':'Play or pause.','mute':'Mute, or unmute.','fullscreen':'Go full screen, or leave it.','seek':'Jump to a time: pass seconds from the start.','skip':'Skip forward or back: pass seconds, negative to go back.'}} })
     controller.mount(root)
   }
@@ -186,6 +196,7 @@ export class VideoPlayerElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

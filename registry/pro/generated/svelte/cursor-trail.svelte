@@ -4,9 +4,10 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createCursorTrail } from '@uispace/pro/cursor-trail'
 
-  let { color, children }: {
+  let { color, children, class: className }: {
     color?: string
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createCursorTrail({
@@ -27,7 +28,7 @@
   })
 </script>
 
-<div data-slot="cursor-trail" bind:this={root}>
+<div data-slot="cursor-trail" bind:this={root} class={className}>
   <canvas data-slot="cursor-trail-canvas" aria-hidden="true"></canvas>
   <div data-slot="cursor-trail-content">{@render children?.()}</div>
 </div>

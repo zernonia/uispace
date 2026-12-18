@@ -6,12 +6,13 @@
   import ProgressRing from './progress-ring.svelte'
   import OnboardingChecklist from './onboarding-checklist.svelte'
 
-  let { heading, subheading, tasks, listHeading, oncomplete }: {
+  let { heading, subheading, tasks, listHeading, oncomplete, class: className }: {
     heading?: string
     subheading?: string
     tasks: OnboardingTask[]
     listHeading?: string
     oncomplete?: (event: { id: string; done: number; total: number }) => void
+    class?: string
   } = $props()
 
   const controller = createOnboardingSetup({
@@ -39,7 +40,7 @@
   })
 </script>
 
-<section data-slot="onboarding-setup" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="onboarding-setup" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

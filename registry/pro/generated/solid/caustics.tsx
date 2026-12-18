@@ -9,6 +9,8 @@ export interface CausticsProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Caustics(props: CausticsProps) {
@@ -32,7 +34,7 @@ export function Caustics(props: CausticsProps) {
   })
 
   return (
-    <div data-slot="caustics" ref={root}>
+    <div data-slot="caustics" ref={root} class={props.class}>
       <canvas data-slot="caustics-canvas" aria-hidden="true"></canvas>
       <div data-slot="caustics-content">{props.children}</div>
     </div>

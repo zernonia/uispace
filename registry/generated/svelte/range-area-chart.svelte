@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createRangeAreaChart, type RangePoint } from '@uispace/core/range-area-chart'
 
-  let { data, label, curve, format }: {
+  let { data, label, curve, format, class: className }: {
     data: RangePoint[]
     label?: string
     curve?: 'smooth' | 'linear'
     format?: Intl.NumberFormatOptions
+    class?: string
   } = $props()
 
   const controller = createRangeAreaChart({
@@ -35,7 +36,7 @@
   })
 </script>
 
-<figure data-slot="range-area-chart" bind:this={root}>
+<figure data-slot="range-area-chart" bind:this={root} class={className}>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div data-slot="range-area-chart-plot" tabindex="0" role="application" aria-roledescription="chart" aria-label={view.summary}>
     {#each view.ticks as tick (tick.id)}

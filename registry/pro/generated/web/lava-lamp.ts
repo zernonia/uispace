@@ -2,7 +2,7 @@
 // A retro lava lamp whose glowing wax rises, stretches and sinks inside the glass; the pointer warms it and a click sends up a big blob.
 // <us-lava-lamp>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createLavaLamp } from '@uispace/pro/lava-lamp'
-import { slotted } from '@uispace/web/render'
+import { attr, slotted } from '@uispace/web/render'
 
 export class LavaLampElement extends HTMLElement {
 
@@ -12,6 +12,12 @@ export class LavaLampElement extends HTMLElement {
     speed: undefined,
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #colors?: string[]
   get colors(): string[] | undefined { return this.#colors }
@@ -31,6 +37,8 @@ export class LavaLampElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
     let root!: HTMLElement
@@ -57,10 +65,12 @@ export class LavaLampElement extends HTMLElement {
     n2.append(n3)
     n0.append(n2)
     const update = () => {
+      attr(n0, 'class', this.className)
     }
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'lava-lamp', controller: controller })
     controller.mount(root)
   }
@@ -68,6 +78,7 @@ export class LavaLampElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

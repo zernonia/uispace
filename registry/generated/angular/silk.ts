@@ -8,7 +8,7 @@ import { createSilk } from '@uispace/scenes/silk'
   selector: 'us-silk',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="silk">
+    <div data-slot="silk" [attr.class]="hostClass()">
       <canvas data-slot="silk-canvas" aria-hidden="true"></canvas>
       <div data-slot="silk-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createSilk } from '@uispace/scenes/silk'
 export class Silk {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-silk>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSilk({
     colors: undefined,

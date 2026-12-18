@@ -9,6 +9,8 @@ export interface OceanProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Ocean(props: OceanProps) {
@@ -32,7 +34,7 @@ export function Ocean(props: OceanProps) {
   })
 
   return (
-    <div data-slot="ocean" ref={root}>
+    <div data-slot="ocean" ref={root} class={props.class}>
       <canvas data-slot="ocean-canvas" aria-hidden="true"></canvas>
       <div data-slot="ocean-content">{props.children}</div>
     </div>

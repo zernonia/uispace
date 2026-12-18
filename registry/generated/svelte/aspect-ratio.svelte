@@ -4,9 +4,10 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createAspectRatio } from '@uispace/core/aspect-ratio'
 
-  let { ratio, children }: {
+  let { ratio, children, class: className }: {
     ratio?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createAspectRatio({
@@ -27,4 +28,4 @@
   })
 </script>
 
-<div data-slot="aspect-ratio" bind:this={root} style:--aspect-ratio={view.ratio ?? 16 / 9}>{@render children?.()}</div>
+<div data-slot="aspect-ratio" bind:this={root} class={className} style:--aspect-ratio={view.ratio ?? 16 / 9}>{@render children?.()}</div>

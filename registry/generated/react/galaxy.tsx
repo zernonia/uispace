@@ -9,6 +9,8 @@ export interface GalaxyProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Galaxy(props: GalaxyProps) {
@@ -24,7 +26,7 @@ export function Galaxy(props: GalaxyProps) {
   }, [controller])
 
   return (
-    <div data-slot="galaxy" ref={root}>
+    <div data-slot="galaxy" ref={root} className={props.className}>
       <canvas data-slot="galaxy-canvas" aria-hidden="true"></canvas>
       <div data-slot="galaxy-content">{props.children}</div>
     </div>

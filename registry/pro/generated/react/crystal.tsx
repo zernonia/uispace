@@ -9,6 +9,8 @@ export interface CrystalProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Crystal(props: CrystalProps) {
@@ -24,7 +26,7 @@ export function Crystal(props: CrystalProps) {
   }, [controller])
 
   return (
-    <div data-slot="crystal" ref={root}>
+    <div data-slot="crystal" ref={root} className={props.className}>
       <canvas data-slot="crystal-canvas" aria-hidden="true"></canvas>
       <div data-slot="crystal-content">{props.children}</div>
     </div>

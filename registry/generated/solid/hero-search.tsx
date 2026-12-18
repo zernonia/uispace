@@ -10,6 +10,9 @@ export interface HeroSearchProps {
   popular?: string[]
   button?: string
   onSearch?: (event: { query: string }) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function HeroSearch(props: HeroSearchProps) {
@@ -40,7 +43,7 @@ export function HeroSearch(props: HeroSearchProps) {
   })
 
   return (
-    <section data-slot="hero-search" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="hero-search" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <h1>{state().heading}</h1>
       <p data-slot="hero-search-sub">{state().subheading}</p>
       <form data-slot="hero-search-form" role="search">

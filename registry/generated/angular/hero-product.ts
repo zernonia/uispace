@@ -8,7 +8,7 @@ import { createHeroProduct, type HeroAction, type AppScreen } from '@uispace/cor
   selector: 'us-hero-product',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="hero-product" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="hero-product" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="hero-product-copy">
         @if (state().badge) {
           <span data-slot="hero-product-badge">{{ state().badge }}</span>
@@ -115,6 +115,8 @@ export class HeroProduct {
   readonly note = input<string>()
   readonly app = input.required<AppScreen>()
   readonly action = output<HeroAction>()
+  /** The class on <us-hero-product>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createHeroProduct({
     badge: undefined,

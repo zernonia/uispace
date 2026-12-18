@@ -9,6 +9,9 @@ export interface RadialBarChartProps {
   max?: number
   label?: string
   format?: Intl.NumberFormatOptions
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function RadialBarChart(props: RadialBarChartProps) {
@@ -27,7 +30,7 @@ export function RadialBarChart(props: RadialBarChartProps) {
   }, [controller])
 
   return (
-    <figure data-slot="radial-bar-chart" ref={root}>
+    <figure data-slot="radial-bar-chart" ref={root} className={props.className}>
       <div data-slot="radial-bar-chart-plot" role="img" aria-label={state.summary}>
         <svg data-slot="radial-bar-chart-svg" viewBox="0 0 200 200" aria-hidden="true">
           {state.rings.map((r) => (

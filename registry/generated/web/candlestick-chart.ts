@@ -11,6 +11,12 @@ export class CandlestickChartElement extends HTMLElement {
     format: undefined,
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #data: Candle[] = [] as Candle[]
   get data(): Candle[] { return this.#data }
@@ -30,6 +36,8 @@ export class CandlestickChartElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -172,6 +180,7 @@ export class CandlestickChartElement extends HTMLElement {
     n0.append(n1)
     const update = () => {
       state = controller.getState()
+      attr(n0, 'class', this.className)
       attr(n1, 'aria-label', state.summary)
       n2list(state.ticks)
       n6list(state.candles)
@@ -180,6 +189,7 @@ export class CandlestickChartElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'candlestick-chart', controller: controller })
     controller.mount(root)
   }
@@ -187,6 +197,7 @@ export class CandlestickChartElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

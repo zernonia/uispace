@@ -9,6 +9,8 @@ export interface WarpTunnelProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function WarpTunnel(props: WarpTunnelProps) {
@@ -32,7 +34,7 @@ export function WarpTunnel(props: WarpTunnelProps) {
   })
 
   return (
-    <div data-slot="warp-tunnel" ref={root}>
+    <div data-slot="warp-tunnel" ref={root} class={props.class}>
       <canvas data-slot="warp-tunnel-canvas" aria-hidden="true"></canvas>
       <div data-slot="warp-tunnel-content">{props.children}</div>
     </div>

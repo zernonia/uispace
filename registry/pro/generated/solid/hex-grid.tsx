@@ -9,6 +9,8 @@ export interface HexGridProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function HexGrid(props: HexGridProps) {
@@ -32,7 +34,7 @@ export function HexGrid(props: HexGridProps) {
   })
 
   return (
-    <div data-slot="hex-grid" ref={root}>
+    <div data-slot="hex-grid" ref={root} class={props.class}>
       <canvas data-slot="hex-grid-canvas" aria-hidden="true"></canvas>
       <div data-slot="hex-grid-content">{props.children}</div>
     </div>

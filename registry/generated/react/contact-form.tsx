@@ -9,6 +9,9 @@ export interface ContactFormProps {
   subtitle?: string
   details?: ContactDetail[]
   onSend?: (event: { name: string; email: string; message: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function ContactForm(props: ContactFormProps) {
@@ -30,7 +33,7 @@ export function ContactForm(props: ContactFormProps) {
   }, [controller])
 
   return (
-    <section data-slot="contact-form" data-block="" ref={root}>
+    <section data-slot="contact-form" data-block="" ref={root} className={props.className}>
       <div data-slot="contact-form-layout">
         <div data-slot="contact-form-info">
           <h2>{state.title}</h2>

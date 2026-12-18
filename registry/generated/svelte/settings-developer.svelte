@@ -7,7 +7,7 @@
   import CodeBlock from './code-block.svelte'
   import UsageMeter from './usage-meter.svelte'
 
-  let { heading, subheading, apiKey, usage, endpoint, plan, onrotate }: {
+  let { heading, subheading, apiKey, usage, endpoint, plan, onrotate, class: className }: {
     heading?: string
     subheading?: string
     apiKey: string
@@ -15,6 +15,7 @@
     endpoint?: string
     plan?: string
     onrotate?: (event: { value: string }) => void
+    class?: string
   } = $props()
 
   const controller = createSettingsDeveloper({
@@ -46,7 +47,7 @@
   })
 </script>
 
-<section data-slot="settings-developer" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="settings-developer" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

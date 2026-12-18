@@ -7,6 +7,9 @@ import { createLogViewer, type LogLine } from '@uispace/core/log-viewer'
 export interface LogViewerProps {
   lines: LogLine[]
   heading?: string
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function LogViewer(props: LogViewerProps) {
@@ -23,7 +26,7 @@ export function LogViewer(props: LogViewerProps) {
   }, [controller])
 
   return (
-    <section data-slot="log-viewer" ref={root}>
+    <section data-slot="log-viewer" ref={root} className={props.className}>
       <header data-slot="log-viewer-head">
         <b>{state.heading}</b>
         <div data-slot="log-viewer-levels" role="group" aria-label="Level">

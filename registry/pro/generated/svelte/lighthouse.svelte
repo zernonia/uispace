@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createLighthouse } from '@uispace/pro/lighthouse'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createLighthouse({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="lighthouse" bind:this={root}>
+<div data-slot="lighthouse" bind:this={root} class={className}>
   <canvas data-slot="lighthouse-canvas" aria-hidden="true"></canvas>
   <div data-slot="lighthouse-content">{@render children?.()}</div>
 </div>

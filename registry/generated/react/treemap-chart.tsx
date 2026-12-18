@@ -8,6 +8,9 @@ export interface TreemapChartProps {
   data: TreemapNode[]
   label?: string
   format?: Intl.NumberFormatOptions
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function TreemapChart(props: TreemapChartProps) {
@@ -25,7 +28,7 @@ export function TreemapChart(props: TreemapChartProps) {
   }, [controller])
 
   return (
-    <figure data-slot="treemap-chart" ref={root} data-shown={state.shown ? '' : undefined}>
+    <figure data-slot="treemap-chart" ref={root} data-shown={state.shown ? '' : undefined} className={props.className}>
       <nav data-slot="treemap-chart-crumbs" aria-label="Level">
         {state.crumbs.map((c) => (
           <button key={c.id} type="button" data-slot="treemap-chart-crumb" aria-current={c.last ? 'true' : undefined} disabled={c.last} onClick={() => controller.up(c.depth)}>{c.label}</button>

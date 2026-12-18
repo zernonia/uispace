@@ -7,6 +7,8 @@ import { createShineBorder } from '@uispace/core/shine-border'
 export interface ShineBorderProps {
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function ShineBorder(props: ShineBorderProps) {
@@ -26,7 +28,7 @@ export function ShineBorder(props: ShineBorderProps) {
   })
 
   return (
-    <div data-slot="shine-border" ref={root}>
+    <div data-slot="shine-border" ref={root} class={props.class}>
       <div data-slot="shine-border-content">{props.children}</div>
     </div>
   )

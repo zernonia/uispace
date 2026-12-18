@@ -5,14 +5,14 @@
 // Slot "action": an element with slot="action"
 // Content: children of <us-card>
 // Slot "footer": an element with slot="footer"
-import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, inject, input, signal } from '@angular/core'
 import { createCard } from '@uispace/core/card'
 
 @Component({
   selector: 'us-card',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="card">
+    <div data-slot="card" [attr.class]="hostClass()">
       <div data-slot="card-header">
         <div data-slot="card-title">
           <ng-content select="[slot=title]">
@@ -44,6 +44,9 @@ import { createCard } from '@uispace/core/card'
   `,
 })
 export class Card {
+
+  /** The class on <us-card>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createCard({
   })

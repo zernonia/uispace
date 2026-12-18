@@ -8,7 +8,7 @@ import { createDotMap, type MapPoint, type GeoInput, type MapProjection } from '
   selector: 'us-dot-map',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="dot-map" [attr.data-shown]="state().shown ? '' : undefined">
+    <figure data-slot="dot-map" [attr.data-shown]="state().shown ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="dot-map-plot" tabindex="0" role="application" aria-roledescription="map" [attr.aria-label]="state().summary" [style.--ratio]="state().ratio">
         <svg data-slot="dot-map-svg" aria-hidden="true" [attr.viewBox]="state().box">
           <path data-slot="dot-map-dots" [attr.d]="state().dots"></path>
@@ -52,6 +52,9 @@ export class DotMap {
   readonly top = input<number>()
   readonly label = input<string>()
   readonly format = input<Intl.NumberFormatOptions>()
+
+  /** The class on <us-dot-map>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createDotMap({
     geo: undefined as unknown as GeoInput,

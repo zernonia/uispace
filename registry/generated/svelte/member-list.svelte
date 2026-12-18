@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createMemberList, type Member } from '@uispace/core/member-list'
 
-  let { members, onrolechange, onremove }: {
+  let { members, onrolechange, onremove, class: className }: {
     members: Member[]
     onrolechange?: (event: { id: string; role: string }) => void
     onremove?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createMemberList({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<section data-slot="member-list" bind:this={root}>
+<section data-slot="member-list" bind:this={root} class={className}>
   <header data-slot="member-list-head"><h3>Members</h3><small>{view.count}</small></header>
   <ul>
     {#each view.members as m (m.id)}

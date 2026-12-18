@@ -9,6 +9,8 @@ export interface DiceRollProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function DiceRoll(props: DiceRollProps) {
@@ -24,7 +26,7 @@ export function DiceRoll(props: DiceRollProps) {
   }, [controller])
 
   return (
-    <div data-slot="dice-roll" ref={root}>
+    <div data-slot="dice-roll" ref={root} className={props.className}>
       <canvas data-slot="dice-roll-canvas" aria-hidden="true"></canvas>
       <div data-slot="dice-roll-content">{props.children}</div>
     </div>

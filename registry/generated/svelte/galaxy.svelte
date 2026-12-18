@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createGalaxy } from '@uispace/scenes/galaxy'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createGalaxy({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="galaxy" bind:this={root}>
+<div data-slot="galaxy" bind:this={root} class={className}>
   <canvas data-slot="galaxy-canvas" aria-hidden="true"></canvas>
   <div data-slot="galaxy-content">{@render children?.()}</div>
 </div>

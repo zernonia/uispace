@@ -15,6 +15,9 @@ export interface SettingsBillingProps {
   currency?: string
   onChangePlan?: (event: { id: string }) => void
   onDownload?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function SettingsBilling(props: SettingsBillingProps) {
@@ -39,7 +42,7 @@ export function SettingsBilling(props: SettingsBillingProps) {
   }, [controller])
 
   return (
-    <section data-slot="settings-billing" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="settings-billing" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <div data-slot="settings-billing-grid">
         <div data-slot="settings-billing-plan" data-changing={state.changing ? '' : undefined}>
           <div data-slot="settings-billing-current">

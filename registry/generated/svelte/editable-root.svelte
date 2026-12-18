@@ -5,11 +5,12 @@
   import { createEditable } from '@uispace/core/editable'
   import { setEditableContext } from './editable-context'
 
-  let { value, placeholder, onvaluechange, children }: {
+  let { value, placeholder, onvaluechange, children, class: className }: {
     value: string
     placeholder?: string
     onvaluechange?: (event: { value: string }) => void
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createEditable({
@@ -34,4 +35,4 @@
   })
 </script>
 
-<div data-slot="editable" bind:this={root} data-editing={view.editing ? '' : undefined}>{@render children?.()}</div>
+<div data-slot="editable" bind:this={root} data-editing={view.editing ? '' : undefined} class={className}>{@render children?.()}</div>

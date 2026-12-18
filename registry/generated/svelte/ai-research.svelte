@@ -7,7 +7,7 @@
   import Reasoning from './reasoning.svelte'
   import Sources from './sources.svelte'
 
-  let { heading, subheading, thought, answer, sources, placeholder, models, onask }: {
+  let { heading, subheading, thought, answer, sources, placeholder, models, onask, class: className }: {
     heading?: string
     subheading?: string
     thought: string
@@ -16,6 +16,7 @@
     placeholder?: string
     models?: PromptModel[]
     onask?: (event: { text: string }) => void
+    class?: string
   } = $props()
 
   const controller = createAiResearch({
@@ -49,7 +50,7 @@
   })
 </script>
 
-<section data-slot="ai-research" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="ai-research" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

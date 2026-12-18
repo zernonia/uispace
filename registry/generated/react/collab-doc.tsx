@@ -18,6 +18,9 @@ export interface CollabDocProps {
   comments: ThreadComment[]
   body?: string[]
   onRename?: (event: { title: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function CollabDoc(props: CollabDocProps) {
@@ -43,7 +46,7 @@ export function CollabDoc(props: CollabDocProps) {
   }, [controller])
 
   return (
-    <section data-slot="collab-doc" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="collab-doc" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

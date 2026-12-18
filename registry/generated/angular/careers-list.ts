@@ -11,7 +11,7 @@ import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
   imports: [Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="careers-list" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="careers-list" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="block-head">
         <h2>{{ state().heading }}</h2>
         <p>{{ state().subheading }}</p>
@@ -56,6 +56,8 @@ export class CareersList {
   readonly subheading = input<string>()
   readonly jobs = input.required<Job[]>()
   readonly apply = output<{ id: string }>()
+  /** The class on <us-careers-list>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createCareersList({
     heading: undefined as unknown as string,

@@ -8,7 +8,7 @@ import { createSheet } from '@uispace/core/sheet'
   selector: 'us-sheet',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="sheet" [attr.data-snap]="state().snap">
+    <div data-slot="sheet" [attr.data-snap]="state().snap" [attr.class]="hostClass()">
       <div data-slot="sheet-backdrop"></div>
       <div data-slot="sheet-panel" role="dialog" aria-modal="false" aria-label="Sheet">
         <button type="button" data-slot="sheet-handle" aria-label="Resize sheet" aria-keyshortcuts="ArrowUp ArrowDown Home End"></button>
@@ -25,6 +25,8 @@ export class Sheet {
   readonly snaps = input<number[]>()
   readonly snap = input<number>()
   readonly snapChange = output<{ snap: number }>()
+  /** The class on <us-sheet>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createSheet({
     snaps: undefined,

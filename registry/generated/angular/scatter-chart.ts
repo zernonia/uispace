@@ -8,7 +8,7 @@ import { createScatterChart, type ChartSeries, type ScatterPoint } from '@uispac
   selector: 'us-scatter-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="scatter-chart">
+    <figure data-slot="scatter-chart" [attr.class]="hostClass()">
       <div data-slot="scatter-chart-legend" role="group" aria-label="Series">
         @for (l of state().legend; track l.id) {
           <button type="button" data-slot="scatter-chart-legend-item" [attr.aria-pressed]="l.on ? 'true' : 'false'" (click)="controller.toggle(l.id)" [style.--c]="l.color">
@@ -52,6 +52,9 @@ export class ScatterChart {
   readonly xLabel = input<string>()
   readonly yLabel = input<string>()
   readonly format = input<Intl.NumberFormatOptions>()
+
+  /** The class on <us-scatter-chart>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createScatterChart({
     series: [] as ChartSeries[],

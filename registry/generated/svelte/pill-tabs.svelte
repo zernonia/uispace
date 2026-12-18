@@ -6,10 +6,11 @@
 
   import { Tabs, TabsList, TabsTab } from '@ui-sdk/svelte/tabs'
 
-  let { items, value, onchange }: {
+  let { items, value, onchange, class: className }: {
     items: PillTab[]
     value?: string
     onchange?: (event: { item: PillTab }) => void
+    class?: string
   } = $props()
 
   const controller = createPillTabs({
@@ -33,7 +34,7 @@
   })
 </script>
 
-<div data-slot="pill-tabs" bind:this={root}>
+<div data-slot="pill-tabs" bind:this={root} class={className}>
   <span data-slot="pill-tabs-hover" aria-hidden="true"></span>
   <span data-slot="pill-tabs-pill" aria-hidden="true"></span>
   <Tabs data-part="pill-tabs-root" value={view.value} onValueChange={($value: any) => controller.select($value)}>

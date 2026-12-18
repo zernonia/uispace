@@ -8,7 +8,7 @@ import { createBrushAreaChart, type BrushSeries, type ChartRow } from '@uispace/
   selector: 'us-brush-area-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="brush-area-chart" [attr.data-dragging]="state().dragging || undefined">
+    <figure data-slot="brush-area-chart" [attr.data-dragging]="state().dragging || undefined" [attr.class]="hostClass()">
       <div data-slot="brush-area-chart-legend" role="group" aria-label="Series">
         @for (l of state().legend; track l.id) {
           <button type="button" data-slot="brush-area-chart-legend-item" [attr.aria-pressed]="l.on ? 'true' : 'false'" (click)="controller.toggle(l.id)" [style.--c]="l.color">
@@ -93,6 +93,8 @@ export class BrushAreaChart {
   readonly range = input<[number, number]>()
   readonly format = input<Intl.NumberFormatOptions>()
   readonly rangeChange = output<{ start: number; end: number; from: string; to: string }>()
+  /** The class on <us-brush-area-chart>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createBrushAreaChart({
     series: [] as BrushSeries[],

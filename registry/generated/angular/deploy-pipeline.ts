@@ -8,7 +8,7 @@ import { createDeployPipeline, type Stage } from '@uispace/core/deploy-pipeline'
   selector: 'us-deploy-pipeline',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="deploy-pipeline" [attr.data-running]="state().running ? '' : undefined" [attr.data-failed]="state().failed ? '' : undefined" [attr.data-done]="state().done ? '' : undefined">
+    <section data-slot="deploy-pipeline" [attr.data-running]="state().running ? '' : undefined" [attr.data-failed]="state().failed ? '' : undefined" [attr.data-done]="state().done ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="deploy-pipeline-head">
         <p aria-live="polite">{{ state().summary }}</p>
         <button type="button" data-slot="button" data-variant="solid" data-size="sm" [disabled]="state().running" (click)="controller.deploy()">{{ state().action }}</button>
@@ -29,6 +29,8 @@ export class DeployPipeline {
   readonly stages = input.required<Stage[]>()
   readonly speed = input<number>()
   readonly finish = output<{ ok: boolean; stage?: string }>()
+  /** The class on <us-deploy-pipeline>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createDeployPipeline({
     stages: [] as Stage[],

@@ -4,12 +4,13 @@
   import { onMount, untrack } from 'svelte'
   import { createBrushAreaChart, type BrushSeries, type ChartRow } from '@uispace/core/brush-area-chart'
 
-  let { series, data, range, format, onrangechange }: {
+  let { series, data, range, format, onrangechange, class: className }: {
     series: BrushSeries[]
     data: ChartRow[]
     range?: [number, number]
     format?: Intl.NumberFormatOptions
     onrangechange?: (event: { start: number; end: number; from: string; to: string }) => void
+    class?: string
   } = $props()
 
   const controller = createBrushAreaChart({
@@ -37,7 +38,7 @@
   })
 </script>
 
-<figure data-slot="brush-area-chart" bind:this={root} data-dragging={view.dragging || undefined}>
+<figure data-slot="brush-area-chart" bind:this={root} data-dragging={view.dragging || undefined} class={className}>
   <div data-slot="brush-area-chart-legend" role="group" aria-label="Series">
     {#each view.legend as l (l.id)}
       <button type="button" data-slot="brush-area-chart-legend-item" aria-pressed={l.on ? 'true' : 'false'} onclick={() => controller.toggle(l.id)} style:--c={l.color}>

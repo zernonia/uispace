@@ -8,7 +8,7 @@ import { createRingedPlanet } from '@uispace/pro/ringed-planet'
   selector: 'us-ringed-planet',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="ringed-planet">
+    <div data-slot="ringed-planet" [attr.class]="hostClass()">
       <canvas data-slot="ringed-planet-canvas" aria-hidden="true"></canvas>
       <div data-slot="ringed-planet-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createRingedPlanet } from '@uispace/pro/ringed-planet'
 export class RingedPlanet {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-ringed-planet>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createRingedPlanet({
     colors: undefined,

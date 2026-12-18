@@ -8,7 +8,7 @@ import { createGlobe } from '@uispace/pro/globe'
   selector: 'us-globe',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="globe" role="img" aria-label="A spinning globe">
+    <div data-slot="globe" role="img" aria-label="A spinning globe" [attr.class]="hostClass()">
       <canvas data-slot="globe-canvas" aria-hidden="true"></canvas>
     </div>
   `,
@@ -16,6 +16,9 @@ import { createGlobe } from '@uispace/pro/globe'
 export class Globe {
   readonly color = input<string>()
   readonly speed = input<number>()
+
+  /** The class on <us-globe>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createGlobe({
     color: undefined,

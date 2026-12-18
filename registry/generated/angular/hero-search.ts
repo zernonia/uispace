@@ -8,7 +8,7 @@ import { createHeroSearch } from '@uispace/core/blocks/hero-search'
   selector: 'us-hero-search',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="hero-search" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="hero-search" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <h1>{{ state().heading }}</h1>
       <p data-slot="hero-search-sub">{{ state().subheading }}</p>
       <form data-slot="hero-search-form" role="search">
@@ -37,6 +37,8 @@ export class HeroSearch {
   readonly popular = input<string[]>()
   readonly button = input<string>()
   readonly search = output<{ query: string }>()
+  /** The class on <us-hero-search>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createHeroSearch({
     heading: undefined as unknown as string,

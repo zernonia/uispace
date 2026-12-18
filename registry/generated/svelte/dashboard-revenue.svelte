@@ -6,13 +6,14 @@
   import AreaChart from './area-chart.svelte'
   import PieChart from './pie-chart.svelte'
 
-  let { heading, series, ranges, range, currency, onrangechange }: {
+  let { heading, series, ranges, range, currency, onrangechange, class: className }: {
     heading: string
     series: ChartSeries[]
     ranges: RevenueRange[]
     range?: string
     currency?: string
     onrangechange?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createDashboardRevenue({
@@ -42,7 +43,7 @@
   })
 </script>
 
-<section data-slot="dashboard-revenue" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="dashboard-revenue" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="dashboard-revenue-layout">
     <div data-slot="dashboard-card" data-wide="">
       <header data-slot="dashboard-card-head">

@@ -11,6 +11,9 @@ export interface CareersListProps {
   subheading?: string
   jobs: Job[]
   onApply?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function CareersList(props: CareersListProps) {
@@ -32,7 +35,7 @@ export function CareersList(props: CareersListProps) {
   }, [controller])
 
   return (
-    <section data-slot="careers-list" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="careers-list" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       <div data-slot="careers-list-tools">
         <RadioGroup data-part="careers-list-teams" data-variant="chips" aria-label="Team" value={state.teamPick} onValueChange={($value: any) => controller.team($value)}>

@@ -9,6 +9,8 @@ export interface SynthTerrainProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function SynthTerrain(props: SynthTerrainProps) {
@@ -32,7 +34,7 @@ export function SynthTerrain(props: SynthTerrainProps) {
   })
 
   return (
-    <div data-slot="synth-terrain" ref={root}>
+    <div data-slot="synth-terrain" ref={root} class={props.class}>
       <canvas data-slot="synth-terrain-canvas" aria-hidden="true"></canvas>
       <div data-slot="synth-terrain-content">{props.children}</div>
     </div>

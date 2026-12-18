@@ -8,6 +8,8 @@ export interface StarfieldProps {
   color?: string
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Starfield(props: StarfieldProps) {
@@ -29,7 +31,7 @@ export function Starfield(props: StarfieldProps) {
   })
 
   return (
-    <div data-slot="starfield" ref={root}>
+    <div data-slot="starfield" ref={root} class={props.class}>
       <canvas data-slot="starfield-canvas" aria-hidden="true"></canvas>
       <div data-slot="starfield-content">{props.children}</div>
     </div>

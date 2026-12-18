@@ -9,6 +9,8 @@ export interface BarFieldProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function BarField(props: BarFieldProps) {
@@ -24,7 +26,7 @@ export function BarField(props: BarFieldProps) {
   }, [controller])
 
   return (
-    <div data-slot="bar-field" ref={root}>
+    <div data-slot="bar-field" ref={root} className={props.className}>
       <canvas data-slot="bar-field-canvas" aria-hidden="true"></canvas>
       <div data-slot="bar-field-content">{props.children}</div>
     </div>

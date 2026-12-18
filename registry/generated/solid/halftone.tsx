@@ -8,6 +8,8 @@ export interface HalftoneProps {
   color?: string
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function Halftone(props: HalftoneProps) {
@@ -29,7 +31,7 @@ export function Halftone(props: HalftoneProps) {
   })
 
   return (
-    <div data-slot="halftone" ref={root}>
+    <div data-slot="halftone" ref={root} class={props.class}>
       <canvas data-slot="halftone-canvas" aria-hidden="true"></canvas>
       <div data-slot="halftone-content">{props.children}</div>
     </div>

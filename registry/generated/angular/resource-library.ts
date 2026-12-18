@@ -11,7 +11,7 @@ import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from '@ui-sdk/angul
   imports: [Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="resource-library" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="resource-library" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="block-head">
         <h2>{{ state().heading }}</h2>
         <p>{{ state().subheading }}</p>
@@ -51,6 +51,8 @@ export class ResourceLibrary {
   readonly subheading = input<string>()
   readonly resources = input.required<Resource[]>()
   readonly open = output<{ id: string }>()
+  /** The class on <us-resource-library>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createResourceLibrary({
     heading: undefined as unknown as string,

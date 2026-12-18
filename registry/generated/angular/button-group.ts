@@ -8,7 +8,7 @@ import { createButtonGroup } from '@uispace/core/button-group'
   selector: 'us-button-group',
   host: { style: 'display: contents' },
   template: `
-    <div role="group" data-slot="button-group" [attr.data-orientation]="state().orientation ?? 'horizontal'">
+    <div role="group" data-slot="button-group" [attr.data-orientation]="state().orientation ?? 'horizontal'" [attr.class]="hostClass()">
       <ng-content>
 
       </ng-content>
@@ -17,6 +17,9 @@ import { createButtonGroup } from '@uispace/core/button-group'
 })
 export class ButtonGroup {
   readonly orientation = input<'horizontal' | 'vertical'>()
+
+  /** The class on <us-button-group>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createButtonGroup({
     orientation: undefined,

@@ -4,10 +4,11 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createRetroTv } from '@uispace/pro/retro-tv'
 
-  let { colors, speed, children }: {
+  let { colors, speed, children, class: className }: {
     colors?: string[]
     speed?: number
     children?: Snippet
+    class?: string
   } = $props()
 
   const controller = createRetroTv({
@@ -30,7 +31,7 @@
   })
 </script>
 
-<div data-slot="retro-tv" bind:this={root}>
+<div data-slot="retro-tv" bind:this={root} class={className}>
   <canvas data-slot="retro-tv-canvas" aria-hidden="true"></canvas>
   <div data-slot="retro-tv-content">{@render children?.()}</div>
 </div>

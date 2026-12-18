@@ -8,6 +8,9 @@ export interface MemberListProps {
   members: Member[]
   onRoleChange?: (event: { id: string; role: string }) => void
   onRemove?: (event: { id: string }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function MemberList(props: MemberListProps) {
@@ -27,7 +30,7 @@ export function MemberList(props: MemberListProps) {
   }, [controller])
 
   return (
-    <section data-slot="member-list" ref={root}>
+    <section data-slot="member-list" ref={root} className={props.className}>
       <header data-slot="member-list-head"><h3>Members</h3><small>{state.count}</small></header>
       <ul>
         {state.members.map((m) => (

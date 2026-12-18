@@ -9,6 +9,8 @@ export interface ClothFlagProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function ClothFlag(props: ClothFlagProps) {
@@ -24,7 +26,7 @@ export function ClothFlag(props: ClothFlagProps) {
   }, [controller])
 
   return (
-    <div data-slot="cloth-flag" ref={root}>
+    <div data-slot="cloth-flag" ref={root} className={props.className}>
       <canvas data-slot="cloth-flag-canvas" aria-hidden="true"></canvas>
       <div data-slot="cloth-flag-content">{props.children}</div>
     </div>

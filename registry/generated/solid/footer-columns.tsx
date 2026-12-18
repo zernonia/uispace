@@ -8,6 +8,9 @@ export interface FooterColumnsProps {
   tagline?: string
   columns: FooterColumn[]
   legal?: string
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function FooterColumns(props: FooterColumnsProps) {
@@ -35,7 +38,7 @@ export function FooterColumns(props: FooterColumnsProps) {
   })
 
   return (
-    <footer data-slot="footer-columns" data-block="" ref={root}>
+    <footer data-slot="footer-columns" data-block="" ref={root} class={props.class}>
       <div data-slot="footer-columns-top">
         <div data-slot="footer-columns-brand">
           <b><i aria-hidden="true"></i>{state().brand}</b>

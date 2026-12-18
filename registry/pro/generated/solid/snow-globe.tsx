@@ -9,6 +9,8 @@ export interface SnowGlobeProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function SnowGlobe(props: SnowGlobeProps) {
@@ -32,7 +34,7 @@ export function SnowGlobe(props: SnowGlobeProps) {
   })
 
   return (
-    <div data-slot="snow-globe" ref={root}>
+    <div data-slot="snow-globe" ref={root} class={props.class}>
       <canvas data-slot="snow-globe-canvas" aria-hidden="true"></canvas>
       <div data-slot="snow-globe-content">{props.children}</div>
     </div>

@@ -8,7 +8,7 @@ import { createLightRibbons } from '@uispace/pro/light-ribbons'
   selector: 'us-light-ribbons',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="light-ribbons">
+    <div data-slot="light-ribbons" [attr.class]="hostClass()">
       <canvas data-slot="light-ribbons-canvas" aria-hidden="true"></canvas>
       <div data-slot="light-ribbons-content">
         <ng-content>
@@ -21,6 +21,9 @@ import { createLightRibbons } from '@uispace/pro/light-ribbons'
 export class LightRibbons {
   readonly colors = input<string[]>()
   readonly speed = input<number>()
+
+  /** The class on <us-light-ribbons>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createLightRibbons({
     colors: undefined,

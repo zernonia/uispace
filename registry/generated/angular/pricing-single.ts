@@ -11,7 +11,7 @@ import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } fro
   imports: [SegmentedControl, SegmentedControlIndicator, SegmentedControlItem],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="pricing-single" data-block [attr.data-visible]="state().visible ? '' : undefined">
+    <section data-slot="pricing-single" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="pricing-single-card">
         <div data-slot="pricing-single-main">
           <h2>{{ state().plan }}</h2>
@@ -62,6 +62,8 @@ export class PricingSingle {
   readonly features = input.required<string[]>()
   readonly minSeats = input<number>()
   readonly choose = output<{ seats: number; yearly: boolean; total: number }>()
+  /** The class on <us-pricing-single>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createPricingSingle({
     plan: undefined as unknown as string,

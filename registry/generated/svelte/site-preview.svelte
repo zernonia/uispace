@@ -5,11 +5,12 @@
   import { createSitePreview, type PreviewPage } from '@uispace/core/blocks/site-preview'
   import BrowserTabs from './browser-tabs.svelte'
 
-  let { heading, subheading, pages, onopen }: {
+  let { heading, subheading, pages, onopen, class: className }: {
     heading?: string
     subheading?: string
     pages: PreviewPage[]
     onopen?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createSitePreview({
@@ -35,7 +36,7 @@
   })
 </script>
 
-<section data-slot="site-preview" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="site-preview" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}

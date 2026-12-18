@@ -15,6 +15,12 @@ export class OrderSummaryElement extends HTMLElement {
     onCheckout: (detail) => this.dispatchEvent(new CustomEvent('checkout', { detail })),
   })
   #unsubscribe?: () => void
+  #update?: () => void
+  // The element lays out as its root, so a class put on it goes on the root too.
+  static observedAttributes = ['class']
+  attributeChangedCallback() {
+    this.#update?.()
+  }
 
   #lines: OrderLine[] = [] as OrderLine[]
   get lines(): OrderLine[] { return this.#lines }
@@ -55,6 +61,8 @@ export class OrderSummaryElement extends HTMLElement {
     if (this.#unsubscribe) return
 
     const controller = this.#controller
+    // Lays out as its root, like the other frameworks' components (its class goes on the root).
+    this.style.display = 'contents'
     // Children the page put inside the element fill its slots.
     let state = controller.getState()
     let root!: HTMLElement
@@ -280,6 +288,7 @@ export class OrderSummaryElement extends HTMLElement {
     n0.append(n67)
     const update = () => {
       state = controller.getState()
+      attr(n0, 'class', this.className)
       n5.data = text(state.count)
       n7list(state.lines)
       n29show(Boolean(state.empty))
@@ -294,6 +303,7 @@ export class OrderSummaryElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'order-summary', controller: controller, agent: {'actions':{'inc':'Add one of a line: pass its id.','dec':'Take one off a line: pass its id.','remove':'Remove a line from the order: pass its id.','type':'Write a promo code in the field: pass the code.','apply':'Apply the promo code in the field.','clearCode':'Take the promo code off.','checkout':'Check out with the order as it is.'},'confirm':{'checkout':'Check out with the order as it is.'}} })
     controller.mount(root)
   }
@@ -301,6 +311,7 @@ export class OrderSummaryElement extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.()
     this.#unsubscribe = undefined
+    this.#update = undefined
     this.#controller.destroy()
   }
 }

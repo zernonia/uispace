@@ -9,6 +9,8 @@ export interface OrreryProps {
   speed?: number
 
   children?: ReactNode
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function Orrery(props: OrreryProps) {
@@ -24,7 +26,7 @@ export function Orrery(props: OrreryProps) {
   }, [controller])
 
   return (
-    <div data-slot="orrery" ref={root}>
+    <div data-slot="orrery" ref={root} className={props.className}>
       <canvas data-slot="orrery-canvas" aria-hidden="true"></canvas>
       <div data-slot="orrery-content">{props.children}</div>
     </div>

@@ -8,7 +8,7 @@ import { createLightbox, type LightboxItem } from '@uispace/core/lightbox'
   selector: 'us-lightbox',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="lightbox">
+    <div data-slot="lightbox" [attr.class]="hostClass()">
       <div data-slot="lightbox-grid">
         @for (item of state().items; track item.id) {
           <div data-slot="lightbox-cell" [attr.data-id]="item.id">
@@ -40,6 +40,8 @@ import { createLightbox, type LightboxItem } from '@uispace/core/lightbox'
 export class Lightbox {
   readonly items = input.required<LightboxItem[]>()
   readonly openChange = output<{ item: LightboxItem; open: boolean }>()
+  /** The class on <us-lightbox>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createLightbox({
     items: [] as LightboxItem[],

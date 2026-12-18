@@ -6,7 +6,7 @@
 
   import { Radio, RadioGroup } from '@ui-sdk/svelte/radio'
 
-  let { plans, plan, card, invoices, renews, currency, onchangeplan, ondownload }: {
+  let { plans, plan, card, invoices, renews, currency, onchangeplan, ondownload, class: className }: {
     plans: BillingPlan[]
     plan: string
     card?: { brand: string; last4: string; expires: string }
@@ -15,6 +15,7 @@
     currency?: string
     onchangeplan?: (event: { id: string }) => void
     ondownload?: (event: { id: string }) => void
+    class?: string
   } = $props()
 
   const controller = createSettingsBilling({
@@ -47,7 +48,7 @@
   })
 </script>
 
-<section data-slot="settings-billing" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+<section data-slot="settings-billing" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="settings-billing-grid">
     <div data-slot="settings-billing-plan" data-changing={view.changing ? '' : undefined}>
       <div data-slot="settings-billing-current">

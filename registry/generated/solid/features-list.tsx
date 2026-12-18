@@ -10,6 +10,9 @@ export interface FeaturesListProps {
   items: ListFeature[]
   button?: string
   onAction?: (event: Record<string, never>) => void
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function FeaturesList(props: FeaturesListProps) {
@@ -40,7 +43,7 @@ export function FeaturesList(props: FeaturesListProps) {
   })
 
   return (
-    <section data-slot="features-list" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+    <section data-slot="features-list" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <div data-slot="features-list-copy">
         <Show when={state().eyebrow}>
           <p data-slot="block-eyebrow">{state().eyebrow}</p>

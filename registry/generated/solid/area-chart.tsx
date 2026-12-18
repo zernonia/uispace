@@ -9,6 +9,9 @@ export interface AreaChartProps {
   stacked?: boolean
   curve?: 'smooth' | 'linear'
   format?: Intl.NumberFormatOptions
+
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function AreaChart(props: AreaChartProps) {
@@ -38,7 +41,7 @@ export function AreaChart(props: AreaChartProps) {
   })
 
   return (
-    <figure data-slot="area-chart" ref={root}>
+    <figure data-slot="area-chart" ref={root} class={props.class}>
       <div data-slot="area-chart-legend" role="group" aria-label="Series">
         <For each={state().legend} keyed={(l: any) => l.id}>
           {(l$: () => any) => (

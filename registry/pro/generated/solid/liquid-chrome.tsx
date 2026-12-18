@@ -9,6 +9,8 @@ export interface LiquidChromeProps {
   speed?: number
 
   children?: JSX.Element
+  /** Added to the root element's classes. */
+  class?: string
 }
 
 export function LiquidChrome(props: LiquidChromeProps) {
@@ -32,7 +34,7 @@ export function LiquidChrome(props: LiquidChromeProps) {
   })
 
   return (
-    <div data-slot="liquid-chrome" ref={root}>
+    <div data-slot="liquid-chrome" ref={root} class={props.class}>
       <canvas data-slot="liquid-chrome-canvas" aria-hidden="true"></canvas>
       <div data-slot="liquid-chrome-content">{props.children}</div>
     </div>

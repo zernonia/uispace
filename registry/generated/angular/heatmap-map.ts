@@ -8,7 +8,7 @@ import { createHeatmapMap, type MapPoint, type LngLat, type MapInstance } from '
   selector: 'us-heatmap-map',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="heatmap-map" role="group" [attr.aria-label]="state().summary" [attr.data-ready]="state().ready ? '' : undefined" [attr.data-globe]="state().globe ? '' : undefined">
+    <div data-slot="heatmap-map" role="group" [attr.aria-label]="state().summary" [attr.data-ready]="state().ready ? '' : undefined" [attr.data-globe]="state().globe ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="heatmap-map-canvas"></div>
       <div data-slot="heatmap-map-legend">
         <p>
@@ -69,6 +69,8 @@ export class HeatmapMap {
   readonly select = output<{ id: string }>()
   readonly viewportChange = output<{ center: LngLat; zoom: number; bearing: number }>()
   readonly mapLoad = output<{ map: MapInstance }>()
+  /** The class on <us-heatmap-map>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createHeatmapMap({
     points: [] as MapPoint[],

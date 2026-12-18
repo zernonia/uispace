@@ -13,6 +13,9 @@ export interface FocusSessionProps {
   tasks: Todo[]
   minutes?: number
   onSession?: (event: { sessions: number }) => void
+
+  /** Added to the root element's classes. */
+  className?: string
 }
 
 export function FocusSession(props: FocusSessionProps) {
@@ -35,7 +38,7 @@ export function FocusSession(props: FocusSessionProps) {
   }, [controller])
 
   return (
-    <section data-slot="focus-session" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+    <section data-slot="focus-session" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

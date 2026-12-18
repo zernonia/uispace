@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createBoxPlotChart, type BoxGroup } from '@uispace/core/box-plot-chart'
 
-  let { data, label, format }: {
+  let { data, label, format, class: className }: {
     data: BoxGroup[]
     label?: string
     format?: Intl.NumberFormatOptions
+    class?: string
   } = $props()
 
   const controller = createBoxPlotChart({
@@ -32,7 +33,7 @@
   })
 </script>
 
-<figure data-slot="box-plot-chart" bind:this={root}>
+<figure data-slot="box-plot-chart" bind:this={root} class={className}>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div data-slot="box-plot-chart-plot" tabindex="0" role="application" aria-roledescription="chart" aria-label={view.summary}>
     {#each view.ticks as tick (tick.id)}

@@ -8,7 +8,7 @@ import { createContactForm, type ContactDetail } from '@uispace/core/blocks/cont
   selector: 'us-contact-form',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="contact-form" data-block>
+    <section data-slot="contact-form" data-block [attr.class]="hostClass()">
       <div data-slot="contact-form-layout">
         <div data-slot="contact-form-info">
           <h2>{{ state().title }}</h2>
@@ -55,6 +55,8 @@ export class ContactForm {
   readonly subtitle = input<string>()
   readonly details = input<ContactDetail[]>()
   readonly send = output<{ name: string; email: string; message: string }>()
+  /** The class on <us-contact-form>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createContactForm({
     title: undefined as unknown as string,

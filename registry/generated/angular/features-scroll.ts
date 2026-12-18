@@ -8,7 +8,7 @@ import { createFeaturesScroll, type ScrollFeature } from '@uispace/core/blocks/f
   selector: 'us-features-scroll',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="features-scroll" data-block>
+    <section data-slot="features-scroll" data-block [attr.class]="hostClass()">
       <header data-slot="block-head">
         <h2>{{ state().heading }}</h2>
         <p>{{ state().subheading }}</p>
@@ -46,6 +46,9 @@ export class FeaturesScroll {
   readonly heading = input.required<string>()
   readonly subheading = input<string>()
   readonly items = input.required<ScrollFeature[]>()
+
+  /** The class on <us-features-scroll>, added to the root element's (the host lays out as display: contents). */
+  readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
   protected readonly controller = createFeaturesScroll({
     heading: undefined as unknown as string,
