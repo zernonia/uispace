@@ -3,6 +3,24 @@
   "date": "2026-12-18",
   "notes": [
    {
+    "text": "Every spring answers to CSS: --us-motion-scale and --us-motion-bounce",
+    "kind": "improved",
+    "pro": false,
+    "commit": "ba7733a"
+   },
+   {
+    "text": "Share pictures: Styling, Animation, and the titles with acronyms",
+    "kind": "improved",
+    "pro": false,
+    "commit": "239afc1"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "0e505b0"
+   },
+   {
     "text": "Every component takes a class on its root; Styling and Animation say how to style and tune them",
     "kind": "improved",
     "pro": false,
