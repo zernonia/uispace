@@ -1,5 +1,6 @@
 # uispace — notes for agents
 
+- Every commit message ends with `Co-Authored-By: zernonia <59365435+zernonia@users.noreply.github.com>`, after any other trailers, so the maintainer is credited as a contributor on GitHub.
 - Monorepo (pnpm). `packages/core` holds ALL behaviour; adapters in `packages/<framework>` only mount, update and unmount. Never put behaviour in an adapter.
 - WebGL and Three.js scenes: the engine and the open scenes live in `packages/scenes` (MIT, specs in `registry/<slug>/`); Pro scenes in `packages/pro` + `registry/pro/` import the engine from `@uispace/scenes`. Making a scene free = move its source and spec across. `apps/site/flags.mjs` (`PRO`) decides whether the site shows Pro.
 - Gesture input and physics come from `@ui-sdk/core` (bindDrag, createVelocityTracker, projectDistance, rubberBand); every animation runs through anime.js (`spring` in `core/src/physics.ts` converts release velocity for anime springs).
