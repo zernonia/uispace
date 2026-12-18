@@ -71,6 +71,10 @@ const PMS = {
 const pm = PMS[PM]
 if (!pm) throw new Error(`--pm: one of ${Object.keys(PMS).join(', ')}`)
 const dlx = (pkg, list, cwd, o) => run(pm.dlx[0], [...pm.dlx[1], pkg, ...list], cwd, o)
+// A project's own binary, through its package manager: npx refuses a project whose devEngines
+// names another one (sv create writes devEngines.packageManager).
+const EXEC = { npm: ['npx', []], pnpm: ['pnpm', ['exec']], yarn: ['yarn', []], bun: ['bunx', []] }
+const exec = (list, cwd, o) => run(EXEC[PM][0], [...EXEC[PM][1], ...list], cwd, o)
 const add = (cwd, pkgs) => (pinLocal(cwd), run(PM, [...pm.add, ...pkgs], cwd))
 
 /** --local: every @uispace/* package resolves to this checkout's tarball, also as a dependency of
@@ -237,17 +241,17 @@ const PROJECTS = [
       ['Workaround: $lib paths and alias', () => {
         edit(join(dir, 'tsconfig.json'), (t) => t.replace('"strict": true', '"strict": true,\n\t\t"paths": { "$lib": ["./src/lib"], "$lib/*": ["./src/lib/*"] }'))
         edit(join(dir, 'vite.config.ts'), (t) => t.replace('sveltekit({', "sveltekit({\n\t\t\talias: { $lib: 'src/lib' },"))
-        return run('npx', ['svelte-kit', 'sync'], dir)
+        return exec(['svelte-kit', 'sync'], dir)
       }],
       ['Existing: shadcn-svelte init', () => dlx('shadcn-svelte@latest', ['init', '--preset', 'vega', '--base-color', 'neutral', '--css', 'src/routes/layout.css', '--components-alias', '$lib/components', '--lib-alias', '$lib', '--utils-alias', '$lib/utils', '--hooks-alias', '$lib/hooks', '--ui-alias', '$lib/components/ui'], dir, { tty: true })],
       ['Existing: shadcn-svelte add button card', () => dlx('shadcn-svelte@latest', ['add', 'button', 'card', '-y'], dir, { tty: true })],
       ['shadcn-svelte add <url>…', () => dlx('shadcn-svelte@latest', ['add', ...urls('shadcn-svelte'), '-y', '-o'], dir, { tty: true })],
       ['Local packages', () => useLocal(dir)],
       ['Write the page', () => (writeFileSync(join(dir, 'src/lib/data.ts'), data()), writeFileSync(join(dir, 'src/routes/+page.svelte'), page('svelte-kit')), add(dir, ['-D', 'shadcn-svelte']))],
-      ['svelte-check', () => { const s = run('npx', ['svelte-kit', 'sync'], dir); return s.ok ? run('npx', ['svelte-check', '--fail-on-warnings'], dir) : s }],
+      ['svelte-check', () => { const s = exec(['svelte-kit', 'sync'], dir); return s.ok ? exec(['svelte-check', '--fail-on-warnings'], dir) : s }],
       ['Build', () => run(PM, ['run', 'build'], dir)],
     ],
-    serve: (dir, port) => ['npx', ['vite', 'preview', '--port', String(port), '--strictPort'], dir],
+    serve: (dir, port) => [EXEC[PM][0], [...EXEC[PM][1], 'vite', 'preview', '--port', String(port), '--strictPort'], dir],
   },
   {
     id: 'solid-vite', framework: 'solid', state: 'new', stack: 'Vite', via: 'by hand', versions: ['vite', 'solid-js', 'typescript'],
