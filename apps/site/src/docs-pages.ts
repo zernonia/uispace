@@ -241,6 +241,26 @@ const longDate = (d: string) => {
 type Release = { version: string; date: string; summary: string; upgrade: [string, string][]; highlights: string[] }
 export const RELEASES: Release[] = [
   {
+    version: '0.3.0',
+    date: '2026-12-18',
+    summary: 'Components that lean on UI SDK primitives for keyboard and focus, maps in their own package, and smaller installs.',
+    upgrade: [
+      ['Maps import from `@uispace/maps`', 'The nine maps and the nine map blocks moved out of `@uispace/core`. Install `@uispace/maps` and change `@uispace/core/<map>` to `@uispace/maps/<map>` (and `@uispace/core/blocks/<block>` to `@uispace/maps/blocks/<block>`), or re-add them with your CLI. `maplibre-gl` is now an optional peer of `@uispace/maps`.'],
+      ['Re-add the components that now use UI SDK primitives', 'Their popovers, radio groups, tabs, trees and menus are UI SDK parts, styled by `data-part`, so a 0.2 copy loses its look under the 0.3 theme. Re-add them with your CLI; the registry also installs `@ui-sdk/<framework>`. Components: JSON viewer, notification bell, pill tabs, pricing toggle, product card, reaction bar, settings list, sketch canvas. Blocks: careers list, checkout summary, contact split, CTA download, dashboard orders, events list, feedback form, navbar, navbar mega, onboarding welcome, pricing single, product detail, product grid, resource library, settings billing, settings profile.'],
+      ['The agent docs are in `@uispace/core` only', '`node_modules/@uispace/core/docs/` has `llms.txt`, `components.md` and `agents.md`, and `node_modules/@uispace/core/skills/` the skill. The framework packages keep a `docs/README.md` that points there.'],
+      ['Form controls are 36px tall, and no text is smaller than 12px', 'Inputs, selects and buttons share one height, edge (`--ui-border`) and padding. Check layouts that relied on the old sizes.'],
+    ],
+    highlights: [
+      'Keyboard and focus from UI SDK in 24 components and blocks: arrow keys through choices and tabs, Escape to close a popup, and focus back on the button that opened it.',
+      'JSON viewer is a tree: arrow keys, Home/End and typeahead, with depth and position read out.',
+      'Navbar and navbar mega are a navigation menu: real links in a landmark, one panel that resizes between menus.',
+      'Sheet: the handle is a button (press, arrow keys, Home/End), Escape closes it, focus moves in and back, and a hidden sheet can’t be tabbed into.',
+      '`@uispace/core` no longer depends on d3-geo or TopoJSON: an app without maps installs about 800 kB less.',
+      'Each framework package is about 4 kB to download instead of 200 kB.',
+      'Moving focus no longer replays a component’s entry animation.',
+    ],
+  },
+  {
     version: '0.2.0',
     date: '2026-12-16',
     summary: 'Installs that work in every framework’s own project, components agents can operate, and generated code that passes strict checks.',
