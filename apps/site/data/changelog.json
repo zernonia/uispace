@@ -3,6 +3,24 @@
   "date": "2026-12-18",
   "notes": [
    {
+    "text": "Guide: install, use, style, tune and change one component, step by step",
+    "kind": "improved",
+    "pro": false,
+    "commit": "ebadbf6"
+   },
+   {
+    "text": "Share pictures: CSS frameworks and Animation",
+    "kind": "improved",
+    "pro": false,
+    "commit": "8be1b1d"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "aa84c7c"
+   },
+   {
     "text": "CSS frameworks page: Tailwind CSS, UnoCSS, Panda CSS, StyleX, vanilla-extract, CSS Modules, Bootstrap",
     "kind": "improved",
     "pro": false,
