@@ -178,7 +178,7 @@ export class LogisticsNetworkElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       if (n12.geo !== (state.geo)) n12.geo = state.geo
       if (n12.points !== (state.hubs)) n12.points = state.hubs

@@ -160,7 +160,7 @@ export class ChangelogTimelineElement extends HTMLElement {
     n0.append(n25)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n0.style.setProperty('--progress', text(state.progress))
       n3.data = text(state.title)
       n5.data = text(state.subtitle)

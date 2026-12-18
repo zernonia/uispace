@@ -133,7 +133,8 @@ export const PAGE_FAQ: Record<string, [string, string][]> = {
   animation: [
     ['How do I change a uispace component’s animation?', 'Its transitions and entry animations are CSS in the theme. Change the spring tokens on :root to retune every component, or set transition or animation on one part, selected by its name.'],
     ['Can I turn off a component’s entry animation?', 'Yes: set animation: none on the part that animates in. A rule of yours beats the theme’s, which sits in a cascade layer.'],
-    ['Does uispace respect reduced motion?', 'Yes. Under prefers-reduced-motion the spring durations become 0 ms, gesture springs land on their target at once, and loops stop.'],
+    ['Can I make the JavaScript springs slower or less bouncy?', 'Yes. Every spring in @uispace/core reads --us-motion-scale (how many times as long it takes) and --us-motion-bounce (0 to 0.95) from CSS when it starts. Set them on :root, or on one component.'],
+    ['Does uispace respect reduced motion?', 'Yes. Under prefers-reduced-motion the spring durations become 0 ms, every spring in core lands on its target at once whatever the variables say, and loops stop.'],
   ],
   introduction: [
     ['What is uispace?', 'uispace is an open-source library of components, blocks, charts, maps and page templates that look and move the same in React, Vue, Svelte, Solid, Angular and Web Components. Each one is written once, as a spec and a framework-free controller, and the file for every framework is generated from it.'],

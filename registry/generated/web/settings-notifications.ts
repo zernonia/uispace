@@ -168,7 +168,7 @@ export class SettingsNotificationsElement extends HTMLElement {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
       attr(n0, 'data-paused', state.paused ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n10, 'aria-checked', state.paused ? 'true' : 'false')
       n16list(state.channels)
       n20list(state.rows)

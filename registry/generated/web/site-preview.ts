@@ -106,7 +106,7 @@ export class SitePreviewElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       if (n8.tabs !== (state.tabs)) n8.tabs = state.tabs
       n9.style.setProperty('--hue', text(state.hue))

@@ -203,7 +203,7 @@ export class DiffViewerElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-mode', state.split ? 'split' : 'unified')
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n3.data = text(state.file)
       n6.data = text(state.added)
       n8.data = text(state.removed)

@@ -126,7 +126,7 @@ export class PhotoGridElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       if (n9.src !== (state.cover)) n9.src = state.cover
       if (n9.alt !== (state.coverAlt)) n9.alt = state.coverAlt

@@ -145,7 +145,7 @@ export class AppLauncherElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       n8show(Boolean(state.open))
       if (n23.items !== (state.actions)) n23.items = state.actions

@@ -141,7 +141,7 @@ export class BrowserTabsElement extends HTMLElement {
     n0.append(n21)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n7list(state.tabs)
       n20.data = text(state.url)
       n22show(Boolean(state.empty))

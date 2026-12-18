@@ -118,7 +118,7 @@ export class ReactionBarElement extends HTMLElement {
     n0.append(n7)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1list(state.pills)
       n12list(state.palette)
       if ('open' in n8) { const n8$open = state.open; queueMicrotask(() => { if ((n8 as any).open !== n8$open) (n8 as any).open = n8$open }) } else attr(n8, 'open', state.open)

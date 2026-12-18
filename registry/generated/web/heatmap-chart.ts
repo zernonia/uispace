@@ -191,7 +191,7 @@ export class HeatmapChartElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-shown', state.shown ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n0.style.setProperty('--weeks', text(state.weeks))
       n3list(state.months)
       attr(n22, 'aria-label', state.summary)

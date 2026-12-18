@@ -81,7 +81,7 @@ export class PillTabsElement extends HTMLElement {
     n0.append(n3)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n5list(state.items)
       if ('value' in n3) { const n3$value = state.value; queueMicrotask(() => { if ((n3 as any).value !== n3$value) (n3 as any).value = n3$value }) } else attr(n3, 'value', state.value)
     }

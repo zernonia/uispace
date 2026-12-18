@@ -133,7 +133,7 @@ export class KanbanBoardElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       if (n8.items !== (state.people)) n8.items = state.people
       if (n8.max !== (4)) n8.max = 4

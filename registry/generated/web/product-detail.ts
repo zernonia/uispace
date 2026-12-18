@@ -384,7 +384,7 @@ export class ProductDetailElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n0.style.setProperty('--hue', text(state.hue))
       n3.style.setProperty('--shift', text(state.shift))
       n4list(state.shots)

@@ -101,7 +101,7 @@ export class BarChartElement extends HTMLElement {
     n0.append(n5)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n2list(state.ticks)
       n6list(state.bars)
     }

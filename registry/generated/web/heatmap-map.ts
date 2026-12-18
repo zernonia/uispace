@@ -252,7 +252,7 @@ export class HeatmapMapElement extends HTMLElement {
       attr(n0, 'aria-label', state.summary)
       attr(n0, 'data-ready', state.ready ? '' : undefined)
       attr(n0, 'data-globe', state.globe ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n5.data = text(state.count)
       n7.data = text(state.label)
       n9list(state.steps)

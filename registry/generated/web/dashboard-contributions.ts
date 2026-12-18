@@ -162,7 +162,7 @@ export class DashboardContributionsElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       if (n9.value !== (state.total)) n9.value = state.total
       n11.data = text(state.unit)

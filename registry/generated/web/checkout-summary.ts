@@ -304,7 +304,7 @@ export class CheckoutSummaryElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n1, 'data-done', state.done ? '' : undefined)
       n3show(Boolean(!state.done))
       n46list(state.lines)

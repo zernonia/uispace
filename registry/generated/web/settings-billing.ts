@@ -295,7 +295,7 @@ export class SettingsBillingElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n2, 'data-changing', state.changing ? '' : undefined)
       n8.data = text(state.name)
       n10.data = text(state.price)

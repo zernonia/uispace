@@ -265,7 +265,7 @@ export class NavbarMegaElement extends HTMLElement {
       state = controller.getState()
       attr(n0, 'data-open', state.open ? '' : undefined)
       attr(n0, 'data-mobile', state.mobile ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n4.data = text(state.mark)
       n5.data = text(state.brand)
       n7list(state.menus)

@@ -153,7 +153,7 @@ export class AgendaElement extends HTMLElement {
     n0.append(n6)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n3.data = text(state.day)
       n5.data = text(state.count)
       n7list(state.hours)

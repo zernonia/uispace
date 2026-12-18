@@ -16,7 +16,7 @@ export function createSortableList<T extends SortableItem>(options: { items: T[]
   let flush: () => unknown = () => {}
   let stopDrag: (() => void) | undefined
   const rows = () => [...(root?.querySelectorAll<HTMLElement>('[data-slot="sortable-item"]') ?? [])]
-  const SPRING = timing({ type: 'spring', stiffness: 380, damping: 32 })
+  const SPRING = { type: 'spring', stiffness: 380, damping: 32 } as const
 
   const onDown = (e: PointerEvent) => {
     const handle = (e.target as Element).closest('[data-slot="sortable-handle"]')
@@ -59,7 +59,7 @@ export function createSortableList<T extends SortableItem>(options: { items: T[]
         }
         for (const r of rows()) {
           const dy = (before.get(r.dataset.id!) ?? 0) - r.getBoundingClientRect().top
-          if (Math.abs(dy) > 0.5) animate(r, { translateY: [dy, 0], ...SPRING })
+          if (Math.abs(dy) > 0.5) animate(r, { translateY: [dy, 0], ...timing(SPRING, r) })
         }
       },
     })

@@ -64,14 +64,14 @@ export function bindSwipeDeck(root: HTMLElement, opts: { onSwipe: (id: string, d
           flung.delete(id)
           const from = dir * width() * 1.3
           setX(el, from)
-          track(el, 'x', () => spring(from, 0, 0, (x) => setX(el, x), { response: 0.5, damping: 0.78 }))
+          track(el, 'x', () => spring(from, 0, 0, (x) => setX(el, x), { response: 0.5, damping: 0.78, el }))
         }
         return
       }
       if (!animate) return paintStack(el, target)
       const from = pos.get(el)!
       if (Math.abs(from - target) < 0.001) return
-      track(el, 'stack', () => spring(from, target, velocity, (p) => paintStack(el, p), { response: 0.45, damping: 0.72, epsilon: 0.002 }))
+      track(el, 'stack', () => spring(from, target, velocity, (p) => paintStack(el, p), { response: 0.45, damping: 0.72, epsilon: 0.002, el }))
     })
   }
 
@@ -88,12 +88,12 @@ export function bindSwipeDeck(root: HTMLElement, opts: { onSwipe: (id: string, d
       setX(el, nx)
       // Hand the card back to the framework once it is off the deck, not when the spring settles.
       if (!reported && Math.abs(nx) > width() * 1.05) { reported = true; flung.set(id, dir); opts.onSwipe(id, dir) }
-    }, { response: 0.42, damping: 1, epsilon: 1 }))
-    track(el, 'y', () => spring(y, y + projectDistance(vy, 0.996) * 0.4, vy, (ny) => set(el, { y: ny }), { response: 0.5, damping: 1, epsilon: 1 }))
+    }, { response: 0.42, damping: 1, epsilon: 1, el }))
+    track(el, 'y', () => spring(y, y + projectDistance(vy, 0.996) * 0.4, vy, (ny) => set(el, { y: ny }), { response: 0.5, damping: 1, epsilon: 1, el }))
     // The card behind keeps moving up from wherever the drag left it.
     progress = 1
     cards().forEach((c, i) => {
-      track(c, 'stack', () => spring(pos.get(c) ?? i + 1, i, 0, (p) => paintStack(c, p), { response: 0.45, damping: 0.75, epsilon: 0.002 }))
+      track(c, 'stack', () => spring(pos.get(c) ?? i + 1, i, 0, (p) => paintStack(c, p), { response: 0.45, damping: 0.75, epsilon: 0.002, el: c }))
     })
   }
 
@@ -127,8 +127,8 @@ export function bindSwipeDeck(root: HTMLElement, opts: { onSwipe: (id: string, d
         const projected = x + projectDistance(vx, 0.998)
         if (!canceled && Math.abs(projected) > width() * 0.55) return leave(top, projected > 0 ? 1 : -1, x, dy * 0.5, vx, vy)
         // Snap back, carrying the release velocity.
-        track(top, 'x', () => spring(x, 0, vx, (nx) => setX(top, nx), { response: 0.38, damping: 0.62 }))
-        track(top, 'y', () => spring(dy * 0.5, 0, vy, (y) => set(top, { y }), { response: 0.38, damping: 0.7 }))
+        track(top, 'x', () => spring(x, 0, vx, (nx) => setX(top, nx), { response: 0.38, damping: 0.62, el: top }))
+        track(top, 'y', () => spring(dy * 0.5, 0, vy, (y) => set(top, { y }), { response: 0.38, damping: 0.7, el: top }))
         progress = 0
         layout(true, 0)
       },

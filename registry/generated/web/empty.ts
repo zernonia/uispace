@@ -91,7 +91,7 @@ export class EmptyElement extends HTMLElement {
     n7.append(n8)
     n0.append(n7)
     const update = () => {
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
     }
     update()
     this.replaceChildren(n0)

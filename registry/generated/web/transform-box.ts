@@ -230,7 +230,7 @@ export class TransformBoxElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-mode', state.mode || undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n1, 'aria-label', state.summary)
       n2list(state.items)
       n9list(state.guides)

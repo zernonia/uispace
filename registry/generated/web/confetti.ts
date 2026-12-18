@@ -54,7 +54,7 @@ export class ConfettiElement extends HTMLElement {
     if (n2render) n2.append(...[n2render()].flat())
     n0.append(n2)
     const update = () => {
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
     }
     update()
     this.replaceChildren(n0)

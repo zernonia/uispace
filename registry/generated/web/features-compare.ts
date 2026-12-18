@@ -170,7 +170,7 @@ export class FeaturesCompareElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n3.data = text(state.heading)
       n5.data = text(state.subheading)
       attr(n9, 'aria-checked', state.diff ? 'true' : 'false')

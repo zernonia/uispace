@@ -295,7 +295,7 @@ export class SignupStepsElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-direction', state.direction)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n3.data = text(state.title)
       n5list(state.steps)
       n10.style.setProperty('--fill', text(state.fill))

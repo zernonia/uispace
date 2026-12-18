@@ -87,7 +87,7 @@ export class LoaderElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-size', state.size)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n1, 'data-loader', state.variant)
       n1.style.setProperty('--n', text(state.count))
       n2list(state.parts)

@@ -120,7 +120,7 @@ export class SourcesElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-open', state.open ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n1, 'aria-expanded', state.open ? 'true' : 'false')
       n3list(state.rows.slice(0, 4))
       n7.data = text(state.label)

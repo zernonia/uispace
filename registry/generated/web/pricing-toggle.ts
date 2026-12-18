@@ -180,7 +180,7 @@ export class PricingToggleElement extends HTMLElement {
     n0.append(n14)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n3.data = text(state.title)
       n5.data = text(state.subtitle)
       attr(n6, 'data-yearly', state.yearly ? '' : undefined)

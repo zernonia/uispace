@@ -146,7 +146,7 @@ export class InviteFormElement extends HTMLElement {
     n0.append(n17)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n3, 'data-bad', state.bad ? '' : undefined)
       n4list(state.chips)
       attr(n9, 'placeholder', state.placeholder)

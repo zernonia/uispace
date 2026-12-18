@@ -139,7 +139,7 @@ export class RoadmapVoteElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       if (n12.items !== (state.items)) n12.items = state.items
       n15.data = text(state.top)

@@ -208,7 +208,7 @@ export class ScatterChartElement extends HTMLElement {
     n0.append(n27)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n2list(state.legend)
       n7show(Boolean(state.yLabel))
       attr(n10, 'aria-label', state.summary)

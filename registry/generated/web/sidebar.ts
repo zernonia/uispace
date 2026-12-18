@@ -191,7 +191,7 @@ export class SidebarElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-collapsed', state.collapsed ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n6, 'aria-label', state.toggleLabel)
       attr(n6, 'aria-expanded', state.collapsed ? 'false' : 'true')
       n9list(state.groups)

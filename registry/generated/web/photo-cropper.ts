@@ -227,7 +227,7 @@ export class PhotoCropperElement extends HTMLElement {
       attr(n0, 'data-moving', state.moving ? '' : undefined)
       attr(n0, 'data-round', state.round ? '' : undefined)
       attr(n0, 'data-ready', state.ready ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1.style.setProperty('--fw', text(state.frame.w))
       n1.style.setProperty('--fh', text(state.frame.h))
       attr(n2, 'src', state.image)

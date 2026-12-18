@@ -173,7 +173,7 @@ export function createToaster(options: ToasterOptions = {}): Toaster {
           return api.dismiss(id)
         }
         back?.stop()
-        back = spring(dx, 0, v, (x) => el.style.setProperty('--toast-swipe', `${x}px`), { response: 0.3, damping: 0.8 })
+        back = spring(dx, 0, v, (x) => el.style.setProperty('--toast-swipe', `${x}px`), { response: 0.3, damping: 0.8, el })
       },
     })
   }

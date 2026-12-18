@@ -149,7 +149,7 @@ export class DashboardUptimeElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       if (n8.status !== (state.status)) n8.status = state.status
       if (n8.label !== (state.label)) n8.label = state.label

@@ -88,7 +88,7 @@ export class DeviceFrameElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-device', state.device)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.device === 'browser'))
     }
     update()

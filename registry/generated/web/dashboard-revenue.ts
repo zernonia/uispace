@@ -163,7 +163,7 @@ export class DashboardRevenueElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n6.data = text(state.heading)
       n9.data = text(state.final)
       n11.data = text(state.total)

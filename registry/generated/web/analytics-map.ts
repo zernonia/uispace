@@ -198,7 +198,7 @@ export class AnalyticsMapElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       n8list(state.figures)
       attr(n16, 'data-on', state.live ? '' : undefined)

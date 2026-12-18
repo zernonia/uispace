@@ -138,7 +138,7 @@ export class FeaturesAlternatingElement extends HTMLElement {
     n0.append(n5)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       n6list(state.rows)
     }

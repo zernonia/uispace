@@ -118,7 +118,7 @@ export class AiChatElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       if (n8.messages !== (state.messages)) n8.messages = state.messages
       if (n8.typing !== (state.typing)) n8.typing = state.typing

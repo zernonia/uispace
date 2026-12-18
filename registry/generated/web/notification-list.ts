@@ -134,7 +134,7 @@ export class NotificationListElement extends HTMLElement {
     n0.append(n23)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n3.data = text(state.heading)
       attr(n4, 'data-unread', state.unread ? '' : undefined)
       n5.data = text(state.count)

@@ -99,7 +99,7 @@ export class BreadcrumbElement extends HTMLElement {
     n0.append(n1)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n2list(state.entries)
     }
     update()

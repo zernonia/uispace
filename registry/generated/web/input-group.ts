@@ -92,7 +92,7 @@ export class InputGroupElement extends HTMLElement {
     n0.append(n4)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n3, 'type', state.type)
       attr(n3, 'placeholder', state.placeholder)
     }

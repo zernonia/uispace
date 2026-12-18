@@ -160,6 +160,35 @@ export function animation() {
     --us-spring-bouncy-duration: var(--us-spring-snappy-duration);
   }
 }`
+  const scaleUse = `/* Every spring and transition a little slower, and less bouncy */
+:root {
+  --us-motion-scale: 1.25;
+  --us-motion-bounce: 0.1;
+}
+/* The swipe deck alone: snappier throws */
+.my-deck [data-slot="swipe-deck"] {
+  --us-motion-scale: 0.8;
+}`
+  // Speed and bounce drawn: one spring at three settings of the two variables.
+  const curve = (scale: number, bounce: number) => {
+    const W = 220, H = 96, top = 14, base = 84
+    const k = (2 * Math.PI / (0.42 * scale)) ** 2, z = 1 - bounce, w = Math.sqrt(k), wd = w * Math.sqrt(Math.max(1e-6, 1 - z * z))
+    const pts: string[] = []
+    for (let i = 0; i <= 60; i++) {
+      const t = (i / 60) * 1.2
+      const v = z < 1 ? 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t)) : 1 - Math.exp(-w * t) * (1 + w * t)
+      pts.push(`${((i / 60) * W).toFixed(1)},${(base - (base - top) * v).toFixed(1)}`)
+    }
+    return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><line x1="0" x2="${W}" y1="${top}" y2="${top}" class="hb-target"/><line x1="0" x2="${W}" y1="${base}" y2="${base}" class="hb-base"/><polyline points="${pts.join(' ')}" class="hb-curve"/></svg>`
+  }
+  const springTuning = `<figure class="doc-figure hb-springs hb-tuning" aria-label="One spring at three settings of --us-motion-scale and --us-motion-bounce">
+    <div class="hb-spring-row">
+      <div class="hb-spring">${curve(1, 0.18)}<b><code>as designed</code></b><small>no variables set</small></div>
+      <div class="hb-spring">${curve(2, 0.18)}<b><code>--us-motion-scale: 2</code></b><small>the same spring, taking twice as long</small></div>
+      <div class="hb-spring">${curve(1, 0.6)}<b><code>--us-motion-bounce: 0.6</code></b><small>the same speed, overshooting more</small></div>
+    </div>
+    <figcaption>One spring of the kind core runs, over the same 1.2 seconds at each setting. The dashed line is where it is going.</figcaption>
+  </figure>`
   const oneUse = `/* Toasts: a slower, plain slide in */
 [data-slot="toast"] {
   transition-duration: 400ms;
@@ -275,16 +304,25 @@ width.set(240)
 // width.state.value`,
   }
   return page('hb-animation', `
-    ${head('Animation', 'Almost everything that moves in a uispace component is CSS in the theme, so you change it the way you change its look: a token for everything, or a rule for one part. Motion that follows your hand runs on anime.js in <code>@uispace/core</code>.')}
+    ${head('Animation', 'Everything that moves in a uispace component answers to CSS: two variables set the speed and bounce of every spring, the theme\'s tokens set its transitions, and a rule on a part changes just that part.')}
     ${springChart()}
     ${h2('flow', 'What moves, and where to change it', 'where')}
     ${table(['What moves', 'For example', 'Change it with'], [
-      ['State changes: transitions in the theme', 'a menu opening, a tab pill sliding, an accordion, a toast', 'the spring tokens for every component; <code>transition</code> on a part for one'],
-      ['Arrivals: entry animations in the theme', 'rows fading in, emoji popping in, a badge landing', '<code>animation</code> on the part: other durations or delays, or <code>none</code>'],
-      ['Gestures: springs in <code>@uispace/core</code>', 'a card thrown off a deck, a sheet snapping, a toast swiped away, coverflow', 'set per component in core, starting at the speed of your hand; reduced motion turns them off'],
-      ['Your own elements', 'anything you build next to the components', '<code>Motion</code>, <code>Presence</code> and <code>useSpring</code>, below'],
+      ['Transitions in the theme', 'a menu opening, an accordion, a toast arriving', 'the spring tokens for every component; <code>transition</code> on a part for one'],
+      ['Entry animations in the theme', 'rows fading in, emoji popping in, a badge landing', '<code>animation</code> on the part: other durations or delays, or <code>none</code>'],
+      ['Springs in <code>@uispace/core</code> (anime.js)', 'a tab pill sliding, a card thrown off a deck, a sheet snapping, a toast swiped away, rows reordering', '<code>--us-motion-scale</code> and <code>--us-motion-bounce</code>, on <code>:root</code> or on one component'],
+      ['Your own elements', 'anything you build next to the components', '<code>Motion</code>, <code>Presence</code> and <code>useSpring</code>, below; the two variables reach them too'],
     ])}
-    ${p('The first two rows are most of it, and they are plain CSS in the <code>uispace</code> layer: a rule of yours beats them like any other style (<a href="/styling/#cascade">why</a>).')}
+    ${p('The theme\'s rows are plain CSS in the <code>uispace</code> layer: a rule of yours beats them like any other style (<a href="/styling/#cascade">why</a>). The springs in core run in JavaScript, but they read their speed and bounce from CSS when they start, so the same stylesheet tunes them.')}
+    ${springTuning}
+    ${h2('timer', 'Speed and bounce for every spring', 'speed')}
+    ${p('Two CSS variables, read by every spring in <code>@uispace/core</code> at the moment it starts, from the element that moves. Set them on <code>:root</code> for the whole page, or on a component, or on anything above it, for just that part of the page.')}
+    ${table(['Variable', 'Takes', 'Does'], [
+      ['<code>--us-motion-scale</code>', 'a number, <code>1</code> by default', 'how many times as long motion takes: <code>2</code> is half as fast, <code>0.5</code> twice as fast, <code>0</code> lands at once. On <code>:root</code> it also stretches the theme\'s three spring durations, so CSS and JavaScript motion keep pace.'],
+      ['<code>--us-motion-bounce</code>', '<code>0</code> to <code>0.95</code>, unset by default', 'replaces each spring\'s own bounce: <code>0</code> never overshoots, higher overshoots more. Unset, every spring keeps the bounce it was designed with.'],
+    ])}
+    ${snippet(scaleUse, 'app.css')}
+    ${p('Each spring keeps its own character under the scale: a throw stays quicker than a settle, only all of them take longer or shorter. Reduced motion still wins: whatever the variables say, every spring lands at once when someone asked for less motion.')}
     ${h2('palette', 'Retune every component at once', 'tokens')}
     ${p('The theme ships three springs as CSS <code>linear()</code> curves with a duration each, generated from real spring physics, and every transition in the theme uses one of them. Change a token on <code>:root</code> and every component that uses it follows; <a href="/themes/">Themes and modes</a> lists them.')}
     ${snippet(tokensUse, 'app.css')}

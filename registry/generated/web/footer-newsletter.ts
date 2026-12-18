@@ -213,7 +213,7 @@ export class FooterNewsletterElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n7show(Boolean(!state.done))
       n21.data = text(state.mark)
       n23.data = text(state.brand)

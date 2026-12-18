@@ -209,7 +209,7 @@ export class HeroWaitlistElement extends HTMLElement {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
       attr(n0, 'data-joined', state.joined ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n2show(Boolean(state.badge))
       n7.data = text(state.heading)
       n9.data = text(state.subheading)

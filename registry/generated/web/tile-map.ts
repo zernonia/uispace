@@ -207,7 +207,7 @@ export class TileMapElement extends HTMLElement {
       state = controller.getState()
       attr(n0, 'aria-label', state.summary)
       attr(n0, 'data-ready', state.ready ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n3.toggleAttribute('disabled', Boolean(state.zoomedIn))
       n7.toggleAttribute('disabled', Boolean(state.zoomedOut))
       attr(n10, 'data-rotated', state.rotated ? '' : undefined)

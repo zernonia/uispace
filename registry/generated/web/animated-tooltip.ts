@@ -99,7 +99,7 @@ export class AnimatedTooltipElement extends HTMLElement {
     n0.append(n1)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1list(state.items)
     }
     update()

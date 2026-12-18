@@ -127,7 +127,7 @@ export class ShortcutListElement extends HTMLElement {
     n0.append(n18)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n1, 'placeholder', state.placeholder)
       attr(n1, 'aria-label', state.placeholder)
       n2list(state.groups)

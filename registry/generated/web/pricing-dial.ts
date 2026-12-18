@@ -147,7 +147,7 @@ export class PricingDialElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       if (n9.value !== (state.angle)) n9.value = state.angle
       if (n9.step !== (6)) n9.step = 6

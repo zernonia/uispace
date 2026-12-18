@@ -79,7 +79,7 @@ export class LogosCycleElement extends HTMLElement {
     n0.append(n3)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n2.data = text(state.heading)
       n4list(state.cells)
     }

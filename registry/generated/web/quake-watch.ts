@@ -155,7 +155,7 @@ export class QuakeWatchElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       if (n8.items !== (state.filters)) n8.items = state.filters
       if (n8.value !== (state.filter)) n8.value = state.filter

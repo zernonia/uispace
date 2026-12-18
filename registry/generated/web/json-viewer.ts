@@ -156,7 +156,7 @@ export class JsonViewerElement extends HTMLElement {
     n0.append(n1)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n2list(state.rows)
       if ('items' in n1) { const n1$items = state.items; queueMicrotask(() => { if ((n1 as any).items !== n1$items) (n1 as any).items = n1$items }) } else attr(n1, 'items', state.items)
       if ('expanded' in n1) { const n1$expanded = state.expanded; queueMicrotask(() => { if ((n1 as any).expanded !== n1$expanded) (n1 as any).expanded = n1$expanded }) } else attr(n1, 'expanded', state.expanded)

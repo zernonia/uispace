@@ -46,7 +46,7 @@ export class RippleElement extends HTMLElement {
     n2.setAttribute('aria-hidden', "true")
     n0.append(n2)
     const update = () => {
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
     }
     update()
     this.replaceChildren(n0)

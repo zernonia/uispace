@@ -104,7 +104,7 @@ export class NotificationBellElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-open', state.open ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n2w, 'aria-label', state.label)
       attr(n2w, 'data-ringing', state.ringing ? '' : undefined)
       n4show(Boolean(state.any))

@@ -143,7 +143,7 @@ export class SwipeDeckElement extends HTMLElement {
     n0.append(n15)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n2list(state.cards)
       n11show(Boolean(state.cards.length === 0))
       n16.toggleAttribute('disabled', Boolean(state.cards.length === 0))

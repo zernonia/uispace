@@ -359,7 +359,7 @@ export class FeaturesShowcaseElement extends HTMLElement {
       attr(n0, 'data-visible', state.visible ? '' : undefined)
       attr(n0, 'data-paused', state.paused ? '' : undefined)
       attr(n0, 'data-auto', state.auto ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n0.style.setProperty('--duration', text(state.duration))
       n2show(Boolean(state.eyebrow))
       n6.data = text(state.title)

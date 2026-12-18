@@ -253,7 +253,7 @@ export class AreaChartElement extends HTMLElement {
     n0.append(n34)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n2list(state.legend)
       attr(n6, 'aria-label', state.summary)
       n7list(state.ticks)

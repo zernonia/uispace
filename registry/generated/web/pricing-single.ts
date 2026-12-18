@@ -219,7 +219,7 @@ export class PricingSingleElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n4.data = text(state.plan)
       n6.data = text(state.text)
       n13show(Boolean(state.save))

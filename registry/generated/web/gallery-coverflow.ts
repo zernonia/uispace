@@ -99,7 +99,7 @@ export class GalleryCoverflowElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       if (n7.items !== (state.items)) n7.items = state.items
       n10.data = text(state.counter)

@@ -153,7 +153,7 @@ export class ChoroplethReportElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       if (n8.items !== (state.tabs)) n8.items = state.tabs
       if (n8.value !== (state.metricId)) n8.value = state.metricId

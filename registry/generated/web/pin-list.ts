@@ -127,7 +127,7 @@ export class PinListElement extends HTMLElement {
     n0.append(n15)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.pinned.length))
       n5list(state.pinned)
       n16list(state.rest)

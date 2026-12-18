@@ -123,7 +123,7 @@ export class ContextMenuElement extends HTMLElement {
     n0.append(n3)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n3show(Boolean(state.open))
     }
     update()

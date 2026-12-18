@@ -189,7 +189,7 @@ export class ChoroplethMapElement extends HTMLElement {
       state = controller.getState()
       attr(n0, 'data-shown', state.shown ? '' : undefined)
       attr(n0, 'data-zoomed', state.zoomed ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n1, 'aria-label', state.summary)
       n1.style.setProperty('--ratio', text(state.ratio))
       attr(n2, 'viewBox', state.box)

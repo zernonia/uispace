@@ -15,7 +15,7 @@ export function createLayoutGroup(
   transition: Transition = { type: 'spring', stiffness: 170, damping: 22 },
 ): LayoutGroup {
   const layout = createLayout(root, {
-    ...timing(transition),
+    ...timing(transition, root),
     enterFrom: { opacity: 0 },
     leaveTo: { opacity: 0 },
   })

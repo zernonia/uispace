@@ -64,7 +64,7 @@ export function createCoverflow<T extends CoverflowItem>(options: CoverflowOptio
   const settle = (target: number, velocity = 0) => {
     const i = clamp(Math.round(target), 0, state.items.length - 1)
     run?.stop()
-    run = spring(position, i, velocity, (p) => ((position = p), paint()), { response: 0.42, damping: 0.86 })
+    run = spring(position, i, velocity, (p) => ((position = p), paint()), { response: 0.42, damping: 0.86, el: root })
     if (i !== state.index) {
       state = { ...state, index: i, current: state.items[i] }
       listeners.forEach((l) => l())

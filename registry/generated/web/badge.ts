@@ -53,7 +53,7 @@ export class BadgeElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-variant', state.variant ?? 'default')
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
     }
     update()
     this.replaceChildren(n0)

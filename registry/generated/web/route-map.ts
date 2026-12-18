@@ -185,7 +185,7 @@ export class RouteMapElement extends HTMLElement {
       attr(n0, 'aria-label', state.summary)
       attr(n0, 'data-ready', state.ready ? '' : undefined)
       attr(n0, 'data-playing', state.playing ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n4, 'aria-label', state.playing ? 'Pause' : state.done ? 'Play again' : 'Play')
       n5show(Boolean(state.playing))
       n9show(Boolean(!state.playing))

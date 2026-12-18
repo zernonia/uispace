@@ -6,7 +6,7 @@ import { timing } from '../motion'
 
 export interface TourStep { id: string; target: string; title: string; body: string }
 
-const SPRING = /* @__PURE__ */ timing({ type: 'spring', stiffness: 260, damping: 28 })
+const SPRING = { type: 'spring', stiffness: 260, damping: 28 } as const
 
 export function createTour(options: { steps: TourStep[]; open?: boolean; onFinish?: (e: { completed: boolean }) => void }) {
   let opts = options
@@ -36,8 +36,8 @@ export function createTour(options: { steps: TourStep[]; open?: boolean; onFinis
       Object.assign(spot.style, to)
       Object.assign(card.style, { transform: `translate(${cx}px, ${cy}px)` })
     } else {
-      animate(spot, { ...to, ...SPRING })
-      animate(card, { translateX: cx, translateY: cy, ...SPRING })
+      animate(spot, { ...to, ...timing(SPRING, spot) })
+      animate(card, { translateX: cx, translateY: cy, ...timing(SPRING, card) })
     }
   }
   const go = (index: number) => {

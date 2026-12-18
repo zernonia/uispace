@@ -131,7 +131,7 @@ export class CreditCardElement extends HTMLElement {
       state = controller.getState()
       attr(n0, 'data-flipped', state.flipped ? '' : undefined)
       attr(n0, 'data-brand', state.brand)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n2, 'aria-hidden', state.flipped ? 'true' : 'false')
       n5.data = text(state.brand)
       n7.data = text(state.number)

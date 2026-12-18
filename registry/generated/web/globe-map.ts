@@ -188,7 +188,7 @@ export class GlobeMapElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-dragging', state.dragging ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n1, 'aria-label', state.summary)
       n3show(Boolean(state.tip))
       n10show(Boolean(state.list))

@@ -85,7 +85,7 @@ export class NativeSelectElement extends HTMLElement {
     n0.append(n1)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n1, 'aria-label', state.placeholder ?? 'Choose')
       n2show(Boolean(state.placeholder))
       n5list(state.options)

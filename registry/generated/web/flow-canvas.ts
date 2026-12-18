@@ -455,7 +455,7 @@ export class FlowCanvasElement extends HTMLElement {
       attr(n0, 'data-dragging', state.dragging || undefined)
       attr(n0, 'data-connecting', state.connecting ? '' : undefined)
       attr(n0, 'data-locked', state.locked ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.background !== 'none'))
       n3.style.setProperty('--vx', text(state.viewport.x))
       n3.style.setProperty('--vy', text(state.viewport.y))

@@ -204,7 +204,7 @@ export class CommunityGlobeElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       if (n9.geo !== (state.geo)) n9.geo = state.geo
       if (n9.markers !== (state.markers)) n9.markers = state.markers

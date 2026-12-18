@@ -84,7 +84,7 @@ export class ReasoningElement extends HTMLElement {
       state = controller.getState()
       attr(n0, 'data-open', state.open ? '' : undefined)
       attr(n0, 'data-streaming', state.streaming ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n1, 'aria-expanded', state.open ? 'true' : 'false')
       n4.data = text(state.label)
       n9.data = text(state.text)

@@ -6,7 +6,7 @@ import { timing } from '../motion'
 
 export interface NavLink { id: string; label: string }
 type Options = { brand: string; links: NavLink[]; cta?: string; value?: string; onNavigate?: (e: { id: string }) => void }
-const SPRING = /* @__PURE__ */ timing({ type: 'spring', stiffness: 400, damping: 32 })
+const SPRING = { type: 'spring', stiffness: 400, damping: 32 } as const
 
 export function createNavbar(options: Options) {
   let opts = options
@@ -23,7 +23,7 @@ export function createNavbar(options: Options) {
     if (!shown || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       Object.assign(p.style, { transform: `translateX(${to.translateX}px)`, width: `${to.width}px`, opacity: '1' })
       shown = true
-    } else animate(p, { ...to, ...SPRING })
+    } else animate(p, { ...to, ...timing(SPRING, p) })
   }
   const onOut = (e: PointerEvent) => {
     const list = root?.querySelector('[data-part="navbar-links"]')

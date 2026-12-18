@@ -183,7 +183,7 @@ export class WeatherCardElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-sky', state.sky)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n4list(state.drops)
       n9.data = text(state.city)
       n11.data = text(state.condition)

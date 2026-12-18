@@ -188,7 +188,7 @@ export class EventTicketElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-torn', state.torn ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n0.style.setProperty('--hue', text(state.hue))
       n6.data = text(state.event)
       n12.data = text(state.date)

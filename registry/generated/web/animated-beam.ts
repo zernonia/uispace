@@ -141,7 +141,7 @@ export class AnimatedBeamElement extends HTMLElement {
     n0.append(n15)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n1, 'viewBox', '0 0 ' + state.width + ' ' + state.height)
       n2list(state.paths)
       n7list(state.from)

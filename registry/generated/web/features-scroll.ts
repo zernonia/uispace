@@ -150,7 +150,7 @@ export class FeaturesScrollElement extends HTMLElement {
     n0.append(n6)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n3.data = text(state.heading)
       n5.data = text(state.subheading)
       n8list(state.items)

@@ -155,7 +155,7 @@ export class GridLayoutElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-dragging', state.dragging || undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1.style.setProperty('--cols', text(state.cols))
       n1.style.setProperty('--col', text(state.col))
       n1.style.setProperty('--row', text(state.row))

@@ -52,7 +52,7 @@ export class AspectRatioElement extends HTMLElement {
     n0.append(n1)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n0.style.setProperty('--aspect-ratio', text(state.ratio ?? 16 / 9))
     }
     update()

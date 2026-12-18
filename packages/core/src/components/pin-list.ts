@@ -6,7 +6,7 @@ import { timing } from '../motion'
 
 export interface PinItem { id: string; title: string; meta?: string; pinned?: boolean }
 
-const SPRING = /* @__PURE__ */ timing({ type: 'spring', stiffness: 320, damping: 30 })
+const SPRING = { type: 'spring', stiffness: 320, damping: 30 } as const
 
 export function createPinList(options: { items: PinItem[]; onPinChange?: (e: { item: PinItem; pinned: boolean }) => void }) {
   let opts = options
@@ -25,7 +25,7 @@ export function createPinList(options: { items: PinItem[]; onPinChange?: (e: { i
         if (!was) return
         const now = el.getBoundingClientRect()
         const dy = was.top - now.top
-        if (Math.abs(dy) > 0.5) animate(el, { translateY: [dy, 0], ...SPRING, onComplete: () => el.style.removeProperty('transform') })
+        if (Math.abs(dy) > 0.5) animate(el, { translateY: [dy, 0], ...timing(SPRING, el), onComplete: () => el.style.removeProperty('transform') })
       })
     })
   }

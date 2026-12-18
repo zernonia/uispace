@@ -122,7 +122,7 @@ export class DashboardDeploysElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       attr(n7, 'data-tone', state.result)
       n8.data = text(state.resultText)

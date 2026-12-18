@@ -124,7 +124,7 @@ export class SettingsTeamElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       if (n8.items !== (state.avatars)) n8.items = state.avatars
       if (n8.max !== (5)) n8.max = 5

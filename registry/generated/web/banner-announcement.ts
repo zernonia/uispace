@@ -154,7 +154,7 @@ export class BannerAnnouncementElement extends HTMLElement {
       state = controller.getState()
       attr(n0, 'data-closing', state.closing ? '' : undefined)
       attr(n0, 'data-closed', state.closed ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(!state.closed))
       n18show(Boolean(state.closed))
     }

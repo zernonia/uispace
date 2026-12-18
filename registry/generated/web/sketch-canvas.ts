@@ -316,7 +316,7 @@ export class SketchCanvasElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-tool', state.tool)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n3, 'aria-pressed', state.tool === 'pen' ? 'true' : 'false')
       attr(n7, 'aria-pressed', state.tool === 'highlighter' ? 'true' : 'false')
       attr(n11, 'aria-pressed', state.tool === 'eraser' ? 'true' : 'false')

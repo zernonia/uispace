@@ -58,7 +58,7 @@ const tokens = readFileSync(join(root, 'packages/theme/src/tokens.css'), 'utf8')
 const springs = ['snappy', 'bouncy', 'gentle'].map((name) => ({
   name,
   stops: tokens.match(new RegExp(`--us-spring-${name}: linear\\(([^)]*)\\)`))[1].split(',').map(Number),
-  ms: Number(tokens.match(new RegExp(`--us-spring-${name}-duration: (\\d+)ms`))[1]),
+  ms: Number(tokens.match(new RegExp(`--us-spring-${name}-duration: (?:calc\\()?(\\d+)ms`))[1]),
 }))
 writeFileSync(join(root, 'apps/site/data/springs.json'), JSON.stringify(springs) + '\n')
 console.log(`springs: ${springs.map((s) => `${s.name} ${s.ms}ms`).join(', ')}`)

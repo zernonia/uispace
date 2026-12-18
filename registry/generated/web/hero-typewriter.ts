@@ -152,7 +152,7 @@ export class HeroTypewriterElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       if (n2.text !== (state.badge)) n2.text = state.badge
       n4.data = text(state.lead)
       if (n6.words !== (state.words)) n6.words = state.words

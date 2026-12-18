@@ -138,7 +138,7 @@ export class FooterColumnsElement extends HTMLElement {
     n0.append(n17)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n5.data = text(state.brand)
       n7.data = text(state.tagline)
       n8list(state.columns)

@@ -190,7 +190,7 @@ export class ContactFormElement extends HTMLElement {
     n0.append(n1)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n4.data = text(state.title)
       n6.data = text(state.subtitle)
       n8list(state.details)

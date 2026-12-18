@@ -263,7 +263,7 @@ export class InboxSplitElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n1, 'data-shown', state.shown ? '' : undefined)
       n7.data = text(state.unread)
       n10list(state.mails)

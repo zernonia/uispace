@@ -140,7 +140,7 @@ export class RevenueMixElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       if (n12.value !== (state.total)) n12.value = state.total
       if (n12.format !== (state.format)) n12.format = state.format

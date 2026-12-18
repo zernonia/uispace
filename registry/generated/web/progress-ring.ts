@@ -56,7 +56,7 @@ export class ProgressRingElement extends HTMLElement {
       state = controller.getState()
       attr(n0, 'aria-valuemax', state.max)
       attr(n0, 'aria-valuenow', state.value)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n2.data = text(state.label)
     }
     update()

@@ -7,7 +7,7 @@ import { timing } from '../motion'
 export interface TocEntry { id: string; label: string; depth?: number }
 export interface TocRow { id: string; label: string; depth: number; active: boolean }
 
-const SPRING = /* @__PURE__ */ timing({ type: 'spring', stiffness: 360, damping: 32 })
+const SPRING = { type: 'spring', stiffness: 360, damping: 32 } as const
 
 export function createToc(options: { items: TocEntry[]; container?: string; onNavigate?: (e: { id: string }) => void }) {
   let opts = options
@@ -29,7 +29,7 @@ export function createToc(options: { items: TocEntry[]; container?: string; onNa
     if (!link || !m) return
     const to = { translateY: link.offsetTop, height: link.offsetHeight }
     if (instant || matchMedia('(prefers-reduced-motion: reduce)').matches) Object.assign(m.style, { transform: `translateY(${to.translateY}px)`, height: `${to.height}px` })
-    else animate(m, { ...to, ...SPRING })
+    else animate(m, { ...to, ...timing(SPRING, m) })
   }
   const setActive = (id: string | null) => {
     if (!id || id === active) return

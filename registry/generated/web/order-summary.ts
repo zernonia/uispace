@@ -288,7 +288,7 @@ export class OrderSummaryElement extends HTMLElement {
     n0.append(n67)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n5.data = text(state.count)
       n7list(state.lines)
       n29show(Boolean(state.empty))

@@ -146,7 +146,7 @@ export class HeroRotatingElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n4.data = text(state.title)
       n7list(state.words)
       n11.data = text(state.title + ' ' + state.current)

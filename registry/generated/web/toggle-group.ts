@@ -82,7 +82,7 @@ export class ToggleGroupElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-multiple', state.multiple ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n2list(state.items)
     }
     update()

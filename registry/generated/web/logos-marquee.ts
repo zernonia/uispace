@@ -87,7 +87,7 @@ export class LogosMarqueeElement extends HTMLElement {
     n0.append(n4)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n0.style.setProperty('--duration', text(state.duration))
       n1show(Boolean(state.heading))
       n6list(state.cells)

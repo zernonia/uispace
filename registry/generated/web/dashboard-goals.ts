@@ -162,7 +162,7 @@ export class DashboardGoalsElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       n11.data = text(state.scoreLabel)
       if (n12.value !== (state.score)) n12.value = state.score

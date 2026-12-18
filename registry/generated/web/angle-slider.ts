@@ -73,7 +73,7 @@ export class AngleSliderElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-dragging', state.dragging ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n0.style.setProperty('--angle', text(state.value + 'deg'))
       attr(n4, 'aria-valuenow', state.value)
       attr(n4, 'aria-valuetext', state.value + ' degrees')

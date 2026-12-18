@@ -48,7 +48,7 @@ export class TypewriterElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-typing', state.typing ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n2.data = text(state.text)
     }
     update()

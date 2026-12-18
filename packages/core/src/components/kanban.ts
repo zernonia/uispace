@@ -8,7 +8,7 @@ import { timing } from '../motion'
 export interface KanbanCard { id: string; title: string; tag?: string }
 export interface KanbanColumn { id: string; title: string; cards: KanbanCard[] }
 
-const SPRING = /* @__PURE__ */ timing({ type: 'spring', stiffness: 380, damping: 32 })
+const SPRING = { type: 'spring', stiffness: 380, damping: 32 } as const
 
 export function createKanban(options: { columns: KanbanColumn[]; onMove?: (e: { card: KanbanCard; from: string; to: string; index: number }) => void }) {
   let opts = options
@@ -36,7 +36,7 @@ export function createKanban(options: { columns: KanbanColumn[]; onMove?: (e: { 
         const now = el.getBoundingClientRect()
         const dx = was.left - now.left
         const dy = was.top - now.top
-        if (Math.abs(dx) + Math.abs(dy) > 0.5) animate(el, { translateX: [dx, 0], translateY: [dy, 0], ...SPRING, onComplete: () => el.style.removeProperty('transform') })
+        if (Math.abs(dx) + Math.abs(dy) > 0.5) animate(el, { translateX: [dx, 0], translateY: [dy, 0], ...timing(SPRING, el), onComplete: () => el.style.removeProperty('transform') })
       })
     })
   }

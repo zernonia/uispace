@@ -185,7 +185,7 @@ export class DeliveryTrackerElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       if (n9.routes !== (state.routes)) n9.routes = state.routes
       if (n9.stops !== (state.stops)) n9.stops = state.stops

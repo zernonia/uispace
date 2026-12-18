@@ -154,7 +154,7 @@ export class RadialBarChartElement extends HTMLElement {
     n0.append(n12)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n1, 'aria-label', state.summary)
       n3list(state.rings)
       n9.data = text(state.center)

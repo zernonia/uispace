@@ -152,7 +152,7 @@ export class DashboardOverviewElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       if (n10.items !== (state.tabs)) n10.items = state.tabs
       if (n10.value !== (state.rangeId)) n10.value = state.rangeId

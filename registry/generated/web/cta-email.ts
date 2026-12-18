@@ -127,7 +127,7 @@ export class CtaEmailElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-done', state.done ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n3.data = text(state.title)
       n5.data = text(state.subtitle)
       n6show(Boolean(!state.done))

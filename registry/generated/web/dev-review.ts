@@ -135,7 +135,7 @@ export class DevReviewElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       attr(n7, 'data-verdict', state.verdict)
       n9.data = text(state.verdictText)

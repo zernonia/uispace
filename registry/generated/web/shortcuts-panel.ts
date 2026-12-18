@@ -108,7 +108,7 @@ export class ShortcutsPanelElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       if (n10.keys !== (state.hint)) n10.keys = state.hint
       if (n11.items !== (state.platforms)) n11.items = state.platforms

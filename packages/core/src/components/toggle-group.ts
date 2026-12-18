@@ -7,7 +7,7 @@ import { timing } from '../motion'
 export interface ToggleOption { value: string; label: string; disabled?: boolean }
 export interface ToggleItem extends ToggleOption { on: boolean; tabindex: number }
 
-const SPRING = /* @__PURE__ */ timing({ type: 'spring', stiffness: 420, damping: 34 })
+const SPRING = { type: 'spring', stiffness: 420, damping: 34 } as const
 
 export function createToggleGroup(options: { items: ToggleOption[]; value?: string[]; multiple?: boolean; onValueChange?: (e: { value: string[] }) => void }) {
   let opts = options
@@ -33,7 +33,7 @@ export function createToggleGroup(options: { items: ToggleOption[]; value?: stri
     if (!placed || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       Object.assign(p.style, { transform: `translateX(${to.translateX}px)`, width: `${to.width}px`, opacity: '1' })
       placed = true
-    } else animate(p, { ...to, ...SPRING })
+    } else animate(p, { ...to, ...timing(SPRING, p) })
   }
   const update = () => {
     s.set({ items: build() })

@@ -178,7 +178,7 @@ export class ZoomPanElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-dragging', state.dragging ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1.style.setProperty('--x', text(state.x))
       n1.style.setProperty('--y', text(state.y))
       n1.style.setProperty('--scale', text(state.scale))

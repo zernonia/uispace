@@ -10,7 +10,7 @@ export interface TableCell { key: string; text: string; align: 'start' | 'end' }
 export interface TableHead { key: string; label: string; sortable: boolean; align: 'start' | 'end'; sort: 'ascending' | 'descending' | 'none' }
 export interface TableLine { id: string; cells: TableCell[] }
 
-const SPRING = /* @__PURE__ */ timing({ type: 'spring', stiffness: 340, damping: 32 })
+const SPRING = { type: 'spring', stiffness: 340, damping: 32 } as const
 
 export function createDataTable(options: { columns: TableColumn[]; rows: TableRow[]; onSort?: (e: { key: string | null; direction: 'ascending' | 'descending' | null }) => void }) {
   let opts = options
@@ -45,7 +45,7 @@ export function createDataTable(options: { columns: TableColumn[]; rows: TableRo
         const was = before.get(r.dataset.id!)
         if (was === undefined) return
         const dy = was - r.getBoundingClientRect().top
-        if (Math.abs(dy) > 0.5) animate(r, { translateY: [dy, 0], ...SPRING, onComplete: () => r.style.removeProperty('transform') })
+        if (Math.abs(dy) > 0.5) animate(r, { translateY: [dy, 0], ...timing(SPRING, r), onComplete: () => r.style.removeProperty('transform') })
       })
     })
   }

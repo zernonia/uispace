@@ -149,7 +149,7 @@ export class OnboardingChecklistElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-finished', state.finished ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n2.style.setProperty('--pct', text(state.pct))
       n5.data = text(state.heading)
       n7.data = text(state.count)

@@ -159,7 +159,7 @@ export class GaugeChartElement extends HTMLElement {
       attr(n0, 'aria-valuemax', state.valueMax)
       attr(n0, 'aria-valuetext', state.valueText)
       attr(n0, 'data-tone', state.tone)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n3list(state.arcs)
       attr(n5, 'stroke-dasharray', state.fill)
       n6.style.setProperty('--a', text(state.angle))

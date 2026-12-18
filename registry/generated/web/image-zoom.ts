@@ -76,7 +76,7 @@ export class ImageZoomElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-active', state.active ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n1, 'src', state.src)
       attr(n1, 'alt', state.alt)
       n2show(Boolean(state.active))

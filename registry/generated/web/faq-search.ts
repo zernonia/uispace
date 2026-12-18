@@ -211,7 +211,7 @@ export class FaqSearchElement extends HTMLElement {
     n0.append(n6)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n3.data = text(state.title)
       n5.data = text(state.subtitle)
       attr(n11, 'placeholder', state.placeholder)

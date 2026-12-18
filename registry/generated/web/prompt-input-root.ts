@@ -98,7 +98,7 @@ export class PromptInputRootElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-loading', state.loading ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
     }
     update()
     this.replaceChildren(n0)

@@ -154,7 +154,7 @@ export class DevIncidentElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       n10.data = text(state.title)
       if (n11.status !== (state.status)) n11.status = state.status

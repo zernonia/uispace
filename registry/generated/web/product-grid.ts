@@ -223,7 +223,7 @@ export class ProductGridElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n4.data = text(state.heading)
       n6.data = text(state.subheading)
       n8list(state.sorts)

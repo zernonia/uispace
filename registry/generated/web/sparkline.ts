@@ -81,7 +81,7 @@ export class SparklineElement extends HTMLElement {
       state = controller.getState()
       attr(n0, 'aria-label', state.aria)
       attr(n0, 'data-tone', state.tone)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n2, 'd', state.area)
       attr(n3, 'd', state.line)
       n4.style.setProperty('--x', text(state.dotX))

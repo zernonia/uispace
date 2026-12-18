@@ -137,7 +137,7 @@ export class DonutChartElement extends HTMLElement {
     n0.append(n11)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n2, 'aria-label', state.summary)
       n4list(state.segments)
       n8.data = text(state.center)

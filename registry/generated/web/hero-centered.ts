@@ -147,7 +147,7 @@ export class HeroCenteredElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n2show(Boolean(state.badge))
       attr(n7, 'aria-label', state.title)
       n8list(state.words)

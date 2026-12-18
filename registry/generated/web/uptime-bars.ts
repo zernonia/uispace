@@ -137,7 +137,7 @@ export class UptimeBarsElement extends HTMLElement {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
       attr(n0, 'data-warm', state.warm ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n1, 'data-ok', state.ok ? '' : undefined)
       n4.data = text(state.all)
       n5list(state.services)

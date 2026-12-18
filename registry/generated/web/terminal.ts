@@ -98,7 +98,7 @@ export class TerminalElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-done', state.done ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n4.data = text(state.title)
       n8list(state.rows)
       n11show(Boolean(state.done))

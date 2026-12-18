@@ -123,7 +123,7 @@ export class RatioSliderElement extends HTMLElement {
       attr(n0, 'data-disabled', state.disabled ? '' : undefined)
       attr(n0, 'data-compact-left', state.compactLeft ? '' : undefined)
       attr(n0, 'data-compact-right', state.compactRight ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n5.data = text(state.leftLabel)
       n7.data = text(state.value)
       attr(n9, 'tabindex', state.disabled ? -1 : 0)

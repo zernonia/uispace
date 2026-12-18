@@ -91,7 +91,7 @@ export class AudioPlayerElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-playing', state.playing ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n1, 'aria-label', state.playing ? 'Pause' : 'Play')
       attr(n4, 'aria-label', state.label)
       attr(n4, 'aria-valuenow', state.valueNow)

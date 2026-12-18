@@ -109,7 +109,7 @@ export class SkeletonElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'aria-busy', state.loading ? 'true' : 'false')
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.loading))
     }
     update()

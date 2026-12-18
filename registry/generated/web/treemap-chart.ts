@@ -172,7 +172,7 @@ export class TreemapChartElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-shown', state.shown ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n2list(state.crumbs)
       n6.data = text(state.total)
       attr(n7, 'aria-label', state.summary)

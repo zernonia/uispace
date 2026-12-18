@@ -181,7 +181,7 @@ export class FeaturesTabsElement extends HTMLElement {
       attr(n0, 'data-visible', state.visible ? '' : undefined)
       attr(n0, 'data-paused', state.paused ? '' : undefined)
       attr(n0, 'data-auto', state.auto ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n0.style.setProperty('--duration', text(state.duration))
       n3.data = text(state.title)
       n5.data = text(state.subtitle)

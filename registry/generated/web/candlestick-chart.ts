@@ -180,7 +180,7 @@ export class CandlestickChartElement extends HTMLElement {
     n0.append(n1)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n1, 'aria-label', state.summary)
       n2list(state.ticks)
       n6list(state.candles)

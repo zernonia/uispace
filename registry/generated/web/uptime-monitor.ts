@@ -190,7 +190,7 @@ export class UptimeMonitorElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       if (n8.status !== (state.overallStatus)) n8.status = state.overallStatus
       if (n8.label !== (state.overall)) n8.label = state.overall

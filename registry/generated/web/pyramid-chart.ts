@@ -231,7 +231,7 @@ export class PyramidChartElement extends HTMLElement {
     n0.append(n35)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n2list(state.sides)
       attr(n9, 'aria-label', state.summary)
       n10list(state.rows)

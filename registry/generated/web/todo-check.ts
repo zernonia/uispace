@@ -74,7 +74,7 @@ export class TodoCheckElement extends HTMLElement {
     n0.append(n7)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n2list(state.items)
       n8.data = text(state.summary)
     }

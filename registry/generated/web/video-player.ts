@@ -171,7 +171,7 @@ export class VideoPlayerElement extends HTMLElement {
       state = controller.getState()
       attr(n0, 'data-playing', state.playing ? '' : undefined)
       attr(n0, 'data-started', state.started ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.hasSrc))
       n9show(Boolean(state.caption))
       attr(n12, 'aria-label', state.label)

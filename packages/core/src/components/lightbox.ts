@@ -86,7 +86,7 @@ function travel(el: HTMLElement, base: DOMRect, a: Box, b: Box, early = false): 
     place(el, base, a)
     anim = animate(p, {
       t: 1,
-      ...timing(SPRING),
+      ...timing(SPRING, el),
       onUpdate: () => {
         if (canceled) return
         place(el, base, at(p.t))

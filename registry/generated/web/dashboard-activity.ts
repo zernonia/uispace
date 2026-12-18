@@ -171,7 +171,7 @@ export class DashboardActivityElement extends HTMLElement {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
       attr(n0, 'data-live', state.live ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n4.data = text(state.heading)
       attr(n5, 'aria-pressed', state.live ? 'true' : 'false')
       n9list(state.stats)

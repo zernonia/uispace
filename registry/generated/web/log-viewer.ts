@@ -144,7 +144,7 @@ export class LogViewerElement extends HTMLElement {
     n0.append(n24)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n3.data = text(state.heading)
       n5list(state.levels)
       n10list(state.lines)

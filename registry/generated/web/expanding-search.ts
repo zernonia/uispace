@@ -45,7 +45,7 @@ export class ExpandingSearchElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-open', state.open ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n1, 'aria-label', state.open ? 'Close search' : 'Search')
       attr(n1, 'aria-expanded', state.open ? 'true' : 'false')
       attr(n2, 'tabindex', state.open ? 0 : -1)

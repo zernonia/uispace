@@ -115,7 +115,7 @@ export class ColorStudioElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       n13.toggleAttribute('disabled', Boolean(!state.canAdd))
       n13.style.setProperty('--swatch', text(state.hex))

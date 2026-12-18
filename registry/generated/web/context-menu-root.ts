@@ -54,7 +54,7 @@ export class ContextMenuRootElement extends HTMLElement {
     if (n1render) n1.append(...[n1render()].flat())
     n0.append(n1)
     const update = () => {
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
     }
     update()
     this.replaceChildren(n0)

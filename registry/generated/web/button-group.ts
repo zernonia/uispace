@@ -54,7 +54,7 @@ export class ButtonGroupElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-orientation', state.orientation ?? 'horizontal')
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
     }
     update()
     this.replaceChildren(n0)

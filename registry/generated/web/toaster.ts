@@ -81,7 +81,7 @@ export class ToasterElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-expanded', state.expanded ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1list(state.toasts)
     }
     update()

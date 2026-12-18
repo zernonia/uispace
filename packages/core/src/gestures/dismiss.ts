@@ -44,8 +44,8 @@ export function bindDragDismiss(el: HTMLElement, opts: { backdrop?: HTMLElement 
         if (!canceled && (Math.hypot(dx, dy) > reach() * 0.35 || speed > 0.6)) return opts.onDismiss()
         let x = dx, y = dy
         runs = [
-          spring(dx, 0, vx, (v) => { x = v; paint(x, y) }, { response: 0.34, damping: 0.75 }),
-          spring(dy, 0, vy, (v) => { y = v; paint(x, y) }, { response: 0.34, damping: 0.75 }),
+          spring(dx, 0, vx, (v) => { x = v; paint(x, y) }, { response: 0.34, damping: 0.75, el }),
+          spring(dy, 0, vy, (v) => { y = v; paint(x, y) }, { response: 0.34, damping: 0.75, el }),
         ]
       },
     })

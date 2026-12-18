@@ -177,7 +177,7 @@ export class CommitListElement extends HTMLElement {
     n0.append(n6)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n3.data = text(state.branch)
       n5.data = text(state.count)
       n6list(state.days)

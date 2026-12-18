@@ -91,7 +91,7 @@ export class LiveCursorsElement extends HTMLElement {
     n0.append(n1)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n1, 'data-me', state.me ? '' : undefined)
       n3list(state.peers)
       n10.data = text(state.you)

@@ -104,7 +104,7 @@ export class PasswordStrengthElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-score', state.score)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n2.data = text(state.label)
       attr(n4, 'type', state.type)
       attr(n5, 'aria-label', state.toggle)

@@ -1,6 +1,7 @@
 // Velocity-aware springs, rendered by anime.js. UI SDK reads the gesture (release velocity
 // in px/ms); anime.js runs the spring. The API keeps UI SDK's spring vocabulary.
 import { animate, spring as animeSpring } from 'animejs'
+import { tune } from './motion'
 
 export interface SpringOptions {
   /** Period in seconds (UI SDK convention). */
@@ -9,6 +10,8 @@ export interface SpringOptions {
   damping?: number
   /** Kept for API compatibility; anime.js decides when a spring has settled. */
   epsilon?: number
+  /** Where to read --us-motion-scale and --us-motion-bounce (the element that moves). */
+  el?: Element | null
 }
 
 export interface SpringRun {
@@ -27,14 +30,17 @@ export function spring(
   to: number,
   velocity: number, // units per ms, e.g. from UI SDK's createVelocityTracker
   onUpdate: (value: number) => void,
-  { response = 0.4, damping = 0.85 }: SpringOptions = {},
+  { response = 0.4, damping = 0.85, el }: SpringOptions = {},
 ): SpringRun {
+  const { scale, bounce } = tune(el)
+  response *= scale
+  if (bounce !== undefined) damping = 1 - bounce
   let finish!: () => void
   const done = new Promise<void>((r) => (finish = r))
   const distance = to - from
   // Nothing to travel, or the user asked for less motion: land on the target now.
   const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (Math.abs(distance) < 0.0001 || reduced) {
+  if (Math.abs(distance) < 0.0001 || reduced || response === 0) {
     onUpdate(to)
     finish()
     return { stop() {}, done }

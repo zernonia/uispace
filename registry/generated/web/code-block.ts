@@ -117,7 +117,7 @@ export class CodeBlockElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-clipped', state.clipped ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n3.data = text(state.filename)
       attr(n4, 'aria-label', state.copied ? 'Copied' : 'Copy code')
       attr(n4, 'data-copied', state.copied ? '' : undefined)

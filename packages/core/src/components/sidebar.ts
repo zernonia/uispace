@@ -10,7 +10,7 @@ export interface SidebarItem { id: string; label: string; icon?: string; badge?:
 export interface SidebarGroup { id: string; label: string; items: SidebarItem[] }
 export interface SidebarRow { id: string; label: string; icon: string; badge: string; active: boolean; open: boolean; hasChildren: boolean; children: { id: string; label: string; active: boolean }[] }
 
-const SPRING = /* @__PURE__ */ timing({ type: 'spring', stiffness: 420, damping: 34 })
+const SPRING = { type: 'spring', stiffness: 420, damping: 34 } as const
 
 export function createSidebar(options: { groups?: SidebarGroup[]; value?: string; collapsed?: boolean; onValueChange?: (e: { value: string }) => void; onCollapsedChange?: (e: { collapsed: boolean }) => void }) {
   let opts = options
@@ -52,7 +52,7 @@ export function createSidebar(options: { groups?: SidebarGroup[]; value?: string
     if (!placed || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       Object.assign(marker.style, { transform: `translate(${to.translateX}px, ${to.translateY}px)`, height: `${to.height}px`, width: `${to.width}px` })
       placed = true
-    } else animate(marker, { ...to, ...SPRING })
+    } else animate(marker, { ...to, ...timing(SPRING, marker) })
   }
   const update = () => {
     s.set(build())

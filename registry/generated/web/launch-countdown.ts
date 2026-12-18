@@ -166,7 +166,7 @@ export class LaunchCountdownElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       if (n7.to !== (state.to)) n7.to = state.to
       n8show(Boolean(state.joined))

@@ -72,7 +72,7 @@ export function bindSheet(
     sheet.toggleAttribute('data-full', i === last)
     opts.onSnap?.(i)
     run?.stop()
-    run = spring(y, offset(i), velocity, paint, { response: 0.36, damping: 0.82 })
+    run = spring(y, offset(i), velocity, paint, { response: 0.36, damping: 0.82, el: sheet })
   }
 
   const onDown = (e: PointerEvent) => {

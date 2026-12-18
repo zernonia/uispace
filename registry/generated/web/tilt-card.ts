@@ -57,7 +57,7 @@ export class TiltCardElement extends HTMLElement {
     n1.append(n3)
     n0.append(n1)
     const update = () => {
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
     }
     update()
     this.replaceChildren(n0)

@@ -57,7 +57,7 @@ export class SpinnerElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-size', state.size ?? 'md')
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n3.data = text(state.label ?? 'Loading…')
     }
     update()

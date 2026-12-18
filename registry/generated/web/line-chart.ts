@@ -142,7 +142,7 @@ export class LineChartElement extends HTMLElement {
     n0.append(n20)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n1, 'aria-label', state.summary)
       n2list(state.ticks)
       attr(n7, 'id', state.grad)

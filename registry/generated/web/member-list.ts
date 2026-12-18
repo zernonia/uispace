@@ -177,7 +177,7 @@ export class MemberListElement extends HTMLElement {
     n0.append(n31)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n5.data = text(state.count)
       n7list(state.members)
       n31show(Boolean(state.undo))

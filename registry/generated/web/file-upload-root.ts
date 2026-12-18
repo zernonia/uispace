@@ -79,7 +79,7 @@ export class FileUploadRootElement extends HTMLElement {
     n0.append(n2)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n2, 'accept', state.accept)
     }
     update()

@@ -98,7 +98,7 @@ export class DeployPipelineElement extends HTMLElement {
       attr(n0, 'data-running', state.running ? '' : undefined)
       attr(n0, 'data-failed', state.failed ? '' : undefined)
       attr(n0, 'data-done', state.done ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n3.data = text(state.summary)
       n4.toggleAttribute('disabled', Boolean(state.running))
       n5.data = text(state.action)

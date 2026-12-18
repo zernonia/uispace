@@ -170,7 +170,7 @@ export class SunburstChartElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-focused', state.focused ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n1, 'aria-label', state.summary)
       n3list(state.segments)
       n5.toggleAttribute('disabled', Boolean(!state.focused))

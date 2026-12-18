@@ -205,7 +205,7 @@ export class SettingsProfileElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n1, 'data-dirty', state.dirty ? '' : undefined)
       n8.style.setProperty('--hue', text(state.hue))
       n9show(Boolean(state.avatar))

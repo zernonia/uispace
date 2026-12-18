@@ -123,7 +123,7 @@ export class BarListElement extends HTMLElement {
     n0.append(n14)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n1, 'aria-label', 'Ranked by ' + state.valueLabel)
       n2list(state.rows)
       n14show(Boolean(state.more))

@@ -53,7 +53,7 @@ export class KbdElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-pressed', state.pressed ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1list(state.keys)
     }
     update()

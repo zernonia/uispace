@@ -88,7 +88,7 @@ export class AvatarStackElement extends HTMLElement {
     n0.append(n6)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1list(state.shown)
       n6show(Boolean(state.more > 0))
     }

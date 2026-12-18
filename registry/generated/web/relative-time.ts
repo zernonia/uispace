@@ -50,7 +50,7 @@ export class RelativeTimeElement extends HTMLElement {
       state = controller.getState()
       attr(n0, 'datetime', state.iso)
       attr(n0, 'title', state.title)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1.data = text(state.text)
     }
     update()

@@ -261,7 +261,7 @@ export class ProductCardElement extends HTMLElement {
     n0.append(n12)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n0.style.setProperty('--hue', text(state.hue))
       n2.style.setProperty('--shift', text(state.shift))
       n3list(state.colors)

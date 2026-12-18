@@ -174,7 +174,7 @@ export class EmojiPickerElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-searching', state.searching ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n0.style.setProperty('--cols', text(state.columns))
       n0.style.setProperty('--tab', text(state.tab))
       n0.style.setProperty('--tabs', text(state.tabs.length))

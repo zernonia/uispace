@@ -7,7 +7,7 @@ import { timing } from '../motion'
 export interface LimelightItem { id: string; label: string; icon: string }
 export interface LimelightTab extends LimelightItem { active: boolean }
 
-const SPRING = /* @__PURE__ */ timing({ type: 'spring', stiffness: 380, damping: 30 })
+const SPRING = { type: 'spring', stiffness: 380, damping: 30 } as const
 
 export function createLimelightNav(options: { items: LimelightItem[]; value?: string; onValueChange?: (e: { value: string }) => void }) {
   let opts = options
@@ -25,7 +25,7 @@ export function createLimelightNav(options: { items: LimelightItem[]; value?: st
     if (!placed || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       light.style.transform = `translateX(${x}px)`
       placed = true
-    } else animate(light, { translateX: x, ...SPRING })
+    } else animate(light, { translateX: x, ...timing(SPRING, light) })
   }
   return {
     ...s,

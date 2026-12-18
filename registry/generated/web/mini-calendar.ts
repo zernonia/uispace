@@ -121,7 +121,7 @@ export class MiniCalendarElement extends HTMLElement {
     n0.append(n11)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n3.data = text(state.month)
       n12list(state.days)
     }

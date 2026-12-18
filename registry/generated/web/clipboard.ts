@@ -60,7 +60,7 @@ export class ClipboardElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-copied', state.copied ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n2.data = text(state.value)
       attr(n3, 'aria-label', state.label)
       n6.data = text(state.copied ? 'Copied' : '')

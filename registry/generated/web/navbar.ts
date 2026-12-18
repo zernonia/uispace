@@ -131,7 +131,7 @@ export class NavbarElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-open', state.open ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n4.data = text(state.brand)
       n8list(state.links)
       n14.data = text(state.cta)

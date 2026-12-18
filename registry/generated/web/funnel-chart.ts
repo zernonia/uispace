@@ -121,7 +121,7 @@ export class FunnelChartElement extends HTMLElement {
     n0.append(n20)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n2list(state.stages)
       n20show(Boolean(state.overall))
     }

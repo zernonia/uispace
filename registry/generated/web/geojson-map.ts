@@ -264,7 +264,7 @@ export class GeojsonMapElement extends HTMLElement {
       state = controller.getState()
       attr(n0, 'aria-label', state.summary)
       attr(n0, 'data-ready', state.ready ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n3list(state.legend)
       n26show(Boolean(state.tip))
       n32show(Boolean(state.card))

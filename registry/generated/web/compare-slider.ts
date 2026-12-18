@@ -82,7 +82,7 @@ export class CompareSliderElement extends HTMLElement {
       state = controller.getState()
       attr(n0, 'aria-valuenow', state.rounded)
       attr(n0, 'aria-valuetext', state.label)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
     }
     update()
     this.replaceChildren(n0)

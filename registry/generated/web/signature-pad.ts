@@ -73,7 +73,7 @@ export class SignaturePadElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-empty-pad', state.empty ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n1, 'aria-label', state.empty ? 'Signature, empty' : 'Signature')
       n3show(Boolean(state.empty))
       n8.toggleAttribute('disabled', Boolean(state.empty))

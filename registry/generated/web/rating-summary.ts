@@ -113,7 +113,7 @@ export class RatingSummaryElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n3.data = text(state.average)
       attr(n4, 'aria-label', state.aria)
       n5list(state.stars)

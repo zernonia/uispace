@@ -149,7 +149,7 @@ export class FileUploadElement extends HTMLElement {
     n0.append(n13)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       attr(n1, 'data-over', state.over ? '' : undefined)
       n11.data = text(state.hint)
       attr(n12, 'accept', state.accept)

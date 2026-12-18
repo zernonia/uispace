@@ -84,7 +84,7 @@ export class CoverflowElement extends HTMLElement {
     n0.append(n8)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n2list(state.items)
       n9.data = text(state.current.title)
     }

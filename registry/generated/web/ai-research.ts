@@ -154,7 +154,7 @@ export class AiResearchElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       if (n8.placeholder !== (state.placeholder)) n8.placeholder = state.placeholder
       if (n8.loading !== (state.streaming)) n8.loading = state.streaming

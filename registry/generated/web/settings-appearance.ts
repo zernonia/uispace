@@ -162,7 +162,7 @@ export class SettingsAppearanceElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       if (n13.dark !== (state.dark)) n13.dark = state.dark
       n16.data = text(state.mode)

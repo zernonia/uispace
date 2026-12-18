@@ -144,7 +144,7 @@ export class ApiExplorerElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       if (n8.options !== (state.options)) n8.options = state.options
       if (n8.value !== (state.id)) n8.value = state.id

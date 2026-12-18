@@ -180,7 +180,7 @@ export class ReviewsSummaryElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n3.data = text(state.heading)
       n6.data = text(state.avg)
       attr(n7, 'aria-label', state.starsLabel)

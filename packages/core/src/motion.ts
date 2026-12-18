@@ -57,7 +57,7 @@ function reflowOnEnter(el: HTMLElement, t: Transition | undefined) {
   const gap = parseFloat(getComputedStyle(list).rowGap) || 0
   const shift = el.offsetHeight + gap
   const after = siblingBoxes(item).filter((b) => item.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)
-  for (const b of after) animate(b, { y: { from: -shift, to: 0 }, ...timing(t) })
+  for (const b of after) animate(b, { y: { from: -shift, to: 0 }, ...timing(t, b) })
 }
 
 // Take the exiting element out of flow, then slide siblings from where they were.
@@ -78,7 +78,7 @@ function reflowOnExit(el: HTMLElement, t: Transition | undefined) {
   })
   for (const b of sibs) {
     const dy = before.get(b)! - b.getBoundingClientRect().top
-    if (Math.abs(dy) > 0.5) animate(b, { y: { from: dy, to: 0 }, ...timing(t) })
+    if (Math.abs(dy) > 0.5) animate(b, { y: { from: dy, to: 0 }, ...timing(t, b) })
   }
 }
 
@@ -98,14 +98,38 @@ const resolve = (v: MotionProps['animate'] | false | undefined, variants?: Recor
 // Read at call time: under reduced motion every Motion animation and shared spring lands at once.
 const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export function timing(t: Transition = {}) {
-  if (reducedMotion()) return { delay: 0, duration: 0, ease: 'linear' }
-  const delay = t.delay ?? 0
+/**
+ * The page's own say over motion run from JavaScript, read where an animation starts (so it
+ * follows CSS: set on :root, on a component, or anywhere above it):
+ * `--us-motion-scale` makes every spring and tween take that many times as long (1 as designed,
+ * 0 at once), `--us-motion-bounce` (0 to 1) replaces each spring's own bounce.
+ */
+export function tune(el?: Element | null): { scale: number; bounce?: number } {
+  const at = el ?? (typeof document !== 'undefined' ? document.documentElement : null)
+  if (!at || typeof getComputedStyle === 'undefined') return { scale: 1 }
+  const style = getComputedStyle(at)
+  const scale = parseFloat(style.getPropertyValue('--us-motion-scale'))
+  const bounce = parseFloat(style.getPropertyValue('--us-motion-bounce'))
+  return {
+    scale: Number.isFinite(scale) && scale >= 0 ? scale : 1,
+    bounce: Number.isFinite(bounce) ? Math.min(0.95, Math.max(0, bounce)) : undefined,
+  }
+}
+
+/** anime.js options for a transition, tuned by the CSS variables in scope at `el` (see `tune`). */
+export function timing(t: Transition = {}, el?: Element | null) {
+  const { scale, bounce } = tune(el)
+  if (reducedMotion() || scale === 0) return { delay: 0, duration: 0, ease: 'linear' }
+  const delay = (t.delay ?? 0) * scale
   if (t.type === 'spring') {
-    const ease = spring({ stiffness: t.stiffness ?? 180, damping: t.damping ?? 18, mass: t.mass ?? 1 })
+    const mass = t.mass ?? 1
+    // Taking `scale` times as long: stiffness over scale², damping over scale (the bounce stays).
+    const stiffness = (t.stiffness ?? 180) / (scale * scale)
+    const ratio = bounce !== undefined ? 1 - bounce : (t.damping ?? 18) / (2 * Math.sqrt((t.stiffness ?? 180) * mass))
+    const ease = spring({ stiffness, damping: 2 * ratio * Math.sqrt(stiffness * mass), mass })
     return { delay, ease, duration: ease.settlingDuration }
   }
-  return { delay, duration: t.duration ?? 380, ease: t.ease ?? 'outExpo' }
+  return { delay, duration: (t.duration ?? 380) * scale, ease: t.ease ?? 'outExpo' }
 }
 
 // Lets presence helpers (Vue TransitionGroup, Svelte out:, Solid TransitionGroup) find the controller for a node.
@@ -129,7 +153,7 @@ export function createMotion(el: HTMLElement, initialProps: MotionProps): Motion
   const run = () => {
     if (exiting) return
     const v = target()
-    if (Object.keys(v).length) animate(el, { ...v, ...timing(props.transition) })
+    if (Object.keys(v).length) animate(el, { ...v, ...timing(props.transition, el) })
   }
 
   const onEnter = () => { hover = true; run() }
@@ -158,7 +182,7 @@ export function createMotion(el: HTMLElement, initialProps: MotionProps): Motion
       if (k !== key) { key = k; run() }
     },
     exitDuration() {
-      const t = timing(props.transition)
+      const t = timing(props.transition, el)
       return t.delay + t.duration
     },
     exit() {
@@ -167,7 +191,7 @@ export function createMotion(el: HTMLElement, initialProps: MotionProps): Motion
       const v = resolve(props.exit, props.variants)
       if (!Object.keys(v).length) return (exiting = Promise.resolve())
       if (props.layoutSiblings) reflowOnExit(el, props.transition)
-      const t = timing(props.transition)
+      const t = timing(props.transition, el)
       exiting = new Promise<void>((done) => {
         animate(el, { ...v, ...t, onComplete: () => done() })
         // Safety net: frameworks wait on this promise, so it must settle even if the tween is cancelled.

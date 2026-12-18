@@ -137,7 +137,7 @@ export class StatCardElement extends HTMLElement {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
       attr(n0, 'data-tone', state.tone)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n2.data = text(state.label)
       n4.data = text(state.display)
       attr(n5, 'data-dir', state.dir)

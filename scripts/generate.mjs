@@ -972,7 +972,7 @@ const tidy = (code) => pruneImports(pruneState(pruneWeb(pruneAngular(code))))
 // Like any element, a component takes the caller's class (className in React) on its root,
 // added to its own. Vue does this by itself (attribute fallthrough); Angular and Web
 // Components put it on a host that lays out as `display: contents`, so they pass it on.
-const HOST_CLASS = { react: 'props.className', svelte: 'className', solid: 'props.class', angular: 'props.hostClass', web: 'this.className' }
+const HOST_CLASS = { react: 'props.className', svelte: 'className', solid: 'props.class', angular: 'props.hostClass', web: '(this.className || undefined)' }
 function classed(spec, fw) {
   const e = HOST_CLASS[fw]
   if (!e || spec.role === 'part' || spec.template?.t !== 'el') return spec

@@ -71,7 +71,7 @@ export class TimerElement extends HTMLElement {
       state = controller.getState()
       attr(n0, 'data-running', state.running ? '' : undefined)
       attr(n0, 'data-done', state.done ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n0.style.setProperty('--timer-progress', text(state.progress))
       attr(n1, 'aria-label', state.label)
       n4.data = text(state.text)

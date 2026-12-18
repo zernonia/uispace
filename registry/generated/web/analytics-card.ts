@@ -136,7 +136,7 @@ export class AnalyticsCardElement extends HTMLElement {
     n0.append(n19)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n3.data = text(state.label)
       n6.data = text(state.value)
       n7show(Boolean(state.delta))

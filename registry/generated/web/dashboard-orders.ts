@@ -281,7 +281,7 @@ export class DashboardOrdersElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n4.data = text(state.heading)
       n8list(state.tabs)
       if ('value' in n5) { const n5$value = state.statusPick; queueMicrotask(() => { if ((n5 as any).value !== n5$value) (n5 as any).value = n5$value }) } else attr(n5, 'value', state.statusPick)

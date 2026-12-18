@@ -137,7 +137,7 @@ export class BlossomPickerElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-closed', state.open ? undefined : '')
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n0.style.setProperty('--blossom', text(state.color))
       n0.style.setProperty('--blossom-base', text(state.base))
       n0.style.setProperty('--blossom-light', text(state.light))

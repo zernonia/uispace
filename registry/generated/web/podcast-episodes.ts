@@ -241,7 +241,7 @@ export class PodcastEpisodesElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n3.data = text(state.show)
       n5.data = text(state.heading)
       n6list(state.lead)

@@ -184,7 +184,7 @@ export class TestimonialsCarouselElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-direction', state.direction)
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
       n1show(Boolean(state.heading))
       attr(n5, 'aria-live', state.live)
       n6list(state.items)

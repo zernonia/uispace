@@ -77,7 +77,7 @@ export class AnnouncementElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'href', state.href ?? '#')
-      attr(n0, 'class', this.className)
+      attr(n0, 'class', (this.className || undefined))
     }
     update()
     this.replaceChildren(n0)
