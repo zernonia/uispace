@@ -8,7 +8,7 @@ import { introduction, themes, skill, accessibility, changelog, compatibility, p
 import { philosophy } from './docs-philosophy'
 import { agents } from './docs-agents'
 import { styling, cssFrameworks, animation, composition, customization, typescript, datesAndTimes, serverRendering } from './docs-handbook'
-import { cli, darkMode, utilities, forms, registry, llmsTxt } from './docs-guides'
+import { cli, darkMode, utilities, forms, registry, llmsTxt, guide } from './docs-guides'
 import skillData from '../data/skill.json'
 import { utilPage, utilMeta, sidebarUtils } from './docs-utils'
 import { UTILS } from './utils-data'
@@ -30,6 +30,7 @@ export type Route =
   | { page: 'philosophy' }
   | { page: 'styling' }
   | { page: 'css-frameworks' }
+  | { page: 'guide' }
   | { page: 'animation' }
   | { page: 'composition' }
   | { page: 'customization' }
@@ -82,7 +83,7 @@ export function parse(path: string, search = ''): Route {
 }
 
 /** The Docs pages with no data of their own in the route, by their path segment. */
-export const DOC_PAGES = ['introduction', 'philosophy', 'styling', 'css-frameworks', 'animation', 'composition', 'customization', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'agents', 'accessibility', 'changelog', 'compatibility', 'package-sizes', 'cli', 'dark-mode', 'utilities', 'forms', 'registry', 'llms-txt'] as const
+export const DOC_PAGES = ['introduction', 'guide', 'philosophy', 'styling', 'css-frameworks', 'animation', 'composition', 'customization', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'agents', 'accessibility', 'changelog', 'compatibility', 'package-sizes', 'cli', 'dark-mode', 'utilities', 'forms', 'registry', 'llms-txt'] as const
 
 export const href = {
   browse: (kind?: Kind) => (kind ? `/browse/${kind}/` : '/'),
@@ -128,6 +129,8 @@ export function meta(catalog: Entry[], route: Route) {
       return { title: 'Philosophy | uispace', description: 'How uispace works: one spec and a framework-free controller per component, generated adapters for six frameworks, springs on anime.js, one layered stylesheet, and what every package holds.' }
     case 'styling':
       return { title: 'Styling | uispace', description: 'Style uispace components with data-slot selectors, state attributes and CSS variables, alongside Tailwind, with no !important.' }
+    case 'guide':
+      return { title: 'Install, style and change a component | uispace', description: 'A step-by-step guide: add a uispace component with the shadcn CLI, use it, style it with a class or data-slot, tune its springs, change what it does, and keep it up to date, in all six frameworks.' }
     case 'css-frameworks':
       return { title: 'CSS frameworks | uispace', description: 'Use uispace with Tailwind CSS, UnoCSS, Panda CSS, StyleX, vanilla-extract, CSS Modules or Bootstrap: the one-line setup for each, checked in fresh projects.' }
     case 'animation':
@@ -251,6 +254,7 @@ export function sidebar(catalog: Entry[], route: Route) {
       <div class="side-docs-items">
         ${doc('Introduction', '/introduction/', route.page === 'introduction', 'info')}
         ${doc('Installation', '/installation/', route.page === 'installation', 'install')}
+        ${doc('Guide: your first component', '/guide/', route.page === 'guide', 'steps')}
         ${doc('Philosophy', '/philosophy/', route.page === 'philosophy', 'compass')}
         ${doc('CLI', '/cli/', route.page === 'cli', 'terminal')}
         ${doc('Using with AI', '/ai/', route.page === 'ai', 'sparkles')}
@@ -693,7 +697,7 @@ export function installation() {
         <li data-fw-code="svelte"><b>Add what you need</b> by its URL (shadcn-svelte doesn’t read <code>@uispace/</code> names yet):${codeBlock(`npx shadcn-svelte@latest add ${registryUrl('svelte', 'number-ticker')}`, 'terminal')}</li>
         <li class="install-soon-item">A uispace CLI for Solid, Angular and Web Components is on the way. Until then, follow the steps below.</li>
       </ol>
-      <p class="install-note">Every component page has its own command under <b>Installation</b>. The whole registry is listed at ${CLI_FWS.map((f) => `<a data-fw-code="${f}" href="${registryUrl(f, 'registry')}"><code>${registryUrl(f, 'registry').replace(SITE, '')}</code></a>`).join('')}.</p>
+      <p class="install-note">New to it? <a href="/guide/">The guide</a> takes one component from this command to your own styles, motion and behaviour. Every component page has its own command under <b>Installation</b>. The whole registry is listed at ${CLI_FWS.map((f) => `<a data-fw-code="${f}" href="${registryUrl(f, 'registry')}"><code>${registryUrl(f, 'registry').replace(SITE, '')}</code></a>`).join('')}.</p>
     </section>
     <h2 class="doc-subhead">${icon('file')}By hand <small>every framework</small></h2>
     <ol class="steps">${steps.map(([t, d, c], i) => `<li><span class="step-n">${i + 1}</span><div><h2>${icon((['install', 'palette', 'copy', 'sparkles'] as IconName[])[i])}${t}</h2><p>${d}</p>${c}</div></li>`).join('')}</ol>
@@ -841,6 +845,7 @@ function pageBody(catalog: Entry[], route: Route, doc?: Doc) {
     case 'introduction': return introduction(catalog)
     case 'philosophy': return philosophy(catalog)
     case 'styling': return styling()
+    case 'guide': return guide()
     case 'css-frameworks': return cssFrameworks()
     case 'animation': return animation()
     case 'composition': return composition()

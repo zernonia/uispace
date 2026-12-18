@@ -2,7 +2,8 @@
 // others, each has a picture of what it explains, drawn in HTML and SVG so it pre-renders and
 // follows the theme. Code that differs by framework is one snippet per framework, switched by CSS.
 import { icon, fwMark, type IconName } from './icons'
-import { snippet, head, next, FW } from './docs-pages'
+import { snippet, head, next, FW, faqList } from './docs-pages'
+import { PAGE_FAQ } from './seo'
 import { registryUrl, registriesJson } from './render'
 import { UTILS, utilName } from './utils-data'
 import { demoCard, utilHref } from './docs-utils'
@@ -322,6 +323,262 @@ export function llmsTxt(count: number) {
     ${next([
       ['Agent skill', '/skill/', 'sparkles', 'Teach your agent the whole workflow'],
       ['Using with AI', '/ai/', 'bot', 'The MCP server and Copy for AI'],
+    ])}
+  </div>`
+}
+
+// ---------------------------------------------------------------- Guide: install, style, change
+
+/** One component taken from install to updates, the way the docs' other pages explain each step. */
+export function guide() {
+  const steps: [IconName, string, string, string][] = [
+    ['install', 'Install it', 'the CLI', 'install'],
+    ['code', 'Use it', 'your page', 'use'],
+    ['palette', 'Style it', 'your CSS', 'style'],
+    ['animated', 'Tune its motion', 'your CSS', 'motion'],
+    ['command', 'Change what it does', 'your component file', 'behaviour'],
+    ['history', 'Keep it up to date', 'pnpm update', 'update'],
+  ]
+  const map = `<figure class="doc-figure gd-map" aria-label="The six steps, and the file each one changes">
+    <ol>${steps.map(([i, t, where, id], n) => `<li><a href="#${id}"><span class="gd-n">${n + 1}</span>${icon(i)}<b>${t}</b><small>${where}</small></a></li>`).join('')}</ol>
+    <div class="gd-files">
+      <div><b>${icon('file')}components/uispace/toggle-group.tsx</b><span>The markup, copied into your project. Yours to edit.</span></div>
+      <div><b>${icon('palette')}app.css</b><span>Your styles, over the theme. Nothing to merge on update.</span></div>
+      <div><b>${icon('package')}@uispace/core</b><span>The behaviour, installed. Fixes arrive with an update.</span></div>
+    </div>
+    <figcaption>The guide follows one component, the toggle group, through every step. Steps 3 and 4 never touch the component file; step 5 changes one import and one call in it.</figcaption>
+  </figure>`
+  const add = {
+    react: 'npx shadcn@latest add @uispace/toggle-group',
+    vue: 'npx shadcn-vue@latest add @uispace/toggle-group',
+    svelte: `npx shadcn-svelte@latest add ${registryUrl('svelte', 'toggle-group')}`,
+    solid: `pnpm add @uispace/core @uispace/theme animejs @ui-sdk/core
+# then copy toggle-group.tsx from the component page
+# (Installation) into src/components/uispace/`,
+    angular: `pnpm add @uispace/core @uispace/theme animejs @ui-sdk/core
+# then copy toggle-group.ts from the component page
+# (Installation) into src/app/components/uispace/`,
+    web: `pnpm add @uispace/core @uispace/theme @uispace/web animejs @ui-sdk/core
+# then copy toggle-group.ts from the component page
+# (Installation) into src/components/uispace/`,
+  }
+  const use = {
+    react: `import { useState } from 'react'
+import { ToggleGroup } from '@/components/uispace/toggle-group'
+
+const views = [
+  { value: 'grid', label: 'Grid' },
+  { value: 'list', label: 'List' },
+  { value: 'board', label: 'Board' },
+]
+
+export function ViewSwitch() {
+  const [view, setView] = useState(['grid'])
+  return <ToggleGroup items={views} value={view} onValueChange={(e) => setView(e.value)} />
+}`,
+    vue: `<script setup lang="ts">
+import { ref } from 'vue'
+import ToggleGroup from '@/components/uispace/toggle-group.vue'
+
+const views = [
+  { value: 'grid', label: 'Grid' },
+  { value: 'list', label: 'List' },
+  { value: 'board', label: 'Board' },
+]
+const view = ref(['grid'])
+</script>
+
+<template>
+  <ToggleGroup :items="views" :value="view" @value-change="(e) => (view = e.value)" />
+</template>`,
+    svelte: `<script lang="ts">
+  import ToggleGroup from '$lib/components/uispace/toggle-group.svelte'
+
+  const views = [
+  { value: 'grid', label: 'Grid' },
+  { value: 'list', label: 'List' },
+  { value: 'board', label: 'Board' },
+]
+  let view = $state(['grid'])
+</script>
+
+<ToggleGroup items={views} value={view} onvaluechange={(e) => (view = e.value)} />`,
+    solid: `import { createSignal } from 'solid-js'
+import { ToggleGroup } from './components/uispace/toggle-group'
+
+const views = [
+  { value: 'grid', label: 'Grid' },
+  { value: 'list', label: 'List' },
+  { value: 'board', label: 'Board' },
+]
+
+export function ViewSwitch() {
+  const [view, setView] = createSignal(['grid'])
+  return <ToggleGroup items={views} value={view()} onValueChange={(e) => setView(e.value)} />
+}`,
+    angular: `import { Component, signal } from '@angular/core'
+import { ToggleGroup } from './components/uispace/toggle-group'
+
+@Component({
+  selector: 'app-view-switch',
+  imports: [ToggleGroup],
+  template: \`<us-toggle-group [items]="views" [value]="view()" (valueChange)="view.set($event.value)" />\`,
+})
+export class ViewSwitch {
+  views = [
+    { value: 'grid', label: 'Grid' },
+    { value: 'list', label: 'List' },
+    { value: 'board', label: 'Board' },
+  ]
+  view = signal(['grid'])
+}`,
+    web: `import { defineToggleGroup } from './components/uispace/toggle-group'
+import '@uispace/theme'
+
+defineToggleGroup() // <us-toggle-group>
+const views = document.createElement('us-toggle-group')
+Object.assign(views, {
+  items: [
+    { value: 'grid', label: 'Grid' },
+    { value: 'list', label: 'List' },
+    { value: 'board', label: 'Board' },
+  ],
+  value: ['grid'],
+})
+views.addEventListener('valuechange', (e) => console.log((e as CustomEvent).detail.value))
+document.body.append(views)`,
+  }
+  const files = { react: 'view-switch.tsx', vue: 'ViewSwitch.vue', svelte: 'ViewSwitch.svelte', solid: 'view-switch.tsx', angular: 'view-switch.ts', web: 'main.ts' }
+  const cls = {
+    react: `<ToggleGroup className="view-switch max-w-sm" items={views} … />`,
+    vue: `<ToggleGroup class="view-switch max-w-sm" :items="views" … />`,
+    svelte: `<ToggleGroup class="view-switch max-w-sm" items={views} … />`,
+    solid: `<ToggleGroup class="view-switch max-w-sm" items={views} … />`,
+    angular: `<us-toggle-group class="view-switch max-w-sm" [items]="views" … />`,
+    web: `views.className = 'view-switch max-w-sm'`,
+  }
+  const parts = `/* app.css: your styles, after the theme */
+[data-slot="toggle-group"] {
+  border-radius: 999px;            /* the track */
+}
+[data-slot="toggle-group-pill"] {
+  border-radius: 999px;            /* the pill that slides */
+  background: var(--us-selected-bg);
+}
+[data-slot="toggle-group-item"][aria-pressed="true"] {
+  font-weight: 600;                /* the chosen one */
+}`
+  const motion = `/* The toggle group from step 3: slower, and no bounce */
+.view-switch {
+  --us-motion-scale: 1.4;
+  --us-motion-bounce: 0;
+}
+/* Or every component on the page */
+:root {
+  --us-motion-scale: 0.8;
+}`
+  const wrapper = `// lib/keep-one-on.ts: framework-free, next to your component file
+import { createToggleGroup } from '@uispace/core/toggle-group'
+
+/** A toggle group that never ends up with nothing pressed. */
+export function createKeepOneOn(options: Parameters<typeof createToggleGroup>[0]) {
+  const group = createToggleGroup(options)
+  const toggle = group.toggle
+  group.toggle = (value) => {
+    const on = group.getState().items.filter((i) => i.on)
+    if (on.length === 1 && on[0].value === value) return // the last one stays on
+    toggle(value)
+  }
+  return group
+}`
+  const swap = {
+    react: `// components/uispace/toggle-group.tsx
+- import { createToggleGroup, type ToggleOption } from '@uispace/core/toggle-group'
++ import { type ToggleOption } from '@uispace/core/toggle-group'
++ import { createKeepOneOn } from '@/lib/keep-one-on'
+  …
+- const [controller] = useState(() => createToggleGroup({ items: props.items, … }))
++ const [controller] = useState(() => createKeepOneOn({ items: props.items, … }))`,
+    vue: `<!-- components/uispace/toggle-group.vue -->
+- import { createToggleGroup, type ToggleOption } from '@uispace/core/toggle-group'
++ import { type ToggleOption } from '@uispace/core/toggle-group'
++ import { createKeepOneOn } from '@/lib/keep-one-on'
+  …
+- const controller = createToggleGroup({
++ const controller = createKeepOneOn({`,
+    svelte: `<!-- lib/components/uispace/toggle-group.svelte -->
+- import { createToggleGroup, type ToggleOption } from '@uispace/core/toggle-group'
++ import { type ToggleOption } from '@uispace/core/toggle-group'
++ import { createKeepOneOn } from '$lib/keep-one-on'
+  …
+- const controller = createToggleGroup({
++ const controller = createKeepOneOn({`,
+    solid: `// components/uispace/toggle-group.tsx
+- import { createToggleGroup, type ToggleOption } from '@uispace/core/toggle-group'
++ import { type ToggleOption } from '@uispace/core/toggle-group'
++ import { createKeepOneOn } from '../../lib/keep-one-on'
+  …
+- const controller = createToggleGroup({
++ const controller = createKeepOneOn({`,
+    angular: `// components/uispace/toggle-group.ts
+- import { createToggleGroup, type ToggleOption } from '@uispace/core/toggle-group'
++ import { type ToggleOption } from '@uispace/core/toggle-group'
++ import { createKeepOneOn } from '../../lib/keep-one-on'
+  …
+- protected readonly controller = createToggleGroup({
++ protected readonly controller = createKeepOneOn({`,
+    web: `// components/uispace/toggle-group.ts
+- import { createToggleGroup, type ToggleOption } from '@uispace/core/toggle-group'
++ import { type ToggleOption } from '@uispace/core/toggle-group'
++ import { createKeepOneOn } from '../../lib/keep-one-on'
+  …
+- #controller = createToggleGroup({
++ #controller = createKeepOneOn({`,
+  }
+  const swapFile = { react: 'toggle-group.tsx', vue: 'toggle-group.vue', svelte: 'toggle-group.svelte', solid: 'toggle-group.tsx', angular: 'toggle-group.ts', web: 'toggle-group.ts' }
+  const update = `pnpm update @uispace/core            # behaviour fixes: nothing else to do
+
+git commit -am "My toggle group"     # markup changes: overwrite, then read the diff
+npx shadcn@latest add @uispace/toggle-group --overwrite
+git diff                              # keep your lines, take the new ones`
+  return `<div class="page doc dp gd">
+    ${head('Install, style and change a component', 'One component, from the command that adds it to the edits that make it yours: its look, its motion and what it does, and how updates still reach you after.')}
+    ${map}
+    ${h2('install', '1. Install it', 'install')}
+    ${p('React, Vue and Svelte add it with the shadcn CLI you already use (once you have added uispace to <code>components.json</code>, as <a href="/installation/">Installation</a> shows). The CLI copies the component file into your project, installs its packages and adds the theme to your CSS. Solid, Angular and Web Components install the packages and copy the file from the component\'s page.')}
+    ${fwSnippet(add, { react: 'terminal', vue: 'terminal', svelte: 'terminal', solid: 'terminal', angular: 'terminal', web: 'terminal' })}
+    ${p('You now have one file, the markup, in <code>components/uispace/</code>, and the behaviour in <code>@uispace/core</code>, which you update like any package.')}
+    ${h2('code', '2. Use it', 'use')}
+    ${p('Props in, events out, the way components work in your framework. Every prop, slot and event is listed on the component\'s page under <b>API Reference</b>, typed in your editor.')}
+    ${fwSnippet(use, files)}
+    ${h2('palette', '3. Style it', 'style')}
+    ${p('Give it a class: it lands on the component\'s root, and wins over the theme with no <code>cn()</code>, because the theme sits in cascade layers. Tailwind and other frameworks work as they are once the layer order is set (<a href="/css-frameworks/">CSS frameworks</a>).')}
+    ${fwSnippet(cls, files)}
+    ${p('For the inside, select a part by its name and its state by its attribute. The names are the same in every framework; the component\'s page lists them in <b>Anatomy</b>.')}
+    ${snippet(parts, 'app.css')}
+    ${p('More: variables, the theme\'s tokens and dark mode, on <a href="/styling/">Styling</a> and <a href="/themes/">Themes and modes</a>.')}
+    ${h2('animated', '4. Tune its motion', 'motion')}
+    ${p('The pill\'s slide is a spring in core. Two CSS variables set how long every spring takes and how much it bounces, on one component or the whole page; reduced motion still wins. Transitions in the theme change like any other style (<a href="/animation/">Animation</a>).')}
+    ${snippet(motion, 'app.css')}
+    ${h2('command', '5. Change what it does', 'behaviour')}
+    ${p('Three ways, from least to most of your own code.')}
+    ${p('<b>Decide from outside.</b> Most behaviour is already a prop or an event: <code>multiple</code> lets several be pressed, and a controlled <code>value</code> with <code>onValueChange</code> lets you accept, change or refuse each press in your own code (step 2).')}
+    ${p('<b>Change an action.</b> The component file creates its controller in one line. Wrap it, and every press, by mouse or keyboard, goes through your code. Here, a group that never ends up with nothing pressed:')}
+    ${snippet(wrapper, 'keep-one-on.ts')}
+    ${p('Then create it in your component file in place of the original:')}
+    ${fwSnippet(swap, swapFile)}
+    ${p('The controller keeps its focus handling, arrow keys and spring; only <code>toggle</code> is yours. A controller\'s actions are the methods your component file calls on it (<code>controller.toggle(item.value)</code> here), so the file itself tells you what you can wrap.')}
+    ${p('<b>Write your own markup.</b> When the markup you need is nothing like the component\'s, keep the controller and render it yourself: <a href="/customization/#own-markup">Customization</a> shows how.')}
+    ${h2('history', '6. Keep it up to date', 'update')}
+    ${p('Behaviour fixes come with the package and need nothing from you, even after steps 3 to 5: your CSS and your wrapper sit outside it. A new version of the markup arrives when you add the component again: commit first, overwrite, and let the diff show what changed.')}
+    ${snippet(update, 'terminal')}
+    ${h2('info', 'Questions', 'faq')}
+    ${faqList(PAGE_FAQ.guide)}
+    ${next([
+      ['Styling', '/styling/', 'palette', 'A class, parts, state and variables'],
+      ['Animation', '/animation/', 'animated', 'What moves, and how to change it'],
+      ['Customization', '/customization/', 'utils', 'Variants, markup, your own markup'],
+      ['CLI', '/cli/', 'terminal', 'Adding and updating components'],
     ])}
   </div>`
 }
