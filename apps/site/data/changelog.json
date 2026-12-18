@@ -3,6 +3,18 @@
   "date": "2026-12-18",
   "notes": [
    {
+    "text": "Every component takes a class on its root; Styling and Animation say how to style and tune them",
+    "kind": "improved",
+    "pro": false,
+    "commit": "205060f"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "9a9b8ef"
+   },
+   {
     "text": "Compatibility: 0.3.0 from npm and the live registry, 32 of 32 runs",
     "kind": "improved",
     "pro": false,
