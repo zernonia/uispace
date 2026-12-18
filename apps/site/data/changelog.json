@@ -3,6 +3,30 @@
   "date": "2026-12-18",
   "notes": [
    {
+    "text": "Getting started: the guide beside a live StackBlitz project for each framework",
+    "kind": "improved",
+    "pro": false,
+    "commit": "b2034db"
+   },
+   {
+    "text": "Share picture: Guide",
+    "kind": "improved",
+    "pro": false,
+    "commit": "34b75da"
+   },
+   {
+    "text": "Guide: a shorter description",
+    "kind": "improved",
+    "pro": false,
+    "commit": "3d32768"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "5757134"
+   },
+   {
     "text": "Guide: install, use, style, tune and change one component, step by step",
     "kind": "improved",
     "pro": false,
