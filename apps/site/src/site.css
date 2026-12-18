@@ -9967,21 +9967,19 @@ html[data-fw="web"] [data-for-fw~="web"] .fw-yours) { display: inline-block; ani
 }
 
 /* The project follows the step being read, and opens its file. StackBlitz shows code and preview
-   side by side from about 760px wide, so: beside the steps on wide screens, stuck above them on
-   middling ones, and in the flow on phones. */
+   side by side from about 760px wide, so: beside the steps on wide screens, docked at the bottom
+   of the screen below them on middling ones (you read from the top), and in the flow on phones. */
 .gd-steps, .gd-live { min-width: 0; }
 .gd-live { order: -1; height: 520px; }
 @media (min-width: 721px) and (max-width: 1559px) {
   .gd-live {
+    order: 1;
     position: sticky;
-    top: 12px;
+    bottom: 12px;
     z-index: 5;
-    height: max(340px, 46dvh);
-    box-shadow: 0 12px 24px -16px color-mix(in oklab, var(--text) 30%, transparent);
+    height: max(320px, 44dvh);
+    box-shadow: 0 -12px 24px -16px color-mix(in oklab, var(--text) 30%, transparent);
   }
-}
-@media (min-width: 721px) and (max-width: 900px) {
-  .gd-live { top: 64px; }
 }
 @media (min-width: 1560px) {
   .gd-tour {

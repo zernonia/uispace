@@ -56,22 +56,20 @@ export function mountGettingStarted(view: HTMLElement) {
     const files = paths(current, all[f])
     label.textContent = files.join(' + ')
     const next = (await sb.embedProject(host, project(f, all[f]), {
-      openFile: files.join(','), view: 'default', theme: dark() ? 'dark' : 'light', hideNavigation: true, hideExplorer: true, terminalHeight: 0, height: '100%',
+      openFile: files.join(','), view: 'default', theme: dark() ? 'dark' : 'light', hideNavigation: true, hideExplorer: true, terminalHeight: 0, height: '100%', crossOriginIsolated: self.crossOriginIsolated,
     })) as unknown as VM
     if (mine !== run) return
     vm = next
     live.dataset.state = 'live'
   }
 
-  // The step being read: the last one whose top has passed a line a little below the project
-  // when the project is stuck above the steps, or a third of the way down the screen beside them.
+  // The step being read: the last one whose top has passed a line a third of the way down the
+  // screen (above the project when it is docked at the bottom).
   let active: HTMLElement | undefined
   let frameReq = 0
   const follow = () => {
     frameReq = 0
-    const box = live.getBoundingClientRect()
-    const above = box.bottom < innerHeight * 0.75 && box.top >= 0 && getComputedStyle(live).position === 'sticky' && box.width > innerWidth * 0.45
-    const line = above ? box.bottom + 80 : innerHeight * 0.33
+    const line = innerHeight * 0.33
     let pick = steps[0]
     for (const s of steps) if (s.getBoundingClientRect().top < line) pick = s
     if (pick && pick !== active) {

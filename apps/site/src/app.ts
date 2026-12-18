@@ -860,8 +860,12 @@ async function render(route: Route, scroll = true) {
 // Tab order.
 view.tabIndex = -1
 
+// Getting started is served cross-origin isolated (its live project needs it), which only a full
+// page load can give or take away: going to it, or leaving it, loads the page.
+const isolated = (path: string) => path.startsWith('/getting-started')
 function navigate(url: string, push = true) {
   const u = new URL(url, location.href)
+  if (isolated(u.pathname) !== self.crossOriginIsolated) return location.assign(u.href)
   if (push) history.pushState({}, '', u)
   void render(parse(u.pathname, u.search))
 }
@@ -875,7 +879,7 @@ document.addEventListener('click', (e) => {
   e.preventDefault()
   navigate(u.href)
 })
-addEventListener('popstate', () => void render(parse(location.pathname, location.search), false))
+addEventListener('popstate', () => (isolated(location.pathname) !== self.crossOriginIsolated ? location.reload() : void render(parse(location.pathname, location.search), false)))
 
 // ---------------------------------------------------------------- sidebar: search, theme, mobile menu
 
