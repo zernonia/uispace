@@ -327,10 +327,10 @@ export function llmsTxt(count: number) {
   </div>`
 }
 
-// ---------------------------------------------------------------- Guide: install, style, change
+// ---------------------------------------------------------------- Getting started: install, style, change
 
 /** One component taken from install to updates, the way the docs' other pages explain each step. */
-export function guide() {
+export function gettingStarted() {
   const steps: [IconName, string, string, string][] = [
     ['install', 'Install it', 'the CLI', 'install'],
     ['code', 'Use it', 'your page', 'use'],
@@ -346,7 +346,7 @@ export function guide() {
       <div><b>${icon('palette')}app.css</b><span>Your styles, over the theme. Nothing to merge on update.</span></div>
       <div><b>${icon('package')}@uispace/core</b><span>The behaviour, installed. Fixes arrive with an update.</span></div>
     </div>
-    <figcaption>The guide follows one component, the toggle group, through every step. Steps 3 and 4 never touch the component file; step 5 changes one import and one call in it.</figcaption>
+    <figcaption>The guide follows one component, the toggle group, through every step, in a project that runs beside it. Steps 3 and 4 never touch the component file; step 5 changes one import and one call in it.</figcaption>
   </figure>`
   const add = {
     react: 'npx shadcn@latest add @uispace/toggle-group',
@@ -536,30 +536,58 @@ export function createKeepOneOn(options: Parameters<typeof createToggleGroup>[0]
 + #controller = createKeepOneOn({`,
   }
   const swapFile = { react: 'toggle-group.tsx', vue: 'toggle-group.vue', svelte: 'toggle-group.svelte', solid: 'toggle-group.tsx', angular: 'toggle-group.ts', web: 'toggle-group.ts' }
+  // Each step opens its file in the live project beside it, and ends with something to try there.
+  const tryIt = (text: string) => `<div class="gd-try">${icon('play')}<p><b>Try it</b> ${text}</p></div>`
+  const step = (file: string, body: string) => `<section class="gd-step" data-sb-file="${file}">${body}</section>`
+  const live = `<aside class="gd-live" data-sb-live data-state="loading" aria-label="The project, live">
+    <div class="gd-live-bar">
+      <span class="gd-live-dot" aria-hidden="true"></span>
+      <b>Live project</b><span class="gd-live-fw" data-fw-label>React</span>
+      <small data-sb-file-label>src/App.tsx</small>
+      <button type="button" class="gd-live-open" data-sb-newtab aria-label="Open the project in StackBlitz, in a new tab">${icon('arrow')}</button>
+    </div>
+    <p class="gd-live-note" data-sb-note hidden>The preview runs in Chrome, Edge and other Chromium browsers. Here, <button type="button" class="link" data-sb-newtab>open the project in a new tab</button>.</p>
+    <div class="gd-live-frame" data-sb-frame><p class="gd-live-wait">Starting the project on StackBlitz…</p></div>
+  </aside>`
   const update = `pnpm update @uispace/core            # behaviour fixes: nothing else to do
 
 git commit -am "My toggle group"     # markup changes: overwrite, then read the diff
 npx shadcn@latest add @uispace/toggle-group --overwrite
 git diff                              # keep your lines, take the new ones`
   return `<div class="page doc dp gd">
-    ${head('Install, style and change a component', 'One component, from the command that adds it to the edits that make it yours: its look, its motion and what it does, and how updates still reach you after.')}
+    ${head('Getting started', 'One component, from the command that adds it to the edits that make it yours: its look, its motion and what it does, and how updates still reach you after. Each step opens its file in the live project beside it, so you can change it and watch.')}
     ${map}
+    <div class="gd-tour">
+      <div class="gd-steps">
+    ${step('package.json', `
     ${h2('install', '1. Install it', 'install')}
     ${p('React, Vue and Svelte add it with the shadcn CLI you already use (once you have added uispace to <code>components.json</code>, as <a href="/installation/">Installation</a> shows). The CLI copies the component file into your project, installs its packages and adds the theme to your CSS. Solid, Angular and Web Components install the packages and copy the file from the component\'s page.')}
     ${fwSnippet(add, { react: 'terminal', vue: 'terminal', svelte: 'terminal', solid: 'terminal', angular: 'terminal', web: 'terminal' })}
     ${p('You now have one file, the markup, in <code>components/uispace/</code>, and the behaviour in <code>@uispace/core</code>, which you update like any package.')}
+    ${tryIt('Open <code>package.json</code> in the project beside this: these are the packages the CLI installed, and <code>src/components/uispace/</code> holds the file it copied.')}
+    `)}
+    ${step('app', `
     ${h2('code', '2. Use it', 'use')}
     ${p('Props in, events out, the way components work in your framework. Every prop, slot and event is listed on the component\'s page under <b>API Reference</b>, typed in your editor.')}
     ${fwSnippet(use, files)}
+    ${tryIt('In the first group, add <code>multiple</code> and press two views: the value under it lists both.')}
+    `)}
+    ${step('src/app.css', `
     ${h2('palette', '3. Style it', 'style')}
     ${p('Give it a class: it lands on the component\'s root, and wins over the theme with no <code>cn()</code>, because the theme sits in cascade layers. Tailwind and other frameworks work as they are once the layer order is set (<a href="/css-frameworks/">CSS frameworks</a>).')}
     ${fwSnippet(cls, files)}
     ${p('For the inside, select a part by its name and its state by its attribute. The names are the same in every framework; the component\'s page lists them in <b>Anatomy</b>.')}
     ${snippet(parts, 'app.css')}
     ${p('More: variables, the theme\'s tokens and dark mode, on <a href="/styling/">Styling</a> and <a href="/themes/">Themes and modes</a>.')}
+    ${tryIt('In <code>app.css</code>, change the pill\'s <code>border-radius</code> to <code>4px</code>, or give the pressed item a <code>color</code>. The preview updates as you type.')}
+    `)}
+    ${step('src/app.css', `
     ${h2('animated', '4. Tune its motion', 'motion')}
     ${p('The pill\'s slide is a spring in core. Two CSS variables set how long every spring takes and how much it bounces, on one component or the whole page; reduced motion still wins. Transitions in the theme change like any other style (<a href="/animation/">Animation</a>).')}
     ${snippet(motion, 'app.css')}
+    ${tryIt('Set <code>--us-motion-scale</code> to <code>4</code> and press the second group slowly, then <code>0</code> for no motion. Then try a <code>--us-motion-bounce</code> of <code>0.6</code>.')}
+    `)}
+    ${step('src/lib/keep-one-on.ts,component', `
     ${h2('command', '5. Change what it does', 'behaviour')}
     ${p('Three ways, from least to most of your own code.')}
     ${p('<b>Decide from outside.</b> Most behaviour is already a prop or an event: <code>multiple</code> lets several be pressed, and a controlled <code>value</code> with <code>onValueChange</code> lets you accept, change or refuse each press in your own code (step 2).')}
@@ -569,11 +597,19 @@ git diff                              # keep your lines, take the new ones`
     ${fwSnippet(swap, swapFile)}
     ${p('The controller keeps its focus handling, arrow keys and spring; only <code>toggle</code> is yours. A controller\'s actions are the methods your component file calls on it (<code>controller.toggle(item.value)</code> here), so the file itself tells you what you can wrap.')}
     ${p('<b>Write your own markup.</b> When the markup you need is nothing like the component\'s, keep the controller and render it yourself: <a href="/customization/#own-markup">Customization</a> shows how.')}
+    ${tryIt('Turn on two stages, then try to turn both off: the last stays on. Delete the <code>return</code> line in <code>keep-one-on.ts</code> and try again.')}
+    `)}
+    ${step('package.json', `
     ${h2('history', '6. Keep it up to date', 'update')}
     ${p('Behaviour fixes come with the package and need nothing from you, even after steps 3 to 5: your CSS and your wrapper sit outside it. A new version of the markup arrives when you add the component again: commit first, overwrite, and let the diff show what changed.')}
     ${snippet(update, 'terminal')}
+    ${tryIt('Bump a version in <code>package.json</code> and the project reinstalls: the same thing your <code>pnpm update</code> does.')}
+    `)}
+      </div>
+      ${live}
+    </div>
     ${h2('info', 'Questions', 'faq')}
-    ${faqList(PAGE_FAQ.guide)}
+    ${faqList(PAGE_FAQ['getting-started'])}
     ${next([
       ['Styling', '/styling/', 'palette', 'A class, parts, state and variables'],
       ['Animation', '/animation/', 'animated', 'What moves, and how to change it'],

@@ -201,6 +201,9 @@ importers:
       '@solidjs/web':
         specifier: ^2.0.5
         version: 2.0.5(solid-js@2.0.5)
+      '@stackblitz/sdk':
+        specifier: ^1.11.1
+        version: 1.11.1
       '@ui-sdk/angular':
         specifier: 0.1.0-beta.24
         version: 0.1.0-beta.24(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@ui-sdk/core@0.1.0-beta.24)
@@ -1772,6 +1775,9 @@ packages:
 
   '@speed-highlight/core@1.2.24':
     resolution: {integrity: sha512-qeW2e1l78afw8VhRPfPQ1Gjj+KU5XFQ/OFV5ti6eTa9bruO7mJyZtA4vw0ofqmA3tKCkROE9xLk3VZoeRc98nw==}
+
+  '@stackblitz/sdk@1.11.1':
+    resolution: {integrity: sha512-5wl1j3IhtmE7POTl2W9VGQdbQyBQrRsF3jcYBK+0V353AuO8H2GFZkiFNyTRxL+TDY3HIFCHc3G983Osmg76Lg==}
 
   '@sveltejs/acorn-typescript@1.0.13':
     resolution: {integrity: sha512-wgKggnhZVL9Bfx1OaKKTrYY9BFRk6C8UAkQNUcIv1+llzYrIqy+RZm5HPKzn0NpEBvTVhTqB4kQyllZywsRBRQ==}
@@ -4678,6 +4684,8 @@ snapshots:
       solid-js: 2.0.5
 
   '@speed-highlight/core@1.2.24': {}
+
+  '@stackblitz/sdk@1.11.1': {}
 
   '@sveltejs/acorn-typescript@1.0.13(acorn@8.19.0)':
     dependencies:

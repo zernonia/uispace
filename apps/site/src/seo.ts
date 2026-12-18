@@ -130,7 +130,7 @@ export const PAGE_FAQ: Record<string, [string, string][]> = {
     ['How do I pass a class to a uispace component?', 'Give it className in React and class in Vue, Svelte, Solid, Angular and Web Components. It lands on the component’s root element, like on any element.'],
     ['How do I style one part of a component?', 'Select it by its name: data-slot, or data-part for a part that is a UI SDK primitive. Each component page lists its parts in Anatomy and its states in Data attributes.'],
   ],
-  guide: [
+  'getting-started': [
     ['How do I install a uispace component?', 'In React, Vue and Svelte, add uispace to components.json and run the shadcn CLI, for example npx shadcn@latest add @uispace/toggle-group. It copies the component file into components/uispace/, installs @uispace/core and adds the theme to your CSS. In Solid, Angular and Web Components, install the packages and copy the file from the component page.'],
     ['How do I change what a uispace component does without forking it?', 'Use its props and events first. To change one action, wrap the controller your component file creates: replace the method, call the original when you want the default, and every press by mouse or keyboard goes through your code.'],
     ['Will I still get fixes after I change a component?', 'Yes. Behaviour lives in @uispace/core and updates with the package; your CSS and a controller wrapper sit outside it. Markup changes arrive when you add the component again with --overwrite and review the diff.'],

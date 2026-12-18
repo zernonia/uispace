@@ -9873,3 +9873,144 @@ html[data-fw="web"] [data-for-fw~="web"] .fw-yours) { display: inline-block; ani
   .gd-map ol { grid-template-columns: 1fr; }
   .gd-files { grid-template-columns: 1fr; }
 }
+
+/* Getting started: the steps on the left, the live project (StackBlitz) beside them */
+.page.doc.gd {
+  max-width: 1680px;
+}
+.gd > .page-head, .gd > .gd-map {
+  max-width: 920px;
+}
+.gd-tour {
+  display: grid;
+  gap: 28px;
+}
+.gd-step {
+  scroll-margin-top: 24px;
+}
+.gd-live {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+.gd-live-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+  padding: 8px 8px 8px 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+
+  & small { overflow: hidden; margin-left: auto; color: var(--dim); font-family: var(--mono); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+}
+.gd-live-fw {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--us-selected-bg);
+  color: var(--us-primary-ink);
+  font-size: 12px;
+}
+.gd-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--dim);
+
+  [data-state="live"] & { background: var(--us-ink-ok, #15803d); }
+  [data-state="loading"] & { animation: gd-pulse 1.2s ease-in-out infinite; }
+}
+@keyframes gd-pulse { 50% { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) { .gd-live-dot { animation: none !important; } }
+.gd-live-open {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--dim);
+  cursor: pointer;
+
+  &:hover { background: var(--us-selected-bg); color: var(--text); }
+  & .i { width: 15px; height: 15px; }
+}
+.gd-live-frame {
+  flex: 1 1 0;
+  min-height: 0;
+
+  & > div, & iframe { display: block; width: 100%; height: 100% !important; border: 0; }
+}
+.gd-live-wait {
+  margin: 0;
+  padding: 24px;
+  color: var(--dim);
+  font-size: 13px;
+}
+.gd-try {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--us-selected-bg);
+
+  & > .i { flex: none; width: 15px; height: 15px; margin-top: 3px; color: var(--us-primary-ink); }
+  & p { margin: 0; font-size: 14px; line-height: 1.6; }
+  & b { color: var(--us-primary-ink); }
+}
+
+/* The project follows the step being read, and opens its file. StackBlitz shows code and preview
+   side by side from about 760px wide, so: beside the steps on wide screens, stuck above them on
+   middling ones, and in the flow on phones. */
+.gd-steps, .gd-live { min-width: 0; }
+.gd-live { order: -1; height: 520px; }
+@media (min-width: 721px) and (max-width: 1559px) {
+  .gd-live {
+    position: sticky;
+    top: 12px;
+    z-index: 5;
+    height: max(340px, 46dvh);
+    box-shadow: 0 12px 24px -16px color-mix(in oklab, var(--text) 30%, transparent);
+  }
+}
+@media (min-width: 721px) and (max-width: 900px) {
+  .gd-live { top: 64px; }
+}
+@media (min-width: 1560px) {
+  .gd-tour {
+    grid-template-columns: minmax(0, 1fr) minmax(760px, 1.25fr);
+    gap: 40px;
+    align-items: start;
+  }
+  .gd-live {
+    order: 0;
+    position: sticky;
+    top: 20px;
+    height: calc(100dvh - 40px);
+    max-height: 900px;
+  }
+}
+.gd-live-note {
+  margin: 0;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--dim);
+  font-size: 12.5px;
+}
+
+.gd-live-note .link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--us-primary-ink);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

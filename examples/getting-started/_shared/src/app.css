@@ -1,0 +1,43 @@
+@import "@uispace/theme";
+
+/* Step 3: style it. A class you pass lands on the component's root and wins over the theme. */
+.view-switch {
+  border-radius: 999px;
+}
+.view-switch [data-slot="toggle-group-pill"] {
+  border-radius: 999px;
+}
+.view-switch [data-slot="toggle-group-item"][aria-pressed="true"] {
+  font-weight: 600;
+}
+
+/* Step 4: tune its motion. Slower, and no bounce. Try 0 for instant, or a bounce of 0.6. */
+.view-switch {
+  --us-motion-scale: 1.6;
+  --us-motion-bounce: 0;
+}
+
+/* The page around the demos */
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+}
+body {
+  margin: 0;
+  padding: 32px 24px;
+}
+.demo {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin: 0 0 28px;
+}
+.demo h2 {
+  margin: 0;
+  font-size: 15px;
+}
+.demo p {
+  margin: 0;
+  color: GrayText;
+  font-size: 13px;
+}

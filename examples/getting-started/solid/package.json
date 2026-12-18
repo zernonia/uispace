@@ -1,0 +1,18 @@
+{
+  "name": "uispace-getting-started-solid",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "vite build", "preview": "vite preview" },
+  "dependencies": {
+    "@solidjs/web": "^2.0.5",
+    "@ui-sdk/core": "0.1.0-beta.25",
+    "@uispace/core": "^0.3.0",
+    "@uispace/theme": "^0.3.0",
+    "animejs": "^5.1.0",
+    "solid-js": "^2.0.5"
+  },
+  "devDependencies": {
+    "@solidjs/vite-plugin": "^3.0.1",
+    "vite": "^8.0.0"
+  }
+}

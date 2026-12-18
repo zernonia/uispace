@@ -331,10 +331,13 @@ function fitCard(el: HTMLElement, frame: HTMLElement, canvas = CANVAS, narrow = 
 const stopAll = (list: (() => void)[]) => { for (const stop of list.splice(0)) stop() }
 
 let stopUtilities: (() => void) | undefined
+let stopGettingStarted: (() => void) | undefined
 let stopNotFound: (() => void) | undefined
 function teardown() {
   stopUtilities?.()
   stopUtilities = undefined
+  stopGettingStarted?.()
+  stopGettingStarted = undefined
   stopNotFound?.()
   stopNotFound = undefined
   observer?.disconnect()
@@ -811,12 +814,13 @@ function enhance(route: Route) {
   const notFound = route.page === 'missing' || (route.page === 'detail' && !$('.detail', view))
   if (route.page === 'detail' && !notFound) enhanceDetail($('.detail', view)!)
   if (route.page === 'browse') enhanceBrowse($('.browse', view)!)
-  if (['installation', 'ai', 'introduction', 'philosophy', 'guide', 'styling', 'css-frameworks', 'animation', 'composition', 'customization', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'agents', 'accessibility', 'changelog', 'compatibility', 'package-sizes', 'cli', 'dark-mode', 'utilities', 'util', 'forms', 'registry', 'llms-txt', 'for', 'compare'].includes(route.page)) {
+  if (['installation', 'ai', 'introduction', 'philosophy', 'getting-started', 'styling', 'css-frameworks', 'animation', 'composition', 'customization', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'agents', 'accessibility', 'changelog', 'compatibility', 'package-sizes', 'cli', 'dark-mode', 'utilities', 'util', 'forms', 'registry', 'llms-txt', 'for', 'compare'].includes(route.page)) {
     enhanceSnippets(view)
     wireToc(view)
   }
   if (notFound) enhanceNotFound(view)
   if (route.page === 'agents') void import('./agents-demo').then((m) => m.mountAgentsDemo(view, (el) => mountInto(el, 'rating-summary', fw, stageMounts)))
+  if (route.page === 'getting-started') void import('./getting-started').then((m) => (stopGettingStarted = m.mountGettingStarted(view)))
   if (route.page === 'utilities' || route.page === 'util') void import('./utilities').then((m) => (stopUtilities = m.mountUtilities(view)))
   if (route.page === 'preview') {
     const root = $('.preview-page', view)!

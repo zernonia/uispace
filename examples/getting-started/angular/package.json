@@ -1,0 +1,23 @@
+{
+  "name": "uispace-getting-started-angular",
+  "private": true,
+  "scripts": { "start": "ng serve", "dev": "ng serve", "build": "ng build" },
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@ui-sdk/core": "0.1.0-beta.25",
+    "@uispace/core": "^0.3.0",
+    "@uispace/theme": "^0.3.0",
+    "animejs": "^5.1.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.0",
+    "typescript": "~6.0.2"
+  }
+}
