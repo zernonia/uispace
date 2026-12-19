@@ -1,7 +1,7 @@
 {
   "npm": {
-    "checked": "2026-12-18",
-    "uispace": "0.3.0",
+    "checked": "2026-12-19",
+    "uispace": "0.3.1",
     "packages": "npm",
     "registry": "https://uispace.dev/r",
     "packageManager": "npm",
@@ -35,7 +35,7 @@
           {
             "step": "Create with shadcn init",
             "ok": true,
-            "seconds": 53.4
+            "seconds": 55.3
           },
           {
             "step": "Use the package manager",
@@ -49,187 +49,6 @@
           },
           {
             "step": "shadcn add @uispace/…",
-            "ok": true,
-            "seconds": 9.9
-          },
-          {
-            "step": "Local packages",
-            "ok": true,
-            "seconds": 0
-          },
-          {
-            "step": "Write the page",
-            "ok": true,
-            "seconds": 0
-          },
-          {
-            "step": "Build",
-            "ok": true,
-            "seconds": 19.9
-          }
-        ],
-        "render": {
-          "status": 200,
-          "mounted": 9,
-          "of": 9,
-          "blocks": 11,
-          "errors": []
-        }
-      },
-      {
-        "id": "react-vite",
-        "framework": "react",
-        "state": "existing",
-        "stack": "Vite",
-        "via": "shadcn",
-        "ok": true,
-        "versions": {
-          "vite": "8.4.4",
-          "react": "19.3.1",
-          "typescript": "6.0.3"
-        },
-        "steps": [
-          {
-            "step": "Create with shadcn init",
-            "ok": true,
-            "seconds": 28.6
-          },
-          {
-            "step": "Use the package manager",
-            "ok": true,
-            "seconds": 0
-          },
-          {
-            "step": "Existing: shadcn add button card",
-            "ok": true,
-            "seconds": 2.6
-          },
-          {
-            "step": "Add the uispace registry",
-            "ok": true,
-            "seconds": 0
-          },
-          {
-            "step": "shadcn add @uispace/…",
-            "ok": true,
-            "seconds": 9.3
-          },
-          {
-            "step": "Local packages",
-            "ok": true,
-            "seconds": 0
-          },
-          {
-            "step": "Write the page",
-            "ok": true,
-            "seconds": 0
-          },
-          {
-            "step": "Type-check and build",
-            "ok": true,
-            "seconds": 8.6
-          }
-        ],
-        "render": {
-          "status": 200,
-          "mounted": 9,
-          "of": 9,
-          "blocks": 11,
-          "errors": []
-        }
-      },
-      {
-        "id": "vue-vite",
-        "framework": "vue",
-        "state": "new",
-        "stack": "Vite",
-        "via": "shadcn-vue",
-        "ok": true,
-        "versions": {
-          "vite": "8.4.4",
-          "vue": "3.5.47",
-          "typescript": "6.0.3"
-        },
-        "steps": [
-          {
-            "step": "Create with shadcn-vue init",
-            "ok": true,
-            "seconds": 28.1
-          },
-          {
-            "step": "Use the package manager",
-            "ok": true,
-            "seconds": 0
-          },
-          {
-            "step": "Add the uispace registry",
-            "ok": true,
-            "seconds": 0
-          },
-          {
-            "step": "shadcn-vue add @uispace/…",
-            "ok": true,
-            "seconds": 10.5
-          },
-          {
-            "step": "Local packages",
-            "ok": true,
-            "seconds": 0
-          },
-          {
-            "step": "Write the page",
-            "ok": true,
-            "seconds": 0
-          },
-          {
-            "step": "Type-check and build",
-            "ok": true,
-            "seconds": 7.3
-          }
-        ],
-        "render": {
-          "status": 200,
-          "mounted": 9,
-          "of": 9,
-          "blocks": 11,
-          "errors": []
-        }
-      },
-      {
-        "id": "vue-nuxt",
-        "framework": "vue",
-        "state": "existing",
-        "stack": "Nuxt 4 (server rendered)",
-        "via": "shadcn-vue",
-        "ok": true,
-        "versions": {
-          "nuxt": "4.7.1",
-          "vue": "3.5.47",
-          "typescript": "5.9.3"
-        },
-        "steps": [
-          {
-            "step": "Create with shadcn-vue init",
-            "ok": true,
-            "seconds": 50
-          },
-          {
-            "step": "Use the package manager",
-            "ok": true,
-            "seconds": 0
-          },
-          {
-            "step": "Existing: shadcn-vue add button card",
-            "ok": true,
-            "seconds": 5.7
-          },
-          {
-            "step": "Add the uispace registry",
-            "ok": true,
-            "seconds": 0
-          },
-          {
-            "step": "shadcn-vue add @uispace/…",
             "ok": true,
             "seconds": 10
           },
@@ -246,309 +65,7 @@
           {
             "step": "Build",
             "ok": true,
-            "seconds": 20.6
-          }
-        ],
-        "render": {
-          "status": 200,
-          "mounted": 9,
-          "of": 9,
-          "blocks": 11,
-          "errors": []
-        }
-      },
-      {
-        "id": "svelte-kit",
-        "framework": "svelte",
-        "state": "existing",
-        "stack": "SvelteKit (server rendered)",
-        "via": "shadcn-svelte",
-        "ok": true,
-        "versions": {
-          "@sveltejs/kit": "3.5.3",
-          "svelte": "5.61.1",
-          "typescript": "6.0.3"
-        },
-        "workarounds": [
-          "$lib paths in tsconfig (shadcn-svelte 1.x reads them; SvelteKit 3 no longer writes them)",
-          "$lib alias in sveltekit() (SvelteKit 3 removed $lib; shadcn-svelte’s own components still import it)"
-        ],
-        "steps": [
-          {
-            "step": "Create with sv create",
-            "ok": true,
-            "seconds": 7
-          },
-          {
-            "step": "Workaround: $lib paths and alias",
-            "ok": true,
-            "seconds": 1.1
-          },
-          {
-            "step": "Existing: shadcn-svelte init",
-            "ok": true,
-            "seconds": 9.9
-          },
-          {
-            "step": "Existing: shadcn-svelte add button card",
-            "ok": true,
-            "seconds": 3.5
-          },
-          {
-            "step": "shadcn-svelte add <url>…",
-            "ok": true,
-            "seconds": 23.3
-          },
-          {
-            "step": "Local packages",
-            "ok": true,
-            "seconds": 0
-          },
-          {
-            "step": "Write the page",
-            "ok": true,
-            "seconds": 0.5
-          },
-          {
-            "step": "svelte-check",
-            "ok": true,
-            "seconds": 5
-          },
-          {
-            "step": "Build",
-            "ok": true,
-            "seconds": 6.2
-          }
-        ],
-        "render": {
-          "status": 200,
-          "mounted": 9,
-          "of": 9,
-          "blocks": 11,
-          "errors": []
-        }
-      },
-      {
-        "id": "solid-vite",
-        "framework": "solid",
-        "state": "new",
-        "stack": "Vite",
-        "via": "by hand",
-        "ok": true,
-        "versions": {
-          "vite": "8.4.4",
-          "solid-js": "2.0.5",
-          "typescript": "7.0.2"
-        },
-        "steps": [
-          {
-            "step": "Create with create-vite",
-            "ok": true,
-            "seconds": 0.4
-          },
-          {
-            "step": "Install",
-            "ok": true,
-            "seconds": 7.7
-          },
-          {
-            "step": "Files and packages from the registry JSON",
-            "ok": true,
-            "seconds": 4.5
-          },
-          {
-            "step": "@import the theme in CSS",
-            "ok": true,
-            "seconds": 0
-          },
-          {
-            "step": "Write the page",
-            "ok": true,
-            "seconds": 0
-          },
-          {
-            "step": "Type-check and build",
-            "ok": true,
-            "seconds": 3.6
-          }
-        ],
-        "render": {
-          "status": 200,
-          "mounted": 9,
-          "of": 9,
-          "blocks": 11,
-          "errors": []
-        }
-      },
-      {
-        "id": "angular",
-        "framework": "angular",
-        "state": "new",
-        "stack": "Angular CLI (zoneless)",
-        "via": "by hand",
-        "ok": true,
-        "versions": {
-          "@angular/core": "22.3.4",
-          "typescript": "6.0.3"
-        },
-        "workarounds": [
-          "Initial budget raised: the test page puts MapLibre and a full template in one bundle"
-        ],
-        "steps": [
-          {
-            "step": "Create with ng new",
-            "ok": true,
-            "seconds": 20.5
-          },
-          {
-            "step": "Files and packages from the registry JSON",
-            "ok": true,
-            "seconds": 2.7
-          },
-          {
-            "step": "@import the theme in CSS",
-            "ok": true,
-            "seconds": 0
-          },
-          {
-            "step": "Write the page",
-            "ok": true,
-            "seconds": 0
-          },
-          {
-            "step": "Build",
-            "ok": true,
-            "seconds": 9
-          }
-        ],
-        "render": {
-          "status": 200,
-          "mounted": 9,
-          "of": 9,
-          "blocks": 11,
-          "errors": []
-        }
-      },
-      {
-        "id": "web-vite",
-        "framework": "web",
-        "state": "new",
-        "stack": "Vite (vanilla TypeScript)",
-        "via": "by hand",
-        "ok": true,
-        "versions": {
-          "vite": "8.4.4",
-          "typescript": "7.0.2"
-        },
-        "steps": [
-          {
-            "step": "Create with create-vite",
-            "ok": true,
-            "seconds": 0.4
-          },
-          {
-            "step": "Install",
-            "ok": true,
-            "seconds": 4.4
-          },
-          {
-            "step": "Files and packages from the registry JSON",
-            "ok": true,
-            "seconds": 2.4
-          },
-          {
-            "step": "@import the theme in CSS",
-            "ok": true,
-            "seconds": 0
-          },
-          {
-            "step": "Write the page",
-            "ok": true,
-            "seconds": 0
-          },
-          {
-            "step": "Type-check and build",
-            "ok": true,
-            "seconds": 2.9
-          }
-        ],
-        "render": {
-          "status": 200,
-          "mounted": 9,
-          "of": 9,
-          "blocks": 11,
-          "errors": []
-        }
-      }
-    ]
-  },
-  "pnpm": {
-    "checked": "2026-12-18",
-    "uispace": "0.3.0",
-    "packages": "npm",
-    "registry": "https://uispace.dev/r",
-    "packageManager": "pnpm",
-    "items": [
-      "button",
-      "stat-card",
-      "theme-toggle",
-      "area-chart",
-      "pricing-slider",
-      "emoji-picker",
-      "swipe-deck",
-      "data-table",
-      "photo-grid",
-      "tile-map",
-      "saas-landing"
-    ],
-    "projects": [
-      {
-        "id": "react-next",
-        "framework": "react",
-        "state": "new",
-        "stack": "Next.js (App Router)",
-        "via": "shadcn",
-        "ok": true,
-        "versions": {
-          "next": "16.5.1",
-          "react": "19.3.1",
-          "typescript": "5.9.3"
-        },
-        "steps": [
-          {
-            "step": "Create with shadcn init",
-            "ok": true,
-            "seconds": 11.7
-          },
-          {
-            "step": "Use the package manager",
-            "ok": true,
-            "seconds": 1.7
-          },
-          {
-            "step": "Add the uispace registry",
-            "ok": true,
-            "seconds": 0
-          },
-          {
-            "step": "shadcn add @uispace/…",
-            "ok": true,
-            "seconds": 5.4
-          },
-          {
-            "step": "Local packages",
-            "ok": true,
-            "seconds": 0
-          },
-          {
-            "step": "Write the page",
-            "ok": true,
-            "seconds": 0
-          },
-          {
-            "step": "Build",
-            "ok": true,
-            "seconds": 14.9
+            "seconds": 12.1
           }
         ],
         "render": {
@@ -575,17 +92,17 @@
           {
             "step": "Create with shadcn init",
             "ok": true,
-            "seconds": 10.1
+            "seconds": 18.6
           },
           {
             "step": "Use the package manager",
             "ok": true,
-            "seconds": 1.4
+            "seconds": 0
           },
           {
             "step": "Existing: shadcn add button card",
             "ok": true,
-            "seconds": 1.9
+            "seconds": 1.7
           },
           {
             "step": "Add the uispace registry",
@@ -595,7 +112,7 @@
           {
             "step": "shadcn add @uispace/…",
             "ok": true,
-            "seconds": 5.5
+            "seconds": 5.7
           },
           {
             "step": "Local packages",
@@ -610,7 +127,7 @@
           {
             "step": "Type-check and build",
             "ok": true,
-            "seconds": 6.3
+            "seconds": 5.2
           }
         ],
         "render": {
@@ -630,19 +147,19 @@
         "ok": true,
         "versions": {
           "vite": "8.4.4",
-          "vue": "3.5.47",
+          "vue": "3.5.48",
           "typescript": "6.0.3"
         },
         "steps": [
           {
             "step": "Create with shadcn-vue init",
             "ok": true,
-            "seconds": 8.8
+            "seconds": 29.6
           },
           {
             "step": "Use the package manager",
             "ok": true,
-            "seconds": 1.2
+            "seconds": 0
           },
           {
             "step": "Add the uispace registry",
@@ -652,7 +169,7 @@
           {
             "step": "shadcn-vue add @uispace/…",
             "ok": true,
-            "seconds": 7.1
+            "seconds": 8.1
           },
           {
             "step": "Local packages",
@@ -687,24 +204,24 @@
         "ok": true,
         "versions": {
           "nuxt": "4.7.1",
-          "vue": "3.5.47",
+          "vue": "3.5.48",
           "typescript": "5.9.3"
         },
         "steps": [
           {
             "step": "Create with shadcn-vue init",
             "ok": true,
-            "seconds": 12.3
+            "seconds": 48.5
           },
           {
             "step": "Use the package manager",
             "ok": true,
-            "seconds": 2.9
+            "seconds": 0
           },
           {
             "step": "Existing: shadcn-vue add button card",
             "ok": true,
-            "seconds": 4.8
+            "seconds": 3.6
           },
           {
             "step": "Add the uispace registry",
@@ -714,7 +231,7 @@
           {
             "step": "shadcn-vue add @uispace/…",
             "ok": true,
-            "seconds": 7.4
+            "seconds": 7.1
           },
           {
             "step": "Local packages",
@@ -729,7 +246,7 @@
           {
             "step": "Build",
             "ok": true,
-            "seconds": 18.5
+            "seconds": 13.6
           }
         ],
         "render": {
@@ -760,27 +277,27 @@
           {
             "step": "Create with sv create",
             "ok": true,
-            "seconds": 6.6
+            "seconds": 5.7
           },
           {
             "step": "Workaround: $lib paths and alias",
             "ok": true,
-            "seconds": 1.1
+            "seconds": 0.8
           },
           {
             "step": "Existing: shadcn-svelte init",
             "ok": true,
-            "seconds": 7.6
+            "seconds": 9.8
           },
           {
             "step": "Existing: shadcn-svelte add button card",
             "ok": true,
-            "seconds": 3.8
+            "seconds": 3.1
           },
           {
             "step": "shadcn-svelte add <url>…",
             "ok": true,
-            "seconds": 19
+            "seconds": 20.9
           },
           {
             "step": "Local packages",
@@ -790,17 +307,17 @@
           {
             "step": "Write the page",
             "ok": true,
-            "seconds": 1.7
+            "seconds": 0.4
           },
           {
             "step": "svelte-check",
             "ok": true,
-            "seconds": 4.6
+            "seconds": 4.2
           },
           {
             "step": "Build",
             "ok": true,
-            "seconds": 5.6
+            "seconds": 5.1
           }
         ],
         "render": {
@@ -827,17 +344,17 @@
           {
             "step": "Create with create-vite",
             "ok": true,
-            "seconds": 0.4
+            "seconds": 0.9
           },
           {
             "step": "Install",
             "ok": true,
-            "seconds": 1.1
+            "seconds": 5.5
           },
           {
             "step": "Files and packages from the registry JSON",
             "ok": true,
-            "seconds": 0.8
+            "seconds": 1.9
           },
           {
             "step": "@import the theme in CSS",
@@ -881,12 +398,12 @@
           {
             "step": "Create with ng new",
             "ok": true,
-            "seconds": 4.1
+            "seconds": 24.2
           },
           {
             "step": "Files and packages from the registry JSON",
             "ok": true,
-            "seconds": 1.6
+            "seconds": 2.9
           },
           {
             "step": "@import the theme in CSS",
@@ -901,7 +418,7 @@
           {
             "step": "Build",
             "ok": true,
-            "seconds": 8.9
+            "seconds": 7.9
           }
         ],
         "render": {
@@ -932,7 +449,390 @@
           {
             "step": "Install",
             "ok": true,
-            "seconds": 1
+            "seconds": 2
+          },
+          {
+            "step": "Files and packages from the registry JSON",
+            "ok": true,
+            "seconds": 3.9
+          },
+          {
+            "step": "@import the theme in CSS",
+            "ok": true,
+            "seconds": 0
+          },
+          {
+            "step": "Write the page",
+            "ok": true,
+            "seconds": 0
+          },
+          {
+            "step": "Type-check and build",
+            "ok": true,
+            "seconds": 2.4
+          }
+        ],
+        "render": {
+          "status": 200,
+          "mounted": 9,
+          "of": 9,
+          "blocks": 11,
+          "errors": []
+        }
+      }
+    ]
+  },
+  "pnpm": {
+    "checked": "2026-12-19",
+    "uispace": "0.3.1",
+    "packages": "npm",
+    "registry": "https://uispace.dev/r",
+    "packageManager": "pnpm",
+    "items": [
+      "button",
+      "stat-card",
+      "theme-toggle",
+      "area-chart",
+      "pricing-slider",
+      "emoji-picker",
+      "swipe-deck",
+      "data-table",
+      "photo-grid",
+      "tile-map",
+      "saas-landing"
+    ],
+    "projects": [
+      {
+        "id": "react-next",
+        "framework": "react",
+        "state": "new",
+        "stack": "Next.js (App Router)",
+        "via": "shadcn",
+        "ok": true,
+        "versions": {
+          "next": "16.5.1",
+          "react": "19.3.1",
+          "typescript": "5.9.3"
+        },
+        "steps": [
+          {
+            "step": "Create with shadcn init",
+            "ok": true,
+            "seconds": 34.9
+          },
+          {
+            "step": "Use the package manager",
+            "ok": true,
+            "seconds": 1.7
+          },
+          {
+            "step": "Add the uispace registry",
+            "ok": true,
+            "seconds": 0
+          },
+          {
+            "step": "shadcn add @uispace/…",
+            "ok": true,
+            "seconds": 8.1
+          },
+          {
+            "step": "Local packages",
+            "ok": true,
+            "seconds": 0
+          },
+          {
+            "step": "Write the page",
+            "ok": true,
+            "seconds": 0
+          },
+          {
+            "step": "Build",
+            "ok": true,
+            "seconds": 21.5
+          }
+        ],
+        "render": {
+          "status": 200,
+          "mounted": 9,
+          "of": 9,
+          "blocks": 11,
+          "errors": []
+        }
+      },
+      {
+        "id": "react-vite",
+        "framework": "react",
+        "state": "existing",
+        "stack": "Vite",
+        "via": "shadcn",
+        "ok": true,
+        "versions": {
+          "vite": "8.4.4",
+          "react": "19.3.1",
+          "typescript": "6.0.3"
+        },
+        "steps": [
+          {
+            "step": "Create with shadcn init",
+            "ok": true,
+            "seconds": 8.7
+          },
+          {
+            "step": "Use the package manager",
+            "ok": true,
+            "seconds": 1.1
+          },
+          {
+            "step": "Existing: shadcn add button card",
+            "ok": true,
+            "seconds": 1.6
+          },
+          {
+            "step": "Add the uispace registry",
+            "ok": true,
+            "seconds": 0
+          },
+          {
+            "step": "shadcn add @uispace/…",
+            "ok": true,
+            "seconds": 4.3
+          },
+          {
+            "step": "Local packages",
+            "ok": true,
+            "seconds": 0
+          },
+          {
+            "step": "Write the page",
+            "ok": true,
+            "seconds": 0
+          },
+          {
+            "step": "Type-check and build",
+            "ok": true,
+            "seconds": 6.3
+          }
+        ],
+        "render": {
+          "status": 200,
+          "mounted": 9,
+          "of": 9,
+          "blocks": 11,
+          "errors": []
+        }
+      },
+      {
+        "id": "vue-vite",
+        "framework": "vue",
+        "state": "new",
+        "stack": "Vite",
+        "via": "shadcn-vue",
+        "ok": true,
+        "versions": {
+          "vite": "8.4.4",
+          "vue": "3.5.48",
+          "typescript": "6.0.3"
+        },
+        "steps": [
+          {
+            "step": "Create with shadcn-vue init",
+            "ok": true,
+            "seconds": 13.6
+          },
+          {
+            "step": "Use the package manager",
+            "ok": true,
+            "seconds": 1.2
+          },
+          {
+            "step": "Add the uispace registry",
+            "ok": true,
+            "seconds": 0
+          },
+          {
+            "step": "shadcn-vue add @uispace/…",
+            "ok": true,
+            "seconds": 6.3
+          },
+          {
+            "step": "Local packages",
+            "ok": true,
+            "seconds": 0
+          },
+          {
+            "step": "Write the page",
+            "ok": true,
+            "seconds": 0
+          },
+          {
+            "step": "Type-check and build",
+            "ok": true,
+            "seconds": 5.9
+          }
+        ],
+        "render": {
+          "status": 200,
+          "mounted": 9,
+          "of": 9,
+          "blocks": 11,
+          "errors": []
+        }
+      },
+      {
+        "id": "vue-nuxt",
+        "framework": "vue",
+        "state": "existing",
+        "stack": "Nuxt 4 (server rendered)",
+        "via": "shadcn-vue",
+        "ok": true,
+        "versions": {
+          "nuxt": "4.7.1",
+          "vue": "3.5.48",
+          "typescript": "5.9.3"
+        },
+        "steps": [
+          {
+            "step": "Create with shadcn-vue init",
+            "ok": true,
+            "seconds": 13.1
+          },
+          {
+            "step": "Use the package manager",
+            "ok": true,
+            "seconds": 2.4
+          },
+          {
+            "step": "Existing: shadcn-vue add button card",
+            "ok": true,
+            "seconds": 4
+          },
+          {
+            "step": "Add the uispace registry",
+            "ok": true,
+            "seconds": 0
+          },
+          {
+            "step": "shadcn-vue add @uispace/…",
+            "ok": true,
+            "seconds": 6.9
+          },
+          {
+            "step": "Local packages",
+            "ok": true,
+            "seconds": 0
+          },
+          {
+            "step": "Write the page",
+            "ok": true,
+            "seconds": 0
+          },
+          {
+            "step": "Build",
+            "ok": true,
+            "seconds": 16.5
+          }
+        ],
+        "render": {
+          "status": 200,
+          "mounted": 9,
+          "of": 9,
+          "blocks": 11,
+          "errors": []
+        }
+      },
+      {
+        "id": "svelte-kit",
+        "framework": "svelte",
+        "state": "existing",
+        "stack": "SvelteKit (server rendered)",
+        "via": "shadcn-svelte",
+        "ok": true,
+        "versions": {
+          "@sveltejs/kit": "3.5.3",
+          "svelte": "5.61.1",
+          "typescript": "6.0.3"
+        },
+        "workarounds": [
+          "$lib paths in tsconfig (shadcn-svelte 1.x reads them; SvelteKit 3 no longer writes them)",
+          "$lib alias in sveltekit() (SvelteKit 3 removed $lib; shadcn-svelte’s own components still import it)"
+        ],
+        "steps": [
+          {
+            "step": "Create with sv create",
+            "ok": true,
+            "seconds": 8.5
+          },
+          {
+            "step": "Workaround: $lib paths and alias",
+            "ok": true,
+            "seconds": 1.1
+          },
+          {
+            "step": "Existing: shadcn-svelte init",
+            "ok": true,
+            "seconds": 8.1
+          },
+          {
+            "step": "Existing: shadcn-svelte add button card",
+            "ok": true,
+            "seconds": 3.5
+          },
+          {
+            "step": "shadcn-svelte add <url>…",
+            "ok": true,
+            "seconds": 18
+          },
+          {
+            "step": "Local packages",
+            "ok": true,
+            "seconds": 0
+          },
+          {
+            "step": "Write the page",
+            "ok": true,
+            "seconds": 1.6
+          },
+          {
+            "step": "svelte-check",
+            "ok": true,
+            "seconds": 4.3
+          },
+          {
+            "step": "Build",
+            "ok": true,
+            "seconds": 5.5
+          }
+        ],
+        "render": {
+          "status": 200,
+          "mounted": 9,
+          "of": 9,
+          "blocks": 11,
+          "errors": []
+        }
+      },
+      {
+        "id": "solid-vite",
+        "framework": "solid",
+        "state": "new",
+        "stack": "Vite",
+        "via": "by hand",
+        "ok": true,
+        "versions": {
+          "vite": "8.4.4",
+          "solid-js": "2.0.5",
+          "typescript": "7.0.2"
+        },
+        "steps": [
+          {
+            "step": "Create with create-vite",
+            "ok": true,
+            "seconds": 0.3
+          },
+          {
+            "step": "Install",
+            "ok": true,
+            "seconds": 1.2
           },
           {
             "step": "Files and packages from the registry JSON",
@@ -952,7 +852,107 @@
           {
             "step": "Type-check and build",
             "ok": true,
-            "seconds": 2.9
+            "seconds": 5.2
+          }
+        ],
+        "render": {
+          "status": 200,
+          "mounted": 9,
+          "of": 9,
+          "blocks": 11,
+          "errors": []
+        }
+      },
+      {
+        "id": "angular",
+        "framework": "angular",
+        "state": "new",
+        "stack": "Angular CLI (zoneless)",
+        "via": "by hand",
+        "ok": true,
+        "versions": {
+          "@angular/core": "22.3.4",
+          "typescript": "6.0.3"
+        },
+        "workarounds": [
+          "Initial budget raised: the test page puts MapLibre and a full template in one bundle"
+        ],
+        "steps": [
+          {
+            "step": "Create with ng new",
+            "ok": true,
+            "seconds": 6.4
+          },
+          {
+            "step": "Files and packages from the registry JSON",
+            "ok": true,
+            "seconds": 1.5
+          },
+          {
+            "step": "@import the theme in CSS",
+            "ok": true,
+            "seconds": 0
+          },
+          {
+            "step": "Write the page",
+            "ok": true,
+            "seconds": 0
+          },
+          {
+            "step": "Build",
+            "ok": true,
+            "seconds": 9.6
+          }
+        ],
+        "render": {
+          "status": 200,
+          "mounted": 9,
+          "of": 9,
+          "blocks": 11,
+          "errors": []
+        }
+      },
+      {
+        "id": "web-vite",
+        "framework": "web",
+        "state": "new",
+        "stack": "Vite (vanilla TypeScript)",
+        "via": "by hand",
+        "ok": true,
+        "versions": {
+          "vite": "8.4.4",
+          "typescript": "7.0.2"
+        },
+        "steps": [
+          {
+            "step": "Create with create-vite",
+            "ok": true,
+            "seconds": 0.3
+          },
+          {
+            "step": "Install",
+            "ok": true,
+            "seconds": 0.8
+          },
+          {
+            "step": "Files and packages from the registry JSON",
+            "ok": true,
+            "seconds": 1.4
+          },
+          {
+            "step": "@import the theme in CSS",
+            "ok": true,
+            "seconds": 0
+          },
+          {
+            "step": "Write the page",
+            "ok": true,
+            "seconds": 0
+          },
+          {
+            "step": "Type-check and build",
+            "ok": true,
+            "seconds": 2.4
           }
         ],
         "render": {
@@ -966,8 +966,8 @@
     ]
   },
   "yarn": {
-    "checked": "2026-12-18",
-    "uispace": "0.3.0",
+    "checked": "2026-12-19",
+    "uispace": "0.3.1",
     "packages": "npm",
     "registry": "https://uispace.dev/r",
     "packageManager": "yarn",
@@ -1001,12 +1001,12 @@
           {
             "step": "Create with shadcn init",
             "ok": true,
-            "seconds": 47.2
+            "seconds": 43.6
           },
           {
             "step": "Use the package manager",
             "ok": true,
-            "seconds": 39.3
+            "seconds": 27.6
           },
           {
             "step": "Add the uispace registry",
@@ -1016,7 +1016,7 @@
           {
             "step": "shadcn add @uispace/…",
             "ok": true,
-            "seconds": 10.6
+            "seconds": 10.3
           },
           {
             "step": "Local packages",
@@ -1031,7 +1031,7 @@
           {
             "step": "Build",
             "ok": true,
-            "seconds": 16.8
+            "seconds": 11.9
           }
         ],
         "render": {
@@ -1058,17 +1058,17 @@
           {
             "step": "Create with shadcn init",
             "ok": true,
-            "seconds": 21.8
+            "seconds": 19.6
           },
           {
             "step": "Use the package manager",
             "ok": true,
-            "seconds": 17.2
+            "seconds": 10.9
           },
           {
             "step": "Existing: shadcn add button card",
             "ok": true,
-            "seconds": 2.4
+            "seconds": 2.1
           },
           {
             "step": "Add the uispace registry",
@@ -1078,7 +1078,7 @@
           {
             "step": "shadcn add @uispace/…",
             "ok": true,
-            "seconds": 8.3
+            "seconds": 6.7
           },
           {
             "step": "Local packages",
@@ -1093,7 +1093,7 @@
           {
             "step": "Type-check and build",
             "ok": true,
-            "seconds": 7.5
+            "seconds": 5.2
           }
         ],
         "render": {
@@ -1113,19 +1113,19 @@
         "ok": true,
         "versions": {
           "vite": "8.4.4",
-          "vue": "3.5.47",
+          "vue": "3.5.48",
           "typescript": "6.0.3"
         },
         "steps": [
           {
             "step": "Create with shadcn-vue init",
             "ok": true,
-            "seconds": 26
+            "seconds": 20.3
           },
           {
             "step": "Use the package manager",
             "ok": true,
-            "seconds": 14.3
+            "seconds": 9.4
           },
           {
             "step": "Add the uispace registry",
@@ -1135,7 +1135,7 @@
           {
             "step": "shadcn-vue add @uispace/…",
             "ok": true,
-            "seconds": 11.5
+            "seconds": 8.9
           },
           {
             "step": "Local packages",
@@ -1150,7 +1150,7 @@
           {
             "step": "Type-check and build",
             "ok": true,
-            "seconds": 5.8
+            "seconds": 4.8
           }
         ],
         "render": {
@@ -1170,24 +1170,24 @@
         "ok": true,
         "versions": {
           "nuxt": "4.7.1",
-          "vue": "3.5.47",
+          "vue": "3.5.48",
           "typescript": "5.9.3"
         },
         "steps": [
           {
             "step": "Create with shadcn-vue init",
             "ok": true,
-            "seconds": 49.4
+            "seconds": 40.9
           },
           {
             "step": "Use the package manager",
             "ok": true,
-            "seconds": 20.9
+            "seconds": 16.7
           },
           {
             "step": "Existing: shadcn-vue add button card",
             "ok": true,
-            "seconds": 8.1
+            "seconds": 5.7
           },
           {
             "step": "Add the uispace registry",
@@ -1197,7 +1197,7 @@
           {
             "step": "shadcn-vue add @uispace/…",
             "ok": true,
-            "seconds": 14
+            "seconds": 10.7
           },
           {
             "step": "Local packages",
@@ -1212,7 +1212,7 @@
           {
             "step": "Build",
             "ok": true,
-            "seconds": 19.9
+            "seconds": 15
           }
         ],
         "render": {
@@ -1243,27 +1243,27 @@
           {
             "step": "Create with sv create",
             "ok": true,
-            "seconds": 6.4
+            "seconds": 5.5
           },
           {
             "step": "Workaround: $lib paths and alias",
             "ok": true,
-            "seconds": 1.2
+            "seconds": 0.9
           },
           {
             "step": "Existing: shadcn-svelte init",
             "ok": true,
-            "seconds": 13.9
+            "seconds": 8.1
           },
           {
             "step": "Existing: shadcn-svelte add button card",
             "ok": true,
-            "seconds": 4.1
+            "seconds": 3.7
           },
           {
             "step": "shadcn-svelte add <url>…",
             "ok": true,
-            "seconds": 22.1
+            "seconds": 18.8
           },
           {
             "step": "Local packages",
@@ -1273,17 +1273,17 @@
           {
             "step": "Write the page",
             "ok": true,
-            "seconds": 2
+            "seconds": 1.8
           },
           {
             "step": "svelte-check",
             "ok": true,
-            "seconds": 4.5
+            "seconds": 4.2
           },
           {
             "step": "Build",
             "ok": true,
-            "seconds": 5.5
+            "seconds": 4.7
           }
         ],
         "render": {
@@ -1315,12 +1315,12 @@
           {
             "step": "Install",
             "ok": true,
-            "seconds": 5.1
+            "seconds": 3.5
           },
           {
             "step": "Files and packages from the registry JSON",
             "ok": true,
-            "seconds": 2.8
+            "seconds": 2.7
           },
           {
             "step": "@import the theme in CSS",
@@ -1335,7 +1335,7 @@
           {
             "step": "Type-check and build",
             "ok": true,
-            "seconds": 3.9
+            "seconds": 3.2
           }
         ],
         "render": {
@@ -1364,12 +1364,12 @@
           {
             "step": "Create with ng new",
             "ok": true,
-            "seconds": 18.9
+            "seconds": 14.2
           },
           {
             "step": "Files and packages from the registry JSON",
             "ok": true,
-            "seconds": 4.4
+            "seconds": 3.5
           },
           {
             "step": "@import the theme in CSS",
@@ -1384,7 +1384,7 @@
           {
             "step": "Build",
             "ok": true,
-            "seconds": 9.9
+            "seconds": 8.4
           }
         ],
         "render": {
@@ -1410,12 +1410,12 @@
           {
             "step": "Create with create-vite",
             "ok": true,
-            "seconds": 0.4
+            "seconds": 0.3
           },
           {
             "step": "Install",
             "ok": true,
-            "seconds": 1.9
+            "seconds": 1.6
           },
           {
             "step": "Files and packages from the registry JSON",
@@ -1435,7 +1435,7 @@
           {
             "step": "Type-check and build",
             "ok": true,
-            "seconds": 3.3
+            "seconds": 2.5
           }
         ],
         "render": {
@@ -1449,8 +1449,8 @@
     ]
   },
   "bun": {
-    "checked": "2026-12-18",
-    "uispace": "0.3.0",
+    "checked": "2026-12-19",
+    "uispace": "0.3.1",
     "packages": "npm",
     "registry": "https://uispace.dev/r",
     "packageManager": "bun",
@@ -1484,12 +1484,12 @@
           {
             "step": "Create with shadcn init",
             "ok": true,
-            "seconds": 22.6
+            "seconds": 13
           },
           {
             "step": "Use the package manager",
             "ok": true,
-            "seconds": 0.2
+            "seconds": 0.1
           },
           {
             "step": "Add the uispace registry",
@@ -1499,7 +1499,7 @@
           {
             "step": "shadcn add @uispace/…",
             "ok": true,
-            "seconds": 4.8
+            "seconds": 3.7
           },
           {
             "step": "Local packages",
@@ -1514,7 +1514,7 @@
           {
             "step": "Build",
             "ok": true,
-            "seconds": 18.4
+            "seconds": 17.6
           }
         ],
         "render": {
@@ -1541,7 +1541,7 @@
           {
             "step": "Create with shadcn init",
             "ok": true,
-            "seconds": 4.1
+            "seconds": 3.8
           },
           {
             "step": "Use the package manager",
@@ -1551,7 +1551,7 @@
           {
             "step": "Existing: shadcn add button card",
             "ok": true,
-            "seconds": 1.4
+            "seconds": 1.2
           },
           {
             "step": "Add the uispace registry",
@@ -1561,7 +1561,7 @@
           {
             "step": "shadcn add @uispace/…",
             "ok": true,
-            "seconds": 3.4
+            "seconds": 3
           },
           {
             "step": "Local packages",
@@ -1576,7 +1576,7 @@
           {
             "step": "Type-check and build",
             "ok": true,
-            "seconds": 6.5
+            "seconds": 6.3
           }
         ],
         "render": {
@@ -1596,14 +1596,14 @@
         "ok": true,
         "versions": {
           "vite": "8.4.4",
-          "vue": "3.5.47",
+          "vue": "3.5.48",
           "typescript": "6.0.3"
         },
         "steps": [
           {
             "step": "Create with shadcn-vue init",
             "ok": true,
-            "seconds": 13.1
+            "seconds": 6.8
           },
           {
             "step": "Use the package manager",
@@ -1618,7 +1618,7 @@
           {
             "step": "shadcn-vue add @uispace/…",
             "ok": true,
-            "seconds": 6
+            "seconds": 5.2
           },
           {
             "step": "Local packages",
@@ -1633,7 +1633,7 @@
           {
             "step": "Type-check and build",
             "ok": true,
-            "seconds": 5.6
+            "seconds": 5.1
           }
         ],
         "render": {
@@ -1653,24 +1653,24 @@
         "ok": true,
         "versions": {
           "nuxt": "4.7.1",
-          "vue": "3.5.47",
+          "vue": "3.5.48",
           "typescript": "5.9.3"
         },
         "steps": [
           {
             "step": "Create with shadcn-vue init",
             "ok": true,
-            "seconds": 11.8
+            "seconds": 7.6
           },
           {
             "step": "Use the package manager",
             "ok": true,
-            "seconds": 1.3
+            "seconds": 1
           },
           {
             "step": "Existing: shadcn-vue add button card",
             "ok": true,
-            "seconds": 4.2
+            "seconds": 3.5
           },
           {
             "step": "Add the uispace registry",
@@ -1680,7 +1680,7 @@
           {
             "step": "shadcn-vue add @uispace/…",
             "ok": true,
-            "seconds": 6.2
+            "seconds": 5
           },
           {
             "step": "Local packages",
@@ -1695,7 +1695,7 @@
           {
             "step": "Build",
             "ok": true,
-            "seconds": 20
+            "seconds": 15.6
           }
         ],
         "render": {
@@ -1726,27 +1726,27 @@
           {
             "step": "Create with sv create",
             "ok": true,
-            "seconds": 2.9
+            "seconds": 1.8
           },
           {
             "step": "Workaround: $lib paths and alias",
             "ok": true,
-            "seconds": 1
+            "seconds": 0.7
           },
           {
             "step": "Existing: shadcn-svelte init",
             "ok": true,
-            "seconds": 6.3
+            "seconds": 5.8
           },
           {
             "step": "Existing: shadcn-svelte add button card",
             "ok": true,
-            "seconds": 1.9
+            "seconds": 1.5
           },
           {
             "step": "shadcn-svelte add <url>…",
             "ok": true,
-            "seconds": 5.5
+            "seconds": 3.6
           },
           {
             "step": "Local packages",
@@ -1761,12 +1761,12 @@
           {
             "step": "svelte-check",
             "ok": true,
-            "seconds": 5
+            "seconds": 3.8
           },
           {
             "step": "Build",
             "ok": true,
-            "seconds": 6
+            "seconds": 4.9
           }
         ],
         "render": {
@@ -1793,7 +1793,7 @@
           {
             "step": "Create with create-vite",
             "ok": true,
-            "seconds": 0.5
+            "seconds": 0.4
           },
           {
             "step": "Install",
@@ -1803,7 +1803,7 @@
           {
             "step": "Files and packages from the registry JSON",
             "ok": true,
-            "seconds": 0.5
+            "seconds": 0.2
           },
           {
             "step": "@import the theme in CSS",
@@ -1818,7 +1818,7 @@
           {
             "step": "Type-check and build",
             "ok": true,
-            "seconds": 6
+            "seconds": 4.4
           }
         ],
         "render": {
@@ -1847,12 +1847,12 @@
           {
             "step": "Create with ng new",
             "ok": true,
-            "seconds": 8.5
+            "seconds": 6.2
           },
           {
             "step": "Files and packages from the registry JSON",
             "ok": true,
-            "seconds": 0.8
+            "seconds": 0.6
           },
           {
             "step": "@import the theme in CSS",
@@ -1867,7 +1867,7 @@
           {
             "step": "Build",
             "ok": true,
-            "seconds": 12.6
+            "seconds": 9.4
           }
         ],
         "render": {
@@ -1903,7 +1903,7 @@
           {
             "step": "Files and packages from the registry JSON",
             "ok": true,
-            "seconds": 0.2
+            "seconds": 0.4
           },
           {
             "step": "@import the theme in CSS",
@@ -1918,7 +1918,7 @@
           {
             "step": "Type-check and build",
             "ok": true,
-            "seconds": 3.1
+            "seconds": 2.7
           }
         ],
         "render": {
