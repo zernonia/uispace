@@ -1,7 +1,49 @@
 [
  {
+  "date": "2026-12-19",
+  "notes": [
+   {
+    "text": "Compatibility: 0.3.1 from npm and the live registry, 32 of 32 runs",
+    "kind": "improved",
+    "pro": false,
+    "commit": "f117831"
+   },
+   {
+    "text": "Release v0.3.1",
+    "kind": "improved",
+    "pro": false,
+    "commit": "e5b9ecd"
+   },
+   {
+    "text": "CLI: publish as @uispace/cli (npm blocks uispace as too close to ui-space)",
+    "kind": "improved",
+    "pro": false,
+    "commit": "63944a5"
+   },
+   {
+    "text": "uispace CLI: bin in bin/, path without ./ so npm keeps it",
+    "kind": "improved",
+    "pro": false,
+    "commit": "c0d3e11"
+   },
+   {
+    "text": "uispace: reserve the npm name with a small CLI placeholder",
+    "kind": "improved",
+    "pro": false,
+    "commit": "13f9253"
+   }
+  ],
+  "added": []
+ },
+ {
   "date": "2026-12-18",
   "notes": [
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "64e4948"
+   },
    {
     "text": "Getting started: run the live project, and dock it at the bottom",
     "kind": "improved",
