@@ -2,6 +2,20 @@
 
 Release notes for the uispace packages. The day-by-day log is on the site: https://uispace.dev/changelog/
 
+## 0.3.1 (19 December 2026)
+
+Tune every spring from CSS, and style any component with a class.
+
+### Upgrading from 0.3.0
+
+1. **Nothing breaks.** Update the packages to get the motion variables.
+2. **Re-add a component to give it a root class.** Every generated component now takes `className` (React) or `class` (everywhere else) on its root, added to its own. A copy from 0.3.0 still works; re-add it with your CLI to get the class.
+
+### Highlights
+
+- `--us-motion-scale` and `--us-motion-bounce` tune every spring in `@uispace/core` (sliding pills, reordering, the lightbox, deck, sheet, coverflow, toast swipe and `Motion`) from CSS, on `:root` or one component; the theme's spring durations follow the scale. Reduced motion still wins.
+- New docs: Getting started, with a live project for each framework; Styling and Animation rewritten; CSS frameworks (Tailwind CSS, UnoCSS, Panda CSS, StyleX, vanilla-extract, CSS Modules, Sass, Bootstrap), every setup checked in a fresh project.
+
 ## 0.3.0 (18 December 2026)
 
 Components that lean on UI SDK primitives for keyboard and focus, maps in their own package, and smaller installs.

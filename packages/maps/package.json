@@ -1,6 +1,6 @@
 {
   "name": "@uispace/maps",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "uispace maps: drawn world maps (d3-geo) and tile maps (MapLibre), and the blocks built on them.",
   "license": "MIT",
   "author": "zernonia",

@@ -241,6 +241,19 @@ const longDate = (d: string) => {
 type Release = { version: string; date: string; summary: string; upgrade: [string, string][]; highlights: string[] }
 export const RELEASES: Release[] = [
   {
+    version: '0.3.1',
+    date: '2026-12-19',
+    summary: 'Tune every spring from CSS, and style any component with a class.',
+    upgrade: [
+      ['Nothing breaks', 'Update the packages to get the motion variables.'],
+      ['Re-add a component to give it a root class', 'Every generated component now takes `className` (React) or `class` (everywhere else) on its root, added to its own. A copy from 0.3.0 still works; re-add it with your CLI to get the class.'],
+    ],
+    highlights: [
+      '`--us-motion-scale` and `--us-motion-bounce` tune every spring in `@uispace/core` (sliding pills, reordering, the lightbox, deck, sheet, coverflow, toast swipe and `Motion`) from CSS, on `:root` or one component; the theme’s spring durations follow the scale. Reduced motion still wins.',
+      'New docs: Getting started, with a live project for each framework; Styling and Animation rewritten; CSS frameworks (Tailwind CSS, UnoCSS, Panda CSS, StyleX, vanilla-extract, CSS Modules, Sass, Bootstrap), every setup checked in a fresh project.',
+    ],
+  },
+  {
     version: '0.3.0',
     date: '2026-12-18',
     summary: 'Components that lean on UI SDK primitives for keyboard and focus, maps in their own package, and smaller installs.',
