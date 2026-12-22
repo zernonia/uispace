@@ -116,7 +116,7 @@ const base = `http://127.0.0.1:${server.address().port}/`
 
 const browser = await puppeteer.launch({
   executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome',
-  args: ['--no-sandbox', '--hide-scrollbars', '--font-render-hinting=none'],
+  args: ['--no-sandbox', '--enable-unsafe-swiftshader', '--hide-scrollbars', '--font-render-hinting=none'],
 })
 const page = await browser.newPage()
 await page.setViewport({ width: W, height: H, deviceScaleFactor: 1 })
@@ -263,6 +263,9 @@ for (const scheme of heightsOnly ? ['light'] : SCHEMES) {
       await window.__uvShot(slug)
       await document.fonts.ready
       await new Promise((r) => setTimeout(r, 1800)) // entrance motion settles
+      // A page on a scene: wait for the first one to have drawn.
+      const scene = document.querySelector('#us-shot [data-backdrop] canvas')
+      for (let t = 0; scene && Number(scene.dataset.frames ?? 0) < 6 && t < 60; t++) await new Promise((r) => setTimeout(r, 200))
     }, e.slug)
     if (e.kind === 'block' && scheme === 'light') heights[e.slug] = await page.evaluate(() => Math.round(document.querySelector('#us-shot .frame').getBoundingClientRect().height))
     if (heightsOnly) continue
@@ -352,7 +355,8 @@ for (const scheme of heightsOnly ? ['light'] : SCHEMES) {
       const y = Math.min(H - h, box.h + pad * 2 > h ? Math.max(0, box.y - pad) : Math.max(0, box.y + box.h / 2 - h / 2))
       clip = { x, y, width: w, height: h, scale: W / w }
     }
-    await save(join(OUT, `${e.slug}-${scheme}.webp`), 82, { clip })
+    // Taking a clip resizes the page for the picture, which clears a WebGL canvas: a template is just the view.
+    await save(join(OUT, `${e.slug}-${scheme}.webp`), 82, e.kind === 'template' ? { captureBeyondViewport: false } : { clip })
     process.stdout.write(`${e.slug}-${scheme} `)
   }
 }

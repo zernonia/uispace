@@ -199,18 +199,28 @@
       }
     }
 
-    /* A veil: a soft pool of the page colour where the words sit, and the foot fading out. */
-    &::after {
+    /* A veil: a soft pool of the page colour where the words sit, and the foot fading out. Flat
+       colour, shaped by a mask, so the scene shows everywhere else. It is the block's own ::before:
+       the section's ::before and ::after draw the layout guides. */
+    & > :last-child:is([data-slot])::before,
+    & > :last-child:not([data-slot]) > [data-slot]::before {
       content: "";
       position: absolute;
       inset: 0;
-      z-index: 0;
+      z-index: -1;
+      width: auto;
+      height: auto;
+      opacity: 1;
       background: var(--ui-background);
+      mask:
+        linear-gradient(transparent 80%, #000),
+        radial-gradient(var(--backdrop-pool, 46% 50%) at var(--backdrop-x, 50%) 50%, rgb(0 0 0 / var(--backdrop-veil, 0.86)) 35%, transparent);
       pointer-events: none;
     }
 
     &:has(> :last-child :is([data-slot="hero-split"], [data-slot="hero-app"], [data-slot="hero-terminal"])) {
-      --backdrop-x: 26%;
+      --backdrop-x: 22%;
+      --backdrop-pool: 50% 70%;
     }
 
     /* On a scene, the split hero's interface cards step aside: the scene is the picture. */

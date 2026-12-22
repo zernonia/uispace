@@ -89,6 +89,18 @@ for (const fw of FRAMEWORKS) {
       }))
       assert.equal(r.backdrops.length, backdrops, `${slug} has its scenes`)
       assert.ok(r.backdrops.every(Boolean), `${slug}: each scene has a canvas behind a block`)
+      // The scene is seen, not only drawn: a veil once covered it whole. Down the section's edge,
+      // away from the words, the picture is more than the page's one colour.
+      if (backdrops) {
+        const seen = async () => {
+          const at = await p.$eval(`#${slug} [data-slot="template-section"][data-backdrop]`, (e) => { e.scrollIntoView(); const q = e.getBoundingClientRect(); return { x: q.x, y: Math.max(0, q.y), width: Math.min(170, q.width / 6), height: Math.min(380, q.height * 0.7) } })
+          const png = await p.screenshot({ clip: at, encoding: 'base64', captureBeyondViewport: false })
+          return p.evaluate(async (d) => { const i = new Image(); i.src = `data:image/png;base64,${d}`; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.drawImage(i, 0, 0); const px = x.getImageData(0, 0, c.width, c.height).data; const set = new Set(); for (let k = 0; k < px.length; k += 28) set.add(`${px[k] >> 3},${px[k + 1] >> 3},${px[k + 2] >> 3}`); return set.size }, png)
+        }
+        let n = 0
+        for (let t = 0; t < 40 && n < 4; t++) { n = await seen(); if (n < 4) await wait(250) }
+        assert.ok(n >= 4, `${slug}: the scene shows (${n} colours at its edge)`)
+      }
       assert.equal(r.scheme, scheme, `${slug} is ${scheme}`)
       assert.equal(r.colorScheme, scheme)
       assert.equal(r.sections, sections, `${slug} has its sections`)
