@@ -241,6 +241,22 @@ const longDate = (d: string) => {
 type Release = { version: string; date: string; summary: string; upgrade: [string, string][]; highlights: string[] }
 export const RELEASES: Release[] = [
   {
+    version: '0.3.2',
+    date: '2026-12-22',
+    summary: 'Three heroes you can try, safer layouts on phones, and faster WebGL.',
+    upgrade: [
+      ['Update core and theme together', 'The new heroes need both `@uispace/core` and `@uispace/theme` at 0.3.2 (and `@uispace/maps`, `@uispace/scenes` if you use them).'],
+      ['Re-add a block to get its new options', 'Blocks you copied keep working. Re-add one with your CLI to get the props below.'],
+    ],
+    highlights: [
+      'New blocks: `hero-request` (send an API request and watch it fall back from channel to channel), `hero-calendar` (drop a meeting on focus time and it springs to the nearest free slot) and `hero-booking` (book from a full-width photo).',
+      'The API platform, Product launch and Surf school templates are redesigned, and the WebGL scenes behind template heroes show again.',
+      'New options on blocks: photos in `features-alternating`, your own button text in `events-list`, a measured `uptime` in `status-page`, and more text you can set in `footer-newsletter`, `pricing-toggle`, `pricing-single`, `hero-terminal` and `onboarding-welcome`.',
+      'Fixed: pages that scrolled sideways on phones, low contrast over photos, blocks that never went side by side on desktop, and wide tables in Safari, which now scroll with the arrow keys.',
+      'WebGL scenes compile in the background and lower their resolution on slow machines, so they no longer hold up the page.',
+    ],
+  },
+  {
     version: '0.3.1',
     date: '2026-12-19',
     summary: 'Tune every spring from CSS, and style any component with a class.',
