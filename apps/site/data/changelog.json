@@ -3,6 +3,18 @@
   "date": "2026-12-22",
   "notes": [
    {
+    "text": "Blocks and templates: fix what a design review found",
+    "kind": "fixed",
+    "pro": false,
+    "commit": "41c7a41"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "6966dcb"
+   },
+   {
     "text": "Finish issue #1: desktop layouts, contrast over photos, slow WebGL, Safari tables",
     "kind": "improved",
     "pro": false,
