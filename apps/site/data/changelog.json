@@ -3,6 +3,18 @@
   "date": "2026-12-22",
   "notes": [
    {
+    "text": "Templates: the scenes behind the heroes show again",
+    "kind": "improved",
+    "pro": false,
+    "commit": "eead828"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "20f9a31"
+   },
+   {
     "text": "Blocks and templates: fix what a design review found",
     "kind": "fixed",
     "pro": false,
