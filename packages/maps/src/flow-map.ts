@@ -175,6 +175,7 @@ export function createFlowMap(options: Options) {
     /** Lights the place at `index` and its arcs (-1 clears). */
     highlight: setActive,
     setGeo(v: GeoInput) {
+      if (v === geo) return
       geo = v
       layout()
       refresh()
@@ -190,11 +191,13 @@ export function createFlowMap(options: Options) {
       refresh()
     },
     setObject(v: string | undefined) {
+      if (v === object) return
       object = v
       layout()
       refresh()
     },
     setProjection(v: MapProjection | undefined) {
+      if (v === proj) return
       proj = v
       layout()
       refresh()

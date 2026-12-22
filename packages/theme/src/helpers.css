@@ -2,8 +2,10 @@
    They sit in a layer *below* UI SDK, so a component's own rules for a row inside it
    (the command search row, the calendar header) always win over the generic helper. */
 @layer uispace-helpers {
+  /* minmax(0, 1fr): a wide child stays inside the stack instead of widening it. */
   [data-slot="stack"] {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: calc(var(--ui-spacing) * 1.5);
   }
 

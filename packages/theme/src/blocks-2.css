@@ -702,6 +702,11 @@
   }
 
   /* Features in alternating rows */
+  /* The rows slide in from the sides: clipped here, or they widen a phone's page. */
+  [data-slot="features-alternating"] {
+    overflow-x: clip;
+  }
+
   [data-slot="features-alternating-list"] {
     display: grid;
     gap: clamp(40px, 8cqi, 88px);
@@ -711,6 +716,7 @@
 
   [data-slot="features-alternating-row"] {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
     align-items: center;
 
@@ -977,12 +983,14 @@
 
   [data-slot="testimonials-carousel-stage"] {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     max-width: 46rem;
     margin: 0 auto;
   }
 
   [data-slot="testimonials-carousel-slide"] {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-area: 1 / 1;
     justify-items: center;
     gap: 24px;
@@ -2116,6 +2124,7 @@
 
   [data-slot="not-found-layout"] {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     gap: 16px;
     max-width: 40rem;

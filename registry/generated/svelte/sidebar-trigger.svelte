@@ -8,4 +8,4 @@
   let view = $derived(context.state)
 </script>
 
-<button type="button" data-slot="sidebar-toggle" aria-label={view.toggleLabel} aria-expanded={view.collapsed ? 'false' : 'true'} onclick={() => controller.toggle()}></button>
+<button type="button" data-slot="sidebar-toggle" aria-label={view.toggleLabel} aria-expanded={view.expanded ? 'true' : 'false'} onclick={() => controller.toggle()}></button>

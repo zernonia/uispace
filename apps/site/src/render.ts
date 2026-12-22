@@ -786,7 +786,7 @@ export function preview(catalog: Entry[], slug: string) {
   // Docs demos preview as <slug>--<demo>.
   const e = catalog.find((c) => c.slug === slug.split('--')[0])
   if (!e) return missing()
-  return `<div class="preview-page" data-slug="${esc(slug)}" data-kind="${e.kind}"><div class="stage-preview" data-stage></div><a class="preview-back" href="${href.detail(e.slug)}">← ${esc(e.title)}</a></div>`
+  return `<div class="preview-page" data-slug="${esc(slug)}" data-kind="${e.kind}"><nav class="preview-bar" aria-label="Back"><a class="preview-back" href="${href.detail(e.slug)}">← ${esc(e.title)}</a></nav><div class="stage-preview" data-stage></div></div>`
 }
 
 /** The 404 page: "404" drawn in rippling characters (not-found.ts), the address that missed, a

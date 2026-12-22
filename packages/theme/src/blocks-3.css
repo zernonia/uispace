@@ -815,7 +815,7 @@
       height: 26px;
       border-radius: 8px;
       background: color-mix(in oklab, var(--tone) 16%, var(--us-raised));
-      color: color-mix(in oklab, var(--tone) 85%, var(--ui-foreground));
+      color: color-mix(in oklab, var(--tone) 62%, var(--ui-foreground));
       font-size: 0.75rem;
       font-style: normal;
       font-weight: 700;

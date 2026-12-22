@@ -218,7 +218,7 @@
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    background: oklch(0.74 0.13 var(--hue, 280));
+    background: oklch(0.53 0.12 var(--hue, 280));
     color: #fff;
     font-size: 0.75rem;
     font-weight: 700;
@@ -1776,7 +1776,7 @@
 
   [data-part="json-viewer-value"] {
     &[data-type="string"] { color: var(--us-ink-ok); }
-    &[data-type="number"] { color: oklch(0.62 0.15 240); }
+    &[data-type="number"] { color: light-dark(oklch(0.5 0.14 245), oklch(0.77 0.12 240)); }
     &[data-type="boolean"] { color: var(--us-ink-warn); }
     &[data-type="null"] { color: var(--ui-muted-foreground); font-style: italic; }
 
@@ -1917,6 +1917,7 @@
   /* -------------------------------------------------------------- API key */
   [data-slot="api-key"] {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
     width: min(100%, 28rem);
     padding: 16px;
@@ -2361,7 +2362,7 @@
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: oklch(0.74 0.13 var(--hue));
+    background: oklch(0.53 0.12 var(--hue));
     color: #fff;
     font-size: 0.75rem;
     font-weight: 700;
@@ -2555,6 +2556,7 @@
   /* -------------------------------------------------------------- Order summary */
   [data-slot="order-summary"] {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
     width: min(100%, 26rem);
     padding: 16px;
@@ -2579,9 +2581,9 @@
 
   [data-slot="order-summary-line"] {
     display: grid;
-    grid-template-columns: auto 1fr auto auto auto;
+    grid-template-columns: auto minmax(0, 1fr) auto auto auto;
     align-items: center;
-    gap: 10px;
+    gap: clamp(5px, 2.6vw, 10px);
     animation: us-rise 380ms var(--us-spring-gentle) both;
     animation-delay: calc(var(--i) * 50ms);
   }
@@ -4057,7 +4059,8 @@
   /* Blossom picker: petals on two rings inside a rim of the picked colour, and a shade arc to the
      right. --size is the rim's outer width; the arc sits --arc-gap outside it. */
   [data-slot="blossom-picker"] {
-    --size: 280px;
+    /* The shade arc needs 42px beside it: smaller on the narrowest phones. */
+    --size: min(280px, 100vw - 72px);
     --arc-gap: 30px;
     --arc-r: calc(var(--size) / 2 + var(--arc-gap));
     --rim: calc(var(--size) * 0.045);

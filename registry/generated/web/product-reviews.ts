@@ -120,6 +120,7 @@ export class ProductReviewsElement extends HTMLElement {
       n15.append(n20)
       const n25 = document.createElement('span')
       n25.setAttribute('data-slot', "product-reviews-stars")
+      n25.setAttribute('role', "img")
       const n26 = document.createTextNode('')
       n25.append(n26)
       n15.append(n25)

@@ -9,7 +9,7 @@ import { createConfetti } from '@uispace/core/confetti'
   host: { style: 'display: contents' },
   template: `
     <span data-slot="confetti" [attr.class]="hostClass()">
-      <canvas data-slot="confetti-canvas" aria-hidden="true"></canvas>
+      <canvas data-slot="confetti-canvas" hidden aria-hidden="true"></canvas>
       <ng-content>
 
       </ng-content>

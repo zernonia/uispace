@@ -5,13 +5,14 @@ import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'v
 import { createSidebar, type SidebarGroup } from '@uispace/core/sidebar'
 
 // Vue turns a missing boolean into false; undefined keeps the controller's default.
-const props = withDefaults(defineProps<{ groups?: SidebarGroup[]; value?: string; collapsed?: boolean }>(), { collapsed: undefined })
+const props = withDefaults(defineProps<{ groups?: SidebarGroup[]; value?: string; collapsed?: boolean; collapseBelow?: number }>(), { collapsed: undefined })
 const emit = defineEmits<{ valueChange: [event: { value: string }]; collapsedChange: [event: { collapsed: boolean }] }>()
 
 const controller = createSidebar({
   groups: props.groups,
   value: props.value,
   collapsed: props.collapsed,
+  collapseBelow: props.collapseBelow,
   onValueChange: (event) => emit('valueChange', event),
   onCollapsedChange: (event) => emit('collapsedChange', event),
 })
@@ -22,6 +23,7 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.groups, (value) => controller.setGroups(value))
 watch(() => props.value, (value) => controller.setValue(value))
 watch(() => props.collapsed, (value) => controller.setCollapsed(value))
+watch(() => props.collapseBelow, (value) => controller.setCollapseBelow(value))
 onMounted(() => {
   Reflect.set(root.value!, Symbol.for('uispace'), { name: 'sidebar', controller: controller, agent: {'actions':{'select':'Go to a page: pass the item id.','expand':'Open or close a sub-menu: pass its id.','toggle':'Collapse the sidebar to icons, or expand it.'}} })
   controller.mount(root.value!)
@@ -33,10 +35,10 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <aside data-slot="sidebar" ref="root" :data-collapsed="state.collapsed ? '' : undefined">
+  <aside data-slot="sidebar" ref="root" :data-collapsed="state.collapsed ? '' : undefined" :data-narrow="state.narrow">
     <div data-slot="sidebar-head">
       <span data-slot="sidebar-brand"><i aria-hidden="true"></i><b>Northwind</b></span>
-      <button type="button" data-slot="sidebar-toggle" :aria-label="state.toggleLabel" :aria-expanded="state.collapsed ? 'false' : 'true'" @click="controller.toggle()"></button>
+      <button type="button" data-slot="sidebar-toggle" :aria-label="state.toggleLabel" :aria-expanded="state.expanded ? 'true' : 'false'" @click="controller.toggle()"></button>
     </div>
     <nav data-slot="sidebar-nav" aria-label="Main">
       <span data-slot="sidebar-pill" aria-hidden="true"></span>

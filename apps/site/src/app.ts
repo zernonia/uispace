@@ -39,6 +39,9 @@ const view = document.getElementById('view')!
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel)
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => [...root.querySelectorAll<T>(sel)]
 
+// The address of the page on screen, without its hash.
+let shown = location.pathname + location.search
+
 // ---------------------------------------------------------------- framework preference
 
 // Kept in a cookie (us-fw), like every remembered choice (see cookies.ts).
@@ -124,6 +127,7 @@ function changeFw(next: Framework) {
   if (url.searchParams.has('fw')) {
     url.searchParams.set('fw', fw)
     history.replaceState(history.state, '', url)
+    shown = location.pathname + location.search
   }
 }
 
@@ -730,6 +734,7 @@ function enhanceBrowse(root: HTMLElement) {
     if (q) url.searchParams.set('q', input.value.trim())
     else url.searchParams.delete('q')
     history.replaceState(history.state, '', url)
+    shown = location.pathname + location.search
   }
   input.addEventListener('input', update)
   onSeg(root, 'sort', (v) => {
@@ -831,6 +836,7 @@ function enhance(route: Route) {
 // ---------------------------------------------------------------- routing
 
 async function render(route: Route, scroll = true) {
+  shown = location.pathname + location.search
   // A framework page prints one component's usage in that framework.
   const doc = route.page === 'detail' ? ((await docs[route.slug]?.())?.default ?? undefined) : route.page === 'for' ? ((await docs['rating-summary']?.())?.default ?? undefined) : undefined
   teardown()
@@ -879,7 +885,18 @@ document.addEventListener('click', (e) => {
   e.preventDefault()
   navigate(u.href)
 })
-addEventListener('popstate', () => (isolated(location.pathname) !== self.crossOriginIsolated ? location.reload() : void render(parse(location.pathname, location.search), false)))
+// Back and Forward between hashes of one page (and a plain #link, which also fires this) move
+// inside the page: drawing it again would reset the example that owns the links.
+addEventListener('popstate', () => {
+  if (location.pathname + location.search === shown) {
+    // Tabs that are links follow the address, as an app's router would make them.
+    const tab = location.hash && view.querySelector<HTMLElement>(`a[role="tab"][href="${CSS.escape(location.hash)}"], [role="tab"]:has(> a[href="${CSS.escape(location.hash)}"])`)
+    if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click()
+    return
+  }
+  if (isolated(location.pathname) !== self.crossOriginIsolated) location.reload()
+  else void render(parse(location.pathname, location.search), false)
+})
 
 // ---------------------------------------------------------------- sidebar: search, theme, mobile menu
 

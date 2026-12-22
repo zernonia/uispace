@@ -16,9 +16,11 @@ export function createToc(options: { items: TocEntry[]; container?: string; onNa
   let root: HTMLElement | undefined
   let observer: IntersectionObserver | undefined
   const visible = new Set<string>()
-  // A clicked link stays current while the scroll it started runs.
+  // A clicked link stays current while the scroll it started runs, and after it, until the page is
+  // scrolled again: near the end a section can't reach the top, so where it stops can't tell.
   let pinned: string | null = null
-  let unpin: ReturnType<typeof setTimeout> | undefined
+  let rest: number | null = null
+  let settle: ReturnType<typeof setTimeout> | undefined
   let detach = () => {}
   const rows = () => items.map((i) => ({ id: i.id, label: i.label, depth: i.depth ?? 0, active: i.id === active }))
   const s = store({ rows: rows() as TocRow[] })
@@ -39,6 +41,16 @@ export function createToc(options: { items: TocEntry[]; container?: string; onNa
   }
   // The scroll container holding the sections: an ancestor matching `container`, else the page.
   const scroller = () => (opts.container ? (root?.closest(opts.container) ?? document.querySelector(opts.container)) : root?.querySelector('[data-slot="toc-content"]')) as HTMLElement | null
+  const page = () => scroller() ?? document.documentElement
+  // The last sections can be too short to reach the top: at the very end the last one is current,
+  // otherwise the first visible one in document order.
+  const pick = () => {
+    if (pinned) return
+    const el = page()
+    if (el.scrollTop > 0 && el.scrollTop + el.clientHeight >= el.scrollHeight - 2) return setActive(items.at(-1)?.id ?? null)
+    const first = items.find((i) => visible.has(i.id))
+    if (first) setActive(first.id)
+  }
   const watch = () => {
     observer?.disconnect()
     visible.clear()
@@ -49,27 +61,32 @@ export function createToc(options: { items: TocEntry[]; container?: string; onNa
           if (e.isIntersecting) visible.add(e.target.id)
           else visible.delete(e.target.id)
         }
-        // The first visible section in document order is the current one.
-        if (pinned) return
-        const first = items.find((i) => visible.has(i.id))
-        if (first) setActive(first.id)
+        pick()
       },
       { root: box, rootMargin: '0px 0px -55% 0px' },
     )
-    // The last sections can be too short to reach the top: at the very end, the last one is current.
     detach()
     const target: HTMLElement | Window = box ?? window
+    const ends = 'onscrollend' in window
+    const settled = () => {
+      if (pinned) rest = page().scrollTop
+    }
     const onScroll = () => {
-      if (pinned) {
-        clearTimeout(unpin)
-        unpin = setTimeout(() => (pinned = null), 140)
+      if (pinned && rest === null) {
+        clearTimeout(settle)
+        if (!ends) settle = setTimeout(settled, 140)
         return
       }
-      const el = box ?? document.documentElement
-      if (el.scrollTop > 0 && el.scrollTop + el.clientHeight >= el.scrollHeight - 2) setActive(items.at(-1)?.id ?? null)
+      if (pinned && Math.abs(page().scrollTop - rest!) < 4) return
+      pinned = rest = null
+      pick()
     }
     target.addEventListener('scroll', onScroll, { passive: true })
-    detach = () => target.removeEventListener('scroll', onScroll)
+    if (ends) target.addEventListener('scrollend', settled)
+    detach = () => {
+      target.removeEventListener('scroll', onScroll)
+      target.removeEventListener('scrollend', settled)
+    }
     const scope = box ?? document
     for (const i of items) {
       const el = scope.querySelector(`#${CSS.escape(i.id)}`)
@@ -100,15 +117,17 @@ export function createToc(options: { items: TocEntry[]; container?: string; onNa
         else target.scrollIntoView({ behavior: smooth, block: 'start' })
       }
       pinned = id
-      clearTimeout(unpin)
-      unpin = setTimeout(() => (pinned = null), 900)
+      rest = null
+      // Already there: no scroll will come to settle it.
+      clearTimeout(settle)
+      settle = setTimeout(() => (rest = page().scrollTop), 900)
       setActive(id)
       opts.onNavigate?.({ id })
     },
     destroy() {
       observer?.disconnect()
       detach()
-      clearTimeout(unpin)
+      clearTimeout(settle)
     },
   }
 }

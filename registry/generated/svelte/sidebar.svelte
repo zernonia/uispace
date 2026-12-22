@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createSidebar, type SidebarGroup } from '@uispace/core/sidebar'
 
-  let { groups, value, collapsed, onvaluechange, oncollapsedchange, class: className }: {
+  let { groups, value, collapsed, collapseBelow, onvaluechange, oncollapsedchange, class: className }: {
     groups?: SidebarGroup[]
     value?: string
     collapsed?: boolean
+    collapseBelow?: number
     onvaluechange?: (event: { value: string }) => void
     oncollapsedchange?: (event: { collapsed: boolean }) => void
     class?: string
@@ -17,6 +18,7 @@
     groups: untrack(() => groups),
     value: untrack(() => value),
     collapsed: untrack(() => collapsed),
+    collapseBelow: untrack(() => collapseBelow),
     onValueChange: (event) => onvaluechange?.(event),
     onCollapsedChange: (event) => oncollapsedchange?.(event),
   })
@@ -27,6 +29,7 @@
   $effect(() => controller.setGroups(groups))
   $effect(() => controller.setValue(value))
   $effect(() => controller.setCollapsed(collapsed))
+  $effect(() => controller.setCollapseBelow(collapseBelow))
   onMount(() => {
     Reflect.set(root, Symbol.for('uispace'), { name: 'sidebar', controller: controller, agent: {'actions':{'select':'Go to a page: pass the item id.','expand':'Open or close a sub-menu: pass its id.','toggle':'Collapse the sidebar to icons, or expand it.'}} })
     controller.mount(root)
@@ -37,10 +40,10 @@
   })
 </script>
 
-<aside data-slot="sidebar" bind:this={root} data-collapsed={view.collapsed ? '' : undefined} class={className}>
+<aside data-slot="sidebar" bind:this={root} data-collapsed={view.collapsed ? '' : undefined} data-narrow={view.narrow} class={className}>
   <div data-slot="sidebar-head">
     <span data-slot="sidebar-brand"><i aria-hidden="true"></i><b>Northwind</b></span>
-    <button type="button" data-slot="sidebar-toggle" aria-label={view.toggleLabel} aria-expanded={view.collapsed ? 'false' : 'true'} onclick={() => controller.toggle()}></button>
+    <button type="button" data-slot="sidebar-toggle" aria-label={view.toggleLabel} aria-expanded={view.expanded ? 'true' : 'false'} onclick={() => controller.toggle()}></button>
   </div>
   <nav data-slot="sidebar-nav" aria-label="Main">
     <span data-slot="sidebar-pill" aria-hidden="true"></span>

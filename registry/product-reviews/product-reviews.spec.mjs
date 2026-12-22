@@ -35,7 +35,7 @@ export default defineComponent({
             el('header', {}, [
               el('span', { 'data-slot': 'social-post-avatar', 'aria-hidden': 'true' }, [when('r.avatar', el('img', { ':src': 'r.avatar', alt: '', decoding: 'async' })), text('r.initials')]),
               el('div', {}, [el('b', {}, [text('r.name')]), el('small', {}, [text('r.date')])]),
-              el('span', { 'data-slot': 'product-reviews-stars', ':aria-label': 'r.starsLabel' }, [text('r.stars')]),
+              el('span', { 'data-slot': 'product-reviews-stars', role: 'img', ':aria-label': 'r.starsLabel' }, [text('r.stars')]),
             ]),
             el('h3', {}, [text('r.title')]),
             el('p', {}, [text('r.text')]),

@@ -39,6 +39,7 @@ export class ConfettiElement extends HTMLElement {
     root = n0
     const n1 = document.createElement('canvas')
     n1.setAttribute('data-slot', "confetti-canvas")
+    n1.setAttribute('hidden', "")
     n1.setAttribute('aria-hidden', "true")
     n0.append(n1)
     const n2 = document.createElement('span')

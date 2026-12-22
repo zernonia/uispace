@@ -2,6 +2,8 @@
 // pill that glides to the current page, and a collapse button that shrinks it to icons.
 // Items come from `groups`, or (as parts) are written out: then `value` and `openIds` in the
 // state say which page is current and which sub-menus are open.
+// With `collapseBelow`, in a container narrower than that it is a bar with a menu button: the
+// navigation drops under it, and choosing a page, Escape or a press outside puts it away.
 import { animate } from 'animejs'
 import { store } from '../store'
 import { timing } from '../motion'
@@ -12,11 +14,15 @@ export interface SidebarRow { id: string; label: string; icon: string; badge: st
 
 const SPRING = { type: 'spring', stiffness: 420, damping: 34 } as const
 
-export function createSidebar(options: { groups?: SidebarGroup[]; value?: string; collapsed?: boolean; onValueChange?: (e: { value: string }) => void; onCollapsedChange?: (e: { collapsed: boolean }) => void }) {
+export function createSidebar(options: { groups?: SidebarGroup[]; value?: string; collapsed?: boolean; collapseBelow?: number; onValueChange?: (e: { value: string }) => void; onCollapsedChange?: (e: { collapsed: boolean }) => void }) {
   let opts = options
   let groups = options.groups ?? []
   let value = options.value ?? groups[0]?.items[0]?.id ?? ''
   let collapsed = !!options.collapsed
+  let below = options.collapseBelow ?? 0
+  // In the bar form: is it, and is its menu open?
+  let narrow = false
+  let menu = false
   const open = new Set<string>()
   let root: HTMLElement | undefined
   let placed = false
@@ -24,15 +30,18 @@ export function createSidebar(options: { groups?: SidebarGroup[]; value?: string
   const parentOf = (id: string) => groups.flatMap((g) => g.items).find((i) => i.children?.some((c) => c.id === id))?.id
   const p = parentOf(value)
   if (p) open.add(p)
+  const rail = () => collapsed && !narrow
   const build = () => ({
-    collapsed,
+    collapsed: rail(),
+    narrow: narrow ? (menu ? 'open' : 'closed') : undefined,
+    expanded: narrow ? menu : !collapsed,
     value,
-    openIds: collapsed ? [] : [...open],
-    toggleLabel: collapsed ? 'Expand sidebar' : 'Collapse sidebar',
+    openIds: rail() ? [] : [...open],
+    toggleLabel: narrow ? (menu ? 'Close menu' : 'Open menu') : collapsed ? 'Expand sidebar' : 'Collapse sidebar',
     groups: groups.map((g) => ({
       id: g.id,
       label: g.label,
-      rows: g.items.map((i) => ({ id: i.id, label: i.label, icon: i.icon ?? i.label[0], badge: i.badge ?? '', active: i.id === value || !!i.children?.some((c) => c.id === value), open: open.has(i.id) && !collapsed, hasChildren: !!i.children?.length, children: (i.children ?? []).map((c) => ({ ...c, active: c.id === value })) })) as SidebarRow[],
+      rows: g.items.map((i) => ({ id: i.id, label: i.label, icon: i.icon ?? i.label[0], badge: i.badge ?? '', active: i.id === value || !!i.children?.some((c) => c.id === value), open: open.has(i.id) && !rail(), hasChildren: !!i.children?.length, children: (i.children ?? []).map((c) => ({ ...c, active: c.id === value })) })) as SidebarRow[],
     })),
   })
   const s = store(build())
@@ -61,6 +70,38 @@ export function createSidebar(options: { groups?: SidebarGroup[]; value?: string
     setTimeout(pill, 260)
   }
   let observer: ResizeObserver | undefined
+  let around: ResizeObserver | undefined
+  let stop = () => {}
+  // The width that counts is the nearest size container's (what CSS @container sees), else the page's.
+  const container = () => {
+    for (let a = root?.parentElement; a; a = a.parentElement) if (/size/.test(getComputedStyle(a).containerType)) return a
+    return document.documentElement
+  }
+  const measure = () => {
+    const next = below > 0 && !!box && box.clientWidth > 0 && box.clientWidth < below
+    if (next === narrow) return
+    narrow = next
+    menu = false
+    placed = false
+    update()
+  }
+  let box: HTMLElement | undefined
+  const watch = () => {
+    around?.disconnect()
+    if (!root || !below) return measure()
+    box = container()
+    around = new ResizeObserver(measure)
+    around.observe(box)
+    measure()
+  }
+  /** Puts the menu away; focus goes back to its button when it was inside. */
+  const shut = () => {
+    if (!narrow || !menu) return
+    const inside = root?.querySelector('[data-slot="sidebar-nav"]')?.contains(document.activeElement)
+    menu = false
+    update()
+    if (inside) root?.querySelector<HTMLElement>('[data-slot="sidebar-toggle"]')?.focus()
+  }
   return {
     ...s,
     mount(el?: HTMLElement) {
@@ -69,6 +110,21 @@ export function createSidebar(options: { groups?: SidebarGroup[]; value?: string
       if (el) {
         observer = new ResizeObserver(() => requestAnimationFrame(pill))
         observer.observe(el)
+        const key = (e: KeyboardEvent) => {
+          if (e.key !== 'Escape' || !narrow || !menu) return
+          e.preventDefault()
+          shut()
+        }
+        const outside = (e: PointerEvent) => {
+          if (!el.contains(e.target as Node)) shut()
+        }
+        el.addEventListener('keydown', key)
+        document.addEventListener('pointerdown', outside)
+        stop = () => {
+          el.removeEventListener('keydown', key)
+          document.removeEventListener('pointerdown', outside)
+        }
+        watch()
       }
     },
     setOptions(next: { onValueChange?: (e: { value: string }) => void; onCollapsedChange?: (e: { collapsed: boolean }) => void }) {
@@ -88,10 +144,15 @@ export function createSidebar(options: { groups?: SidebarGroup[]; value?: string
       collapsed = !!next
       update()
     },
+    setCollapseBelow(next: number | undefined) {
+      if ((next ?? 0) === below) return
+      below = next ?? 0
+      watch()
+    },
     select(id: string) {
       const item = groups.flatMap((g) => g.items).find((i) => i.id === id)
       if (item?.children?.length) {
-        if (collapsed) {
+        if (rail()) {
           collapsed = false
           opts.onCollapsedChange?.({ collapsed })
           open.add(id)
@@ -99,14 +160,15 @@ export function createSidebar(options: { groups?: SidebarGroup[]; value?: string
         else open.add(id)
         return update()
       }
-      if (id === value) return
+      if (id === value) return shut()
       value = id
       update()
+      shut()
       opts.onValueChange?.({ value })
     },
     /** Opens or closes a sub-menu written as parts (expanding a collapsed sidebar first). */
     expand(id: string) {
-      if (collapsed) {
+      if (rail()) {
         collapsed = false
         opts.onCollapsedChange?.({ collapsed })
         open.add(id)
@@ -115,12 +177,18 @@ export function createSidebar(options: { groups?: SidebarGroup[]; value?: string
       update()
     },
     toggle() {
+      if (narrow) {
+        menu = !menu
+        return update()
+      }
       collapsed = !collapsed
       update()
       opts.onCollapsedChange?.({ collapsed })
     },
     destroy() {
       observer?.disconnect()
+      around?.disconnect()
+      stop()
     },
   }
 }

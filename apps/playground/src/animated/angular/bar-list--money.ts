@@ -8,7 +8,7 @@ import { topPages, plansRevenue, money } from '../items'
   imports: [BarList],
   template: `
     <div class="demo-scene scene-chart scene-chart-narrow">
-      <div class="scene-chart-head"><span><small>Top pages</small><b>45,890</b></span><em class="scene-delta">↑ 6.3%</em><span class="scene-range">Last 30 days</span></div>
+      <div class="scene-chart-head"><span><small>Revenue by plan</small><b>$43,300</b></span><span class="scene-range">This month</span></div>
       <us-bar-list [data]="plansRevenue" [valueLabel]="'revenue'" [format]="money"></us-bar-list>
     </div>
   `,

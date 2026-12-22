@@ -18,7 +18,7 @@ export default defineComponent({
   template: el('div', { 'data-slot': 'coverflow', ref: 'root', tabindex: '0', role: 'group', 'aria-roledescription': 'carousel' }, [
     el('div', { 'data-slot': 'coverflow-stage' }, [
       each('item', 'state.items', 'item.id',
-        el('div', { 'data-slot': 'coverflow-item', ':data-id': 'item.id', ':aria-label': 'item.title', '--coverflow-color': 'item.color' }, [
+        el('div', { 'data-slot': 'coverflow-item', role: 'group', 'aria-roledescription': 'slide', ':data-id': 'item.id', ':aria-label': 'item.title', '--coverflow-color': 'item.color' }, [
           when('item.image', el('img', { 'data-slot': 'coverflow-image', ':src': 'item.image', alt: '', draggable: 'false', decoding: 'async' })),
           el('span', { 'data-slot': 'coverflow-title' }, [text('item.title')]),
         ])),

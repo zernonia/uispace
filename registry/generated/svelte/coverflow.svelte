@@ -33,7 +33,7 @@
 <div data-slot="coverflow" tabindex="0" role="group" aria-roledescription="carousel" bind:this={root} class={className}>
   <div data-slot="coverflow-stage">
     {#each view.items as item (item.id)}
-      <div data-slot="coverflow-item" data-id={item.id} aria-label={item.title} style:--coverflow-color={item.color}>
+      <div data-slot="coverflow-item" role="group" aria-roledescription="slide" data-id={item.id} aria-label={item.title} style:--coverflow-color={item.color}>
         {#if item.image}
           <img data-slot="coverflow-image" alt="" draggable="false" decoding="async" src={item.image} />
         {/if}

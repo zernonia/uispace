@@ -8,6 +8,7 @@ export interface SidebarProps {
   groups?: SidebarGroup[]
   value?: string
   collapsed?: boolean
+  collapseBelow?: number
   onValueChange?: (event: { value: string }) => void
   onCollapsedChange?: (event: { collapsed: boolean }) => void
 
@@ -16,7 +17,7 @@ export interface SidebarProps {
 }
 
 export function Sidebar(props: SidebarProps) {
-  const [controller] = useState(() => createSidebar({ groups: props.groups, value: props.value, collapsed: props.collapsed }))
+  const [controller] = useState(() => createSidebar({ groups: props.groups, value: props.value, collapsed: props.collapsed, collapseBelow: props.collapseBelow }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['aside']>(null)
 
@@ -27,6 +28,7 @@ export function Sidebar(props: SidebarProps) {
   useEffect(() => controller.setGroups(props.groups), [controller, props.groups])
   useEffect(() => controller.setValue(props.value), [controller, props.value])
   useEffect(() => controller.setCollapsed(props.collapsed), [controller, props.collapsed])
+  useEffect(() => controller.setCollapseBelow(props.collapseBelow), [controller, props.collapseBelow])
   useEffect(() => {
     Reflect.set(root.current!, Symbol.for('uispace'), { name: 'sidebar', controller: controller, agent: {'actions':{'select':'Go to a page: pass the item id.','expand':'Open or close a sub-menu: pass its id.','toggle':'Collapse the sidebar to icons, or expand it.'}} })
     controller.mount(root.current!)
@@ -34,10 +36,10 @@ export function Sidebar(props: SidebarProps) {
   }, [controller])
 
   return (
-    <aside data-slot="sidebar" ref={root} data-collapsed={state.collapsed ? '' : undefined} className={props.className}>
+    <aside data-slot="sidebar" ref={root} data-collapsed={state.collapsed ? '' : undefined} data-narrow={state.narrow} className={props.className}>
       <div data-slot="sidebar-head">
         <span data-slot="sidebar-brand"><i aria-hidden="true"></i><b>Northwind</b></span>
-        <button type="button" data-slot="sidebar-toggle" aria-label={state.toggleLabel} aria-expanded={state.collapsed ? 'false' : 'true'} onClick={() => controller.toggle()}></button>
+        <button type="button" data-slot="sidebar-toggle" aria-label={state.toggleLabel} aria-expanded={state.expanded ? 'true' : 'false'} onClick={() => controller.toggle()}></button>
       </div>
       <nav data-slot="sidebar-nav" aria-label="Main">
         <span data-slot="sidebar-pill" aria-hidden="true"></span>

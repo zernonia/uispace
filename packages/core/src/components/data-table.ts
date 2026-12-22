@@ -18,6 +18,19 @@ export function createDataTable(options: { columns: TableColumn[]; rows: TableRo
   let rows = options.rows ?? []
   let sort: { key: string; dir: 'ascending' | 'descending' } | null = null
   let root: HTMLElement | undefined
+  let sizes: ResizeObserver | undefined
+  // A table wider than its box scrolls inside it. Safari gives such a box no place in the Tab
+  // order, so it gets one, with a name; a table that fits stays out of the way.
+  const reach = () => {
+    if (!root) return
+    const wide = root.scrollWidth > root.clientWidth + 1
+    if (wide === root.hasAttribute('tabindex')) return
+    if (wide) {
+      root.tabIndex = 0
+      root.setAttribute('role', 'region')
+      root.setAttribute('aria-label', `Table: ${columns.map((c) => c.label).join(', ')}`)
+    } else for (const a of ['tabindex', 'role', 'aria-label']) root.removeAttribute(a)
+  }
   const build = () => {
     const heads: TableHead[] = columns.map((c) => ({ key: c.key, label: c.label, sortable: !!c.sortable, align: c.align ?? 'start', sort: sort?.key === c.key ? sort.dir : 'none' }))
     const list = [...rows]
@@ -53,6 +66,11 @@ export function createDataTable(options: { columns: TableColumn[]; rows: TableRo
     ...s,
     mount(el?: HTMLElement) {
       root = el
+      if (!el) return
+      sizes = new ResizeObserver(reach)
+      sizes.observe(el)
+      const table = el.querySelector('table')
+      if (table) sizes.observe(table)
     },
     setOptions(next: { onSort?: (e: { key: string | null; direction: 'ascending' | 'descending' | null }) => void }) {
       opts = { ...opts, ...next }
@@ -70,6 +88,8 @@ export function createDataTable(options: { columns: TableColumn[]; rows: TableRo
       glide(() => s.set(build()))
       opts.onSort?.({ key: sort?.key ?? null, direction: sort?.dir ?? null })
     },
-    destroy() {},
+    destroy() {
+      sizes?.disconnect()
+    },
   }
 }

@@ -280,7 +280,7 @@ export default {
   ],
   'bar-list': [
     v('top-three', 'Top three', '`limit` of 3 shows the rest behind a button.', { props: { limit: '3' } }),
-    v('money', 'Revenue by plan', 'With `format` for currency and a `detail` per row.', { imports: ['plansRevenue', 'money'], props: { data: 'plansRevenue', format: 'money', valueLabel: "'revenue'" } }),
+    v('money', 'Revenue by plan', 'With `format` for currency and a `detail` per row.', { scene: head('Revenue by plan', '$43,300', 'This month', 'scene-chart scene-chart-narrow'), imports: ['plansRevenue', 'money'], props: { data: 'plansRevenue', format: 'money', valueLabel: "'revenue'" } }),
   ],
   'column-chart': [
     v('single', 'One series', 'A single series of columns.', { props: { series: 'revenueSeries.slice(0, 1)' } }),

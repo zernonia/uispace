@@ -35,7 +35,7 @@ export function Coverflow(props: CoverflowProps) {
       <div data-slot="coverflow-stage">
         <For each={state().items} keyed={(item: any) => item.id}>
           {(item$: () => any) => (
-            <div data-slot="coverflow-item" data-id={item$().id} aria-label={item$().title} style={{ '--coverflow-color': item$().color }}>
+            <div data-slot="coverflow-item" role="group" aria-roledescription="slide" data-id={item$().id} aria-label={item$().title} style={{ '--coverflow-color': item$().color }}>
               <Show when={item$().image}>
                 <img data-slot="coverflow-image" alt="" draggable="false" decoding="async" src={item$().image} />
               </Show>

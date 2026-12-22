@@ -363,6 +363,7 @@ export function createGlobeMap(options: Options) {
       })
     },
     setGeo(v: GeoInput) {
+      if (v === geo) return
       geo = v
       land = features(geo, object)
       draw()
@@ -375,6 +376,7 @@ export function createGlobeMap(options: Options) {
       arcs = v ?? []
     },
     setObject(v: string | undefined) {
+      if (v === object) return
       object = v
       land = features(geo, object)
       draw()

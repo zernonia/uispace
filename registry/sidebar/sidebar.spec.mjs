@@ -2,8 +2,8 @@ import { defineComponent, el, text, each, when, slot } from '../spec.mjs'
 
 // The pieces, shared by the ready-made template (items from `groups`) and the parts
 // (SidebarRoot, SidebarNav, SidebarGroup, SidebarItem, SidebarSub…) for writing them out.
-const ROOT = (children) => el('aside', { 'data-slot': 'sidebar', ref: 'root', ':data-collapsed': "state.collapsed ? '' : undefined" }, children)
-const TOGGLE = el('button', { type: 'button', 'data-slot': 'sidebar-toggle', ':aria-label': 'state.toggleLabel', ':aria-expanded': "state.collapsed ? 'false' : 'true'", '@click': 'controller.toggle()' })
+const ROOT = (children) => el('aside', { 'data-slot': 'sidebar', ref: 'root', ':data-collapsed': "state.collapsed ? '' : undefined", ':data-narrow': 'state.narrow' }, children)
+const TOGGLE = el('button', { type: 'button', 'data-slot': 'sidebar-toggle', ':aria-label': 'state.toggleLabel', ':aria-expanded': "state.expanded ? 'true' : 'false'", '@click': 'controller.toggle()' })
 const NAV = (children) => el('nav', { 'data-slot': 'sidebar-nav', 'aria-label': 'Main' }, [el('span', { 'data-slot': 'sidebar-pill', 'aria-hidden': 'true' }), ...children])
 
 export default defineComponent({
@@ -17,6 +17,8 @@ export default defineComponent({
     { name: 'value', type: 'string', sync: 'setValue', optional: true },
     // Icons only.
     { name: 'collapsed', type: 'boolean', sync: 'setCollapsed', optional: true },
+    // Below this container width (in pixels) it is a bar with a menu button.
+    { name: 'collapseBelow', type: 'number', sync: 'setCollapseBelow', optional: true },
   ],
   events: [
     { name: 'valueChange', type: '{ value: string }', option: 'onValueChange' },

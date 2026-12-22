@@ -300,6 +300,7 @@
   /* ---------------------------------------------------------------- image cropper */
   [data-slot="photo-cropper"] {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
     width: 40rem;
     max-width: 100%;
@@ -430,7 +431,7 @@
     flex: 1;
     align-items: center;
     gap: 8px;
-    min-width: 10rem;
+    min-width: min(10rem, 100%);
     padding: 0 8px;
     color: var(--ui-muted-foreground);
     font-size: 0.75rem;
@@ -445,6 +446,7 @@
 
   [data-slot="photo-cropper-zoom"] {
     flex: 1;
+    min-width: 0;
     accent-color: var(--ui-primary);
   }
 

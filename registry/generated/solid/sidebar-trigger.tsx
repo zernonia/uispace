@@ -9,6 +9,6 @@ export function SidebarTrigger() {
   const { controller, state } = useSidebarContext('Trigger')
 
   return (
-    <button type="button" data-slot="sidebar-toggle" aria-label={state().toggleLabel} aria-expanded={state().collapsed ? 'false' : 'true'} onClick={() => controller.toggle()}></button>
+    <button type="button" data-slot="sidebar-toggle" aria-label={state().toggleLabel} aria-expanded={state().expanded ? 'true' : 'false'} onClick={() => controller.toggle()}></button>
   )
 }

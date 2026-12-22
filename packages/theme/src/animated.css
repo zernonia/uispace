@@ -317,7 +317,7 @@
 
   /* Dock: items grow by --dock-scale (set by the controller) and push each other aside. */
   [data-slot="dock"] {
-    --dock-size: 2.75rem;
+    --dock-size: clamp(2.25rem, 12vw, 2.75rem);
     display: inline-flex;
     align-items: flex-end;
     gap: calc(var(--ui-spacing) * 1.5);
@@ -633,6 +633,10 @@
   [data-slot="pill-tabs"] {
     position: relative;
     display: inline-flex;
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
     padding: 4px;
     border-radius: calc(var(--ui-radius) + 4px);
     background: var(--ui-muted);
@@ -800,7 +804,7 @@
     left: 50%;
     top: 50%;
     z-index: 5;
-    width: 34rem;
+    width: min(34rem, 100vw);
     height: 28rem;
     translate: -50% -70%;
     pointer-events: none;
@@ -1060,6 +1064,8 @@
     height: 2px;
     border-radius: 1px;
     background: var(--ui-border);
+    /* Done scales the fill past its end: the line stops at the last dot. */
+    overflow: clip;
 
     &::after {
       content: "";

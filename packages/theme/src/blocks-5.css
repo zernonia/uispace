@@ -290,7 +290,7 @@
     & header { display: flex; align-items: center; gap: 10px; }
     & header i { width: 22px; height: 22px; border-radius: 6px; background: var(--accent); transition: background-color 200ms ease; }
     & header b { flex: 1; font-size: 0.875rem; }
-    & header span { padding: 4px 10px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 0.75rem; font-weight: 600; transition: background-color 200ms ease; }
+    & header span { padding: 4px 10px; border-radius: 999px; background: var(--accent); /* Black or white, whichever reads on the accent chosen. */ color: oklch(from var(--accent) clamp(0, (0.58 - l) * 1000, 1) 0 0); font-size: 0.75rem; font-weight: 600; transition: background-color 200ms ease; }
     & > div { display: flex; align-items: end; gap: 6px; height: 64px; }
     & > div i { flex: 1; border-radius: 4px 4px 1px 1px; background: color-mix(in oklab, var(--accent) 35%, var(--p-bg)); transition: background-color 200ms ease; }
     & > div i:nth-child(1) { height: 40%; }
@@ -363,7 +363,7 @@
   [data-slot="dev-incident"] [data-slot="log-viewer"],
   [data-slot="dashboard-deploys"] :is([data-slot="log-viewer"], [data-slot="deploy-pipeline"], [data-slot="commit-list"]) { width: 100%; max-width: none; }
 
-  [data-slot="dev-incident"] > :not(header) { max-width: 72rem; margin-inline: auto; }
+  [data-slot="dev-incident"] > :not(header) { max-width: min(72rem, 100%); margin-inline: auto; }
 
   [data-slot="dev-incident-head"] {
     display: flex;
@@ -667,6 +667,7 @@
     & > button i { width: 14px; height: 14px; border-radius: 50%; background: var(--swatch); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15); }
   }
 
+  [data-slot="color-studio"] [data-slot="blossom-picker"] { --size: min(280px, 100vw - 118px); }
   [data-slot="color-studio"] [data-slot="color-palette"] { width: 100%; max-width: none; }
 
   [data-slot="weather-board"] > [data-slot="pill-tabs"] { margin: 0 auto 16px; }
@@ -741,7 +742,11 @@
     & small { color: var(--ui-muted-foreground); font-size: 0.75rem; }
   }
 
-  :is([data-slot="activity-rings"], [data-slot="weather-board"]) > [data-slot="pill-tabs"] { display: flex; width: fit-content; margin: 0 auto 16px; }
+  :is([data-slot="activity-rings"], [data-slot="weather-board"]) > [data-slot="pill-tabs"] {
+    display: flex; width: fit-content; margin: 0 auto 16px;
+
+    & [data-slot="tabs-tab"] { padding-inline: clamp(5px, 2cqi, 14px); }
+  }
 
   [data-slot="activity-rings-trends"] {
     display: grid;
@@ -1008,6 +1013,7 @@
   [data-slot="support-chat-card"],
   [data-slot="activity-feed-card"] {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
     max-width: 40rem;
     margin: 0 auto;
@@ -1041,7 +1047,8 @@
     &[data-signed] { pointer-events: none; opacity: 0.7; }
   }
 
-  [data-slot="feedback-form-card"] form { display: grid; gap: 12px; }
+  [data-slot="feedback-form-card"] form { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 12px; & > textarea, & > :not([data-slot]) { width: 100%; } }
+  [data-slot="feedback-form-card"] [data-slot="toggle-group-item"] { padding-inline: clamp(6px, 2cqi, 14px); }
   [data-slot="feedback-form-card"] textarea { min-height: 84px; }
   [data-slot="feedback-form-label"] { font-weight: 600; & small { margin-left: 4px; color: var(--ui-muted-foreground); font-size: 0.8125rem; font-weight: 400; } }
 
@@ -1191,7 +1198,7 @@
     & > header small { color: var(--ui-muted-foreground); font-size: 0.8125rem; }
     & [data-slot="data-table"] { width: 100%; max-width: none; }
     & > footer { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding-top: 14px; border-top: 1px solid var(--ui-border); }
-    & > footer > div:not([data-slot]) { display: grid; flex: 1; gap: 8px; justify-items: start; }
+    & > footer > div:not([data-slot]) { display: grid; grid-template-columns: minmax(0, 1fr); flex: 1 1 12rem; min-width: 0; gap: 8px; justify-items: start; }
     & > footer small { color: var(--ui-muted-foreground); font-size: 0.8125rem; }
     & [data-slot="qr-code"] { width: 7.5rem; box-shadow: none; }
     &[data-paid] { border-color: oklch(0.62 0.15 150 / 0.6); }

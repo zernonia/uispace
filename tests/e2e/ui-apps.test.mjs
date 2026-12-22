@@ -128,6 +128,9 @@ for (const fw of FRAMEWORKS) {
     await pressText('#toc', 'FAQ')
     await wait(1200)
     assert.equal(await textOf('#toc [data-slot=toc-link][aria-current]'), 'FAQ', 'scrolls there and marks it')
+    await pressText('#toc', 'Theming')
+    await wait(1400)
+    assert.equal(await textOf('#toc [data-slot=toc-link][aria-current]'), 'Theming', 'the one pressed, though the end is in view too')
 
     await visit('timer')
     assert.equal(await textOf('#timer [data-slot=timer-text]'), '00:10')

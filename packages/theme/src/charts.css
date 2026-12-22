@@ -281,14 +281,15 @@
     position: absolute;
     inset: 0;
     display: flex;
+    container-type: inline-size;
   }
 
   [data-slot="column-chart-group"] {
     position: relative;
     display: flex;
-    flex: 1;
+    flex: 1 1 0;
     justify-content: center;
-    padding: 0 clamp(3px, 12%, 14px);
+    min-width: 0;
     border-radius: 8px;
     transition: background 200ms ease, opacity 200ms ease;
 
@@ -304,8 +305,9 @@
   [data-slot="column-chart-bars"] {
     position: relative;
     display: flex;
-    flex: 1;
-    gap: 3px;
+    /* 14px of air each side; in a tight group the bars keep most of the room. */
+    width: max(100% - 28px, min(80%, 18px));
+    gap: min(3px, 8%);
     align-items: flex-end;
     max-width: 72px;
 
@@ -346,6 +348,13 @@
     color: var(--ui-muted-foreground);
     font-size: 0.75rem;
     text-align: center;
+  }
+
+  /* Many groups on a narrow plot: every other label steps aside so the rest can be read. */
+  @container (max-width: 17rem) {
+    [data-slot="column-chart-groups"]:has(> :nth-child(9)) > :nth-child(even) > [data-slot="column-chart-label"] {
+      visibility: hidden;
+    }
   }
 
   [data-slot="column-chart-tip"] {
@@ -451,6 +460,9 @@
   [data-slot="radial-bar-chart-plot"] {
     position: relative;
     aspect-ratio: 1;
+    /* The turned square's empty corners reach past the plot; they must not widen the page. */
+    overflow: clip;
+    overflow-clip-margin: 12px;
   }
 
   [data-slot="radial-bar-chart-svg"] {

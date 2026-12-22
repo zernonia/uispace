@@ -402,11 +402,16 @@
 
   /* ---------------------------------------------------------------- sunburst */
   [data-slot="sunburst-chart"] {
-    display: grid;
-    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+    /* The list sits beside the rings, or under them where both don't fit. */
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: 26px;
     width: 34rem;
+
+    & > * { flex: 1 1 11rem; min-width: 0; }
+    & > [data-slot="sunburst-chart-plot"] { flex-basis: 13rem; max-width: 16rem; }
   }
 
   [data-slot="sunburst-chart-plot"] {
@@ -542,12 +547,6 @@
       color: var(--ui-muted-foreground);
       font-weight: 500;
       font-variant-numeric: tabular-nums;
-    }
-  }
-
-  @container (max-width: 30rem) {
-    [data-slot="sunburst-chart"] {
-      grid-template-columns: minmax(0, 1fr);
     }
   }
 

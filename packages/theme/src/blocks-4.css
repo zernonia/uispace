@@ -70,6 +70,7 @@
   [data-slot="hero-waitlist-inner"] {
     position: relative;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     gap: 18px;
     max-width: 44rem;
@@ -409,6 +410,7 @@
   /* ---------------------------------------------------------------- Hero, search */
   [data-slot="hero-search"] {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     gap: 16px;
     padding-block: clamp(64px, 11cqi, 128px);
@@ -1605,7 +1607,7 @@
     height: 56px;
     border-radius: 12px;
     background: color-mix(in oklab, oklch(0.75 0.12 var(--hue)) 22%, var(--us-raised));
-    color: color-mix(in oklab, oklch(0.5 0.14 var(--hue)) 70%, var(--ui-foreground));
+    color: light-dark(oklch(0.42 0.11 var(--hue)), oklch(0.86 0.08 var(--hue)));
     line-height: 1;
 
     & small { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -1952,6 +1954,7 @@
   /* ---------------------------------------------------------------- Resource library */
   [data-slot="resource-library"] {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
   }
 
@@ -1961,6 +1964,11 @@
   }
 
   /* The themed tab list and its indicator, as one wide pill. */
+  [data-slot="resource-library"] [data-slot="tabs-panel"] {
+    width: 100%;
+    max-width: 72rem;
+  }
+
   [data-part="resource-library-tabs"] {
     display: grid;
     grid-template-columns: repeat(var(--n), auto);
@@ -2362,7 +2370,7 @@
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    background: oklch(0.72 0.14 var(--hue));
+    background: oklch(0.55 0.13 var(--hue));
     color: #fff;
     font-size: 1.3rem;
     font-weight: 700;
@@ -3055,12 +3063,11 @@
     justify-content: center;
     gap: 10px;
     padding: 20px;
-    background: oklch(0.55 0.16 var(--hue));
+    background: oklch(0.51 0.15 var(--hue));
     color: #fff;
     transform: rotateY(180deg);
 
     & > span { font-size: 0.9375rem; line-height: 1.5; }
-    & small { opacity: 0.8; }
   }
 
   /* ---------------------------------------------------------------- Onboarding welcome */

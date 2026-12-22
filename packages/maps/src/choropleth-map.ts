@@ -157,6 +157,7 @@ export function createChoroplethMap(options: Options) {
     },
     highlight: (i: number) => setActive(i),
     setGeo(v: GeoInput) {
+      if (v === geo) return
       geo = v
       active = zoomed = -1
       layout()
@@ -167,11 +168,13 @@ export function createChoroplethMap(options: Options) {
       refresh()
     },
     setObject(v: string | undefined) {
+      if (v === object) return
       object = v
       layout()
       refresh()
     },
     setProjection(v: MapProjection | undefined) {
+      if (v === proj) return
       proj = v
       zoomed = -1
       layout()

@@ -11,7 +11,7 @@ import { createCoverflow, type CoverflowItem } from '@uispace/core/coverflow'
     <div data-slot="coverflow" tabindex="0" role="group" aria-roledescription="carousel" [attr.class]="hostClass()">
       <div data-slot="coverflow-stage">
         @for (item of state().items; track item.id) {
-          <div data-slot="coverflow-item" [attr.data-id]="item.id" [attr.aria-label]="item.title" [style.--coverflow-color]="item.color">
+          <div data-slot="coverflow-item" role="group" aria-roledescription="slide" [attr.data-id]="item.id" [attr.aria-label]="item.title" [style.--coverflow-color]="item.color">
             @if (item.image) {
               <img data-slot="coverflow-image" alt draggable="false" decoding="async" [attr.src]="item.image" />
             }

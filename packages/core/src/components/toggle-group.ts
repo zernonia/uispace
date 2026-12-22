@@ -29,7 +29,7 @@ export function createToggleGroup(options: { items: ToggleOption[]; value?: stri
     }
     const r = root.getBoundingClientRect()
     const b = on.getBoundingClientRect()
-    const to = { translateX: b.left - r.left, width: b.width, opacity: 1 }
+    const to = { translateX: b.left - r.left + root.scrollLeft, width: b.width, opacity: 1 }
     if (!placed || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       Object.assign(p.style, { transform: `translateX(${to.translateX}px)`, width: `${to.width}px`, opacity: '1' })
       placed = true

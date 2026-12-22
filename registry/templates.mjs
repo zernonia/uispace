@@ -113,7 +113,7 @@ export default [
     description: 'Northstar, product analytics: a dark app shell with a sidebar, a row of KPIs that count up, a revenue panel whose range morphs both charts and a traffic panel with ranked lists.',
     brand: { name: 'Northstar', scheme: 'dark', hue: 250, chroma: 0.95, radius: 10, font: 'sans', layout: 'app' },
     sections: [
-      ['sidebar', { groups: 'menu', value: "'overview'" }],
+      ['sidebar', { groups: 'menu', value: "'overview'", collapseBelow: '720' }],
       ['dashboard-kpis', { heading: "'Good morning, Ada. Here’s the last 30 days.'", items: 'kpis' }],
       ['dashboard-revenue', { heading: "'Revenue'", series: 'streams', ranges: 'ranges', range: "'30d'" }],
       ['dashboard-traffic', { heading: "'Visitors'", subtitle: "'last 7 days'", series: 'devices', days: 'days', lists: 'lists' }],

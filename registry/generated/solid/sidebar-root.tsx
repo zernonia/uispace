@@ -9,6 +9,7 @@ export interface SidebarRootProps {
   groups?: SidebarGroup[]
   value?: string
   collapsed?: boolean
+  collapseBelow?: number
   onValueChange?: (event: { value: string }) => void
   onCollapsedChange?: (event: { collapsed: boolean }) => void
   children?: JSX.Element
@@ -21,6 +22,7 @@ export function SidebarRoot(props: SidebarRootProps) {
     groups: props.groups,
     value: props.value,
     collapsed: props.collapsed,
+    collapseBelow: props.collapseBelow,
     onValueChange: (event) => props.onValueChange?.(event),
     onCollapsedChange: (event) => props.onCollapsedChange?.(event),
   })
@@ -31,6 +33,7 @@ export function SidebarRoot(props: SidebarRootProps) {
   createEffect(() => props.groups, (value) => controller.setGroups(value))
   createEffect(() => props.value, (value) => controller.setValue(value))
   createEffect(() => props.collapsed, (value) => controller.setCollapsed(value))
+  createEffect(() => props.collapseBelow, (value) => controller.setCollapseBelow(value))
   onSettled(() => {
     Reflect.set(root, Symbol.for('uispace'), { name: 'sidebar', controller: controller, agent: {'actions':{'select':'Go to a page: pass the item id.','expand':'Open or close a sub-menu: pass its id.','toggle':'Collapse the sidebar to icons, or expand it.'}} })
     controller.mount(root)
@@ -42,7 +45,7 @@ export function SidebarRoot(props: SidebarRootProps) {
 
   return (
     <SidebarContext value={{ controller, state }}>
-      <aside data-slot="sidebar" ref={root} data-collapsed={state().collapsed ? '' : undefined} class={props.class}>{props.children}</aside>
+      <aside data-slot="sidebar" ref={root} data-collapsed={state().collapsed ? '' : undefined} data-narrow={state().narrow} class={props.class}>{props.children}</aside>
     </SidebarContext>
   )
 }

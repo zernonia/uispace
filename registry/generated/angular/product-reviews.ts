@@ -32,7 +32,7 @@ import { RatingSummary } from './rating-summary'
                     {{ r.initials }}
                   </span>
                   <div><b>{{ r.name }}</b><small>{{ r.date }}</small></div>
-                  <span data-slot="product-reviews-stars" [attr.aria-label]="r.starsLabel">{{ r.stars }}</span>
+                  <span data-slot="product-reviews-stars" role="img" [attr.aria-label]="r.starsLabel">{{ r.stars }}</span>
                 </header>
                 <h3>{{ r.title }}</h3>
                 <p>{{ r.text }}</p>

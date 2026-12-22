@@ -1,6 +1,6 @@
 // Generated from registry/sidebar/sidebar.spec.mjs: edit the spec, then run `pnpm generate`.
 // The sidebar as parts: holds the current page, the open sub-menus and the collapse, and reports `valueChange` and `collapsedChange`. Write the groups and items out inside a Nav.
-// <us-sidebar-root>: set `groups`, `value`, `collapsed` as properties, listen for "valuechange", "collapsedchange" (the event's detail); children fill the content.
+// <us-sidebar-root>: set `groups`, `value`, `collapsed`, `collapseBelow` as properties, listen for "valuechange", "collapsedchange" (the event's detail); children fill the content.
 import { createSidebar, type SidebarGroup } from '@uispace/core/sidebar'
 import { attr, slotted } from '@uispace/web/render'
 
@@ -11,6 +11,7 @@ export class SidebarRootElement extends HTMLElement {
     groups: undefined,
     value: undefined,
     collapsed: undefined,
+    collapseBelow: undefined,
     onValueChange: (detail) => this.dispatchEvent(new CustomEvent('valuechange', { detail })),
     onCollapsedChange: (detail) => this.dispatchEvent(new CustomEvent('collapsedchange', { detail })),
   })
@@ -46,6 +47,13 @@ export class SidebarRootElement extends HTMLElement {
     this.#controller.setCollapsed(value)
   }
 
+  #collapseBelow?: number
+  get collapseBelow(): number | undefined { return this.#collapseBelow }
+  set collapseBelow(value: number | undefined) {
+    this.#collapseBelow = value
+    this.#controller.setCollapseBelow(value)
+  }
+
   connectedCallback() {
     if (this.#unsubscribe) return
 
@@ -74,6 +82,7 @@ export class SidebarRootElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-collapsed', state.collapsed ? '' : undefined)
+      attr(n0, 'data-narrow', state.narrow)
       attr(n0, 'class', (this.className || undefined))
     }
     update()

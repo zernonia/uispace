@@ -1,8 +1,7 @@
 // Dot map: the land drawn as a grid of dots, with places glowing on it, each sized by its value
 // and breathing. Pointing at a place shows its value; the busiest places are listed beside it,
 // and a place that grows (live visitors, say) flashes.
-import { geoContains, geoBounds } from 'd3-geo'
-import type { Feature, Geometry } from 'geojson'
+import { geoPath } from 'd3-geo'
 import { store } from '@uispace/core/store'
 import { formatter } from '@uispace/core/chart-scale'
 import { whenVisible, speakTips } from '@uispace/core/chart-kit'
@@ -27,22 +26,48 @@ export function createDotMap(options: Options) {
   const seen = new Map<string, number>()
   const flash = new Map<string, number>()
 
-  // The grid: each cell's centre kept when it falls on land (boxes first, the exact test after).
+  // The grid: the land is drawn once through the projection (which clips it at the map's edges),
+  // then each row of dots is filled between the outline's crossings. One pass over the outline,
+  // instead of asking for every dot whether it is on land.
   const layout = () => {
     const list = features(geo, object).filter(notAntarctica)
     fit = fitWorld(list, proj, W)
-    const shapes = list.map((f: Feature<Geometry>) => ({ f, b: geoBounds(f) }))
     const step = Math.max(4, spacing)
-    let d = ''
-    for (let y = step / 2; y < fit.height; y += step) {
-      for (let x = step / 2; x < W; x += step) {
-        const ll = fit.projection.invert?.([x, y])
-        if (!ll) continue
-        const [lng, lat] = ll
-        const on = shapes.some(({ f, b: [[x0, y0], [x1, y1]] }) => lat >= y0 && lat <= y1 && (x0 <= x1 ? lng >= x0 && lng <= x1 : lng >= x0 || lng <= x1) && geoContains(f, ll))
-        if (on) d += `M${x.toFixed(1)} ${y.toFixed(1)}h0`
+    const cols = Math.ceil((W - step / 2) / step)
+    const rows = Math.ceil((fit.height - step / 2) / step)
+    const land = new Uint8Array(Math.max(0, cols * rows))
+    for (const f of list) {
+      const cross: number[][] = Array.from({ length: rows }, () => [])
+      let sx = 0, sy = 0, px = 0, py = 0
+      const edge = (x: number, y: number) => {
+        if (y !== py) {
+          const [x0, y0, x1, y1] = y > py ? [px, py, x, y] : [x, y, px, py]
+          // The rows whose centre line is in [y0, y1).
+          const to = Math.min(rows, Math.ceil((y1 - step / 2) / step))
+          for (let r = Math.max(0, Math.ceil((y0 - step / 2) / step)); r < to; r++) {
+            cross[r].push(x0 + ((r * step + step / 2 - y0) / (y1 - y0)) * (x1 - x0))
+          }
+        }
+        px = x
+        py = y
       }
+      const pen = {
+        beginPath() {},
+        moveTo(x: number, y: number) { sx = px = x; sy = py = y },
+        lineTo: edge,
+        closePath() { edge(sx, sy) },
+        arc() {},
+      }
+      geoPath(fit.projection, pen)(f)
+      cross.forEach((xs, r) => {
+        xs.sort((m, n) => m - n)
+        for (let i = 0; i + 1 < xs.length; i += 2) {
+          for (let c = Math.max(0, Math.ceil((xs[i] - step / 2) / step)); c < cols && c * step + step / 2 < xs[i + 1]; c++) land[r * cols + c] = 1
+        }
+      })
     }
+    let d = ''
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (land[r * cols + c]) d += `M${(c * step + step / 2).toFixed(1)} ${(r * step + step / 2).toFixed(1)}h0`
     dots = d
   }
 
@@ -132,7 +157,9 @@ export function createDotMap(options: Options) {
     },
     /** Lights the place at `index` (-1 clears). */
     highlight: setActive,
+    // The adapters hand every prop over again when they mount: the same land isn't laid out twice.
     setGeo(v: GeoInput) {
+      if (v === geo) return
       geo = v
       layout()
       refresh()
@@ -149,16 +176,19 @@ export function createDotMap(options: Options) {
       refresh()
     },
     setObject(v: string | undefined) {
+      if (v === object) return
       object = v
       layout()
       refresh()
     },
     setProjection(v: MapProjection | undefined) {
+      if (v === proj) return
       proj = v
       layout()
       refresh()
     },
     setSpacing(v: number | undefined) {
+      if ((v ?? 9) === spacing) return
       spacing = v ?? 9
       layout()
       refresh()

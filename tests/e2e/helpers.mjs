@@ -39,7 +39,7 @@ export async function startBrowser() {
   page.on('pageerror', (e) => errors.push(String(e)))
   // GPU driver performance notes (a test reading a WebGL canvas back, MapLibre's heatmap reading
   // its density buffer) are not page errors.
-  page.on('console', (m) => { if ((m.type() === 'error' || m.type() === 'warn') && !/GL Driver Message|^performance warning: READ-usage buffer/.test(m.text())) errors.push(m.text()) })
+  page.on('console', (m) => { if ((m.type() === 'error' || m.type() === 'warn') && !/GL Driver Message|^performance warning: READ-usage buffer|Automatic fallback to software WebGL/.test(m.text())) errors.push(m.text()) })
   return {
     page,
     errors,

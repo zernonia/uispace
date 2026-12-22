@@ -46,6 +46,8 @@ export class CoverflowElement extends HTMLElement {
     const n2list = keyed(n2, (item: any) => item.id, (item: any) => {
       const n3 = document.createElement('div')
       n3.setAttribute('data-slot', "coverflow-item")
+      n3.setAttribute('role', "group")
+      n3.setAttribute('aria-roledescription', "slide")
       const n4 = document.createComment('if')
       const n4show = toggle(n4, () => {
         const n5 = document.createElement('img')

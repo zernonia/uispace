@@ -7,5 +7,5 @@ const { controller, state } = useSidebarContext('Trigger')
 </script>
 
 <template>
-  <button type="button" data-slot="sidebar-toggle" :aria-label="state.toggleLabel" :aria-expanded="state.collapsed ? 'false' : 'true'" @click="controller.toggle()"></button>
+  <button type="button" data-slot="sidebar-toggle" :aria-label="state.toggleLabel" :aria-expanded="state.expanded ? 'true' : 'false'" @click="controller.toggle()"></button>
 </template>

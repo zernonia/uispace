@@ -9,6 +9,7 @@ export interface SidebarRootProps {
   groups?: SidebarGroup[]
   value?: string
   collapsed?: boolean
+  collapseBelow?: number
   onValueChange?: (event: { value: string }) => void
   onCollapsedChange?: (event: { collapsed: boolean }) => void
   children?: ReactNode
@@ -17,7 +18,7 @@ export interface SidebarRootProps {
 }
 
 export function SidebarRoot(props: SidebarRootProps) {
-  const [controller] = useState(() => createSidebar({ groups: props.groups, value: props.value, collapsed: props.collapsed }))
+  const [controller] = useState(() => createSidebar({ groups: props.groups, value: props.value, collapsed: props.collapsed, collapseBelow: props.collapseBelow }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['aside']>(null)
 
@@ -28,6 +29,7 @@ export function SidebarRoot(props: SidebarRootProps) {
   useEffect(() => controller.setGroups(props.groups), [controller, props.groups])
   useEffect(() => controller.setValue(props.value), [controller, props.value])
   useEffect(() => controller.setCollapsed(props.collapsed), [controller, props.collapsed])
+  useEffect(() => controller.setCollapseBelow(props.collapseBelow), [controller, props.collapseBelow])
   useEffect(() => {
     Reflect.set(root.current!, Symbol.for('uispace'), { name: 'sidebar', controller: controller, agent: {'actions':{'select':'Go to a page: pass the item id.','expand':'Open or close a sub-menu: pass its id.','toggle':'Collapse the sidebar to icons, or expand it.'}} })
     controller.mount(root.current!)
@@ -36,7 +38,7 @@ export function SidebarRoot(props: SidebarRootProps) {
 
   return (
     <SidebarContext.Provider value={{ controller, state }}>
-      <aside data-slot="sidebar" ref={root} data-collapsed={state.collapsed ? '' : undefined} className={props.className}>{props.children}</aside>
+      <aside data-slot="sidebar" ref={root} data-collapsed={state.collapsed ? '' : undefined} data-narrow={state.narrow} className={props.className}>{props.children}</aside>
     </SidebarContext.Provider>
   )
 }

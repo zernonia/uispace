@@ -46,7 +46,7 @@ onBeforeUnmount(() => {
                 {{ r.initials }}
               </span>
               <div><b>{{ r.name }}</b><small>{{ r.date }}</small></div>
-              <span data-slot="product-reviews-stars" :aria-label="r.starsLabel">{{ r.stars }}</span>
+              <span data-slot="product-reviews-stars" role="img" :aria-label="r.starsLabel">{{ r.stars }}</span>
             </header>
             <h3>{{ r.title }}</h3>
             <p>{{ r.text }}</p>

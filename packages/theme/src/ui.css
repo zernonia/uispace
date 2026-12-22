@@ -33,7 +33,7 @@
     }
 
     &:not([data-variant="default"]) [data-slot="alert-title"] {
-      color: color-mix(in oklab, var(--alert-tone) 78%, var(--ui-foreground));
+      color: light-dark(color-mix(in oklab, var(--alert-tone) 56%, var(--ui-foreground)), color-mix(in oklab, var(--alert-tone) 78%, var(--ui-foreground)));
     }
   }
 
@@ -890,6 +890,9 @@
   [data-slot="toggle-group"][data-us] {
     position: relative;
     display: inline-flex;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
     isolation: isolate;
   }
 

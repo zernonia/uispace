@@ -9,7 +9,7 @@ import { SidebarRoot } from './sidebar-root'
   selector: 'us-sidebar-trigger',
   host: { style: 'display: contents' },
   template: `
-    <button type="button" data-slot="sidebar-toggle" [attr.aria-label]="state().toggleLabel" [attr.aria-expanded]="state().collapsed ? 'false' : 'true'" (click)="controller.toggle()"></button>
+    <button type="button" data-slot="sidebar-toggle" [attr.aria-label]="state().toggleLabel" [attr.aria-expanded]="state().expanded ? 'true' : 'false'" (click)="controller.toggle()"></button>
   `,
 })
 export class SidebarTrigger {

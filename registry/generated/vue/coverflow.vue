@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
 <template>
   <div data-slot="coverflow" tabindex="0" role="group" aria-roledescription="carousel" ref="root">
     <div data-slot="coverflow-stage">
-      <div v-for="item in state.items" :key="item.id" data-slot="coverflow-item" :data-id="item.id" :aria-label="item.title" :style="{ '--coverflow-color': item.color }">
+      <div v-for="item in state.items" :key="item.id" data-slot="coverflow-item" role="group" aria-roledescription="slide" :data-id="item.id" :aria-label="item.title" :style="{ '--coverflow-color': item.color }">
         <img v-if="item.image" data-slot="coverflow-image" alt="" draggable="false" decoding="async" :src="item.image" />
         <span data-slot="coverflow-title">{{ item.title }}</span>
       </div>

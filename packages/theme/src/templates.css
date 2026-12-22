@@ -56,6 +56,26 @@
   [data-template-layout="app"] {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
+    container-type: inline-size;
+
+    /* On a phone the sidebar is a bar on top (its collapseBelow). */
+    &:has([data-slot="sidebar"][data-narrow]) {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+
+      & > [data-slot="template-aside"] {
+        z-index: 10;
+        height: auto;
+        border-right: 0;
+        background: none;
+
+        & [data-slot="sidebar"] {
+          height: auto;
+          border-width: 0 0 1px;
+          border-radius: 0;
+        }
+      }
+    }
   }
 
   [data-slot="template-aside"] {

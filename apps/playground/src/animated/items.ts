@@ -500,7 +500,11 @@ export const goals = [
 ]
 export const shuffleGoals = <T extends { value: number }>(d: T[]) => d.map((g) => ({ ...g, value: Math.round(20 + Math.random() * 80) }))
 export const gaugeZones = [{ to: 40, tone: 'bad' as const }, { to: 70, tone: 'warn' as const }, { to: 100, tone: 'good' as const }]
-export const nextScore = (v: number) => Math.round(Math.max(5, Math.min(98, v + (Math.random() - 0.5) * 70)))
+/** Another score between 5 and 98, always at least 8 away: a new value that lands on the old one looks broken. */
+export const nextScore = (v: number) => {
+  const step = Math.round(8 + Math.random() * 27) * (Math.random() < 0.5 ? -1 : 1)
+  return v + step < 5 || v + step > 98 ? v - step : v + step
+}
 export const browsers = [
   { label: 'Chrome', value: 6420 }, { label: 'Safari', value: 2980 }, { label: 'Firefox', value: 1150 }, { label: 'Edge', value: 860 }, { label: 'Other', value: 410 },
 ]

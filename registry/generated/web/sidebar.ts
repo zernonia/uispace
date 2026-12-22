@@ -1,6 +1,6 @@
 // Generated from registry/sidebar/sidebar.spec.mjs: edit the spec, then run `pnpm generate`.
 // App navigation in labelled groups, with nested items that unfold, an active pill that glides to the current page, and a collapse to icons.
-// <us-sidebar>: set `groups`, `value`, `collapsed` as properties, listen for "valuechange", "collapsedchange" (the event's detail).
+// <us-sidebar>: set `groups`, `value`, `collapsed`, `collapseBelow` as properties, listen for "valuechange", "collapsedchange" (the event's detail).
 import { createSidebar, type SidebarGroup } from '@uispace/core/sidebar'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
 
@@ -10,6 +10,7 @@ export class SidebarElement extends HTMLElement {
     groups: undefined,
     value: undefined,
     collapsed: undefined,
+    collapseBelow: undefined,
     onValueChange: (detail) => this.dispatchEvent(new CustomEvent('valuechange', { detail })),
     onCollapsedChange: (detail) => this.dispatchEvent(new CustomEvent('collapsedchange', { detail })),
   })
@@ -40,6 +41,13 @@ export class SidebarElement extends HTMLElement {
   set collapsed(value: boolean | undefined) {
     this.#collapsed = value
     this.#controller.setCollapsed(value)
+  }
+
+  #collapseBelow?: number
+  get collapseBelow(): number | undefined { return this.#collapseBelow }
+  set collapseBelow(value: number | undefined) {
+    this.#collapseBelow = value
+    this.#controller.setCollapseBelow(value)
   }
 
   connectedCallback() {
@@ -191,9 +199,10 @@ export class SidebarElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-collapsed', state.collapsed ? '' : undefined)
+      attr(n0, 'data-narrow', state.narrow)
       attr(n0, 'class', (this.className || undefined))
       attr(n6, 'aria-label', state.toggleLabel)
-      attr(n6, 'aria-expanded', state.collapsed ? 'false' : 'true')
+      attr(n6, 'aria-expanded', state.expanded ? 'true' : 'false')
       n9list(state.groups)
     }
     update()

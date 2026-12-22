@@ -30,6 +30,7 @@ export function mount(root: HTMLElement) {
   const b0 = document.createElement('us-sidebar')
   Object.assign(b0, { groups: menu })
   Object.assign(b0, { value: 'overview' })
+  Object.assign(b0, { collapseBelow: 720 })
   const b1 = document.createElement('us-dashboard-kpis')
   Object.assign(b1, { items: kpis })
   Object.assign(b1, { heading: 'Good morning, Ada. Here’s the last 30 days.' })

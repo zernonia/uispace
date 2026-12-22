@@ -64,7 +64,10 @@ export function createConfetti(options: ConfettiOptions = {}): Confetti {
       ctx.restore()
     }
     frame = pieces.length ? requestAnimationFrame(tick) : 0
-    if (!frame) last = 0
+    if (!frame) {
+      last = 0
+      canvas!.hidden = true
+    }
   }
   const api: Confetti = {
     getState: () => NONE,
@@ -79,6 +82,14 @@ export function createConfetti(options: ConfettiOptions = {}): Confetti {
     },
     burst(x, y) {
       if (!canvas || still.matches) return
+      // The canvas is there only while pieces fly, and moves in from the page's right edge if it
+      // would reach past it (that would let the page scroll sideways).
+      if (canvas.hidden || !frame) {
+        canvas.style.left = ''
+        canvas.hidden = false
+        const past = canvas.getBoundingClientRect().right - document.documentElement.clientWidth
+        if (past > 0) canvas.style.left = `calc(50% - ${Math.ceil(past)}px)`
+      }
       const box = canvas.getBoundingClientRect()
       const r = root!.getBoundingClientRect()
       const ox = (x ?? r.left + r.width / 2) - box.left
