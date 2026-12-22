@@ -83,8 +83,11 @@ Restyle with CSS, not by editing the component:
   root. No `cn()` or `tailwind-merge`: the component carries no classes of its own to merge with.
 - **Parts**: every part has a `data-slot`, e.g. `[data-slot="pricing-slider-thumb"]`; a part that is
   a UI SDK primitive (popover, radio group, tabs, tree, menu) is named by `data-part`.
-- **Motion**: transitions and entry animations are theme CSS: change the spring tokens, or set
-  `transition` / `animation` (`none` to turn one off) on a part. Gesture springs are set in core.
+- **Motion**: don't invent spring values. Use the three springs (snappy, bouncy, gentle), then tune
+  the feel with `--us-motion-scale` (how long everything takes, 1 as designed) and
+  `--us-motion-bounce` (0 to 0.95, how far the JavaScript springs overshoot), on `:root` or on one
+  component. Transitions and entry animations are theme CSS: `transition` / `animation` on a part
+  (`none` to turn one off). Which spring when: [references/restyle.md](references/restyle.md).
 - **Light and dark**: the theme follows `color-scheme`. Force a scheme on part of a page with
   `data-us-scheme="light"` or `"dark"`.
 - The theme sits in a cascade layer, so the project's own CSS always wins without `!important`.

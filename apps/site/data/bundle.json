@@ -131,18 +131,18 @@
     }
   ],
   "theme": {
-    "bytes": 715267,
-    "gzip": 119520,
+    "bytes": 715447,
+    "gzip": 119578,
     "files": [
       {
         "file": "blocks-4.css",
-        "bytes": 99847,
-        "gzip": 17909
+        "bytes": 99913,
+        "gzip": 17946
       },
       {
         "file": "ui-4.css",
-        "bytes": 83097,
-        "gzip": 15594
+        "bytes": 83142,
+        "gzip": 15607
       },
       {
         "file": "ui.css",
@@ -181,8 +181,8 @@
       },
       {
         "file": "charts-2.css",
-        "bytes": 28956,
-        "gzip": 5198
+        "bytes": 29025,
+        "gzip": 5211
       },
       {
         "file": "data.css",
@@ -271,13 +271,13 @@
       "name": "@uispace/core",
       "version": "0.3.3",
       "description": "Framework-free motion and gesture core for uispace.",
-      "packed": 508131,
-      "unpacked": 2391332,
+      "packed": 508710,
+      "unpacked": 2392718,
       "files": 618,
       "parts": {
         "code": 1190890,
         "docs": 1142106,
-        "skill": 15447,
+        "skill": 16833,
         "other": 42889
       },
       "dependencies": [
@@ -293,11 +293,11 @@
       "name": "@uispace/theme",
       "version": "0.3.3",
       "description": "uispace's soft, tactile theme for UI SDK components in every framework, with spring motion built in.",
-      "packed": 149332,
-      "unpacked": 898135,
+      "packed": 149511,
+      "unpacked": 898591,
       "files": 30,
       "parts": {
-        "code": 895361,
+        "code": 895817,
         "docs": 0,
         "skill": 0,
         "other": 2774
@@ -334,7 +334,7 @@
       "name": "@uispace/maps",
       "version": "0.3.3",
       "description": "uispace maps: drawn world maps (d3-geo) and tile maps (MapLibre), and the blocks built on them.",
-      "packed": 33660,
+      "packed": 33667,
       "unpacked": 144486,
       "files": 49,
       "parts": {
@@ -494,32 +494,32 @@
     {
       "label": "Dock in React",
       "note": "A springy one: the component, its controller and the parts of anime.js it animates with",
-      "bytes": 38732,
-      "gzip": 15651
+      "bytes": 39070,
+      "gzip": 15815
     },
     {
       "label": "Swipe deck in React",
       "note": "A gesture one: drag, fling and spring from UI SDK and anime.js",
-      "bytes": 49359,
-      "gzip": 19677
+      "bytes": 49704,
+      "gzip": 19836
     },
     {
       "label": "Dock and swipe deck together",
       "note": "Both at once: anime.js and UI SDK are paid for once, then shared",
-      "bytes": 51778,
-      "gzip": 20532
+      "bytes": 52123,
+      "gzip": 20701
     },
     {
       "label": "Dock as a Web Component",
       "note": "The springy one again, with no framework at all",
-      "bytes": 39937,
-      "gzip": 16073
+      "bytes": 40275,
+      "gzip": 16235
     },
     {
       "label": "anime.js, as uispace uses it",
       "note": "animate, spring and the timeline, the parts the controllers import",
-      "bytes": 56195,
-      "gzip": 22050
+      "bytes": 56537,
+      "gzip": 22235
     },
     {
       "label": "MapLibre GL",

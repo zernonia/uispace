@@ -13,7 +13,8 @@ to restyle only what is inside it.
 | `--ui-background`, `--ui-foreground`, `--ui-border` | Surfaces, text, hairlines |
 | `--ui-radius`, `--ui-spacing` | Corner radius; the spacing unit every size is a multiple of |
 | `--ui-font-sans` | The type |
-| `--us-spring-snappy`, `--us-spring-bouncy` (and their `-duration`) | Motion; zero under reduced motion |
+| `--us-spring-snappy`, `--us-spring-bouncy`, `--us-spring-gentle` (and their `-duration`) | Motion; zero under reduced motion |
+| `--us-motion-scale`, `--us-motion-bounce` | The speed of all motion; the overshoot of the JavaScript springs |
 | `--us-selected-bg` | The tinted fill of selected, pressed and current states |
 | `--us-primary-ink`, `--us-ink-ok`, `--us-ink-warn`, `--us-ink-danger` | Coloured text that keeps 4.5:1 |
 
@@ -49,10 +50,32 @@ The theme sits in a cascade layer, so the project's own CSS wins without `!impor
 
 ## Motion
 
+Which spring when:
+
+| Spring | For | Example |
+| --- | --- | --- |
+| Snappy | Answering a press, and anything used many times a day | a menu opening, a tab pill, a row reordering |
+| Bouncy | Small things that should feel alive | a badge popping in, a like, a tick |
+| Gentle | Large things that travel | a panel or a hero's picture arriving |
+
+Then tune by eye, on `:root` or on one component:
+
+```css
+:root { --us-motion-scale: 0.8; }                 /* everything a fifth quicker */
+[data-slot="sheet"] { --us-motion-bounce: 0; }    /* this one never overshoots */
+```
+
+- Feels slow: lower the scale to 0.8 before changing anything else.
+- Feels loose or toy-like: bounce 0 to 0.15. Playful: 0.3 to 0.5.
+- The bigger the thing, the less it should bounce.
+- `--us-motion-bounce` works on the springs in `@uispace/core` (drags, throws, sliding pills,
+  reordering). CSS transitions follow the scale only; give them another spring token instead.
+- Leave reduced motion alone: it already takes everything to 0.
+
 Transitions and entry animations are theme CSS. Retune every component with the spring tokens on
 `:root` (inside `@media (prefers-reduced-motion: no-preference)`, so reduced motion still takes
 them to 0), or set `transition` / `animation` on one part (`animation: none` turns an entry off).
-Gesture springs (deck throws, sheet snaps, swipes) are set per component in `@uispace/core`.
+A gesture spring keeps the speed the hand gave it.
 
 ## Light and dark
 
