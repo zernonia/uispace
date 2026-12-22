@@ -3,6 +3,18 @@
   "date": "2026-12-22",
   "notes": [
    {
+    "text": "Redesign three templates around heroes you can try",
+    "kind": "new",
+    "pro": false,
+    "commit": "fa0f439"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "f8538f4"
+   },
+   {
     "text": "Templates: the scenes behind the heroes show again",
     "kind": "improved",
     "pro": false,
@@ -51,7 +63,20 @@
     "commit": "9e13245"
    }
   ],
-  "added": []
+  "added": [
+   {
+    "slug": "hero-booking",
+    "pro": false
+   },
+   {
+    "slug": "hero-calendar",
+    "pro": false
+   },
+   {
+    "slug": "hero-request",
+    "pro": false
+   }
+  ]
  },
  {
   "date": "2026-12-19",
