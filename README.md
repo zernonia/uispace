@@ -18,7 +18,12 @@
 
 # uispace
 
-**Animated UI for every framework.** 379 components, blocks, charts, maps and page templates for **React, Vue, Svelte, Solid, Angular and Web Components**. You copy them into your project and they are yours to change.
+**Animated UI for every framework.** 382 components, blocks, charts, maps and page templates for **React, Vue, Svelte, Solid, Angular and Web Components**. You copy them into your project and they are yours to change.
+
+<p align="center">
+  <a href="https://uispace.dev/c/swipe-deck/"><img src=".github/media/swipe-deck.gif" alt="A swipe deck: photo cards thrown to the side with a spring" width="49%"></a>
+  <a href="https://uispace.dev/c/dock/"><img src=".github/media/dock.gif" alt="A dock whose icons grow as the pointer passes" width="49%"></a>
+</p>
 
 - **The same component in six frameworks.** Behaviour is written once in a framework-free core, so a swipe deck feels the same in Angular as it does in React.
 - **You own the code.** A component is a small file in your project, not a dependency you wait on.
