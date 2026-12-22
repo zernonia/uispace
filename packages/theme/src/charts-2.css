@@ -1619,20 +1619,28 @@
   [data-slot="brush-area-chart-handle"] {
     position: absolute;
     top: 50%;
-    width: 10px;
+    width: 24px;
     height: 26px;
     translate: -50% -50%;
     border-radius: 4px;
-    background: var(--ui-primary);
-    box-shadow: var(--us-shadow-sm);
     cursor: ew-resize;
     outline: none;
     transition: scale 200ms var(--us-spring-bouncy);
 
+    /* A 10px grip in the middle of 24px to take hold of. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 7px;
+      border-radius: 4px;
+      background: var(--ui-primary);
+      box-shadow: var(--us-shadow-sm);
+    }
+
     &::after {
       content: "";
       position: absolute;
-      inset: 7px 3.5px;
+      inset: 7px 10.5px;
       border-inline: 1px solid color-mix(in oklab, white 70%, transparent);
     }
 

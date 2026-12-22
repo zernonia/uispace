@@ -846,7 +846,8 @@
     }
 
     & small {
-      color: var(--ui-muted-foreground);
+      /* On a tinted ground the muted colour alone is too faint. */
+      color: color-mix(in oklab, var(--ui-foreground) 25%, var(--ui-muted-foreground));
       font-size: 0.75rem;
     }
 

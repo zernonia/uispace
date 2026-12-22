@@ -1228,7 +1228,7 @@
   },
   "devDependencies": {
     "@ui-sdk/core": "0.1.0-beta.24",
-    "animejs": "^5.0.0"
+    "animejs": "^5.1.0"
   },
   "dependencies": {
     "qrcode-generator": "^2.0.4"

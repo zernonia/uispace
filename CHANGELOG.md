@@ -17,6 +17,7 @@ Five more heroes you can try, a complete sign-in page, and seven redesigned temp
 - Seven templates are redesigned around them: Company, Blog and changelog, Sign-in, AI research agent, Print magazine, Architecture practice and Kids learning. Developer tool now ends on its sign-up.
 - Pictures where blocks used to draw: `hero-split` takes an `image`, `features-tabs` an `image` per tab, and `features-scroll` an `image` or a few `lines` per step.
 - `logos-cycle` and `logos-marquee` draw a simple mark beside each name, or show your own files with `{ name, src }`.
+- Easier to press and read: the dots in `hero-app` and the grips of the brush chart have 24px to press, and times on an amber event in the dark agenda are clearer. Tested with anime.js 5.1.
 
 ## 0.3.2 (22 December 2026)
 

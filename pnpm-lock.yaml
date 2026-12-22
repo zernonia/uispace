@@ -111,8 +111,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/web
       animejs:
-        specifier: ^5.0.0
-        version: 5.0.0(@types/three@0.187.0)(three@0.187.0)
+        specifier: ^5.1.0
+        version: 5.1.0(@types/three@0.187.0)(three@0.187.0)
       lucide:
         specifier: ^1.88.0
         version: 1.88.0
@@ -259,8 +259,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/web
       animejs:
-        specifier: ^5.0.0
-        version: 5.0.0(@types/three@0.187.0)(three@0.187.0)
+        specifier: ^5.1.0
+        version: 5.1.0(@types/three@0.187.0)(three@0.187.0)
       lucide:
         specifier: ^1.88.0
         version: 1.88.0
@@ -357,6 +357,8 @@ importers:
         specifier: ~6.0.0
         version: 6.0.3
 
+  packages/cli: {}
+
   packages/core:
     dependencies:
       qrcode-generator:
@@ -367,8 +369,8 @@ importers:
         specifier: 0.1.0-beta.24
         version: 0.1.0-beta.24
       animejs:
-        specifier: ^5.0.0
-        version: 5.0.0(@types/three@0.187.0)(three@0.187.0)
+        specifier: ^5.1.0
+        version: 5.1.0(@types/three@0.187.0)(three@0.187.0)
 
   packages/maps:
     dependencies:
@@ -395,8 +397,8 @@ importers:
         specifier: 0.1.0-beta.24
         version: 0.1.0-beta.24
       animejs:
-        specifier: ^5.0.0
-        version: 5.0.0(@types/three@0.187.0)(three@0.187.0)
+        specifier: ^5.1.0
+        version: 5.1.0(@types/three@0.187.0)(three@0.187.0)
       maplibre-gl:
         specifier: ^5.24.1
         version: 5.24.1
@@ -2041,8 +2043,8 @@ packages:
   ajv@8.20.0:
     resolution: {integrity: sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==}
 
-  animejs@5.0.0:
-    resolution: {integrity: sha512-2TpH4YlpqUT9PKELB54R323vwtPrh0FXQywZEMy4vbCPnMGVrqbaoA26elR1YKRUDWnMktzmMOtp4pPDIo7AsA==}
+  animejs@5.1.0:
+    resolution: {integrity: sha512-T/4rpAwK5rkdZ5qtmMThPm5nW1pkFvPRWN2iU3Inqp4LfJSwGdLCx+keG13hAxbiar9I6EdcIBe7lP5DdzrOsg==}
     peerDependencies:
       '@types/three': '>=0.150.0'
       three: '>=0.150.0'
@@ -4951,7 +4953,7 @@ snapshots:
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
 
-  animejs@5.0.0(@types/three@0.187.0)(three@0.187.0):
+  animejs@5.1.0(@types/three@0.187.0)(three@0.187.0):
     optionalDependencies:
       '@types/three': 0.187.0
       three: 0.187.0
