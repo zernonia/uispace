@@ -56,7 +56,7 @@
 
     &:empty { display: none; }
     &[data-tone="ok"] { color: var(--us-ink-ok); }
-    &[data-tone="fail"] { color: var(--ui-destructive); }
+    &[data-tone="fail"] { color: var(--us-ink-danger); }
   }
 
   [data-slot="block-figures"] {
@@ -525,7 +525,7 @@
     & p { color: var(--ui-muted-foreground); line-height: 1.55; }
   }
 
-  [data-slot="product-reviews-stars"] { color: oklch(0.78 0.15 80); letter-spacing: 0.08em; }
+  [data-slot="product-reviews-stars"] { color: light-dark(oklch(0.64 0.15 65), oklch(0.78 0.15 80)); letter-spacing: 0.08em; }
 
   [data-slot="ticket-checkout-form"] {
     display: grid;
@@ -549,7 +549,7 @@
     & span { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-weight: 650; }
   }
 
-  [data-slot="ticket-checkout-error"] { color: var(--ui-destructive); font-size: 0.8125rem; }
+  [data-slot="ticket-checkout-error"] { color: var(--us-ink-danger); font-size: 0.8125rem; }
 
   [data-slot="ticket-checkout-stage"] {
     display: grid;
@@ -875,7 +875,7 @@
   }
 
   [data-slot="launch-countdown-thanks"] { padding: 10px 16px; border-radius: 999px; background: color-mix(in oklab, var(--ui-primary) 14%, transparent); animation: us-rise 360ms cubic-bezier(0.2, 0.9, 0.3, 1); }
-  [data-slot="launch-countdown-error"] { color: var(--ui-destructive); font-size: 0.8125rem; }
+  [data-slot="launch-countdown-error"] { color: var(--us-ink-danger); font-size: 0.8125rem; }
   [data-slot="launch-countdown-people"] { display: flex; align-items: center; gap: 10px; & small { color: var(--ui-muted-foreground); } }
 
   [data-slot="shortcuts-panel"] > :not(header) { max-width: 46rem; margin-inline: auto; }

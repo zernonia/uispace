@@ -161,7 +161,7 @@
 
       & > svg,
       & [data-slot="alert-title"] {
-        color: var(--ui-destructive);
+        color: var(--us-ink-danger);
       }
     }
   }

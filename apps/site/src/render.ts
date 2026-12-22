@@ -230,13 +230,14 @@ export function sidebar(catalog: Entry[], route: Route) {
     const own = catalog.filter((c) => c.kind === k.id)
     // Listed again under Primitives, linking to their Parts section; their own group stays the current one.
     const also = k.id === 'primitive' ? catalog.filter((c) => c.parts) : []
+    // The count is the group's own, the same as on its page.
     const items = [...own, ...also]
     const open = route.page === 'browse' ? route.kind === k.id : own.some((i) => i.slug === active)
     // uispace's own collapsible (UI SDK's, animated by @uispace/theme).
     return `<ui-collapsible class="side-group" data-slot="collapsible" data-kind="${k.id}"${open ? ' default-open data-open' : ''}>
-      <ui-collapsible-trigger><button type="button" class="side-summary" data-slot="collapsible-trigger" aria-expanded="${open}"${open ? ' data-open' : ''}>${kindIcon(k.id)}<span>${k.label}</span><small>${items.length}</small></button></ui-collapsible-trigger>
-      <ui-collapsible-panel data-slot="collapsible-panel"${open ? ' data-open' : ' hidden'}><div class="side-items"><a class="side-item side-all" href="${href.browse(k.id)}"${route.page === 'browse' && route.kind === k.id ? ' aria-current="page"' : ''}>${icon('browse')}<span>All ${esc(k.label.toLowerCase())}</span><small>${items.length}</small></a>${items
-        .map((i) => `${also.includes(i) ? `<a class="side-item" href="${href.detail(i.slug)}#parts" data-alias data-search="${esc(`${i.title} ${i.slug} ${k.label} parts`.toLowerCase())}">` : `<a class="side-item" href="${href.detail(i.slug)}" data-search="${esc(`${i.title} ${i.slug} ${k.label}`.toLowerCase())}"${i.slug === active ? ' aria-current="page"' : ''}>`}<span>${esc(i.title)}</span>${i.pro ? '<i class="tag-pro" data-slot="badge" data-variant="warning">PRO</i>' : ''}${i.parts ? '<i class="tag-parts" data-slot="badge" title="Also comes as parts">PARTS</i>' : ''}</a>`)
+      <ui-collapsible-trigger><button type="button" class="side-summary" data-slot="collapsible-trigger" aria-expanded="${open}"${open ? ' data-open' : ''}>${kindIcon(k.id)}<span>${k.label}</span><small>${own.length}</small></button></ui-collapsible-trigger>
+      <ui-collapsible-panel data-slot="collapsible-panel"${open ? ' data-open' : ' hidden'}><div class="side-items"><a class="side-item side-all" href="${href.browse(k.id)}"${route.page === 'browse' && route.kind === k.id ? ' aria-current="page"' : ''}>${icon('browse')}<span>All ${esc(k.label.toLowerCase())}</span><small>${own.length}</small></a>${items
+        .map((i) => `${i === also[0] ? '<p class="side-also">Also as parts</p>' : ''}${also.includes(i) ? `<a class="side-item" href="${href.detail(i.slug)}#parts" data-alias data-search="${esc(`${i.title} ${i.slug} ${k.label} parts`.toLowerCase())}">` : `<a class="side-item" href="${href.detail(i.slug)}" data-search="${esc(`${i.title} ${i.slug} ${k.label}`.toLowerCase())}"${i.slug === active ? ' aria-current="page"' : ''}>`}<span>${esc(i.title)}</span>${i.pro ? '<i class="tag-pro" data-slot="badge" data-variant="warning">PRO</i>' : ''}${i.parts ? '<i class="tag-parts" data-slot="badge" title="Also comes as parts">PARTS</i>' : ''}</a>`)
         .join('')}</div></ui-collapsible-panel>
     </ui-collapsible>`
   }).join('')

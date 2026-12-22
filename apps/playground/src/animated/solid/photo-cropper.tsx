@@ -7,7 +7,7 @@ export function Example() {
   const log = useLog()
   return (
     <div class="demo-scene scene-board">
-      <PhotoCropper image={'https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1600&q=75'} alt={'Mount Fuji behind the Chureito pagoda'} aspect={4 / 3} aspects={cropAspects} onCropChange={(e) => log(`Crop ${e.pixels.width} × ${e.pixels.height} at ${e.pixels.x}, ${e.pixels.y}`)} />
+      <PhotoCropper image={'https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1200&q=75'} alt={'Mount Fuji behind the Chureito pagoda'} aspect={4 / 3} aspects={cropAspects} onCropChange={(e) => log(`Crop ${e.pixels.width} × ${e.pixels.height} at ${e.pixels.x}, ${e.pixels.y}`)} />
     </div>
   )
 }

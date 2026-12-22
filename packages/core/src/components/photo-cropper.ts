@@ -80,7 +80,8 @@ export function createPhotoCropper(options: Options) {
       alt: opts.alt ?? '',
       ready: !!natural.w,
       frame: { w: `${f.w}px`, h: `${f.h}px` },
-      media: { w: `${natural.w}px`, h: `${natural.h}px`, x: `${x}px`, y: `${y}px`, zoom: String(zoom), scale: String(b.k * zoom), rotate: `${rotation}deg` },
+      // Its own size until it is measured, not none.
+      media: { w: natural.w ? `${natural.w}px` : 'auto', h: natural.h ? `${natural.h}px` : 'auto', x: `${x}px`, y: `${y}px`, zoom: String(zoom), scale: String(b.k * zoom), rotate: `${rotation}deg` },
       zoom,
       zoomText: `${zoom.toFixed(1)}×`,
       zoomMin: '1',

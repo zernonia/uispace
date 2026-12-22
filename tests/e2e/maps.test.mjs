@@ -176,12 +176,29 @@ for (const fw of FRAMEWORKS) {
     assert.equal(await attr('#route-map [data-slot=route-map-route]', 'aria-pressed', 1), 'true', 'the second route chosen')
     const eta = await textOf('#route-map [data-slot=route-map-trip] p b')
     assert.equal(eta, '11 min')
+    // A trip too long to end while a busy machine catches up: the second press must find Pause.
+    await p.$eval('#route-map [data-slot=route-map]', (e) => e[Symbol.for('uispace')].controller.setPlayback(60))
     await tap('#route-map [data-slot=route-map-play]')
     assert.equal(await count('#route-map [data-slot=route-map][data-playing]'), 1, 'playing')
     await wait(2500)
     assert.notEqual(await textOf('#route-map [data-slot=route-map-trip] p small'), '5.7 km to go', 'counting down')
     await tap('#route-map [data-slot=route-map-play]')
     assert.equal(await count('#route-map [data-slot=route-map][data-playing]'), 0, 'paused')
+    // A press that lands just as the trip ends was meant for Pause: it doesn't start it over.
+    assert.deepEqual(await p.$eval('#route-map [data-slot=route-map]', async (e) => {
+      const c = e[Symbol.for('uispace')].controller
+      const b = e.querySelector('[data-slot=route-map-play]')
+      c.setPlayback(1)
+      c.seek(0.9)
+      const off = c.subscribe(() => { if (c.getState().done) { off(); b.click() } })
+      c.play()
+      await new Promise((r) => setTimeout(r, 900))
+      const after = c.getState().playing
+      b.click()
+      const again = c.getState().playing
+      c.pause()
+      return [after, again]
+    }), [false, true], 'a late Pause leaves it ended; Play again works')
 
     // Cluster map: bubbles of points; clicking one zooms in and splits it.
     await visit('cluster-map')

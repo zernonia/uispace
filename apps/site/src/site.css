@@ -350,6 +350,13 @@ h3 {
 
 }
 
+/* Components of other groups listed again: not part of the group's count. */
+.side-also {
+  margin: 10px 10px 4px;
+  color: var(--faint);
+  font-size: 11.5px;
+}
+
 .side-all {
   justify-content: flex-start;
   color: var(--text);
@@ -1193,7 +1200,7 @@ h1.with-icon {
   }
 
   & [data-slot="flow-canvas"] {
-    height: min(68vh, 560px);
+    height: var(--stage-fill);
     border: 0;
     border-radius: 0;
   }
@@ -1571,6 +1578,24 @@ h1.with-icon {
 
   & .stage-preview > .frame {
     width: min(100%, 40rem);
+  }
+}
+
+/* Workspaces and maps fill the window under the bar. */
+[data-page="preview"] .preview-page .stage-preview:has(> .frame > :is(.scene-flow, .scene-board, .scene-map, .scene-tiles)) {
+  --stage-fill: calc(100dvh - var(--preview-bar));
+}
+
+/* On a wide screen a single component sits on a stage of its own size, near the top, not lost in
+   the middle of the window. Blocks, templates, maps, scenes and workspaces keep the whole page. */
+@media (min-width: 900px) {
+  .preview-page:not(:is([data-kind="block"], [data-kind="template"], [data-kind="map"], [data-kind="webgl"], [data-kind="three"])) .stage-preview:not(:has(> .frame > :is(.scene-flow, .scene-board, .scene-map, .scene-tiles))) {
+    justify-self: center;
+    width: min(100% - 48px, 64rem);
+    min-height: min(30rem, 100dvh - var(--preview-bar) - 48px);
+    margin: 24px 0;
+    border: 1px solid var(--line);
+    border-radius: 14px;
   }
 }
 

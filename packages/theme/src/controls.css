@@ -707,6 +707,11 @@
   [data-slot="command-shortcut"] {
     font-family: var(--ui-font-sans);
   }
+
+  /* A field's error reads at full contrast, not in the fill's red. */
+  [data-slot="field-error"] {
+    color: var(--us-ink-danger);
+  }
 }
 
 @keyframes us-btn-spin { to { rotate: 1turn; } }

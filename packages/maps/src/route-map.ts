@@ -45,6 +45,8 @@ export function createRouteMap(options: Options) {
   let selected = options.selected && routes.some((r) => r.id === options.selected) ? options.selected : routes[0]?.id ?? ''
   let progress = 0
   let playing = false
+  // When the trip last ended: a press meant for Pause can land just after, on Play again.
+  let arrived = -Infinity
   let ready = false
   let view: ReturnType<typeof openMap> | null = null
   let vehicle: Marker | null = null
@@ -192,6 +194,7 @@ export function createRouteMap(options: Options) {
     select(id: string) {
       if (!routes.some((r) => r.id === id) || id === selected) return
       selected = id
+      arrived = -Infinity
       cum = lengths(route())
       api.pause()
       progress = 0
@@ -219,6 +222,7 @@ export function createRouteMap(options: Options) {
         onComplete: () => {
           progress = 1
           playing = false
+          arrived = performance.now()
           run = null
           move()
           refresh()
@@ -236,11 +240,12 @@ export function createRouteMap(options: Options) {
     },
     toggle() {
       if (playing) api.pause()
-      else api.play()
+      else if (performance.now() - arrived > 350) api.play()
     },
     /** Jumps the vehicle to fraction `t` (0–1) of the route. */
     seek(t: number) {
       api.pause()
+      arrived = -Infinity
       progress = Math.max(0, Math.min(1, t))
       move()
       refresh()

@@ -76,6 +76,15 @@ function baseline(gl: WebGL2RenderingContext, width: number, height: number) {
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT)
 }
 
+// Compiling a shader can take the browser a second, and asking for the result waits for it. Inside
+// a stage's frame, `program` only starts the work and says it isn't done yet (by throwing PENDING);
+// the stage tries again next frame, so the page stays responsive meanwhile. `jobs` holds the
+// compiles of the stage whose frame is running; outside one, `program` compiles there and then.
+type Job = { program: WebGLProgram; shaders: WebGLShader[] }
+type Jobs = Map<string, Job>
+const PENDING = 'uispace: shader still compiling'
+let jobs: Jobs | undefined
+
 /**
  * Runs `make` the first time the canvas comes on screen (and again after the shared context
  * is lost and restored), then draws frames only while the canvas is on screen and the tab
@@ -97,11 +106,17 @@ export function createStage(canvas: HTMLCanvasElement, make: (scene: Scene) => R
   let visible = false
   let awake = true
   let lost = gl.isContextLost()
+  const compiling: Jobs = new Map()
+  // Without a working GPU each frame is painted by the processor and holds the page up. After a few
+  // slow frames in a row the picture is drawn at half the resolution (a quarter if that is not enough) and stretched.
+  let quality = 1
+  let slow = 0
 
   const member: Member = {
     lost() {
       lost = true
       sleep()
+      compiling.clear()
       renderer = undefined
       stage.scene = undefined
     },
@@ -113,7 +128,7 @@ export function createStage(canvas: HTMLCanvasElement, make: (scene: Scene) => R
   host.members.add(member)
 
   const fit = () => {
-    const dpr = Math.min(devicePixelRatio || 1, 2)
+    const dpr = Math.min(devicePixelRatio || 1, 2) * quality
     const w = Math.max(1, Math.round(canvas.clientWidth * dpr))
     const h = Math.max(1, Math.round(canvas.clientHeight * dpr))
     if (w === scene.width && h === scene.height && dpr === scene.dpr && canvas.width === w) return false
@@ -139,17 +154,37 @@ export function createStage(canvas: HTMLCanvasElement, make: (scene: Scene) => R
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60
     last = now
     if (!still.matches) scene.time += dt
+    if (slow >= 4 && quality > 0.25 && !still.matches) {
+      slow = 0
+      quality /= 2
+      fit()
+      renderer!.resize?.(scene)
+    }
     // Grow the shared drawing buffer to fit, draw in its bottom-left corner, copy it out.
     const target = host.canvas
     if (target.width < scene.width || target.height < scene.height) {
       target.width = Math.max(target.width, scene.width)
       target.height = Math.max(target.height, scene.height)
     }
+    const began = performance.now()
     baseline(gl, scene.width, scene.height)
-    const more = renderer!.frame(scene, still.matches ? 0 : dt)
+    let more: boolean | void
+    jobs = compiling
+    try {
+      more = renderer!.frame(scene, still.matches ? 0 : dt)
+    } catch (e) {
+      if (e !== PENDING) throw e
+      if (visible && !document.hidden) frame = requestAnimationFrame(tick)
+      return
+    } finally {
+      jobs = undefined
+    }
     out.globalCompositeOperation = 'copy'
     out.drawImage(target, 0, target.height - scene.height, scene.width, scene.height, 0, 0, scene.width, scene.height)
     canvas.dataset.frames = String(Number(canvas.dataset.frames ?? 0) + 1)
+    const took = performance.now() - began
+    // Slow is 34 ms; past half resolution only a frame that still takes 100 ms is. The slower, the sooner.
+    slow = took > (quality === 1 ? 34 : 100) ? slow + (took > 200 ? 2 : 1) : 0
     awake = more !== false && !still.matches
     if (awake && visible && !document.hidden) frame = requestAnimationFrame(tick)
     else last = 0
@@ -192,6 +227,8 @@ export function createStage(canvas: HTMLCanvasElement, make: (scene: Scene) => R
       document.removeEventListener('visibilitychange', onVisibility)
       still.removeEventListener('change', wake)
       host.members.delete(member)
+      if (!lost) compiling.forEach((job) => discard(gl, job))
+      compiling.clear()
       if (renderer && !lost) renderer.destroy?.(scene)
       renderer = undefined
     },
@@ -199,19 +236,40 @@ export function createStage(canvas: HTMLCanvasElement, make: (scene: Scene) => R
   return stage
 }
 
-export function program(gl: WebGL2RenderingContext, vertex: string, fragment: string) {
-  const compile = (type: number, src: string) => {
-    const s = gl.createShader(type)!
-    gl.shaderSource(s, src)
-    gl.compileShader(s)
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) ?? 'shader')
-    return s
-  }
+const discard = (gl: WebGL2RenderingContext, job: Job) => {
+  job.shaders.forEach((x) => gl.deleteShader(x))
+  gl.deleteProgram(job.program)
+}
+
+function start(gl: WebGL2RenderingContext, vertex: string, fragment: string): Job {
   const p = gl.createProgram()!
-  gl.attachShader(p, compile(gl.VERTEX_SHADER, vertex))
-  gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fragment))
+  const shaders = [[gl.VERTEX_SHADER, vertex] as const, [gl.FRAGMENT_SHADER, fragment] as const].map(([type, src]) => {
+    const x = gl.createShader(type)!
+    gl.shaderSource(x, src)
+    gl.compileShader(x)
+    gl.attachShader(p, x)
+    return x
+  })
   gl.linkProgram(p)
-  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) ?? 'program')
+  return { program: p, shaders }
+}
+
+export function program(gl: WebGL2RenderingContext, vertex: string, fragment: string) {
+  const parallel = jobs && gl.getExtension('KHR_parallel_shader_compile')
+  const key = `${vertex}\n${fragment}`
+  const job = jobs?.get(key) ?? start(gl, vertex, fragment)
+  if (jobs && parallel && !gl.getProgramParameter(job.program, parallel.COMPLETION_STATUS_KHR)) {
+    jobs.set(key, job)
+    throw PENDING
+  }
+  jobs?.delete(key)
+  const p = job.program
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+    const why = [...job.shaders.map((x) => gl.getShaderInfoLog(x)), gl.getProgramInfoLog(p)].filter(Boolean).join('\n')
+    discard(gl, job)
+    throw new Error(why || 'shader')
+  }
+  job.shaders.forEach((x) => gl.deleteShader(x))
   const uniforms = new Map<string, WebGLUniformLocation | null>()
   return {
     program: p,

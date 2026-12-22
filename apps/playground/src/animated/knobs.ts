@@ -167,7 +167,7 @@ export const knobs: Record<string, () => Record<string, unknown>> = {
   'order-summary': () => { return { "lines": cart } },
   'orders-table': () => { return { "heading": 'Orders', "subheading": 'Search, filter, sort.', "orders": orderRows } },
   'password-strength': () => { return {  } },
-  'photo-cropper': () => { return { "image": 'https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1600&q=75', "alt": 'Mount Fuji behind the Chureito pagoda', "aspect": 4 / 3, "aspects": cropAspects } },
+  'photo-cropper': () => { return { "image": 'https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1200&q=75', "alt": 'Mount Fuji behind the Chureito pagoda', "aspect": 4 / 3, "aspects": cropAspects } },
   'photo-grid': () => { return { "heading": 'Seven days in Morocco', "subheading": 'A photo story.', "cover": zoomImage, "coverAlt": 'A spice stall in the souk', "photos": photos, "story": 'Marrakesh, early morning: the souk before the crowds. Hover the photo to look closer.' } },
   'pie-chart': () => { const data = browsers; return { "data": data } },
   'pill-tabs': () => { return { "items": tabs } },

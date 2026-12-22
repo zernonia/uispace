@@ -1770,7 +1770,7 @@
     inset: 0;
     overflow: hidden;
     border-radius: 16px;
-    background: var(--ui-primary);
+    background: light-dark(var(--ui-primary), color-mix(in oklab, var(--ui-primary) 62%, black));
     color: white;
     box-shadow: 0 18px 40px -16px color-mix(in oklab, var(--ui-primary) 70%, black);
     -webkit-backface-visibility: hidden;
@@ -1818,7 +1818,6 @@
     margin-top: 10px;
     font-size: 0.75rem;
     letter-spacing: 0.08em;
-    opacity: 0.9;
   }
 
   [data-slot="credit-card-glare"] {

@@ -109,7 +109,7 @@
     [data-kind="mention"] > & { background: color-mix(in oklab, oklch(0.62 0.18 290) 16%, transparent); color: oklch(0.6 0.2 290); }
     [data-kind="deploy"] > & { background: color-mix(in oklab, oklch(0.65 0.15 155) 16%, transparent); color: var(--us-ink-ok); }
     [data-kind="billing"] > & { background: color-mix(in oklab, oklch(0.75 0.14 80) 18%, transparent); color: var(--us-ink-warn); }
-    [data-kind="alert"] > & { background: color-mix(in oklab, var(--ui-destructive) 14%, transparent); color: var(--ui-destructive); }
+    [data-kind="alert"] > & { background: color-mix(in oklab, var(--ui-destructive) 14%, transparent); color: var(--us-ink-danger); }
   }
 
   [data-slot="notification-list-open"] {
@@ -786,7 +786,7 @@
       position: absolute;
       right: 0;
       bottom: 4px;
-      color: var(--ui-destructive);
+      color: var(--us-ink-danger);
       font-size: 0.75rem;
       font-style: normal;
       font-weight: 600;
@@ -2271,7 +2271,7 @@
 
     &[data-bad] {
       background: color-mix(in oklab, var(--ui-destructive) 16%, transparent);
-      color: var(--ui-destructive);
+      color: var(--us-ink-danger);
       animation: us-shake 400ms ease;
     }
   }
@@ -2437,7 +2437,7 @@
 
     &:hover {
       background: color-mix(in oklab, var(--ui-destructive) 10%, transparent);
-      color: var(--ui-destructive);
+      color: var(--us-ink-danger);
     }
   }
 
@@ -2509,7 +2509,7 @@
     }
 
     &[data-level="over"] > small {
-      color: var(--ui-destructive);
+      color: var(--us-ink-danger);
       font-weight: 600;
     }
   }
@@ -3137,7 +3137,7 @@
 
     & span { color: var(--us-ink-ok); }
     & span[data-state="degraded"] { color: var(--us-ink-warn); }
-    & span[data-state="down"] { color: var(--ui-destructive); }
+    & span[data-state="down"] { color: var(--us-ink-danger); }
   }
 
   [data-slot="uptime-bars-days"] {
@@ -3384,7 +3384,7 @@
 
     & p { font-weight: 600; }
 
-    [data-failed] > & p { color: var(--ui-destructive); }
+    [data-failed] > & p { color: var(--us-ink-danger); }
     [data-done] > & p { color: var(--us-ink-ok); }
   }
 
@@ -3483,7 +3483,7 @@
     gap: 10px;
     padding: 18px 20px;
     border-radius: 16px 0 0 16px;
-    background: oklch(0.55 0.2 var(--hue));
+    background: oklch(0.51 0.2 var(--hue));
     mask: radial-gradient(circle at 100% 0, transparent 10px, #000 10.5px) top right / 100% 51% no-repeat, radial-gradient(circle at 100% 100%, transparent 10px, #000 10.5px) bottom right / 100% 51% no-repeat;
 
     & h3 { font-size: 1.2rem; line-height: 1.2; }
@@ -3495,12 +3495,11 @@
       margin: 0;
     }
 
-    & dt { color: oklch(1 0 0 / 0.9); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    & dt { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
     & dd { margin: 0; font-size: 0.8125rem; font-weight: 600; }
   }
 
   [data-slot="event-ticket-kicker"] {
-    color: oklch(1 0 0 / 0.9);
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.16em;
@@ -4022,7 +4021,7 @@
     transition: opacity 160ms ease, transform 260ms cubic-bezier(0.3, 1.4, 0.5, 1), color 160ms ease;
 
     & b { font-weight: 650; }
-    & small { font-variant-numeric: tabular-nums; opacity: 0.7; font-size: 0.75rem; letter-spacing: 0.02em; }
+    & small { font-variant-numeric: tabular-nums; font-size: 0.75rem; letter-spacing: 0.02em; }
   }
   /* Too narrow for its label: the label steps off the bar and sits under its side. */
   :is([data-compact-left] [data-slot="ratio-slider-left"], [data-compact-right] [data-slot="ratio-slider-right"]) > [data-slot="ratio-slider-label"] {

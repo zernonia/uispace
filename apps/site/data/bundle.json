@@ -45,8 +45,8 @@
       "label": "Everything in the root",
       "pkg": "@uispace/core",
       "code": "import * as all from '@uispace/core'",
-      "bytes": 188319,
-      "gzip": 65014,
+      "bytes": 188595,
+      "gzip": 65078,
       "whole": true
     },
     {
@@ -101,16 +101,16 @@
       "label": "One scene",
       "pkg": "@uispace/scenes",
       "code": "import { createAurora } from '@uispace/scenes/aurora'",
-      "bytes": 7175,
-      "gzip": 3367,
+      "bytes": 7888,
+      "gzip": 3730,
       "whole": false
     },
     {
       "label": "The same, from the package root",
       "pkg": "@uispace/scenes",
       "code": "import { createAurora } from '@uispace/scenes'",
-      "bytes": 7175,
-      "gzip": 3366,
+      "bytes": 7888,
+      "gzip": 3731,
       "whole": false
     },
     {
@@ -131,23 +131,23 @@
     }
   ],
   "theme": {
-    "bytes": 680557,
-    "gzip": 112726,
+    "bytes": 681257,
+    "gzip": 112902,
     "files": [
       {
         "file": "blocks-4.css",
-        "bytes": 99544,
-        "gzip": 17802
+        "bytes": 99813,
+        "gzip": 17895
       },
       {
         "file": "ui-4.css",
-        "bytes": 83147,
-        "gzip": 15599
+        "bytes": 83097,
+        "gzip": 15594
       },
       {
         "file": "ui.css",
-        "bytes": 43378,
-        "gzip": 8913
+        "bytes": 43427,
+        "gzip": 8922
       },
       {
         "file": "blocks-2.css",
@@ -161,13 +161,13 @@
       },
       {
         "file": "blocks-5.css",
-        "bytes": 41467,
-        "gzip": 7400
+        "bytes": 41504,
+        "gzip": 7410
       },
       {
         "file": "animated.css",
-        "bytes": 30296,
-        "gzip": 6320
+        "bytes": 30610,
+        "gzip": 6371
       },
       {
         "file": "blocks.css",
@@ -186,8 +186,8 @@
       },
       {
         "file": "charts.css",
-        "bytes": 21889,
-        "gzip": 4522
+        "bytes": 21920,
+        "gzip": 4549
       },
       {
         "file": "maps.css",
@@ -206,13 +206,13 @@
       },
       {
         "file": "controls.css",
-        "bytes": 16068,
-        "gzip": 3367
+        "bytes": 16119,
+        "gzip": 3379
       },
       {
         "file": "extras.css",
-        "bytes": 13510,
-        "gzip": 2986
+        "bytes": 13509,
+        "gzip": 2984
       },
       {
         "file": "flow.css",
@@ -266,11 +266,11 @@
       "name": "@uispace/core",
       "version": "0.3.1",
       "description": "Framework-free motion and gesture core for uispace.",
-      "packed": 474814,
-      "unpacked": 2254383,
+      "packed": 474905,
+      "unpacked": 2254768,
       "files": 598,
       "parts": {
-        "code": 1122311,
+        "code": 1122696,
         "docs": 1075063,
         "skill": 15447,
         "other": 41562
@@ -288,11 +288,11 @@
       "name": "@uispace/theme",
       "version": "0.3.1",
       "description": "uispace's soft, tactile theme for UI SDK components in every framework, with spring motion built in.",
-      "packed": 140680,
-      "unpacked": 851564,
+      "packed": 141039,
+      "unpacked": 852736,
       "files": 29,
       "parts": {
-        "code": 848790,
+        "code": 849962,
         "docs": 0,
         "skill": 0,
         "other": 2774
@@ -307,11 +307,11 @@
       "name": "@uispace/scenes",
       "version": "0.3.1",
       "description": "uispace scenes: open WebGL and Three.js backgrounds and objects, and the engine they share (one WebGL context for any number of scenes).",
-      "packed": 31171,
-      "unpacked": 109112,
+      "packed": 31678,
+      "unpacked": 110446,
       "files": 58,
       "parts": {
-        "code": 103374,
+        "code": 104708,
         "docs": 0,
         "skill": 0,
         "other": 5738
@@ -329,11 +329,11 @@
       "name": "@uispace/maps",
       "version": "0.3.1",
       "description": "uispace maps: drawn world maps (d3-geo) and tile maps (MapLibre), and the blocks built on them.",
-      "packed": 33620,
-      "unpacked": 144339,
+      "packed": 33666,
+      "unpacked": 144486,
       "files": 49,
       "parts": {
-        "code": 137923,
+        "code": 138070,
         "docs": 0,
         "skill": 0,
         "other": 6416
@@ -525,8 +525,8 @@
     {
       "label": "One WebGL scene",
       "note": "Aurora: a shader on raw WebGL, no Three.js",
-      "bytes": 7175,
-      "gzip": 3367
+      "bytes": 7888,
+      "gzip": 3730
     }
   ]
 }

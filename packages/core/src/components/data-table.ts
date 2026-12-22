@@ -31,6 +31,14 @@ export function createDataTable(options: { columns: TableColumn[]; rows: TableRo
       root.setAttribute('aria-label', `Table: ${columns.map((c) => c.label).join(', ')}`)
     } else for (const a of ['tabindex', 'role', 'aria-label']) root.removeAttribute(a)
   }
+  // Safari doesn't scroll a focused box with the arrow keys, so the table does it itself.
+  const onKey = (e: KeyboardEvent) => {
+    if (e.target !== root || !root!.hasAttribute('tabindex') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+    const by = e.key === 'ArrowRight' ? 40 : e.key === 'ArrowLeft' ? -40 : 0
+    if (!by) return
+    e.preventDefault()
+    root!.scrollBy({ left: by })
+  }
   const build = () => {
     const heads: TableHead[] = columns.map((c) => ({ key: c.key, label: c.label, sortable: !!c.sortable, align: c.align ?? 'start', sort: sort?.key === c.key ? sort.dir : 'none' }))
     const list = [...rows]
@@ -71,6 +79,7 @@ export function createDataTable(options: { columns: TableColumn[]; rows: TableRo
       sizes.observe(el)
       const table = el.querySelector('table')
       if (table) sizes.observe(table)
+      el.addEventListener('keydown', onKey)
     },
     setOptions(next: { onSort?: (e: { key: string | null; direction: 'ascending' | 'descending' | null }) => void }) {
       opts = { ...opts, ...next }
@@ -90,6 +99,7 @@ export function createDataTable(options: { columns: TableColumn[]; rows: TableRo
     },
     destroy() {
       sizes?.disconnect()
+      root?.removeEventListener('keydown', onKey)
     },
   }
 }

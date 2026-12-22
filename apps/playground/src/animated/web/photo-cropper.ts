@@ -8,7 +8,7 @@ export function mount(root: HTMLElement) {
 
   const el = document.createElement('us-photo-cropper') as PhotoCropperElement
   const apply = () => {
-    el.image = 'https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1600&q=75'
+    el.image = 'https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1200&q=75'
     el.alt = 'Mount Fuji behind the Chureito pagoda'
     el.aspect = 4 / 3
     el.aspects = cropAspects

@@ -142,7 +142,12 @@ for (const fw of FRAMEWORKS) {
       await b.page.goto(b.url(`components.html?fw=${fw}&c=${c}`))
       await b.page.waitForSelector('body[data-ready]')
       await b.page.mouse.move(2, 2)
-      await b.page.waitForFunction((c) => Number(document.querySelector(`#${c} canvas`)?.dataset.frames ?? 0) > 3, {}, c)
+      await b.page.waitForFunction((c) => Number(document.querySelector(`#${c} canvas`)?.dataset.frames ?? 0) > 3, { timeout: 60000 }, c).catch(async () => {
+        // Say which shader stalled, and how far it got.
+        const at = await b.page.$eval(`#${c} canvas`, (e) => `frames ${e.dataset.frames ?? 0}, ${e.width}x${e.height}${'unsupported' in e.dataset ? ', no WebGL' : ''}`).catch(() => 'no canvas')
+        const lost = await b.page.evaluate(() => { const g = document.createElement('canvas').getContext('webgl2'); return g ? `a new context is ${g.isContextLost() ? 'lost' : 'fine'}` : 'no new context' })
+        assert.fail(`${c} stalled: ${at}; ${lost}`)
+      })
       const s1 = await sampleCanvas(`#${c} canvas`)
       assert.ok(s1.lit > 150, `${c} draws (${s1.lit})`)
       // Hover, then a real click: every shader answers the pointer and keeps animating.

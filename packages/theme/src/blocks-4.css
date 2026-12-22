@@ -168,7 +168,7 @@
   [data-slot="hero-waitlist-error"] {
     min-height: 1.2em;
     margin-top: -10px !important;
-    color: var(--ui-destructive);
+    color: var(--us-ink-danger);
     font-size: 0.8125rem;
   }
 
@@ -208,14 +208,15 @@
 
   /* ---------------------------------------------------------------- Hero, app */
   [data-slot="hero-app"] {
-    display: grid;
+    /* Side by side when both fit. A block is its own container, so it can't ask its own width. */
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: clamp(32px, 6cqi, 72px);
     overflow: hidden;
 
-    @container (width >= 720px) {
-      grid-template-columns: 1.1fr 1fr;
-    }
+    & > * { flex: 1 1 min(100%, 18rem); min-width: 0; }
+    & > [data-slot="hero-app-copy"] { flex: 1.1 1 min(100%, 22rem); }
 
     & h1 {
       font-size: clamp(2rem, 5.6cqi, 3.4rem);
@@ -244,11 +245,12 @@
   }
 
   [data-slot="hero-app-store"] {
+    position: relative;
     display: grid;
     padding: 7px 18px 8px 44px;
     border: 0;
     border-radius: 12px;
-    background: var(--ui-foreground) no-repeat 14px center / 20px;
+    background: var(--ui-foreground);
     color: var(--ui-background);
     font: inherit;
     line-height: 1.1;
@@ -267,13 +269,13 @@
       position: absolute;
       width: 20px;
       height: 20px;
-      margin: 3px 0 0 -30px;
+      top: calc(50% - 10px);
+      left: 14px;
       background: currentColor;
       mask: no-repeat center / contain var(--icon);
     }
 
     &[data-store="apple"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.8-2.3.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-.9-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z'/%3E%3C/svg%3E"); }
-    position: relative;
 
     &[data-store="google"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.8v18.4c0 .4.4.7.8.5L20.5 12.9c.4-.2.4-.8 0-1L4.8 2.3c-.4-.2-.8.1-.8.5z'/%3E%3C/svg%3E"); }
   }
@@ -285,7 +287,7 @@
     color: var(--ui-muted-foreground);
     font-size: 0.8125rem;
 
-    & span { color: oklch(0.78 0.16 75); letter-spacing: 1px; }
+    & span { color: light-dark(oklch(0.64 0.15 65), oklch(0.78 0.16 75)); letter-spacing: 1px; }
   }
 
   [data-slot="hero-app-stage"] {
@@ -352,7 +354,7 @@
 
     & small { color: var(--ui-muted-foreground); font-size: 0.75rem; }
     & b { font-size: 1.9rem; letter-spacing: -0.03em; }
-    & > span { color: oklch(0.55 0.14 var(--hue)); font-size: 0.75rem; font-weight: 600; }
+    & > span { color: light-dark(oklch(0.48 0.14 var(--hue)), oklch(0.82 0.1 var(--hue))); font-size: 0.75rem; font-weight: 600; }
   }
 
   [data-slot="hero-app-bars"] {
@@ -775,15 +777,15 @@
 
   /* ---------------------------------------------------------------- Features, list */
   [data-slot="features-list"] {
-    display: grid;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
     gap: clamp(28px, 5cqi, 64px);
     max-width: 72rem;
     margin-inline: auto;
 
-    @container (width >= 760px) {
-      grid-template-columns: 0.9fr 1.1fr;
-      align-items: start;
-    }
+    & > * { flex: 1.1 1 min(100%, 21rem); min-width: 0; }
+    & > [data-slot="features-list-copy"] { flex: 0.9 1 min(100%, 19rem); }
   }
 
   [data-slot="features-list-copy"] {
@@ -1005,15 +1007,15 @@
 
   /* ---------------------------------------------------------------- Reviews summary */
   [data-slot="reviews-summary"] {
-    display: grid;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
     gap: clamp(24px, 5cqi, 56px);
     max-width: 68rem;
     margin-inline: auto;
 
-    @container (width >= 760px) {
-      grid-template-columns: 18rem 1fr;
-      align-items: start;
-    }
+    & > * { flex: 99 1 min(100%, 22rem); min-width: 0; }
+    & > [data-slot="reviews-summary-side"] { flex: 1 1 min(100%, 18rem); }
 
     & h2 { font-size: clamp(1.4rem, 3cqi, 1.8rem); }
   }
@@ -2218,7 +2220,7 @@
     padding: 2px 9px;
     border-radius: 999px;
     background: color-mix(in oklab, var(--c) 14%, transparent);
-    color: color-mix(in oklab, var(--c) 80%, var(--ui-foreground));
+    color: color-mix(in oklab, var(--c) 50%, var(--ui-foreground));
     font-size: 0.75rem;
     font-weight: 600;
     white-space: nowrap;
@@ -3214,15 +3216,15 @@
 
   /* ---------------------------------------------------------------- Product detail */
   [data-slot="product-detail"] {
-    display: grid;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
     gap: clamp(24px, 5cqi, 56px);
     max-width: 68rem;
     margin-inline: auto;
 
-    @container (width >= 760px) {
-      grid-template-columns: 1.1fr 1fr;
-      align-items: start;
-    }
+    & > * { flex: 1 1 min(100%, 20rem); min-width: 0; }
+    & > [data-slot="product-detail-gallery"] { flex: 1.1 1 min(100%, 21rem); }
   }
 
   [data-slot="product-detail-gallery"] {
@@ -3406,7 +3408,7 @@
 
     & > span { font-size: 0.875rem; }
     & > span b { font-weight: 600; }
-    & em { color: var(--ui-destructive); font-style: normal; }
+    & em { color: var(--us-ink-danger); font-style: normal; }
   }
 
   [data-part="product-detail-colors"] > [data-slot="radio"] {
@@ -3875,7 +3877,7 @@
     }
 
     & [data-slot="button"] { height: 42px; border-radius: 999px; }
-    & small { width: 100%; min-height: 1em; padding-left: 14px; color: var(--ui-destructive); font-size: 0.75rem; }
+    & small { width: 100%; min-height: 1em; padding-left: 14px; color: var(--us-ink-danger); font-size: 0.75rem; }
   }
 
   [data-slot="footer-newsletter-thanks"] {
@@ -4288,7 +4290,7 @@
 
   [data-slot="contact-split-error"] {
     min-height: 1.2em;
-    color: var(--ui-destructive);
+    color: var(--us-ink-danger);
     font-size: 0.8125rem;
   }
 
@@ -4386,7 +4388,7 @@
     font-size: 0.875rem;
 
     &[data-state="degraded"], &[data-state="maintenance"] { color: var(--us-ink-warn); }
-    &[data-state="outage"] { color: var(--ui-destructive); }
+    &[data-state="outage"] { color: var(--us-ink-danger); }
   }
 
   [data-slot="status-page-days"] {

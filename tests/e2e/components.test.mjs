@@ -17,7 +17,10 @@ const open = async (fw) => {
   await b.page.goto(b.url(`components.html?fw=${fw}`))
   // Angular and Web Components mount ~380 cards one by one, 47 of them whole pages with live
   // scenes (about 90 s for Web Components alone): give them time on a busy machine.
-  await b.page.waitForSelector('body[data-ready]', { timeout: 300000 })
+  await b.page.waitForSelector('body[data-ready]', { timeout: 300000 }).catch(async () => {
+    const left = await b.page.$$eval('.card', (l) => l.filter((c) => !c.querySelector('.frame')?.childElementCount).map((c) => c.id)).catch(() => ['(page not answering)'])
+    assert.fail(`${fw}: ${left.length} not mounted after 300 s: ${left.slice(0, 8).join(', ')}`)
+  })
   await wait(300)
 }
 

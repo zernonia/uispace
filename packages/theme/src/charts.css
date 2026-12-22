@@ -1035,8 +1035,9 @@
     gap: 8px;
     font-size: 0.8125rem;
 
+    /* Over the bar's tint, so lighter in the dark than muted text. */
     & small {
-      color: var(--ui-muted-foreground);
+      color: light-dark(var(--ui-muted-foreground), oklch(0.84 0.01 275));
       font-size: 0.75rem;
     }
   }
