@@ -32,9 +32,11 @@ export default defineComponent({
       el('div', { 'data-slot': 'features-scroll-sticky' }, [
         el('div', { 'data-slot': 'features-scroll-panel', 'aria-hidden': 'true' }, [
           each('it', 'state.items', 'it.id', el('div', { 'data-slot': 'features-scroll-scene', '--hue': 'it.hue', ':data-active': "it.on ? '' : undefined" }, [
-            el('i'), el('i'), el('i'),
+            when('it.image', el('img', { ':src': 'it.image', alt: '', draggable: 'false', decoding: 'async' })),
+            when('it.plain', el('i')), when('it.plain', el('i')), when('it.plain', el('i')),
             when('it.stat', el('b', {}, [text('it.stat')])),
-            el('span', {}, [text('it.title')]),
+            when('it.plain', el('span', {}, [text('it.title')])),
+            el('ul', {}, [each('x', 'it.lines', 'x.id', el('li', { ':data-tone': 'x.tone', '--j': 'x.j' }, [el('span', {}, [text('x.label')]), when('x.meta', el('small', {}, [text('x.meta')]))]))]),
           ])),
           el('span', { 'data-slot': 'features-scroll-progress', '--p': 'state.progress' }),
         ]),

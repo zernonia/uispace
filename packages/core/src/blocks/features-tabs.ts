@@ -4,7 +4,7 @@
 import { store } from '../store'
 import { onVisible } from './reveal'
 
-export interface FeatureTab { id: string; title: string; text: string; icon?: string; points?: string[] }
+export interface FeatureTab { id: string; title: string; text: string; icon?: string; points?: string[]; /** A picture of it, in place of the drawing. */ image?: string }
 type Options = { title: string; subtitle?: string; items: FeatureTab[]; interval?: number }
 
 export function createFeaturesTabs(options: Options) {
@@ -18,7 +18,7 @@ export function createFeaturesTabs(options: Options) {
   let paused = false
   let stop = () => {}
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches
-  const view = () => items.map((t, index) => ({ ...t, icon: t.icon ?? t.title[0], index, active: t.id === active, points: (t.points ?? []).map((p, i) => ({ id: `${i}`, text: p })) }))
+  const view = () => items.map((t, index) => ({ ...t, image: t.image ?? '', icon: t.icon ?? t.title[0], index, active: t.id === active, points: (t.points ?? []).map((p, i) => ({ id: `${i}`, text: p })) }))
   const s = store({ title: options.title ?? '', subtitle: options.subtitle ?? '', items: view(), duration: `${options.interval ?? 6000}ms`, paused: false, auto: true, visible: false })
   const next = () => {
     const i = items.findIndex((t) => t.id === active)

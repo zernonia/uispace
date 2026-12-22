@@ -2,7 +2,7 @@
 // other shows the step in the middle of the screen, cross-fading between them.
 import { define } from '../define'
 
-export interface ScrollFeature { id: string; title: string; text: string; hue: number; stat?: string }
+export interface ScrollFeature { id: string; title: string; text: string; hue: number; stat?: string; /** A picture of the step. */ image?: string; /** Or what is happening in it, line by line. */ lines?: { id: string; label: string; meta?: string; tone?: 'good' | 'warn' | 'bad' | 'neutral' | 'accent' }[] }
 type Options = { heading: string; subheading?: string; items: ScrollFeature[] }
 
 export function createFeaturesScroll(options: Options) {
@@ -12,7 +12,7 @@ export function createFeaturesScroll(options: Options) {
     local: { active: 0 },
     view: (p, l) => ({
       heading: p.heading ?? '', subheading: p.subheading ?? '',
-      items: (p.items ?? []).map((it, i) => ({ ...it, i, n: String(i + 1).padStart(2, '0'), on: i === l.active, stat: it.stat ?? '' })),
+      items: (p.items ?? []).map((it, i) => ({ ...it, i, n: String(i + 1).padStart(2, '0'), on: i === l.active, stat: it.stat ?? '', image: it.image ?? '', plain: !it.image && !it.lines?.length, lines: (it.lines ?? []).map((x, j) => ({ id: x.id, j, label: x.label, meta: x.meta ?? '', tone: x.tone ?? 'neutral' })) })),
       progress: `${((l.active + 1) / Math.max(1, (p.items ?? []).length)) * 100}%`,
     }),
     actions: (ctx) => ({

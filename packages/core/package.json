@@ -761,6 +761,34 @@
       "types": "./dist/blocks/hero-booking.d.ts",
       "import": "./dist/blocks/hero-booking.js"
     },
+    "./blocks/hero-notes": {
+      "types": "./dist/blocks/hero-notes.d.ts",
+      "import": "./dist/blocks/hero-notes.js"
+    },
+    "./blocks/hero-projects": {
+      "types": "./dist/blocks/hero-projects.d.ts",
+      "import": "./dist/blocks/hero-projects.js"
+    },
+    "./blocks/hero-answer": {
+      "types": "./dist/blocks/hero-answer.d.ts",
+      "import": "./dist/blocks/hero-answer.js"
+    },
+    "./blocks/hero-game": {
+      "types": "./dist/blocks/hero-game.d.ts",
+      "import": "./dist/blocks/hero-game.js"
+    },
+    "./blocks/hero-issue": {
+      "types": "./dist/blocks/hero-issue.d.ts",
+      "import": "./dist/blocks/hero-issue.js"
+    },
+    "./blocks/auth-split": {
+      "types": "./dist/blocks/auth-split.d.ts",
+      "import": "./dist/blocks/auth-split.js"
+    },
+    "./blocks/logo-mark": {
+      "types": "./dist/blocks/logo-mark.d.ts",
+      "import": "./dist/blocks/logo-mark.js"
+    },
     "./blocks/hero-app": {
       "types": "./dist/blocks/hero-app.d.ts",
       "import": "./dist/blocks/hero-app.js"

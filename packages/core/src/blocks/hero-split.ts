@@ -4,14 +4,14 @@ import { store } from '../store'
 import { follow } from '../follow'
 import { onVisible } from './reveal'
 
-type Options = { title: string; subtitle?: string; points?: string[]; cta?: string; onAction?: (e: { action: 'primary' }) => void }
+type Options = { title: string; subtitle?: string; points?: string[]; cta?: string; /** A picture in place of the drawn cards. */ image?: string; alt?: string; onAction?: (e: { action: 'primary' }) => void }
 
 export function createHeroSplit(options: Options) {
   let opts = options
   let root: HTMLElement | undefined
   let stop = () => {}
   const points = (p?: string[]) => (p ?? []).map((text, i) => ({ id: `${i}`, text, index: i }))
-  const s = store({ title: options.title ?? '', subtitle: options.subtitle ?? '', points: points(options.points), cta: options.cta ?? 'Start free', visible: false })
+  const s = store({ title: options.title ?? '', subtitle: options.subtitle ?? '', points: points(options.points), cta: options.cta ?? 'Start free', image: options.image ?? '', alt: options.alt ?? '', visible: false })
   const tilt = follow({ x: 0, y: 0 }, (v) => {
     root?.style.setProperty('--tilt-x', `${v.x.toFixed(2)}deg`)
     root?.style.setProperty('--tilt-y', `${v.y.toFixed(2)}deg`)
@@ -36,6 +36,8 @@ export function createHeroSplit(options: Options) {
     setTitle: (v: string) => s.set({ title: v ?? '' }),
     setSubtitle: (v: string | undefined) => s.set({ subtitle: v ?? '' }),
     setPoints: (v: string[] | undefined) => s.set({ points: points(v) }),
+    setImage: (v: string | undefined) => s.set({ image: v ?? '' }),
+    setAlt: (v: string | undefined) => s.set({ alt: v ?? '' }),
     setCta: (v: string | undefined) => s.set({ cta: v ?? 'Start free' }),
     act() {
       opts.onAction?.({ action: 'primary' })

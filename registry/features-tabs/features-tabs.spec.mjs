@@ -34,7 +34,7 @@ export default defineComponent({
       ]),
       el('div', { 'data-slot': 'features-tabs-stage' }, [
         each('t', 'state.items', 't.id', el('div', { role: 'tabpanel', 'data-slot': 'features-tabs-panel', ':data-active': "t.active ? '' : undefined", ':aria-label': 't.title', tabindex: '0' }, [
-          el('div', { 'data-slot': 'features-tabs-art', 'aria-hidden': 'true' }, [el('span', {}, [text('t.icon')]), el('i'), el('i'), el('i')]),
+          when('t.image', el('img', { 'data-slot': 'features-tabs-image', ':src': 't.image', alt: '', draggable: 'false', decoding: 'async' }), el('div', { 'data-slot': 'features-tabs-art', 'aria-hidden': 'true' }, [el('span', {}, [text('t.icon')]), el('i'), el('i'), el('i')])),
           el('h3', {}, [text('t.title')]),
           el('ul', {}, [each('p', 't.points', 'p.id', el('li', {}, [text('p.text')]))]),
         ])),
