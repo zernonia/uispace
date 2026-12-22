@@ -3,6 +3,18 @@
   "date": "2026-12-23",
   "notes": [
    {
+    "text": "Agent skill: which spring when, and how to tune it",
+    "kind": "improved",
+    "pro": false,
+    "commit": "52c3d3a"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "9eb5283"
+   },
+   {
     "text": "Finish the last of #1: bigger targets, clearer agenda times; test on anime.js 5.1",
     "kind": "improved",
     "pro": false,
