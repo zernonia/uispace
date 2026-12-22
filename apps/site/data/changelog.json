@@ -1,7 +1,61 @@
 [
  {
+  "date": "2026-12-23",
+  "notes": [
+   {
+    "text": "Card and share pictures for the new blocks and templates",
+    "kind": "improved",
+    "pro": false,
+    "commit": "84c6ab4"
+   },
+   {
+    "text": "Release v0.3.3",
+    "kind": "improved",
+    "pro": false,
+    "commit": "f079975"
+   }
+  ],
+  "added": []
+ },
+ {
   "date": "2026-12-22",
   "notes": [
+   {
+    "text": "Six new blocks, eight templates redesigned, and pictures where blocks used to draw",
+    "kind": "improved",
+    "pro": false,
+    "commit": "c6d3b40"
+   },
+   {
+    "text": "Release v0.3.2",
+    "kind": "improved",
+    "pro": false,
+    "commit": "381ba85"
+   },
+   {
+    "text": "README: the new count, and two components in motion",
+    "kind": "improved",
+    "pro": false,
+    "commit": "7e1d7c0"
+   },
+   {
+    "text": "Write down what is left to redesign",
+    "kind": "improved",
+    "pro": false,
+    "commit": "8361fda"
+   },
+   {
+    "text": "Refresh card pictures for the new heroes and templates",
+    "kind": "improved",
+    "pro": false,
+    "commit": "a71df07"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "46673c5"
+   },
    {
     "text": "Redesign three templates around heroes you can try",
     "kind": "new",
@@ -74,6 +128,30 @@
    },
    {
     "slug": "hero-request",
+    "pro": false
+   },
+   {
+    "slug": "auth-split",
+    "pro": false
+   },
+   {
+    "slug": "hero-answer",
+    "pro": false
+   },
+   {
+    "slug": "hero-game",
+    "pro": false
+   },
+   {
+    "slug": "hero-issue",
+    "pro": false
+   },
+   {
+    "slug": "hero-notes",
+    "pro": false
+   },
+   {
+    "slug": "hero-projects",
     "pro": false
    }
   ]
