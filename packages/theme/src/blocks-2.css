@@ -1879,7 +1879,12 @@
     list-style: none;
 
     @container (min-width: 560px) { grid-template-columns: repeat(2, 1fr); }
-    @container (min-width: 960px) { grid-template-columns: repeat(4, 1fr); }
+    @container (min-width: 960px) {
+      grid-template-columns: repeat(4, 1fr);
+
+      /* Rows of three when four would leave a hole. */
+      &:has(> :last-child:nth-child(3n)):not(:has(> :last-child:nth-child(4n))) { grid-template-columns: repeat(3, 1fr); }
+    }
   }
 
   [data-slot="integrations-grid-card"] {

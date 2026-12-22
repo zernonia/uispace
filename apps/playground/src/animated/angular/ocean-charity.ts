@@ -22,17 +22,17 @@ import { cleanups, crew, footer, how, impact, nav, themeStyle } from '../templat
         <div data-slot="template-section"><us-navbar [brand]="'Tidewater'" [links]="nav" [value]="'work'" [cta]="'Donate'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="ocean">
           <us-ocean [speed]="0.6"></us-ocean>
-          <us-hero-centered [badge]="'1,840 tonnes of plastic out of the sea'" [title]="'The ocean is worth the weekend'" [subtitle]="'Tidewater cleans beaches, replants reefs and helps fishing towns protect their own water. Ninety-one pence of every pound goes to the sea.'" [primary]="'Give monthly'" [secondary]="'Join a clean-up'"></us-hero-centered>
+          <us-hero-centered [title]="'The ocean is worth the weekend'" [badge]="'1,840 tonnes of plastic out of the sea'" [subtitle]="'Tidewater cleans beaches, replants reefs and helps fishing towns protect their own water. Ninety-one pence of every pound goes to the sea.'" [primary]="'Give monthly'" [secondary]="'Join a clean-up'"></us-hero-centered>
         </div>
-        <div data-slot="template-section"><us-stats-counters [heading]="'This year, together'" [subtitle]="'Counted by volunteers, checked by scientists.'" [items]="impact"></us-stats-counters></div>
-        <div data-slot="template-section"><us-features-steps [title]="'How we work'" [subtitle]="'Three things, every week, in nine countries.'" [items]="how"></us-features-steps></div>
-        <div data-slot="template-section"><us-events-list [heading]="'Join a clean-up'" [subheading]="'Gloves, bags and tea provided.'" [events]="cleanups"></us-events-list></div>
-        <div data-slot="template-section"><us-team-grid [title]="'The crew'" [subtitle]="'Twelve staff and twelve thousand volunteers.'" [members]="crew"></us-team-grid></div>
+        <div data-slot="template-section"><us-stats-counters [items]="impact" [heading]="'This year, together'" [subtitle]="'Counted by volunteers, checked by scientists.'"></us-stats-counters></div>
+        <div data-slot="template-section"><us-features-steps [title]="'How we work'" [items]="how" [subtitle]="'Three things, every week, in nine countries.'"></us-features-steps></div>
+        <div data-slot="template-section"><us-events-list [heading]="'Join a clean-up'" [events]="cleanups" [subheading]="'Gloves, bags and tea provided.'"></us-events-list></div>
+        <div data-slot="template-section"><us-team-grid [title]="'The crew'" [members]="crew" [subtitle]="'Twelve staff and twelve thousand volunteers.'"></us-team-grid></div>
         <div data-slot="template-section" data-backdrop="jellyfish">
           <us-jellyfish></us-jellyfish>
           <us-cta-banner [title]="'Ten pounds a month replants a square metre of reef'" [subtitle]="'Cancel any time. We send a photo of your reef every spring.'" [primary]="'Give monthly'" [secondary]="'Give once'"></us-cta-banner>
         </div>
-        <div data-slot="template-section"><us-footer-newsletter [brand]="'Tidewater'" [tagline]="'For the sea.'" [columns]="footer" [note]="'Registered charity in England and Wales'" [heading]="'Get the monthly drop'" [text]="'New components, blocks and the stories behind them. One email a month.'"></us-footer-newsletter></div>
+        <div data-slot="template-section"><us-footer-newsletter [brand]="'Tidewater'" [columns]="footer" [tagline]="'For the sea.'" [note]="'Registered charity in England and Wales'"></us-footer-newsletter></div>
       </main>
     </div>
   `,

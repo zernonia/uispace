@@ -18,13 +18,13 @@
     <div data-slot="template-section"><NavbarMega brand={'Whitepeak'} menus={menus} links={['Snow report', 'Passes']} cta={'Book your week'} /></div>
     <div data-slot="template-section" data-backdrop="snow-globe">
       <SnowGlobe speed={0.5} />
-      <HeroCentered badge={'142 cm on top · all lifts open'} title={'A mountain with room to ski'} subtitle={'Sixty-four kilometres, capped lift passes and a ski school where most kids ski the blue by Friday.'} primary={'Book your week'} secondary={'Today’s snow report'} />
+      <HeroCentered title={'A mountain with room to ski'} badge={'142 cm on top · all lifts open'} subtitle={'Sixty-four kilometres, capped lift passes and a ski school where most kids ski the blue by Friday.'} primary={'Book your week'} secondary={'Today’s snow report'} />
     </div>
-    <div data-slot="template-section"><FeaturesAlternating heading={'The mountain and the school'} items={slopes} /></div>
-    <div data-slot="template-section"><EventsList heading={'Lessons with space'} subheading={'Groups of six, the same instructor all week.'} events={lessons} /></div>
+    <div data-slot="template-section"><FeaturesAlternating items={slopes} heading={'The mountain and the school'} /></div>
+    <div data-slot="template-section"><EventsList heading={'Lessons with space'} events={lessons} subheading={'Groups of six, the same instructor all week.'} /></div>
     <div data-slot="template-section"><PricingCompare title={'Lift passes'} plans={tiers} rows={compare} /></div>
     <div data-slot="template-section"><ReviewsSummary reviews={reviews} heading={'Families say'} /></div>
-    <div data-slot="template-section"><ContactSplit heading={'Plan your week'} subheading={'We help with lessons, hire and where to stay.'} ways={ways} city={'Tyrol'} topics={['A week', 'Ski school', 'Groups', 'Something else']} /></div>
-    <div data-slot="template-section"><FooterNewsletter brand={'Whitepeak'} tagline={'A mountain with room to ski.'} columns={footer} note={'Tyrol, Austria'} heading={'Get the monthly drop'} text={'New components, blocks and the stories behind them. One email a month.'} /></div>
+    <div data-slot="template-section"><ContactSplit heading={'Plan your week'} ways={ways} subheading={'We help with lessons, hire and where to stay.'} topics={['A week', 'Ski school', 'Groups', 'Something else']} city={'Tyrol'} /></div>
+    <div data-slot="template-section"><FooterNewsletter brand={'Whitepeak'} columns={footer} tagline={'A mountain with room to ski.'} note={'Tyrol, Austria'} /></div>
   </main>
 </div>

@@ -83,9 +83,11 @@ function contentFile(t, own, extra) {
 // Expressions in demo props can use state variables: a page starts them at their initial value.
 const substitute = (d, expr) => Object.entries(d.state ?? {}).reduce((e, [k, v]) => e.replace(new RegExp(`(?<![.\\w])${k}(?![\\w(])`, 'g'), `(${v})`), expr)
 
-/** The props for one section: the block's demo props with the template's on top. */
+/** The props for one section: the template's own, plus the demo's for a required prop it leaves out.
+    An optional prop is never filled in from the demo: its words are another brand's. */
 function propsOf(spec, overrides) {
-  const merged = { ...(spec.demo.props ?? {}), ...overrides }
+  const optional = new Set(spec.props.filter((p) => p.optional).map((p) => p.name))
+  const merged = { ...Object.fromEntries(Object.entries(spec.demo.props ?? {}).filter(([k]) => !optional.has(k))), ...overrides }
   return Object.entries(merged).filter(([, e]) => e !== null && e !== undefined).map(([k, e]) => [k, substitute(spec.demo, e)])
 }
 

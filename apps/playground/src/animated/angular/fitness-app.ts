@@ -22,17 +22,17 @@ import { coach, feed, footer, incoming, numbers, plans, platforms, screens, them
         <div data-slot="template-section"><us-navbar [brand]="'PULSE'" [links]="[{ id: 'train', label: 'Train' }, { id: 'science', label: 'Science' }, { id: 'pricing', label: 'Pricing' }]" [value]="'train'" [cta]="'Start training'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="plasma">
           <us-plasma [speed]="0.5"></us-plasma>
-          <us-hero-app [heading]="'Get stronger without guessing'" [subheading]="'Pulse writes your programme, checks your form with the camera and tells you when to push and when to rest.'" [screens]="screens" [rating]="'4.9 from 58,000 lifters'"></us-hero-app>
+          <us-hero-app [heading]="'Get stronger without guessing'" [screens]="screens" [subheading]="'Pulse writes your programme, checks your form with the camera and tells you when to push and when to rest.'" [rating]="'4.9 from 58,000 lifters'"></us-hero-app>
         </div>
-        <div data-slot="template-section"><us-stats-counters [heading]="'Lifted with Pulse'" [subtitle]="'Since launch in 2024.'" [items]="numbers"></us-stats-counters></div>
-        <div data-slot="template-section"><us-features-scroll [heading]="'A coach in your pocket'" [subheading]="'Scroll through a training week.'" [items]="coach"></us-features-scroll></div>
-        <div data-slot="template-section"><us-dashboard-activity [items]="feed" [incoming]="incoming" [heading]="'Happening now in Pulse'"></us-dashboard-activity></div>
-        <div data-slot="template-section"><us-pricing-toggle [title]="'Train free, or with a coach'" [subtitle]="'Pulse Coach is free for 14 days.'" [plans]="plans"></us-pricing-toggle></div>
+        <div data-slot="template-section"><us-stats-counters [items]="numbers" [heading]="'Lifted with Pulse'" [subtitle]="'Since launch in 2024.'"></us-stats-counters></div>
+        <div data-slot="template-section"><us-features-scroll [heading]="'A coach in your pocket'" [items]="coach" [subheading]="'Scroll through a training week.'"></us-features-scroll></div>
+        <div data-slot="template-section"><us-dashboard-activity [items]="feed" [heading]="'Happening now in Pulse'" [incoming]="incoming"></us-dashboard-activity></div>
+        <div data-slot="template-section"><us-pricing-toggle [title]="'Train free, or with a coach'" [plans]="plans" [subtitle]="'Pulse Coach is free for 14 days.'"></us-pricing-toggle></div>
         <div data-slot="template-section" data-backdrop="ripple-rings">
           <us-ripple-rings></us-ripple-rings>
-          <us-cta-download [heading]="'Your first programme is ready'" [subheading]="'Answer four questions; Pulse does the rest.'" [app]="'Pulse'" [version]="'4.0'" [platforms]="platforms"></us-cta-download>
+          <us-cta-download [heading]="'Your first programme is ready'" [platforms]="platforms" [subheading]="'Answer four questions; Pulse does the rest.'" [app]="'Pulse'" [version]="'4.0'"></us-cta-download>
         </div>
-        <div data-slot="template-section"><us-footer-newsletter [brand]="'Pulse'" [tagline]="'Get stronger without guessing.'" [columns]="footer" [note]="'Built in Stockholm'" [heading]="'Get the monthly drop'" [text]="'New components, blocks and the stories behind them. One email a month.'"></us-footer-newsletter></div>
+        <div data-slot="template-section"><us-footer-newsletter [brand]="'Pulse'" [columns]="footer" [tagline]="'Get stronger without guessing.'" [note]="'Built in Stockholm'"></us-footer-newsletter></div>
       </main>
     </div>
   `,

@@ -19,16 +19,16 @@ import { footer, nav, offers, stories, ways, words, themeStyle } from './content
       <div data-slot="template-section"><us-navbar [brand]="'Afterlight'" [links]="nav" [value]="'stories'" [cta]="'Shop prints'"></us-navbar></div>
       <div data-slot="template-section" data-backdrop="horizon-sun">
         <us-horizon-sun [speed]="0.5"></us-horizon-sun>
-        <us-hero-centered [badge]="'New print edition: Skye, November'" [title]="'I wait for the light so you do not have to'" [subtitle]="'Elin Hart photographs the north of Scotland and Norway, mostly at the edges of the day. Prints, books and small workshops.'" [primary]="'See the stories'" [secondary]="'Shop prints'"></us-hero-centered>
+        <us-hero-centered [title]="'I wait for the light so you do not have to'" [badge]="'New print edition: Skye, November'" [subtitle]="'Elin Hart photographs the north of Scotland and Norway, mostly at the edges of the day. Prints, books and small workshops.'" [primary]="'See the stories'" [secondary]="'Shop prints'"></us-hero-centered>
       </div>
-      <div data-slot="template-section"><us-blog-featured [heading]="'Stories'" [subheading]="'Where the pictures came from.'" [posts]="stories"></us-blog-featured></div>
-      <div data-slot="template-section"><us-features-bento [title]="'Prints, workshops and commissions'" [subtitle]="'Ways to take the light home.'" [items]="offers"></us-features-bento></div>
-      <div data-slot="template-section"><us-testimonials-carousel [heading]="'Kind words'" [items]="words"></us-testimonials-carousel></div>
+      <div data-slot="template-section"><us-blog-featured [heading]="'Stories'" [posts]="stories" [subheading]="'Where the pictures came from.'"></us-blog-featured></div>
+      <div data-slot="template-section"><us-features-bento [title]="'Prints, workshops and commissions'" [items]="offers" [subtitle]="'Ways to take the light home.'"></us-features-bento></div>
+      <div data-slot="template-section"><us-testimonials-carousel [items]="words" [heading]="'Kind words'"></us-testimonials-carousel></div>
       <div data-slot="template-section" data-backdrop="paper-boat">
         <us-paper-boat [speed]="0.6"></us-paper-boat>
-        <us-contact-split [heading]="'Commissions and questions'" [subheading]="'Hotels, books, albums and the occasional wedding on a hill.'" [ways]="ways" [city]="'Isle of Skye'" [topics]="['Prints', 'Workshop', 'Commission', 'Licensing']"></us-contact-split>
+        <us-contact-split [heading]="'Commissions and questions'" [ways]="ways" [subheading]="'Hotels, books, albums and the occasional wedding on a hill.'" [topics]="['Prints', 'Workshop', 'Commission', 'Licensing']" [city]="'Isle of Skye'"></us-contact-split>
       </div>
-      <div data-slot="template-section"><us-footer-columns [brand]="'Afterlight'" [tagline]="'Landscape photography from the far north.'" [columns]="footer" [legal]="'© 2026 Elin Hart. All photographs reserved.'"></us-footer-columns></div>
+      <div data-slot="template-section"><us-footer-columns [brand]="'Afterlight'" [columns]="footer" [tagline]="'Landscape photography from the far north.'" [legal]="'© 2026 Elin Hart. All photographs reserved.'"></us-footer-columns></div>
     </main>
   `,
 })

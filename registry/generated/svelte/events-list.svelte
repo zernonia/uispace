@@ -6,10 +6,12 @@
 
   import { Radio, RadioGroup } from '@ui-sdk/svelte/radio'
 
-  let { heading, subheading, events, onrsvp, class: className }: {
+  let { heading, subheading, events, button, joined, onrsvp, class: className }: {
     heading: string
     subheading?: string
     events: EventItem[]
+    button?: string
+    joined?: string
     onrsvp?: (event: { id: string; going: boolean }) => void
     class?: string
   } = $props()
@@ -18,6 +20,8 @@
     heading: untrack(() => heading),
     subheading: untrack(() => subheading),
     events: untrack(() => events),
+    button: untrack(() => button),
+    joined: untrack(() => joined),
     onRsvp: (event) => onrsvp?.(event),
   })
   let view = $state.raw(controller.getState())
@@ -27,6 +31,8 @@
   $effect(() => controller.setHeading(heading))
   $effect(() => controller.setSubheading(subheading))
   $effect(() => controller.setEvents(events))
+  $effect(() => controller.setButton(button))
+  $effect(() => controller.setJoined(joined))
   onMount(() => {
     Reflect.set(root, Symbol.for('uispace'), { name: 'events-list', controller: controller, agent: {'actions':{'filter':'Show \'all\', \'online\' or \'person\' (in person) events.','rsvp':'RSVP to an event, or take it back: pass the event id.'}} })
     controller.mount(root)

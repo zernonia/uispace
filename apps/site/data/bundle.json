@@ -131,8 +131,8 @@
     }
   ],
   "theme": {
-    "bytes": 682077,
-    "gzip": 113160,
+    "bytes": 696490,
+    "gzip": 116052,
     "files": [
       {
         "file": "blocks-4.css",
@@ -151,8 +151,8 @@
       },
       {
         "file": "blocks-2.css",
-        "bytes": 42828,
-        "gzip": 8448
+        "bytes": 42937,
+        "gzip": 8472
       },
       {
         "file": "loaders.css",
@@ -195,6 +195,11 @@
         "gzip": 4354
       },
       {
+        "file": "blocks-6.css",
+        "bytes": 13994,
+        "gzip": 3671
+      },
+      {
         "file": "canvas.css",
         "bytes": 15151,
         "gzip": 3503
@@ -235,14 +240,14 @@
         "gzip": 1494
       },
       {
+        "file": "templates.css",
+        "bytes": 4874,
+        "gzip": 1422
+      },
+      {
         "file": "tokens.css",
         "bytes": 4095,
         "gzip": 1348
-      },
-      {
-        "file": "templates.css",
-        "bytes": 4563,
-        "gzip": 1330
       },
       {
         "file": "dashboard.css",
@@ -266,14 +271,14 @@
       "name": "@uispace/core",
       "version": "0.3.1",
       "description": "Framework-free motion and gesture core for uispace.",
-      "packed": 476218,
-      "unpacked": 2259162,
-      "files": 598,
+      "packed": 488742,
+      "unpacked": 2308463,
+      "files": 604,
       "parts": {
-        "code": 1125434,
-        "docs": 1076719,
+        "code": 1151494,
+        "docs": 1099549,
         "skill": 15447,
-        "other": 41562
+        "other": 41973
       },
       "dependencies": [
         "qrcode-generator"
@@ -288,11 +293,11 @@
       "name": "@uispace/theme",
       "version": "0.3.1",
       "description": "uispace's soft, tactile theme for UI SDK components in every framework, with spring motion built in.",
-      "packed": 141369,
-      "unpacked": 853818,
-      "files": 29,
+      "packed": 144963,
+      "unpacked": 873309,
+      "files": 30,
       "parts": {
-        "code": 851044,
+        "code": 870535,
         "docs": 0,
         "skill": 0,
         "other": 2774

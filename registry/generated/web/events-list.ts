@@ -1,6 +1,6 @@
 // Generated from registry/events-list/events-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Upcoming events by month with date tiles; chips filter online from in person, and RSVP turns to Going while the seats left count down.
-// <us-events-list>: set `heading`, `subheading`, `events` as properties, listen for "rsvp" (the event's detail).
+// <us-events-list>: set `heading`, `subheading`, `events`, `button`, `joined` as properties, listen for "rsvp" (the event's detail).
 import { createEventsList, type EventItem } from '@uispace/core/blocks/events-list'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
 import '@ui-sdk/web/radio'
@@ -11,6 +11,8 @@ export class EventsListElement extends HTMLElement {
     heading: undefined as unknown as string,
     subheading: undefined,
     events: [] as EventItem[],
+    button: undefined,
+    joined: undefined,
     onRsvp: (detail) => this.dispatchEvent(new CustomEvent('rsvp', { detail })),
   })
   #unsubscribe?: () => void
@@ -40,6 +42,20 @@ export class EventsListElement extends HTMLElement {
   set events(value: EventItem[]) {
     this.#events = value
     this.#controller.setEvents(value)
+  }
+
+  #button?: string
+  get button(): string | undefined { return this.#button }
+  set button(value: string | undefined) {
+    this.#button = value
+    this.#controller.setButton(value)
+  }
+
+  #joined?: string
+  get joined(): string | undefined { return this.#joined }
+  set joined(value: string | undefined) {
+    this.#joined = value
+    this.#controller.setJoined(value)
   }
 
   connectedCallback() {

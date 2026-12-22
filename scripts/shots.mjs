@@ -263,6 +263,8 @@ for (const scheme of heightsOnly ? ['light'] : SCHEMES) {
       await window.__uvShot(slug)
       await document.fonts.ready
       await new Promise((r) => setTimeout(r, 1800)) // entrance motion settles
+      // A hero that plays its own example is shown with it done.
+      if (document.querySelector('#us-shot :is([data-slot=hero-request], [data-slot=hero-calendar])')) await new Promise((r) => setTimeout(r, 3600))
       // A page on a scene: wait for the first one to have drawn.
       const scene = document.querySelector('#us-shot [data-backdrop] canvas')
       for (let t = 0; scene && Number(scene.dataset.frames ?? 0) < 6 && t < 60; t++) await new Promise((r) => setTimeout(r, 200))

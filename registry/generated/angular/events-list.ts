@@ -63,6 +63,8 @@ export class EventsList {
   readonly heading = input.required<string>()
   readonly subheading = input<string>()
   readonly events = input.required<EventItem[]>()
+  readonly button = input<string>()
+  readonly joined = input<string>()
   readonly rsvp = output<{ id: string; going: boolean }>()
   /** The class on <us-events-list>, added to the root element's (the host lays out as display: contents). */
   readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
@@ -71,6 +73,8 @@ export class EventsList {
     heading: undefined as unknown as string,
     subheading: undefined,
     events: [] as EventItem[],
+    button: undefined,
+    joined: undefined,
     onRsvp: (event) => this.rsvp.emit(event),
   })
   protected readonly state = signal(this.controller.getState())
@@ -81,6 +85,8 @@ export class EventsList {
     effect(() => this.controller.setHeading(this.heading()))
     effect(() => this.controller.setSubheading(this.subheading()))
     effect(() => this.controller.setEvents(this.events()))
+    effect(() => this.controller.setButton(this.button()))
+    effect(() => this.controller.setJoined(this.joined()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="events-list"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'events-list', controller: this.controller, agent: {'actions':{'filter':'Show \'all\', \'online\' or \'person\' (in person) events.','rsvp':'RSVP to an event, or take it back: pass the event id.'}} })

@@ -17,14 +17,14 @@ export function Example() {
         <div data-slot="template-section"><Navbar brand={'Hearth'} links={nav} value={'shop'} cta={'Shop candles'} /></div>
         <div data-slot="template-section" data-backdrop="flames">
           <Flames speed={0.7} />
-          <HeroCentered badge={'Winter orange is back'} title={'Light something slow'} subtitle={'Hand-poured rapeseed wax, scents made in Grasse and jars we refill for life. Sixty hours of quiet in every one.'} primary={'Shop candles'} secondary={'How refills work'} />
+          <HeroCentered title={'Light something slow'} badge={'Winter orange is back'} subtitle={'Hand-poured rapeseed wax, scents made in Grasse and jars we refill for life. Sixty hours of quiet in every one.'} primary={'Shop candles'} secondary={'How refills work'} />
         </div>
-        <div data-slot="template-section"><ProductGrid heading={'The candles'} subheading={'Poured in Hereford, one batch a day.'} items={candles} currency={'GBP'} /></div>
-        <div data-slot="template-section"><FeaturesAlternating heading={'Made to burn, then to come back'} items={story} /></div>
+        <div data-slot="template-section"><ProductGrid heading={'The candles'} items={candles} subheading={'Poured in Hereford, one batch a day.'} currency={'GBP'} /></div>
+        <div data-slot="template-section"><FeaturesAlternating items={story} heading={'Made to burn, then to come back'} /></div>
         <div data-slot="template-section"><ReviewsSummary reviews={reviews} heading={'Lit in living rooms'} /></div>
         <div data-slot="template-section" data-backdrop="lanterns">
           <Lanterns speed={0.5} />
-          <FooterNewsletter brand={'Hearth'} tagline={'Candles poured by hand.'} columns={footer} note={'Hereford, England'} heading={'Get the monthly drop'} text={'New components, blocks and the stories behind them. One email a month.'} />
+          <FooterNewsletter brand={'Hearth'} columns={footer} tagline={'Candles poured by hand.'} note={'Hereford, England'} />
         </div>
       </main>
     </div>

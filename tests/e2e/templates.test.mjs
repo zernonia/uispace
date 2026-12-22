@@ -93,7 +93,8 @@ for (const fw of FRAMEWORKS) {
       // away from the words, the picture is more than the page's one colour.
       if (backdrops) {
         const seen = async () => {
-          const at = await p.$eval(`#${slug} [data-slot="template-section"][data-backdrop]`, (e) => { e.scrollIntoView(); const q = e.getBoundingClientRect(); return { x: q.x, y: Math.max(0, q.y), width: Math.min(170, q.width / 6), height: Math.min(380, q.height * 0.7) } })
+          const at = await p.$eval(`#${slug} [data-slot="template-section"][data-backdrop]`, (e) => { e.scrollIntoView({ block: 'start', behavior: 'instant' }); const q = e.getBoundingClientRect(); const y = Math.max(0, q.y); return { x: Math.max(0, q.x) + scrollX, y: y + scrollY, width: Math.min(170, q.width / 6), height: Math.min(380, q.height * 0.7, innerHeight - y) } })
+          if (at.height < 40) return 0
           const png = await p.screenshot({ clip: at, encoding: 'base64', captureBeyondViewport: false })
           return p.evaluate(async (d) => { const i = new Image(); i.src = `data:image/png;base64,${d}`; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.drawImage(i, 0, 0); const px = x.getImageData(0, 0, c.width, c.height).data; const set = new Set(); for (let k = 0; k < px.length; k += 28) set.add(`${px[k] >> 3},${px[k + 1] >> 3},${px[k + 2] >> 3}`); return set.size }, png)
         }

@@ -1,6 +1,6 @@
 'use client'
 // Generated from registry/features-alternating/features-alternating.spec.mjs: edit the spec, then run `pnpm generate`.
-// Features in rows that swap sides, words on one side and a chart on the other, each row sliding in from its own side.
+// Features in rows that swap sides, words on one side and a picture or a chart on the other, each row sliding in from its own side.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createFeaturesAlternating, type FeatureRow } from '@uispace/core/blocks/features-alternating'
 
@@ -45,13 +45,17 @@ export function FeaturesAlternating(props: FeaturesAlternatingProps) {
                 ))}
               </ul>
             </div>
-            <div data-slot="features-alternating-art" aria-hidden="true">
-              <div data-slot="features-alternating-bars">
-                {r.bars.map((b) => (
-                  <span key={b.id} style={{ '--h': b.h, '--i': b.i } as CSSProperties}></span>
-                ))}
+            {r.image ? (
+              <img data-slot="features-alternating-image" draggable="false" decoding="async" src={r.image} alt={r.alt} />
+            ) : (
+              <div data-slot="features-alternating-art" aria-hidden="true">
+                <div data-slot="features-alternating-bars">
+                  {r.bars.map((b) => (
+                    <span key={b.id} style={{ '--h': b.h, '--i': b.i } as CSSProperties}></span>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </article>
         ))}
       </div>

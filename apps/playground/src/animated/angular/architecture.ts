@@ -21,14 +21,14 @@ import { footer, nav, people, principles, results, roles, ways, themeStyle } fro
         <div data-slot="template-section"><us-navbar [brand]="'Form & Field'" [links]="nav" [value]="'projects'" [cta]="'Start a project'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="topography">
           <us-topography [speed]="0.4"></us-topography>
-          <us-hero-centered [badge]="'RIBA Stirling Prize shortlist 2026'" [title]="'Buildings that start with the ground'" [subtitle]="'We design homes, schools and workplaces in timber, after a year of walking the site. Then we come back to see how they are lived in.'" [primary]="'See projects'" [secondary]="'Our approach'"></us-hero-centered>
+          <us-hero-centered [title]="'Buildings that start with the ground'" [badge]="'RIBA Stirling Prize shortlist 2026'" [subtitle]="'We design homes, schools and workplaces in timber, after a year of walking the site. Then we come back to see how they are lived in.'" [primary]="'See projects'" [secondary]="'Our approach'"></us-hero-centered>
         </div>
-        <div data-slot="template-section"><us-case-study [company]="'Larkhall Yard'" [quote]="'A hundred and forty timber homes around a shared garden, built on a former bus depot without a single gas connection.'" [author]="'Elsa Lind'" [byline]="'Founding partner'" [metrics]="results" [hue]="95"></us-case-study></div>
-        <div data-slot="template-section"><us-features-list [heading]="'How we work'" [subheading]="'Four habits we will not give up.'" [eyebrow]="'Practice'" [items]="principles" [button]="'See a project’s first year'"></us-features-list></div>
-        <div data-slot="template-section"><us-team-members [heading]="'Partners and associates'" [subheading]="'Tap a card.'" [people]="people"></us-team-members></div>
-        <div data-slot="template-section"><us-careers-list [heading]="'Join the practice'" [subheading]="'Four-day weeks and a studio with a garden.'" [jobs]="roles"></us-careers-list></div>
-        <div data-slot="template-section"><us-contact-split [heading]="'Start with a walk'" [subheading]="'Tell us about the site. The first visit is on us.'" [ways]="ways" [city]="'London'" [topics]="['Housing', 'Schools', 'Workplace', 'Press']"></us-contact-split></div>
-        <div data-slot="template-section"><us-footer-columns [brand]="'Form & Field'" [tagline]="'Architecture in timber.'" [columns]="footer" [legal]="'© 2026 Form & Field Architects LLP'" [social]="['Instagram', 'LinkedIn']"></us-footer-columns></div>
+        <div data-slot="template-section"><us-case-study [company]="'Larkhall Yard'" [quote]="'A hundred and forty timber homes around a shared garden, built on a former bus depot without a single gas connection.'" [author]="'Elsa Lind'" [metrics]="results" [byline]="'Founding partner'" [hue]="95"></us-case-study></div>
+        <div data-slot="template-section"><us-features-list [heading]="'How we work'" [items]="principles" [subheading]="'Four habits we will not give up.'" [eyebrow]="'Practice'" [button]="'See a project’s first year'"></us-features-list></div>
+        <div data-slot="template-section"><us-team-members [heading]="'Partners and associates'" [people]="people" [subheading]="'Tap a card.'"></us-team-members></div>
+        <div data-slot="template-section"><us-careers-list [heading]="'Join the practice'" [jobs]="roles" [subheading]="'Four-day weeks and a studio with a garden.'"></us-careers-list></div>
+        <div data-slot="template-section"><us-contact-split [heading]="'Start with a walk'" [ways]="ways" [subheading]="'Tell us about the site. The first visit is on us.'" [topics]="['Housing', 'Schools', 'Workplace', 'Press']" [city]="'London'"></us-contact-split></div>
+        <div data-slot="template-section"><us-footer-columns [brand]="'Form & Field'" [columns]="footer" [tagline]="'Architecture in timber.'" [legal]="'© 2026 Form & Field Architects LLP'" [social]="['Instagram', 'LinkedIn']"></us-footer-columns></div>
       </main>
     </div>
   `,

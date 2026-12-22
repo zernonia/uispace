@@ -21,18 +21,18 @@ import { ages, footer, how, library, loves, nav, parents, plans, themeStyle } fr
       <div data-slot="template-section"><us-navbar [brand]="'Pebble'" [links]="nav" [value]="'games'" [cta]="'Play free'"></us-navbar></div>
       <div data-slot="template-section" data-backdrop="bubbles">
         <us-bubbles></us-bubbles>
-        <us-hero-centered [badge]="'No ads. No streaks. No shouting.'" [title]="'Maths that feels like playing'" [subtitle]="'Ten-minute games about numbers, shapes and patterns for ages 4 to 11, that adjust to your child as they play.'" [primary]="'Play free'" [secondary]="'For schools'"></us-hero-centered>
+        <us-hero-centered [title]="'Maths that feels like playing'" [badge]="'No ads. No streaks. No shouting.'" [subtitle]="'Ten-minute games about numbers, shapes and patterns for ages 4 to 11, that adjust to your child as they play.'" [primary]="'Play free'" [secondary]="'For schools'"></us-hero-centered>
       </div>
-      <div data-slot="template-section"><us-features-steps [title]="'How Pebble works'" [subtitle]="'Ten minutes a day is plenty.'" [items]="how"></us-features-steps></div>
-      <div data-slot="template-section"><us-onboarding-welcome [product]="'Pebble'" [hint]="'We start with games that fit, and adjust as they play.'" [interestsQuestion]="'What do they love?'" [roles]="ages" [interests]="loves" [question]="'How old is your child?'"></us-onboarding-welcome></div>
-      <div data-slot="template-section"><us-resource-library [heading]="'For grown-ups'" [subheading]="'Guides, songs and printables to play away from the screen.'" [resources]="library"></us-resource-library></div>
+      <div data-slot="template-section"><us-features-steps [title]="'How Pebble works'" [items]="how" [subtitle]="'Ten minutes a day is plenty.'"></us-features-steps></div>
+      <div data-slot="template-section"><us-onboarding-welcome [roles]="ages" [interests]="loves" [product]="'Pebble'" [question]="'How old is your child?'" [hint]="'We start with games that fit, and adjust as they play.'" [interestsQuestion]="'What do they love?'"></us-onboarding-welcome></div>
+      <div data-slot="template-section"><us-resource-library [heading]="'For grown-ups'" [resources]="library" [subheading]="'Guides, songs and printables to play away from the screen.'"></us-resource-library></div>
       <div data-slot="template-section"><us-testimonials-marquee [title]="'Parents say'" [items]="parents"></us-testimonials-marquee></div>
-      <div data-slot="template-section"><us-pricing-toggle [title]="'Free to play'" [subtitle]="'Five games free forever. Family unlocks the rest.'" [plans]="plans"></us-pricing-toggle></div>
+      <div data-slot="template-section"><us-pricing-toggle [title]="'Free to play'" [plans]="plans" [subtitle]="'Five games free forever. Family unlocks the rest.'"></us-pricing-toggle></div>
       <div data-slot="template-section" data-backdrop="voxel-wave">
         <us-voxel-wave [speed]="0.7"></us-voxel-wave>
         <us-cta-banner [title]="'Their first game is ready'" [subtitle]="'No sign-up needed to try.'" [primary]="'Play now'" [secondary]="'Get the app'"></us-cta-banner>
       </div>
-      <div data-slot="template-section"><us-footer-newsletter [brand]="'Pebble'" [tagline]="'Maths that feels like playing.'" [columns]="footer" [note]="'Made in Dublin'" [heading]="'A new game every month'" [text]="'Plus one idea to play at the kitchen table. For grown-ups, once a month.'" [placeholder]="'you@example.com'"></us-footer-newsletter></div>
+      <div data-slot="template-section"><us-footer-newsletter [brand]="'Pebble'" [columns]="footer" [tagline]="'Maths that feels like playing.'" [note]="'Made in Dublin'" [heading]="'A new game every month'" [text]="'Plus one idea to play at the kitchen table. For grown-ups, once a month.'" [placeholder]="'you@example.com'"></us-footer-newsletter></div>
     </main>
   `,
 })

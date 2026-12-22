@@ -1,0 +1,582 @@
+/* Heroes you can try: a request that gets delivered, a week that defends itself, a booking on a
+   photo. */
+@layer uispace {
+  :where([data-slot="hero-request"], [data-slot="hero-calendar"], [data-slot="hero-booking"]) :is(ul, ol, pre) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* --- Request ----------------------------------------------------------------------------- */
+  [data-slot="hero-request-layout"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    align-items: center;
+    max-width: 72rem;
+    margin: 0 auto;
+
+    @container (min-width: 900px) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: clamp(40px, 6cqi, 88px);
+    }
+  }
+
+  [data-slot="hero-request-copy"] {
+    display: grid;
+    gap: 22px;
+    justify-items: start;
+
+    & h1 {
+      font-size: clamp(2.7rem, 6.4cqi, 5rem);
+      font-weight: 660;
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+    }
+  }
+
+  [data-slot="hero-request-subheading"] {
+    max-width: 30rem;
+    color: var(--ui-muted-foreground);
+    font-size: clamp(1.05rem, 1.7cqi, 1.2rem);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  [data-slot="hero-request-actions"] { display: flex; flex-wrap: wrap; gap: 8px; }
+  [data-slot="hero-request-note"] { color: var(--ui-muted-foreground); font-size: 0.875rem; }
+
+  [data-slot="hero-request-panel"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid var(--ui-border);
+    border-radius: calc(var(--ui-radius) + 6px);
+    background: var(--us-raised);
+    box-shadow: var(--us-shadow-lg), var(--us-inset);
+    opacity: 0;
+    translate: 0 28px;
+    transition: opacity 600ms ease, translate var(--us-spring-gentle-duration) var(--us-spring-gentle);
+
+    [data-visible] & { opacity: 1; translate: 0 0; }
+  }
+
+  [data-slot="hero-request-bar"] { display: flex; padding: 12px 14px 0; }
+
+  [data-slot="hero-request-code"] {
+    min-height: 11.4em;
+    padding: 18px 20px !important;
+    white-space: normal;
+    overflow-x: auto;
+    font-family: var(--ui-font-mono, ui-monospace, monospace);
+    font-size: clamp(0.8rem, 1.5cqi, 0.9rem);
+    line-height: 1.75;
+    tab-size: 2;
+
+    & code { display: grid; padding: 0; border: 0; background: none; box-shadow: none; font: inherit; }
+
+    & [data-kind="string"] { color: var(--us-ink-ok); }
+    & [data-kind="word"] { color: var(--us-primary-ink); }
+    & [data-kind="number"] { color: var(--us-ink-warn); }
+    & :is([data-kind="mark"], [data-kind="comment"]) { color: var(--ui-muted-foreground); }
+  }
+
+  /* Flex drops the white space some frameworks keep between the pieces inside a <pre>. */
+  [data-slot="hero-request-line"] { display: flex; min-height: 1lh; }
+  [data-slot="hero-request-line"] > span { flex: none; white-space: pre; }
+
+  [data-slot="hero-request-try"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border-top: 1px solid var(--ui-border);
+  }
+
+  @container (max-width: 480px) {
+    [data-slot="hero-request-try"] [data-slot="radio-group"] { gap: 5px; }
+    [data-slot="hero-request-try"] [data-slot="radio-group"] > [data-slot="radio"] { padding: 0 9px; font-size: 0.8rem; }
+    [data-slot="hero-request-try"] > [data-slot="button"] { flex: 1 1 100%; }
+  }
+
+  [data-slot="hero-request-result"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 18px 20px 6px;
+    background: color-mix(in oklab, var(--ui-muted) 55%, var(--us-raised));
+    border-top: 1px solid var(--ui-border);
+  }
+
+  [data-slot="hero-request-steps"] {
+    display: grid;
+    flex: 1 1 15rem;
+    align-content: start;
+    gap: 14px;
+    min-width: 0;
+
+    & li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      opacity: 0.28;
+      transition: opacity 260ms ease;
+    }
+
+    & li[data-shown] { opacity: 1; }
+
+    & i {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--ui-muted);
+      color: transparent;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    & svg { width: 12px; height: 12px; }
+
+    & li[data-shown] i { animation: us-pop var(--us-spring-bouncy-duration) var(--us-spring-bouncy); }
+    & li[data-shown][data-state="ok"] i { background: color-mix(in oklab, var(--us-ink-ok) 18%, transparent); color: var(--us-ink-ok); }
+    & li[data-shown][data-state="skip"] i { background: color-mix(in oklab, var(--us-ink-warn) 18%, transparent); color: var(--us-ink-warn); }
+
+    & span { display: grid; flex: 1; min-width: 0; line-height: 1.35; }
+    & b { font-size: 0.9rem; font-weight: 600; }
+    & :is(small, time) { color: var(--ui-muted-foreground); font-size: 0.8rem; }
+    & time { font-variant-numeric: tabular-nums; }
+  }
+
+  /* The top of a phone's lock screen, cut off by the panel. */
+  [data-slot="hero-request-phone"] {
+    display: grid;
+    flex: 1 1 13rem;
+    align-content: start;
+    min-height: 132px;
+    padding: 34px 10px 10px;
+    border: 5px solid light-dark(oklch(0.24 0.01 275), oklch(0.36 0.012 275));
+    border-bottom: 0;
+    border-radius: 28px 28px 0 0;
+    margin-bottom: -6px;
+    background:
+      radial-gradient(circle at 50% 14px, light-dark(oklch(0.24 0.01 275), oklch(0.36 0.012 275)) 5px, transparent 5.5px),
+      color-mix(in oklab, var(--ui-primary) 26%, var(--us-raised));
+  }
+
+  [data-slot="hero-request-message"] {
+    display: grid;
+    gap: 3px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: var(--us-raised);
+    box-shadow: var(--us-shadow-md);
+    font-size: 0.82rem;
+    line-height: 1.4;
+    opacity: 0;
+    scale: 0.86;
+    translate: 0 -18px;
+    transform-origin: 50% 0;
+    transition: opacity 160ms ease, scale 160ms ease, translate 160ms ease;
+
+    [data-arrived] > & {
+      opacity: 1;
+      scale: 1;
+      translate: 0 0;
+      transition: opacity 160ms ease, scale var(--us-spring-bouncy-duration) var(--us-spring-bouncy), translate var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
+    }
+
+    & p:first-child { display: flex; justify-content: space-between; gap: 8px; }
+    & small { color: var(--ui-muted-foreground); font-size: 0.75rem; }
+  }
+
+  [data-slot="hero-request-status"] {
+    min-height: 1lh;
+    padding: 12px 20px 14px;
+    border-top: 1px solid var(--ui-border);
+    background: var(--us-raised);
+    font-size: 0.875rem;
+    font-weight: 550;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Clear of the page's layout guides. */
+  [data-template-look="guides"] [data-slot="hero-request-layout"] { max-width: 68rem; }
+
+  /* --- Calendar ---------------------------------------------------------------------------- */
+  [data-slot="hero-calendar"] { padding-top: clamp(36px, 5cqi, 72px); }
+
+  [data-slot="hero-calendar-copy"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    max-width: 72rem;
+    margin: 0 auto clamp(28px, 4cqi, 48px);
+
+    @container (min-width: 860px) {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 56px;
+      align-items: end;
+    }
+
+    & h1 {
+      font-size: clamp(2.8rem, 7cqi, 5.6rem);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+      text-wrap: balance;
+    }
+  }
+
+  [data-slot="hero-calendar-side"] {
+    display: grid;
+    gap: 14px;
+
+    & > p:first-child { color: var(--ui-muted-foreground); font-size: clamp(1.05rem, 1.6cqi, 1.2rem); line-height: 1.5; text-wrap: pretty; }
+  }
+
+  [data-slot="hero-calendar-form"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  [data-slot="hero-calendar-input"] {
+    flex: 1 1 13rem;
+    box-sizing: border-box;
+    min-width: 0;
+    height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    background: var(--us-raised);
+    box-shadow: var(--us-well);
+    color: inherit;
+    font: inherit;
+    font-size: 1rem;
+
+    &::placeholder { color: var(--ui-muted-foreground); }
+    &[aria-invalid] { border-color: var(--us-ink-danger); }
+  }
+
+  [data-slot="hero-calendar-note"] {
+    min-height: 1lh;
+    color: var(--ui-muted-foreground);
+    font-size: 0.875rem;
+
+    &[data-error] { color: var(--us-ink-danger); }
+  }
+
+  [data-slot="hero-calendar-done"] {
+    padding: 12px 16px;
+    border-radius: var(--ui-radius);
+    background: var(--us-selected-bg);
+    color: var(--us-primary-ink);
+    font-weight: 550;
+    overflow-wrap: anywhere;
+    animation: us-rise 360ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  }
+
+  [data-slot="hero-calendar-week"] {
+    --gutter: 46px;
+    --hour: clamp(38px, 4.2cqi, 50px);
+    max-width: 72rem;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid var(--ui-border);
+    border-radius: calc(var(--ui-radius) + 6px);
+    background: var(--us-raised);
+    box-shadow: var(--us-shadow-lg), var(--us-inset);
+    opacity: 0;
+    translate: 0 36px;
+    transition: opacity 600ms ease, translate var(--us-spring-gentle-duration) var(--us-spring-gentle);
+
+    [data-visible] & { opacity: 1; translate: 0 0; }
+  }
+
+  [data-slot="hero-calendar-bar"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 56px;
+    box-sizing: border-box;
+    padding: 10px 14px 10px 18px;
+    border-bottom: 1px solid var(--ui-border);
+
+    & p { min-width: 0; font-size: 0.925rem; font-weight: 550; line-height: 1.35; text-wrap: pretty; }
+    & [data-slot="button"] { flex: none; }
+  }
+
+  [data-slot="hero-calendar-days"] {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    padding: 9px 0 9px var(--gutter);
+    border-bottom: 1px solid var(--ui-border);
+    color: var(--ui-muted-foreground);
+    font-size: 0.8125rem;
+    font-weight: 550;
+    text-align: center;
+  }
+
+  [data-slot="hero-calendar-body"] {
+    display: grid;
+    grid-template-columns: var(--gutter) minmax(0, 1fr);
+    height: calc(var(--rows) * var(--hour));
+  }
+
+  [data-slot="hero-calendar-hours"] {
+    color: var(--ui-muted-foreground);
+    font-size: 0.72rem;
+    font-variant-numeric: tabular-nums;
+
+    & span { display: block; height: var(--hour); box-sizing: border-box; padding: 5px 8px 0 0; text-align: end; }
+  }
+
+  [data-slot="hero-calendar-list"] {
+    position: relative;
+    background:
+      repeating-linear-gradient(to bottom, var(--ui-border) 0 1px, transparent 1px var(--hour)) 0 -1px,
+      repeating-linear-gradient(to right, var(--ui-border) 0 1px, transparent 1px calc(100% / var(--cols)));
+  }
+
+  [data-slot="hero-calendar-event"] {
+    position: absolute;
+    z-index: 1;
+    left: calc(100% / var(--cols) * var(--d));
+    top: calc(var(--hour) * var(--s));
+    box-sizing: border-box;
+    width: calc(100% / var(--cols));
+    height: calc(var(--hour) * var(--l));
+    padding: 2px 3px 2px 4px;
+
+    & > div {
+      box-sizing: border-box;
+      display: grid;
+      align-content: start;
+      height: 100%;
+      overflow: hidden;
+      padding: 6px 9px;
+      border-radius: min(var(--ui-radius), 10px);
+      font-size: 0.8125rem;
+      line-height: 1.3;
+    }
+
+    & b { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+    & small { overflow: hidden; font-size: 0.75rem; text-overflow: ellipsis; white-space: nowrap; }
+    & b, & small { min-height: 1lh; }
+
+    &[data-kind="focus"] > div {
+      background: color-mix(in oklab, var(--ui-primary) 17%, var(--us-raised));
+      color: var(--us-primary-ink);
+      transition: background-color 240ms ease;
+    }
+
+    &[data-kind="focus"][data-guard] > div {
+      background: color-mix(in oklab, var(--ui-primary) 36%, var(--us-raised));
+      color: var(--ui-foreground);
+    }
+
+    &[data-kind="meeting"] {
+      z-index: 2;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+
+      & > div {
+        background: light-dark(oklch(0.27 0.012 60), oklch(0.9 0.01 80));
+        color: light-dark(oklch(0.98 0.004 80), oklch(0.2 0.01 275));
+        box-shadow: var(--us-shadow-sm);
+        transition: box-shadow 200ms ease, scale var(--us-spring-snappy-duration) var(--us-spring-snappy);
+      }
+
+      &[data-dragging] { z-index: 4; cursor: grabbing; }
+      &[data-dragging] > div { scale: 1.05; box-shadow: var(--us-shadow-lg); }
+      &[data-guest] { z-index: 3; }
+      &[data-guest] > div { animation: hero-calendar-arrive var(--us-spring-bouncy-duration) var(--us-spring-bouncy); }
+    }
+
+    &[data-short] > div { padding-block: 0; align-content: center; }
+    &[data-short] small { display: none; }
+  }
+
+  /* An hour has room for the title and the time. */
+  [data-slot="hero-calendar-who"] { display: none; }
+
+  @container (max-width: 640px) {
+    [data-slot="hero-calendar-week"] { --gutter: 38px; --hour: 42px; }
+    [data-slot="hero-calendar-event"] > div { padding: 3px 7px; line-height: 1.25; }
+  }
+
+  @keyframes hero-calendar-arrive {
+    from { opacity: 0; scale: 0.6; translate: 0 -24px; }
+  }
+
+  /* --- Booking ----------------------------------------------------------------------------- */
+  [data-slot="hero-booking"] {
+    display: grid;
+    isolation: isolate;
+    overflow: clip;
+    padding: 0;
+    background: var(--ui-background);
+
+    &[data-ink="light"] { --on: oklch(0.99 0.004 90); --under: oklch(0.2 0.03 240); }
+    &[data-ink="dark"] { --on: oklch(0.22 0.03 220); --under: oklch(0.97 0.02 110); }
+  }
+
+  [data-slot="hero-booking-image"] {
+    grid-area: 1 / 1;
+    z-index: -1;
+    align-self: start;
+    width: 100%;
+    height: clamp(500px, 53cqi, 740px);
+    object-fit: cover;
+  }
+
+  [data-slot="hero-booking-layout"] {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    gap: 28px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 76.5rem;
+    min-height: clamp(560px, 57cqi, 800px);
+    margin: 0 auto;
+    padding: clamp(28px, 5cqi, 72px) clamp(14px, 3.4cqi, 40px) clamp(24px, 4cqi, 48px);
+  }
+
+  [data-slot="hero-booking-copy"] {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 16px;
+    max-width: 44rem;
+    color: var(--on);
+
+    /* A pool of the opposite tone behind the words; the photo stays clear elsewhere. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -30% 8% -30% -50%;
+      z-index: -1;
+      background: var(--under);
+      mask: radial-gradient(50% 50%, rgb(0 0 0 / 0.55) 20%, transparent);
+      pointer-events: none;
+    }
+
+    & h1 {
+      font-size: clamp(2.9rem, 6.8cqi, 5.6rem);
+      font-weight: 720;
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+      text-wrap: balance;
+    }
+
+    & p { max-width: 26rem; font-size: clamp(1.05rem, 1.7cqi, 1.25rem); line-height: 1.45; text-wrap: pretty; }
+  }
+
+  [data-slot="hero-booking-note"] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem !important;
+    font-weight: 600;
+
+    &::before {
+      content: "";
+      width: 84px;
+      height: 16px;
+      background: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2 3 6.6 7.2.8-5.4 4.8 1.6 7.1L12 17.6l-6.4 3.7 1.6-7.1L1.8 9.4 9 8.6z'/%3E%3C/svg%3E") 0 0 / 16.8px 16px repeat-x;
+    }
+  }
+
+  [data-slot="hero-booking-bar"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 18px;
+    border-radius: calc(var(--ui-radius) + 4px);
+    background: var(--us-raised);
+    box-shadow: var(--us-shadow-lg);
+    color: var(--ui-foreground);
+
+    @container (min-width: 1040px) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto;
+      gap: 24px;
+      padding: 20px 22px;
+    }
+  }
+
+  [data-slot="hero-booking-field"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 9px;
+    min-width: 0;
+
+    & > b { font-size: 0.875rem; font-weight: 600; }
+
+    & > [data-slot="radio-group"] {
+      display: grid !important;
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+      gap: 6px;
+    }
+
+    & [data-slot="radio"] { align-items: flex-start; padding: 9px 11px; }
+    & [data-slot="radio"] > span { display: grid; gap: 1px; min-width: 0; line-height: 1.3; }
+    & strong { font-size: 0.925rem; font-weight: 600; }
+    & small { color: var(--ui-muted-foreground); font-size: 0.78rem; }
+    & small[data-low] { color: var(--us-ink-warn); font-weight: 600; }
+    & [data-slot="radio"][data-disabled] strong { text-decoration: line-through; }
+  }
+
+  /* On a phone the words sit on the page and the photo rises out of it below them. */
+  @container (max-width: 560px) {
+    [data-slot="hero-booking-image"] { height: 440px; margin-top: 210px; object-position: 88% 50%; mask: linear-gradient(transparent, #000 34%); }
+    [data-slot="hero-booking-copy"] { min-height: 420px; color: var(--ui-foreground); }
+    [data-slot="hero-booking-copy"]::before { display: none; }
+    [data-slot="hero-booking-field"] > [data-slot="radio-group"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-slot="hero-booking-field"] > [data-part="hero-booking-choices"] { grid-template-columns: minmax(0, 1fr); }
+    [data-part="hero-booking-choices"] [data-slot="radio"] > span { display: flex; flex: 1; align-items: baseline; justify-content: space-between; gap: 8px; }
+  }
+
+  [data-slot="hero-booking-go"] {
+    position: relative;
+    display: grid;
+    align-content: end;
+
+    & > [data-slot="button"] { justify-content: space-between; gap: 18px; height: 56px; padding-inline: 20px; white-space: nowrap; }
+    & > p { color: var(--us-primary-ink); font-size: 0.875rem; font-weight: 550; }
+    & > p:not(:empty) { margin-top: 10px; }
+  }
+
+  [data-slot="hero-booking-price"] { font-variant-numeric: tabular-nums; }
+
+  /* A photo beside a feature's words. */
+  [data-slot="features-alternating-image"] {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: calc(var(--ui-radius) + 4px);
+    object-fit: cover;
+    opacity: 0;
+    scale: 0.96;
+    transition: opacity 700ms ease 100ms, scale 900ms cubic-bezier(0.2, 0.9, 0.3, 1) 100ms;
+
+    [data-visible] > & { opacity: 1; scale: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is([data-slot="hero-request-panel"], [data-slot="hero-calendar-week"], [data-slot="hero-request-message"], [data-slot="features-alternating-image"]) { transition: none; }
+    :is([data-slot="hero-calendar-event"] > div, [data-slot="hero-request-steps"] i, [data-slot="hero-calendar-done"]) { animation: none !important; }
+  }
+}

@@ -20,16 +20,16 @@ export function Example() {
         <div data-slot="template-section"><Navbar brand={'Afterlight'} links={nav} value={'stories'} cta={'Shop prints'} /></div>
         <div data-slot="template-section" data-backdrop="horizon-sun">
           <HorizonSun speed={0.5} />
-          <HeroCentered badge={'New print edition: Skye, November'} title={'I wait for the light so you do not have to'} subtitle={'Elin Hart photographs the north of Scotland and Norway, mostly at the edges of the day. Prints, books and small workshops.'} primary={'See the stories'} secondary={'Shop prints'} />
+          <HeroCentered title={'I wait for the light so you do not have to'} badge={'New print edition: Skye, November'} subtitle={'Elin Hart photographs the north of Scotland and Norway, mostly at the edges of the day. Prints, books and small workshops.'} primary={'See the stories'} secondary={'Shop prints'} />
         </div>
-        <div data-slot="template-section"><BlogFeatured heading={'Stories'} subheading={'Where the pictures came from.'} posts={stories} /></div>
-        <div data-slot="template-section"><FeaturesBento title={'Prints, workshops and commissions'} subtitle={'Ways to take the light home.'} items={offers} /></div>
-        <div data-slot="template-section"><TestimonialsCarousel heading={'Kind words'} items={words} /></div>
+        <div data-slot="template-section"><BlogFeatured heading={'Stories'} posts={stories} subheading={'Where the pictures came from.'} /></div>
+        <div data-slot="template-section"><FeaturesBento title={'Prints, workshops and commissions'} items={offers} subtitle={'Ways to take the light home.'} /></div>
+        <div data-slot="template-section"><TestimonialsCarousel items={words} heading={'Kind words'} /></div>
         <div data-slot="template-section" data-backdrop="paper-boat">
           <PaperBoat speed={0.6} />
-          <ContactSplit heading={'Commissions and questions'} subheading={'Hotels, books, albums and the occasional wedding on a hill.'} ways={ways} city={'Isle of Skye'} topics={['Prints', 'Workshop', 'Commission', 'Licensing']} />
+          <ContactSplit heading={'Commissions and questions'} ways={ways} subheading={'Hotels, books, albums and the occasional wedding on a hill.'} topics={['Prints', 'Workshop', 'Commission', 'Licensing']} city={'Isle of Skye'} />
         </div>
-        <div data-slot="template-section"><FooterColumns brand={'Afterlight'} tagline={'Landscape photography from the far north.'} columns={footer} legal={'© 2026 Elin Hart. All photographs reserved.'} /></div>
+        <div data-slot="template-section"><FooterColumns brand={'Afterlight'} columns={footer} tagline={'Landscape photography from the far north.'} legal={'© 2026 Elin Hart. All photographs reserved.'} /></div>
       </main>
     </div>
   )

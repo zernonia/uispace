@@ -1,31 +1,31 @@
 <script setup lang="ts">
-// API platform: Relay, one API for SMS, WhatsApp, email and push: a search-first developer hero over flowing lines, a mega menu, reasons that open on hover, integrations, the live status page and volume pricing over a constellation.
+// API platform: Relay, one API for WhatsApp, SMS, email and push: a hero where you send a request and watch it fall back from one channel to the next, a customer’s numbers, the public status page, prices on the page and one call to action over flowing lines.
 import NavbarMega from './components/uispace/navbar-mega.vue'
-import HeroSearch from './components/uispace/hero-search.vue'
+import HeroRequest from './components/uispace/hero-request.vue'
 import FeaturesList from './components/uispace/features-list.vue'
-import IntegrationsGrid from './components/uispace/integrations-grid.vue'
+import CaseStudy from './components/uispace/case-study.vue'
 import StatusPage from './components/uispace/status-page.vue'
+import IntegrationsGrid from './components/uispace/integrations-grid.vue'
 import PricingSlider from './components/uispace/pricing-slider.vue'
+import CtaBanner from './components/uispace/cta-banner.vue'
 import FooterColumns from './components/uispace/footer-columns.vue'
 import FlowLines from './components/uispace/flow-lines.vue'
-import Constellation from './components/uispace/constellation.vue'
-import { examples, footer, incidents, included, integrations, menus, popular, reasons, services, volume, theme } from './content'
+import { cases, footer, incidents, included, integrations, menus, reasons, results, samples, services, volume, theme } from './content'
 </script>
 
 <template>
   <main data-template="api-platform" data-us-scheme="dark" data-template-look="guides" :style="theme">
     <div data-slot="template-section"><NavbarMega :brand="'relay'" :menus="menus" :links="['Pricing', 'Status']" :cta="'Get API keys'" /></div>
+    <div data-slot="template-section"><HeroRequest :heading="'Send it once. It arrives.'" :samples="samples" :cases="cases" :subheading="'One endpoint for WhatsApp, SMS, email and push. If one channel can’t reach someone, the next one does.'" :primary="'Get API keys'" :secondary="'Read the docs'" :note="'1,000 messages free every month. No card.'" :sender="'Corner Bakery'" :message="'Your order is ready. Show 4829 at the counter.'" /></div>
+    <div data-slot="template-section"><FeaturesList :heading="'The parts you’d rather not build'" :items="reasons" :subheading="'Every messaging system ends up needing these. Yours starts with them.'" :button="'Read the quickstart'" /></div>
+    <div data-slot="template-section"><CaseStudy :company="'Parcelwise'" :quote="'We had four vendors and a spreadsheet of which country used which. Moving to Relay took an afternoon, and support stopped hearing about missing codes.'" :author="'Ines Duarte'" :metrics="results" :byline="'Staff engineer, Parcelwise'" :hue="260" :link="'How they moved'" /></div>
+    <div data-slot="template-section"><StatusPage :brand="'Relay'" :components="services" :incidents="incidents" /></div>
+    <div data-slot="template-section"><IntegrationsGrid :title="'Already in your stack'" :items="integrations" :subtitle="'Or call it from anything that speaks HTTP.'" /></div>
+    <div data-slot="template-section"><PricingSlider :title="'Pay for what arrives'" :unit="'messages a month'" :stops="volume" :cta="'Get API keys'" :subtitle="'Every price is on this page. No contracts, no sales call.'" :index="2" :features="included" /></div>
     <div data-slot="template-section" data-backdrop="flow-lines">
       <FlowLines />
-      <HeroSearch :heading="'Every channel, one API'" :subheading="'Send SMS, WhatsApp, email and push from one endpoint, with fallbacks, retries and webhooks you can trust. Search the docs to start.'" :examples="examples" :popular="popular" :button="'Search docs'" />
+      <CtaBanner :title="'Send your first message in five minutes'" :subtitle="'The first thousand every month are free.'" :primary="'Get API keys'" :secondary="'Read the docs'" />
     </div>
-    <div data-slot="template-section"><FeaturesList :heading="'Boring in the best way'" :subheading="'The parts of messaging you should not have to build.'" :eyebrow="'Why Relay'" :items="reasons" :button="'Read the quickstart'" /></div>
-    <div data-slot="template-section"><IntegrationsGrid :title="'Connects to your stack'" :subtitle="'Or call us from anywhere with HTTP.'" :items="integrations" /></div>
-    <div data-slot="template-section"><StatusPage :brand="'Relay'" :components="services" :incidents="incidents" /></div>
-    <div data-slot="template-section" data-backdrop="constellation">
-      <Constellation :speed="0.5" />
-      <PricingSlider :title="'Pay per message, on the page'" :subtitle="'Volume pricing for every channel. No contracts.'" :unit="'messages a month'" :stops="volume" :index="2" :features="included" :cta="'Get API keys'" />
-    </div>
-    <div data-slot="template-section"><FooterColumns :brand="'relay'" :tagline="'Every channel, one API.'" :columns="footer" :legal="'© 2026 Relay Communications, Inc.'" /></div>
+    <div data-slot="template-section"><FooterColumns :brand="'relay'" :columns="footer" :tagline="'Send it once. It arrives.'" :legal="'© 2026 Relay Communications, Inc.'" /></div>
   </main>
 </template>

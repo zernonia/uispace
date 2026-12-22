@@ -22,11 +22,11 @@ import { examples, footer, nav, perks, popular, reviews, versus, ways, themeStyl
           <us-isometric-city [speed]="0.6"></us-isometric-city>
           <us-hero-search [heading]="'Find a home in a city you just moved to'" [subheading]="'Every home visited by us, a live video tour, no agency fee and keys in a week, in twelve cities.'" [examples]="examples" [popular]="popular" [button]="'Search homes'"></us-hero-search>
         </div>
-        <div data-slot="template-section"><us-features-compare [heading]="'Renting, without the agency'" [subheading]="'What changes when the landlord pays the fee.'" [us]="'Skyline'" [them]="'Agencies'" [rows]="versus"></us-features-compare></div>
-        <div data-slot="template-section"><us-features-grid [title]="'What you get'" [subtitle]="'From the first search to the broken boiler.'" [items]="perks"></us-features-grid></div>
-        <div data-slot="template-section"><us-testimonials-grid [title]="'People who moved with us'" [subtitle]="'From 38 countries to 12 cities.'" [items]="reviews"></us-testimonials-grid></div>
-        <div data-slot="template-section"><us-contact-split [heading]="'Talk to a local'" [subheading]="'Our teams live in the cities they rent in.'" [ways]="ways" [city]="'Lisbon'" [topics]="['Renting', 'Landlords', 'Press', 'Other']"></us-contact-split></div>
-        <div data-slot="template-section"><us-footer-columns [brand]="'Skyline'" [tagline]="'Homes to rent in cities that move fast.'" [columns]="footer" [legal]="'© 2026 Skyline Homes BV'"></us-footer-columns></div>
+        <div data-slot="template-section"><us-features-compare [heading]="'Renting, without the agency'" [rows]="versus" [subheading]="'What changes when the landlord pays the fee.'" [us]="'Skyline'" [them]="'Agencies'"></us-features-compare></div>
+        <div data-slot="template-section"><us-features-grid [title]="'What you get'" [items]="perks" [subtitle]="'From the first search to the broken boiler.'"></us-features-grid></div>
+        <div data-slot="template-section"><us-testimonials-grid [title]="'People who moved with us'" [items]="reviews" [subtitle]="'From 38 countries to 12 cities.'"></us-testimonials-grid></div>
+        <div data-slot="template-section"><us-contact-split [heading]="'Talk to a local'" [ways]="ways" [subheading]="'Our teams live in the cities they rent in.'" [topics]="['Renting', 'Landlords', 'Press', 'Other']" [city]="'Lisbon'"></us-contact-split></div>
+        <div data-slot="template-section"><us-footer-columns [brand]="'Skyline'" [columns]="footer" [tagline]="'Homes to rent in cities that move fast.'" [legal]="'© 2026 Skyline Homes BV'"></us-footer-columns></div>
       </main>
     </div>
   `,

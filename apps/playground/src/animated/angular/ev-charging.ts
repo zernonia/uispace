@@ -22,17 +22,17 @@ import { footer, numbers, plans, platforms, screens, story, versus, themeStyle }
         <div data-slot="template-section"><us-navbar [brand]="'Volta'" [links]="[{ id: 'charge', label: 'Charge' }, { id: 'hubs', label: 'Hubs' }, { id: 'fleet', label: 'Fleet' }]" [value]="'charge'" [cta]="'Get the app'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="plasma-ball">
           <us-plasma-ball [speed]="0.6"></us-plasma-ball>
-          <us-hero-app [heading]="'Eighty percent before your coffee'" [subheading]="'350 kW chargers every forty miles on the motorway, with roofs, toilets and plug-and-charge. They work, 99.4% of the time.'" [screens]="screens" [rating]="'4.8 from 22,000 drivers'"></us-hero-app>
+          <us-hero-app [heading]="'Eighty percent before your coffee'" [screens]="screens" [subheading]="'350 kW chargers every forty miles on the motorway, with roofs, toilets and plug-and-charge. They work, 99.4% of the time.'" [rating]="'4.8 from 22,000 drivers'"></us-hero-app>
         </div>
-        <div data-slot="template-section"><us-stats-counters [heading]="'The network today'" [subtitle]="'Live from 412 hubs.'" [items]="numbers"></us-stats-counters></div>
-        <div data-slot="template-section"><us-features-scroll [heading]="'Plan, plug, go'" [subheading]="'Scroll through a trip to Edinburgh.'" [items]="story"></us-features-scroll></div>
-        <div data-slot="template-section"><us-features-compare [heading]="'Charging that just works'" [subheading]="'Volta against the average public network.'" [us]="'Volta'" [them]="'Others'" [rows]="versus"></us-features-compare></div>
-        <div data-slot="template-section"><us-pricing-toggle [title]="'Pay as you go, or save'" [subtitle]="'Membership pays for itself in two charges.'" [plans]="plans"></us-pricing-toggle></div>
+        <div data-slot="template-section"><us-stats-counters [items]="numbers" [heading]="'The network today'" [subtitle]="'Live from 412 hubs.'"></us-stats-counters></div>
+        <div data-slot="template-section"><us-features-scroll [heading]="'Plan, plug, go'" [items]="story" [subheading]="'Scroll through a trip to Edinburgh.'"></us-features-scroll></div>
+        <div data-slot="template-section"><us-features-compare [heading]="'Charging that just works'" [rows]="versus" [subheading]="'Volta against the average public network.'" [us]="'Volta'" [them]="'Others'"></us-features-compare></div>
+        <div data-slot="template-section"><us-pricing-toggle [title]="'Pay as you go, or save'" [plans]="plans" [subtitle]="'Membership pays for itself in two charges.'"></us-pricing-toggle></div>
         <div data-slot="template-section" data-backdrop="liquid-chrome">
           <us-liquid-chrome [speed]="0.5"></us-liquid-chrome>
-          <us-cta-download [heading]="'Your car, recognised at the bay'" [subheading]="'Set up plug and charge once; never tap a screen again.'" [app]="'Volta'" [version]="'4.6'" [platforms]="platforms"></us-cta-download>
+          <us-cta-download [heading]="'Your car, recognised at the bay'" [platforms]="platforms" [subheading]="'Set up plug and charge once; never tap a screen again.'" [app]="'Volta'" [version]="'4.6'"></us-cta-download>
         </div>
-        <div data-slot="template-section"><us-footer-newsletter [brand]="'Volta'" [tagline]="'Fast charging that works.'" [columns]="footer" [note]="'Powered by wind and sun'" [heading]="'Get the monthly drop'" [text]="'New components, blocks and the stories behind them. One email a month.'"></us-footer-newsletter></div>
+        <div data-slot="template-section"><us-footer-newsletter [brand]="'Volta'" [columns]="footer" [tagline]="'Fast charging that works.'" [note]="'Powered by wind and sun'"></us-footer-newsletter></div>
       </main>
     </div>
   `,

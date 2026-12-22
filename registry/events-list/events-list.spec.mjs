@@ -10,6 +10,9 @@ export default defineComponent({
     { name: 'heading', type: 'string', sync: 'setHeading' },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },
     { name: 'events', type: 'EventItem[]', sync: 'setEvents' },
+    // The button on each event, before and after it is pressed.
+    { name: 'button', type: 'string', sync: 'setButton', optional: true },
+    { name: 'joined', type: 'string', sync: 'setJoined', optional: true },
   ],
   events: [{ name: 'rsvp', type: '{ id: string; going: boolean }', option: 'onRsvp' }],
   slots: [],

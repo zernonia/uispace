@@ -21,15 +21,15 @@ import { days, departures, footer, nav, reviews, ways, themeStyle } from '../tem
         <div data-slot="template-section"><us-navbar [brand]="'Kumo'" [links]="nav" [value]="'journeys'" [cta]="'Plan a journey'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="torii-dusk">
           <us-torii-dusk [speed]="0.6"></us-torii-dusk>
-          <us-hero-centered [badge]="'Spring 2027 departures open'" [title]="'Japan, slowly, with people who live there'" [subtitle]="'Ten travellers, two guides, no coaches. Temples at dawn, the old post road on foot and nights in family-run ryokan.'" [primary]="'See journeys'" [secondary]="'Read the journal'"></us-hero-centered>
+          <us-hero-centered [title]="'Japan, slowly, with people who live there'" [badge]="'Spring 2027 departures open'" [subtitle]="'Ten travellers, two guides, no coaches. Temples at dawn, the old post road on foot and nights in family-run ryokan.'" [primary]="'See journeys'" [secondary]="'Read the journal'"></us-hero-centered>
         </div>
-        <div data-slot="template-section"><us-features-alternating [heading]="'A few of the days'" [items]="days"></us-features-alternating></div>
-        <div data-slot="template-section"><us-events-list [heading]="'Departures'" [subheading]="'Small groups, so seats go. Private trips any time.'" [events]="departures"></us-events-list></div>
+        <div data-slot="template-section"><us-features-alternating [items]="days" [heading]="'A few of the days'"></us-features-alternating></div>
+        <div data-slot="template-section"><us-events-list [heading]="'Departures'" [events]="departures" [subheading]="'Small groups, so seats go. Private trips any time.'"></us-events-list></div>
         <div data-slot="template-section"><us-reviews-summary [reviews]="reviews" [heading]="'From our travellers'"></us-reviews-summary></div>
-        <div data-slot="template-section"><us-contact-split [heading]="'Plan with a guide'" [subheading]="'Tell us when and what you love. A guide in Kyoto writes back within a day.'" [ways]="ways" [city]="'Kyoto'" [topics]="['A journey', 'Private trip', 'Press', 'Other']"></us-contact-split></div>
+        <div data-slot="template-section"><us-contact-split [heading]="'Plan with a guide'" [ways]="ways" [subheading]="'Tell us when and what you love. A guide in Kyoto writes back within a day.'" [topics]="['A journey', 'Private trip', 'Press', 'Other']" [city]="'Kyoto'"></us-contact-split></div>
         <div data-slot="template-section" data-backdrop="sakura">
           <us-sakura></us-sakura>
-          <us-footer-newsletter [brand]="'Kumo'" [tagline]="'Japan, slowly.'" [columns]="footer" [note]="'Kyoto and London'" [heading]="'Get the monthly drop'" [text]="'New components, blocks and the stories behind them. One email a month.'"></us-footer-newsletter>
+          <us-footer-newsletter [brand]="'Kumo'" [columns]="footer" [tagline]="'Japan, slowly.'" [note]="'Kyoto and London'"></us-footer-newsletter>
         </div>
       </main>
     </div>

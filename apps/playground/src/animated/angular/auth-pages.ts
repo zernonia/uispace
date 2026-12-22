@@ -13,7 +13,7 @@ import { cookies, lost, plans, providers, roles, themeStyle } from '../template-
   template: `
     <div data-slot="template-page">
       <main data-template="auth-pages" data-us-scheme="light" [attr.style]="themeStyle">
-        <div data-slot="template-section"><us-login-card [providers]="providers" [heading]="'Welcome back to Tally'" [subtitle]="'Your clients are waiting to pay you.'"></us-login-card></div>
+        <div data-slot="template-section"><us-login-card [heading]="'Welcome back to Tally'" [subtitle]="'Your clients are waiting to pay you.'" [providers]="providers"></us-login-card></div>
         <div data-slot="template-section"><us-signup-steps [title]="'Start your free month'" [roles]="roles" [plans]="plans"></us-signup-steps></div>
         <div data-slot="template-section"><us-not-found [title]="'This invoice wandered off'" [subtitle]="'The link may be old, or it was deleted. These usually help.'" [links]="lost"></us-not-found></div>
         <div data-slot="template-section"><us-cookie-consent [title]="'Two kinds of cookie'" [text]="'One keeps you signed in. The other tells us which screens confuse people. You choose.'" [kinds]="cookies"></us-cookie-consent></div>

@@ -23,18 +23,18 @@ import { courses, faqs, footer, library, nav, plans, voices, words, themeStyle }
         <div data-slot="template-section"><us-navbar [brand]="'fractal.school'" [links]="nav" [value]="'courses'" [cta]="'Enrol'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="julia-fractal">
           <us-julia-fractal [speed]="0.5"></us-julia-fractal>
-          <us-hero-rotating [title]="'Learn to make'" [words]="words" [subtitle]="'Online courses in creative coding, taught by artists who ship. Start with a gradient; finish with a world.'" [secondary]="'Free library'" [primary]="'See the courses'"></us-hero-rotating>
+          <us-hero-rotating [title]="'Learn to make'" [words]="words" [subtitle]="'Online courses in creative coding, taught by artists who ship. Start with a gradient; finish with a world.'" [primary]="'See the courses'" [secondary]="'Free library'"></us-hero-rotating>
         </div>
-        <div data-slot="template-section"><us-features-tabs [title]="'Courses'" [subtitle]="'Pick one or take them all.'" [items]="courses"></us-features-tabs></div>
-        <div data-slot="template-section"><us-resource-library [heading]="'Free library'" [subheading]="'Guides, videos and starter repos.'" [resources]="library"></us-resource-library></div>
+        <div data-slot="template-section"><us-features-tabs [title]="'Courses'" [items]="courses" [subtitle]="'Pick one or take them all.'"></us-features-tabs></div>
+        <div data-slot="template-section"><us-resource-library [heading]="'Free library'" [resources]="library" [subheading]="'Guides, videos and starter repos.'"></us-resource-library></div>
         <div data-slot="template-section"><us-testimonials-marquee [title]="'Students'" [items]="voices"></us-testimonials-marquee></div>
-        <div data-slot="template-section"><us-pricing-toggle [title]="'Start free'" [subtitle]="'Pay when you want the courses.'" [plans]="plans"></us-pricing-toggle></div>
-        <div data-slot="template-section"><us-faq-search [title]="'Questions'" [subtitle]="'Search, or ask in Discord.'" [items]="faqs"></us-faq-search></div>
+        <div data-slot="template-section"><us-pricing-toggle [title]="'Start free'" [plans]="plans" [subtitle]="'Pay when you want the courses.'"></us-pricing-toggle></div>
+        <div data-slot="template-section"><us-faq-search [title]="'Questions'" [items]="faqs" [subtitle]="'Search, or ask in Discord.'"></us-faq-search></div>
         <div data-slot="template-section" data-backdrop="truchet">
           <us-truchet [speed]="0.5"></us-truchet>
           <us-cta-banner [title]="'Your first shader is ten minutes away'" [subtitle]="'Open the editor; no sign-up needed.'" [primary]="'Start lesson one'" [secondary]="'See the gallery'"></us-cta-banner>
         </div>
-        <div data-slot="template-section"><us-footer-newsletter [brand]="'fractal.school'" [tagline]="'Creative coding, taught well.'" [columns]="footer" [note]="'Taught from Berlin'" [heading]="'Get the monthly drop'" [text]="'New components, blocks and the stories behind them. One email a month.'"></us-footer-newsletter></div>
+        <div data-slot="template-section"><us-footer-newsletter [brand]="'fractal.school'" [columns]="footer" [tagline]="'Creative coding, taught well.'" [note]="'Taught from Berlin'"></us-footer-newsletter></div>
       </main>
     </div>
   `,

@@ -10,10 +10,10 @@ export function BlogAndChangelogPage() {
   return (
     <main data-template="blog-and-changelog" data-us-scheme="dark" data-template-look="guides" style={theme}>
       <div data-slot="template-section"><Navbar brand={'Sidequest'} links={nav} value={'blog'} cta={'Open the editor'} /></div>
-      <div data-slot="template-section"><BlogGrid title={'Notes from the editor'} subtitle={'How we build Sidequest, and what our community builds with it.'} posts={posts} /></div>
-      <div data-slot="template-section"><ChangelogTimeline title={'Changelog'} subtitle={'Every release since the rewrite. Subscribe below to get them by email.'} items={releases} /></div>
+      <div data-slot="template-section"><BlogGrid title={'Notes from the editor'} posts={posts} subtitle={'How we build Sidequest, and what our community builds with it.'} /></div>
+      <div data-slot="template-section"><ChangelogTimeline title={'Changelog'} items={releases} subtitle={'Every release since the rewrite. Subscribe below to get them by email.'} /></div>
       <div data-slot="template-section"><CtaEmail title={'One email per release'} subtitle={'Patch notes and the best levels of the month. Nothing else.'} placeholder={'player@one.com'} button={'Subscribe'} /></div>
-      <div data-slot="template-section"><FooterColumns brand={'Sidequest'} tagline={'A level editor for people who finish games.'} columns={footer} legal={'© 2026 Sidequest Games AB'} /></div>
+      <div data-slot="template-section"><FooterColumns brand={'Sidequest'} columns={footer} tagline={'A level editor for people who finish games.'} legal={'© 2026 Sidequest Games AB'} /></div>
     </main>
   )
 }

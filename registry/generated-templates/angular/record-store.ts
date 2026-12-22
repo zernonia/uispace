@@ -20,17 +20,17 @@ import { footer, gigs, nav, records, sessions, voices, words, themeStyle } from 
       <div data-slot="template-section"><us-navbar [brand]="'Groove'" [links]="nav" [value]="'records'" [cta]="'Sell us records'"></us-navbar></div>
       <div data-slot="template-section" data-backdrop="dither-gradient">
         <us-dither-gradient [speed]="0.5"></us-dither-gradient>
-        <us-hero-rotating [title]="'Thirty thousand records of'" [words]="words" [subtitle]="'An independent record shop in Leeds since 1994: new and second-hand vinyl, staff picks and gigs in the back room.'" [secondary]="'This week’s gig'" [primary]="'Shop new arrivals'"></us-hero-rotating>
+        <us-hero-rotating [title]="'Thirty thousand records of'" [words]="words" [subtitle]="'An independent record shop in Leeds since 1994: new and second-hand vinyl, staff picks and gigs in the back room.'" [primary]="'Shop new arrivals'" [secondary]="'This week’s gig'"></us-hero-rotating>
       </div>
-      <div data-slot="template-section"><us-product-grid [heading]="'New in this week'" [subheading]="'Picked by the people behind the counter.'" [items]="records" [currency]="'GBP'"></us-product-grid></div>
-      <div data-slot="template-section"><us-podcast-episodes [show]="'Sunday sessions'" [heading]="'From the back room'" [episodes]="sessions"></us-podcast-episodes></div>
-      <div data-slot="template-section"><us-events-list [heading]="'In-store'" [subheading]="'Gigs, fairs and a listening club.'" [events]="gigs"></us-events-list></div>
+      <div data-slot="template-section"><us-product-grid [heading]="'New in this week'" [items]="records" [subheading]="'Picked by the people behind the counter.'" [currency]="'GBP'"></us-product-grid></div>
+      <div data-slot="template-section"><us-podcast-episodes [show]="'Sunday sessions'" [episodes]="sessions" [heading]="'From the back room'"></us-podcast-episodes></div>
+      <div data-slot="template-section"><us-events-list [heading]="'In-store'" [events]="gigs" [subheading]="'Gigs, fairs and a listening club.'"></us-events-list></div>
       <div data-slot="template-section" data-backdrop="vinyl-player">
         <us-vinyl-player [speed]="0.6"></us-vinyl-player>
         <us-cta-banner [title]="'Drop the needle'" [subtitle]="'Bring a stack of records you are done with; leave with credit and something new.'" [primary]="'Sell us records'" [secondary]="'Opening hours'"></us-cta-banner>
       </div>
       <div data-slot="template-section"><us-testimonials-marquee [title]="'Regulars'" [items]="voices"></us-testimonials-marquee></div>
-      <div data-slot="template-section"><us-footer-newsletter [brand]="'Groove'" [tagline]="'Records since 1994.'" [columns]="footer" [note]="'Call Lane, Leeds'" [heading]="'Get the monthly drop'" [text]="'New components, blocks and the stories behind them. One email a month.'"></us-footer-newsletter></div>
+      <div data-slot="template-section"><us-footer-newsletter [brand]="'Groove'" [columns]="footer" [tagline]="'Records since 1994.'" [note]="'Call Lane, Leeds'"></us-footer-newsletter></div>
     </main>
   `,
 })

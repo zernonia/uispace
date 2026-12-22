@@ -22,11 +22,11 @@ import { bag, details, footer, menus, points, reviews, shades, shipping, shoes, 
           <us-glass-cubes [speed]="0.6"></us-glass-cubes>
           <us-hero-split [title]="'Run further, feel less of it'" [subtitle]="'The Glide 4 is lighter, softer and made from recycled bottles. Try it for 60 days; send it back if it is not right.'" [points]="points" [cta]="'Shop the Glide 4'"></us-hero-split>
         </div>
-        <div data-slot="template-section"><us-product-grid [heading]="'New this season'" [subheading]="'Road, trail, race and recovery.'" [items]="shoes"></us-product-grid></div>
+        <div data-slot="template-section"><us-product-grid [heading]="'New this season'" [items]="shoes" [subheading]="'Road, trail, race and recovery.'"></us-product-grid></div>
         <div data-slot="template-section"><us-product-detail [name]="'Stride Glide 4'" [price]="140" [description]="'A light daily trainer with a springy foam that lasts 800 km, and an upper knitted from 12 recycled bottles.'" [colors]="shades" [sizes]="['6', '7', '8', '9', '10', '11', '12']" [details]="details" [rating]="4.8" [reviews]="1284"></us-product-detail></div>
         <div data-slot="template-section"><us-reviews-summary [reviews]="reviews" [heading]="'Runner reviews'"></us-reviews-summary></div>
         <div data-slot="template-section"><us-checkout-summary [lines]="bag" [deliveries]="shipping" [currency]="'GBP'" [tax]="0"></us-checkout-summary></div>
-        <div data-slot="template-section"><us-footer-newsletter [brand]="'Stride'" [tagline]="'Shoes for the long way round.'" [columns]="footer" [note]="'Made in Manchester'" [heading]="'Get the monthly drop'" [text]="'New components, blocks and the stories behind them. One email a month.'"></us-footer-newsletter></div>
+        <div data-slot="template-section"><us-footer-newsletter [brand]="'Stride'" [columns]="footer" [tagline]="'Shoes for the long way round.'" [note]="'Made in Manchester'"></us-footer-newsletter></div>
       </main>
     </div>
   `,

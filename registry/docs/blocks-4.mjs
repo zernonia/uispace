@@ -94,7 +94,7 @@ export default {
   'events-list': b({
     intro: ['Upcoming events grouped by month, each with a date tile. Chips filter online events from in-person ones; RSVP turns green to say you are going while the seats left count down, and full events can’t be joined.'],
     a11y: ['RSVP is a toggle button (`aria-pressed`); full events disable it.', 'The where filter is a radio group.', RM],
-    props: { heading: ['', 'The section heading.'], subheading: ['', 'A line under it.'], events: ['', 'Events: `id`, `title`, `date` (YYYY-MM-DD), `time`, `place`, `online`, `seats` and `hue`.'] },
+    props: { heading: ['', 'The section heading.'], subheading: ['', 'A line under it.'], events: ['', 'Events: `id`, `title`, `date` (YYYY-MM-DD), `time`, `place`, `online`, `seats` and `hue`.'], button: ["'RSVP'", 'The button on each event.'], joined: ["'Going'", 'The button once pressed.'] },
     events: { rsvp: 'When someone RSVPs or cancels, with `going`.' },
     pairs: ['event-ticket', 'agenda', 'contact-split'],
     related: ['agenda', 'event-ticket', 'careers-list'],
@@ -237,7 +237,7 @@ export default {
   'status-page': b({
     intro: ['A public status page: the overall state in a banner, each component with ninety days of uptime bars that rise in, and past incidents whose earlier updates unfold as a timeline.'],
     a11y: ['The overall state is a status region and every state is written out, not just coloured.', 'Earlier updates are behind a disclosure button.', RM],
-    props: { brand: ['', 'The product name.'], components: ['', 'Components: `id`, `name`, `state` (`operational`, `degraded`, `outage` or `maintenance`) and `days` (oldest first, each `up`, `degraded`, `down` or `none`).'], incidents: ['[]', 'Incidents: `id`, `title`, `date` and `updates` (newest first: `id`, `time`, `state`, `text`).'] },
+    props: { brand: ['', 'The product name.'], components: ['', 'Components: `id`, `name`, `state` (`operational`, `degraded`, `outage` or `maintenance`) and `days` (oldest first, each `up`, `degraded`, `down` or `none`), and `uptime` for the measured per cent.'], incidents: ['[]', 'Incidents: `id`, `title`, `date` and `updates` (newest first: `id`, `time`, `state`, `text`).'] },
     events: { subscribe: 'When someone subscribes to updates.' },
     pairs: ['footer-newsletter', 'navbar-mega'],
     related: ['uptime-bars', 'deploy-pipeline', 'changelog-timeline'],

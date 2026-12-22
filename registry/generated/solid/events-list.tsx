@@ -9,6 +9,8 @@ export interface EventsListProps {
   heading: string
   subheading?: string
   events: EventItem[]
+  button?: string
+  joined?: string
   onRsvp?: (event: { id: string; going: boolean }) => void
 
   /** Added to the root element's classes. */
@@ -20,6 +22,8 @@ export function EventsList(props: EventsListProps) {
     heading: props.heading,
     subheading: props.subheading,
     events: props.events,
+    button: props.button,
+    joined: props.joined,
     onRsvp: (event) => props.onRsvp?.(event),
   })
   const [state, setState] = createSignal(controller.getState())
@@ -29,6 +33,8 @@ export function EventsList(props: EventsListProps) {
   createEffect(() => props.heading, (value) => controller.setHeading(value))
   createEffect(() => props.subheading, (value) => controller.setSubheading(value))
   createEffect(() => props.events, (value) => controller.setEvents(value))
+  createEffect(() => props.button, (value) => controller.setButton(value))
+  createEffect(() => props.joined, (value) => controller.setJoined(value))
   onSettled(() => {
     Reflect.set(root, Symbol.for('uispace'), { name: 'events-list', controller: controller, agent: {'actions':{'filter':'Show \'all\', \'online\' or \'person\' (in person) events.','rsvp':'RSVP to an event, or take it back: pass the event id.'}} })
     controller.mount(root)

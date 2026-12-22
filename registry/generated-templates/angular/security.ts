@@ -21,18 +21,18 @@ import { bento, footer, incidents, nav, plans, services, teams, versus, themeSty
       <div data-slot="template-section"><us-navbar [brand]="'bastion'" [links]="nav" [value]="'platform'" [cta]="'Protect an app'"></us-navbar></div>
       <div data-slot="template-section" data-backdrop="code-rain">
         <us-code-rain [speed]="0.6"></us-code-rain>
-        <us-hero-terminal [badge]="'New: leaked-key rotation'" [title]="'Stops the attack, not just the alert'" [subtitle]="'Bastion runs beside your services and blocks injection, SSRF and leaked keys as they happen, with under a millisecond of overhead.'" [command]="'curl -fsSL bastion.sh | sh'" [output]="'Ready. Import the component and press save.'" [primary]="'Read the docs'"></us-hero-terminal>
+        <us-hero-terminal [title]="'Stops the attack, not just the alert'" [command]="'curl -fsSL bastion.sh | sh'" [badge]="'New: leaked-key rotation'" [subtitle]="'Bastion runs beside your services and blocks injection, SSRF and leaked keys as they happen, with under a millisecond of overhead.'" [primary]="'Read the docs'"></us-hero-terminal>
       </div>
-      <div data-slot="template-section"><us-logos-marquee [heading]="'Protecting production at'" [logos]="teams"></us-logos-marquee></div>
-      <div data-slot="template-section"><us-features-compare [heading]="'Scanners tell you. Bastion stops it.'" [subheading]="'Runtime protection against the tools you already have.'" [us]="'Bastion'" [them]="'Scanners'" [rows]="versus"></us-features-compare></div>
-      <div data-slot="template-section"><us-bento-product [eyebrow]="'Inside the console'" [title]="'Quiet until it matters'" [cards]="bento" [subtitle]="'Everything Bastion did today, on one screen.'"></us-bento-product></div>
+      <div data-slot="template-section"><us-logos-marquee [logos]="teams" [heading]="'Protecting production at'"></us-logos-marquee></div>
+      <div data-slot="template-section"><us-features-compare [heading]="'Scanners tell you. Bastion stops it.'" [rows]="versus" [subheading]="'Runtime protection against the tools you already have.'" [us]="'Bastion'" [them]="'Scanners'"></us-features-compare></div>
+      <div data-slot="template-section"><us-bento-product [title]="'Quiet until it matters'" [cards]="bento" [eyebrow]="'Inside the console'" [subtitle]="'Everything Bastion did today, on one screen.'"></us-bento-product></div>
       <div data-slot="template-section"><us-status-page [brand]="'Bastion'" [components]="services" [incidents]="incidents"></us-status-page></div>
-      <div data-slot="template-section"><us-pricing-toggle [title]="'Priced by services, not requests'" [subtitle]="'Free for your first five. No overage fees.'" [plans]="plans"></us-pricing-toggle></div>
+      <div data-slot="template-section"><us-pricing-toggle [title]="'Priced by services, not requests'" [plans]="plans" [subtitle]="'Free for your first five. No overage fees.'"></us-pricing-toggle></div>
       <div data-slot="template-section" data-backdrop="hex-grid">
         <us-hex-grid></us-hex-grid>
         <us-cta-email [title]="'Security notes, monthly'" [subtitle]="'What attackers tried this month, and what stopped them.'" [placeholder]="'you@company.dev'" [button]="'Subscribe'"></us-cta-email>
       </div>
-      <div data-slot="template-section"><us-footer-columns [brand]="'bastion'" [tagline]="'Runtime security for cloud apps.'" [columns]="footer" [legal]="'© 2026 Bastion Security, Inc. SOC 2 Type II.'"></us-footer-columns></div>
+      <div data-slot="template-section"><us-footer-columns [brand]="'bastion'" [columns]="footer" [tagline]="'Runtime security for cloud apps.'" [legal]="'© 2026 Bastion Security, Inc. SOC 2 Type II.'"></us-footer-columns></div>
     </main>
   `,
 })

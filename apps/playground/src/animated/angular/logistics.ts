@@ -23,18 +23,18 @@ import { carriers, footer, included, menus, numbers, results, steps, volume, the
         <div data-slot="template-section"><us-navbar-mega [brand]="'Meridian'" [menus]="menus" [links]="['Pricing', 'Track']" [cta]="'Get a quote'"></us-navbar-mega></div>
         <div data-slot="template-section" data-backdrop="globe">
           <us-globe [speed]="0.5"></us-globe>
-          <us-hero-centered [badge]="'Live tracking on every container'" [title]="'Ship anywhere, and know where it is'" [subtitle]="'Ocean, air and rail across 142 ports, with customs filed for you and a real person who answers the phone.'" [primary]="'Get a quote'" [secondary]="'Track a shipment'"></us-hero-centered>
+          <us-hero-centered [title]="'Ship anywhere, and know where it is'" [badge]="'Live tracking on every container'" [subtitle]="'Ocean, air and rail across 142 ports, with customs filed for you and a real person who answers the phone.'" [primary]="'Get a quote'" [secondary]="'Track a shipment'"></us-hero-centered>
         </div>
-        <div data-slot="template-section"><us-logos-cycle [heading]="'Booking space with'" [logos]="carriers"></us-logos-cycle></div>
-        <div data-slot="template-section"><us-stats-counters [heading]="'This year on Meridian'" [subtitle]="'Updated every Monday.'" [items]="numbers"></us-stats-counters></div>
-        <div data-slot="template-section"><us-features-scroll [heading]="'From quote to quayside'" [subheading]="'Scroll through a shipment.'" [items]="steps"></us-features-scroll></div>
-        <div data-slot="template-section"><us-case-study [company]="'Oakleaf Home'" [quote]="'We ship 900 containers a year from Asia. Meridian cut late deliveries by forty percent and nobody chases paperwork any more.'" [author]="'Grace Lin'" [byline]="'Head of supply chain, Oakleaf Home'" [metrics]="results" [hue]="220"></us-case-study></div>
-        <div data-slot="template-section"><us-pricing-slider [title]="'Platform pricing'" [subtitle]="'Freight is quoted per shipment. The platform is priced by volume.'" [unit]="'shipments a year'" [stops]="volume" [index]="1" [features]="included"></us-pricing-slider></div>
+        <div data-slot="template-section"><us-logos-cycle [logos]="carriers" [heading]="'Booking space with'"></us-logos-cycle></div>
+        <div data-slot="template-section"><us-stats-counters [items]="numbers" [heading]="'This year on Meridian'" [subtitle]="'Updated every Monday.'"></us-stats-counters></div>
+        <div data-slot="template-section"><us-features-scroll [heading]="'From quote to quayside'" [items]="steps" [subheading]="'Scroll through a shipment.'"></us-features-scroll></div>
+        <div data-slot="template-section"><us-case-study [company]="'Oakleaf Home'" [quote]="'We ship 900 containers a year from Asia. Meridian cut late deliveries by forty percent and nobody chases paperwork any more.'" [author]="'Grace Lin'" [metrics]="results" [byline]="'Head of supply chain, Oakleaf Home'" [hue]="220"></us-case-study></div>
+        <div data-slot="template-section"><us-pricing-slider [title]="'Platform pricing'" [unit]="'shipments a year'" [stops]="volume" [subtitle]="'Freight is quoted per shipment. The platform is priced by volume.'" [index]="1" [features]="included"></us-pricing-slider></div>
         <div data-slot="template-section" data-backdrop="dot-field">
           <us-dot-field></us-dot-field>
           <us-cta-email [title]="'Rates move. We tell you first.'" [subtitle]="'A weekly note on freight rates and port delays.'" [placeholder]="'you@company.com'" [button]="'Subscribe'"></us-cta-email>
         </div>
-        <div data-slot="template-section"><us-footer-columns [brand]="'Meridian Freight'" [tagline]="'Shipping you can see.'" [columns]="footer" [legal]="'© 2026 Meridian Freight Ltd.'"></us-footer-columns></div>
+        <div data-slot="template-section"><us-footer-columns [brand]="'Meridian Freight'" [columns]="footer" [tagline]="'Shipping you can see.'" [legal]="'© 2026 Meridian Freight Ltd.'"></us-footer-columns></div>
       </main>
     </div>
   `,

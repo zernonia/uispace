@@ -20,14 +20,14 @@ import { candles, footer, nav, reviews, story, themeStyle } from '../template-co
         <div data-slot="template-section"><us-navbar [brand]="'Hearth'" [links]="nav" [value]="'shop'" [cta]="'Shop candles'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="flames">
           <us-flames [speed]="0.7"></us-flames>
-          <us-hero-centered [badge]="'Winter orange is back'" [title]="'Light something slow'" [subtitle]="'Hand-poured rapeseed wax, scents made in Grasse and jars we refill for life. Sixty hours of quiet in every one.'" [primary]="'Shop candles'" [secondary]="'How refills work'"></us-hero-centered>
+          <us-hero-centered [title]="'Light something slow'" [badge]="'Winter orange is back'" [subtitle]="'Hand-poured rapeseed wax, scents made in Grasse and jars we refill for life. Sixty hours of quiet in every one.'" [primary]="'Shop candles'" [secondary]="'How refills work'"></us-hero-centered>
         </div>
-        <div data-slot="template-section"><us-product-grid [heading]="'The candles'" [subheading]="'Poured in Hereford, one batch a day.'" [items]="candles" [currency]="'GBP'"></us-product-grid></div>
-        <div data-slot="template-section"><us-features-alternating [heading]="'Made to burn, then to come back'" [items]="story"></us-features-alternating></div>
+        <div data-slot="template-section"><us-product-grid [heading]="'The candles'" [items]="candles" [subheading]="'Poured in Hereford, one batch a day.'" [currency]="'GBP'"></us-product-grid></div>
+        <div data-slot="template-section"><us-features-alternating [items]="story" [heading]="'Made to burn, then to come back'"></us-features-alternating></div>
         <div data-slot="template-section"><us-reviews-summary [reviews]="reviews" [heading]="'Lit in living rooms'"></us-reviews-summary></div>
         <div data-slot="template-section" data-backdrop="lanterns">
           <us-lanterns [speed]="0.5"></us-lanterns>
-          <us-footer-newsletter [brand]="'Hearth'" [tagline]="'Candles poured by hand.'" [columns]="footer" [note]="'Hereford, England'" [heading]="'Get the monthly drop'" [text]="'New components, blocks and the stories behind them. One email a month.'"></us-footer-newsletter>
+          <us-footer-newsletter [brand]="'Hearth'" [columns]="footer" [tagline]="'Candles poured by hand.'" [note]="'Hereford, England'"></us-footer-newsletter>
         </div>
       </main>
     </div>

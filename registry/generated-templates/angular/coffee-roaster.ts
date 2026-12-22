@@ -19,15 +19,15 @@ import { coffees, cuppings, footer, nav, reviews, story, themeStyle } from './co
       <div data-slot="template-section"><us-navbar [brand]="'Ember & Bean'" [links]="nav" [value]="'shop'" [cta]="'Subscribe'"></us-navbar></div>
       <div data-slot="template-section" data-backdrop="god-rays">
         <us-god-rays [speed]="0.6"></us-god-rays>
-        <us-hero-centered [badge]="'New crop: Huila, Colombia'" [title]="'Roasted on Tuesday, in your cup by Thursday'" [subtitle]="'Seven farms we visit every harvest, roasted in small batches on a 1962 Probat in Bristol.'" [primary]="'Shop coffee'" [secondary]="'Start a subscription'"></us-hero-centered>
+        <us-hero-centered [title]="'Roasted on Tuesday, in your cup by Thursday'" [badge]="'New crop: Huila, Colombia'" [subtitle]="'Seven farms we visit every harvest, roasted in small batches on a 1962 Probat in Bristol.'" [primary]="'Shop coffee'" [secondary]="'Start a subscription'"></us-hero-centered>
       </div>
-      <div data-slot="template-section"><us-features-alternating [heading]="'From farm to Thursday'" [items]="story"></us-features-alternating></div>
-      <div data-slot="template-section"><us-product-grid [heading]="'The shop'" [subheading]="'Whole bean or ground for your brewer.'" [items]="coffees" [currency]="'GBP'"></us-product-grid></div>
+      <div data-slot="template-section"><us-features-alternating [items]="story" [heading]="'From farm to Thursday'"></us-features-alternating></div>
+      <div data-slot="template-section"><us-product-grid [heading]="'The shop'" [items]="coffees" [subheading]="'Whole bean or ground for your brewer.'" [currency]="'GBP'"></us-product-grid></div>
       <div data-slot="template-section"><us-reviews-summary [reviews]="reviews" [heading]="'From our cups to yours'"></us-reviews-summary></div>
-      <div data-slot="template-section"><us-events-list [heading]="'Come and taste'" [subheading]="'Cuppings and classes at the roastery.'" [events]="cuppings"></us-events-list></div>
+      <div data-slot="template-section"><us-events-list [heading]="'Come and taste'" [events]="cuppings" [subheading]="'Cuppings and classes at the roastery.'"></us-events-list></div>
       <div data-slot="template-section" data-backdrop="caustics">
         <us-caustics [speed]="0.5"></us-caustics>
-        <us-footer-newsletter [brand]="'Ember & Bean'" [tagline]="'Small-batch coffee from Bristol.'" [columns]="footer" [note]="'Roasting since 2014'" [heading]="'Get the monthly drop'" [text]="'New components, blocks and the stories behind them. One email a month.'"></us-footer-newsletter>
+        <us-footer-newsletter [brand]="'Ember & Bean'" [columns]="footer" [tagline]="'Small-batch coffee from Bristol.'" [note]="'Roasting since 2014'"></us-footer-newsletter>
       </div>
     </main>
   `,

@@ -10,6 +10,8 @@ export interface EventsListProps {
   heading: string
   subheading?: string
   events: EventItem[]
+  button?: string
+  joined?: string
   onRsvp?: (event: { id: string; going: boolean }) => void
 
   /** Added to the root element's classes. */
@@ -17,7 +19,7 @@ export interface EventsListProps {
 }
 
 export function EventsList(props: EventsListProps) {
-  const [controller] = useState(() => createEventsList({ heading: props.heading, subheading: props.subheading, events: props.events }))
+  const [controller] = useState(() => createEventsList({ heading: props.heading, subheading: props.subheading, events: props.events, button: props.button, joined: props.joined }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['section']>(null)
 
@@ -28,6 +30,8 @@ export function EventsList(props: EventsListProps) {
   useEffect(() => controller.setHeading(props.heading), [controller, props.heading])
   useEffect(() => controller.setSubheading(props.subheading), [controller, props.subheading])
   useEffect(() => controller.setEvents(props.events), [controller, props.events])
+  useEffect(() => controller.setButton(props.button), [controller, props.button])
+  useEffect(() => controller.setJoined(props.joined), [controller, props.joined])
   useEffect(() => {
     Reflect.set(root.current!, Symbol.for('uispace'), { name: 'events-list', controller: controller, agent: {'actions':{'filter':'Show \'all\', \'online\' or \'person\' (in person) events.','rsvp':'RSVP to an event, or take it back: pass the event id.'}} })
     controller.mount(root.current!)

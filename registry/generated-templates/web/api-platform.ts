@@ -1,15 +1,16 @@
 import { defineNavbarMega } from './components/uispace/navbar-mega'
-import { defineHeroSearch } from './components/uispace/hero-search'
+import { defineHeroRequest } from './components/uispace/hero-request'
 import { defineFeaturesList } from './components/uispace/features-list'
-import { defineIntegrationsGrid } from './components/uispace/integrations-grid'
+import { defineCaseStudy } from './components/uispace/case-study'
 import { defineStatusPage } from './components/uispace/status-page'
+import { defineIntegrationsGrid } from './components/uispace/integrations-grid'
 import { definePricingSlider } from './components/uispace/pricing-slider'
+import { defineCtaBanner } from './components/uispace/cta-banner'
 import { defineFooterColumns } from './components/uispace/footer-columns'
 import { defineFlowLines } from './components/uispace/flow-lines'
-import { defineConstellation } from './components/uispace/constellation'
-import { examples, footer, incidents, included, integrations, menus, popular, reasons, services, volume, themeStyle } from './content'
+import { cases, footer, incidents, included, integrations, menus, reasons, results, samples, services, volume, themeStyle } from './content'
 
-// API platform: Relay, one API for SMS, WhatsApp, email and push: a search-first developer hero over flowing lines, a mega menu, reasons that open on hover, integrations, the live status page and volume pricing over a constellation.
+// API platform: Relay, one API for WhatsApp, SMS, email and push: a hero where you send a request and watch it fall back from one channel to the next, a customer’s numbers, the public status page, prices on the page and one call to action over flowing lines.
 const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
   const wrap = document.createElement('div')
   wrap.dataset.slot = 'template-section'
@@ -28,56 +29,71 @@ export function mountApiPlatformPage(root: HTMLElement) {
   main.dataset.templateLook = 'guides'
   main.setAttribute('style', themeStyle)
   defineNavbarMega()
-  defineHeroSearch()
+  defineHeroRequest()
   defineFeaturesList()
-  defineIntegrationsGrid()
+  defineCaseStudy()
   defineStatusPage()
+  defineIntegrationsGrid()
   definePricingSlider()
+  defineCtaBanner()
   defineFooterColumns()
   defineFlowLines()
-  defineConstellation()
   const b0 = document.createElement('us-navbar-mega')
   Object.assign(b0, { brand: 'relay' })
   Object.assign(b0, { menus: menus })
   Object.assign(b0, { links: ['Pricing', 'Status'] })
   Object.assign(b0, { cta: 'Get API keys' })
-  const b1 = document.createElement('us-hero-search')
-  Object.assign(b1, { heading: 'Every channel, one API' })
-  Object.assign(b1, { subheading: 'Send SMS, WhatsApp, email and push from one endpoint, with fallbacks, retries and webhooks you can trust. Search the docs to start.' })
-  Object.assign(b1, { examples: examples })
-  Object.assign(b1, { popular: popular })
-  Object.assign(b1, { button: 'Search docs' })
-  const s1 = document.createElement('us-flow-lines')
-
+  const b1 = document.createElement('us-hero-request')
+  Object.assign(b1, { heading: 'Send it once. It arrives.' })
+  Object.assign(b1, { samples: samples })
+  Object.assign(b1, { cases: cases })
+  Object.assign(b1, { subheading: 'One endpoint for WhatsApp, SMS, email and push. If one channel can’t reach someone, the next one does.' })
+  Object.assign(b1, { primary: 'Get API keys' })
+  Object.assign(b1, { secondary: 'Read the docs' })
+  Object.assign(b1, { note: '1,000 messages free every month. No card.' })
+  Object.assign(b1, { sender: 'Corner Bakery' })
+  Object.assign(b1, { message: 'Your order is ready. Show 4829 at the counter.' })
   const b2 = document.createElement('us-features-list')
-  Object.assign(b2, { heading: 'Boring in the best way' })
-  Object.assign(b2, { subheading: 'The parts of messaging you should not have to build.' })
-  Object.assign(b2, { eyebrow: 'Why Relay' })
+  Object.assign(b2, { heading: 'The parts you’d rather not build' })
   Object.assign(b2, { items: reasons })
+  Object.assign(b2, { subheading: 'Every messaging system ends up needing these. Yours starts with them.' })
   Object.assign(b2, { button: 'Read the quickstart' })
-  const b3 = document.createElement('us-integrations-grid')
-  Object.assign(b3, { title: 'Connects to your stack' })
-  Object.assign(b3, { subtitle: 'Or call us from anywhere with HTTP.' })
-  Object.assign(b3, { items: integrations })
+  const b3 = document.createElement('us-case-study')
+  Object.assign(b3, { company: 'Parcelwise' })
+  Object.assign(b3, { quote: 'We had four vendors and a spreadsheet of which country used which. Moving to Relay took an afternoon, and support stopped hearing about missing codes.' })
+  Object.assign(b3, { author: 'Ines Duarte' })
+  Object.assign(b3, { metrics: results })
+  Object.assign(b3, { byline: 'Staff engineer, Parcelwise' })
+  Object.assign(b3, { hue: 260 })
+  Object.assign(b3, { link: 'How they moved' })
   const b4 = document.createElement('us-status-page')
   Object.assign(b4, { brand: 'Relay' })
   Object.assign(b4, { components: services })
   Object.assign(b4, { incidents: incidents })
-  const b5 = document.createElement('us-pricing-slider')
-  Object.assign(b5, { title: 'Pay per message, on the page' })
-  Object.assign(b5, { subtitle: 'Volume pricing for every channel. No contracts.' })
-  Object.assign(b5, { unit: 'messages a month' })
-  Object.assign(b5, { stops: volume })
-  Object.assign(b5, { index: 2 })
-  Object.assign(b5, { features: included })
-  Object.assign(b5, { cta: 'Get API keys' })
-  const s5 = document.createElement('us-constellation')
-  Object.assign(s5, { speed: 0.5 })
-  const b6 = document.createElement('us-footer-columns')
-  Object.assign(b6, { brand: 'relay' })
-  Object.assign(b6, { tagline: 'Every channel, one API.' })
-  Object.assign(b6, { columns: footer })
-  Object.assign(b6, { legal: '© 2026 Relay Communications, Inc.' })
-  main.append(section(b0), section(b1, s1, 'flow-lines'), section(b2), section(b3), section(b4), section(b5, s5, 'constellation'), section(b6))
+  const b5 = document.createElement('us-integrations-grid')
+  Object.assign(b5, { title: 'Already in your stack' })
+  Object.assign(b5, { items: integrations })
+  Object.assign(b5, { subtitle: 'Or call it from anything that speaks HTTP.' })
+  const b6 = document.createElement('us-pricing-slider')
+  Object.assign(b6, { title: 'Pay for what arrives' })
+  Object.assign(b6, { unit: 'messages a month' })
+  Object.assign(b6, { stops: volume })
+  Object.assign(b6, { cta: 'Get API keys' })
+  Object.assign(b6, { subtitle: 'Every price is on this page. No contracts, no sales call.' })
+  Object.assign(b6, { index: 2 })
+  Object.assign(b6, { features: included })
+  const b7 = document.createElement('us-cta-banner')
+  Object.assign(b7, { title: 'Send your first message in five minutes' })
+  Object.assign(b7, { subtitle: 'The first thousand every month are free.' })
+  Object.assign(b7, { primary: 'Get API keys' })
+  Object.assign(b7, { secondary: 'Read the docs' })
+  const s7 = document.createElement('us-flow-lines')
+
+  const b8 = document.createElement('us-footer-columns')
+  Object.assign(b8, { brand: 'relay' })
+  Object.assign(b8, { columns: footer })
+  Object.assign(b8, { tagline: 'Send it once. It arrives.' })
+  Object.assign(b8, { legal: '© 2026 Relay Communications, Inc.' })
+  main.append(section(b0), section(b1), section(b2), section(b3), section(b4), section(b5), section(b6), section(b7, s7, 'flow-lines'), section(b8))
   root.append(main)
 }

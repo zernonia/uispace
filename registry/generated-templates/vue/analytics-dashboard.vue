@@ -13,7 +13,7 @@ import { days, devices, kpis, lists, menu, ranges, streams, theme } from './cont
     <div data-slot="template-main">
       <div data-slot="template-section"><DashboardKpis :items="kpis" :heading="'Good morning, Ada. Here’s the last 30 days.'" /></div>
       <div data-slot="template-section"><DashboardRevenue :heading="'Revenue'" :series="streams" :ranges="ranges" :range="'30d'" /></div>
-      <div data-slot="template-section"><DashboardTraffic :heading="'Visitors'" :subtitle="'last 7 days'" :series="devices" :days="days" :lists="lists" /></div>
+      <div data-slot="template-section"><DashboardTraffic :heading="'Visitors'" :series="devices" :days="days" :lists="lists" :subtitle="'last 7 days'" /></div>
     </div>
   </main>
 </template>

@@ -26,17 +26,17 @@ import { cards, clients, faqs, footer, included, nav, points, results, tiles, vo
           <us-silk [speed]="0.5"></us-silk>
           <us-hero-split [title]="'Pay every seller, in every currency, on time'" [subtitle]="'Ledgerline is the payout and ledger layer for marketplaces. Two API calls, and your sellers are paid the same day.'" [points]="points" [cta]="'Start in sandbox'"></us-hero-split>
         </div>
-        <div data-slot="template-section"><us-logos-cycle [heading]="'Moving money for'" [logos]="clients"></us-logos-cycle></div>
+        <div data-slot="template-section"><us-logos-cycle [logos]="clients" [heading]="'Moving money for'"></us-logos-cycle></div>
         <div data-slot="template-section"><us-stats-cards [items]="cards" [heading]="'This month on Ledgerline'"></us-stats-cards></div>
-        <div data-slot="template-section"><us-features-bento [title]="'Everything between checkout and payout'" [subtitle]="'Onboarding, ledger, payouts and the reports finance asks for.'" [items]="tiles"></us-features-bento></div>
-        <div data-slot="template-section"><us-case-study [company]="'Stallholder'" [quote]="'We moved forty thousand sellers to Ledgerline in a week. Payout tickets dropped by two thirds, and finance closes the month in a day.'" [author]="'Nadia Rahman'" [byline]="'CFO, Stallholder'" [metrics]="results" [hue]="175"></us-case-study></div>
-        <div data-slot="template-section"><us-pricing-slider [title]="'One price, by volume'" [subtitle]="'No per-payout fees on local rails. No minimums.'" [unit]="'dollars a month'" [stops]="volume" [index]="2" [features]="included" [cta]="'Start in sandbox'"></us-pricing-slider></div>
-        <div data-slot="template-section"><us-faq-split [title]="'The questions finance asks'" [subtitle]="'Or email compliance@ledgerline.com.'" [items]="faqs"></us-faq-split></div>
+        <div data-slot="template-section"><us-features-bento [title]="'Everything between checkout and payout'" [items]="tiles" [subtitle]="'Onboarding, ledger, payouts and the reports finance asks for.'"></us-features-bento></div>
+        <div data-slot="template-section"><us-case-study [company]="'Stallholder'" [quote]="'We moved forty thousand sellers to Ledgerline in a week. Payout tickets dropped by two thirds, and finance closes the month in a day.'" [author]="'Nadia Rahman'" [metrics]="results" [byline]="'CFO, Stallholder'" [hue]="175"></us-case-study></div>
+        <div data-slot="template-section"><us-pricing-slider [title]="'One price, by volume'" [unit]="'dollars a month'" [stops]="volume" [cta]="'Start in sandbox'" [subtitle]="'No per-payout fees on local rails. No minimums.'" [index]="2" [features]="included"></us-pricing-slider></div>
+        <div data-slot="template-section"><us-faq-split [title]="'The questions finance asks'" [items]="faqs" [subtitle]="'Or email compliance@ledgerline.com.'"></us-faq-split></div>
         <div data-slot="template-section" data-backdrop="flow-lines">
           <us-flow-lines></us-flow-lines>
           <us-cta-email [title]="'Get sandbox keys today'" [subtitle]="'Production access usually takes four days.'" [placeholder]="'you@marketplace.com'" [button]="'Get keys'"></us-cta-email>
         </div>
-        <div data-slot="template-section"><us-footer-columns [brand]="'Ledgerline'" [tagline]="'Payouts and ledgers for marketplaces.'" [columns]="footer" [legal]="'© 2026 Ledgerline Ltd. Sample company.'"></us-footer-columns></div>
+        <div data-slot="template-section"><us-footer-columns [brand]="'Ledgerline'" [columns]="footer" [tagline]="'Payouts and ledgers for marketplaces.'" [legal]="'© 2026 Ledgerline Ltd. Sample company.'"></us-footer-columns></div>
       </main>
     </div>
   `,

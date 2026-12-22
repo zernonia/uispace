@@ -22,17 +22,17 @@ import { compare, exhibits, footer, nav, shows, team, tiers, themeStyle } from '
         <div data-slot="template-section"><us-navbar [brand]="'Orrery'" [links]="nav" [value]="'shows'" [cta]="'Book tickets'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="orrery">
           <us-orrery [speed]="0.5"></us-orrery>
-          <us-hero-centered [badge]="'Open late every Friday'" [title]="'The whole sky, under one roof'" [subtitle]="'Live shows in a twenty-one-metre dome, a brass solar system three storeys tall and telescopes on the roof.'" [primary]="'See tonight’s shows'" [secondary]="'Plan a visit'"></us-hero-centered>
+          <us-hero-centered [title]="'The whole sky, under one roof'" [badge]="'Open late every Friday'" [subtitle]="'Live shows in a twenty-one-metre dome, a brass solar system three storeys tall and telescopes on the roof.'" [primary]="'See tonight’s shows'" [secondary]="'Plan a visit'"></us-hero-centered>
         </div>
-        <div data-slot="template-section"><us-events-list [heading]="'Shows this week'" [subheading]="'Relaxed sessions every Sunday morning.'" [events]="shows"></us-events-list></div>
-        <div data-slot="template-section"><us-features-alternating [heading]="'Inside the building'" [items]="exhibits"></us-features-alternating></div>
-        <div data-slot="template-section"><us-team-grid [title]="'Under the dome'" [subtitle]="'The people who run the sky.'" [members]="team"></us-team-grid></div>
+        <div data-slot="template-section"><us-events-list [heading]="'Shows this week'" [events]="shows" [subheading]="'Relaxed sessions every Sunday morning.'"></us-events-list></div>
+        <div data-slot="template-section"><us-features-alternating [items]="exhibits" [heading]="'Inside the building'"></us-features-alternating></div>
+        <div data-slot="template-section"><us-team-grid [title]="'Under the dome'" [members]="team" [subtitle]="'The people who run the sky.'"></us-team-grid></div>
         <div data-slot="template-section"><us-pricing-compare [title]="'Become a member'" [plans]="tiers" [rows]="compare"></us-pricing-compare></div>
         <div data-slot="template-section" data-backdrop="ringed-planet">
           <us-ringed-planet [speed]="0.5"></us-ringed-planet>
-          <us-cta-countdown [title]="'Saturn is at its best in'" [subtitle]="'Roof telescopes open for members first.'" [until]="Date.now() + 3 * 864e5 + 5 * 36e5 + 17 * 6e4" [button]="'Get a reminder'"></us-cta-countdown>
+          <us-cta-countdown [title]="'Saturn is at its best in'" [until]="Date.now() + 3 * 864e5 + 5 * 36e5 + 17 * 6e4" [subtitle]="'Roof telescopes open for members first.'" [button]="'Get a reminder'"></us-cta-countdown>
         </div>
-        <div data-slot="template-section"><us-footer-columns [brand]="'Orrery'" [tagline]="'The city’s planetarium since 1891.'" [columns]="footer" [legal]="'© 2026 Orrery Trust. Registered charity 1180412.'"></us-footer-columns></div>
+        <div data-slot="template-section"><us-footer-columns [brand]="'Orrery'" [columns]="footer" [tagline]="'The city’s planetarium since 1891.'" [legal]="'© 2026 Orrery Trust. Registered charity 1180412.'"></us-footer-columns></div>
       </main>
     </div>
   `,

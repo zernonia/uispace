@@ -19,16 +19,16 @@
     <div data-slot="template-section"><Navbar brand={'Volta'} links={[{ id: 'charge', label: 'Charge' }, { id: 'hubs', label: 'Hubs' }, { id: 'fleet', label: 'Fleet' }]} value={'charge'} cta={'Get the app'} /></div>
     <div data-slot="template-section" data-backdrop="plasma-ball">
       <PlasmaBall speed={0.6} />
-      <HeroApp heading={'Eighty percent before your coffee'} subheading={'350 kW chargers every forty miles on the motorway, with roofs, toilets and plug-and-charge. They work, 99.4% of the time.'} screens={screens} rating={'4.8 from 22,000 drivers'} />
+      <HeroApp heading={'Eighty percent before your coffee'} screens={screens} subheading={'350 kW chargers every forty miles on the motorway, with roofs, toilets and plug-and-charge. They work, 99.4% of the time.'} rating={'4.8 from 22,000 drivers'} />
     </div>
-    <div data-slot="template-section"><StatsCounters heading={'The network today'} subtitle={'Live from 412 hubs.'} items={numbers} /></div>
-    <div data-slot="template-section"><FeaturesScroll heading={'Plan, plug, go'} subheading={'Scroll through a trip to Edinburgh.'} items={story} /></div>
-    <div data-slot="template-section"><FeaturesCompare heading={'Charging that just works'} subheading={'Volta against the average public network.'} us={'Volta'} them={'Others'} rows={versus} /></div>
-    <div data-slot="template-section"><PricingToggle title={'Pay as you go, or save'} subtitle={'Membership pays for itself in two charges.'} plans={plans} /></div>
+    <div data-slot="template-section"><StatsCounters items={numbers} heading={'The network today'} subtitle={'Live from 412 hubs.'} /></div>
+    <div data-slot="template-section"><FeaturesScroll heading={'Plan, plug, go'} items={story} subheading={'Scroll through a trip to Edinburgh.'} /></div>
+    <div data-slot="template-section"><FeaturesCompare heading={'Charging that just works'} rows={versus} subheading={'Volta against the average public network.'} us={'Volta'} them={'Others'} /></div>
+    <div data-slot="template-section"><PricingToggle title={'Pay as you go, or save'} plans={plans} subtitle={'Membership pays for itself in two charges.'} /></div>
     <div data-slot="template-section" data-backdrop="liquid-chrome">
       <LiquidChrome speed={0.5} />
-      <CtaDownload heading={'Your car, recognised at the bay'} subheading={'Set up plug and charge once; never tap a screen again.'} app={'Volta'} version={'4.6'} platforms={platforms} />
+      <CtaDownload heading={'Your car, recognised at the bay'} platforms={platforms} subheading={'Set up plug and charge once; never tap a screen again.'} app={'Volta'} version={'4.6'} />
     </div>
-    <div data-slot="template-section"><FooterNewsletter brand={'Volta'} tagline={'Fast charging that works.'} columns={footer} note={'Powered by wind and sun'} heading={'Get the monthly drop'} text={'New components, blocks and the stories behind them. One email a month.'} /></div>
+    <div data-slot="template-section"><FooterNewsletter brand={'Volta'} columns={footer} tagline={'Fast charging that works.'} note={'Powered by wind and sun'} /></div>
   </main>
 </div>

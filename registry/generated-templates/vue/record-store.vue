@@ -18,16 +18,16 @@ import { footer, gigs, nav, records, sessions, voices, words, theme } from './co
     <div data-slot="template-section"><Navbar :brand="'Groove'" :links="nav" :value="'records'" :cta="'Sell us records'" /></div>
     <div data-slot="template-section" data-backdrop="dither-gradient">
       <DitherGradient :speed="0.5" />
-      <HeroRotating :title="'Thirty thousand records of'" :words="words" :subtitle="'An independent record shop in Leeds since 1994: new and second-hand vinyl, staff picks and gigs in the back room.'" :secondary="'This week’s gig'" :primary="'Shop new arrivals'" />
+      <HeroRotating :title="'Thirty thousand records of'" :words="words" :subtitle="'An independent record shop in Leeds since 1994: new and second-hand vinyl, staff picks and gigs in the back room.'" :primary="'Shop new arrivals'" :secondary="'This week’s gig'" />
     </div>
-    <div data-slot="template-section"><ProductGrid :heading="'New in this week'" :subheading="'Picked by the people behind the counter.'" :items="records" :currency="'GBP'" /></div>
-    <div data-slot="template-section"><PodcastEpisodes :show="'Sunday sessions'" :heading="'From the back room'" :episodes="sessions" /></div>
-    <div data-slot="template-section"><EventsList :heading="'In-store'" :subheading="'Gigs, fairs and a listening club.'" :events="gigs" /></div>
+    <div data-slot="template-section"><ProductGrid :heading="'New in this week'" :items="records" :subheading="'Picked by the people behind the counter.'" :currency="'GBP'" /></div>
+    <div data-slot="template-section"><PodcastEpisodes :show="'Sunday sessions'" :episodes="sessions" :heading="'From the back room'" /></div>
+    <div data-slot="template-section"><EventsList :heading="'In-store'" :events="gigs" :subheading="'Gigs, fairs and a listening club.'" /></div>
     <div data-slot="template-section" data-backdrop="vinyl-player">
       <VinylPlayer :speed="0.6" />
       <CtaBanner :title="'Drop the needle'" :subtitle="'Bring a stack of records you are done with; leave with credit and something new.'" :primary="'Sell us records'" :secondary="'Opening hours'" />
     </div>
     <div data-slot="template-section"><TestimonialsMarquee :title="'Regulars'" :items="voices" /></div>
-    <div data-slot="template-section"><FooterNewsletter :brand="'Groove'" :tagline="'Records since 1994.'" :columns="footer" :note="'Call Lane, Leeds'" :heading="'Get the monthly drop'" :text="'New components, blocks and the stories behind them. One email a month.'" /></div>
+    <div data-slot="template-section"><FooterNewsletter :brand="'Groove'" :columns="footer" :tagline="'Records since 1994.'" :note="'Call Lane, Leeds'" /></div>
   </main>
 </template>

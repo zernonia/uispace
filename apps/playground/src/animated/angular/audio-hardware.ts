@@ -24,15 +24,15 @@ import { details, faqs, footer, menus, points, reviews, shades, tiles, themeStyl
           <us-ferrofluid [speed]="0.6"></us-ferrofluid>
           <us-hero-split [title]="'Bass you can see moving'" [subtitle]="'Ferro One uses a drop of magnetic fluid instead of rubber, so the driver moves further and stops cleaner. It is the deepest sound we have heard from a bookshelf.'" [points]="points" [cta]="'Buy Ferro One'"></us-hero-split>
         </div>
-        <div data-slot="template-section"><us-features-bento [title]="'Measured, then published'" [subtitle]="'The numbers our lab and an independent one agree on.'" [items]="tiles"></us-features-bento></div>
+        <div data-slot="template-section"><us-features-bento [title]="'Measured, then published'" [items]="tiles" [subtitle]="'The numbers our lab and an independent one agree on.'"></us-features-bento></div>
         <div data-slot="template-section"><us-product-detail [name]="'Ferro One'" [price]="890" [description]="'A powered bookshelf speaker with a ferrofluid-damped driver, room tuning and every input you need.'" [colors]="shades" [sizes]="['Single', 'Pair']" [details]="details" [rating]="4.9" [reviews]="642"></us-product-detail></div>
         <div data-slot="template-section"><us-reviews-summary [reviews]="reviews" [heading]="'From people who listen closely'"></us-reviews-summary></div>
-        <div data-slot="template-section"><us-faq-split [title]="'How it works'" [subtitle]="'Or book an hour in a listening room.'" [items]="faqs"></us-faq-split></div>
+        <div data-slot="template-section"><us-faq-split [title]="'How it works'" [items]="faqs" [subtitle]="'Or book an hour in a listening room.'"></us-faq-split></div>
         <div data-slot="template-section" data-backdrop="metaballs">
           <us-metaballs></us-metaballs>
           <us-cta-email [title]="'Engineering notes, when we have them'" [subtitle]="'How the driver works, what we measured and what we got wrong.'" [placeholder]="'you@email.com'" [button]="'Subscribe'"></us-cta-email>
         </div>
-        <div data-slot="template-section"><us-footer-columns [brand]="'Ferro'" [tagline]="'Speakers with a magnetic heart.'" [columns]="footer" [legal]="'© 2026 Ferro Audio GmbH'"></us-footer-columns></div>
+        <div data-slot="template-section"><us-footer-columns [brand]="'Ferro'" [columns]="footer" [tagline]="'Speakers with a magnetic heart.'" [legal]="'© 2026 Ferro Audio GmbH'"></us-footer-columns></div>
       </main>
     </div>
   `,

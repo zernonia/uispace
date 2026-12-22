@@ -19,14 +19,14 @@ import { faqs, footer, how, nav, numbers, reviews, tours, themeStyle } from './c
       <div data-slot="template-section"><us-navbar [brand]="'Stormfront'" [links]="nav" [value]="'tours'" [cta]="'Book a seat'"></us-navbar></div>
       <div data-slot="template-section" data-backdrop="tornado">
         <us-tornado [speed]="0.6"></us-tornado>
-        <us-hero-centered [badge]="'2027 season: May 8 – July 2'" [title]="'Chase the biggest weather on Earth'" [subtitle]="'Seven to ten days on the Great Plains with meteorologists who have seen 214 tornadoes, from a safe and very good view.'" [primary]="'See the tours'" [secondary]="'How we stay safe'"></us-hero-centered>
+        <us-hero-centered [title]="'Chase the biggest weather on Earth'" [badge]="'2027 season: May 8 – July 2'" [subtitle]="'Seven to ten days on the Great Plains with meteorologists who have seen 214 tornadoes, from a safe and very good view.'" [primary]="'See the tours'" [secondary]="'How we stay safe'"></us-hero-centered>
       </div>
-      <div data-slot="template-section"><us-stats-counters [heading]="'Sixteen seasons'" [subtitle]="'Counted carefully, chased carefully.'" [items]="numbers"></us-stats-counters></div>
-      <div data-slot="template-section"><us-features-steps [title]="'A day on tour'" [subtitle]="'Forecast, drive, watch, repeat.'" [items]="how"></us-features-steps></div>
-      <div data-slot="template-section"><us-events-list [heading]="'2027 tours'" [subheading]="'Eight guests per van, two guides.'" [events]="tours"></us-events-list></div>
-      <div data-slot="template-section"><us-testimonials-grid [title]="'From the van'" [subtitle]="'Guests, in their own words.'" [items]="reviews"></us-testimonials-grid></div>
-      <div data-slot="template-section"><us-faq-split [title]="'The honest answers'" [subtitle]="'Or call us: we love talking about weather.'" [items]="faqs"></us-faq-split></div>
-      <div data-slot="template-section"><us-footer-newsletter [brand]="'Stormfront'" [tagline]="'Storm-chasing tours since 2011.'" [columns]="footer" [note]="'Norman, Oklahoma'" [heading]="'Get the monthly drop'" [text]="'New components, blocks and the stories behind them. One email a month.'"></us-footer-newsletter></div>
+      <div data-slot="template-section"><us-stats-counters [items]="numbers" [heading]="'Sixteen seasons'" [subtitle]="'Counted carefully, chased carefully.'"></us-stats-counters></div>
+      <div data-slot="template-section"><us-features-steps [title]="'A day on tour'" [items]="how" [subtitle]="'Forecast, drive, watch, repeat.'"></us-features-steps></div>
+      <div data-slot="template-section"><us-events-list [heading]="'2027 tours'" [events]="tours" [subheading]="'Eight guests per van, two guides.'"></us-events-list></div>
+      <div data-slot="template-section"><us-testimonials-grid [title]="'From the van'" [items]="reviews" [subtitle]="'Guests, in their own words.'"></us-testimonials-grid></div>
+      <div data-slot="template-section"><us-faq-split [title]="'The honest answers'" [items]="faqs" [subtitle]="'Or call us: we love talking about weather.'"></us-faq-split></div>
+      <div data-slot="template-section"><us-footer-newsletter [brand]="'Stormfront'" [columns]="footer" [tagline]="'Storm-chasing tours since 2011.'" [note]="'Norman, Oklahoma'"></us-footer-newsletter></div>
     </main>
   `,
 })

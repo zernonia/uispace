@@ -19,16 +19,16 @@ import { footer, platforms, reviews, screens, story, themeStyle } from './conten
       <div data-slot="template-section"><us-navbar [brand]="'Nimbus'" [links]="[{ id: 'app', label: 'App' }, { id: 'plus', label: 'Nimbus+' }, { id: 'data', label: 'Our data' }]" [value]="'app'" [cta]="'Get Nimbus'"></us-navbar></div>
       <div data-slot="template-section" data-backdrop="rain-glass">
         <us-rain-glass></us-rain-glass>
-        <us-hero-app [heading]="'Know when to take the umbrella'" [subheading]="'Rain to the minute, and what to wear in plain words. Nimbus blends radar from four agencies, so it is right more often than the sky.'" [screens]="screens" [rating]="'4.8 from 96,000 ratings'"></us-hero-app>
+        <us-hero-app [heading]="'Know when to take the umbrella'" [screens]="screens" [subheading]="'Rain to the minute, and what to wear in plain words. Nimbus blends radar from four agencies, so it is right more often than the sky.'" [rating]="'4.8 from 96,000 ratings'"></us-hero-app>
       </div>
-      <div data-slot="template-section"><us-features-scroll [heading]="'Weather, translated'" [subheading]="'Scroll for the three things Nimbus does differently.'" [items]="story"></us-features-scroll></div>
+      <div data-slot="template-section"><us-features-scroll [heading]="'Weather, translated'" [items]="story" [subheading]="'Scroll for the three things Nimbus does differently.'"></us-features-scroll></div>
       <div data-slot="template-section"><us-reviews-summary [reviews]="reviews" [heading]="'Dry, happy people'"></us-reviews-summary></div>
-      <div data-slot="template-section"><us-pricing-single [plan]="'Nimbus+'" [text]="'Minute-by-minute rain, plans that move with the weather and no ads. Share with your family.'" [monthly]="3" [yearly]="2" [features]="['Minute rain alerts', 'Plan around rain', 'No ads', 'Family sharing', 'Widgets']" [minSeats]="1"></us-pricing-single></div>
+      <div data-slot="template-section"><us-pricing-single [plan]="'Nimbus+'" [monthly]="3" [yearly]="2" [features]="['Minute rain alerts', 'Plan around rain', 'No ads', 'Family sharing', 'Widgets']" [text]="'Minute-by-minute rain, plans that move with the weather and no ads. Share with your family.'" [minSeats]="1"></us-pricing-single></div>
       <div data-slot="template-section" data-backdrop="bird-flock">
         <us-bird-flock></us-bird-flock>
-        <us-cta-download [heading]="'Free, with no ads for a month'" [subheading]="'Then free forever, or Nimbus+ for the good stuff.'" [app]="'Nimbus'" [version]="'7.1'" [platforms]="platforms"></us-cta-download>
+        <us-cta-download [heading]="'Free, with no ads for a month'" [platforms]="platforms" [subheading]="'Then free forever, or Nimbus+ for the good stuff.'" [app]="'Nimbus'" [version]="'7.1'"></us-cta-download>
       </div>
-      <div data-slot="template-section"><us-footer-newsletter [brand]="'Nimbus'" [tagline]="'Weather, translated.'" [columns]="footer" [note]="'Made in Edinburgh, where it rains'" [heading]="'Get the monthly drop'" [text]="'New components, blocks and the stories behind them. One email a month.'"></us-footer-newsletter></div>
+      <div data-slot="template-section"><us-footer-newsletter [brand]="'Nimbus'" [columns]="footer" [tagline]="'Weather, translated.'" [note]="'Made in Edinburgh, where it rains'"></us-footer-newsletter></div>
     </main>
   `,
 })

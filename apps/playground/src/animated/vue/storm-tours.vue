@@ -19,14 +19,14 @@ import { faqs, footer, how, nav, numbers, reviews, tours, theme } from '../templ
       <div data-slot="template-section"><Navbar :brand="'Stormfront'" :links="nav" :value="'tours'" :cta="'Book a seat'" /></div>
       <div data-slot="template-section" data-backdrop="tornado">
         <Tornado :speed="0.6" />
-        <HeroCentered :badge="'2027 season: May 8 – July 2'" :title="'Chase the biggest weather on Earth'" :subtitle="'Seven to ten days on the Great Plains with meteorologists who have seen 214 tornadoes, from a safe and very good view.'" :primary="'See the tours'" :secondary="'How we stay safe'" />
+        <HeroCentered :title="'Chase the biggest weather on Earth'" :badge="'2027 season: May 8 – July 2'" :subtitle="'Seven to ten days on the Great Plains with meteorologists who have seen 214 tornadoes, from a safe and very good view.'" :primary="'See the tours'" :secondary="'How we stay safe'" />
       </div>
-      <div data-slot="template-section"><StatsCounters :heading="'Sixteen seasons'" :subtitle="'Counted carefully, chased carefully.'" :items="numbers" /></div>
-      <div data-slot="template-section"><FeaturesSteps :title="'A day on tour'" :subtitle="'Forecast, drive, watch, repeat.'" :items="how" /></div>
-      <div data-slot="template-section"><EventsList :heading="'2027 tours'" :subheading="'Eight guests per van, two guides.'" :events="tours" /></div>
-      <div data-slot="template-section"><TestimonialsGrid :title="'From the van'" :subtitle="'Guests, in their own words.'" :items="reviews" /></div>
-      <div data-slot="template-section"><FaqSplit :title="'The honest answers'" :subtitle="'Or call us: we love talking about weather.'" :items="faqs" /></div>
-      <div data-slot="template-section"><FooterNewsletter :brand="'Stormfront'" :tagline="'Storm-chasing tours since 2011.'" :columns="footer" :note="'Norman, Oklahoma'" :heading="'Get the monthly drop'" :text="'New components, blocks and the stories behind them. One email a month.'" /></div>
+      <div data-slot="template-section"><StatsCounters :items="numbers" :heading="'Sixteen seasons'" :subtitle="'Counted carefully, chased carefully.'" /></div>
+      <div data-slot="template-section"><FeaturesSteps :title="'A day on tour'" :items="how" :subtitle="'Forecast, drive, watch, repeat.'" /></div>
+      <div data-slot="template-section"><EventsList :heading="'2027 tours'" :events="tours" :subheading="'Eight guests per van, two guides.'" /></div>
+      <div data-slot="template-section"><TestimonialsGrid :title="'From the van'" :items="reviews" :subtitle="'Guests, in their own words.'" /></div>
+      <div data-slot="template-section"><FaqSplit :title="'The honest answers'" :items="faqs" :subtitle="'Or call us: we love talking about weather.'" /></div>
+      <div data-slot="template-section"><FooterNewsletter :brand="'Stormfront'" :columns="footer" :tagline="'Storm-chasing tours since 2011.'" :note="'Norman, Oklahoma'" /></div>
     </main>
   </div>
 </template>

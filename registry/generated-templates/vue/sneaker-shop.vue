@@ -18,10 +18,10 @@ import { bag, details, footer, menus, points, reviews, shades, shipping, shoes, 
       <GlassCubes :speed="0.6" />
       <HeroSplit :title="'Run further, feel less of it'" :subtitle="'The Glide 4 is lighter, softer and made from recycled bottles. Try it for 60 days; send it back if it is not right.'" :points="points" :cta="'Shop the Glide 4'" />
     </div>
-    <div data-slot="template-section"><ProductGrid :heading="'New this season'" :subheading="'Road, trail, race and recovery.'" :items="shoes" /></div>
+    <div data-slot="template-section"><ProductGrid :heading="'New this season'" :items="shoes" :subheading="'Road, trail, race and recovery.'" /></div>
     <div data-slot="template-section"><ProductDetail :name="'Stride Glide 4'" :price="140" :description="'A light daily trainer with a springy foam that lasts 800 km, and an upper knitted from 12 recycled bottles.'" :colors="shades" :sizes="['6', '7', '8', '9', '10', '11', '12']" :details="details" :rating="4.8" :reviews="1284" /></div>
     <div data-slot="template-section"><ReviewsSummary :reviews="reviews" :heading="'Runner reviews'" /></div>
     <div data-slot="template-section"><CheckoutSummary :lines="bag" :deliveries="shipping" :currency="'GBP'" :tax="0" /></div>
-    <div data-slot="template-section"><FooterNewsletter :brand="'Stride'" :tagline="'Shoes for the long way round.'" :columns="footer" :note="'Made in Manchester'" :heading="'Get the monthly drop'" :text="'New components, blocks and the stories behind them. One email a month.'" /></div>
+    <div data-slot="template-section"><FooterNewsletter :brand="'Stride'" :columns="footer" :tagline="'Shoes for the long way round.'" :note="'Made in Manchester'" /></div>
   </main>
 </template>

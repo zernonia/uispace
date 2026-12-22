@@ -749,6 +749,18 @@
       "types": "./dist/blocks/hero-waitlist.d.ts",
       "import": "./dist/blocks/hero-waitlist.js"
     },
+    "./blocks/hero-request": {
+      "types": "./dist/blocks/hero-request.d.ts",
+      "import": "./dist/blocks/hero-request.js"
+    },
+    "./blocks/hero-calendar": {
+      "types": "./dist/blocks/hero-calendar.d.ts",
+      "import": "./dist/blocks/hero-calendar.js"
+    },
+    "./blocks/hero-booking": {
+      "types": "./dist/blocks/hero-booking.d.ts",
+      "import": "./dist/blocks/hero-booking.js"
+    },
     "./blocks/hero-app": {
       "types": "./dist/blocks/hero-app.d.ts",
       "import": "./dist/blocks/hero-app.js"

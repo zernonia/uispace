@@ -1,5 +1,5 @@
 // Generated from registry/features-alternating/features-alternating.spec.mjs: edit the spec, then run `pnpm generate`.
-// Features in rows that swap sides, words on one side and a chart on the other, each row sliding in from its own side.
+// Features in rows that swap sides, words on one side and a picture or a chart on the other, each row sliding in from its own side.
 // <us-features-alternating>: set `heading`, `items` as properties, listen for  (the event's detail).
 import { createFeaturesAlternating, type FeatureRow } from '@uispace/core/blocks/features-alternating'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
@@ -101,24 +101,39 @@ export class FeaturesAlternatingElement extends HTMLElement {
       n16.append(n17)
       n8.append(n16)
       n7.append(n8)
-      const n20 = document.createElement('div')
-      n20.setAttribute('data-slot', "features-alternating-art")
-      n20.setAttribute('aria-hidden', "true")
-      const n21 = document.createElement('div')
-      n21.setAttribute('data-slot', "features-alternating-bars")
-      const n22 = document.createComment('each')
-      const n22list = keyed(n22, (b: any) => b.id, (b: any) => {
-        const n23 = document.createElement('span')
-        const update = (next: any) => {
-          b = next
-          n23.style.setProperty('--h', text(b.h))
-          n23.style.setProperty('--i', text(b.i))
-        }
-        update(b)
-        return { node: n23, update }
+      const n20 = document.createComment('if')
+      const n20show = toggle(n20, () => {
+        const n21 = document.createElement('img')
+        n21.setAttribute('data-slot', "features-alternating-image")
+        n21.setAttribute('draggable', "false")
+        n21.setAttribute('decoding', "async")
+        return { nodes: [n21], update: () => {
+          attr(n21, 'src', r.image)
+          attr(n21, 'alt', r.alt)
+        } }
+      }, () => {
+        const n22 = document.createElement('div')
+        n22.setAttribute('data-slot', "features-alternating-art")
+        n22.setAttribute('aria-hidden', "true")
+        const n23 = document.createElement('div')
+        n23.setAttribute('data-slot', "features-alternating-bars")
+        const n24 = document.createComment('each')
+        const n24list = keyed(n24, (b: any) => b.id, (b: any) => {
+          const n25 = document.createElement('span')
+          const update = (next: any) => {
+            b = next
+            n25.style.setProperty('--h', text(b.h))
+            n25.style.setProperty('--i', text(b.i))
+          }
+          update(b)
+          return { node: n25, update }
+        })
+        n23.append(n24)
+        n22.append(n23)
+        return { nodes: [n22], update: () => {
+          n24list(r.bars)
+        } }
       })
-      n21.append(n22)
-      n20.append(n21)
       n7.append(n20)
       const update = (next: any) => {
         r = next
@@ -129,7 +144,7 @@ export class FeaturesAlternatingElement extends HTMLElement {
         n13.data = text(r.title)
         n15.data = text(r.text)
         n17list(r.points)
-        n22list(r.bars)
+        n20show(Boolean(r.image))
       }
       update(r)
       return { node: n7, update }

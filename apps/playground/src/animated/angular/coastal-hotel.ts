@@ -21,15 +21,15 @@ import { footer, nav, reviews, rooms, stays, ways, themeStyle } from '../templat
         <div data-slot="template-section"><us-navbar [brand]="'Beacon House'" [links]="nav" [value]="'rooms'" [cta]="'Book a stay'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="lighthouse">
           <us-lighthouse [speed]="0.5"></us-lighthouse>
-          <us-hero-centered [badge]="'Storm season, from £180 a night'" [title]="'Sleep where the keepers slept'" [subtitle]="'Six rooms in the old keepers’ cottages, a hundred metres from a working lighthouse at the end of Cornwall.'" [primary]="'Book a stay'" [secondary]="'See the rooms'"></us-hero-centered>
+          <us-hero-centered [title]="'Sleep where the keepers slept'" [badge]="'Storm season, from £180 a night'" [subtitle]="'Six rooms in the old keepers’ cottages, a hundred metres from a working lighthouse at the end of Cornwall.'" [primary]="'Book a stay'" [secondary]="'See the rooms'"></us-hero-centered>
         </div>
-        <div data-slot="template-section"><us-features-alternating [heading]="'Rooms and the long table'" [items]="rooms"></us-features-alternating></div>
-        <div data-slot="template-section"><us-events-list [heading]="'Stays to book'" [subheading]="'Small, seasonal and slightly wild.'" [events]="stays"></us-events-list></div>
+        <div data-slot="template-section"><us-features-alternating [items]="rooms" [heading]="'Rooms and the long table'"></us-features-alternating></div>
+        <div data-slot="template-section"><us-events-list [heading]="'Stays to book'" [events]="stays" [subheading]="'Small, seasonal and slightly wild.'"></us-events-list></div>
         <div data-slot="template-section"><us-reviews-summary [reviews]="reviews" [heading]="'From the guest book'"></us-reviews-summary></div>
-        <div data-slot="template-section"><us-contact-split [heading]="'Ask us anything'" [subheading]="'Dogs, dietary needs, the road in: we reply the same day.'" [ways]="ways" [city]="'Penwith'" [topics]="['A stay', 'Dinner', 'Exclusive hire', 'Something else']"></us-contact-split></div>
+        <div data-slot="template-section"><us-contact-split [heading]="'Ask us anything'" [ways]="ways" [subheading]="'Dogs, dietary needs, the road in: we reply the same day.'" [topics]="['A stay', 'Dinner', 'Exclusive hire', 'Something else']" [city]="'Penwith'"></us-contact-split></div>
         <div data-slot="template-section" data-backdrop="wave-lines">
           <us-wave-lines></us-wave-lines>
-          <us-footer-newsletter [brand]="'Beacon House'" [tagline]="'Six rooms by the light.'" [columns]="footer" [note]="'Penwith Point, Cornwall'" [heading]="'Get the monthly drop'" [text]="'New components, blocks and the stories behind them. One email a month.'"></us-footer-newsletter>
+          <us-footer-newsletter [brand]="'Beacon House'" [columns]="footer" [tagline]="'Six rooms by the light.'" [note]="'Penwith Point, Cornwall'"></us-footer-newsletter>
         </div>
       </main>
     </div>

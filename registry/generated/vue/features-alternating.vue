@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Generated from registry/features-alternating/features-alternating.spec.mjs: edit the spec, then run `pnpm generate`.
-// Features in rows that swap sides, words on one side and a chart on the other, each row sliding in from its own side.
+// Features in rows that swap sides, words on one side and a picture or a chart on the other, each row sliding in from its own side.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createFeaturesAlternating, type FeatureRow } from '@uispace/core/blocks/features-alternating'
 
@@ -37,11 +37,16 @@ onBeforeUnmount(() => {
           <p>{{ r.text }}</p>
           <ul><li v-for="p in r.points" :key="p.id">{{ p.text }}</li></ul>
         </div>
-        <div data-slot="features-alternating-art" aria-hidden="true">
-          <div data-slot="features-alternating-bars">
-            <span v-for="b in r.bars" :key="b.id" :style="{ '--h': b.h, '--i': b.i }"></span>
+        <template v-if="r.image">
+          <img data-slot="features-alternating-image" draggable="false" decoding="async" :src="r.image" :alt="r.alt" />
+        </template>
+        <template v-else>
+          <div data-slot="features-alternating-art" aria-hidden="true">
+            <div data-slot="features-alternating-bars">
+              <span v-for="b in r.bars" :key="b.id" :style="{ '--h': b.h, '--i': b.i }"></span>
+            </div>
           </div>
-        </div>
+        </template>
       </article>
     </div>
   </section>

@@ -21,18 +21,18 @@ import { footer, menus, plans, platforms, story, studios, tiles, voices, theme }
       <div data-slot="template-section"><NavbarMega :brand="'Prismatic'" :menus="menus" :links="['Pricing', 'Enterprise']" :cta="'Start designing'" /></div>
       <div data-slot="template-section" data-backdrop="iridescent-knot">
         <IridescentKnot :speed="0.5" />
-        <HeroCentered :badge="'New: glass and iridescent materials'" :title="'Design things that move'" :subtitle="'Vectors, 3D and motion on one canvas, with springs instead of keyframes and code your engineers will keep.'" :primary="'Start designing'" :secondary="'Watch the film'" />
+        <HeroCentered :title="'Design things that move'" :badge="'New: glass and iridescent materials'" :subtitle="'Vectors, 3D and motion on one canvas, with springs instead of keyframes and code your engineers will keep.'" :primary="'Start designing'" :secondary="'Watch the film'" />
       </div>
-      <div data-slot="template-section"><LogosMarquee :heading="'Studios designing in Prismatic'" :logos="studios" /></div>
-      <div data-slot="template-section"><FeaturesBento :title="'Motion is design'" :subtitle="'Everything you need to make it, and nothing to fight.'" :items="tiles" /></div>
-      <div data-slot="template-section"><FeaturesScroll :heading="'Idea to shipped'" :subheading="'Scroll through a file.'" :items="story" /></div>
+      <div data-slot="template-section"><LogosMarquee :logos="studios" :heading="'Studios designing in Prismatic'" /></div>
+      <div data-slot="template-section"><FeaturesBento :title="'Motion is design'" :items="tiles" :subtitle="'Everything you need to make it, and nothing to fight.'" /></div>
+      <div data-slot="template-section"><FeaturesScroll :heading="'Idea to shipped'" :items="story" :subheading="'Scroll through a file.'" /></div>
       <div data-slot="template-section"><TestimonialsMarquee :title="'Designers say'" :items="voices" /></div>
-      <div data-slot="template-section"><PricingToggle :title="'Free to start'" :subtitle="'Viewers are always free.'" :plans="plans" /></div>
+      <div data-slot="template-section"><PricingToggle :title="'Free to start'" :plans="plans" :subtitle="'Viewers are always free.'" /></div>
       <div data-slot="template-section" data-backdrop="gradient-mesh">
         <GradientMesh :speed="0.5" />
-        <CtaDownload :heading="'Prismatic for desktop'" :subheading="'Offline files, local fonts and the GPU you paid for.'" :app="'Prismatic'" :version="'3.4'" :platforms="platforms" />
+        <CtaDownload :heading="'Prismatic for desktop'" :platforms="platforms" :subheading="'Offline files, local fonts and the GPU you paid for.'" :app="'Prismatic'" :version="'3.4'" />
       </div>
-      <div data-slot="template-section"><FooterNewsletter :brand="'Prismatic'" :tagline="'Design things that move.'" :columns="footer" :note="'Made in Copenhagen'" :heading="'Get the monthly drop'" :text="'New components, blocks and the stories behind them. One email a month.'" /></div>
+      <div data-slot="template-section"><FooterNewsletter :brand="'Prismatic'" :columns="footer" :tagline="'Design things that move.'" :note="'Made in Copenhagen'" /></div>
     </main>
   </div>
 </template>

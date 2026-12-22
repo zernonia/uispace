@@ -15,7 +15,7 @@ import { days, devices, kpis, lists, menu, ranges, streams, themeStyle } from '.
       <div data-slot="template-main">
         <div data-slot="template-section"><us-dashboard-kpis [items]="kpis" [heading]="'Good morning, Ada. Here’s the last 30 days.'"></us-dashboard-kpis></div>
         <div data-slot="template-section"><us-dashboard-revenue [heading]="'Revenue'" [series]="streams" [ranges]="ranges" [range]="'30d'"></us-dashboard-revenue></div>
-        <div data-slot="template-section"><us-dashboard-traffic [heading]="'Visitors'" [subtitle]="'last 7 days'" [series]="devices" [days]="days" [lists]="lists"></us-dashboard-traffic></div>
+        <div data-slot="template-section"><us-dashboard-traffic [heading]="'Visitors'" [series]="devices" [days]="days" [lists]="lists" [subtitle]="'last 7 days'"></us-dashboard-traffic></div>
       </div>
     </main>
   `,

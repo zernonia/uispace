@@ -19,15 +19,15 @@ import { crew, devlog, footer, games, roles, words, themeStyle } from './content
       <div data-slot="template-section"><us-navbar [brand]="'PIXEL FORGE'" [links]="[{ id: 'games', label: 'Games' }, { id: 'devlog', label: 'Devlog' }, { id: 'jobs', label: 'Jobs' }]" [value]="'games'" [cta]="'Wishlist Neon Drift'"></us-navbar></div>
       <div data-slot="template-section" data-backdrop="synth-terrain">
         <us-synth-terrain></us-synth-terrain>
-        <us-hero-rotating [title]="'We make games that are'" [words]="words" [subtitle]="'Four people, three games, one very old office in Lisbon. Neon Drift is coming to Steam and Switch in March.'" [secondary]="'Watch the trailer'" [primary]="'Wishlist on Steam'"></us-hero-rotating>
+        <us-hero-rotating [title]="'We make games that are'" [words]="words" [subtitle]="'Four people, three games, one very old office in Lisbon. Neon Drift is coming to Steam and Switch in March.'" [primary]="'Wishlist on Steam'" [secondary]="'Watch the trailer'"></us-hero-rotating>
       </div>
-      <div data-slot="template-section"><us-features-tabs [title]="'Our games'" [subtitle]="'Pick one or let them play.'" [items]="games"></us-features-tabs></div>
-      <div data-slot="template-section"><us-team-members [heading]="'The whole studio'" [subheading]="'Tap a card to meet us.'" [people]="crew"></us-team-members></div>
-      <div data-slot="template-section"><us-careers-list [heading]="'Make games with us'" [subheading]="'Remote-friendly, four-day weeks, no crunch. Ever.'" [jobs]="roles"></us-careers-list></div>
-      <div data-slot="template-section"><us-blog-featured [heading]="'Devlog'" [subheading]="'How the games get made, warts and all.'" [posts]="devlog"></us-blog-featured></div>
+      <div data-slot="template-section"><us-features-tabs [title]="'Our games'" [items]="games" [subtitle]="'Pick one or let them play.'"></us-features-tabs></div>
+      <div data-slot="template-section"><us-team-members [heading]="'The whole studio'" [people]="crew" [subheading]="'Tap a card to meet us.'"></us-team-members></div>
+      <div data-slot="template-section"><us-careers-list [heading]="'Make games with us'" [jobs]="roles" [subheading]="'Remote-friendly, four-day weeks, no crunch. Ever.'"></us-careers-list></div>
+      <div data-slot="template-section"><us-blog-featured [heading]="'Devlog'" [posts]="devlog" [subheading]="'How the games get made, warts and all.'"></us-blog-featured></div>
       <div data-slot="template-section" data-backdrop="voxel-wave">
         <us-voxel-wave [speed]="0.7"></us-voxel-wave>
-        <us-footer-newsletter [brand]="'Pixel Forge'" [tagline]="'Small studio, strange games.'" [columns]="footer" [note]="'Lisbon, Portugal'" [heading]="'Get the monthly drop'" [text]="'New components, blocks and the stories behind them. One email a month.'"></us-footer-newsletter>
+        <us-footer-newsletter [brand]="'Pixel Forge'" [columns]="footer" [tagline]="'Small studio, strange games.'" [note]="'Lisbon, Portugal'"></us-footer-newsletter>
       </div>
     </main>
   `,

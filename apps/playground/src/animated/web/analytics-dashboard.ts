@@ -41,10 +41,10 @@ export function mount(root: HTMLElement) {
   Object.assign(b2, { range: '30d' })
   const b3 = document.createElement('us-dashboard-traffic')
   Object.assign(b3, { heading: 'Visitors' })
-  Object.assign(b3, { subtitle: 'last 7 days' })
   Object.assign(b3, { series: devices })
   Object.assign(b3, { days: days })
   Object.assign(b3, { lists: lists })
+  Object.assign(b3, { subtitle: 'last 7 days' })
   const aside = document.createElement('aside')
   aside.dataset.slot = 'template-aside'
   aside.append(b0)

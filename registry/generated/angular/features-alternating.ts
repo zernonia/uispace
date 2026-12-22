@@ -1,5 +1,5 @@
 // Generated from registry/features-alternating/features-alternating.spec.mjs: edit the spec, then run `pnpm generate`.
-// Features in rows that swap sides, words on one side and a chart on the other, each row sliding in from its own side.
+// Features in rows that swap sides, words on one side and a picture or a chart on the other, each row sliding in from its own side.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { createFeaturesAlternating, type FeatureRow } from '@uispace/core/blocks/features-alternating'
@@ -27,13 +27,17 @@ import { createFeaturesAlternating, type FeatureRow } from '@uispace/core/blocks
                 }
               </ul>
             </div>
-            <div data-slot="features-alternating-art" aria-hidden="true">
-              <div data-slot="features-alternating-bars">
-                @for (b of r.bars; track b.id) {
-                  <span [style.--h]="b.h" [style.--i]="b.i"></span>
-                }
+            @if (r.image) {
+              <img data-slot="features-alternating-image" draggable="false" decoding="async" [attr.src]="r.image" [attr.alt]="r.alt" />
+            } @else {
+              <div data-slot="features-alternating-art" aria-hidden="true">
+                <div data-slot="features-alternating-bars">
+                  @for (b of r.bars; track b.id) {
+                    <span [style.--h]="b.h" [style.--i]="b.i"></span>
+                  }
+                </div>
               </div>
-            </div>
+            }
           </article>
         }
       </div>

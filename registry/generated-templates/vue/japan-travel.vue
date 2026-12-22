@@ -17,15 +17,15 @@ import { days, departures, footer, nav, reviews, ways, theme } from './content'
     <div data-slot="template-section"><Navbar :brand="'Kumo'" :links="nav" :value="'journeys'" :cta="'Plan a journey'" /></div>
     <div data-slot="template-section" data-backdrop="torii-dusk">
       <ToriiDusk :speed="0.6" />
-      <HeroCentered :badge="'Spring 2027 departures open'" :title="'Japan, slowly, with people who live there'" :subtitle="'Ten travellers, two guides, no coaches. Temples at dawn, the old post road on foot and nights in family-run ryokan.'" :primary="'See journeys'" :secondary="'Read the journal'" />
+      <HeroCentered :title="'Japan, slowly, with people who live there'" :badge="'Spring 2027 departures open'" :subtitle="'Ten travellers, two guides, no coaches. Temples at dawn, the old post road on foot and nights in family-run ryokan.'" :primary="'See journeys'" :secondary="'Read the journal'" />
     </div>
-    <div data-slot="template-section"><FeaturesAlternating :heading="'A few of the days'" :items="days" /></div>
-    <div data-slot="template-section"><EventsList :heading="'Departures'" :subheading="'Small groups, so seats go. Private trips any time.'" :events="departures" /></div>
+    <div data-slot="template-section"><FeaturesAlternating :items="days" :heading="'A few of the days'" /></div>
+    <div data-slot="template-section"><EventsList :heading="'Departures'" :events="departures" :subheading="'Small groups, so seats go. Private trips any time.'" /></div>
     <div data-slot="template-section"><ReviewsSummary :reviews="reviews" :heading="'From our travellers'" /></div>
-    <div data-slot="template-section"><ContactSplit :heading="'Plan with a guide'" :subheading="'Tell us when and what you love. A guide in Kyoto writes back within a day.'" :ways="ways" :city="'Kyoto'" :topics="['A journey', 'Private trip', 'Press', 'Other']" /></div>
+    <div data-slot="template-section"><ContactSplit :heading="'Plan with a guide'" :ways="ways" :subheading="'Tell us when and what you love. A guide in Kyoto writes back within a day.'" :topics="['A journey', 'Private trip', 'Press', 'Other']" :city="'Kyoto'" /></div>
     <div data-slot="template-section" data-backdrop="sakura">
       <Sakura />
-      <FooterNewsletter :brand="'Kumo'" :tagline="'Japan, slowly.'" :columns="footer" :note="'Kyoto and London'" :heading="'Get the monthly drop'" :text="'New components, blocks and the stories behind them. One email a month.'" />
+      <FooterNewsletter :brand="'Kumo'" :columns="footer" :tagline="'Japan, slowly.'" :note="'Kyoto and London'" />
     </div>
   </main>
 </template>

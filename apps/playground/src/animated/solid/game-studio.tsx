@@ -18,15 +18,15 @@ export function Example() {
         <div data-slot="template-section"><Navbar brand={'PIXEL FORGE'} links={[{ id: 'games', label: 'Games' }, { id: 'devlog', label: 'Devlog' }, { id: 'jobs', label: 'Jobs' }]} value={'games'} cta={'Wishlist Neon Drift'} /></div>
         <div data-slot="template-section" data-backdrop="synth-terrain">
           <SynthTerrain />
-          <HeroRotating title={'We make games that are'} words={words} subtitle={'Four people, three games, one very old office in Lisbon. Neon Drift is coming to Steam and Switch in March.'} secondary={'Watch the trailer'} primary={'Wishlist on Steam'} />
+          <HeroRotating title={'We make games that are'} words={words} subtitle={'Four people, three games, one very old office in Lisbon. Neon Drift is coming to Steam and Switch in March.'} primary={'Wishlist on Steam'} secondary={'Watch the trailer'} />
         </div>
-        <div data-slot="template-section"><FeaturesTabs title={'Our games'} subtitle={'Pick one or let them play.'} items={games} /></div>
-        <div data-slot="template-section"><TeamMembers heading={'The whole studio'} subheading={'Tap a card to meet us.'} people={crew} /></div>
-        <div data-slot="template-section"><CareersList heading={'Make games with us'} subheading={'Remote-friendly, four-day weeks, no crunch. Ever.'} jobs={roles} /></div>
-        <div data-slot="template-section"><BlogFeatured heading={'Devlog'} subheading={'How the games get made, warts and all.'} posts={devlog} /></div>
+        <div data-slot="template-section"><FeaturesTabs title={'Our games'} items={games} subtitle={'Pick one or let them play.'} /></div>
+        <div data-slot="template-section"><TeamMembers heading={'The whole studio'} people={crew} subheading={'Tap a card to meet us.'} /></div>
+        <div data-slot="template-section"><CareersList heading={'Make games with us'} jobs={roles} subheading={'Remote-friendly, four-day weeks, no crunch. Ever.'} /></div>
+        <div data-slot="template-section"><BlogFeatured heading={'Devlog'} posts={devlog} subheading={'How the games get made, warts and all.'} /></div>
         <div data-slot="template-section" data-backdrop="voxel-wave">
           <VoxelWave speed={0.7} />
-          <FooterNewsletter brand={'Pixel Forge'} tagline={'Small studio, strange games.'} columns={footer} note={'Lisbon, Portugal'} heading={'Get the monthly drop'} text={'New components, blocks and the stories behind them. One email a month.'} />
+          <FooterNewsletter brand={'Pixel Forge'} columns={footer} tagline={'Small studio, strange games.'} note={'Lisbon, Portugal'} />
         </div>
       </main>
     </div>

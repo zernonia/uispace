@@ -21,13 +21,13 @@ import { boards, cart, footer, menus, points, reviews, shipping, versus, themeSt
         <us-keycaps [speed]="0.6"></us-keycaps>
         <us-hero-split [title]="'Type on something you love'" [subtitle]="'Gasket-mounted aluminium boards with hot-swap sockets, thick PBT caps and a sound you will want to record.'" [points]="points" [cta]="'Shop the K65'"></us-hero-split>
       </div>
-      <div data-slot="template-section"><us-product-grid [heading]="'Boards and parts'" [subheading]="'Build it, swap it, make it yours.'" [items]="boards"></us-product-grid></div>
-      <div data-slot="template-section"><us-features-compare [heading]="'Not your office keyboard'" [subheading]="'What changes when it is made to last.'" [us]="'Keystroke'" [them]="'Typical boards'" [rows]="versus"></us-features-compare></div>
+      <div data-slot="template-section"><us-product-grid [heading]="'Boards and parts'" [items]="boards" [subheading]="'Build it, swap it, make it yours.'"></us-product-grid></div>
+      <div data-slot="template-section"><us-features-compare [heading]="'Not your office keyboard'" [rows]="versus" [subheading]="'What changes when it is made to last.'" [us]="'Keystroke'" [them]="'Typical boards'"></us-features-compare></div>
       <div data-slot="template-section"><us-reviews-summary [reviews]="reviews" [heading]="'Typists say'"></us-reviews-summary></div>
       <div data-slot="template-section"><us-checkout-summary [lines]="cart" [deliveries]="shipping" [currency]="'USD'" [tax]="0"></us-checkout-summary></div>
       <div data-slot="template-section" data-backdrop="neon-grid">
         <us-neon-grid></us-neon-grid>
-        <us-footer-newsletter [brand]="'keystroke'" [tagline]="'Keyboards worth the noise.'" [columns]="footer" [note]="'Built in Portland'" [heading]="'Get the monthly drop'" [text]="'New components, blocks and the stories behind them. One email a month.'"></us-footer-newsletter>
+        <us-footer-newsletter [brand]="'keystroke'" [columns]="footer" [tagline]="'Keyboards worth the noise.'" [note]="'Built in Portland'"></us-footer-newsletter>
       </div>
     </main>
   `,

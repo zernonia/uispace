@@ -19,11 +19,11 @@ export function Example() {
           <IsometricCity speed={0.6} />
           <HeroSearch heading={'Find a home in a city you just moved to'} subheading={'Every home visited by us, a live video tour, no agency fee and keys in a week, in twelve cities.'} examples={examples} popular={popular} button={'Search homes'} />
         </div>
-        <div data-slot="template-section"><FeaturesCompare heading={'Renting, without the agency'} subheading={'What changes when the landlord pays the fee.'} us={'Skyline'} them={'Agencies'} rows={versus} /></div>
-        <div data-slot="template-section"><FeaturesGrid title={'What you get'} subtitle={'From the first search to the broken boiler.'} items={perks} /></div>
-        <div data-slot="template-section"><TestimonialsGrid title={'People who moved with us'} subtitle={'From 38 countries to 12 cities.'} items={reviews} /></div>
-        <div data-slot="template-section"><ContactSplit heading={'Talk to a local'} subheading={'Our teams live in the cities they rent in.'} ways={ways} city={'Lisbon'} topics={['Renting', 'Landlords', 'Press', 'Other']} /></div>
-        <div data-slot="template-section"><FooterColumns brand={'Skyline'} tagline={'Homes to rent in cities that move fast.'} columns={footer} legal={'© 2026 Skyline Homes BV'} /></div>
+        <div data-slot="template-section"><FeaturesCompare heading={'Renting, without the agency'} rows={versus} subheading={'What changes when the landlord pays the fee.'} us={'Skyline'} them={'Agencies'} /></div>
+        <div data-slot="template-section"><FeaturesGrid title={'What you get'} items={perks} subtitle={'From the first search to the broken boiler.'} /></div>
+        <div data-slot="template-section"><TestimonialsGrid title={'People who moved with us'} items={reviews} subtitle={'From 38 countries to 12 cities.'} /></div>
+        <div data-slot="template-section"><ContactSplit heading={'Talk to a local'} ways={ways} subheading={'Our teams live in the cities they rent in.'} topics={['Renting', 'Landlords', 'Press', 'Other']} city={'Lisbon'} /></div>
+        <div data-slot="template-section"><FooterColumns brand={'Skyline'} columns={footer} tagline={'Homes to rent in cities that move fast.'} legal={'© 2026 Skyline Homes BV'} /></div>
       </main>
     </div>
   )

@@ -1462,3 +1462,48 @@ export const sketchDoodle = [
   { id: 'text', tool: 'pen' as const, color: 'var(--ui-foreground)', size: 2, points: Array.from({ length: 40 }, (_, i) => [74 + i * 4.7, Math.round(92 + Math.sin(i * 1.3) * 9 - (i % 5 === 0 ? 6 : 0))] as [number, number]) },
 ]
 export * from './maps-data'
+
+// Heroes you can try: a request, a week and a booking.
+import type { RequestSample, RequestCase } from '@uispace/core/blocks/hero-request'
+import type { CalendarEvent, CalendarInvite } from '@uispace/core/blocks/hero-calendar'
+import type { BookingChoice, BookingDay } from '@uispace/core/blocks/hero-booking'
+export const requestSamples: RequestSample[] = [
+  { id: 'node', label: 'Node', code: "await relay.messages.send({\n  to: '{{to}}',\n  via: ['whatsapp', 'sms', 'email'],\n  text: 'Your order is ready.',\n})" },
+  { id: 'python', label: 'Python', code: "relay.messages.send(\n    to='{{to}}',\n    via=['whatsapp', 'sms', 'email'],\n    text='Your order is ready.',\n)" },
+  { id: 'curl', label: 'cURL', code: "curl https://api.relay.dev/messages \\\n  -H 'Authorization: Bearer $KEY' \\\n  -d to='{{to}}' \\\n  -d via='whatsapp,sms,email' \\\n  -d text='Your order is ready.'" },
+]
+export const requestCases: RequestCase[] = [
+  { id: 'sms', label: 'No WhatsApp', to: '+351 912 555 014', app: 'Messages', result: 'Delivered by SMS in 1.2 s', steps: [{ id: 'a', label: 'Accepted', text: 'Queued once, safe to retry', state: 'ok', time: '38 ms' }, { id: 'b', label: 'WhatsApp', text: 'No account on this number', state: 'skip', time: '210 ms' }, { id: 'c', label: 'SMS', text: 'Delivered in Portugal', state: 'ok', time: '1.2 s' }] },
+  { id: 'whatsapp', label: 'On WhatsApp', to: '+55 11 95555 0147', app: 'WhatsApp', result: 'Delivered on WhatsApp in 0.6 s', steps: [{ id: 'a', label: 'Accepted', text: 'Queued once, safe to retry', state: 'ok', time: '41 ms' }, { id: 'b', label: 'WhatsApp', text: 'Delivered in Brazil', state: 'ok', time: '0.6 s' }, { id: 'c', label: 'SMS', text: 'Not needed, not charged', state: 'skip' }] },
+  { id: 'email', label: 'Phone is off', to: '+49 151 5555 0162', app: 'Mail', result: 'Delivered by email in 31 s', steps: [{ id: 'a', label: 'Accepted', text: 'Queued once, safe to retry', state: 'ok', time: '36 ms' }, { id: 'b', label: 'WhatsApp, SMS', text: 'No answer in 30 s', state: 'skip', time: '30 s' }, { id: 'c', label: 'Email', text: 'Delivered to the inbox', state: 'ok', time: '31 s' }] },
+]
+export const weekEvents: CalendarEvent[] = [
+  { id: 'write', title: 'Write', day: 0, start: 9, length: 3, kind: 'focus' },
+  { id: 'design', title: 'Design', day: 1, start: 13, length: 3, kind: 'focus' },
+  { id: 'think', title: 'Think', day: 2, start: 9, length: 2.5, kind: 'focus' },
+  { id: 'build', title: 'Build', day: 3, start: 13, length: 4, kind: 'focus' },
+  { id: 'plan', title: 'Plan the month', day: 4, start: 9, length: 2, kind: 'focus' },
+  { id: 'standup', title: 'Standup', day: 1, start: 9.5, length: 0.5, kind: 'meeting', who: 'Team' },
+  { id: 'lunch', title: 'Lunch with Rui', day: 0, start: 12.5, length: 1, kind: 'meeting', who: 'Rui' },
+  { id: 'crit', title: 'Design crit', day: 2, start: 14, length: 1, kind: 'meeting', who: 'Ama, Jo' },
+  { id: 'hana', title: 'Investor call', day: 3, start: 10, length: 1, kind: 'meeting', who: 'Hana' },
+  { id: 'demo', title: 'Demo', day: 4, start: 15, length: 1, kind: 'meeting', who: 'Everyone' },
+]
+export const weekInvites: CalendarInvite[] = [
+  { id: 'sync', title: 'Quick sync', length: 1, who: 'Ama' },
+  { id: 'pricing', title: 'Pricing review', length: 1, who: 'Jo' },
+  { id: 'brain', title: 'Pick your brain', length: 1, who: 'Marcus' },
+  { id: 'hiring', title: 'Hiring chat', length: 1, who: 'Rui' },
+]
+export const surfPhoto = photo('1613450861177-c281f178b920', 2000, 1200)
+export const surfChoices: BookingChoice[] = [
+  { id: 'first', label: 'First time', text: '2 hours, 6 people', price: 45 },
+  { id: 'improver', label: 'Improver', text: '2 hours, with video', price: 60 },
+  { id: 'family', label: 'Family', text: 'You and a child of 7 or more', price: 80 },
+]
+export const surfDays: BookingDay[] = [
+  { id: 'sat', label: 'Sat 16', detail: '0.8 m, clean', left: 3 },
+  { id: 'sun', label: 'Sun 17', detail: '0.7 m, clean', left: 1 },
+  { id: 'wed', label: 'Wed 20', detail: '1.0 m, light wind', left: 6 },
+  { id: 'sat2', label: 'Sat 23', detail: '0.6 m, clean', left: 0 },
+]

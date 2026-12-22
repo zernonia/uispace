@@ -6,13 +6,15 @@ import { createEventsList, type EventItem } from '@uispace/core/blocks/events-li
 
 import { Radio, RadioGroup } from '@ui-sdk/vue/radio'
 
-const props = defineProps<{ heading: string; subheading?: string; events: EventItem[] }>()
+const props = defineProps<{ heading: string; subheading?: string; events: EventItem[]; button?: string; joined?: string }>()
 const emit = defineEmits<{ rsvp: [event: { id: string; going: boolean }] }>()
 
 const controller = createEventsList({
   heading: props.heading,
   subheading: props.subheading,
   events: props.events,
+  button: props.button,
+  joined: props.joined,
   onRsvp: (event) => emit('rsvp', event),
 })
 const state = shallowRef(controller.getState())
@@ -22,6 +24,8 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.heading, (value) => controller.setHeading(value))
 watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.events, (value) => controller.setEvents(value))
+watch(() => props.button, (value) => controller.setButton(value))
+watch(() => props.joined, (value) => controller.setJoined(value))
 onMounted(() => {
   Reflect.set(root.value!, Symbol.for('uispace'), { name: 'events-list', controller: controller, agent: {'actions':{'filter':'Show \'all\', \'online\' or \'person\' (in person) events.','rsvp':'RSVP to an event, or take it back: pass the event id.'}} })
   controller.mount(root.value!)

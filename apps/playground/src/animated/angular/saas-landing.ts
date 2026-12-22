@@ -20,17 +20,17 @@ import { app, bento, faqs, footer, nav, plans, reviews, showcase, studios, theme
   template: `
     <div data-slot="template-page">
       <main data-template="saas-landing" data-us-scheme="light" data-template-look="guides" [attr.style]="themeStyle">
-        <div data-slot="template-section"><us-banner-announcement [tag]="'New'" [text]="'Bank matching now handles split payments.'" [link]="'Read how'"></us-banner-announcement></div>
+        <div data-slot="template-section"><us-banner-announcement [text]="'Bank matching now handles split payments.'" [tag]="'New'" [link]="'Read how'"></us-banner-announcement></div>
         <div data-slot="template-section"><us-navbar [brand]="'Tally'" [links]="nav" [value]="'product'" [cta]="'Start free'"></us-navbar></div>
-        <div data-slot="template-section"><us-hero-product [badge]="'Invoices now chase themselves'" [title]="'Get paid before the coffee gets cold'" [highlight]="'coffee gets cold'" [subtitle]="'Tally sends the invoice, nudges the client on day three and matches the payment when it lands, so the studio can get back to the work.'" [primary]="'Start a free month'" [secondary]="'See it in 90 seconds'" [note]="'No card needed. Leave by deleting your account.'" [app]="app"></us-hero-product></div>
-        <div data-slot="template-section"><us-logos-marquee [heading]="'2,400 studios send their invoices with Tally'" [logos]="studios"></us-logos-marquee></div>
-        <div data-slot="template-section"><us-features-showcase [eyebrow]="'Inside Tally'" [title]="'Everything between “sent” and “paid”'" [subtitle]="'Four screens you will actually use. The rest of the app stays out of your way.'" [items]="showcase"></us-features-showcase></div>
-        <div data-slot="template-section"><us-bento-product [eyebrow]="'Why studios switch'" [title]="'Less admin. Same clients, fewer awkward emails.'" [cards]="bento"></us-bento-product></div>
-        <div data-slot="template-section"><us-testimonials-grid [title]="'Studios that stopped chasing'" [subtitle]="'From one-person illustration studios to twelve-seat agencies.'" [items]="reviews"></us-testimonials-grid></div>
-        <div data-slot="template-section"><us-pricing-toggle [title]="'Priced like a tool, not a tax'" [subtitle]="'Free for your first five invoices a month. No fees on bank transfers, ever.'" [plans]="plans"></us-pricing-toggle></div>
-        <div data-slot="template-section"><us-faq-split [title]="'Before you switch'" [subtitle]="'Still unsure? Email hello@tally.studio and a person who builds Tally will answer.'" [items]="faqs"></us-faq-split></div>
+        <div data-slot="template-section"><us-hero-product [title]="'Get paid before the coffee gets cold'" [app]="app" [badge]="'Invoices now chase themselves'" [highlight]="'coffee gets cold'" [subtitle]="'Tally sends the invoice, nudges the client on day three and matches the payment when it lands, so the studio can get back to the work.'" [primary]="'Start a free month'" [secondary]="'See it in 90 seconds'" [note]="'No card needed. Leave by deleting your account.'"></us-hero-product></div>
+        <div data-slot="template-section"><us-logos-marquee [logos]="studios" [heading]="'2,400 studios send their invoices with Tally'"></us-logos-marquee></div>
+        <div data-slot="template-section"><us-features-showcase [title]="'Everything between “sent” and “paid”'" [items]="showcase" [eyebrow]="'Inside Tally'" [subtitle]="'Four screens you will actually use. The rest of the app stays out of your way.'"></us-features-showcase></div>
+        <div data-slot="template-section"><us-bento-product [title]="'Less admin. Same clients, fewer awkward emails.'" [cards]="bento" [eyebrow]="'Why studios switch'"></us-bento-product></div>
+        <div data-slot="template-section"><us-testimonials-grid [title]="'Studios that stopped chasing'" [items]="reviews" [subtitle]="'From one-person illustration studios to twelve-seat agencies.'"></us-testimonials-grid></div>
+        <div data-slot="template-section"><us-pricing-toggle [title]="'Priced like a tool, not a tax'" [plans]="plans" [subtitle]="'Free for your first five invoices a month. No fees on bank transfers, ever.'"></us-pricing-toggle></div>
+        <div data-slot="template-section"><us-faq-split [title]="'Before you switch'" [items]="faqs" [subtitle]="'Still unsure? Email hello@tally.studio and a person who builds Tally will answer.'"></us-faq-split></div>
         <div data-slot="template-section"><us-cta-banner [title]="'Send your next invoice from Tally'" [subtitle]="'Import your clients in two minutes. Your first month on Studio is on us.'" [primary]="'Start a free month'" [secondary]="'Book a walkthrough'"></us-cta-banner></div>
-        <div data-slot="template-section"><us-footer-columns [brand]="'Tally'" [tagline]="'Invoicing for studios who would rather be making things.'" [columns]="footer" [legal]="'© 2026 Tally Labs Ltd. Made in Bristol.'"></us-footer-columns></div>
+        <div data-slot="template-section"><us-footer-columns [brand]="'Tally'" [columns]="footer" [tagline]="'Invoicing for studios who would rather be making things.'" [legal]="'© 2026 Tally Labs Ltd. Made in Bristol.'"></us-footer-columns></div>
       </main>
     </div>
   `,

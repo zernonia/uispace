@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'FeaturesAlternating',
   slug: 'features-alternating',
   block: 'Features',
-  description: 'Features in rows that swap sides, words on one side and a chart on the other, each row sliding in from its own side.',
+  description: 'Features in rows that swap sides, words on one side and a picture or a chart on the other, each row sliding in from its own side.',
   controller: { create: 'createFeaturesAlternating', from: '@uispace/core/blocks/features-alternating', types: ['FeatureRow'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
@@ -23,9 +23,9 @@ export default defineComponent({
           el('p', {}, [text('r.text')]),
           el('ul', {}, [each('p', 'r.points', 'p.id', el('li', {}, [text('p.text')]))]),
         ]),
-        el('div', { 'data-slot': 'features-alternating-art', 'aria-hidden': 'true' }, [
+        when('r.image', el('img', { 'data-slot': 'features-alternating-image', ':src': 'r.image', ':alt': 'r.alt', draggable: 'false', decoding: 'async' }), el('div', { 'data-slot': 'features-alternating-art', 'aria-hidden': 'true' }, [
           el('div', { 'data-slot': 'features-alternating-bars' }, [each('b', 'r.bars', 'b.id', el('span', { '--h': 'b.h', '--i': 'b.i' }))]),
-        ]),
+        ])),
       ])),
     ]),
   ]),

@@ -19,15 +19,15 @@ export function AudioHardwarePage() {
         <Ferrofluid speed={0.6} />
         <HeroSplit title={'Bass you can see moving'} subtitle={'Ferro One uses a drop of magnetic fluid instead of rubber, so the driver moves further and stops cleaner. It is the deepest sound we have heard from a bookshelf.'} points={points} cta={'Buy Ferro One'} />
       </div>
-      <div data-slot="template-section"><FeaturesBento title={'Measured, then published'} subtitle={'The numbers our lab and an independent one agree on.'} items={tiles} /></div>
+      <div data-slot="template-section"><FeaturesBento title={'Measured, then published'} items={tiles} subtitle={'The numbers our lab and an independent one agree on.'} /></div>
       <div data-slot="template-section"><ProductDetail name={'Ferro One'} price={890} description={'A powered bookshelf speaker with a ferrofluid-damped driver, room tuning and every input you need.'} colors={shades} sizes={['Single', 'Pair']} details={details} rating={4.9} reviews={642} /></div>
       <div data-slot="template-section"><ReviewsSummary reviews={reviews} heading={'From people who listen closely'} /></div>
-      <div data-slot="template-section"><FaqSplit title={'How it works'} subtitle={'Or book an hour in a listening room.'} items={faqs} /></div>
+      <div data-slot="template-section"><FaqSplit title={'How it works'} items={faqs} subtitle={'Or book an hour in a listening room.'} /></div>
       <div data-slot="template-section" data-backdrop="metaballs">
         <Metaballs />
         <CtaEmail title={'Engineering notes, when we have them'} subtitle={'How the driver works, what we measured and what we got wrong.'} placeholder={'you@email.com'} button={'Subscribe'} />
       </div>
-      <div data-slot="template-section"><FooterColumns brand={'Ferro'} tagline={'Speakers with a magnetic heart.'} columns={footer} legal={'© 2026 Ferro Audio GmbH'} /></div>
+      <div data-slot="template-section"><FooterColumns brand={'Ferro'} columns={footer} tagline={'Speakers with a magnetic heart.'} legal={'© 2026 Ferro Audio GmbH'} /></div>
     </main>
   )
 }

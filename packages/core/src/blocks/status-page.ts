@@ -4,7 +4,7 @@ import { define } from '../define'
 
 export type ComponentState = 'operational' | 'degraded' | 'outage' | 'maintenance'
 export type DayState = 'up' | 'degraded' | 'down' | 'none'
-export interface StatusComponent { id: string; name: string; state: ComponentState; days: DayState[] }
+export interface StatusComponent { id: string; name: string; state: ComponentState; days: DayState[]; /** The measured uptime in per cent; worked out from the days when left out. */ uptime?: number }
 export interface IncidentUpdate { id: string; time: string; state: 'investigating' | 'identified' | 'monitoring' | 'resolved'; text: string }
 export interface Incident { id: string; title: string; date: string; updates: IncidentUpdate[] }
 type Options = { brand: string; components: StatusComponent[]; incidents?: Incident[]; onSubscribe?: (e: Record<string, never>) => void }
@@ -27,7 +27,7 @@ export function createStatusPage(options: Options) {
           const days = c.days.map((d, j) => ({ id: `${c.id}${j}`, d, j }))
           const known = c.days.filter((d) => d !== 'none')
           const up = known.length ? (known.filter((d) => d === 'up').length + known.filter((d) => d === 'degraded').length * 0.5) / known.length : 1
-          return { ...c, i, word: WORD[c.state], days, uptime: `${(up * 100).toFixed(2)}% uptime` }
+          return { ...c, i, word: WORD[c.state], days, uptime: `${(c.uptime ?? up * 100).toFixed(2)}% uptime` }
         }),
         incidents: (p.incidents ?? []).map((x, i) => {
           const latest = x.updates[0]

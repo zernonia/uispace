@@ -2,7 +2,7 @@
 // row by row. Each row slides in from its own side as it scrolls into view.
 import { store } from '../store'
 
-export interface FeatureRow { id: string; eyebrow?: string; title: string; text: string; points?: string[]; bars?: number[] }
+export interface FeatureRow { id: string; eyebrow?: string; title: string; text: string; points?: string[]; bars?: number[]; /** A picture in place of the chart. */ image?: string; alt?: string }
 
 export function createFeaturesAlternating(options: { heading?: string; items: FeatureRow[] }) {
   let items = options.items ?? []
@@ -12,7 +12,7 @@ export function createFeaturesAlternating(options: { heading?: string; items: Fe
   const view = () => items.map((r, index) => {
     const bars = r.bars ?? [40, 65, 50, 80, 72, 95]
     const max = Math.max(...bars, 1)
-    return { ...r, eyebrow: r.eyebrow ?? '', index, flip: index % 2 === 1, visible: seen.has(r.id), points: (r.points ?? []).map((p, i) => ({ id: `${i}`, text: p })), bars: bars.map((v, i) => ({ id: `${i}`, h: `${Math.round((v / max) * 100)}%`, i })) }
+    return { ...r, eyebrow: r.eyebrow ?? '', image: r.image ?? '', alt: r.alt ?? '', index, flip: index % 2 === 1, visible: seen.has(r.id), points: (r.points ?? []).map((p, i) => ({ id: `${i}`, text: p })), bars: bars.map((v, i) => ({ id: `${i}`, h: `${Math.round((v / max) * 100)}%`, i })) }
   })
   const s = store({ heading: options.heading ?? '', rows: view() })
   const observe = () => {
