@@ -3,6 +3,18 @@
   "date": "2026-12-23",
   "notes": [
    {
+    "text": "Finish the last of #1: bigger targets, clearer agenda times; test on anime.js 5.1",
+    "kind": "improved",
+    "pro": false,
+    "commit": "e7262f0"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "e3b2c9e"
+   },
+   {
     "text": "Card and share pictures for the new blocks and templates",
     "kind": "improved",
     "pro": false,
