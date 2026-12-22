@@ -1,11 +1,11 @@
 // Generated from registry/logos-marquee/logos-marquee.spec.mjs: edit the spec, then run `pnpm generate`.
 // Customer names in a strip that scrolls on its own, fading at both edges and pausing under the pointer.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
-import { createLogosMarquee } from '@uispace/core/blocks/logos-marquee'
+import { createLogosMarquee, type Logo } from '@uispace/core/blocks/logos-marquee'
 
 export interface LogosMarqueeProps {
   heading?: string
-  logos: string[]
+  logos: Logo[]
   duration?: number
 
   /** Added to the root element's classes. */
@@ -43,7 +43,14 @@ export function LogosMarquee(props: LogosMarqueeProps) {
         <ul data-slot="logos-marquee-track">
           <For each={state().cells} keyed={(c: any) => c.id}>
             {(c$: () => any) => (
-              <li data-slot="logos-marquee-logo" aria-hidden={c$().copy ? 'true' : undefined}>{c$().name}</li>
+              <li data-slot="logos-marquee-logo" aria-hidden={c$().copy ? 'true' : undefined}>
+                <Show when={c$().src} fallback={<span data-slot="logo-mark">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d={c$().mark}></path></svg>
+                  {c$().name}
+                </span>}>
+                  <img data-slot="logo-image" draggable="false" decoding="async" src={c$().src} alt={c$().name} />
+                </Show>
+              </li>
             )}
           </For>
         </ul>

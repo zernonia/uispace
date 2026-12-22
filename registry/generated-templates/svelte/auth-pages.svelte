@@ -1,15 +1,13 @@
 <script lang="ts">
-  // Sign-in, sign-up and 404: Tally’s account pages: a sign-in card, sign-up in three steps, a 404 that leans toward the pointer and a cookie notice, all in the brand’s green.
-  import LoginCard from './components/uispace/login-card.svelte'
-  import SignupSteps from './components/uispace/signup-steps.svelte'
+  // Sign-in, sign-up and 404: Tally’s account pages: sign in, create an account or get a new password in one form that changes in place, beside the product and a customer’s words, then a 404 that leans toward the pointer and a cookie notice.
+  import AuthSplit from './components/uispace/auth-split.svelte'
   import NotFound from './components/uispace/not-found.svelte'
   import CookieConsent from './components/uispace/cookie-consent.svelte'
-  import { cookies, lost, plans, providers, roles, themeStyle } from './content'
+  import { app, cookies, face, lost, providers, themeStyle } from './content'
 </script>
 
 <main data-template="auth-pages" data-us-scheme="light" style={themeStyle}>
-  <div data-slot="template-section"><LoginCard heading={'Welcome back to Tally'} subtitle={'Your clients are waiting to pay you.'} providers={providers} /></div>
-  <div data-slot="template-section"><SignupSteps title={'Start your free month'} roles={roles} plans={plans} /></div>
+  <div data-slot="template-section"><AuthSplit brand={'Tally'} app={app} signinTitle={'Welcome back'} signupTitle={'Start your free month'} signupText={'No card needed. Your first invoice takes two minutes.'} providers={providers} quote={'I used to spend Friday afternoons chasing invoices. Now I spend them at the pottery wheel.'} author={'Nadia Okafor'} byline={'Founder, Juno Ceramics'} avatar={face} /></div>
   <div data-slot="template-section"><NotFound title={'This invoice wandered off'} subtitle={'The link may be old, or it was deleted. These usually help.'} links={lost} /></div>
   <div data-slot="template-section"><CookieConsent title={'Two kinds of cookie'} text={'One keeps you signed in. The other tells us which screens confuse people. You choose.'} kinds={cookies} /></div>
 </main>

@@ -1,13 +1,27 @@
 // Form & Field: an architecture practice. Replace the projects and the people.
+import type { ProjectItem } from '@uispace/core/blocks/hero-projects'
 import type { CaseMetric } from '@uispace/core/blocks/case-study'
 import type { ListFeature } from '@uispace/core/blocks/features-list'
 import type { Person } from '@uispace/core/blocks/team-members'
 import type { Job } from '@uispace/core/blocks/careers-list'
 import type { ContactWay } from '@uispace/core/blocks/contact-split'
-// Portraits are from Unsplash (images.unsplash.com); swap in your own.
+// Photos are from Unsplash (images.unsplash.com); swap in your own.
+const photo = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=75`
 const face = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=320&h=320&q=75&crop=faces`
 
 export const nav = [{ id: 'projects', label: 'Projects' }, { id: 'practice', label: 'Practice' }, { id: 'contact', label: 'Contact' }]
+
+export const projects: ProjectItem[] = [
+  { id: 'larkhall', name: 'Larkhall Yard', text: '140 homes, Bristol', year: '2026', image: photo('1759899564526-ed590258cb4d', 1400, 1500), alt: 'Timber balconies stepping up to a corner against a blue sky' },
+  { id: 'pinewood', name: 'Pine House', text: 'A house for four, Surrey', year: '2025', image: photo('1609319172668-8b4f021f3b7b', 1400, 1500), alt: 'A tall timber house standing among pine trunks' },
+  { id: 'aula', name: 'The Aula', text: 'A school hall, Aarhus', year: '2024', image: photo('1584247793672-567c535a5e44', 1400, 1500), alt: 'A spiral stair lined in curved timber' },
+  { id: 'lookout', name: 'Harbour Lookout', text: 'A public shelter, Bergen', year: '2023', image: photo('1630825568715-1a4f9405aeeb', 1400, 1500), alt: 'A folded timber room with triangular openings to the sky' },
+]
+
+export const visits = [
+  { id: 'v1', eyebrow: 'Year zero', title: 'We walk before we draw', text: 'At Larkhall we spent a winter on an empty bus depot: where the wind came from, which wall the neighbours leaned on, where the ice stayed longest.', points: ['Every season, every hour', 'Drawings start in month ten'], image: photo('1715760374522-a609a0c2f65e', 1000, 750), alt: 'Looking down a corridor of a timber frame under construction' },
+  { id: 'v2', eyebrow: 'Year five', title: 'And come back when it’s lived in', text: 'The stair everyone sits on was meant for walking up. We measured it, wrote it down, and built the next one wider.', points: ['Visits at one, three and five years', 'Published, including what went wrong'], image: photo('1628091376922-3dcf2b91409a', 1000, 750), alt: 'An outdoor timber stair rising beside a slatted wall' },
+]
 
 export const results: CaseMetric[] = [
   { id: 'm1', value: 72, suffix: '%', label: 'less embodied carbon than a concrete frame' },

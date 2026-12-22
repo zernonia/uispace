@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each } from '../spec.mjs'
+import { defineComponent, el, text, each, when } from '../spec.mjs'
 
 export default defineComponent({
   name: 'HeroSplit',
@@ -11,6 +11,9 @@ export default defineComponent({
     { name: 'subtitle', type: 'string', sync: 'setSubtitle', optional: true },
     { name: 'points', type: 'string[]', sync: 'setPoints', optional: true },
     { name: 'cta', type: 'string', sync: 'setCta', optional: true },
+    // A picture in place of the drawn cards.
+    { name: 'image', type: 'string', sync: 'setImage', optional: true },
+    { name: 'alt', type: 'string', sync: 'setAlt', optional: true },
   ],
   events: [{ name: 'action', type: "{ action: 'primary' }", option: 'onAction' }],
   slots: [],
@@ -31,7 +34,7 @@ export default defineComponent({
       ]),
       el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'solid', 'data-size': 'lg', '@click': 'controller.act()' }, [text('state.cta')]),
     ]),
-    el('div', { 'data-slot': 'hero-split-art', 'aria-hidden': 'true' }, [
+    when('state.image', el('img', { 'data-slot': 'hero-split-image', ':src': 'state.image', ':alt': 'state.alt', draggable: 'false', decoding: 'async' }), el('div', { 'data-slot': 'hero-split-art', 'aria-hidden': 'true' }, [
       el('div', { 'data-slot': 'hero-split-stack' }, [
         el('div', { 'data-slot': 'hero-split-card', 'data-layer': 'back' }),
         el('div', { 'data-slot': 'hero-split-card', 'data-layer': 'mid' }, [el('i'), el('i'), el('i')]),
@@ -39,8 +42,8 @@ export default defineComponent({
           el('b', {}, ['Revenue']), el('strong', {}, ['$48,210']), el('span', { 'data-slot': 'hero-split-spark' }),
         ]),
       ]),
-    ]),
+    ])),
     ]),
   ]),
-  demo: { imports: ['heroPoints'], props: { title: "'Ship the interface your product deserves'", subtitle: "'Copy a block, keep the motion. Every piece works in six frameworks.'", points: 'heroPoints', cta: "'Start building'" }, events: { action: "'Started'" } },
+  demo: { imports: ['heroPoints', 'splitPhoto'], props: { title: "'Ship the interface your product deserves'", subtitle: "'Copy a block, keep the motion. Every piece works in six frameworks.'", points: 'heroPoints', cta: "'Start building'", image: 'splitPhoto', alt: "'A bright studio with desks behind glass'" }, events: { action: "'Started'" } },
 })

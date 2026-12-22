@@ -14,9 +14,18 @@ const MARKS = [
   'M3 6c3-4 6-4 9 0s6 4 9 0v5c-3 4-6 4-9 0s-6-4-9 0Zm0 9c3-4 6-4 9 0s6 4 9 0v4c-3 4-6 4-9 0s-6-4-9 0Z',
   'M5 3h14v5h-4.5v13h-5V8H5Z',
 ]
-export const logoView = (logo: Logo) => {
-  const { name, src } = typeof logo === 'string' ? { name: logo, src: '' } : { name: logo.name, src: logo.src ?? '' }
-  let h = 0
-  for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0
-  return { name, src, mark: MARKS[h % MARKS.length] }
+/** One view per name, in order. The mark comes from the name; two names in one list only share a
+ *  mark once every mark is taken. */
+export const logoViews = (logos: Logo[] | undefined) => {
+  const used = new Set<number>()
+  return (logos ?? []).map((logo) => {
+    const { name, src } = typeof logo === 'string' ? { name: logo, src: '' } : { name: logo.name, src: logo.src ?? '' }
+    let h = 0
+    for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0
+    let m = h % MARKS.length
+    if (used.size === MARKS.length) used.clear()
+    while (used.has(m)) m = (m + 1) % MARKS.length
+    used.add(m)
+    return { name, src, mark: MARKS[m] }
+  })
 }

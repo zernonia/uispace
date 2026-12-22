@@ -48,13 +48,34 @@
       <div data-slot="features-scroll-panel" aria-hidden="true">
         {#each view.items as it (it.id)}
           <div data-slot="features-scroll-scene" data-active={it.on ? '' : undefined} style:--hue={it.hue}>
-            <i></i>
-            <i></i>
-            <i></i>
+            {#if it.image}
+              <img alt="" draggable="false" decoding="async" src={it.image} />
+            {/if}
+            {#if it.plain}
+              <i></i>
+            {/if}
+            {#if it.plain}
+              <i></i>
+            {/if}
+            {#if it.plain}
+              <i></i>
+            {/if}
             {#if it.stat}
               <b>{it.stat}</b>
             {/if}
-            <span>{it.title}</span>
+            {#if it.plain}
+              <span>{it.title}</span>
+            {/if}
+            <ul>
+              {#each it.lines as x (x.id)}
+                <li data-tone={x.tone} style:--j={x.j}>
+                  <span>{x.label}</span>
+                  {#if x.meta}
+                    <small>{x.meta}</small>
+                  {/if}
+                </li>
+              {/each}
+            </ul>
           </div>
         {/each}
         <span data-slot="features-scroll-progress" style:--p={view.progress}></span>

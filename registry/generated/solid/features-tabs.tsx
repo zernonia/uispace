@@ -1,6 +1,6 @@
 // Generated from registry/features-tabs/features-tabs.spec.mjs: edit the spec, then run `pnpm generate`.
 // Features as tabs with a preview beside them; it moves on by itself, a bar filling under the current tab, and pauses while you look.
-import { createEffect, createSignal, For, onSettled } from 'solid-js'
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import { createFeaturesTabs, type FeatureTab } from '@uispace/core/blocks/features-tabs'
 
 export interface FeaturesTabsProps {
@@ -56,7 +56,9 @@ export function FeaturesTabs(props: FeaturesTabsProps) {
           <For each={state().items} keyed={(t: any) => t.id}>
             {(t$: () => any) => (
               <div role="tabpanel" data-slot="features-tabs-panel" tabindex="0" data-active={t$().active ? '' : undefined} aria-label={t$().title}>
-                <div data-slot="features-tabs-art" aria-hidden="true"><span>{t$().icon}</span><i></i><i></i><i></i></div>
+                <Show when={t$().image} fallback={<div data-slot="features-tabs-art" aria-hidden="true"><span>{t$().icon}</span><i></i><i></i><i></i></div>}>
+                  <img data-slot="features-tabs-image" alt="" draggable="false" decoding="async" src={t$().image} />
+                </Show>
                 <h3>{t$().title}</h3>
                 <ul>
                   <For each={t$().points} keyed={(p: any) => p.id}>

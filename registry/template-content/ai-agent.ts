@@ -3,7 +3,7 @@ import type { ScrollFeature } from '@uispace/core/blocks/features-scroll'
 import type { CompareRow } from '@uispace/core/blocks/features-compare'
 import type { MegaMenu } from '@uispace/core/blocks/navbar-mega'
 import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
-import type { Platform } from '@uispace/core/blocks/cta-download'
+import type { AnswerQuestion } from '@uispace/core/blocks/hero-answer'
 import type { BentoTile } from '@uispace/core/blocks/features-bento'
 
 export const menus: MegaMenu[] = [
@@ -20,13 +20,44 @@ export const menus: MegaMenu[] = [
   ] },
 ]
 
+// The sources are made up: replace them with real ones, linked.
+export const questions: AnswerQuestion[] = [
+  { id: 'cobalt', label: 'Cobalt-free batteries', question: 'Which batteries could replace cobalt by 2030?', work: '412 sources read in 9 minutes', sentences: [
+    { id: 'a', text: 'Iron phosphate cells already do, in most cars built for the city.', source: 's1' },
+    { id: 'b', text: 'Sodium-ion is next for storage, at about two thirds of the cost.', source: 's2' },
+    { id: 'c', text: 'For long range, manganese-rich cells look closest, but they still fade too fast.', source: 's3' },
+  ], sources: [
+    { id: 's1', title: 'Cell chemistry in new cars', from: 'Example Energy Review, 2025', quote: 'more than half of small cars now ship without cobalt' },
+    { id: 's2', title: 'Sodium-ion at grid scale', from: 'Example Storage Report, 2026', quote: 'installed cost fell to 64% of the lithium baseline' },
+    { id: 's3', title: 'Capacity fade in manganese-rich cathodes', from: 'Example Materials Journal, 2025', quote: 'a fifth of capacity was lost within 600 cycles' },
+  ] },
+  { id: 'trees', label: 'Street trees', question: 'How much do street trees cool a city?', work: '268 sources read in 6 minutes', sentences: [
+    { id: 'a', text: 'A shaded street is two to four degrees cooler on a hot afternoon.', source: 's1' },
+    { id: 'b', text: 'Most of that comes from shade, not from the water leaves give off.', source: 's2' },
+    { id: 'c', text: 'It takes about fifteen years, so what you plant now is for 2041.', source: 's3' },
+  ], sources: [
+    { id: 's1', title: 'Air temperature under tree cover', from: 'Example Urban Climate, 2024', quote: 'a median difference of 2.9 °C at 3 pm' },
+    { id: 's2', title: 'Shade or transpiration?', from: 'Example Forestry Letters, 2023', quote: 'shade explained 71% of the effect' },
+    { id: 's3', title: 'How fast canopies close', from: 'Example City Survey, 2025', quote: 'cover became useful between years 12 and 17' },
+  ] },
+  { id: 'sleep', label: 'Naps', question: 'Does a short nap make up for a bad night?', work: '351 sources read in 8 minutes', sentences: [
+    { id: 'a', text: 'Partly: twenty minutes brings alertness back for two or three hours.', source: 's1' },
+    { id: 'b', text: 'It does not bring back memory for what you learned the day before.', source: 's2' },
+    { id: 'c', text: 'After 3 pm it tends to cost you the next night too.', source: 's3' },
+  ], sources: [
+    { id: 's1', title: 'Short naps and reaction time', from: 'Example Sleep Studies, 2024', quote: 'the benefit held for 155 minutes on average' },
+    { id: 's2', title: 'Memory after restricted sleep', from: 'Example Cognition, 2022', quote: 'recall stayed 18% lower, nap or no nap' },
+    { id: 's3', title: 'Late naps and sleep onset', from: 'Example Sleep Studies, 2025', quote: 'each took 24 minutes longer to fall asleep' },
+  ] },
+]
+
 export const labs = ['Arclight Bio', 'Meridian Capital', 'Halden & Rowe', 'Northwind', 'Quillstone', 'Oakwell Health', 'Parallax', 'Sundial']
 
 export const steps: ScrollFeature[] = [
-  { id: 'ask', title: 'Ask a real question', text: 'Not a keyword. “Which battery chemistries could replace cobalt by 2030, and who is funding them?”', hue: 280, stat: '1 question' },
-  { id: 'read', title: 'Lumen reads everything', text: 'Papers, filings, patents and the open web, in parallel, keeping notes on what disagrees.', hue: 230, stat: '412 sources' },
-  { id: 'argue', title: 'It argues with itself', text: 'A second agent tries to break every claim. What survives goes in the report.', hue: 320, stat: '37 checks' },
-  { id: 'cite', title: 'You get a cited brief', text: 'Two pages, every sentence linked to the line it came from. Click to see the source.', hue: 180, stat: '2 pages' },
+  { id: 'ask', title: 'Ask a real question', text: 'Not a keyword. “Which battery chemistries could replace cobalt by 2030, and who is funding them?”', hue: 280, stat: '1 question', lines: [{ id: 'a', label: 'Which chemistries avoid cobalt?', meta: 'question', tone: 'accent' }, { id: 'b', label: 'By 2030, in cars and storage', meta: 'scope' }, { id: 'c', label: 'Who is funding them?', meta: 'follow-up' }] },
+  { id: 'read', title: 'Lumen reads everything', text: 'Papers, filings, patents and the open web, in parallel, keeping notes on what disagrees.', hue: 230, stat: '412 sources', lines: [{ id: 'a', label: 'Papers', meta: '218 read', tone: 'good' }, { id: 'b', label: 'Filings and patents', meta: '131 read', tone: 'good' }, { id: 'c', label: 'The open web', meta: '63 read', tone: 'good' }] },
+  { id: 'argue', title: 'It argues with itself', text: 'A second agent tries to break every claim. What survives goes in the report.', hue: 320, stat: '37 checks', lines: [{ id: 'a', label: '“Sodium-ion is cheaper”', meta: 'holds', tone: 'good' }, { id: 'b', label: '“No cobalt by 2027”', meta: 'cut: one source', tone: 'bad' }, { id: 'c', label: '“Manganese fades fast”', meta: 'holds', tone: 'good' }] },
+  { id: 'cite', title: 'You get a cited brief', text: 'Two pages, every sentence linked to the line it came from. Click to see the source.', hue: 180, stat: '2 pages', lines: [{ id: 'a', label: 'Page 1: what to bet on', meta: '19 citations' }, { id: 'b', label: 'Page 2: what could go wrong', meta: '14 citations' }, { id: 'c', label: 'Every line checked', meta: '9 min', tone: 'good' }] },
 ]
 
 export const bento: BentoTile[] = [
@@ -63,11 +94,6 @@ export const faqs = [
   { id: 'q2', question: 'Is my data used for training?', answer: 'Never. Questions and files stay in your workspace, and the desktop app can run on files that never leave your laptop.' },
   { id: 'q3', question: 'Which sources can it read?', answer: 'The open web, academic papers, patents, company filings, and anything you upload or connect: Drive, Notion and SharePoint.' },
   { id: 'q4', question: 'How long does a report take?', answer: 'Most questions take five to fifteen minutes. You can watch it work, or close the tab and get an email.' },
-]
-
-export const platforms: Platform[] = [
-  { id: 'mac', label: 'macOS', detail: 'Apple silicon · 92 MB' },
-  { id: 'win', label: 'Windows', detail: 'Windows 11 · 104 MB' },
 ]
 
 export const footer: FooterColumn[] = [

@@ -2,7 +2,7 @@
 // Features as tabs with a preview beside them; it moves on by itself, a bar filling under the current tab, and pauses while you look.
 // <us-features-tabs>: set `title`, `subtitle`, `items`, `interval` as properties, listen for  (the event's detail).
 import { createFeaturesTabs, type FeatureTab } from '@uispace/core/blocks/features-tabs'
-import { attr, keyed, text } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class FeaturesTabsElement extends HTMLElement {
 
@@ -129,46 +129,61 @@ export class FeaturesTabsElement extends HTMLElement {
       n20.setAttribute('role', "tabpanel")
       n20.setAttribute('data-slot', "features-tabs-panel")
       n20.setAttribute('tabindex', "0")
-      const n21 = document.createElement('div')
-      n21.setAttribute('data-slot', "features-tabs-art")
-      n21.setAttribute('aria-hidden', "true")
-      const n22 = document.createElement('span')
-      const n23 = document.createTextNode('')
-      n22.append(n23)
-      n21.append(n22)
-      const n24 = document.createElement('i')
-      n21.append(n24)
-      const n25 = document.createElement('i')
-      n21.append(n25)
-      const n26 = document.createElement('i')
-      n21.append(n26)
-      n20.append(n21)
-      const n27 = document.createElement('h3')
-      const n28 = document.createTextNode('')
-      n27.append(n28)
-      n20.append(n27)
-      const n29 = document.createElement('ul')
-      const n30 = document.createComment('each')
-      const n30list = keyed(n30, (p: any) => p.id, (p: any) => {
-        const n31 = document.createElement('li')
-        const n32 = document.createTextNode('')
-        n31.append(n32)
-        const update = (next: any) => {
-          p = next
-          n32.data = text(p.text)
-        }
-        update(p)
-        return { node: n31, update }
+      const n21 = document.createComment('if')
+      const n21show = toggle(n21, () => {
+        const n22 = document.createElement('img')
+        n22.setAttribute('data-slot', "features-tabs-image")
+        n22.setAttribute('alt', "")
+        n22.setAttribute('draggable', "false")
+        n22.setAttribute('decoding', "async")
+        return { nodes: [n22], update: () => {
+          attr(n22, 'src', t.image)
+        } }
+      }, () => {
+        const n23 = document.createElement('div')
+        n23.setAttribute('data-slot', "features-tabs-art")
+        n23.setAttribute('aria-hidden', "true")
+        const n24 = document.createElement('span')
+        const n25 = document.createTextNode('')
+        n24.append(n25)
+        n23.append(n24)
+        const n26 = document.createElement('i')
+        n23.append(n26)
+        const n27 = document.createElement('i')
+        n23.append(n27)
+        const n28 = document.createElement('i')
+        n23.append(n28)
+        return { nodes: [n23], update: () => {
+          n25.data = text(t.icon)
+        } }
       })
+      n20.append(n21)
+      const n29 = document.createElement('h3')
+      const n30 = document.createTextNode('')
       n29.append(n30)
       n20.append(n29)
+      const n31 = document.createElement('ul')
+      const n32 = document.createComment('each')
+      const n32list = keyed(n32, (p: any) => p.id, (p: any) => {
+        const n33 = document.createElement('li')
+        const n34 = document.createTextNode('')
+        n33.append(n34)
+        const update = (next: any) => {
+          p = next
+          n34.data = text(p.text)
+        }
+        update(p)
+        return { node: n33, update }
+      })
+      n31.append(n32)
+      n20.append(n31)
       const update = (next: any) => {
         t = next
         attr(n20, 'data-active', t.active ? '' : undefined)
         attr(n20, 'aria-label', t.title)
-        n23.data = text(t.icon)
-        n28.data = text(t.title)
-        n30list(t.points)
+        n21show(Boolean(t.image))
+        n30.data = text(t.title)
+        n32list(t.points)
       }
       update(t)
       return { node: n20, update }

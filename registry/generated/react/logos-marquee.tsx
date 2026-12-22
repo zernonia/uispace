@@ -2,11 +2,11 @@
 // Generated from registry/logos-marquee/logos-marquee.spec.mjs: edit the spec, then run `pnpm generate`.
 // Customer names in a strip that scrolls on its own, fading at both edges and pausing under the pointer.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createLogosMarquee } from '@uispace/core/blocks/logos-marquee'
+import { createLogosMarquee, type Logo } from '@uispace/core/blocks/logos-marquee'
 
 export interface LogosMarqueeProps {
   heading?: string
-  logos: string[]
+  logos: Logo[]
   duration?: number
 
   /** Added to the root element's classes. */
@@ -35,7 +35,16 @@ export function LogosMarquee(props: LogosMarqueeProps) {
       <div data-slot="logos-marquee-viewport">
         <ul data-slot="logos-marquee-track">
           {state.cells.map((c) => (
-            <li key={c.id} data-slot="logos-marquee-logo" aria-hidden={c.copy ? 'true' : undefined}>{c.name}</li>
+            <li key={c.id} data-slot="logos-marquee-logo" aria-hidden={c.copy ? 'true' : undefined}>
+              {c.src ? (
+                <img data-slot="logo-image" draggable="false" decoding="async" src={c.src} alt={c.name} />
+              ) : (
+                <span data-slot="logo-mark">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d={c.mark}></path></svg>
+                  {c.name}
+                </span>
+              )}
+            </li>
           ))}
         </ul>
       </div>

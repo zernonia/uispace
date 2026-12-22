@@ -43,13 +43,34 @@ export function FeaturesScroll(props: FeaturesScrollProps) {
           <div data-slot="features-scroll-panel" aria-hidden="true">
             {state.items.map((it) => (
               <div key={it.id} data-slot="features-scroll-scene" data-active={it.on ? '' : undefined} style={{ '--hue': it.hue } as CSSProperties}>
-                <i></i>
-                <i></i>
-                <i></i>
+                {it.image ? (
+                  <img alt="" draggable="false" decoding="async" src={it.image} />
+                ) : null}
+                {it.plain ? (
+                  <i></i>
+                ) : null}
+                {it.plain ? (
+                  <i></i>
+                ) : null}
+                {it.plain ? (
+                  <i></i>
+                ) : null}
                 {it.stat ? (
                   <b>{it.stat}</b>
                 ) : null}
-                <span>{it.title}</span>
+                {it.plain ? (
+                  <span>{it.title}</span>
+                ) : null}
+                <ul>
+                  {it.lines.map((x) => (
+                    <li key={x.id} data-tone={x.tone} style={{ '--j': x.j } as CSSProperties}>
+                      <span>{x.label}</span>
+                      {x.meta ? (
+                        <small>{x.meta}</small>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
             <span data-slot="features-scroll-progress" style={{ '--p': state.progress } as CSSProperties}></span>

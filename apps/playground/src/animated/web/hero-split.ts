@@ -1,7 +1,7 @@
 // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
 import { defineHeroSplit, type HeroSplitElement } from '@registry/web/hero-split'
 import { log } from '../../components/web/log'
-import { heroPoints } from '../items'
+import { heroPoints, splitPhoto } from '../items'
 
 export function mount(root: HTMLElement) {
   defineHeroSplit()
@@ -12,6 +12,8 @@ export function mount(root: HTMLElement) {
     el.subtitle = 'Copy a block, keep the motion. Every piece works in six frameworks.'
     el.points = heroPoints
     el.cta = 'Start building'
+    el.image = splitPhoto
+    el.alt = 'A bright studio with desks behind glass'
   }
   apply()
 

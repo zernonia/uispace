@@ -27,9 +27,9 @@ export const tiles: BentoTile[] = [
 ]
 
 export const story: ScrollFeature[] = [
-  { id: 's1', title: 'Sketch the idea', text: 'Draw in vectors or drop in a 3D model. Everything lives on one canvas.', hue: 300, stat: 'Draw' },
-  { id: 's2', title: 'Make it move', text: 'Add springs instead of keyframes, and let physics do the timing.', hue: 260, stat: 'Animate' },
-  { id: 's3', title: 'Ship it', text: 'Send a link, or export code your engineers will not rewrite.', hue: 190, stat: 'Ship' },
+  { id: 's1', title: 'Sketch the idea', text: 'Draw in vectors or drop in a 3D model. Everything lives on one canvas.', hue: 300, stat: 'Draw', lines: [{ id: 'a', label: 'Card outline', meta: 'vector' }, { id: 'b', label: 'Glass sphere', meta: '3D model', tone: 'accent' }, { id: 'c', label: 'Headline', meta: 'text' }] },
+  { id: 's2', title: 'Make it move', text: 'Add springs instead of keyframes, and let physics do the timing.', hue: 260, stat: 'Animate', lines: [{ id: 'a', label: 'Card lifts', meta: 'spring, 0.4 s', tone: 'accent' }, { id: 'b', label: 'Sphere turns', meta: 'follows the pointer' }, { id: 'c', label: 'Headline', meta: 'settles last' }] },
+  { id: 's3', title: 'Ship it', text: 'Send a link, or export code your engineers will not rewrite.', hue: 190, stat: 'Ship', lines: [{ id: 'a', label: 'Share link', meta: '6 people viewing', tone: 'good' }, { id: 'b', label: 'React', meta: 'copied', tone: 'good' }, { id: 'c', label: 'CSS', meta: 'copied', tone: 'good' }] },
 ]
 
 export const voices = [

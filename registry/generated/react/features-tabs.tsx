@@ -45,7 +45,11 @@ export function FeaturesTabs(props: FeaturesTabsProps) {
         <div data-slot="features-tabs-stage">
           {state.items.map((t) => (
             <div key={t.id} role="tabpanel" data-slot="features-tabs-panel" tabIndex={0} data-active={t.active ? '' : undefined} aria-label={t.title}>
-              <div data-slot="features-tabs-art" aria-hidden="true"><span>{t.icon}</span><i></i><i></i><i></i></div>
+              {t.image ? (
+                <img data-slot="features-tabs-image" alt="" draggable="false" decoding="async" src={t.image} />
+              ) : (
+                <div data-slot="features-tabs-art" aria-hidden="true"><span>{t.icon}</span><i></i><i></i><i></i></div>
+              )}
               <h3>{t.title}</h3>
               <ul>
                 {t.points.map((p) => (

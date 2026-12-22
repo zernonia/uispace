@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each } from '../spec.mjs'
+import { defineComponent, el, text, each, when } from '../spec.mjs'
 
 export default defineComponent({
   name: 'LogosCycle',

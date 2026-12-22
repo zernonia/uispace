@@ -32,7 +32,7 @@ export default {
   'features-scroll': b({
     intro: ['Features told as the page scrolls. Steps pass on one side while a sticky panel on the other shows the step crossing the middle of the screen, cross-fading between scenes with a progress line along its foot. Choosing a step shows it too.'],
     a11y: ['Steps are an ordered list; the current one is marked `aria-current="step"`.', 'The panel is decorative; each step’s text carries the meaning.', RM],
-    props: { heading: ['', 'The section heading.'], subheading: ['', 'A line under it.'], items: ['', 'Steps: `id`, `title`, `text`, `hue` and an optional `stat` for the panel.'] },
+    props: { heading: ['', 'The section heading.'], subheading: ['', 'A line under it.'], items: ['', 'Steps: `id`, `title`, `text`, `hue`, and for the panel an optional `stat`, `lines` (`id`, `label`, `meta`, `tone`) or `image`.'] },
     pairs: ['hero-app', 'features-list', 'cta-banner'],
     related: ['features-steps', 'features-showcase', 'features-tabs'],
   }),

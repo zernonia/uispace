@@ -4,7 +4,7 @@ import { appWindow } from '../_app-window.mjs'
 export default defineComponent({
   name: 'AuthSplit',
   slug: 'auth-split',
-  block: 'Account',
+  block: 'Login',
   description: 'Sign in, create an account or reset a password on one page, the form changing in place beside the product and a customer’s words.',
   controller: { create: 'createAuthSplit', from: '@uispace/core/blocks/auth-split', types: ['AppScreen'] },
   props: [

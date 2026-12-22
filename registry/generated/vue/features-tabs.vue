@@ -43,7 +43,12 @@ onBeforeUnmount(() => {
       </div>
       <div data-slot="features-tabs-stage">
         <div v-for="t in state.items" :key="t.id" role="tabpanel" data-slot="features-tabs-panel" tabindex="0" :data-active="t.active ? '' : undefined" :aria-label="t.title">
-          <div data-slot="features-tabs-art" aria-hidden="true"><span>{{ t.icon }}</span><i></i><i></i><i></i></div>
+          <template v-if="t.image">
+            <img data-slot="features-tabs-image" alt="" draggable="false" decoding="async" :src="t.image" />
+          </template>
+          <template v-else>
+            <div data-slot="features-tabs-art" aria-hidden="true"><span>{{ t.icon }}</span><i></i><i></i><i></i></div>
+          </template>
           <h3>{{ t.title }}</h3>
           <ul><li v-for="p in t.points" :key="p.id">{{ p.text }}</li></ul>
         </div>

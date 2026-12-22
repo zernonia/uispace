@@ -1,7 +1,7 @@
 // Generated from registry/templates.mjs: edit it, then run `pnpm generate`.
 import { Component } from '@angular/core'
 import { NavbarMega } from '@registry/angular/navbar-mega'
-import { HeroWaitlist } from '@registry/angular/hero-waitlist'
+import { HeroAnswer } from '@registry/angular/hero-answer'
 import { LogosMarquee } from '@registry/angular/logos-marquee'
 import { FeaturesScroll } from '@registry/angular/features-scroll'
 import { FeaturesBento } from '@registry/angular/features-bento'
@@ -9,23 +9,23 @@ import { FeaturesCompare } from '@registry/angular/features-compare'
 import { TestimonialsMarquee } from '@registry/angular/testimonials-marquee'
 import { PricingToggle } from '@registry/angular/pricing-toggle'
 import { FaqSearch } from '@registry/angular/faq-search'
-import { CtaDownload } from '@registry/angular/cta-download'
+import { CtaBanner } from '@registry/angular/cta-banner'
 import { FooterNewsletter } from '@registry/angular/footer-newsletter'
 import { Galaxy } from '@registry/angular/galaxy'
 import { Nebula } from '@registry/angular/nebula'
-import { bento, faqs, footer, labs, menus, plans, platforms, steps, versus, voices, themeStyle } from '../template-content/ai-agent'
+import { bento, faqs, footer, labs, menus, plans, questions, steps, versus, voices, themeStyle } from '../template-content/ai-agent'
 
-// AI research agent: Lumen, an AI that reads 400 sources and cites every sentence: a deep violet page on a drifting galaxy, a mega menu, a waitlist hero, the method told as you scroll, a bento, a comparison and a download on a nebula.
+// AI research agent: Lumen, an AI that reads 400 sources and cites every sentence: a hero that answers a question in front of you, each number opening its source, on a drifting galaxy; then the method step by step, a comparison, plans and a sign-off on a nebula.
 @Component({
   selector: 'demo-ai-agent',
-  imports: [NavbarMega, HeroWaitlist, LogosMarquee, FeaturesScroll, FeaturesBento, FeaturesCompare, TestimonialsMarquee, PricingToggle, FaqSearch, CtaDownload, FooterNewsletter, Galaxy, Nebula],
+  imports: [NavbarMega, HeroAnswer, LogosMarquee, FeaturesScroll, FeaturesBento, FeaturesCompare, TestimonialsMarquee, PricingToggle, FaqSearch, CtaBanner, FooterNewsletter, Galaxy, Nebula],
   template: `
     <div data-slot="template-page">
       <main data-template="ai-agent" data-us-scheme="dark" [attr.style]="themeStyle">
-        <div data-slot="template-section"><us-navbar-mega [brand]="'Lumen'" [menus]="menus" [links]="['Pricing', 'Research']" [cta]="'Try Lumen'"></us-navbar-mega></div>
+        <div data-slot="template-section"><us-navbar-mega [brand]="'Lumen'" [menus]="menus" [links]="['Pricing', 'Research']" [cta]="'Start free'"></us-navbar-mega></div>
         <div data-slot="template-section" data-backdrop="galaxy">
           <us-galaxy [speed]="0.5"></us-galaxy>
-          <us-hero-waitlist [heading]="'Research that cites its sources'" [subheading]="'Ask a real question. Lumen reads four hundred papers, filings and pages, argues with itself, and hands you two pages where every sentence links to its source.'" [badge]="'Lumen 2 is in private beta'" [count]="18412" [avatars]="['HI', 'AO', 'JH', 'LF', 'MC']" [button]="'Join the beta'"></us-hero-waitlist>
+          <us-hero-answer [heading]="'Research that cites its sources'" [questions]="questions" [subheading]="'Lumen reads four hundred papers and filings, argues with itself, and links every sentence to the line it came from.'" [primary]="'Start free'" [note]="'Five reports a month, no card.'" [questionsLabel]="'Try a question'"></us-hero-answer>
         </div>
         <div data-slot="template-section"><us-logos-marquee [logos]="labs" [heading]="'Used by research teams at'"></us-logos-marquee></div>
         <div data-slot="template-section"><us-features-scroll [heading]="'From question to cited brief'" [items]="steps" [subheading]="'Scroll through what happens in the nine minutes after you hit enter.'"></us-features-scroll></div>
@@ -36,7 +36,7 @@ import { bento, faqs, footer, labs, menus, plans, platforms, steps, versus, voic
         <div data-slot="template-section"><us-faq-search [title]="'Before you ask Lumen'" [items]="faqs" [subtitle]="'Ask us these first.'"></us-faq-search></div>
         <div data-slot="template-section" data-backdrop="nebula">
           <us-nebula></us-nebula>
-          <us-cta-download [heading]="'Lumen on your desktop'" [platforms]="platforms" [subheading]="'Run it on files that never leave your laptop: contracts, lab notebooks, board packs.'" [app]="'Lumen'" [version]="'2.0 beta'"></us-cta-download>
+          <us-cta-banner [title]="'Bring the question you’ve been putting off'" [subtitle]="'Nine minutes from now you’ll have two pages, and every line will hold.'" [primary]="'Start free'"></us-cta-banner>
         </div>
         <div data-slot="template-section"><us-footer-newsletter [brand]="'Lumen'" [columns]="footer" [tagline]="'Research that cites its sources.'" [note]="'Made in Edinburgh'" [heading]="'The monthly reading list'" [text]="'Ten papers our users could not stop citing. One email a month.'" [placeholder]="'you@lab.org'"></us-footer-newsletter></div>
       </main>
@@ -50,7 +50,7 @@ export class Example {
   protected readonly labs = labs
   protected readonly menus = menus
   protected readonly plans = plans
-  protected readonly platforms = platforms
+  protected readonly questions = questions
   protected readonly steps = steps
   protected readonly versus = versus
   protected readonly voices = voices

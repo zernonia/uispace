@@ -1,15 +1,14 @@
 // Generated from registry/templates.mjs: edit it, then run `pnpm generate`.
 import { defineNavbar } from '@registry/web/navbar'
-import { defineHeroCentered } from '@registry/web/hero-centered'
+import { defineHeroIssue } from '@registry/web/hero-issue'
 import { defineBlogFeatured } from '@registry/web/blog-featured'
 import { defineFeaturesBento } from '@registry/web/features-bento'
 import { defineTestimonialsCarousel } from '@registry/web/testimonials-carousel'
 import { definePricingSingle } from '@registry/web/pricing-single'
 import { defineFooterNewsletter } from '@registry/web/footer-newsletter'
-import { defineHalftone } from '@registry/web/halftone'
-import { footer, nav, perks, stories, words, themeStyle } from '../template-content/print-magazine'
+import { footer, nav, pages, perks, stories, words, themeStyle } from '../template-content/print-magazine'
 
-// Print magazine: Inkwell, a printed quarterly about cities: a paper-white page with a moving halftone behind the hero, stories with a cover feature, why subscribe, readers’ words and one plan.
+// Print magazine: Inkwell, a printed quarterly about cities at night: the issue itself lies in the hero and its pages turn by hand, then the stories, why print, readers’ words and one plan.
 const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
   const wrap = document.createElement('div')
   wrap.dataset.slot = 'template-section'
@@ -28,26 +27,25 @@ export function mount(root: HTMLElement) {
   main.dataset.templateLook = 'guides'
   main.setAttribute('style', themeStyle)
   defineNavbar()
-  defineHeroCentered()
+  defineHeroIssue()
   defineBlogFeatured()
   defineFeaturesBento()
   defineTestimonialsCarousel()
   definePricingSingle()
   defineFooterNewsletter()
-  defineHalftone()
   const b0 = document.createElement('us-navbar')
   Object.assign(b0, { brand: 'Inkwell' })
   Object.assign(b0, { links: nav })
   Object.assign(b0, { value: 'issues' })
   Object.assign(b0, { cta: 'Subscribe' })
-  const b1 = document.createElement('us-hero-centered')
-  Object.assign(b1, { title: 'Cities, told by the people awake in them' })
-  Object.assign(b1, { badge: 'Issue 24: Night shifts' })
-  Object.assign(b1, { subtitle: 'A printed quarterly of long stories, photographs and drawings. One hundred and ninety-six pages, no adverts.' })
+  const b1 = document.createElement('us-hero-issue')
+  Object.assign(b1, { heading: 'Cities, told by the people awake in them' })
+  Object.assign(b1, { masthead: 'Inkwell' })
+  Object.assign(b1, { pages: pages })
+  Object.assign(b1, { subheading: 'A printed quarterly of long stories and photographs. Pull a page and look inside.' })
   Object.assign(b1, { primary: 'Subscribe' })
-  Object.assign(b1, { secondary: 'Read a story' })
-  const s1 = document.createElement('us-halftone')
-  Object.assign(s1, { color: 'oklch(0.86 0.05 15)' })
+  Object.assign(b1, { note: 'Four issues a year. No adverts.' })
+  Object.assign(b1, { issue: 'Issue 24: Night shifts' })
   const b2 = document.createElement('us-blog-featured')
   Object.assign(b2, { heading: 'From the latest issue' })
   Object.assign(b2, { posts: stories })
@@ -76,7 +74,7 @@ export function mount(root: HTMLElement) {
   Object.assign(b6, { heading: 'One story, on us' })
   Object.assign(b6, { text: 'A piece from the archive on the first Sunday of the month.' })
   Object.assign(b6, { placeholder: 'you@example.com' })
-  main.append(section(b0), section(b1, s1, 'halftone'), section(b2), section(b3), section(b4), section(b5), section(b6))
+  main.append(section(b0), section(b1), section(b2), section(b3), section(b4), section(b5), section(b6))
   const page = document.createElement('div')
   page.dataset.slot = 'template-page'
   page.append(main)

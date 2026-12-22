@@ -26,13 +26,34 @@ import { createFeaturesScroll, type ScrollFeature } from '@uispace/core/blocks/f
           <div data-slot="features-scroll-panel" aria-hidden="true">
             @for (it of state().items; track it.id) {
               <div data-slot="features-scroll-scene" [attr.data-active]="it.on ? '' : undefined" [style.--hue]="it.hue">
-                <i></i>
-                <i></i>
-                <i></i>
+                @if (it.image) {
+                  <img alt draggable="false" decoding="async" [attr.src]="it.image" />
+                }
+                @if (it.plain) {
+                  <i></i>
+                }
+                @if (it.plain) {
+                  <i></i>
+                }
+                @if (it.plain) {
+                  <i></i>
+                }
                 @if (it.stat) {
                   <b>{{ it.stat }}</b>
                 }
-                <span>{{ it.title }}</span>
+                @if (it.plain) {
+                  <span>{{ it.title }}</span>
+                }
+                <ul>
+                  @for (x of it.lines; track x.id) {
+                    <li [attr.data-tone]="x.tone" [style.--j]="x.j">
+                      <span>{{ x.label }}</span>
+                      @if (x.meta) {
+                        <small>{{ x.meta }}</small>
+                      }
+                    </li>
+                  }
+                </ul>
               </div>
             }
             <span data-slot="features-scroll-progress" [style.--p]="state().progress"></span>

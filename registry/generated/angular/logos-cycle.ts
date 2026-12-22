@@ -2,7 +2,7 @@
 // A wall of customer names where, every few seconds, one tile flips over to a name that wasn’t showing.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { createLogosCycle } from '@uispace/core/blocks/logos-cycle'
+import { createLogosCycle, type Logo } from '@uispace/core/blocks/logos-cycle'
 
 @Component({
   selector: 'us-logos-cycle',
@@ -12,7 +12,16 @@ import { createLogosCycle } from '@uispace/core/blocks/logos-cycle'
       <p data-slot="logos-cycle-title">{{ state().heading }}</p>
       <ul data-slot="logos-cycle-grid">
         @for (c of state().cells; track c.key) {
-          <li data-slot="logos-cycle-cell"><span>{{ c.name }}</span></li>
+          <li data-slot="logos-cycle-cell">
+            @if (c.src) {
+              <img data-slot="logo-image" draggable="false" decoding="async" [attr.src]="c.src" [attr.alt]="c.name" />
+            } @else {
+              <span data-slot="logo-mark">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" [attr.d]="c.mark"></path></svg>
+                {{ c.name }}
+              </span>
+            }
+          </li>
         }
       </ul>
     </section>
@@ -20,7 +29,7 @@ import { createLogosCycle } from '@uispace/core/blocks/logos-cycle'
 })
 export class LogosCycle {
   readonly heading = input<string>()
-  readonly logos = input.required<string[]>()
+  readonly logos = input.required<Logo[]>()
   readonly visible = input<number>()
 
   /** The class on <us-logos-cycle>, added to the root element's (the host lays out as display: contents). */
@@ -28,7 +37,7 @@ export class LogosCycle {
 
   protected readonly controller = createLogosCycle({
     heading: undefined,
-    logos: [] as string[],
+    logos: [] as Logo[],
     visible: undefined,
   })
   protected readonly state = signal(this.controller.getState())

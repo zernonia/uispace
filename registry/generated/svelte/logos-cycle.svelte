@@ -2,11 +2,11 @@
   // Generated from registry/logos-cycle/logos-cycle.spec.mjs: edit the spec, then run `pnpm generate`.
   // A wall of customer names where, every few seconds, one tile flips over to a name that wasn’t showing.
   import { onMount, untrack } from 'svelte'
-  import { createLogosCycle } from '@uispace/core/blocks/logos-cycle'
+  import { createLogosCycle, type Logo } from '@uispace/core/blocks/logos-cycle'
 
   let { heading, logos, visible, class: className }: {
     heading?: string
-    logos: string[]
+    logos: Logo[]
     visible?: number
     class?: string
   } = $props()
@@ -37,7 +37,16 @@
   <p data-slot="logos-cycle-title">{view.heading}</p>
   <ul data-slot="logos-cycle-grid">
     {#each view.cells as c (c.key)}
-      <li data-slot="logos-cycle-cell"><span>{c.name}</span></li>
+      <li data-slot="logos-cycle-cell">
+        {#if c.src}
+          <img data-slot="logo-image" draggable="false" decoding="async" src={c.src} alt={c.name} />
+        {:else}
+          <span data-slot="logo-mark">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d={c.mark}></path></svg>
+            {c.name}
+          </span>
+        {/if}
+      </li>
     {/each}
   </ul>
 </section>

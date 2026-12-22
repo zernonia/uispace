@@ -4,7 +4,7 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createHeroSplit } from '@uispace/core/blocks/hero-split'
 
-const props = defineProps<{ title: string; subtitle?: string; points?: string[]; cta?: string }>()
+const props = defineProps<{ title: string; subtitle?: string; points?: string[]; cta?: string; image?: string; alt?: string }>()
 const emit = defineEmits<{ action: [event: { action: 'primary' }] }>()
 
 const controller = createHeroSplit({
@@ -12,6 +12,8 @@ const controller = createHeroSplit({
   subtitle: props.subtitle,
   points: props.points,
   cta: props.cta,
+  image: props.image,
+  alt: props.alt,
   onAction: (event) => emit('action', event),
 })
 const state = shallowRef(controller.getState())
@@ -22,6 +24,8 @@ watch(() => props.title, (value) => controller.setTitle(value))
 watch(() => props.subtitle, (value) => controller.setSubtitle(value))
 watch(() => props.points, (value) => controller.setPoints(value))
 watch(() => props.cta, (value) => controller.setCta(value))
+watch(() => props.image, (value) => controller.setImage(value))
+watch(() => props.alt, (value) => controller.setAlt(value))
 onMounted(() => {
   Reflect.set(root.value!, Symbol.for('uispace'), { name: 'hero-split', controller: controller, agent: {'actions':{'act':'Follow the call to action.'}} })
   controller.mount(root.value!)
@@ -43,17 +47,22 @@ onBeforeUnmount(() => {
         </ul>
         <button type="button" data-slot="button" data-variant="solid" data-size="lg" @click="controller.act()">{{ state.cta }}</button>
       </div>
-      <div data-slot="hero-split-art" aria-hidden="true">
-        <div data-slot="hero-split-stack">
-          <div data-slot="hero-split-card" data-layer="back"></div>
-          <div data-slot="hero-split-card" data-layer="mid"><i></i><i></i><i></i></div>
-          <div data-slot="hero-split-card" data-layer="front">
-            <b>Revenue</b>
-            <strong>$48,210</strong>
-            <span data-slot="hero-split-spark"></span>
+      <template v-if="state.image">
+        <img data-slot="hero-split-image" draggable="false" decoding="async" :src="state.image" :alt="state.alt" />
+      </template>
+      <template v-else>
+        <div data-slot="hero-split-art" aria-hidden="true">
+          <div data-slot="hero-split-stack">
+            <div data-slot="hero-split-card" data-layer="back"></div>
+            <div data-slot="hero-split-card" data-layer="mid"><i></i><i></i><i></i></div>
+            <div data-slot="hero-split-card" data-layer="front">
+              <b>Revenue</b>
+              <strong>$48,210</strong>
+              <span data-slot="hero-split-spark"></span>
+            </div>
           </div>
         </div>
-      </div>
+      </template>
     </div>
   </section>
 </template>

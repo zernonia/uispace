@@ -1,5 +1,5 @@
 import { defineNavbar } from './components/uispace/navbar'
-import { defineHeroCentered } from './components/uispace/hero-centered'
+import { defineHeroGame } from './components/uispace/hero-game'
 import { defineFeaturesSteps } from './components/uispace/features-steps'
 import { defineOnboardingWelcome } from './components/uispace/onboarding-welcome'
 import { defineResourceLibrary } from './components/uispace/resource-library'
@@ -9,9 +9,9 @@ import { defineCtaBanner } from './components/uispace/cta-banner'
 import { defineFooterNewsletter } from './components/uispace/footer-newsletter'
 import { defineBubbles } from './components/uispace/bubbles'
 import { defineVoxelWave } from './components/uispace/voxel-wave'
-import { ages, footer, how, library, loves, nav, parents, plans, themeStyle } from './content'
+import { ages, cheers, footer, how, library, loves, nav, parents, plans, rounds, themeStyle } from './content'
 
-// Kids learning app: Pebble, maths games for curious kids: a bright, rounded page with bubbles rising behind the hero, three steps, a welcome flow for parents, a resource library, parents’ voices, plans and a banner over bouncing voxels.
+// Kids learning app: Pebble, maths games for curious kids: a bright, rounded page whose hero is the first game, make ten, with bubbles rising behind it; then three steps, a welcome flow for parents, a library, parents’ voices, plans and a banner over bouncing voxels.
 const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
   const wrap = document.createElement('div')
   wrap.dataset.slot = 'template-section'
@@ -29,7 +29,7 @@ export function mountKidsLearningPage(root: HTMLElement) {
   main.dataset.usScheme = 'light'
   main.setAttribute('style', themeStyle)
   defineNavbar()
-  defineHeroCentered()
+  defineHeroGame()
   defineFeaturesSteps()
   defineOnboardingWelcome()
   defineResourceLibrary()
@@ -44,12 +44,13 @@ export function mountKidsLearningPage(root: HTMLElement) {
   Object.assign(b0, { links: nav })
   Object.assign(b0, { value: 'games' })
   Object.assign(b0, { cta: 'Play free' })
-  const b1 = document.createElement('us-hero-centered')
-  Object.assign(b1, { title: 'Maths that feels like playing' })
-  Object.assign(b1, { badge: 'No ads. No streaks. No shouting.' })
-  Object.assign(b1, { subtitle: 'Ten-minute games about numbers, shapes and patterns for ages 4 to 11, that adjust to your child as they play.' })
+  const b1 = document.createElement('us-hero-game')
+  Object.assign(b1, { heading: 'Maths that feels like playing' })
+  Object.assign(b1, { rounds: rounds })
+  Object.assign(b1, { subheading: 'Ten-minute games for ages 4 to 11 that adjust to your child. Try this one.' })
   Object.assign(b1, { primary: 'Play free' })
-  Object.assign(b1, { secondary: 'For schools' })
+  Object.assign(b1, { note: 'No ads. No streaks. No shouting.' })
+  Object.assign(b1, { cheers: cheers })
   const s1 = document.createElement('us-bubbles')
 
   const b2 = document.createElement('us-features-steps')
@@ -77,8 +78,7 @@ export function mountKidsLearningPage(root: HTMLElement) {
   const b7 = document.createElement('us-cta-banner')
   Object.assign(b7, { title: 'Their first game is ready' })
   Object.assign(b7, { subtitle: 'No sign-up needed to try.' })
-  Object.assign(b7, { primary: 'Play now' })
-  Object.assign(b7, { secondary: 'Get the app' })
+  Object.assign(b7, { primary: 'Play free' })
   const s7 = document.createElement('us-voxel-wave')
   Object.assign(s7, { speed: 0.7 })
   const b8 = document.createElement('us-footer-newsletter')

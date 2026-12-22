@@ -6,7 +6,7 @@ import { defineBentoProduct } from './components/uispace/bento-product'
 import { defineIntegrationsGrid } from './components/uispace/integrations-grid'
 import { definePricingSlider } from './components/uispace/pricing-slider'
 import { defineTestimonialsMarquee } from './components/uispace/testimonials-marquee'
-import { defineCtaEmail } from './components/uispace/cta-email'
+import { defineCtaBanner } from './components/uispace/cta-banner'
 import { defineFooterColumns } from './components/uispace/footer-columns'
 import { bento, footer, included, integrations, minutes, nav, steps, teams, testimonials, themeStyle } from './content'
 
@@ -36,7 +36,7 @@ export function mountDeveloperToolPage(root: HTMLElement) {
   defineIntegrationsGrid()
   definePricingSlider()
   defineTestimonialsMarquee()
-  defineCtaEmail()
+  defineCtaBanner()
   defineFooterColumns()
   const b0 = document.createElement('us-navbar')
   Object.assign(b0, { brand: 'kiln' })
@@ -77,11 +77,10 @@ export function mountDeveloperToolPage(root: HTMLElement) {
   const b7 = document.createElement('us-testimonials-marquee')
   Object.assign(b7, { title: 'Reviewers click links now' })
   Object.assign(b7, { items: testimonials })
-  const b8 = document.createElement('us-cta-email')
-  Object.assign(b8, { title: 'Get the changelog, monthly' })
-  Object.assign(b8, { subtitle: 'What shipped, what broke and what we learned. No marketing.' })
-  Object.assign(b8, { placeholder: 'you@company.dev' })
-  Object.assign(b8, { button: 'Subscribe' })
+  const b8 = document.createElement('us-cta-banner')
+  Object.assign(b8, { title: 'Your next pull request could have a URL' })
+  Object.assign(b8, { subtitle: '500 build minutes a month, free. No card, no YAML.' })
+  Object.assign(b8, { primary: 'Deploy a preview' })
   const b9 = document.createElement('us-footer-columns')
   Object.assign(b9, { brand: 'kiln' })
   Object.assign(b9, { columns: footer })

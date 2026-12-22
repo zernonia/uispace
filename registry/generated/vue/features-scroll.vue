@@ -41,11 +41,18 @@ onBeforeUnmount(() => {
       <div data-slot="features-scroll-sticky">
         <div data-slot="features-scroll-panel" aria-hidden="true">
           <div v-for="it in state.items" :key="it.id" data-slot="features-scroll-scene" :data-active="it.on ? '' : undefined" :style="{ '--hue': it.hue }">
-            <i></i>
-            <i></i>
-            <i></i>
+            <img v-if="it.image" alt="" draggable="false" decoding="async" :src="it.image" />
+            <i v-if="it.plain"></i>
+            <i v-if="it.plain"></i>
+            <i v-if="it.plain"></i>
             <b v-if="it.stat">{{ it.stat }}</b>
-            <span>{{ it.title }}</span>
+            <span v-if="it.plain">{{ it.title }}</span>
+            <ul>
+              <li v-for="x in it.lines" :key="x.id" :data-tone="x.tone" :style="{ '--j': x.j }">
+                <span>{{ x.label }}</span>
+                <small v-if="x.meta">{{ x.meta }}</small>
+              </li>
+            </ul>
           </div>
           <span data-slot="features-scroll-progress" :style="{ '--p': state.progress }"></span>
         </div>

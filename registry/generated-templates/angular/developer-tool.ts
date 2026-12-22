@@ -7,14 +7,14 @@ import { BentoProduct } from './components/uispace/bento-product'
 import { IntegrationsGrid } from './components/uispace/integrations-grid'
 import { PricingSlider } from './components/uispace/pricing-slider'
 import { TestimonialsMarquee } from './components/uispace/testimonials-marquee'
-import { CtaEmail } from './components/uispace/cta-email'
+import { CtaBanner } from './components/uispace/cta-banner'
 import { FooterColumns } from './components/uispace/footer-columns'
 import { bento, footer, included, integrations, minutes, nav, steps, teams, testimonials, themeStyle } from './content'
 
 // Developer tool: Kiln, preview deployments for every pull request: a dark, lime-accented page with a terminal hero, three steps, a bento of build stats and a live CLI, integrations and usage pricing.
 @Component({
   selector: 'app-developer-tool',
-  imports: [Navbar, HeroTerminal, LogosMarquee, FeaturesSteps, BentoProduct, IntegrationsGrid, PricingSlider, TestimonialsMarquee, CtaEmail, FooterColumns],
+  imports: [Navbar, HeroTerminal, LogosMarquee, FeaturesSteps, BentoProduct, IntegrationsGrid, PricingSlider, TestimonialsMarquee, CtaBanner, FooterColumns],
   template: `
     <main data-template="developer-tool" data-us-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-navbar [brand]="'kiln'" [links]="nav" [value]="'docs'" [cta]="'Deploy a preview'"></us-navbar></div>
@@ -25,7 +25,7 @@ import { bento, footer, included, integrations, minutes, nav, steps, teams, test
       <div data-slot="template-section"><us-integrations-grid [title]="'Plugs into the stack you have'" [items]="integrations" [subtitle]="'Git hosts, databases, issue trackers and the tools that test it all.'"></us-integrations-grid></div>
       <div data-slot="template-section"><us-pricing-slider [title]="'Pay for build minutes, nothing else'" [unit]="'build minutes a month'" [stops]="minutes" [cta]="'Deploy a preview'" [subtitle]="'Previews, seats and database branches are unlimited on every plan.'" [index]="2" [features]="included"></us-pricing-slider></div>
       <div data-slot="template-section"><us-testimonials-marquee [title]="'Reviewers click links now'" [items]="testimonials"></us-testimonials-marquee></div>
-      <div data-slot="template-section"><us-cta-email [title]="'Get the changelog, monthly'" [subtitle]="'What shipped, what broke and what we learned. No marketing.'" [placeholder]="'you@company.dev'" [button]="'Subscribe'"></us-cta-email></div>
+      <div data-slot="template-section"><us-cta-banner [title]="'Your next pull request could have a URL'" [subtitle]="'500 build minutes a month, free. No card, no YAML.'" [primary]="'Deploy a preview'"></us-cta-banner></div>
       <div data-slot="template-section"><us-footer-columns [brand]="'kiln'" [columns]="footer" [tagline]="'Preview deployments for every pull request.'" [legal]="'© 2026 Kiln Systems, Inc.'"></us-footer-columns></div>
     </main>
   `,

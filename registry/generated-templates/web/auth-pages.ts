@@ -1,10 +1,9 @@
-import { defineLoginCard } from './components/uispace/login-card'
-import { defineSignupSteps } from './components/uispace/signup-steps'
+import { defineAuthSplit } from './components/uispace/auth-split'
 import { defineNotFound } from './components/uispace/not-found'
 import { defineCookieConsent } from './components/uispace/cookie-consent'
-import { cookies, lost, plans, providers, roles, themeStyle } from './content'
+import { app, cookies, face, lost, providers, themeStyle } from './content'
 
-// Sign-in, sign-up and 404: Tally’s account pages: a sign-in card, sign-up in three steps, a 404 that leans toward the pointer and a cookie notice, all in the brand’s green.
+// Sign-in, sign-up and 404: Tally’s account pages: sign in, create an account or get a new password in one form that changes in place, beside the product and a customer’s words, then a 404 that leans toward the pointer and a cookie notice.
 const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
   const wrap = document.createElement('div')
   wrap.dataset.slot = 'template-section'
@@ -21,26 +20,28 @@ export function mountAuthPagesPage(root: HTMLElement) {
   main.dataset.template = 'auth-pages'
   main.dataset.usScheme = 'light'
   main.setAttribute('style', themeStyle)
-  defineLoginCard()
-  defineSignupSteps()
+  defineAuthSplit()
   defineNotFound()
   defineCookieConsent()
-  const b0 = document.createElement('us-login-card')
-  Object.assign(b0, { heading: 'Welcome back to Tally' })
-  Object.assign(b0, { subtitle: 'Your clients are waiting to pay you.' })
+  const b0 = document.createElement('us-auth-split')
+  Object.assign(b0, { brand: 'Tally' })
+  Object.assign(b0, { app: app })
+  Object.assign(b0, { signinTitle: 'Welcome back' })
+  Object.assign(b0, { signupTitle: 'Start your free month' })
+  Object.assign(b0, { signupText: 'No card needed. Your first invoice takes two minutes.' })
   Object.assign(b0, { providers: providers })
-  const b1 = document.createElement('us-signup-steps')
-  Object.assign(b1, { title: 'Start your free month' })
-  Object.assign(b1, { roles: roles })
-  Object.assign(b1, { plans: plans })
-  const b2 = document.createElement('us-not-found')
-  Object.assign(b2, { title: 'This invoice wandered off' })
-  Object.assign(b2, { subtitle: 'The link may be old, or it was deleted. These usually help.' })
-  Object.assign(b2, { links: lost })
-  const b3 = document.createElement('us-cookie-consent')
-  Object.assign(b3, { title: 'Two kinds of cookie' })
-  Object.assign(b3, { text: 'One keeps you signed in. The other tells us which screens confuse people. You choose.' })
-  Object.assign(b3, { kinds: cookies })
-  main.append(section(b0), section(b1), section(b2), section(b3))
+  Object.assign(b0, { quote: 'I used to spend Friday afternoons chasing invoices. Now I spend them at the pottery wheel.' })
+  Object.assign(b0, { author: 'Nadia Okafor' })
+  Object.assign(b0, { byline: 'Founder, Juno Ceramics' })
+  Object.assign(b0, { avatar: face })
+  const b1 = document.createElement('us-not-found')
+  Object.assign(b1, { title: 'This invoice wandered off' })
+  Object.assign(b1, { subtitle: 'The link may be old, or it was deleted. These usually help.' })
+  Object.assign(b1, { links: lost })
+  const b2 = document.createElement('us-cookie-consent')
+  Object.assign(b2, { title: 'Two kinds of cookie' })
+  Object.assign(b2, { text: 'One keeps you signed in. The other tells us which screens confuse people. You choose.' })
+  Object.assign(b2, { kinds: cookies })
+  main.append(section(b0), section(b1), section(b2))
   root.append(main)
 }

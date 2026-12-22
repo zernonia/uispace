@@ -1,11 +1,11 @@
 // Generated from registry/logos-cycle/logos-cycle.spec.mjs: edit the spec, then run `pnpm generate`.
 // A wall of customer names where, every few seconds, one tile flips over to a name that wasn’t showing.
-import { createEffect, createSignal, For, onSettled } from 'solid-js'
-import { createLogosCycle } from '@uispace/core/blocks/logos-cycle'
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createLogosCycle, type Logo } from '@uispace/core/blocks/logos-cycle'
 
 export interface LogosCycleProps {
   heading?: string
-  logos: string[]
+  logos: Logo[]
   visible?: number
 
   /** Added to the root element's classes. */
@@ -40,7 +40,14 @@ export function LogosCycle(props: LogosCycleProps) {
       <ul data-slot="logos-cycle-grid">
         <For each={state().cells} keyed={(c: any) => c.key}>
           {(c$: () => any) => (
-            <li data-slot="logos-cycle-cell"><span>{c$().name}</span></li>
+            <li data-slot="logos-cycle-cell">
+              <Show when={c$().src} fallback={<span data-slot="logo-mark">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d={c$().mark}></path></svg>
+                {c$().name}
+              </span>}>
+                <img data-slot="logo-image" draggable="false" decoding="async" src={c$().src} alt={c$().name} />
+              </Show>
+            </li>
           )}
         </For>
       </ul>

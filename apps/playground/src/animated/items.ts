@@ -1,4 +1,4 @@
-import { P, Q, photo, faceN, who, zoom } from './photos'
+import { P, Q, FACES, face, photo, faceN, who, zoom } from './photos'
 import type { SwipeDeckItem } from '@uispace/core/swipe-deck'
 import type { AppScreen } from '@uispace/core/blocks/hero-product'
 import type { ShowcaseItem } from '@uispace/core/blocks/features-showcase'
@@ -750,10 +750,10 @@ export const phoneScreens: PhoneScreen[] = [
   { id: 'bills', title: 'Bills this month', stat: '$842', label: 'Rent due in 3 days', hue: 25, bars: [80, 20, 35, 15, 60, 25, 40] },
 ]
 export const scrollFeatures: ScrollFeature[] = [
-  { id: 'spec', title: 'Write one spec', text: 'Describe the markup once: what it renders, which props it takes and what it emits. No framework in sight.', hue: 260, stat: '1 file' },
-  { id: 'core', title: 'Put behaviour in core', text: 'Gestures, physics and timers live in a plain TypeScript controller that every adapter shares.', hue: 200, stat: '0 deps' },
-  { id: 'gen', title: 'Generate six adapters', text: 'React, Vue, Svelte, Solid, Angular and Web Components, each type-checked as it is written.', hue: 150, stat: '6 targets' },
-  { id: 'test', title: 'Test with a real mouse', text: 'Every change runs browser tests that drag, flick and click in all six frameworks.', hue: 30, stat: '100% green' },
+  { id: 'spec', title: 'Write one spec', text: 'Describe the markup once: what it renders, which props it takes and what it emits. No framework in sight.', hue: 260, stat: '1 file', lines: [{ id: '0', label: 'props', meta: '4', tone: 'neutral' }, { id: '1', label: 'events', meta: '2', tone: 'neutral' }, { id: '2', label: 'template', meta: '1', tone: 'accent' }] },
+  { id: 'core', title: 'Put behaviour in core', text: 'Gestures, physics and timers live in a plain TypeScript controller that every adapter shares.', hue: 200, stat: '0 deps', lines: [{ id: '0', label: 'dock.ts', meta: 'spring', tone: 'accent' }, { id: '1', label: 'gesture', meta: 'velocity', tone: 'neutral' }, { id: '2', label: 'timers', meta: 'cleaned up', tone: 'good' }] },
+  { id: 'gen', title: 'Generate six adapters', text: 'React, Vue, Svelte, Solid, Angular and Web Components, each type-checked as it is written.', hue: 150, stat: '6 targets', lines: [{ id: '0', label: 'dock.tsx', meta: 'React, Solid', tone: 'good' }, { id: '1', label: 'dock.vue', meta: 'Vue', tone: 'good' }, { id: '2', label: 'dock.svelte', meta: 'Svelte', tone: 'good' }, { id: '3', label: 'dock.ts', meta: 'Angular, Web', tone: 'good' }] },
+  { id: 'test', title: 'Test with a real mouse', text: 'Every change runs browser tests that drag, flick and click in all six frameworks.', hue: 30, stat: '100% green', lines: [{ id: '0', label: 'drags and lets go', meta: '6 of 6', tone: 'good' }, { id: '1', label: 'keyboard', meta: '6 of 6', tone: 'good' }, { id: '2', label: 'reduced motion', meta: '6 of 6', tone: 'good' }] },
 ]
 export const compareFeatures: CompareRow[] = [
   { id: 'fw', label: 'Frameworks', us: '6', them: '1' },
@@ -1507,3 +1507,68 @@ export const surfDays: BookingDay[] = [
   { id: 'wed', label: 'Wed 20', detail: '1.0 m, light wind', left: 6 },
   { id: 'sat2', label: 'Sat 23', detail: '0.6 m, clean', left: 0 },
 ]
+
+// More heroes you can try: notes, projects, a cited answer, a game, an issue and an account page.
+import type { FieldNote, Finding } from '@uispace/core/blocks/hero-notes'
+import type { ProjectItem } from '@uispace/core/blocks/hero-projects'
+import type { AnswerQuestion } from '@uispace/core/blocks/hero-answer'
+import type { IssuePage } from '@uispace/core/blocks/hero-issue'
+export const fieldFindings: Finding[] = [{ id: 'trust', title: 'They keep a paper copy' }, { id: 'time', title: 'It happens at the sink' }, { id: 'help', title: 'A sister does the setup' }]
+export const fieldNotes: FieldNote[] = [
+  { id: 'n1', text: 'Writes every dose on the calendar too', group: 'trust', who: 'Ines, 71' },
+  { id: 'n2', text: 'Opens the app with wet hands', group: 'time', who: 'Marek, 38' },
+  { id: 'n3', text: '“My sister put it on my phone”', group: 'help', who: 'Joan, 66' },
+  { id: 'n4', text: 'Prints the screen every Sunday', group: 'trust', who: 'Ravi, 59' },
+  { id: 'n5', text: 'Password is on the fridge', group: 'help', who: 'Ines, 71' },
+  { id: 'n6', text: 'Pills live next to the kettle', group: 'time', who: 'Dot, 80' },
+  { id: 'n7', text: 'Reads it aloud while cooking', group: 'time', who: 'Lucía, 44' },
+  { id: 'n8', text: '“If it breaks I ring Beth”', group: 'help', who: 'Dot, 80' },
+  { id: 'n9', text: 'Shows the doctor paper, not the app', group: 'trust', who: 'Marek, 38' },
+]
+export const timberProjects: ProjectItem[] = [
+  { id: 'larkhall', name: 'Larkhall Yard', text: '140 homes, Bristol', year: '2026', image: photo('1759899564526-ed590258cb4d', 1400, 1500), alt: 'Timber balconies stepping up to a corner against a blue sky' },
+  { id: 'pinewood', name: 'Pine House', text: 'A house for four, Surrey', year: '2025', image: photo('1609319172668-8b4f021f3b7b', 1400, 1500), alt: 'A tall timber house standing among pine trunks' },
+  { id: 'aula', name: 'The Aula', text: 'A school hall, Aarhus', year: '2024', image: photo('1584247793672-567c535a5e44', 1400, 1500), alt: 'A spiral stair lined in curved timber' },
+  { id: 'lookout', name: 'Harbour Lookout', text: 'A public shelter, Bergen', year: '2023', image: photo('1630825568715-1a4f9405aeeb', 1400, 1500), alt: 'A folded timber room with triangular openings to the sky' },
+]
+export const answerQuestions: AnswerQuestion[] = [
+  { id: 'cobalt', label: 'Cobalt-free batteries', question: 'Which batteries could replace cobalt by 2030?', work: '412 sources read in 9 minutes', sentences: [
+    { id: 'a', text: 'Iron phosphate cells already do, in most cars built for the city.', source: 's1' },
+    { id: 'b', text: 'Sodium-ion is next for storage, at about two thirds of the cost.', source: 's2' },
+    { id: 'c', text: 'For long range, manganese-rich cells look closest, but they still fade too fast.', source: 's3' },
+  ], sources: [
+    { id: 's1', title: 'Cell chemistry in new cars', from: 'Example Energy Review, 2025', quote: 'more than half of small cars now ship without cobalt' },
+    { id: 's2', title: 'Sodium-ion at grid scale', from: 'Example Storage Report, 2026', quote: 'installed cost fell to 64% of the lithium baseline' },
+    { id: 's3', title: 'Capacity fade in manganese-rich cathodes', from: 'Example Materials Journal, 2025', quote: 'a fifth of capacity was lost within 600 cycles' },
+  ] },
+  { id: 'trees', label: 'Street trees', question: 'How much do street trees cool a city?', work: '268 sources read in 6 minutes', sentences: [
+    { id: 'a', text: 'A shaded street is two to four degrees cooler on a hot afternoon.', source: 's1' },
+    { id: 'b', text: 'Most of that comes from shade, not from the water leaves give off.', source: 's2' },
+    { id: 'c', text: 'It takes about fifteen years, so what you plant now is for 2041.', source: 's3' },
+  ], sources: [
+    { id: 's1', title: 'Air temperature under tree cover', from: 'Example Urban Climate, 2024', quote: 'a median difference of 2.9 °C at 3 pm' },
+    { id: 's2', title: 'Shade or transpiration?', from: 'Example Forestry Letters, 2023', quote: 'shade explained 71% of the effect' },
+    { id: 's3', title: 'How fast canopies close', from: 'Example City Survey, 2025', quote: 'cover became useful between years 12 and 17' },
+  ] },
+  { id: 'sleep', label: 'Naps', question: 'Does a short nap make up for a bad night?', work: '351 sources read in 8 minutes', sentences: [
+    { id: 'a', text: 'Partly: twenty minutes brings alertness back for two or three hours.', source: 's1' },
+    { id: 'b', text: 'It does not bring back memory for what you learned the day before.', source: 's2' },
+    { id: 'c', text: 'After 3 pm it tends to cost you the next night too.', source: 's3' },
+  ], sources: [
+    { id: 's1', title: 'Short naps and reaction time', from: 'Example Sleep Studies, 2024', quote: 'the benefit held for 155 minutes on average' },
+    { id: 's2', title: 'Memory after restricted sleep', from: 'Example Cognition, 2022', quote: 'recall stayed 18% lower, nap or no nap' },
+    { id: 's3', title: 'Late naps and sleep onset', from: 'Example Sleep Studies, 2025', quote: 'each took 24 minutes longer to fall asleep' },
+  ] },
+]
+export const gameRounds = [[6, 3, 4, 8], [2, 5, 7, 5], [1, 9, 6, 2], [3, 4, 3, 8]]
+export const gameCheers = ['{sum} makes {goal}. Nice!', '{sum}: a perfect {goal}!', 'You found it: {sum}.', 'Three numbers can make {goal} too!']
+export const issuePages: IssuePage[] = [
+  { id: 'cover', kind: 'cover', image: photo('1558247975-9322a2a81bf1', 900, 1200), alt: 'A woman walking past a bus at night', kicker: 'Issue 24', title: 'Night shifts' },
+  { id: 'contents', kind: 'text', kicker: 'Inside', title: 'Twelve stories, all after midnight', text: 'The last bus and who takes it. A bakery that opens when the bars close. What a crossing sounds like at three in the morning.' },
+  { id: 'bread', kind: 'photo', image: photo('1509440159596-0249088772ff', 900, 1200), alt: 'Dark loaves dusted with flour' },
+  { id: 'bakers', kind: 'text', kicker: 'Naples', title: 'The night bakers', text: 'By two the ovens are the only light on the street. Ciro has worked here for thirty-one years and has never once eaten bread that was more than an hour old.' },
+  { id: 'crossing', kind: 'photo', image: photo('1555397430-57791c75748a', 900, 1200), alt: 'A city crossing lit by signs at night' },
+  { id: 'back', kind: 'cover', image: photo('1608690158878-1a96b29b455b', 900, 1200), alt: 'A wet avenue lit pink and violet', kicker: 'Next issue', title: 'The first train' },
+]
+export const authFace = face(FACES[10])
+export const splitPhoto = photo('1524758631624-e2822e304c36', 1100, 1000)

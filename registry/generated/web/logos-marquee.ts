@@ -1,14 +1,14 @@
 // Generated from registry/logos-marquee/logos-marquee.spec.mjs: edit the spec, then run `pnpm generate`.
 // Customer names in a strip that scrolls on its own, fading at both edges and pausing under the pointer.
 // <us-logos-marquee>: set `heading`, `logos`, `duration` as properties, listen for  (the event's detail).
-import { createLogosMarquee } from '@uispace/core/blocks/logos-marquee'
+import { createLogosMarquee, type Logo } from '@uispace/core/blocks/logos-marquee'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class LogosMarqueeElement extends HTMLElement {
 
   #controller = createLogosMarquee({
     heading: undefined,
-    logos: [] as string[],
+    logos: [] as Logo[],
     duration: undefined,
   })
   #unsubscribe?: () => void
@@ -26,9 +26,9 @@ export class LogosMarqueeElement extends HTMLElement {
     this.#controller.setHeading(value)
   }
 
-  #logos: string[] = [] as string[]
-  get logos(): string[] { return this.#logos }
-  set logos(value: string[]) {
+  #logos: Logo[] = [] as Logo[]
+  get logos(): Logo[] { return this.#logos }
+  set logos(value: Logo[]) {
     this.#logos = value
     this.#controller.setLogos(value)
   }
@@ -72,12 +72,38 @@ export class LogosMarqueeElement extends HTMLElement {
     const n6list = keyed(n6, (c: any) => c.id, (c: any) => {
       const n7 = document.createElement('li')
       n7.setAttribute('data-slot', "logos-marquee-logo")
-      const n8 = document.createTextNode('')
+      const n8 = document.createComment('if')
+      const n8show = toggle(n8, () => {
+        const n9 = document.createElement('img')
+        n9.setAttribute('data-slot', "logo-image")
+        n9.setAttribute('draggable', "false")
+        n9.setAttribute('decoding', "async")
+        return { nodes: [n9], update: () => {
+          attr(n9, 'src', c.src)
+          attr(n9, 'alt', c.name)
+        } }
+      }, () => {
+        const n10 = document.createElement('span')
+        n10.setAttribute('data-slot', "logo-mark")
+        const n11 = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+        n11.setAttribute('viewBox', "0 0 24 24")
+        n11.setAttribute('aria-hidden', "true")
+        const n12 = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+        n12.setAttribute('fill-rule', "evenodd")
+        n11.append(n12)
+        n10.append(n11)
+        const n13 = document.createTextNode('')
+        n10.append(n13)
+        return { nodes: [n10], update: () => {
+          attr(n12, 'd', c.mark)
+          n13.data = text(c.name)
+        } }
+      })
       n7.append(n8)
       const update = (next: any) => {
         c = next
         attr(n7, 'aria-hidden', c.copy ? 'true' : undefined)
-        n8.data = text(c.name)
+        n8show(Boolean(c.src))
       }
       update(c)
       return { node: n7, update }

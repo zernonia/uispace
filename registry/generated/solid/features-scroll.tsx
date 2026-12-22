@@ -53,13 +53,36 @@ export function FeaturesScroll(props: FeaturesScrollProps) {
             <For each={state().items} keyed={(it: any) => it.id}>
               {(it$: () => any) => (
                 <div data-slot="features-scroll-scene" data-active={it$().on ? '' : undefined} style={{ '--hue': it$().hue }}>
-                  <i></i>
-                  <i></i>
-                  <i></i>
+                  <Show when={it$().image}>
+                    <img alt="" draggable="false" decoding="async" src={it$().image} />
+                  </Show>
+                  <Show when={it$().plain}>
+                    <i></i>
+                  </Show>
+                  <Show when={it$().plain}>
+                    <i></i>
+                  </Show>
+                  <Show when={it$().plain}>
+                    <i></i>
+                  </Show>
                   <Show when={it$().stat}>
                     <b>{it$().stat}</b>
                   </Show>
-                  <span>{it$().title}</span>
+                  <Show when={it$().plain}>
+                    <span>{it$().title}</span>
+                  </Show>
+                  <ul>
+                    <For each={it$().lines} keyed={(x: any) => x.id}>
+                      {(x$: () => any) => (
+                        <li data-tone={x$().tone} style={{ '--j': x$().j }}>
+                          <span>{x$().label}</span>
+                          <Show when={x$().meta}>
+                            <small>{x$().meta}</small>
+                          </Show>
+                        </li>
+                      )}
+                    </For>
+                  </ul>
                 </div>
               )}
             </For>

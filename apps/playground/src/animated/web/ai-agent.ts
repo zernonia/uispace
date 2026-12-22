@@ -1,6 +1,6 @@
 // Generated from registry/templates.mjs: edit it, then run `pnpm generate`.
 import { defineNavbarMega } from '@registry/web/navbar-mega'
-import { defineHeroWaitlist } from '@registry/web/hero-waitlist'
+import { defineHeroAnswer } from '@registry/web/hero-answer'
 import { defineLogosMarquee } from '@registry/web/logos-marquee'
 import { defineFeaturesScroll } from '@registry/web/features-scroll'
 import { defineFeaturesBento } from '@registry/web/features-bento'
@@ -8,13 +8,13 @@ import { defineFeaturesCompare } from '@registry/web/features-compare'
 import { defineTestimonialsMarquee } from '@registry/web/testimonials-marquee'
 import { definePricingToggle } from '@registry/web/pricing-toggle'
 import { defineFaqSearch } from '@registry/web/faq-search'
-import { defineCtaDownload } from '@registry/web/cta-download'
+import { defineCtaBanner } from '@registry/web/cta-banner'
 import { defineFooterNewsletter } from '@registry/web/footer-newsletter'
 import { defineGalaxy } from '@registry/web/galaxy'
 import { defineNebula } from '@registry/web/nebula'
-import { bento, faqs, footer, labs, menus, plans, platforms, steps, versus, voices, themeStyle } from '../template-content/ai-agent'
+import { bento, faqs, footer, labs, menus, plans, questions, steps, versus, voices, themeStyle } from '../template-content/ai-agent'
 
-// AI research agent: Lumen, an AI that reads 400 sources and cites every sentence: a deep violet page on a drifting galaxy, a mega menu, a waitlist hero, the method told as you scroll, a bento, a comparison and a download on a nebula.
+// AI research agent: Lumen, an AI that reads 400 sources and cites every sentence: a hero that answers a question in front of you, each number opening its source, on a drifting galaxy; then the method step by step, a comparison, plans and a sign-off on a nebula.
 const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
   const wrap = document.createElement('div')
   wrap.dataset.slot = 'template-section'
@@ -32,7 +32,7 @@ export function mount(root: HTMLElement) {
   main.dataset.usScheme = 'dark'
   main.setAttribute('style', themeStyle)
   defineNavbarMega()
-  defineHeroWaitlist()
+  defineHeroAnswer()
   defineLogosMarquee()
   defineFeaturesScroll()
   defineFeaturesBento()
@@ -40,7 +40,7 @@ export function mount(root: HTMLElement) {
   defineTestimonialsMarquee()
   definePricingToggle()
   defineFaqSearch()
-  defineCtaDownload()
+  defineCtaBanner()
   defineFooterNewsletter()
   defineGalaxy()
   defineNebula()
@@ -48,14 +48,14 @@ export function mount(root: HTMLElement) {
   Object.assign(b0, { brand: 'Lumen' })
   Object.assign(b0, { menus: menus })
   Object.assign(b0, { links: ['Pricing', 'Research'] })
-  Object.assign(b0, { cta: 'Try Lumen' })
-  const b1 = document.createElement('us-hero-waitlist')
+  Object.assign(b0, { cta: 'Start free' })
+  const b1 = document.createElement('us-hero-answer')
   Object.assign(b1, { heading: 'Research that cites its sources' })
-  Object.assign(b1, { subheading: 'Ask a real question. Lumen reads four hundred papers, filings and pages, argues with itself, and hands you two pages where every sentence links to its source.' })
-  Object.assign(b1, { badge: 'Lumen 2 is in private beta' })
-  Object.assign(b1, { count: 18412 })
-  Object.assign(b1, { avatars: ['HI', 'AO', 'JH', 'LF', 'MC'] })
-  Object.assign(b1, { button: 'Join the beta' })
+  Object.assign(b1, { questions: questions })
+  Object.assign(b1, { subheading: 'Lumen reads four hundred papers and filings, argues with itself, and links every sentence to the line it came from.' })
+  Object.assign(b1, { primary: 'Start free' })
+  Object.assign(b1, { note: 'Five reports a month, no card.' })
+  Object.assign(b1, { questionsLabel: 'Try a question' })
   const s1 = document.createElement('us-galaxy')
   Object.assign(s1, { speed: 0.5 })
   const b2 = document.createElement('us-logos-marquee')
@@ -86,12 +86,10 @@ export function mount(root: HTMLElement) {
   Object.assign(b8, { title: 'Before you ask Lumen' })
   Object.assign(b8, { items: faqs })
   Object.assign(b8, { subtitle: 'Ask us these first.' })
-  const b9 = document.createElement('us-cta-download')
-  Object.assign(b9, { heading: 'Lumen on your desktop' })
-  Object.assign(b9, { platforms: platforms })
-  Object.assign(b9, { subheading: 'Run it on files that never leave your laptop: contracts, lab notebooks, board packs.' })
-  Object.assign(b9, { app: 'Lumen' })
-  Object.assign(b9, { version: '2.0 beta' })
+  const b9 = document.createElement('us-cta-banner')
+  Object.assign(b9, { title: 'Bring the question you’ve been putting off' })
+  Object.assign(b9, { subtitle: 'Nine minutes from now you’ll have two pages, and every line will hold.' })
+  Object.assign(b9, { primary: 'Start free' })
   const s9 = document.createElement('us-nebula')
 
   const b10 = document.createElement('us-footer-newsletter')

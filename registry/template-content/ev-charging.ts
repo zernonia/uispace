@@ -19,9 +19,9 @@ export const numbers = [
 ]
 
 export const story: ScrollFeature[] = [
-  { id: 's1', title: 'Plan the trip', text: 'Volta picks your stops by battery, weather and which bays are free when you arrive.', hue: 95, stat: 'Plan' },
-  { id: 's2', title: 'Plug in, walk away', text: 'No app tapping at the bay: your car is recognised and charging starts.', hue: 160, stat: 'Plug' },
-  { id: 's3', title: 'Back on the road', text: 'A message when you hit 80%, and coffee is on us if a charger is ever slow.', hue: 200, stat: 'Go' },
+  { id: 's1', title: 'Plan the trip', text: 'Volta picks your stops by battery, weather and which bays are free when you arrive.', hue: 95, stat: 'Plan', lines: [{ id: 'a', label: 'Leeds', meta: '92%', tone: 'good' }, { id: 'b', label: 'Tebay hub, 14:10', meta: '4 bays free', tone: 'accent' }, { id: 'c', label: 'Edinburgh', meta: '31% on arrival' }] },
+  { id: 's2', title: 'Plug in, walk away', text: 'No app tapping at the bay: your car is recognised and charging starts.', hue: 160, stat: 'Plug', lines: [{ id: 'a', label: 'Car recognised', meta: '2 s', tone: 'good' }, { id: 'b', label: 'Charging', meta: '187 kW', tone: 'accent' }, { id: 'c', label: 'To 80%', meta: '18 min' }] },
+  { id: 's3', title: 'Back on the road', text: 'A message when you hit 80%, and coffee is on us if a charger is ever slow.', hue: 200, stat: 'Go', lines: [{ id: 'a', label: '80%, ready', meta: '14:31', tone: 'good' }, { id: 'b', label: 'Charged', meta: '41 kWh' }, { id: 'c', label: 'To Edinburgh', meta: '1 h 55' }] },
 ]
 
 export const versus: CompareRow[] = [

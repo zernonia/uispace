@@ -223,6 +223,12 @@
       --backdrop-pool: 50% 70%;
     }
 
+    &:has(> :last-child :is([data-slot="hero-game"], [data-slot="hero-notes"], [data-slot="hero-issue"])) {
+      --backdrop-x: 26%;
+      --backdrop-pool: 58% 84%;
+      --backdrop-veil: 0.93;
+    }
+
     /* On a scene, the split hero's interface cards step aside: the scene is the picture. */
     & [data-slot="hero-split-art"] {
       visibility: hidden;
@@ -232,6 +238,9 @@
     & :is(h1, h2, h3, p) {
       text-shadow: 0 1px 18px color-mix(in oklab, var(--ui-background) 70%, transparent);
     }
+
+    /* A panel has a ground of its own. */
+    & :is([data-slot="hero-answer-panel"], [data-slot="hero-game-board"]) :is(h1, h2, h3, p) { text-shadow: none; }
   }
 
   /* In the web adapter each component is an element wrapping its own root. */

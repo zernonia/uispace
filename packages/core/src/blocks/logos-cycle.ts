@@ -1,7 +1,7 @@
 // Logos, cycling: a wall of customer names where, every few seconds, one tile flips over to a
 // name that wasn't showing.
 import { store } from '../store'
-import { logoView, type Logo } from './logo-mark'
+import { logoViews, type Logo } from './logo-mark'
 export type { Logo }
 
 export function createLogosCycle(options: { heading?: string; logos: Logo[]; visible?: number }) {
@@ -10,7 +10,8 @@ export function createLogosCycle(options: { heading?: string; logos: Logo[]; vis
   let timer: ReturnType<typeof setInterval> | undefined
   let slot = 0
   let showing: Logo[] = []
-  const cells = () => showing.map((x, i) => { const v = logoView(x); return { id: `${i}`, ...v, key: `${i}-${v.name}` } })
+  let views = logoViews(logos)
+  const cells = () => showing.map((x, i) => { const v = views[logos.indexOf(x)]; return { id: `${i}`, ...v, key: `${i}-${v.name}` } })
   const reset = () => {
     showing = logos.slice(0, count)
     slot = 0
@@ -33,6 +34,7 @@ export function createLogosCycle(options: { heading?: string; logos: Logo[]; vis
     setHeading: (v: string | undefined) => s.set({ heading: v ?? '' }),
     setLogos(v: Logo[]) {
       logos = v ?? []
+      views = logoViews(logos)
       reset()
       s.set({ cells: cells() })
     },

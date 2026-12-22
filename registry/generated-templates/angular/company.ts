@@ -1,21 +1,23 @@
 import { Component } from '@angular/core'
 import { Navbar } from './components/uispace/navbar'
-import { HeroCentered } from './components/uispace/hero-centered'
+import { HeroNotes } from './components/uispace/hero-notes'
+import { FeaturesAlternating } from './components/uispace/features-alternating'
 import { StatsCounters } from './components/uispace/stats-counters'
 import { TeamGrid } from './components/uispace/team-grid'
 import { LogosCycle } from './components/uispace/logos-cycle'
 import { ContactForm } from './components/uispace/contact-form'
 import { FooterColumns } from './components/uispace/footer-columns'
-import { clients, contact, footer, nav, numbers, team, themeStyle } from './content'
+import { clients, contact, findings, footer, nav, notes, numbers, team, work, themeStyle } from './content'
 
-// Company and team: Fieldnote, a small research studio: an editorial about page in serif type and forest green, with the numbers that count up, the four people, the clients and a way to write to them.
+// Company and team: Fieldnote, a research studio: a table of scattered notes that sorts itself into findings, three pieces of work told with photos, the numbers, the four people and one way to start a project.
 @Component({
   selector: 'app-company',
-  imports: [Navbar, HeroCentered, StatsCounters, TeamGrid, LogosCycle, ContactForm, FooterColumns],
+  imports: [Navbar, HeroNotes, FeaturesAlternating, StatsCounters, TeamGrid, LogosCycle, ContactForm, FooterColumns],
   template: `
     <main data-template="company" data-us-scheme="light" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-navbar [brand]="'Fieldnote'" [links]="nav" [value]="'about'" [cta]="'Start a project'"></us-navbar></div>
-      <div data-slot="template-section"><us-hero-centered [title]="'We go and ask the people you are building for'" [badge]="'Taking two projects for spring'" [subtitle]="'Fieldnote is a four-person research studio. We sit with your users, in their kitchens and clinics and depots, and come back with what to build next.'" [primary]="'Start a project'" [secondary]="'Read our method'"></us-hero-centered></div>
+      <div data-slot="template-section"><us-hero-notes [heading]="'We go and ask'" [notes]="notes" [findings]="findings" [subheading]="'Fieldnote sits with your users in their kitchens, clinics and depots, then turns four hundred notes into the three things you should build.'" [primary]="'Start a project'"></us-hero-notes></div>
+      <div data-slot="template-section"><us-features-alternating [items]="work" [heading]="'What we found when we asked'"></us-features-alternating></div>
       <div data-slot="template-section"><us-stats-counters [items]="numbers" [heading]="'Twelve years of fieldwork'" [subtitle]="'Small numbers on purpose: we take six projects a year.'"></us-stats-counters></div>
       <div data-slot="template-section"><us-team-grid [title]="'The whole studio'" [members]="team" [subtitle]="'No juniors on your project and nobody you won’t meet.'"></us-team-grid></div>
       <div data-slot="template-section"><us-logos-cycle [logos]="clients" [heading]="'Recent fieldwork for'"></us-logos-cycle></div>
@@ -27,9 +29,12 @@ import { clients, contact, footer, nav, numbers, team, themeStyle } from './cont
 export class CompanyPage {
   protected readonly clients = clients
   protected readonly contact = contact
+  protected readonly findings = findings
   protected readonly footer = footer
   protected readonly nav = nav
+  protected readonly notes = notes
   protected readonly numbers = numbers
   protected readonly team = team
+  protected readonly work = work
   protected readonly themeStyle = themeStyle
 }

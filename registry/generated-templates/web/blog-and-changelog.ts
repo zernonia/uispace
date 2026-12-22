@@ -1,11 +1,12 @@
 import { defineNavbar } from './components/uispace/navbar'
+import { defineBlogFeatured } from './components/uispace/blog-featured'
 import { defineBlogGrid } from './components/uispace/blog-grid'
 import { defineChangelogTimeline } from './components/uispace/changelog-timeline'
 import { defineCtaEmail } from './components/uispace/cta-email'
 import { defineFooterColumns } from './components/uispace/footer-columns'
-import { footer, nav, posts, releases, themeStyle } from './content'
+import { footer, lead, nav, posts, releases, themeStyle } from './content'
 
-// Blog and changelog: Sidequest, a level editor for indie games: a dark violet content hub with the blog and its category filters, a changelog that fills as you scroll and a newsletter sign-up.
+// Blog and changelog: Sidequest, a level editor for indie games: a dark violet content hub with a lead story, a filtered grid whose covers are little pixel levels, a changelog that fills as you scroll and one email per release.
 const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
   const wrap = document.createElement('div')
   wrap.dataset.slot = 'template-section'
@@ -24,6 +25,7 @@ export function mountBlogAndChangelogPage(root: HTMLElement) {
   main.dataset.templateLook = 'guides'
   main.setAttribute('style', themeStyle)
   defineNavbar()
+  defineBlogFeatured()
   defineBlogGrid()
   defineChangelogTimeline()
   defineCtaEmail()
@@ -33,24 +35,27 @@ export function mountBlogAndChangelogPage(root: HTMLElement) {
   Object.assign(b0, { links: nav })
   Object.assign(b0, { value: 'blog' })
   Object.assign(b0, { cta: 'Open the editor' })
-  const b1 = document.createElement('us-blog-grid')
-  Object.assign(b1, { title: 'Notes from the editor' })
-  Object.assign(b1, { posts: posts })
-  Object.assign(b1, { subtitle: 'How we build Sidequest, and what our community builds with it.' })
-  const b2 = document.createElement('us-changelog-timeline')
-  Object.assign(b2, { title: 'Changelog' })
-  Object.assign(b2, { items: releases })
-  Object.assign(b2, { subtitle: 'Every release since the rewrite. Subscribe below to get them by email.' })
-  const b3 = document.createElement('us-cta-email')
-  Object.assign(b3, { title: 'One email per release' })
-  Object.assign(b3, { subtitle: 'Patch notes and the best levels of the month. Nothing else.' })
-  Object.assign(b3, { placeholder: 'player@one.com' })
-  Object.assign(b3, { button: 'Subscribe' })
-  const b4 = document.createElement('us-footer-columns')
-  Object.assign(b4, { brand: 'Sidequest' })
-  Object.assign(b4, { columns: footer })
-  Object.assign(b4, { tagline: 'A level editor for people who finish games.' })
-  Object.assign(b4, { legal: '© 2026 Sidequest Games AB' })
-  main.append(section(b0), section(b1), section(b2), section(b3), section(b4))
+  const b1 = document.createElement('us-blog-featured')
+  Object.assign(b1, { heading: 'Notes from the editor' })
+  Object.assign(b1, { posts: lead })
+  Object.assign(b1, { subheading: 'How we build Sidequest, and what people build with it.' })
+  const b2 = document.createElement('us-blog-grid')
+  Object.assign(b2, { title: 'More to read' })
+  Object.assign(b2, { posts: posts })
+  const b3 = document.createElement('us-changelog-timeline')
+  Object.assign(b3, { title: 'Changelog' })
+  Object.assign(b3, { items: releases })
+  Object.assign(b3, { subtitle: 'Every release since the rewrite. Subscribe below to get them by email.' })
+  const b4 = document.createElement('us-cta-email')
+  Object.assign(b4, { title: 'One email per release' })
+  Object.assign(b4, { subtitle: 'Patch notes and the best levels of the month. Nothing else.' })
+  Object.assign(b4, { placeholder: 'player@one.com' })
+  Object.assign(b4, { button: 'Subscribe' })
+  const b5 = document.createElement('us-footer-columns')
+  Object.assign(b5, { brand: 'Sidequest' })
+  Object.assign(b5, { columns: footer })
+  Object.assign(b5, { tagline: 'A level editor for people who finish games.' })
+  Object.assign(b5, { legal: '© 2026 Sidequest Games AB' })
+  main.append(section(b0), section(b1), section(b2), section(b3), section(b4), section(b5))
   root.append(main)
 }

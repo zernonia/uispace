@@ -2,7 +2,7 @@
 // Customer names in a strip that scrolls on its own, fading at both edges and pausing under the pointer.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
-import { createLogosMarquee } from '@uispace/core/blocks/logos-marquee'
+import { createLogosMarquee, type Logo } from '@uispace/core/blocks/logos-marquee'
 
 @Component({
   selector: 'us-logos-marquee',
@@ -15,7 +15,16 @@ import { createLogosMarquee } from '@uispace/core/blocks/logos-marquee'
       <div data-slot="logos-marquee-viewport">
         <ul data-slot="logos-marquee-track">
           @for (c of state().cells; track c.id) {
-            <li data-slot="logos-marquee-logo" [attr.aria-hidden]="c.copy ? 'true' : undefined">{{ c.name }}</li>
+            <li data-slot="logos-marquee-logo" [attr.aria-hidden]="c.copy ? 'true' : undefined">
+              @if (c.src) {
+                <img data-slot="logo-image" draggable="false" decoding="async" [attr.src]="c.src" [attr.alt]="c.name" />
+              } @else {
+                <span data-slot="logo-mark">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" [attr.d]="c.mark"></path></svg>
+                  {{ c.name }}
+                </span>
+              }
+            </li>
           }
         </ul>
       </div>
@@ -24,7 +33,7 @@ import { createLogosMarquee } from '@uispace/core/blocks/logos-marquee'
 })
 export class LogosMarquee {
   readonly heading = input<string>()
-  readonly logos = input.required<string[]>()
+  readonly logos = input.required<Logo[]>()
   readonly duration = input<number>()
 
   /** The class on <us-logos-marquee>, added to the root element's (the host lays out as display: contents). */
@@ -32,7 +41,7 @@ export class LogosMarquee {
 
   protected readonly controller = createLogosMarquee({
     heading: undefined,
-    logos: [] as string[],
+    logos: [] as Logo[],
     duration: undefined,
   })
   protected readonly state = signal(this.controller.getState())

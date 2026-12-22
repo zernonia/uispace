@@ -1,24 +1,20 @@
 // Generated from registry/templates.mjs: edit it, then run `pnpm generate`.
 import { Navbar } from '@registry/solid/navbar'
-import { HeroCentered } from '@registry/solid/hero-centered'
+import { HeroIssue } from '@registry/solid/hero-issue'
 import { BlogFeatured } from '@registry/solid/blog-featured'
 import { FeaturesBento } from '@registry/solid/features-bento'
 import { TestimonialsCarousel } from '@registry/solid/testimonials-carousel'
 import { PricingSingle } from '@registry/solid/pricing-single'
 import { FooterNewsletter } from '@registry/solid/footer-newsletter'
-import { Halftone } from '@registry/solid/halftone'
-import { footer, nav, perks, stories, words, theme } from '../template-content/print-magazine'
+import { footer, nav, pages, perks, stories, words, theme } from '../template-content/print-magazine'
 
-// Print magazine: Inkwell, a printed quarterly about cities: a paper-white page with a moving halftone behind the hero, stories with a cover feature, why subscribe, readers’ words and one plan.
+// Print magazine: Inkwell, a printed quarterly about cities at night: the issue itself lies in the hero and its pages turn by hand, then the stories, why print, readers’ words and one plan.
 export function Example() {
   return (
     <div data-slot="template-page">
       <main data-template="print-magazine" data-us-scheme="light" data-template-look="guides" style={theme}>
         <div data-slot="template-section"><Navbar brand={'Inkwell'} links={nav} value={'issues'} cta={'Subscribe'} /></div>
-        <div data-slot="template-section" data-backdrop="halftone">
-          <Halftone color={'oklch(0.86 0.05 15)'} />
-          <HeroCentered title={'Cities, told by the people awake in them'} badge={'Issue 24: Night shifts'} subtitle={'A printed quarterly of long stories, photographs and drawings. One hundred and ninety-six pages, no adverts.'} primary={'Subscribe'} secondary={'Read a story'} />
-        </div>
+        <div data-slot="template-section"><HeroIssue heading={'Cities, told by the people awake in them'} masthead={'Inkwell'} pages={pages} subheading={'A printed quarterly of long stories and photographs. Pull a page and look inside.'} primary={'Subscribe'} note={'Four issues a year. No adverts.'} issue={'Issue 24: Night shifts'} /></div>
         <div data-slot="template-section"><BlogFeatured heading={'From the latest issue'} posts={stories} subheading={'Three of the twelve stories.'} /></div>
         <div data-slot="template-section"><FeaturesBento title={'Why print'} items={perks} subtitle={'Because some things deserve paper.'} /></div>
         <div data-slot="template-section"><TestimonialsCarousel items={words} heading={'Readers'} /></div>

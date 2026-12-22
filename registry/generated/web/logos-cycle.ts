@@ -1,14 +1,14 @@
 // Generated from registry/logos-cycle/logos-cycle.spec.mjs: edit the spec, then run `pnpm generate`.
 // A wall of customer names where, every few seconds, one tile flips over to a name that wasn’t showing.
 // <us-logos-cycle>: set `heading`, `logos`, `visible` as properties, listen for  (the event's detail).
-import { createLogosCycle } from '@uispace/core/blocks/logos-cycle'
-import { attr, keyed, text } from '@uispace/web/render'
+import { createLogosCycle, type Logo } from '@uispace/core/blocks/logos-cycle'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class LogosCycleElement extends HTMLElement {
 
   #controller = createLogosCycle({
     heading: undefined,
-    logos: [] as string[],
+    logos: [] as Logo[],
     visible: undefined,
   })
   #unsubscribe?: () => void
@@ -26,9 +26,9 @@ export class LogosCycleElement extends HTMLElement {
     this.#controller.setHeading(value)
   }
 
-  #logos: string[] = [] as string[]
-  get logos(): string[] { return this.#logos }
-  set logos(value: string[]) {
+  #logos: Logo[] = [] as Logo[]
+  get logos(): Logo[] { return this.#logos }
+  set logos(value: Logo[]) {
     this.#logos = value
     this.#controller.setLogos(value)
   }
@@ -64,13 +64,37 @@ export class LogosCycleElement extends HTMLElement {
     const n4list = keyed(n4, (c: any) => c.key, (c: any) => {
       const n5 = document.createElement('li')
       n5.setAttribute('data-slot', "logos-cycle-cell")
-      const n6 = document.createElement('span')
-      const n7 = document.createTextNode('')
-      n6.append(n7)
+      const n6 = document.createComment('if')
+      const n6show = toggle(n6, () => {
+        const n7 = document.createElement('img')
+        n7.setAttribute('data-slot', "logo-image")
+        n7.setAttribute('draggable', "false")
+        n7.setAttribute('decoding', "async")
+        return { nodes: [n7], update: () => {
+          attr(n7, 'src', c.src)
+          attr(n7, 'alt', c.name)
+        } }
+      }, () => {
+        const n8 = document.createElement('span')
+        n8.setAttribute('data-slot', "logo-mark")
+        const n9 = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+        n9.setAttribute('viewBox', "0 0 24 24")
+        n9.setAttribute('aria-hidden', "true")
+        const n10 = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+        n10.setAttribute('fill-rule', "evenodd")
+        n9.append(n10)
+        n8.append(n9)
+        const n11 = document.createTextNode('')
+        n8.append(n11)
+        return { nodes: [n8], update: () => {
+          attr(n10, 'd', c.mark)
+          n11.data = text(c.name)
+        } }
+      })
       n5.append(n6)
       const update = (next: any) => {
         c = next
-        n7.data = text(c.name)
+        n6show(Boolean(c.src))
       }
       update(c)
       return { node: n5, update }

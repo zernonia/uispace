@@ -19,9 +19,9 @@ export const numbers = [
 ]
 
 export const coach: ScrollFeature[] = [
-  { id: 'c1', title: 'A plan that adjusts every session', text: 'Hit every rep and the weight goes up. Miss two and Pulse eases off before you stall.', hue: 15, stat: '+2.5 kg' },
-  { id: 'c2', title: 'Form checks with your camera', text: 'Prop your phone up; Pulse counts reps and tells you when your back rounds.', hue: 350, stat: '33 points' },
-  { id: 'c3', title: 'Recovery you can see', text: 'Sleep, soreness and heart rate become one number, so you know when to push.', hue: 160, stat: '88%' },
+  { id: 'c1', title: 'A plan that adjusts every session', text: 'Hit every rep and the weight goes up. Miss two and Pulse eases off before you stall.', hue: 15, stat: '+2.5 kg', lines: [{ id: 'a', label: 'Squat, 5 × 5', meta: 'all reps', tone: 'good' }, { id: 'b', label: 'Next time', meta: '102.5 kg', tone: 'accent' }, { id: 'c', label: 'Bench, 5 × 5', meta: 'missed two', tone: 'warn' }] },
+  { id: 'c2', title: 'Form checks with your camera', text: 'Prop your phone up; Pulse counts reps and tells you when your back rounds.', hue: 350, stat: '33 points', lines: [{ id: 'a', label: 'Reps counted', meta: '8 of 8', tone: 'good' }, { id: 'b', label: 'Back angle', meta: 'rounds at rep 6', tone: 'warn' }, { id: 'c', label: 'Depth', meta: 'good', tone: 'good' }] },
+  { id: 'c3', title: 'Recovery you can see', text: 'Sleep, soreness and heart rate become one number, so you know when to push.', hue: 160, stat: '88%', lines: [{ id: 'a', label: 'Sleep', meta: '7 h 40' }, { id: 'b', label: 'Soreness', meta: 'low', tone: 'good' }, { id: 'c', label: 'Today', meta: 'push', tone: 'accent' }] },
 ]
 
 export const feed: Activity[] = [

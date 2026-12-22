@@ -4,11 +4,13 @@
   import { onMount, untrack } from 'svelte'
   import { createHeroSplit } from '@uispace/core/blocks/hero-split'
 
-  let { title, subtitle, points, cta, onaction, class: className }: {
+  let { title, subtitle, points, cta, image, alt, onaction, class: className }: {
     title: string
     subtitle?: string
     points?: string[]
     cta?: string
+    image?: string
+    alt?: string
     onaction?: (event: { action: 'primary' }) => void
     class?: string
   } = $props()
@@ -18,6 +20,8 @@
     subtitle: untrack(() => subtitle),
     points: untrack(() => points),
     cta: untrack(() => cta),
+    image: untrack(() => image),
+    alt: untrack(() => alt),
     onAction: (event) => onaction?.(event),
   })
   let view = $state.raw(controller.getState())
@@ -28,6 +32,8 @@
   $effect(() => controller.setSubtitle(subtitle))
   $effect(() => controller.setPoints(points))
   $effect(() => controller.setCta(cta))
+  $effect(() => controller.setImage(image))
+  $effect(() => controller.setAlt(alt))
   onMount(() => {
     Reflect.set(root, Symbol.for('uispace'), { name: 'hero-split', controller: controller, agent: {'actions':{'act':'Follow the call to action.'}} })
     controller.mount(root)
@@ -50,16 +56,20 @@
       </ul>
       <button type="button" data-slot="button" data-variant="solid" data-size="lg" onclick={() => controller.act()}>{view.cta}</button>
     </div>
-    <div data-slot="hero-split-art" aria-hidden="true">
-      <div data-slot="hero-split-stack">
-        <div data-slot="hero-split-card" data-layer="back"></div>
-        <div data-slot="hero-split-card" data-layer="mid"><i></i><i></i><i></i></div>
-        <div data-slot="hero-split-card" data-layer="front">
-          <b>Revenue</b>
-          <strong>$48,210</strong>
-          <span data-slot="hero-split-spark"></span>
+    {#if view.image}
+      <img data-slot="hero-split-image" draggable="false" decoding="async" src={view.image} alt={view.alt} />
+    {:else}
+      <div data-slot="hero-split-art" aria-hidden="true">
+        <div data-slot="hero-split-stack">
+          <div data-slot="hero-split-card" data-layer="back"></div>
+          <div data-slot="hero-split-card" data-layer="mid"><i></i><i></i><i></i></div>
+          <div data-slot="hero-split-card" data-layer="front">
+            <b>Revenue</b>
+            <strong>$48,210</strong>
+            <span data-slot="hero-split-spark"></span>
+          </div>
         </div>
       </div>
-    </div>
+    {/if}
   </div>
 </section>

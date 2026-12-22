@@ -25,9 +25,9 @@ export const numbers = [
 ]
 
 export const steps: ScrollFeature[] = [
-  { id: 's1', title: 'Quote in four hours', text: 'Tell us what, where and when. A real person replies with a firm price, not a range.', hue: 220, stat: '4 h' },
-  { id: 's2', title: 'Book and forget the paperwork', text: 'Customs, insurance and certificates are filed before the cargo leaves the warehouse.', hue: 180, stat: '0 forms' },
-  { id: 's3', title: 'Watch it cross the world', text: 'Live positions for every container, and a message the moment anything slips.', hue: 260, stat: 'Hourly' },
+  { id: 's1', title: 'Quote in four hours', text: 'Tell us what, where and when. A real person replies with a firm price, not a range.', hue: 220, stat: '4 h', lines: [{ id: 'a', label: 'Asked, 09:12', meta: 'Ningbo to Rotterdam' }, { id: 'b', label: 'Priced, 12:50', meta: 'firm', tone: 'good' }, { id: 'c', label: 'Valid for', meta: '14 days' }] },
+  { id: 's2', title: 'Book and forget the paperwork', text: 'Customs, insurance and certificates are filed before the cargo leaves the warehouse.', hue: 180, stat: '0 forms', lines: [{ id: 'a', label: 'Customs entry', meta: 'filed', tone: 'good' }, { id: 'b', label: 'Insurance', meta: 'covered', tone: 'good' }, { id: 'c', label: 'Certificate of origin', meta: 'filed', tone: 'good' }] },
+  { id: 's3', title: 'Watch it cross the world', text: 'Live positions for every container, and a message the moment anything slips.', hue: 260, stat: 'Hourly', lines: [{ id: 'a', label: 'Left Ningbo', meta: '3 Dec', tone: 'good' }, { id: 'b', label: 'Suez, now', meta: 'on time', tone: 'accent' }, { id: 'c', label: 'Rotterdam', meta: '29 Dec' }] },
 ]
 
 export const results: CaseMetric[] = [

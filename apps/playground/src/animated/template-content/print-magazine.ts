@@ -1,6 +1,7 @@
 // Generated from registry/templates.mjs and registry/template-content: edit those, then run `pnpm generate`.
 // Inkwell: a printed quarterly about cities and the people in them. Replace the stories and the perks.
 import type { FeaturedPost } from '@uispace/core/blocks/blog-featured'
+import type { IssuePage } from '@uispace/core/blocks/hero-issue'
 import type { BentoTile } from '@uispace/core/blocks/features-bento'
 import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 // Photos are from Unsplash (images.unsplash.com); swap in your own.
@@ -8,10 +9,19 @@ const photo = (id: string, w: number, h: number) => `https://images.unsplash.com
 
 export const nav = [{ id: 'issues', label: 'Issues' }, { id: 'stories', label: 'Stories' }, { id: 'subscribe', label: 'Subscribe' }]
 
+export const pages: IssuePage[] = [
+  { id: 'cover', kind: 'cover', image: photo('1558247975-9322a2a81bf1', 900, 1200), alt: 'A woman walking past a bus at night', kicker: 'Issue 24', title: 'Night shifts' },
+  { id: 'contents', kind: 'text', kicker: 'Inside', title: 'Twelve stories, all after midnight', text: 'The last bus and who takes it. A bakery that opens when the bars close. What a crossing sounds like at three in the morning.' },
+  { id: 'bread', kind: 'photo', image: photo('1509440159596-0249088772ff', 900, 1200), alt: 'Dark loaves dusted with flour' },
+  { id: 'bakers', kind: 'text', kicker: 'Naples', title: 'The night bakers', text: 'By two the ovens are the only light on the street. Ciro has worked here for thirty-one years and has never once eaten bread that was more than an hour old.' },
+  { id: 'crossing', kind: 'photo', image: photo('1555397430-57791c75748a', 900, 1200), alt: 'A city crossing lit by signs at night' },
+  { id: 'back', kind: 'cover', image: photo('1608690158878-1a96b29b455b', 900, 1200), alt: 'A wet avenue lit pink and violet', kicker: 'Next issue', title: 'The first train' },
+]
+
 export const stories: FeaturedPost[] = [
+  { id: 's3', title: 'A crossing, three in the morning', excerpt: 'Who is still walking, where they are going, and the man who sweeps up after them.', category: 'Issue 24', date: 'Nov 8', minutes: 12, author: 'Ruth Klein', hue: 220, image: photo('1555397430-57791c75748a', 900, 560) },
   { id: 's1', title: 'The night bakers of Naples', excerpt: 'Who makes the city’s bread between midnight and five, and why they would never do anything else.', category: 'Issue 24', date: 'Dec 1', minutes: 18, author: 'Giulia Russo', hue: 15, image: photo('1509440159596-0249088772ff', 900, 560) },
-  { id: 's2', title: 'Every bus stop in Lagos, drawn by hand', excerpt: 'An illustrator, a notebook and 1,400 stops.', category: 'Portfolio', date: 'Nov 20', minutes: 6, author: 'Tunde Ade', hue: 45, image: photo('1541702467897-41915a07d3a7', 900, 560) },
-  { id: 's3', title: 'The last lift operator in New York', excerpt: 'Forty-one years going up and down, and the stories he heard.', category: 'Issue 24', date: 'Nov 8', minutes: 12, author: 'Ruth Klein', hue: 220, image: photo('1535391879778-3bae11d29a24', 900, 560) },
+  { id: 's2', title: 'Everyone on the last number 11', excerpt: 'A photographer rode it every night for a year. Forty portraits, one bus.', category: 'Portfolio', date: 'Nov 20', minutes: 6, author: 'Tunde Ade', hue: 45, image: photo('1558247975-9322a2a81bf1', 900, 560) },
 ]
 
 export const perks: BentoTile[] = [

@@ -2,7 +2,7 @@
 // Generated from registry/templates.mjs: edit it, then run `pnpm generate`.
 import type { CSSProperties } from 'react'
 import { NavbarMega } from '@registry/react/navbar-mega'
-import { HeroWaitlist } from '@registry/react/hero-waitlist'
+import { HeroAnswer } from '@registry/react/hero-answer'
 import { LogosMarquee } from '@registry/react/logos-marquee'
 import { FeaturesScroll } from '@registry/react/features-scroll'
 import { FeaturesBento } from '@registry/react/features-bento'
@@ -10,21 +10,21 @@ import { FeaturesCompare } from '@registry/react/features-compare'
 import { TestimonialsMarquee } from '@registry/react/testimonials-marquee'
 import { PricingToggle } from '@registry/react/pricing-toggle'
 import { FaqSearch } from '@registry/react/faq-search'
-import { CtaDownload } from '@registry/react/cta-download'
+import { CtaBanner } from '@registry/react/cta-banner'
 import { FooterNewsletter } from '@registry/react/footer-newsletter'
 import { Galaxy } from '@registry/react/galaxy'
 import { Nebula } from '@registry/react/nebula'
-import { bento, faqs, footer, labs, menus, plans, platforms, steps, versus, voices, theme } from '../template-content/ai-agent'
+import { bento, faqs, footer, labs, menus, plans, questions, steps, versus, voices, theme } from '../template-content/ai-agent'
 
-// AI research agent: Lumen, an AI that reads 400 sources and cites every sentence: a deep violet page on a drifting galaxy, a mega menu, a waitlist hero, the method told as you scroll, a bento, a comparison and a download on a nebula.
+// AI research agent: Lumen, an AI that reads 400 sources and cites every sentence: a hero that answers a question in front of you, each number opening its source, on a drifting galaxy; then the method step by step, a comparison, plans and a sign-off on a nebula.
 export function Example() {
   return (
     <div data-slot="template-page">
       <main data-template="ai-agent" data-us-scheme="dark" style={theme as CSSProperties}>
-        <div data-slot="template-section"><NavbarMega brand={'Lumen'} menus={menus} links={['Pricing', 'Research']} cta={'Try Lumen'} /></div>
+        <div data-slot="template-section"><NavbarMega brand={'Lumen'} menus={menus} links={['Pricing', 'Research']} cta={'Start free'} /></div>
         <div data-slot="template-section" data-backdrop="galaxy">
           <Galaxy speed={0.5} />
-          <HeroWaitlist heading={'Research that cites its sources'} subheading={'Ask a real question. Lumen reads four hundred papers, filings and pages, argues with itself, and hands you two pages where every sentence links to its source.'} badge={'Lumen 2 is in private beta'} count={18412} avatars={['HI', 'AO', 'JH', 'LF', 'MC']} button={'Join the beta'} />
+          <HeroAnswer heading={'Research that cites its sources'} questions={questions} subheading={'Lumen reads four hundred papers and filings, argues with itself, and links every sentence to the line it came from.'} primary={'Start free'} note={'Five reports a month, no card.'} questionsLabel={'Try a question'} />
         </div>
         <div data-slot="template-section"><LogosMarquee logos={labs} heading={'Used by research teams at'} /></div>
         <div data-slot="template-section"><FeaturesScroll heading={'From question to cited brief'} items={steps} subheading={'Scroll through what happens in the nine minutes after you hit enter.'} /></div>
@@ -35,7 +35,7 @@ export function Example() {
         <div data-slot="template-section"><FaqSearch title={'Before you ask Lumen'} items={faqs} subtitle={'Ask us these first.'} /></div>
         <div data-slot="template-section" data-backdrop="nebula">
           <Nebula />
-          <CtaDownload heading={'Lumen on your desktop'} platforms={platforms} subheading={'Run it on files that never leave your laptop: contracts, lab notebooks, board packs.'} app={'Lumen'} version={'2.0 beta'} />
+          <CtaBanner title={'Bring the question you’ve been putting off'} subtitle={'Nine minutes from now you’ll have two pages, and every line will hold.'} primary={'Start free'} />
         </div>
         <div data-slot="template-section"><FooterNewsletter brand={'Lumen'} columns={footer} tagline={'Research that cites its sources.'} note={'Made in Edinburgh'} heading={'The monthly reading list'} text={'Ten papers our users could not stop citing. One email a month.'} placeholder={'you@lab.org'} /></div>
       </main>

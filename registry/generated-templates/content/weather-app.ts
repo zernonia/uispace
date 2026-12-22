@@ -12,9 +12,9 @@ export const screens: PhoneScreen[] = [
 ]
 
 export const story: ScrollFeature[] = [
-  { id: 'n1', title: 'Rain, to the minute', text: 'Radar from four agencies, blended, so Nimbus can say “rain at 15:40” and be right.', hue: 220, stat: '±4 min' },
-  { id: 'n2', title: 'What to wear, not just degrees', text: 'Wind, damp and sun feel different. Nimbus turns them into a coat, a jumper or neither.', hue: 180, stat: '1 glance' },
-  { id: 'n3', title: 'Plans that move with the weather', text: 'Tell it about the run or the picnic and it nudges you toward the dry hour.', hue: 40, stat: '+1 dry hour' },
+  { id: 'n1', title: 'Rain, to the minute', text: 'Radar from four agencies, blended, so Nimbus can say “rain at 15:40” and be right.', hue: 220, stat: '±4 min', lines: [{ id: 'a', label: '15:00', meta: 'dry', tone: 'good' }, { id: 'b', label: '15:40', meta: 'rain starts', tone: 'accent' }, { id: 'c', label: '16:25', meta: 'stops', tone: 'good' }] },
+  { id: 'n2', title: 'What to wear, not just degrees', text: 'Wind, damp and sun feel different. Nimbus turns them into a coat, a jumper or neither.', hue: 180, stat: '1 glance', lines: [{ id: 'a', label: 'Out now', meta: '11°, feels 7°' }, { id: 'b', label: 'Wear', meta: 'the big coat', tone: 'accent' }, { id: 'c', label: 'Tonight', meta: 'add a scarf' }] },
+  { id: 'n3', title: 'Plans that move with the weather', text: 'Tell it about the run or the picnic and it nudges you toward the dry hour.', hue: 40, stat: '+1 dry hour', lines: [{ id: 'a', label: 'Run, 17:00', meta: 'wet', tone: 'bad' }, { id: 'b', label: 'Move it to 18:10', meta: 'dry', tone: 'good' }, { id: 'c', label: 'Picnic, Saturday', meta: 'looks fine', tone: 'good' }] },
 ]
 
 export const reviews: Review[] = [

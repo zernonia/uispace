@@ -9,7 +9,7 @@
   import IntegrationsGrid from '@registry/svelte/integrations-grid.svelte'
   import PricingSlider from '@registry/svelte/pricing-slider.svelte'
   import TestimonialsMarquee from '@registry/svelte/testimonials-marquee.svelte'
-  import CtaEmail from '@registry/svelte/cta-email.svelte'
+  import CtaBanner from '@registry/svelte/cta-banner.svelte'
   import FooterColumns from '@registry/svelte/footer-columns.svelte'
   import { bento, footer, included, integrations, minutes, nav, steps, teams, testimonials, themeStyle } from '../template-content/developer-tool'
 </script>
@@ -24,7 +24,7 @@
     <div data-slot="template-section"><IntegrationsGrid title={'Plugs into the stack you have'} items={integrations} subtitle={'Git hosts, databases, issue trackers and the tools that test it all.'} /></div>
     <div data-slot="template-section"><PricingSlider title={'Pay for build minutes, nothing else'} unit={'build minutes a month'} stops={minutes} cta={'Deploy a preview'} subtitle={'Previews, seats and database branches are unlimited on every plan.'} index={2} features={included} /></div>
     <div data-slot="template-section"><TestimonialsMarquee title={'Reviewers click links now'} items={testimonials} /></div>
-    <div data-slot="template-section"><CtaEmail title={'Get the changelog, monthly'} subtitle={'What shipped, what broke and what we learned. No marketing.'} placeholder={'you@company.dev'} button={'Subscribe'} /></div>
+    <div data-slot="template-section"><CtaBanner title={'Your next pull request could have a URL'} subtitle={'500 build minutes a month, free. No card, no YAML.'} primary={'Deploy a preview'} /></div>
     <div data-slot="template-section"><FooterColumns brand={'kiln'} columns={footer} tagline={'Preview deployments for every pull request.'} legal={'© 2026 Kiln Systems, Inc.'} /></div>
   </main>
 </div>

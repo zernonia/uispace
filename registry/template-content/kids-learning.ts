@@ -7,6 +7,9 @@ const photo = (id: string, w: number, h: number) => `https://images.unsplash.com
 
 export const nav = [{ id: 'games', label: 'Games' }, { id: 'parents', label: 'For parents' }, { id: 'schools', label: 'For schools' }]
 
+export const rounds = [[6, 3, 4, 8], [2, 5, 7, 5], [1, 9, 6, 2], [3, 4, 3, 8]]
+export const cheers = ['{sum} makes {goal}. Nice!', '{sum}: a perfect {goal}!', 'You found it: {sum}.', 'Three numbers can make {goal} too!']
+
 export const how = [
   { id: 'h1', title: 'Play for ten minutes', text: 'Short, silly games about numbers, shapes and patterns. No ads, no timers, no shouting.' },
   { id: 'h2', title: 'Pebble adjusts', text: 'Every answer teaches it what your child is ready for next, so it is never too easy or too hard.' },
@@ -24,9 +27,9 @@ export const library: Resource[] = [
   { id: 'l1', title: 'Number bonds with the octopus', text: 'Eight arms, ten fish. Who gets fed?', kind: 'Video', minutes: 4, image: photo('1771765767087-ce71e4a7916a', 640, 400) },
   { id: 'l2', title: 'Times tables without tears', text: 'A guide for parents, with games for the car.', kind: 'Guide', minutes: 6, image: photo('1503676260728-1c00da094a0b', 640, 400) },
   { id: 'l3', title: 'Printable pattern cards', text: 'Thirty cards for the kitchen table.', kind: 'Template', image: photo('1605627079912-97c3810a11a4', 640, 400) },
-  { id: 'l4', title: 'Fractions with pizza', text: 'A live lesson, with real pizza at the end.', kind: 'Webinar', minutes: 30, image: photo('1613950190144-4f2a84c75e8c', 640, 400) },
+  { id: 'l4', title: 'Fractions with pizza', text: 'A live lesson, with real pizza at the end.', kind: 'Webinar', minutes: 30, image: photo('1513104890138-7c749659a591', 640, 400) },
   { id: 'l5', title: 'Shapes hunt around the house', text: 'How many hexagons can you find?', kind: 'Guide', minutes: 3, image: photo('1541692641319-981cc79ee10a', 640, 400) },
-  { id: 'l6', title: 'Counting songs', text: 'Six songs that sneak in skip-counting.', kind: 'Video', minutes: 12, image: photo('1613950190144-4f2a84c75e8c', 640, 400) },
+  { id: 'l6', title: 'Counting songs', text: 'Six songs that sneak in skip-counting.', kind: 'Video', minutes: 12, image: photo('1514119412350-e174d90d280e', 640, 400) },
 ]
 
 export const parents = [
