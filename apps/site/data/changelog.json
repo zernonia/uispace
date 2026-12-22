@@ -3,6 +3,24 @@
   "date": "2026-12-22",
   "notes": [
    {
+    "text": "Finish issue #1: desktop layouts, contrast over photos, slow WebGL, Safari tables",
+    "kind": "improved",
+    "pro": false,
+    "commit": "7a4b370"
+   },
+   {
+    "text": "Refresh card pictures and anatomy drawings",
+    "kind": "improved",
+    "pro": false,
+    "commit": "d6d61bf"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "290da35"
+   },
+   {
     "text": "Fix phone overflow, navigation, accessibility and map speed (#1)",
     "kind": "fixed",
     "pro": false,
