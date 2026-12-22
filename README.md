@@ -35,7 +35,7 @@
 | [Motion](https://uispace.dev/browse/animated/) | 29 | swipe deck, number ticker, dock, marquee, sortable list |
 | [Charts](https://uispace.dev/browse/chart/) | 23 | area, bar, radar, gauge, funnel, heatmap |
 | [Maps](https://uispace.dev/browse/map/) | 9 | choropleth, globe, route, cluster, heatmap |
-| [Blocks](https://uispace.dev/browse/block/) | 141 | heroes, pricing, dashboards, settings, checkout |
+| [Blocks](https://uispace.dev/browse/block/) | 144 | heroes, pricing, dashboards, settings, checkout |
 | [Templates](https://uispace.dev/browse/template/) | 15 | SaaS landing, developer tool, analytics dashboard |
 | Scenes ([Three.js](https://uispace.dev/browse/three/), [WebGL](https://uispace.dev/browse/webgl/)) | 20 | galaxy, aurora, silk, starfield, topography |
 
