@@ -40,7 +40,7 @@ export function createHeroGame(options: Options) {
         prompt: say(p.prompt ?? ''), stars: l.stars, starsLabel: `${l.stars} ${l.stars === 1 ? 'star' : 'stars'}`, won: l.won, sum,
         cells: Array.from({ length: goal }, (_, i) => ({ id: `${i}`, c: `${fill[i] ?? 0}`, on: i < fill.length })),
         numbers: numbers.map((n, i) => ({ id: `${l.round}-${i}`, i, n, c: `${i % 5}`, on: l.picks.includes(i) })),
-        message: l.won ? say(cheers[l.round % Math.max(1, cheers.length)] ?? '') : l.over ? say(p.over ?? '') : chosen.length ? `${chosen.join(' + ')} = ${sum}` : '',
+        message: l.won ? say(cheers[l.round % Math.max(1, cheers.length)] ?? '') : l.over ? say(p.over ?? '') : chosen.length > 1 ? `${chosen.join(' + ')} = ${sum}` : chosen.length ? `${sum}` : '',
       }
     },
     actions: (ctx) => ({

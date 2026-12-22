@@ -264,7 +264,9 @@ for (const scheme of heightsOnly ? ['light'] : SCHEMES) {
       await document.fonts.ready
       await new Promise((r) => setTimeout(r, 1800)) // entrance motion settles
       // A hero that plays its own example is shown with it done.
-      if (document.querySelector('#us-shot :is([data-slot=hero-request], [data-slot=hero-calendar])')) await new Promise((r) => setTimeout(r, 3600))
+      if (document.querySelector('#us-shot :is([data-slot=hero-request], [data-slot=hero-calendar], [data-slot=hero-answer], [data-slot=hero-notes], [data-slot=hero-issue])')) await new Promise((r) => setTimeout(r, 3600))
+      // A game mid-play says more than an empty board.
+      for (const i of [0, 1]) { const b = document.querySelectorAll('#us-shot [data-slot=hero-game-numbers] button')[i]; if (b) { b.click(); await new Promise((r) => setTimeout(r, 500)) } }
       // A page on a scene: wait for the first one to have drawn.
       const scene = document.querySelector('#us-shot [data-backdrop] canvas')
       for (let t = 0; scene && Number(scene.dataset.frames ?? 0) < 6 && t < 60; t++) await new Promise((r) => setTimeout(r, 200))

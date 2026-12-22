@@ -18,7 +18,7 @@
 
 # uispace
 
-**Animated UI for every framework.** 382 components, blocks, charts, maps and page templates for **React, Vue, Svelte, Solid, Angular and Web Components**. You copy them into your project and they are yours to change.
+**Animated UI for every framework.** 388 components, blocks, charts, maps and page templates for **React, Vue, Svelte, Solid, Angular and Web Components**. You copy them into your project and they are yours to change.
 
 <p align="center">
   <a href="https://uispace.dev/c/swipe-deck/"><img src=".github/media/swipe-deck.gif" alt="A swipe deck: photo cards thrown to the side with a spring" width="49%"></a>
@@ -40,7 +40,7 @@
 | [Motion](https://uispace.dev/browse/animated/) | 29 | swipe deck, number ticker, dock, marquee, sortable list |
 | [Charts](https://uispace.dev/browse/chart/) | 23 | area, bar, radar, gauge, funnel, heatmap |
 | [Maps](https://uispace.dev/browse/map/) | 9 | choropleth, globe, route, cluster, heatmap |
-| [Blocks](https://uispace.dev/browse/block/) | 144 | heroes, pricing, dashboards, settings, checkout |
+| [Blocks](https://uispace.dev/browse/block/) | 150 | heroes, pricing, dashboards, settings, checkout |
 | [Templates](https://uispace.dev/browse/template/) | 15 | SaaS landing, developer tool, analytics dashboard |
 | Scenes ([Three.js](https://uispace.dev/browse/three/), [WebGL](https://uispace.dev/browse/webgl/)) | 20 | galaxy, aurora, silk, starfield, topography |
 

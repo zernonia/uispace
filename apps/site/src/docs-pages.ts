@@ -241,6 +241,21 @@ const longDate = (d: string) => {
 type Release = { version: string; date: string; summary: string; upgrade: [string, string][]; highlights: string[] }
 export const RELEASES: Release[] = [
   {
+    version: '0.3.3',
+    date: '2026-12-23',
+    summary: 'Five more heroes you can try, a complete sign-in page, and seven redesigned templates.',
+    upgrade: [
+      ['Update core and theme together', 'The new blocks need both `@uispace/core` and `@uispace/theme` at 0.3.3.'],
+      ['Re-add a block to get its new options', 'Blocks you copied keep working. Re-add `hero-split`, `features-tabs`, `features-scroll`, `logos-cycle` or `logos-marquee` with your CLI to get pictures and marks.'],
+    ],
+    highlights: [
+      'New blocks: `hero-answer` (an AI answer that arrives sentence by sentence, each number lighting the source behind it), `hero-issue` (a magazine whose pages you pull and turn), `hero-game` (tap numbers until they make ten), `hero-projects` (a portfolio list that wipes between full-height photos), `hero-notes` (scattered notes that sort themselves into findings) and `auth-split` (sign in, sign up and a lost password in one form that changes in place).',
+      'Seven templates are redesigned around them: Company, Blog and changelog, Sign-in, AI research agent, Print magazine, Architecture practice and Kids learning. Developer tool now ends on its sign-up.',
+      'Pictures where blocks used to draw: `hero-split` takes an `image`, `features-tabs` an `image` per tab, and `features-scroll` an `image` or a few `lines` per step.',
+      '`logos-cycle` and `logos-marquee` draw a simple mark beside each name, or show your own files with `{ name, src }`.',
+    ],
+  },
+  {
     version: '0.3.2',
     date: '2026-12-22',
     summary: 'Three heroes you can try, safer layouts on phones, and faster WebGL.',

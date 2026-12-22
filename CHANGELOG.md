@@ -2,6 +2,22 @@
 
 Release notes for the uispace packages. The day-by-day log is on the site: https://uispace.dev/changelog/
 
+## 0.3.3 (23 December 2026)
+
+Five more heroes you can try, a complete sign-in page, and seven redesigned templates.
+
+### Upgrading from 0.3.2
+
+1. **Update core and theme together.** The new blocks need both `@uispace/core` and `@uispace/theme` at 0.3.3.
+2. **Re-add a block to get its new options.** Blocks you copied keep working. Re-add `hero-split`, `features-tabs`, `features-scroll`, `logos-cycle` or `logos-marquee` with your CLI to get pictures and marks.
+
+### Highlights
+
+- New blocks: `hero-answer` (an AI answer that arrives sentence by sentence, each number lighting the source behind it), `hero-issue` (a magazine whose pages you pull and turn), `hero-game` (tap numbers until they make ten), `hero-projects` (a portfolio list that wipes between full-height photos), `hero-notes` (scattered notes that sort themselves into findings) and `auth-split` (sign in, sign up and a lost password in one form that changes in place).
+- Seven templates are redesigned around them: Company, Blog and changelog, Sign-in, AI research agent, Print magazine, Architecture practice and Kids learning. Developer tool now ends on its sign-up.
+- Pictures where blocks used to draw: `hero-split` takes an `image`, `features-tabs` an `image` per tab, and `features-scroll` an `image` or a few `lines` per step.
+- `logos-cycle` and `logos-marquee` draw a simple mark beside each name, or show your own files with `{ name, src }`.
+
 ## 0.3.2 (22 December 2026)
 
 Three heroes you can try, safer layouts on phones, and faster WebGL.
