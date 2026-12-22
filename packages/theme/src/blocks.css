@@ -465,6 +465,7 @@
 
   /* Pricing with a period switch */
   [data-part="pricing-toggle-switch"] {
+    display: flex;
     width: max-content;
     margin: -12px auto 36px;
     border-radius: 999px;
@@ -1154,8 +1155,11 @@
   }
 
   [data-slot="footer-columns-column"] {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+
     & h3 {
-      margin-bottom: 12px;
       font-size: 0.8125rem;
       font-weight: 600;
     }
@@ -1196,6 +1200,9 @@
   [data-slot="footer-columns-social"] {
     display: flex;
     gap: 6px;
+
+    & [data-icon="instagram"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Crect x='3' y='3' width='18' height='18' rx='5'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M17.5 6.5h.01' stroke-linecap='round' stroke-width='2.5'/%3E%3C/svg%3E"); }
+    & [data-icon="linkedin"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M5 10v9M5 5.5v.01M10 19v-9M10 14a4 4 0 0 1 8 0v5'/%3E%3C/svg%3E"); }
 
     & a {
       display: grid;

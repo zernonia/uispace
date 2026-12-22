@@ -37,7 +37,7 @@ export default defineComponent({
       use(Steps, { ':items': 'state.steps', ':current': 'state.current' }),
       el('ol', { 'data-slot': 'sign-contract-terms' }, [each('t', 'state.terms', 't.id', el('li', {}, [text('t.t')]))]),
       el('div', { 'data-slot': 'sign-contract-pad', ':data-signed': "state.signed ? '' : undefined" }, [use(SignaturePad, { '@change': 'controller.drawn($event.empty)' }), el('small', {}, ['Sign as ', text('state.signer')])]),
-      el('div', { 'data-slot': 'block-actions' }, [el('button', { type: 'button', 'data-slot': 'button', ':disabled': '!state.canSign', '@click': 'controller.sign()' }, [text("state.signed ? 'Signed' : 'Sign'")])]),
+      el('div', { 'data-slot': 'block-actions' }, [el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'solid', ':disabled': '!state.canSign', '@click': 'controller.sign()' }, [text("state.signed ? 'Signed' : 'Sign'")])]),
     ]),
   ]),
   demo: { imports: ['contractTerms'], props: { heading: "'One signature away'", subheading: "''", title: "'Contractor agreement — Northwind'", terms: 'contractTerms' }, events: { sign: '`Signed by ${e.name}`' } },

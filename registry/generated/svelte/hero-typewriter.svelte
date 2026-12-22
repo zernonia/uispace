@@ -60,7 +60,7 @@
     <p data-slot="hero-typewriter-sub">{view.subheading}</p>
   {/if}
   <div data-slot="block-actions">
-    <button type="button" data-slot="button" onclick={() => controller.action('primary')}>{view.primary}</button>
+    <button type="button" data-slot="button" data-variant="solid" onclick={() => controller.action('primary')}>{view.primary}</button>
     <button type="button" data-slot="button" data-variant="outline" onclick={() => controller.action('secondary')}>{view.secondary}</button>
   </div>
   {#if view.logos.length}

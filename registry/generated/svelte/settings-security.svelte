@@ -53,7 +53,7 @@
       <PasswordStrength label="New password" onscore={($event) => controller.score($event.score, $event.strong)} />
       <div data-slot="block-actions">
         <small>{view.hint}</small>
-        <button type="button" data-slot="button" disabled={!view.strong} data-saved={view.saved ? '' : undefined} onclick={() => controller.save()}>{view.saveLabel}</button>
+        <button type="button" data-slot="button" data-variant="solid" disabled={!view.strong} data-saved={view.saved ? '' : undefined} onclick={() => controller.save()}>{view.saveLabel}</button>
       </div>
     </div>
     <article data-slot="block-panel" data-panel="twofactor">

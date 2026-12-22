@@ -48,7 +48,7 @@
   {/if}
   <div data-slot="api-explorer-bar">
     <NativeSelect options={view.options} value={view.id} onvaluechange={($event) => controller.pick($event.value)} />
-    <button type="button" data-slot="button" disabled={view.loading} onclick={() => controller.send()}>
+    <button type="button" data-slot="button" data-variant="solid" disabled={view.loading} onclick={() => controller.send()}>
       {#if view.loading}
         <Spinner size="sm" label="Sending" />
       {/if}

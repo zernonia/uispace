@@ -36,7 +36,7 @@ import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
             <p data-slot="feedback-form-label">What about?</p>
             <us-toggle-group [items]="state().topics" [value]="state().picked" [multiple]="true" (valueChange)="controller.topics($event.value)"></us-toggle-group>
             <textarea data-slot="textarea" name="note" placeholder="Anything else? (optional)" aria-label="Note"></textarea>
-            <button type="submit" data-slot="button" [disabled]="!state().canSend">Send feedback</button>
+            <button type="submit" data-slot="button" data-variant="solid" [disabled]="!state().canSend">Send feedback</button>
           </form>
         }
       </div>

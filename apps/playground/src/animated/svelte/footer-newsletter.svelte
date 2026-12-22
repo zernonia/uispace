@@ -8,4 +8,4 @@
 
 </script>
 
-<FooterNewsletter brand={'uispace'} tagline={'Motion-first components for every framework.'} columns={newsletterColumns} note={'Made in Kuala Lumpur'} onsubscribe={(e) => log(`Subscribed ${e.email}`)} onnavigate={(e) => log(`Go to ${e.label}`)} />
+<FooterNewsletter brand={'uispace'} tagline={'Motion-first components for every framework.'} columns={newsletterColumns} note={'Made in Kuala Lumpur'} heading={'Get the monthly drop'} text={'New components, blocks and the stories behind them. One email a month.'} onsubscribe={(e) => log(`Subscribed ${e.email}`)} onnavigate={(e) => log(`Go to ${e.label}`)} />

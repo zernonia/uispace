@@ -4,11 +4,14 @@
   import { onMount, untrack } from 'svelte'
   import { createFooterNewsletter, type FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 
-  let { brand, tagline, columns, note, onsubscribe, onnavigate, class: className }: {
+  let { brand, tagline, columns, note, heading, text, placeholder, onsubscribe, onnavigate, class: className }: {
     brand: string
     tagline?: string
     columns: FooterColumn[]
     note?: string
+    heading?: string
+    text?: string
+    placeholder?: string
     onsubscribe?: (event: { email: string }) => void
     onnavigate?: (event: { label: string }) => void
     class?: string
@@ -19,6 +22,9 @@
     tagline: untrack(() => tagline),
     columns: untrack(() => columns),
     note: untrack(() => note),
+    heading: untrack(() => heading),
+    text: untrack(() => text),
+    placeholder: untrack(() => placeholder),
     onSubscribe: (event) => onsubscribe?.(event),
     onNavigate: (event) => onnavigate?.(event),
   })
@@ -30,6 +36,9 @@
   $effect(() => controller.setTagline(tagline))
   $effect(() => controller.setColumns(columns))
   $effect(() => controller.setNote(note))
+  $effect(() => controller.setHeading(heading))
+  $effect(() => controller.setText(text))
+  $effect(() => controller.setPlaceholder(placeholder))
   onMount(() => {
     Reflect.set(root, Symbol.for('uispace'), { name: 'footer-newsletter', controller: controller, agent: {'actions':{'navigate':'Follow a footer link: pass its label.','top':'Scroll back to the top of the page.'}} })
     controller.mount(root)
@@ -43,14 +52,14 @@
 <footer data-slot="footer-newsletter" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="footer-newsletter-signup">
     <div>
-      <h2>Get the monthly drop</h2>
-      <p>
-        New components, blocks and the stories behind them. One email a month.
-      </p>
+      <h2>{view.heading}</h2>
+      {#if view.text}
+        <p>{view.text}</p>
+      {/if}
     </div>
     {#if !view.done}
       <form data-slot="footer-newsletter-form" novalidate>
-        <input type="email" name="email" autocomplete="email" placeholder="you@company.com" aria-label="Email address" aria-invalid={view.error ? 'true' : undefined} />
+        <input type="email" name="email" autocomplete="email" aria-label="Email address" placeholder={view.placeholder} aria-invalid={view.error ? 'true' : undefined} />
         <button type="submit" data-slot="button" data-variant="solid">Subscribe</button>
         <small aria-live="polite">{view.error}</small>
       </form>

@@ -51,6 +51,7 @@ export function mount(root: HTMLElement) {
   Object.assign(b1, { title: 'Stops the attack, not just the alert' })
   Object.assign(b1, { subtitle: 'Bastion runs beside your services and blocks injection, SSRF and leaked keys as they happen, with under a millisecond of overhead.' })
   Object.assign(b1, { command: 'curl -fsSL bastion.sh | sh' })
+  Object.assign(b1, { output: 'Ready. Import the component and press save.' })
   Object.assign(b1, { primary: 'Read the docs' })
   const s1 = document.createElement('us-code-rain')
   Object.assign(s1, { speed: 0.6 })

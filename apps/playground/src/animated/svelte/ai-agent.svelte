@@ -35,6 +35,6 @@
       <Nebula />
       <CtaDownload heading={'Lumen on your desktop'} subheading={'Run it on files that never leave your laptop: contracts, lab notebooks, board packs.'} app={'Lumen'} version={'2.0 beta'} platforms={platforms} />
     </div>
-    <div data-slot="template-section"><FooterNewsletter brand={'Lumen'} tagline={'Research that cites its sources.'} columns={footer} note={'Made in Edinburgh'} /></div>
+    <div data-slot="template-section"><FooterNewsletter brand={'Lumen'} tagline={'Research that cites its sources.'} columns={footer} note={'Made in Edinburgh'} heading={'The monthly reading list'} text={'Ten papers our users could not stop citing. One email a month.'} placeholder={'you@lab.org'} /></div>
   </main>
 </div>

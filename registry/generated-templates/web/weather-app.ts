@@ -74,6 +74,8 @@ export function mountWeatherAppPage(root: HTMLElement) {
   Object.assign(b6, { tagline: 'Weather, translated.' })
   Object.assign(b6, { columns: footer })
   Object.assign(b6, { note: 'Made in Edinburgh, where it rains' })
+  Object.assign(b6, { heading: 'Get the monthly drop' })
+  Object.assign(b6, { text: 'New components, blocks and the stories behind them. One email a month.' })
   main.append(section(b0), section(b1, s1, 'rain-glass'), section(b2), section(b3), section(b4), section(b5, s5, 'bird-flock'), section(b6))
   root.append(main)
 }

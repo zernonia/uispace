@@ -58,7 +58,7 @@ export function LaunchCountdown(props: LaunchCountdownProps) {
       <FlipClock to={state().to} />
       <Show when={state().joined} fallback={<form data-slot="launch-countdown-form" novalidate="">
         <input data-slot="input" type="email" name="email" placeholder="you@company.com" aria-label="Email" autocomplete="email" />
-        <button type="submit" data-slot="button">{state().button}</button>
+        <button type="submit" data-slot="button" data-variant="solid">{state().button}</button>
       </form>}>
         <p data-slot="launch-countdown-thanks" role="status">{state().thanks}</p>
       </Show>

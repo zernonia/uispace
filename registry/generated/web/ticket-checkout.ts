@@ -209,6 +209,7 @@ export class TicketCheckoutElement extends HTMLElement {
     const n38 = document.createElement('button')
     n38.setAttribute('type', "submit")
     n38.setAttribute('data-slot', "button")
+    n38.setAttribute('data-variant', "solid")
     const n39 = document.createTextNode('')
     n38.append(n39)
     n12.append(n38)

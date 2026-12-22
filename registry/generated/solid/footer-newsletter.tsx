@@ -8,6 +8,9 @@ export interface FooterNewsletterProps {
   tagline?: string
   columns: FooterColumn[]
   note?: string
+  heading?: string
+  text?: string
+  placeholder?: string
   onSubscribe?: (event: { email: string }) => void
   onNavigate?: (event: { label: string }) => void
 
@@ -21,6 +24,9 @@ export function FooterNewsletter(props: FooterNewsletterProps) {
     tagline: props.tagline,
     columns: props.columns,
     note: props.note,
+    heading: props.heading,
+    text: props.text,
+    placeholder: props.placeholder,
     onSubscribe: (event) => props.onSubscribe?.(event),
     onNavigate: (event) => props.onNavigate?.(event),
   })
@@ -32,6 +38,9 @@ export function FooterNewsletter(props: FooterNewsletterProps) {
   createEffect(() => props.tagline, (value) => controller.setTagline(value))
   createEffect(() => props.columns, (value) => controller.setColumns(value))
   createEffect(() => props.note, (value) => controller.setNote(value))
+  createEffect(() => props.heading, (value) => controller.setHeading(value))
+  createEffect(() => props.text, (value) => controller.setText(value))
+  createEffect(() => props.placeholder, (value) => controller.setPlaceholder(value))
   onSettled(() => {
     Reflect.set(root, Symbol.for('uispace'), { name: 'footer-newsletter', controller: controller, agent: {'actions':{'navigate':'Follow a footer link: pass its label.','top':'Scroll back to the top of the page.'}} })
     controller.mount(root)
@@ -45,17 +54,17 @@ export function FooterNewsletter(props: FooterNewsletterProps) {
     <footer data-slot="footer-newsletter" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <div data-slot="footer-newsletter-signup">
         <div>
-          <h2>Get the monthly drop</h2>
-          <p>
-            New components, blocks and the stories behind them. One email a month.
-          </p>
+          <h2>{state().heading}</h2>
+          <Show when={state().text}>
+            <p>{state().text}</p>
+          </Show>
         </div>
         <Show when={!state().done} fallback={<p data-slot="footer-newsletter-thanks" role="status">
           <i aria-hidden="true"></i>
           Thanks! Check your inbox to confirm.
         </p>}>
           <form data-slot="footer-newsletter-form" novalidate="">
-            <input type="email" name="email" autocomplete="email" placeholder="you@company.com" aria-label="Email address" aria-invalid={state().error ? 'true' : undefined} />
+            <input type="email" name="email" autocomplete="email" aria-label="Email address" placeholder={state().placeholder} aria-invalid={state().error ? 'true' : undefined} />
             <button type="submit" data-slot="button" data-variant="solid">Subscribe</button>
             <small aria-live="polite">{state().error}</small>
           </form>

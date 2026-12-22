@@ -8,7 +8,7 @@ export function mount(root: HTMLElement) {
 
   const el = document.createElement('us-events-list') as EventsListElement
   const apply = () => {
-    el.heading = 'Meet the team'
+    el.heading = 'Come and say hello'
     el.subheading = 'Workshops, office hours and meetups, online and in a city near you.'
     el.events = upcomingEvents
   }

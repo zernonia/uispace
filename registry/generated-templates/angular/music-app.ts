@@ -30,7 +30,7 @@ import { features, footer, platforms, reviews, screens, sessions, themeStyle } f
         <us-point-wave></us-point-wave>
         <us-cta-download [heading]="'Press play on focus'" [subheading]="'Free for a month, then less than a coffee.'" [app]="'Wavelength'" [version]="'5.2'" [platforms]="platforms"></us-cta-download>
       </div>
-      <div data-slot="template-section"><us-footer-newsletter [brand]="'Wavelength'" [tagline]="'Music that knows what you are doing.'" [columns]="footer" [note]="'Made in Amsterdam'"></us-footer-newsletter></div>
+      <div data-slot="template-section"><us-footer-newsletter [brand]="'Wavelength'" [tagline]="'Music that knows what you are doing.'" [columns]="footer" [note]="'Made in Amsterdam'" [heading]="'Get the monthly drop'" [text]="'New components, blocks and the stories behind them. One email a month.'"></us-footer-newsletter></div>
     </main>
   `,
 })

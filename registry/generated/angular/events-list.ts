@@ -16,11 +16,13 @@ import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
         <h2>{{ state().heading }}</h2>
         <p>{{ state().subheading }}</p>
       </header>
-      <div uiRadioGroup [value]="state().filterPick" data-part="events-list-chips" data-variant="chips" aria-label="Where" (valueChange)="controller.filter($any($event))">
-        @for (c of state().chips; track c.id) {
-          <button uiRadio [value]="c.id">{{ c.label }}</button>
-        }
-      </div>
+      @if (state().filters) {
+        <div uiRadioGroup [value]="state().filterPick" data-part="events-list-chips" data-variant="chips" aria-label="Where" (valueChange)="controller.filter($any($event))">
+          @for (c of state().chips; track c.id) {
+            <button uiRadio [value]="c.id">{{ c.label }}</button>
+          }
+        </div>
+      }
       <div data-slot="events-list-body">
         @for (g of state().groups; track g.id) {
           <section data-slot="events-list-month">

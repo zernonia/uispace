@@ -20,8 +20,13 @@ import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
         <div data-slot="onboarding-welcome-viewport">
           <div data-slot="onboarding-welcome-track" [style.--shift]="state().shift">
             <div data-slot="onboarding-welcome-step" [attr.aria-hidden]="state().step !== 0 ? 'true' : undefined">
-              <h2>Welcome to {{ state().product }}. What do you do?</h2>
-              <p>We’ll tune examples and templates to fit.</p>
+              <h2>
+                @if (state().product) {
+                  <span>Welcome to {{ state().product }}. </span>
+                }
+                {{ state().question }}
+              </h2>
+              <p>{{ state().hint }}</p>
               <div uiRadioGroup [value]="state().rolePick" data-part="onboarding-welcome-chips" data-variant="chips" aria-label="Role" (valueChange)="controller.role($any($event))">
                 @for (r of state().roles; track r.id) {
                   <button uiRadio [value]="r.id" [style.--i]="r.i">
@@ -34,7 +39,7 @@ import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
               </div>
             </div>
             <div data-slot="onboarding-welcome-step" [attr.aria-hidden]="state().step !== 1 ? 'true' : undefined">
-              <h2>What are you building?</h2>
+              <h2>{{ state().next2 }}</h2>
               <p>Pick as many as you like. <b>{{ state().picked }}</b></p>
               <div data-slot="onboarding-welcome-chips" role="group" aria-label="Interests">
                 @for (x of state().interests; track x.id) {
@@ -54,7 +59,7 @@ import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
                 }
               </span>
               <h2>You’re all set</h2>
-              <p>We picked starters for {{ state().summary }}.</p>
+              <p>Starting with {{ state().summary }}.</p>
               <button type="button" data-slot="button" data-variant="ghost" data-size="sm" (click)="controller.restart()">Start over</button>
             </div>
           </div>
@@ -71,7 +76,10 @@ import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
 })
 export class OnboardingWelcome {
   readonly product = input<string>()
+  readonly question = input<string>()
+  readonly hint = input<string>()
   readonly roles = input.required<Choice[]>()
+  readonly interestsQuestion = input<string>()
   readonly interests = input.required<Choice[]>()
   readonly finish = output<{ role: string; interests: string[] }>()
   /** The class on <us-onboarding-welcome>, added to the root element's (the host lays out as display: contents). */
@@ -79,7 +87,10 @@ export class OnboardingWelcome {
 
   protected readonly controller = createOnboardingWelcome({
     product: undefined,
+    question: undefined,
+    hint: undefined,
     roles: [] as Choice[],
+    interestsQuestion: undefined,
     interests: [] as Choice[],
     onFinish: (event) => this.finish.emit(event),
   })
@@ -89,7 +100,10 @@ export class OnboardingWelcome {
     const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setProduct(this.product()))
+    effect(() => this.controller.setQuestion(this.question()))
+    effect(() => this.controller.setHint(this.hint()))
     effect(() => this.controller.setRoles(this.roles()))
+    effect(() => this.controller.setInterestsQuestion(this.interestsQuestion()))
     effect(() => this.controller.setInterests(this.interests()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="onboarding-welcome"]')!

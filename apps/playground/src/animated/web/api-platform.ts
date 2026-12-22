@@ -71,6 +71,7 @@ export function mount(root: HTMLElement) {
   Object.assign(b5, { stops: volume })
   Object.assign(b5, { index: 2 })
   Object.assign(b5, { features: included })
+  Object.assign(b5, { cta: 'Get API keys' })
   const s5 = document.createElement('us-constellation')
   Object.assign(s5, { speed: 0.5 })
   const b6 = document.createElement('us-footer-columns')

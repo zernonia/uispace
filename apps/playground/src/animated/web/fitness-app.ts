@@ -79,6 +79,8 @@ export function mount(root: HTMLElement) {
   Object.assign(b7, { tagline: 'Get stronger without guessing.' })
   Object.assign(b7, { columns: footer })
   Object.assign(b7, { note: 'Built in Stockholm' })
+  Object.assign(b7, { heading: 'Get the monthly drop' })
+  Object.assign(b7, { text: 'New components, blocks and the stories behind them. One email a month.' })
   main.append(section(b0), section(b1, s1, 'plasma'), section(b2), section(b3), section(b4), section(b5), section(b6, s6, 'ripple-rings'), section(b7))
   const page = document.createElement('div')
   page.dataset.slot = 'template-page'

@@ -53,7 +53,7 @@ export function HeroTypewriter(props: HeroTypewriterProps) {
         <p data-slot="hero-typewriter-sub">{state.subheading}</p>
       ) : null}
       <div data-slot="block-actions">
-        <button type="button" data-slot="button" onClick={() => controller.action('primary')}>{state.primary}</button>
+        <button type="button" data-slot="button" data-variant="solid" onClick={() => controller.action('primary')}>{state.primary}</button>
         <button type="button" data-slot="button" data-variant="outline" onClick={() => controller.action('secondary')}>{state.secondary}</button>
       </div>
       {state.logos.length ? (

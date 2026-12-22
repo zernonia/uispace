@@ -49,7 +49,7 @@ onBeforeUnmount(() => {
     <h1>{{ state.lead }} <Typewriter :words="state.words" /></h1>
     <p v-if="state.subheading" data-slot="hero-typewriter-sub">{{ state.subheading }}</p>
     <div data-slot="block-actions">
-      <button type="button" data-slot="button" @click="controller.action('primary')">{{ state.primary }}</button>
+      <button type="button" data-slot="button" data-variant="solid" @click="controller.action('primary')">{{ state.primary }}</button>
       <button type="button" data-slot="button" data-variant="outline" @click="controller.action('secondary')">{{ state.secondary }}</button>
     </div>
     <template v-if="state.logos.length">

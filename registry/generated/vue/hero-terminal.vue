@@ -4,7 +4,7 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createHeroTerminal } from '@uispace/core/blocks/hero-terminal'
 
-const props = defineProps<{ badge?: string; title: string; subtitle?: string; command: string; primary?: string }>()
+const props = defineProps<{ badge?: string; title: string; subtitle?: string; command: string; output?: string; primary?: string }>()
 const emit = defineEmits<{ copy: [event: { command: string }]; start: [event: { command: string }] }>()
 
 const controller = createHeroTerminal({
@@ -12,6 +12,7 @@ const controller = createHeroTerminal({
   title: props.title,
   subtitle: props.subtitle,
   command: props.command,
+  output: props.output,
   primary: props.primary,
   onCopy: (event) => emit('copy', event),
   onStart: (event) => emit('start', event),
@@ -24,6 +25,7 @@ watch(() => props.badge, (value) => controller.setBadge(value))
 watch(() => props.title, (value) => controller.setTitle(value))
 watch(() => props.subtitle, (value) => controller.setSubtitle(value))
 watch(() => props.command, (value) => controller.setCommand(value))
+watch(() => props.output, (value) => controller.setOutput(value))
 watch(() => props.primary, (value) => controller.setPrimary(value))
 onMounted(() => {
   Reflect.set(root.value!, Symbol.for('uispace'), { name: 'hero-terminal', controller: controller, agent: {'actions':{'copy':'Copy the install command.','start':'Follow the Get started button.'}} })
@@ -61,7 +63,7 @@ onBeforeUnmount(() => {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
           </button>
         </div>
-        <p v-if="state.done" data-slot="hero-terminal-output" aria-hidden="true">✓ Ready. Import a component and press save.</p>
+        <p v-if="state.done && state.output" data-slot="hero-terminal-output" aria-hidden="true">✓ {{ state.output }}</p>
         <span data-slot="sr-only" role="status">{{ state.copied ? 'Copied to clipboard' : '' }}</span>
       </div>
     </div>

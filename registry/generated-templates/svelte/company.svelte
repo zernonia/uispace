@@ -17,5 +17,5 @@
   <div data-slot="template-section"><TeamGrid title={'The whole studio'} subtitle={'No juniors on your project and nobody you won’t meet.'} members={team} /></div>
   <div data-slot="template-section"><LogosCycle heading={'Recent fieldwork for'} logos={clients} /></div>
   <div data-slot="template-section"><ContactForm title={'Tell us what you’re trying to learn'} subtitle={'A paragraph is plenty. Imogen reads every message herself.'} details={contact} /></div>
-  <div data-slot="template-section"><FooterColumns brand={'Fieldnote'} tagline={'Research studio, London and anywhere with a train station.'} columns={footer} legal={'© 2026 Fieldnote Research Ltd.'} /></div>
+  <div data-slot="template-section"><FooterColumns brand={'Fieldnote'} tagline={'Research studio, London and anywhere with a train station.'} columns={footer} legal={'© 2026 Fieldnote Research Ltd.'} social={['LinkedIn', 'Instagram']} /></div>
 </main>

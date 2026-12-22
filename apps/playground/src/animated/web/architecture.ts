@@ -62,7 +62,7 @@ export function mount(root: HTMLElement) {
   Object.assign(b3, { subheading: 'Four habits we will not give up.' })
   Object.assign(b3, { eyebrow: 'Practice' })
   Object.assign(b3, { items: principles })
-  Object.assign(b3, { button: 'Read the architecture' })
+  Object.assign(b3, { button: 'See a project’s first year' })
   const b4 = document.createElement('us-team-members')
   Object.assign(b4, { heading: 'Partners and associates' })
   Object.assign(b4, { subheading: 'Tap a card.' })
@@ -82,6 +82,7 @@ export function mount(root: HTMLElement) {
   Object.assign(b7, { tagline: 'Architecture in timber.' })
   Object.assign(b7, { columns: footer })
   Object.assign(b7, { legal: '© 2026 Form & Field Architects LLP' })
+  Object.assign(b7, { social: ['Instagram', 'LinkedIn'] })
   main.append(section(b0), section(b1, s1, 'topography'), section(b2), section(b3), section(b4), section(b5), section(b6), section(b7))
   const page = document.createElement('div')
   page.dataset.slot = 'template-page'

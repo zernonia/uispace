@@ -28,6 +28,6 @@ import { features, footer, platforms, reviews, screens, sessions, theme } from '
       <PointWave />
       <CtaDownload :heading="'Press play on focus'" :subheading="'Free for a month, then less than a coffee.'" :app="'Wavelength'" :version="'5.2'" :platforms="platforms" />
     </div>
-    <div data-slot="template-section"><FooterNewsletter :brand="'Wavelength'" :tagline="'Music that knows what you are doing.'" :columns="footer" :note="'Made in Amsterdam'" /></div>
+    <div data-slot="template-section"><FooterNewsletter :brand="'Wavelength'" :tagline="'Music that knows what you are doing.'" :columns="footer" :note="'Made in Amsterdam'" :heading="'Get the monthly drop'" :text="'New components, blocks and the stories behind them. One email a month.'" /></div>
   </main>
 </template>

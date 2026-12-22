@@ -32,7 +32,7 @@ import { coach, feed, footer, incoming, numbers, plans, platforms, screens, them
           <us-ripple-rings></us-ripple-rings>
           <us-cta-download [heading]="'Your first programme is ready'" [subheading]="'Answer four questions; Pulse does the rest.'" [app]="'Pulse'" [version]="'4.0'" [platforms]="platforms"></us-cta-download>
         </div>
-        <div data-slot="template-section"><us-footer-newsletter [brand]="'Pulse'" [tagline]="'Get stronger without guessing.'" [columns]="footer" [note]="'Built in Stockholm'"></us-footer-newsletter></div>
+        <div data-slot="template-section"><us-footer-newsletter [brand]="'Pulse'" [tagline]="'Get stronger without guessing.'" [columns]="footer" [note]="'Built in Stockholm'" [heading]="'Get the monthly drop'" [text]="'New components, blocks and the stories behind them. One email a month.'"></us-footer-newsletter></div>
       </main>
     </div>
   `,

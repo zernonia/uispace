@@ -116,6 +116,7 @@ export class RoadmapVoteElement extends HTMLElement {
     const n16 = document.createElement('button')
     n16.setAttribute('type', "button")
     n16.setAttribute('data-slot', "button")
+    n16.setAttribute('data-variant', "solid")
     n16.addEventListener('click', () => controller.save())
     const n17 = document.createTextNode('')
     n16.append(n17)

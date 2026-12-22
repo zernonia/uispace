@@ -29,7 +29,7 @@ import { coffees, cuppings, footer, nav, reviews, story, themeStyle } from '../t
         <div data-slot="template-section"><us-events-list [heading]="'Come and taste'" [subheading]="'Cuppings and classes at the roastery.'" [events]="cuppings"></us-events-list></div>
         <div data-slot="template-section" data-backdrop="caustics">
           <us-caustics [speed]="0.5"></us-caustics>
-          <us-footer-newsletter [brand]="'Ember & Bean'" [tagline]="'Small-batch coffee from Bristol.'" [columns]="footer" [note]="'Roasting since 2014'"></us-footer-newsletter>
+          <us-footer-newsletter [brand]="'Ember & Bean'" [tagline]="'Small-batch coffee from Bristol.'" [columns]="footer" [note]="'Roasting since 2014'" [heading]="'Get the monthly drop'" [text]="'New components, blocks and the stories behind them. One email a month.'"></us-footer-newsletter>
         </div>
       </main>
     </div>

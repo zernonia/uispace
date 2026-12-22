@@ -53,7 +53,7 @@
       <SortableList items={view.items} onreorder={($event) => controller.reorder($event.items)} />
       <div data-slot="block-actions">
         <small aria-live="polite">{view.top}</small>
-        <button type="button" data-slot="button" disabled={!view.changed || view.saved} onclick={() => controller.save()}>{view.saveLabel}</button>
+        <button type="button" data-slot="button" data-variant="solid" disabled={!view.changed || view.saved} onclick={() => controller.save()}>{view.saveLabel}</button>
       </div>
     </article>
     <article data-slot="block-panel" data-panel="stage">

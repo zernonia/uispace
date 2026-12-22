@@ -1,6 +1,6 @@
 // Generated from registry/pricing-single/pricing-single.spec.mjs: edit the spec, then run `pnpm generate`.
 // One plan priced per seat: a monthly or yearly switch, a seat stepper and a total that follows, with what is included ticking in.
-// <us-pricing-single>: set `plan`, `text`, `monthly`, `yearly`, `currency`, `features`, `minSeats` as properties, listen for "choose" (the event's detail).
+// <us-pricing-single>: set `plan`, `text`, `monthly`, `yearly`, `currency`, `features`, `minSeats`, `unit`, `cta` as properties, listen for "choose" (the event's detail).
 import { createPricingSingle } from '@uispace/core/blocks/pricing-single'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
 import '@ui-sdk/web/segmented-control'
@@ -15,6 +15,8 @@ export class PricingSingleElement extends HTMLElement {
     currency: undefined,
     features: [] as string[],
     minSeats: undefined,
+    unit: undefined,
+    cta: undefined,
     onChoose: (detail) => this.dispatchEvent(new CustomEvent('choose', { detail })),
   })
   #unsubscribe?: () => void
@@ -72,6 +74,20 @@ export class PricingSingleElement extends HTMLElement {
   set minSeats(value: number | undefined) {
     this.#minSeats = value
     this.#controller.setMinSeats(value)
+  }
+
+  #unit?: string
+  get unit(): string | undefined { return this.#unit }
+  set unit(value: string | undefined) {
+    this.#unit = value
+    this.#controller.setUnit(value)
+  }
+
+  #cta?: string
+  get cta(): string | undefined { return this.#cta }
+  set cta(value: string | undefined) {
+    this.#cta = value
+    this.#controller.setCta(value)
   }
 
   connectedCallback() {
@@ -153,67 +169,67 @@ export class PricingSingleElement extends HTMLElement {
     n22.append(n23)
     n21.append(n22)
     const n24 = document.createElement('small')
-    const n25 = document.createTextNode(" per seat / month")
+    const n25 = document.createTextNode(" ")
     n24.append(n25)
+    const n26 = document.createTextNode('')
+    n24.append(n26)
     n21.append(n24)
     n20.append(n21)
-    const n26 = document.createElement('div')
-    n26.setAttribute('data-slot', "pricing-single-seats")
-    const n27 = document.createElement('span')
-    const n28 = document.createTextNode("Seats")
+    const n27 = document.createElement('div')
+    n27.setAttribute('data-slot', "pricing-single-seats")
+    const n28 = document.createElement('span')
+    const n29 = document.createTextNode('')
+    n28.append(n29)
     n27.append(n28)
-    n26.append(n27)
-    const n29 = document.createElement('div')
-    const n30 = document.createElement('button')
-    n30.setAttribute('type', "button")
-    n30.setAttribute('aria-label', "Fewer seats")
-    n30.addEventListener('click', () => controller.seats(-1))
-    const n31 = document.createTextNode("−")
+    const n30 = document.createElement('div')
+    const n31 = document.createElement('button')
+    n31.setAttribute('type', "button")
+    n31.addEventListener('click', () => controller.seats(-1))
+    const n32 = document.createTextNode("−")
+    n31.append(n32)
     n30.append(n31)
-    n29.append(n30)
-    const n32 = document.createElement('output')
-    n32.setAttribute('aria-live', "polite")
-    const n33 = document.createTextNode('')
-    n32.append(n33)
-    n29.append(n32)
-    const n34 = document.createElement('button')
-    n34.setAttribute('type', "button")
-    n34.setAttribute('aria-label', "More seats")
-    n34.addEventListener('click', () => controller.seats(1))
-    const n35 = document.createTextNode("+")
-    n34.append(n35)
-    n29.append(n34)
-    n26.append(n29)
-    n20.append(n26)
-    const n36 = document.createElement('p')
-    n36.setAttribute('data-slot', "pricing-single-total")
-    const n37 = document.createElement('span')
-    const n38 = document.createTextNode("Total")
+    const n33 = document.createElement('output')
+    n33.setAttribute('aria-live', "polite")
+    const n34 = document.createTextNode('')
+    n33.append(n34)
+    n30.append(n33)
+    const n35 = document.createElement('button')
+    n35.setAttribute('type', "button")
+    n35.addEventListener('click', () => controller.seats(1))
+    const n36 = document.createTextNode("+")
+    n35.append(n36)
+    n30.append(n35)
+    n27.append(n30)
+    n20.append(n27)
+    const n37 = document.createElement('p')
+    n37.setAttribute('data-slot', "pricing-single-total")
+    const n38 = document.createElement('span')
+    const n39 = document.createTextNode("Total")
+    n38.append(n39)
     n37.append(n38)
-    n36.append(n37)
-    const n39 = document.createElement('b')
-    n39.setAttribute('aria-live', "polite")
-    const n40 = document.createTextNode('')
-    n39.append(n40)
-    const n41 = document.createElement('small')
-    const n42 = document.createTextNode(" / mo")
-    n41.append(n42)
-    n39.append(n41)
-    n36.append(n39)
-    n20.append(n36)
-    const n43 = document.createElement('small')
-    n43.setAttribute('data-slot', "pricing-single-billed")
-    const n44 = document.createTextNode('')
-    n43.append(n44)
-    n20.append(n43)
-    const n45 = document.createElement('button')
-    n45.setAttribute('type', "button")
-    n45.setAttribute('data-slot', "button")
-    n45.setAttribute('data-variant', "solid")
-    n45.addEventListener('click', () => controller.choose())
-    const n46 = document.createTextNode("Start free trial")
-    n45.append(n46)
-    n20.append(n45)
+    const n40 = document.createElement('b')
+    n40.setAttribute('aria-live', "polite")
+    const n41 = document.createTextNode('')
+    n40.append(n41)
+    const n42 = document.createElement('small')
+    const n43 = document.createTextNode(" / mo")
+    n42.append(n43)
+    n40.append(n42)
+    n37.append(n40)
+    n20.append(n37)
+    const n44 = document.createElement('small')
+    n44.setAttribute('data-slot', "pricing-single-billed")
+    const n45 = document.createTextNode('')
+    n44.append(n45)
+    n20.append(n44)
+    const n46 = document.createElement('button')
+    n46.setAttribute('type', "button")
+    n46.setAttribute('data-slot', "button")
+    n46.setAttribute('data-variant', "solid")
+    n46.addEventListener('click', () => controller.choose())
+    const n47 = document.createTextNode('')
+    n46.append(n47)
+    n20.append(n46)
     n1.append(n20)
     n0.append(n1)
     const update = () => {
@@ -226,10 +242,15 @@ export class PricingSingleElement extends HTMLElement {
       if ('value' in n7) { const n7$value = state.yearly ? 'yearly' : 'monthly'; queueMicrotask(() => { if ((n7 as any).value !== n7$value) (n7 as any).value = n7$value }) } else attr(n7, 'value', state.yearly ? 'yearly' : 'monthly')
       n17list(state.features)
       n23.data = text(state.per)
-      n30.toggleAttribute('disabled', Boolean(state.fewest))
-      n33.data = text(state.seats)
-      n40.data = text(state.total)
-      n44.data = text(state.billed)
+      n26.data = text(state.perUnit)
+      n29.data = text(state.unitLabel)
+      attr(n31, 'aria-label', state.fewer)
+      n31.toggleAttribute('disabled', Boolean(state.fewest))
+      n34.data = text(state.seats)
+      attr(n35, 'aria-label', state.more)
+      n41.data = text(state.total)
+      n45.data = text(state.billed)
+      n47.data = text(state.cta)
     }
     update()
     this.replaceChildren(n0)

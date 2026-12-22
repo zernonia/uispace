@@ -30,7 +30,7 @@ export function SurfSchoolPage() {
         <SandDunes speed={0.6} />
         <CtaBanner title={'The waves are good this week'} subtitle={'Book by Thursday and we hold a board in your size.'} primary={'Book a lesson'} secondary={'Ask a coach'} />
       </div>
-      <div data-slot="template-section"><FooterNewsletter brand={'Swell'} tagline={'Surf lessons in Ericeira.'} columns={footer} note={'Ericeira, Portugal'} /></div>
+      <div data-slot="template-section"><FooterNewsletter brand={'Swell'} tagline={'Surf lessons in Ericeira.'} columns={footer} note={'Ericeira, Portugal'} heading={'The Friday forecast'} text={'Which mornings are good for beginners this week, from a coach who checked.'} placeholder={'you@example.com'} /></div>
     </main>
   )
 }

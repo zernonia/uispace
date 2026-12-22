@@ -33,9 +33,9 @@ export const reviews = [
 ]
 
 export const plans = [
-  { id: 'single', name: 'One lesson', monthly: 45, yearly: 45, blurb: 'Two hours, board and suit.', features: ['Soft board', 'Wetsuit', 'Photos of your waves'], cta: 'Book a lesson' },
-  { id: 'camp', name: 'Weekend camp', monthly: 190, yearly: 170, blurb: 'Four sessions and a video review.', features: ['4 sessions', 'Video analysis', 'Lunch on the beach', 'Board for the weekend'], cta: 'Book the camp', featured: true },
-  { id: 'member', name: 'Season member', monthly: 89, yearly: 69, blurb: 'Unlimited coached sessions.', features: ['Unlimited sessions', 'Board storage', 'Forecast notes', 'Member trips'], cta: 'Join' },
+  { id: 'single', name: 'One lesson', monthly: 45, yearly: 45, blurb: 'Two hours, board and suit.', features: ['Soft board', 'Wetsuit', 'Photos of your waves'], cta: 'Book a lesson', per: 'per lesson' },
+  { id: 'camp', name: 'Weekend camp', monthly: 190, yearly: 170, blurb: 'Four sessions and a video review.', features: ['4 sessions', 'Video analysis', 'Lunch on the beach', 'Board for the weekend'], cta: 'Book the camp', per: 'per weekend', featured: true },
+  { id: 'member', name: 'Season member', monthly: 89, yearly: 69, blurb: 'Unlimited coached sessions.', features: ['Unlimited sessions', 'Board storage', 'Forecast notes', 'Member trips'], cta: 'Join', per: 'a month' },
 ]
 
 export const footer: FooterColumn[] = [

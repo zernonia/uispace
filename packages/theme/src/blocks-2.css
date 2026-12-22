@@ -889,8 +889,8 @@
     margin: 0 auto;
     list-style: none;
 
-    @container (min-width: 560px) { grid-template-columns: repeat(2, 1fr); }
-    @container (min-width: 980px) { grid-template-columns: repeat(4, 1fr); }
+    /* As many as fit, and they always fill the row: three cards leave no empty fourth place. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   }
 
   [data-slot="stats-cards-card"] {

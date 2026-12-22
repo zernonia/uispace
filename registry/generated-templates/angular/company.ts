@@ -20,7 +20,7 @@ import { clients, contact, footer, nav, numbers, team, themeStyle } from './cont
       <div data-slot="template-section"><us-team-grid [title]="'The whole studio'" [subtitle]="'No juniors on your project and nobody you won’t meet.'" [members]="team"></us-team-grid></div>
       <div data-slot="template-section"><us-logos-cycle [heading]="'Recent fieldwork for'" [logos]="clients"></us-logos-cycle></div>
       <div data-slot="template-section"><us-contact-form [title]="'Tell us what you’re trying to learn'" [subtitle]="'A paragraph is plenty. Imogen reads every message herself.'" [details]="contact"></us-contact-form></div>
-      <div data-slot="template-section"><us-footer-columns [brand]="'Fieldnote'" [tagline]="'Research studio, London and anywhere with a train station.'" [columns]="footer" [legal]="'© 2026 Fieldnote Research Ltd.'"></us-footer-columns></div>
+      <div data-slot="template-section"><us-footer-columns [brand]="'Fieldnote'" [tagline]="'Research studio, London and anywhere with a train station.'" [columns]="footer" [legal]="'© 2026 Fieldnote Research Ltd.'" [social]="['LinkedIn', 'Instagram']"></us-footer-columns></div>
     </main>
   `,
 })

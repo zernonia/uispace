@@ -29,8 +29,8 @@
       "label": "A block controller",
       "pkg": "@uispace/core",
       "code": "import { createPricingToggle } from '@uispace/core/blocks/pricing-toggle'",
-      "bytes": 1308,
-      "gzip": 722,
+      "bytes": 1365,
+      "gzip": 751,
       "whole": false
     },
     {
@@ -45,8 +45,8 @@
       "label": "Everything in the root",
       "pkg": "@uispace/core",
       "code": "import * as all from '@uispace/core'",
-      "bytes": 188595,
-      "gzip": 65078,
+      "bytes": 188617,
+      "gzip": 65091,
       "whole": true
     },
     {
@@ -131,13 +131,13 @@
     }
   ],
   "theme": {
-    "bytes": 681257,
-    "gzip": 112902,
+    "bytes": 682077,
+    "gzip": 113160,
     "files": [
       {
         "file": "blocks-4.css",
-        "bytes": 99813,
-        "gzip": 17895
+        "bytes": 99847,
+        "gzip": 17909
       },
       {
         "file": "ui-4.css",
@@ -151,8 +151,8 @@
       },
       {
         "file": "blocks-2.css",
-        "bytes": 42894,
-        "gzip": 8432
+        "bytes": 42828,
+        "gzip": 8448
       },
       {
         "file": "loaders.css",
@@ -161,8 +161,8 @@
       },
       {
         "file": "blocks-5.css",
-        "bytes": 41504,
-        "gzip": 7410
+        "bytes": 41721,
+        "gzip": 7460
       },
       {
         "file": "animated.css",
@@ -171,8 +171,8 @@
       },
       {
         "file": "blocks.css",
-        "bytes": 27500,
-        "gzip": 6154
+        "bytes": 28135,
+        "gzip": 6269
       },
       {
         "file": "charts-2.css",
@@ -266,12 +266,12 @@
       "name": "@uispace/core",
       "version": "0.3.1",
       "description": "Framework-free motion and gesture core for uispace.",
-      "packed": 474905,
-      "unpacked": 2254768,
+      "packed": 476218,
+      "unpacked": 2259162,
       "files": 598,
       "parts": {
-        "code": 1122696,
-        "docs": 1075063,
+        "code": 1125434,
+        "docs": 1076719,
         "skill": 15447,
         "other": 41562
       },
@@ -288,11 +288,11 @@
       "name": "@uispace/theme",
       "version": "0.3.1",
       "description": "uispace's soft, tactile theme for UI SDK components in every framework, with spring motion built in.",
-      "packed": 141039,
-      "unpacked": 852736,
+      "packed": 141369,
+      "unpacked": 853818,
       "files": 29,
       "parts": {
-        "code": 849962,
+        "code": 851044,
         "docs": 0,
         "skill": 0,
         "other": 2774
@@ -329,7 +329,7 @@
       "name": "@uispace/maps",
       "version": "0.3.1",
       "description": "uispace maps: drawn world maps (d3-geo) and tile maps (MapLibre), and the blocks built on them.",
-      "packed": 33666,
+      "packed": 33660,
       "unpacked": 144486,
       "files": 49,
       "parts": {

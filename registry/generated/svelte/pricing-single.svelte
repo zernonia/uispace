@@ -6,7 +6,7 @@
 
   import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/svelte/segmented-control'
 
-  let { plan, text, monthly, yearly, currency, features, minSeats, onchoose, class: className }: {
+  let { plan, text, monthly, yearly, currency, features, minSeats, unit, cta, onchoose, class: className }: {
     plan: string
     text?: string
     monthly: number
@@ -14,6 +14,8 @@
     currency?: string
     features: string[]
     minSeats?: number
+    unit?: string
+    cta?: string
     onchoose?: (event: { seats: number; yearly: boolean; total: number }) => void
     class?: string
   } = $props()
@@ -26,6 +28,8 @@
     currency: untrack(() => currency),
     features: untrack(() => features),
     minSeats: untrack(() => minSeats),
+    unit: untrack(() => unit),
+    cta: untrack(() => cta),
     onChoose: (event) => onchoose?.(event),
   })
   let view = $state.raw(controller.getState())
@@ -39,6 +43,8 @@
   $effect(() => controller.setCurrency(currency))
   $effect(() => controller.setFeatures(features))
   $effect(() => controller.setMinSeats(minSeats))
+  $effect(() => controller.setUnit(unit))
+  $effect(() => controller.setCta(cta))
   onMount(() => {
     Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-single', controller: controller, agent: {'actions':{'period':'Bill yearly (true) or monthly (false).','seats':'Add or take away seats: pass how many, negative to take away.','choose':'Choose the plan as it is set.'}} })
     controller.mount(root)
@@ -71,13 +77,13 @@
       </ul>
     </div>
     <div data-slot="pricing-single-side">
-      <p data-slot="pricing-single-per"><b>{view.per}</b><small> per seat / month</small></p>
+      <p data-slot="pricing-single-per"><b>{view.per}</b><small> {view.perUnit}</small></p>
       <div data-slot="pricing-single-seats">
-        <span>Seats</span>
+        <span>{view.unitLabel}</span>
         <div>
-          <button type="button" aria-label="Fewer seats" disabled={view.fewest} onclick={() => controller.seats(-1)}>−</button>
+          <button type="button" aria-label={view.fewer} disabled={view.fewest} onclick={() => controller.seats(-1)}>−</button>
           <output aria-live="polite">{view.seats}</output>
-          <button type="button" aria-label="More seats" onclick={() => controller.seats(1)}>+</button>
+          <button type="button" aria-label={view.more} onclick={() => controller.seats(1)}>+</button>
         </div>
       </div>
       <p data-slot="pricing-single-total">
@@ -85,7 +91,7 @@
         <b aria-live="polite">{view.total}<small> / mo</small></b>
       </p>
       <small data-slot="pricing-single-billed">{view.billed}</small>
-      <button type="button" data-slot="button" data-variant="solid" onclick={() => controller.choose()}>Start free trial</button>
+      <button type="button" data-slot="button" data-variant="solid" onclick={() => controller.choose()}>{view.cta}</button>
     </div>
   </div>
 </section>

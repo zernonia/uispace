@@ -35,8 +35,8 @@ import { createHeroTerminal } from '@uispace/core/blocks/hero-terminal'
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
             </button>
           </div>
-          @if (state().done) {
-            <p data-slot="hero-terminal-output" aria-hidden="true">✓ Ready. Import a component and press save.</p>
+          @if (state().done && state().output) {
+            <p data-slot="hero-terminal-output" aria-hidden="true">✓ {{ state().output }}</p>
           }
           <span data-slot="sr-only" role="status">{{ state().copied ? 'Copied to clipboard' : '' }}</span>
         </div>
@@ -49,6 +49,7 @@ export class HeroTerminal {
   readonly title = input.required<string>()
   readonly subtitle = input<string>()
   readonly command = input.required<string>()
+  readonly output = input<string>()
   readonly primary = input<string>()
   readonly copy = output<{ command: string }>()
   readonly start = output<{ command: string }>()
@@ -60,6 +61,7 @@ export class HeroTerminal {
     title: undefined as unknown as string,
     subtitle: undefined,
     command: undefined as unknown as string,
+    output: undefined,
     primary: undefined,
     onCopy: (event) => this.copy.emit(event),
     onStart: (event) => this.start.emit(event),
@@ -73,6 +75,7 @@ export class HeroTerminal {
     effect(() => this.controller.setTitle(this.title()))
     effect(() => this.controller.setSubtitle(this.subtitle()))
     effect(() => this.controller.setCommand(this.command()))
+    effect(() => this.controller.setOutput(this.output()))
     effect(() => this.controller.setPrimary(this.primary()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="hero-terminal"]')!

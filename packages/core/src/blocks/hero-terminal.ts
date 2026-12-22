@@ -3,14 +3,14 @@
 import { store } from '../store'
 import { onVisible } from './reveal'
 
-type Options = { badge?: string; title: string; subtitle?: string; command: string; primary?: string; onCopy?: (e: { command: string }) => void; onStart?: (e: { command: string }) => void }
+type Options = { badge?: string; title: string; subtitle?: string; command: string; output?: string; primary?: string; onCopy?: (e: { command: string }) => void; onStart?: (e: { command: string }) => void }
 
 export function createHeroTerminal(options: Options) {
   let opts = options
   let stop = () => {}
   let timer: ReturnType<typeof setInterval> | undefined
   let reset: ReturnType<typeof setTimeout> | undefined
-  const s = store({ badge: options.badge ?? '', title: options.title ?? '', subtitle: options.subtitle ?? '', command: options.command ?? '', primary: options.primary ?? 'Get started', typed: '', done: false, copied: false, visible: false })
+  const s = store({ badge: options.badge ?? '', title: options.title ?? '', subtitle: options.subtitle ?? '', command: options.command ?? '', output: options.output ?? '', primary: options.primary ?? 'Get started', typed: '', done: false, copied: false, visible: false })
   const type = () => {
     clearInterval(timer)
     const full = s.getState().command
@@ -42,6 +42,7 @@ export function createHeroTerminal(options: Options) {
       s.set({ command: v ?? '' })
       if (s.getState().visible) type()
     },
+    setOutput: (v: string | undefined) => s.set({ output: v ?? '' }),
     setPrimary: (v: string | undefined) => s.set({ primary: v ?? 'Get started' }),
     async copy() {
       const command = s.getState().command

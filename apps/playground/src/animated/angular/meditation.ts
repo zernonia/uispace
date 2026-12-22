@@ -26,7 +26,7 @@ import { faqs, footer, goals, moments, nav, plans, practices, reviews, themeStyl
           <us-hero-centered [badge]="'New: sleep sessions that fade on their own'" [title]="'Three minutes is enough'" [subtitle]="'Still is meditation without the guilt: short sessions, a calm voice and a sphere that breathes with you. Miss a week; it will be here.'" [primary]="'Try a session'" [secondary]="'How it works'"></us-hero-centered>
         </div>
         <div data-slot="template-section"><us-features-list [heading]="'Made for people who think they cannot meditate'" [subheading]="'Which is most of us.'" [eyebrow]="'The practice'" [items]="practices" [button]="'Read the architecture'"></us-features-list></div>
-        <div data-slot="template-section"><us-onboarding-welcome [product]="'Still'" [roles]="goals" [interests]="moments"></us-onboarding-welcome></div>
+        <div data-slot="template-section"><us-onboarding-welcome [product]="'Still'" [hint]="'We’ll tune examples and templates to fit.'" [interestsQuestion]="'What are you building?'" [roles]="goals" [interests]="moments"></us-onboarding-welcome></div>
         <div data-slot="template-section"><us-testimonials-grid [title]="'Quietly loved'" [subtitle]="'From night shifts, school runs and start-ups.'" [items]="reviews"></us-testimonials-grid></div>
         <div data-slot="template-section"><us-pricing-toggle [title]="'Free to begin'" [subtitle]="'The daily session is free forever.'" [plans]="plans"></us-pricing-toggle></div>
         <div data-slot="template-section"><us-faq-split [title]="'Gentle questions'" [subtitle]="'Write to us any time: hello@still.app'" [items]="faqs"></us-faq-split></div>

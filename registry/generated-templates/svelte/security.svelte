@@ -18,7 +18,7 @@
   <div data-slot="template-section"><Navbar brand={'bastion'} links={nav} value={'platform'} cta={'Protect an app'} /></div>
   <div data-slot="template-section" data-backdrop="code-rain">
     <CodeRain speed={0.6} />
-    <HeroTerminal badge={'New: leaked-key rotation'} title={'Stops the attack, not just the alert'} subtitle={'Bastion runs beside your services and blocks injection, SSRF and leaked keys as they happen, with under a millisecond of overhead.'} command={'curl -fsSL bastion.sh | sh'} primary={'Read the docs'} />
+    <HeroTerminal badge={'New: leaked-key rotation'} title={'Stops the attack, not just the alert'} subtitle={'Bastion runs beside your services and blocks injection, SSRF and leaked keys as they happen, with under a millisecond of overhead.'} command={'curl -fsSL bastion.sh | sh'} output={'Ready. Import the component and press save.'} primary={'Read the docs'} />
   </div>
   <div data-slot="template-section"><LogosMarquee heading={'Protecting production at'} logos={teams} /></div>
   <div data-slot="template-section"><FeaturesCompare heading={'Scanners tell you. Bastion stops it.'} subheading={'Runtime protection against the tools you already have.'} us={'Bastion'} them={'Scanners'} rows={versus} /></div>

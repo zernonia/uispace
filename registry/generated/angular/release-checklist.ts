@@ -33,7 +33,7 @@ import { TodoCheck } from './todo-check'
           </small>
         </header>
         <us-todo-check [items]="state().items" (toggle)="controller.toggle($event.item.id, $event.done)"></us-todo-check>
-        <button type="button" data-slot="button" [disabled]="!state().ready" (click)="controller.release()">{{ state().buttonLabel }}</button>
+        <button type="button" data-slot="button" data-variant="solid" [disabled]="!state().ready" (click)="controller.release()">{{ state().buttonLabel }}</button>
       </div>
     </section>
   `,

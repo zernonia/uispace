@@ -3904,7 +3904,9 @@
       grid-template-columns: 1.6fr repeat(3, 1fr);
     }
 
-    & h3 { margin-bottom: 10px; font-size: 0.8125rem; font-weight: 600; }
+    & > :has(> h3) { display: grid; align-content: start; gap: 12px; }
+
+    & h3 { font-size: 0.8125rem; font-weight: 600; }
     & ul { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
 
     & ul button {

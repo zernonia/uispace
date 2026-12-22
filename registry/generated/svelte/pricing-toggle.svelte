@@ -45,11 +45,13 @@
 
 <section data-slot="pricing-toggle" data-block="" bind:this={root} class={className}>
   <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
-  <SegmentedControl data-part="pricing-toggle-switch" aria-label="Billing period" data-yearly={view.yearly ? '' : undefined} value={view.yearly ? 'yearly' : 'monthly'} onValueChange={($value: any) => controller.toggle($value === 'yearly')}>
-    <SegmentedControlIndicator></SegmentedControlIndicator>
-    <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
-    <SegmentedControlItem value="yearly">Yearly<i>−20%</i></SegmentedControlItem>
-  </SegmentedControl>
+  {#if view.periods}
+    <SegmentedControl data-part="pricing-toggle-switch" aria-label="Billing period" data-yearly={view.yearly ? '' : undefined} value={view.yearly ? 'yearly' : 'monthly'} onValueChange={($value: any) => controller.toggle($value === 'yearly')}>
+      <SegmentedControlIndicator></SegmentedControlIndicator>
+      <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
+      <SegmentedControlItem value="yearly">Yearly<i>−20%</i></SegmentedControlItem>
+    </SegmentedControl>
+  {/if}
   <div data-slot="pricing-toggle-plans">
     {#each view.cards as c (c.id)}
       <article data-slot="pricing-toggle-plan" data-featured={c.featured ? '' : undefined}>

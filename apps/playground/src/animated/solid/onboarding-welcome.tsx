@@ -6,6 +6,6 @@ import { onboardRoles, onboardInterests } from '../items'
 export function Example() {
   const log = useLog()
   return (
-    <OnboardingWelcome product={'uispace'} roles={onboardRoles} interests={onboardInterests} onFinish={(e) => log(`${e.role}: ${e.interests.join(", ")}`)} />
+    <OnboardingWelcome product={'uispace'} hint={'We’ll tune examples and templates to fit.'} interestsQuestion={'What are you building?'} roles={onboardRoles} interests={onboardInterests} onFinish={(e) => log(`${e.role}: ${e.interests.join(", ")}`)} />
   )
 }

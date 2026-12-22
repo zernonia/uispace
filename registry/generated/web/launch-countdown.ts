@@ -134,6 +134,7 @@ export class LaunchCountdownElement extends HTMLElement {
       const n13 = document.createElement('button')
       n13.setAttribute('type', "submit")
       n13.setAttribute('data-slot', "button")
+      n13.setAttribute('data-variant', "solid")
       const n14 = document.createTextNode('')
       n13.append(n14)
       n11.append(n13)

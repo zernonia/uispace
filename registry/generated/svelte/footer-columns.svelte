@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createFooterColumns, type FooterColumn } from '@uispace/core/blocks/footer-columns'
 
-  let { brand, tagline, columns, legal, class: className }: {
+  let { brand, tagline, columns, legal, social, class: className }: {
     brand: string
     tagline?: string
     columns: FooterColumn[]
     legal?: string
+    social?: string[]
     class?: string
   } = $props()
 
@@ -17,6 +18,7 @@
     tagline: untrack(() => tagline),
     columns: untrack(() => columns),
     legal: untrack(() => legal),
+    social: untrack(() => social),
   })
   let view = $state.raw(controller.getState())
   const unsubscribe = controller.subscribe(() => (view = controller.getState()))
@@ -26,6 +28,7 @@
   $effect(() => controller.setTagline(tagline))
   $effect(() => controller.setColumns(columns))
   $effect(() => controller.setLegal(legal))
+  $effect(() => controller.setSocial(social))
   onMount(() => {
     Reflect.set(root, Symbol.for('uispace'), { name: 'footer-columns', controller: controller })
     controller.mount(root)
@@ -58,9 +61,9 @@
   <div data-slot="footer-columns-bottom">
     <small>{view.legal}</small>
     <span data-slot="footer-columns-social">
-      <a aria-label="GitHub" data-icon="github" href={'#github'}></a>
-      <a aria-label="X" data-icon="x" href={'#x'}></a>
-      <a aria-label="YouTube" data-icon="youtube" href={'#youtube'}></a>
+      {#each view.social as n (n)}
+        <a href={'#' + n.toLowerCase()} aria-label={n} data-icon={n.toLowerCase()}></a>
+      {/each}
     </span>
   </div>
 </footer>

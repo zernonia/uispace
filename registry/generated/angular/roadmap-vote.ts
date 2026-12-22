@@ -24,7 +24,7 @@ import { Steps } from './steps'
           <us-sortable-list [items]="state().items" (reorder)="controller.reorder($event.items)"></us-sortable-list>
           <div data-slot="block-actions">
             <small aria-live="polite">{{ state().top }}</small>
-            <button type="button" data-slot="button" [disabled]="!state().changed || state().saved" (click)="controller.save()">{{ state().saveLabel }}</button>
+            <button type="button" data-slot="button" data-variant="solid" [disabled]="!state().changed || state().saved" (click)="controller.save()">{{ state().saveLabel }}</button>
           </div>
         </article>
         <article data-slot="block-panel" data-panel="stage">

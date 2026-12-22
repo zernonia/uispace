@@ -29,7 +29,7 @@ import { faqs, footer, nav, nights, stalls, traders, themeStyle } from './conten
       <div data-slot="template-section"><us-faq-split [title]="'Before you come'" [subtitle]="'Anything else: hello@lanternrow.co'" [items]="faqs"></us-faq-split></div>
       <div data-slot="template-section" data-backdrop="fireflies">
         <us-fireflies></us-fireflies>
-        <us-footer-newsletter [brand]="'Lantern Row'" [tagline]="'A night market by the canal.'" [columns]="footer" [note]="'Manchester'"></us-footer-newsletter>
+        <us-footer-newsletter [brand]="'Lantern Row'" [tagline]="'A night market by the canal.'" [columns]="footer" [note]="'Manchester'" [heading]="'Know the next night first'" [text]="'Dates, new traders and the brass band’s set times. One email a month.'" [placeholder]="'you@example.com'"></us-footer-newsletter>
       </div>
     </main>
   `,

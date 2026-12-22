@@ -4,7 +4,7 @@ import { animate } from 'animejs'
 import { store } from '../store'
 import { onVisible } from './reveal'
 
-export interface StatCard { id: string; label: string; value: number; prefix?: string; suffix?: string; decimals?: number; delta?: number; trend?: number[] }
+export interface StatCard { id: string; label: string; value: number; prefix?: string; suffix?: string; decimals?: number; delta?: number; trend?: number[]; /** Which way is good news. Default 'up'; 'down' for things like failures or load time. */ better?: 'up' | 'down' }
 
 const line = (trend: number[]) => {
   if (trend.length < 2) return ''
@@ -21,7 +21,7 @@ export function createStatsCards(options: { heading?: string; items: StatCard[] 
   const fmt = (it: StatCard, v: number) => `${it.prefix ?? ''}${v.toLocaleString(undefined, { minimumFractionDigits: it.decimals ?? 0, maximumFractionDigits: it.decimals ?? 0 })}${it.suffix ?? ''}`
   const view = () => items.map((it, index) => {
     const d = it.delta ?? 0
-    return { id: it.id, label: it.label, index, text: fmt(it, it.value * progress), final: fmt(it, it.value), up: d >= 0, delta: `${d >= 0 ? '+' : '−'}${Math.abs(d)}%`, deltaLabel: `${d >= 0 ? 'Up' : 'Down'} ${Math.abs(d)}%`, path: line(it.trend ?? []), area: line(it.trend ?? []) ? `${line(it.trend ?? [])} L100 32 L0 32 Z` : '' }
+    return { id: it.id, label: it.label, index, text: fmt(it, it.value * progress), final: fmt(it, it.value), up: d === 0 || d > 0 === (it.better !== 'down'), delta: `${d >= 0 ? '+' : '−'}${Math.abs(d)}%`, deltaLabel: `${d >= 0 ? 'Up' : 'Down'} ${Math.abs(d)}%`, path: line(it.trend ?? []), area: line(it.trend ?? []) ? `${line(it.trend ?? [])} L100 32 L0 32 Z` : '' }
   })
   const s = store({ heading: options.heading ?? '', items: view(), visible: false })
   const run = () => {

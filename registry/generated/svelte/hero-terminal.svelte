@@ -4,11 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createHeroTerminal } from '@uispace/core/blocks/hero-terminal'
 
-  let { badge, title, subtitle, command, primary, oncopy, onstart, class: className }: {
+  let { badge, title, subtitle, command, output, primary, oncopy, onstart, class: className }: {
     badge?: string
     title: string
     subtitle?: string
     command: string
+    output?: string
     primary?: string
     oncopy?: (event: { command: string }) => void
     onstart?: (event: { command: string }) => void
@@ -20,6 +21,7 @@
     title: untrack(() => title),
     subtitle: untrack(() => subtitle),
     command: untrack(() => command),
+    output: untrack(() => output),
     primary: untrack(() => primary),
     onCopy: (event) => oncopy?.(event),
     onStart: (event) => onstart?.(event),
@@ -32,6 +34,7 @@
   $effect(() => controller.setTitle(title))
   $effect(() => controller.setSubtitle(subtitle))
   $effect(() => controller.setCommand(command))
+  $effect(() => controller.setOutput(output))
   $effect(() => controller.setPrimary(primary))
   onMount(() => {
     Reflect.set(root, Symbol.for('uispace'), { name: 'hero-terminal', controller: controller, agent: {'actions':{'copy':'Copy the install command.','start':'Follow the Get started button.'}} })
@@ -70,8 +73,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
         </button>
       </div>
-      {#if view.done}
-        <p data-slot="hero-terminal-output" aria-hidden="true">✓ Ready. Import a component and press save.</p>
+      {#if view.done && view.output}
+        <p data-slot="hero-terminal-output" aria-hidden="true">✓ {view.output}</p>
       {/if}
       <span data-slot="sr-only" role="status">{view.copied ? 'Copied to clipboard' : ''}</span>
     </div>

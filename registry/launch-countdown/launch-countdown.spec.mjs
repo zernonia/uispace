@@ -36,7 +36,7 @@ export default defineComponent({
       el('p', { 'data-slot': 'launch-countdown-thanks', role: 'status' }, [text('state.thanks')]),
       el('form', { 'data-slot': 'launch-countdown-form', novalidate: '' }, [
         el('input', { 'data-slot': 'input', type: 'email', name: 'email', placeholder: 'you@company.com', 'aria-label': 'Email', autocomplete: 'email' }),
-        el('button', { type: 'submit', 'data-slot': 'button' }, [text('state.button')]),
+        el('button', { type: 'submit', 'data-slot': 'button', 'data-variant': 'solid' }, [text('state.button')]),
       ])),
     when('state.error', el('p', { 'data-slot': 'launch-countdown-error', role: 'alert' }, [text('state.error')])),
     el('div', { 'data-slot': 'launch-countdown-people' }, [use(AvatarStack, { ':items': 'state.people', ':max': '5' }), el('small', {}, [text('state.countText')])]),

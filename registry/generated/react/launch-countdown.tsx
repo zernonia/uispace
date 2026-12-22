@@ -53,7 +53,7 @@ export function LaunchCountdown(props: LaunchCountdownProps) {
       ) : (
         <form data-slot="launch-countdown-form" noValidate>
           <input data-slot="input" type="email" name="email" placeholder="you@company.com" aria-label="Email" autoComplete="email" />
-          <button type="submit" data-slot="button">{state.button}</button>
+          <button type="submit" data-slot="button" data-variant="solid">{state.button}</button>
         </form>
       )}
       {state.error ? (

@@ -21,7 +21,7 @@
     <HeroCentered badge={'New: sleep sessions that fade on their own'} title={'Three minutes is enough'} subtitle={'Still is meditation without the guilt: short sessions, a calm voice and a sphere that breathes with you. Miss a week; it will be here.'} primary={'Try a session'} secondary={'How it works'} />
   </div>
   <div data-slot="template-section"><FeaturesList heading={'Made for people who think they cannot meditate'} subheading={'Which is most of us.'} eyebrow={'The practice'} items={practices} button={'Read the architecture'} /></div>
-  <div data-slot="template-section"><OnboardingWelcome product={'Still'} roles={goals} interests={moments} /></div>
+  <div data-slot="template-section"><OnboardingWelcome product={'Still'} hint={'We’ll tune examples and templates to fit.'} interestsQuestion={'What are you building?'} roles={goals} interests={moments} /></div>
   <div data-slot="template-section"><TestimonialsGrid title={'Quietly loved'} subtitle={'From night shifts, school runs and start-ups.'} items={reviews} /></div>
   <div data-slot="template-section"><PricingToggle title={'Free to begin'} subtitle={'The daily session is free forever.'} plans={plans} /></div>
   <div data-slot="template-section"><FaqSplit title={'Gentle questions'} subtitle={'Write to us any time: hello@still.app'} items={faqs} /></div>

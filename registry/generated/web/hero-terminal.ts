@@ -1,6 +1,6 @@
 // Generated from registry/hero-terminal/hero-terminal.spec.mjs: edit the spec, then run `pnpm generate`.
 // A hero with a terminal: the install command types itself out as the section comes into view, and a button copies it.
-// <us-hero-terminal>: set `badge`, `title`, `subtitle`, `command`, `primary` as properties, listen for "copy", "start" (the event's detail).
+// <us-hero-terminal>: set `badge`, `title`, `subtitle`, `command`, `output`, `primary` as properties, listen for "copy", "start" (the event's detail).
 import { createHeroTerminal } from '@uispace/core/blocks/hero-terminal'
 import { attr, text, toggle } from '@uispace/web/render'
 
@@ -11,6 +11,7 @@ export class HeroTerminalElement extends HTMLElement {
     title: undefined as unknown as string,
     subtitle: undefined,
     command: undefined as unknown as string,
+    output: undefined,
     primary: undefined,
     onCopy: (detail) => this.dispatchEvent(new CustomEvent('copy', { detail })),
     onStart: (detail) => this.dispatchEvent(new CustomEvent('start', { detail })),
@@ -49,6 +50,13 @@ export class HeroTerminalElement extends HTMLElement {
   set command(value: string) {
     this.#command = value
     this.#controller.setCommand(value)
+  }
+
+  #output?: string
+  get output(): string | undefined { return this.#output }
+  set output(value: string | undefined) {
+    this.#output = value
+    this.#controller.setOutput(value)
   }
 
   #primary?: string
@@ -182,18 +190,21 @@ export class HeroTerminalElement extends HTMLElement {
       const n35 = document.createElement('p')
       n35.setAttribute('data-slot', "hero-terminal-output")
       n35.setAttribute('aria-hidden', "true")
-      const n36 = document.createTextNode("✓ Ready. Import a component and press save.")
+      const n36 = document.createTextNode("✓ ")
       n35.append(n36)
+      const n37 = document.createTextNode('')
+      n35.append(n37)
       return { nodes: [n35], update: () => {
+        n37.data = text(state.output)
       } }
     }, undefined)
     n12.append(n34)
-    const n37 = document.createElement('span')
-    n37.setAttribute('data-slot', "sr-only")
-    n37.setAttribute('role', "status")
-    const n38 = document.createTextNode('')
-    n37.append(n38)
-    n12.append(n37)
+    const n38 = document.createElement('span')
+    n38.setAttribute('data-slot', "sr-only")
+    n38.setAttribute('role', "status")
+    const n39 = document.createTextNode('')
+    n38.append(n39)
+    n12.append(n38)
     n1.append(n12)
     n0.append(n1)
     const update = () => {
@@ -209,8 +220,8 @@ export class HeroTerminalElement extends HTMLElement {
       attr(n27, 'data-done', state.done ? '' : undefined)
       attr(n28, 'data-copied', state.copied ? '' : undefined)
       attr(n28, 'aria-label', state.copied ? 'Copied' : 'Copy command')
-      n34show(Boolean(state.done))
-      n38.data = text(state.copied ? 'Copied to clipboard' : '')
+      n34show(Boolean(state.done && state.output))
+      n39.data = text(state.copied ? 'Copied to clipboard' : '')
     }
     update()
     this.replaceChildren(n0)

@@ -24,6 +24,6 @@
   <div data-slot="template-section"><ContactSplit heading={'Ask us anything'} subheading={'Dogs, dietary needs, the road in: we reply the same day.'} ways={ways} city={'Penwith'} topics={['A stay', 'Dinner', 'Exclusive hire', 'Something else']} /></div>
   <div data-slot="template-section" data-backdrop="wave-lines">
     <WaveLines />
-    <FooterNewsletter brand={'Beacon House'} tagline={'Six rooms by the light.'} columns={footer} note={'Penwith Point, Cornwall'} />
+    <FooterNewsletter brand={'Beacon House'} tagline={'Six rooms by the light.'} columns={footer} note={'Penwith Point, Cornwall'} heading={'Get the monthly drop'} text={'New components, blocks and the stories behind them. One email a month.'} />
   </div>
 </main>

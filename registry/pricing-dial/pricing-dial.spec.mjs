@@ -38,7 +38,7 @@ export default defineComponent({
         el('p', {}, [use(NumberTicker, { ':value': 'state.total', ':format': 'state.format' }), el('small', {}, ['/month'])]),
         el('small', {}, [text('state.per')]),
         el('small', { 'data-slot': 'pricing-dial-save' }, [text('state.saving')]),
-        el('button', { type: 'button', 'data-slot': 'button' }, ['Start free trial']),
+        el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'solid' }, ['Start free trial']),
       ]),
     ]),
   ]),

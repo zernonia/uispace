@@ -98,6 +98,9 @@ export function mountAiAgentPage(root: HTMLElement) {
   Object.assign(b10, { tagline: 'Research that cites its sources.' })
   Object.assign(b10, { columns: footer })
   Object.assign(b10, { note: 'Made in Edinburgh' })
+  Object.assign(b10, { heading: 'The monthly reading list' })
+  Object.assign(b10, { text: 'Ten papers our users could not stop citing. One email a month.' })
+  Object.assign(b10, { placeholder: 'you@lab.org' })
   main.append(section(b0), section(b1, s1, 'galaxy'), section(b2), section(b3), section(b4), section(b5), section(b6), section(b7), section(b8), section(b9, s9, 'nebula'), section(b10))
   root.append(main)
 }

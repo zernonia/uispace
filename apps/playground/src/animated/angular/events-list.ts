@@ -8,7 +8,7 @@ import { upcomingEvents } from '../items'
   selector: 'demo-events-list',
   imports: [EventsList],
   template: `
-    <us-events-list [heading]="'Meet the team'" [subheading]="'Workshops, office hours and meetups, online and in a city near you.'" [events]="upcomingEvents" (rsvp)="onRsvp($event)"></us-events-list>
+    <us-events-list [heading]="'Come and say hello'" [subheading]="'Workshops, office hours and meetups, online and in a city near you.'" [events]="upcomingEvents" (rsvp)="onRsvp($event)"></us-events-list>
   `,
 })
 export class Example {

@@ -14,6 +14,9 @@ export default defineComponent({
     { name: 'currency', type: 'string', sync: 'setCurrency', optional: true },
     { name: 'features', type: 'string[]', sync: 'setFeatures' },
     { name: 'minSeats', type: 'number', sync: 'setMinSeats', optional: true },
+    // What one of them is, in the singular: seat, subscription, licence.
+    { name: 'unit', type: 'string', sync: 'setUnit', optional: true },
+    { name: 'cta', type: 'string', sync: 'setCta', optional: true },
   ],
   events: [{ name: 'choose', type: '{ seats: number; yearly: boolean; total: number }', option: 'onChoose' }],
   slots: [],
@@ -38,18 +41,18 @@ export default defineComponent({
         el('ul', { 'data-slot': 'pricing-single-features' }, [each('f', 'state.features', 'f.id', el('li', { '--i': 'f.i' }, [text('f.f')]))]),
       ]),
       el('div', { 'data-slot': 'pricing-single-side' }, [
-        el('p', { 'data-slot': 'pricing-single-per' }, [el('b', {}, [text('state.per')]), el('small', {}, [' per seat / month'])]),
+        el('p', { 'data-slot': 'pricing-single-per' }, [el('b', {}, [text('state.per')]), el('small', {}, [' ', text('state.perUnit')])]),
         el('div', { 'data-slot': 'pricing-single-seats' }, [
-          el('span', {}, ['Seats']),
+          el('span', {}, [text('state.unitLabel')]),
           el('div', {}, [
-            el('button', { type: 'button', 'aria-label': 'Fewer seats', ':disabled': 'state.fewest', '@click': 'controller.seats(-1)' }, ['−']),
+            el('button', { type: 'button', ':aria-label': 'state.fewer', ':disabled': 'state.fewest', '@click': 'controller.seats(-1)' }, ['−']),
             el('output', { 'aria-live': 'polite' }, [text('state.seats')]),
-            el('button', { type: 'button', 'aria-label': 'More seats', '@click': 'controller.seats(1)' }, ['+']),
+            el('button', { type: 'button', ':aria-label': 'state.more', '@click': 'controller.seats(1)' }, ['+']),
           ]),
         ]),
         el('p', { 'data-slot': 'pricing-single-total' }, [el('span', {}, ['Total']), el('b', { 'aria-live': 'polite' }, [text('state.total'), el('small', {}, [' / mo'])])]),
         el('small', { 'data-slot': 'pricing-single-billed' }, [text('state.billed')]),
-        el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'solid', '@click': 'controller.choose()' }, ['Start free trial']),
+        el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'solid', '@click': 'controller.choose()' }, [text('state.cta')]),
       ]),
     ]),
   ]),

@@ -147,6 +147,10 @@
     box-shadow: none;
   }
 
+  /* Axis labels keep their room: they are drawn in the chart's own padding. */
+  [data-slot="block-panel"] > :is([data-slot="area-chart"], [data-slot="column-chart"], [data-slot="line-chart"]) { padding-inline-start: 44px; }
+  [data-slot="block-panel"] > [data-slot="bar-chart"] { --us-chart-pad: 0px; padding: 14px 0 26px 40px; }
+
   [data-slot="block-note"][data-bar] { max-width: 72rem; margin: 0 auto 12px; text-align: end; }
 
   /* Two-up and three-up grids most blocks use. */

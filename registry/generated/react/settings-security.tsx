@@ -49,7 +49,7 @@ export function SettingsSecurity(props: SettingsSecurityProps) {
           <PasswordStrength label="New password" onScore={($event) => controller.score($event.score, $event.strong)} />
           <div data-slot="block-actions">
             <small>{state.hint}</small>
-            <button type="button" data-slot="button" disabled={!state.strong} data-saved={state.saved ? '' : undefined} onClick={() => controller.save()}>{state.saveLabel}</button>
+            <button type="button" data-slot="button" data-variant="solid" disabled={!state.strong} data-saved={state.saved ? '' : undefined} onClick={() => controller.save()}>{state.saveLabel}</button>
           </div>
         </div>
         <article data-slot="block-panel" data-panel="twofactor">

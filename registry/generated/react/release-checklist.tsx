@@ -51,7 +51,7 @@ export function ReleaseChecklist(props: ReleaseChecklistProps) {
           <small data-slot="release-checklist-last">{state.lastLabel}{' '}<RelativeTime date={state.last} /></small>
         </header>
         <TodoCheck items={state.items} onToggle={($event) => controller.toggle($event.item.id, $event.done)} />
-        <button type="button" data-slot="button" disabled={!state.ready} onClick={() => controller.release()}>{state.buttonLabel}</button>
+        <button type="button" data-slot="button" data-variant="solid" disabled={!state.ready} onClick={() => controller.release()}>{state.buttonLabel}</button>
       </div>
     </section>
   )

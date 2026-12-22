@@ -48,6 +48,7 @@ export function mountGameEnginePage(root: HTMLElement) {
   Object.assign(b1, { title: 'Ship 3D games that load instantly' })
   Object.assign(b1, { subtitle: 'A WebGPU engine with an editor inside your dev server. Forty-one kilobytes to a spinning cube.' })
   Object.assign(b1, { command: 'npm create facet@latest' })
+  Object.assign(b1, { output: 'Ready. Import the component and press save.' })
   Object.assign(b1, { primary: 'Read the docs' })
   const s1 = document.createElement('us-low-poly-planet')
   Object.assign(s1, { speed: 0.5 })

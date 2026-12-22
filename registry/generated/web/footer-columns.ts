@@ -1,6 +1,6 @@
 // Generated from registry/footer-columns/footer-columns.spec.mjs: edit the spec, then run `pnpm generate`.
 // A footer with the brand and a line about it, columns of links, and a bottom row with the legal line and social links.
-// <us-footer-columns>: set `brand`, `tagline`, `columns`, `legal` as properties, listen for  (the event's detail).
+// <us-footer-columns>: set `brand`, `tagline`, `columns`, `legal`, `social` as properties, listen for  (the event's detail).
 import { createFooterColumns, type FooterColumn } from '@uispace/core/blocks/footer-columns'
 import { attr, keyed, text } from '@uispace/web/render'
 
@@ -11,6 +11,7 @@ export class FooterColumnsElement extends HTMLElement {
     tagline: undefined,
     columns: [] as FooterColumn[],
     legal: undefined,
+    social: undefined,
   })
   #unsubscribe?: () => void
   #update?: () => void
@@ -46,6 +47,13 @@ export class FooterColumnsElement extends HTMLElement {
   set legal(value: string | undefined) {
     this.#legal = value
     this.#controller.setLegal(value)
+  }
+
+  #social?: string[]
+  get social(): string[] | undefined { return this.#social }
+  set social(value: string[] | undefined) {
+    this.#social = value
+    this.#controller.setSocial(value)
   }
 
   connectedCallback() {
@@ -122,18 +130,19 @@ export class FooterColumnsElement extends HTMLElement {
     n17.append(n18)
     const n20 = document.createElement('span')
     n20.setAttribute('data-slot', "footer-columns-social")
-    const n21 = document.createElement('a')
-    n21.setAttribute('aria-label', "GitHub")
-    n21.setAttribute('data-icon', "github")
+    const n21 = document.createComment('each')
+    const n21list = keyed(n21, (n: any) => n, (n: any) => {
+      const n22 = document.createElement('a')
+      const update = (next: any) => {
+        n = next
+        attr(n22, 'href', '#' + n.toLowerCase())
+        attr(n22, 'aria-label', n)
+        attr(n22, 'data-icon', n.toLowerCase())
+      }
+      update(n)
+      return { node: n22, update }
+    })
     n20.append(n21)
-    const n22 = document.createElement('a')
-    n22.setAttribute('aria-label', "X")
-    n22.setAttribute('data-icon', "x")
-    n20.append(n22)
-    const n23 = document.createElement('a')
-    n23.setAttribute('aria-label', "YouTube")
-    n23.setAttribute('data-icon', "youtube")
-    n20.append(n23)
     n17.append(n20)
     n0.append(n17)
     const update = () => {
@@ -143,9 +152,7 @@ export class FooterColumnsElement extends HTMLElement {
       n7.data = text(state.tagline)
       n8list(state.columns)
       n19.data = text(state.legal)
-      attr(n21, 'href', '#github')
-      attr(n22, 'href', '#x')
-      attr(n23, 'href', '#youtube')
+      n21list(state.social)
     }
     update()
     this.replaceChildren(n0)

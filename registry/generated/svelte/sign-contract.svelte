@@ -64,7 +64,7 @@
       <small>Sign as {view.signer}</small>
     </div>
     <div data-slot="block-actions">
-      <button type="button" data-slot="button" disabled={!view.canSign} onclick={() => controller.sign()}>{view.signed ? 'Signed' : 'Sign'}</button>
+      <button type="button" data-slot="button" data-variant="solid" disabled={!view.canSign} onclick={() => controller.sign()}>{view.signed ? 'Signed' : 'Sign'}</button>
     </div>
   </article>
 </section>

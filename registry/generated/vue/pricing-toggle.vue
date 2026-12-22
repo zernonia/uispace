@@ -40,11 +40,13 @@ onBeforeUnmount(() => {
 <template>
   <section data-slot="pricing-toggle" data-block="" ref="root">
     <header data-slot="block-head"><h2>{{ state.title }}</h2><p>{{ state.subtitle }}</p></header>
-    <SegmentedControl data-part="pricing-toggle-switch" aria-label="Billing period" :data-yearly="state.yearly ? '' : undefined" :value="state.yearly ? 'yearly' : 'monthly'" @value-change="($value: any) => controller.toggle($value === 'yearly')">
-      <SegmentedControlIndicator></SegmentedControlIndicator>
-      <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
-      <SegmentedControlItem value="yearly">Yearly<i>−20%</i></SegmentedControlItem>
-    </SegmentedControl>
+    <template v-if="state.periods">
+      <SegmentedControl data-part="pricing-toggle-switch" aria-label="Billing period" :data-yearly="state.yearly ? '' : undefined" :value="state.yearly ? 'yearly' : 'monthly'" @value-change="($value: any) => controller.toggle($value === 'yearly')">
+        <SegmentedControlIndicator></SegmentedControlIndicator>
+        <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
+        <SegmentedControlItem value="yearly">Yearly<i>−20%</i></SegmentedControlItem>
+      </SegmentedControl>
+    </template>
     <div data-slot="pricing-toggle-plans">
       <article v-for="c in state.cards" :key="c.id" data-slot="pricing-toggle-plan" :data-featured="c.featured ? '' : undefined">
         <span v-if="c.featured" data-slot="pricing-toggle-flag">Most popular</span>

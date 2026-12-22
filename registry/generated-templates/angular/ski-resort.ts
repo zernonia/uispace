@@ -26,7 +26,7 @@ import { compare, footer, lessons, menus, reviews, slopes, tiers, ways, themeSty
       <div data-slot="template-section"><us-pricing-compare [title]="'Lift passes'" [plans]="tiers" [rows]="compare"></us-pricing-compare></div>
       <div data-slot="template-section"><us-reviews-summary [reviews]="reviews" [heading]="'Families say'"></us-reviews-summary></div>
       <div data-slot="template-section"><us-contact-split [heading]="'Plan your week'" [subheading]="'We help with lessons, hire and where to stay.'" [ways]="ways" [city]="'Tyrol'" [topics]="['A week', 'Ski school', 'Groups', 'Something else']"></us-contact-split></div>
-      <div data-slot="template-section"><us-footer-newsletter [brand]="'Whitepeak'" [tagline]="'A mountain with room to ski.'" [columns]="footer" [note]="'Tyrol, Austria'"></us-footer-newsletter></div>
+      <div data-slot="template-section"><us-footer-newsletter [brand]="'Whitepeak'" [tagline]="'A mountain with room to ski.'" [columns]="footer" [note]="'Tyrol, Austria'" [heading]="'Get the monthly drop'" [text]="'New components, blocks and the stories behind them. One email a month.'"></us-footer-newsletter></div>
     </main>
   `,
 })

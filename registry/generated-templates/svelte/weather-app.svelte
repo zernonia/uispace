@@ -25,5 +25,5 @@
     <BirdFlock />
     <CtaDownload heading={'Free, with no ads for a month'} subheading={'Then free forever, or Nimbus+ for the good stuff.'} app={'Nimbus'} version={'7.1'} platforms={platforms} />
   </div>
-  <div data-slot="template-section"><FooterNewsletter brand={'Nimbus'} tagline={'Weather, translated.'} columns={footer} note={'Made in Edinburgh, where it rains'} /></div>
+  <div data-slot="template-section"><FooterNewsletter brand={'Nimbus'} tagline={'Weather, translated.'} columns={footer} note={'Made in Edinburgh, where it rains'} heading={'Get the monthly drop'} text={'New components, blocks and the stories behind them. One email a month.'} /></div>
 </main>

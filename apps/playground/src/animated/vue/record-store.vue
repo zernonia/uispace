@@ -30,7 +30,7 @@ import { footer, gigs, nav, records, sessions, voices, words, theme } from '../t
         <CtaBanner :title="'Drop the needle'" :subtitle="'Bring a stack of records you are done with; leave with credit and something new.'" :primary="'Sell us records'" :secondary="'Opening hours'" />
       </div>
       <div data-slot="template-section"><TestimonialsMarquee :title="'Regulars'" :items="voices" /></div>
-      <div data-slot="template-section"><FooterNewsletter :brand="'Groove'" :tagline="'Records since 1994.'" :columns="footer" :note="'Call Lane, Leeds'" /></div>
+      <div data-slot="template-section"><FooterNewsletter :brand="'Groove'" :tagline="'Records since 1994.'" :columns="footer" :note="'Call Lane, Leeds'" :heading="'Get the monthly drop'" :text="'New components, blocks and the stories behind them. One email a month.'" /></div>
     </main>
   </div>
 </template>

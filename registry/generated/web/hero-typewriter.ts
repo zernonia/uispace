@@ -128,6 +128,7 @@ export class HeroTypewriterElement extends HTMLElement {
     const n11 = document.createElement('button')
     n11.setAttribute('type', "button")
     n11.setAttribute('data-slot', "button")
+    n11.setAttribute('data-variant', "solid")
     n11.addEventListener('click', () => controller.action('primary'))
     const n12 = document.createTextNode('')
     n11.append(n12)

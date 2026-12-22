@@ -71,6 +71,8 @@ export function mount(root: HTMLElement) {
   Object.assign(b6, { tagline: 'Keyboards worth the noise.' })
   Object.assign(b6, { columns: footer })
   Object.assign(b6, { note: 'Built in Portland' })
+  Object.assign(b6, { heading: 'Get the monthly drop' })
+  Object.assign(b6, { text: 'New components, blocks and the stories behind them. One email a month.' })
   const s6 = document.createElement('us-neon-grid')
 
   main.append(section(b0), section(b1, s1, 'keycaps'), section(b2), section(b3), section(b4), section(b5), section(b6, s6, 'neon-grid'))

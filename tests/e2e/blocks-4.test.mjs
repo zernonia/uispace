@@ -189,7 +189,7 @@ for (const fw of FRAMEWORKS) {
     await tapText('#events-list [data-part=events-list-chips]', 'All')
     await tap('#events-list [data-slot=events-list-rsvp]', 1)
     assert.equal(await attr('#events-list [data-slot=events-list-rsvp]', 'aria-pressed', 1), 'true')
-    assert.match(await textOf('#events-list [data-slot=events-list-seats]'), /3 seats/, 'the seats count down')
+    assert.match(await textOf('#events-list [data-slot=events-list-seats]'), /3 places/, 'the seats count down')
 
     await visit('careers-list')
     await field('#careers-list input[type=search]', 'design')

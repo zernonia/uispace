@@ -41,7 +41,7 @@ onBeforeUnmount(() => {
     <header v-if="state.heading" data-slot="block-head"><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></header>
     <div data-slot="api-explorer-bar">
       <NativeSelect :options="state.options" :value="state.id" @valueChange="controller.pick($event.value)" />
-      <button type="button" data-slot="button" :disabled="state.loading" @click="controller.send()">
+      <button type="button" data-slot="button" data-variant="solid" :disabled="state.loading" @click="controller.send()">
         <template v-if="state.loading">
           <Spinner size="sm" label="Sending" />
         </template>

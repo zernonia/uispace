@@ -4,6 +4,9 @@ import { createView } from '../components/view'
 
 export interface FooterColumn { id: string; title: string; links: string[] }
 
-export function createFooterColumns(options: { brand: string; tagline?: string; columns: FooterColumn[]; legal?: string }) {
-  return createView<{ brand: string; tagline?: string; columns: FooterColumn[]; legal?: string }>({ brand: options.brand, tagline: options.tagline ?? '', columns: options.columns ?? [], legal: options.legal ?? '' })
+const NETWORKS = ['GitHub', 'X', 'YouTube']
+
+export function createFooterColumns(options: { brand: string; tagline?: string; columns: FooterColumn[]; legal?: string; social?: string[] }) {
+  const view = createView<{ brand: string; tagline?: string; columns: FooterColumn[]; legal?: string; social: string[] }>({ brand: options.brand, tagline: options.tagline ?? '', columns: options.columns ?? [], legal: options.legal ?? '', social: options.social ?? NETWORKS })
+  return { ...view, setSocial: (v: string[] | undefined) => view.setSocial(v ?? NETWORKS) }
 }

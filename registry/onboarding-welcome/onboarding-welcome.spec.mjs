@@ -10,7 +10,11 @@ export default defineComponent({
   controller: { create: 'createOnboardingWelcome', from: '@uispace/core/blocks/onboarding-welcome', types: ['Choice'] },
   props: [
     { name: 'product', type: 'string', sync: 'setProduct', optional: true },
+    { name: 'question', type: 'string', sync: 'setQuestion', optional: true },
+    { name: 'hint', type: 'string', sync: 'setHint', optional: true },
     { name: 'roles', type: 'Choice[]', sync: 'setRoles' },
+    // The second step’s question.
+    { name: 'interestsQuestion', type: 'string', sync: 'setInterestsQuestion', optional: true },
     { name: 'interests', type: 'Choice[]', sync: 'setInterests' },
   ],
   events: [{ name: 'finish', type: '{ role: string; interests: string[] }', option: 'onFinish' }],
@@ -35,21 +39,21 @@ export default defineComponent({
       el('div', { 'data-slot': 'onboarding-welcome-viewport' }, [
         el('div', { 'data-slot': 'onboarding-welcome-track', '--shift': 'state.shift' }, [
           el('div', { 'data-slot': 'onboarding-welcome-step', ':aria-hidden': "state.step !== 0 ? 'true' : undefined" }, [
-            el('h2', {}, ['Welcome to ', text('state.product'), '. What do you do?']),
-            el('p', {}, ['We’ll tune examples and templates to fit.']),
+            el('h2', {}, [when('state.product', el('span', {}, ['Welcome to ', text('state.product'), '. '])), text('state.question')]),
+            el('p', {}, [text('state.hint')]),
             prim('RadioGroup', { 'data-part': 'onboarding-welcome-chips', 'data-variant': 'chips', 'aria-label': 'Role', ':value': 'state.rolePick', '@valueChange': 'controller.role($value)' }, [
               each('r', 'state.roles', 'r.id', prim('Radio', { ':value': 'r.id', '--i': 'r.i' }, [when('r.emoji', el('span', { 'aria-hidden': 'true' }, [text('r.emoji')])), text('r.label')])),
             ]),
           ]),
           el('div', { 'data-slot': 'onboarding-welcome-step', ':aria-hidden': "state.step !== 1 ? 'true' : undefined" }, [
-            el('h2', {}, ['What are you building?']),
+            el('h2', {}, [text('state.next2')]),
             el('p', {}, ['Pick as many as you like. ', el('b', {}, [text('state.picked')])]),
             el('div', { 'data-slot': 'onboarding-welcome-chips', role: 'group', 'aria-label': 'Interests' }, [each('x', 'state.interests', 'x.id', chip('x', 'interest', 'checkbox'))]),
           ]),
           el('div', { 'data-slot': 'onboarding-welcome-step', 'data-done': '', ':aria-hidden': "state.step !== 2 ? 'true' : undefined" }, [
             el('span', { 'data-slot': 'onboarding-welcome-burst', 'aria-hidden': 'true' }, [each('d', 'state.dots', 'd.id', el('i', { '--i': 'd.i', '--hue': 'd.hue' }))]),
             el('h2', {}, ['You’re all set']),
-            el('p', {}, ['We picked starters for ', text('state.summary'), '.']),
+            el('p', {}, ['Starting with ', text('state.summary'), '.']),
             el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'ghost', 'data-size': 'sm', '@click': 'controller.restart()' }, ['Start over']),
           ]),
         ]),
@@ -60,5 +64,5 @@ export default defineComponent({
       ])),
     ]),
   ]),
-  demo: { imports: ['onboardRoles', 'onboardInterests'], props: { product: "'uispace'", roles: 'onboardRoles', interests: 'onboardInterests' }, events: { finish: '`${e.role}: ${e.interests.join(", ")}`' } },
+  demo: { imports: ['onboardRoles', 'onboardInterests'], props: { product: "'uispace'", hint: "'We’ll tune examples and templates to fit.'", interestsQuestion: "'What are you building?'", roles: 'onboardRoles', interests: 'onboardInterests' }, events: { finish: '`${e.role}: ${e.interests.join(", ")}`' } },
 })

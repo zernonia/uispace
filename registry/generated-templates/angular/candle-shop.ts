@@ -25,7 +25,7 @@ import { candles, footer, nav, reviews, story, themeStyle } from './content'
       <div data-slot="template-section"><us-reviews-summary [reviews]="reviews" [heading]="'Lit in living rooms'"></us-reviews-summary></div>
       <div data-slot="template-section" data-backdrop="lanterns">
         <us-lanterns [speed]="0.5"></us-lanterns>
-        <us-footer-newsletter [brand]="'Hearth'" [tagline]="'Candles poured by hand.'" [columns]="footer" [note]="'Hereford, England'"></us-footer-newsletter>
+        <us-footer-newsletter [brand]="'Hearth'" [tagline]="'Candles poured by hand.'" [columns]="footer" [note]="'Hereford, England'" [heading]="'Get the monthly drop'" [text]="'New components, blocks and the stories behind them. One email a month.'"></us-footer-newsletter>
       </div>
     </main>
   `,

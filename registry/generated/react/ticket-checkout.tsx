@@ -79,7 +79,7 @@ export function TicketCheckout(props: TicketCheckoutProps) {
             {state.error ? (
               <p data-slot="ticket-checkout-error" role="alert">{state.error}</p>
             ) : null}
-            <button type="submit" data-slot="button" disabled={state.paid}>{state.payLabel}</button>
+            <button type="submit" data-slot="button" data-variant="solid" disabled={state.paid}>{state.payLabel}</button>
           </form>
         </article>
         <div data-slot="ticket-checkout-stage" aria-live="polite">

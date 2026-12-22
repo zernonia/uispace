@@ -21,8 +21,8 @@ export function PrintMagazinePage() {
       <div data-slot="template-section"><BlogFeatured heading={'From the latest issue'} subheading={'Three of the twelve stories.'} posts={stories} /></div>
       <div data-slot="template-section"><FeaturesBento title={'Why print'} subtitle={'Because some things deserve paper.'} items={perks} /></div>
       <div data-slot="template-section"><TestimonialsCarousel heading={'Readers'} items={words} /></div>
-      <div data-slot="template-section"><PricingSingle plan={'A year of Inkwell'} text={'Four issues, every back issue online and a seat at reader nights. Delivered anywhere.'} monthly={6} yearly={5} features={['4 printed issues', 'Back issues online', 'Reader nights', 'Free worldwide delivery']} minSeats={1} /></div>
-      <div data-slot="template-section"><FooterNewsletter brand={'Inkwell'} tagline={'Cities, in print.'} columns={footer} note={'Printed in Verona'} /></div>
+      <div data-slot="template-section"><PricingSingle plan={'A year of Inkwell'} text={'Four issues, every back issue online and a seat at reader nights. Delivered anywhere.'} monthly={6} yearly={5} features={['4 printed issues', 'Back issues online', 'Reader nights', 'Free worldwide delivery']} minSeats={1} unit={'subscription'} cta={'Subscribe'} /></div>
+      <div data-slot="template-section"><FooterNewsletter brand={'Inkwell'} tagline={'Cities, in print.'} columns={footer} note={'Printed in Verona'} heading={'One story, on us'} text={'A piece from the archive on the first Sunday of the month.'} placeholder={'you@example.com'} /></div>
     </main>
   )
 }

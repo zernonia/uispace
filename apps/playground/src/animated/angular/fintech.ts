@@ -30,13 +30,13 @@ import { cards, clients, faqs, footer, included, nav, points, results, tiles, vo
         <div data-slot="template-section"><us-stats-cards [items]="cards" [heading]="'This month on Ledgerline'"></us-stats-cards></div>
         <div data-slot="template-section"><us-features-bento [title]="'Everything between checkout and payout'" [subtitle]="'Onboarding, ledger, payouts and the reports finance asks for.'" [items]="tiles"></us-features-bento></div>
         <div data-slot="template-section"><us-case-study [company]="'Stallholder'" [quote]="'We moved forty thousand sellers to Ledgerline in a week. Payout tickets dropped by two thirds, and finance closes the month in a day.'" [author]="'Nadia Rahman'" [byline]="'CFO, Stallholder'" [metrics]="results" [hue]="175"></us-case-study></div>
-        <div data-slot="template-section"><us-pricing-slider [title]="'One price, by volume'" [subtitle]="'No per-payout fees on local rails. No minimums.'" [unit]="'dollars a month'" [stops]="volume" [index]="2" [features]="included"></us-pricing-slider></div>
+        <div data-slot="template-section"><us-pricing-slider [title]="'One price, by volume'" [subtitle]="'No per-payout fees on local rails. No minimums.'" [unit]="'dollars a month'" [stops]="volume" [index]="2" [features]="included" [cta]="'Start in sandbox'"></us-pricing-slider></div>
         <div data-slot="template-section"><us-faq-split [title]="'The questions finance asks'" [subtitle]="'Or email compliance@ledgerline.com.'" [items]="faqs"></us-faq-split></div>
         <div data-slot="template-section" data-backdrop="flow-lines">
           <us-flow-lines></us-flow-lines>
           <us-cta-email [title]="'Get sandbox keys today'" [subtitle]="'Production access usually takes four days.'" [placeholder]="'you@marketplace.com'" [button]="'Get keys'"></us-cta-email>
         </div>
-        <div data-slot="template-section"><us-footer-columns [brand]="'Ledgerline'" [tagline]="'Payouts and ledgers for marketplaces.'" [columns]="footer" [legal]="'© 2026 Ledgerline Ltd. Authorised by the FCA (FRN 912034).'"></us-footer-columns></div>
+        <div data-slot="template-section"><us-footer-columns [brand]="'Ledgerline'" [tagline]="'Payouts and ledgers for marketplaces.'" [columns]="footer" [legal]="'© 2026 Ledgerline Ltd. Sample company.'"></us-footer-columns></div>
       </main>
     </div>
   `,

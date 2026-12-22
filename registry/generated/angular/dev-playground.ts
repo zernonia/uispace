@@ -22,7 +22,7 @@ import { Terminal } from './terminal'
         <article data-slot="block-panel" data-panel="code">
           <header data-slot="block-panel-head">
             <h3>Editor</h3>
-            <button type="button" data-slot="button" [disabled]="state().running" (click)="controller.run()">{{ state().runLabel }}</button>
+            <button type="button" data-slot="button" data-variant="solid" [disabled]="state().running" (click)="controller.run()">{{ state().runLabel }}</button>
           </header>
           <us-code-block [code]="state().code" [filename]="state().filename"></us-code-block>
         </article>

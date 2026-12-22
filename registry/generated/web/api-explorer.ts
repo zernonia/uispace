@@ -95,6 +95,7 @@ export class ApiExplorerElement extends HTMLElement {
     const n9 = document.createElement('button')
     n9.setAttribute('type', "button")
     n9.setAttribute('data-slot', "button")
+    n9.setAttribute('data-variant', "solid")
     n9.addEventListener('click', () => controller.send())
     const n10 = document.createComment('if')
     const n10show = toggle(n10, () => {

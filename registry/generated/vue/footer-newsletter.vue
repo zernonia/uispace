@@ -4,7 +4,7 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createFooterNewsletter, type FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 
-const props = defineProps<{ brand: string; tagline?: string; columns: FooterColumn[]; note?: string }>()
+const props = defineProps<{ brand: string; tagline?: string; columns: FooterColumn[]; note?: string; heading?: string; text?: string; placeholder?: string }>()
 const emit = defineEmits<{ subscribe: [event: { email: string }]; navigate: [event: { label: string }] }>()
 
 const controller = createFooterNewsletter({
@@ -12,6 +12,9 @@ const controller = createFooterNewsletter({
   tagline: props.tagline,
   columns: props.columns,
   note: props.note,
+  heading: props.heading,
+  text: props.text,
+  placeholder: props.placeholder,
   onSubscribe: (event) => emit('subscribe', event),
   onNavigate: (event) => emit('navigate', event),
 })
@@ -23,6 +26,9 @@ watch(() => props.brand, (value) => controller.setBrand(value))
 watch(() => props.tagline, (value) => controller.setTagline(value))
 watch(() => props.columns, (value) => controller.setColumns(value))
 watch(() => props.note, (value) => controller.setNote(value))
+watch(() => props.heading, (value) => controller.setHeading(value))
+watch(() => props.text, (value) => controller.setText(value))
+watch(() => props.placeholder, (value) => controller.setPlaceholder(value))
 onMounted(() => {
   Reflect.set(root.value!, Symbol.for('uispace'), { name: 'footer-newsletter', controller: controller, agent: {'actions':{'navigate':'Follow a footer link: pass its label.','top':'Scroll back to the top of the page.'}} })
   controller.mount(root.value!)
@@ -37,14 +43,12 @@ onBeforeUnmount(() => {
   <footer data-slot="footer-newsletter" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
     <div data-slot="footer-newsletter-signup">
       <div>
-        <h2>Get the monthly drop</h2>
-        <p>
-          New components, blocks and the stories behind them. One email a month.
-        </p>
+        <h2>{{ state.heading }}</h2>
+        <p v-if="state.text">{{ state.text }}</p>
       </div>
       <template v-if="!state.done">
         <form data-slot="footer-newsletter-form" novalidate>
-          <input type="email" name="email" autocomplete="email" placeholder="you@company.com" aria-label="Email address" :aria-invalid="state.error ? 'true' : undefined" />
+          <input type="email" name="email" autocomplete="email" aria-label="Email address" :placeholder="state.placeholder" :aria-invalid="state.error ? 'true' : undefined" />
           <button type="submit" data-slot="button" data-variant="solid">Subscribe</button>
           <small aria-live="polite">{{ state.error }}</small>
         </form>

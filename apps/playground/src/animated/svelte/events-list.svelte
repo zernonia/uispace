@@ -8,4 +8,4 @@
 
 </script>
 
-<EventsList heading={'Meet the team'} subheading={'Workshops, office hours and meetups, online and in a city near you.'} events={upcomingEvents} onrsvp={(e) => log(`${e.going ? "Going to" : "Not going to"} ${e.id}`)} />
+<EventsList heading={'Come and say hello'} subheading={'Workshops, office hours and meetups, online and in a city near you.'} events={upcomingEvents} onrsvp={(e) => log(`${e.going ? "Going to" : "Not going to"} ${e.id}`)} />

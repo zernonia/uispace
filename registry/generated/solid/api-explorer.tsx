@@ -50,7 +50,7 @@ export function ApiExplorer(props: ApiExplorerProps) {
       </Show>
       <div data-slot="api-explorer-bar">
         <NativeSelect options={state().options} value={state().id} onValueChange={($event) => controller.pick($event.value)} />
-        <button type="button" data-slot="button" disabled={state().loading} onClick={() => controller.send()}>
+        <button type="button" data-slot="button" data-variant="solid" disabled={state().loading} onClick={() => controller.send()}>
           <Show when={state().loading}>
             <Spinner size="sm" label="Sending" />
           </Show>

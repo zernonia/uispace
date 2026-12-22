@@ -28,7 +28,7 @@ export function OrigamiStudioPage() {
         <ParticleMorph speed={0.5} />
         <CtaEmail title={'A new model every Sunday'} subtitle={'One diagram, one video, ten quiet minutes.'} placeholder={'you@email.com'} button={'Send me folds'} />
       </div>
-      <div data-slot="template-section"><FooterNewsletter brand={'Fold'} tagline={'Paper, kits and lessons.'} columns={footer} note={'Folded in Bath'} /></div>
+      <div data-slot="template-section"><FooterNewsletter brand={'Fold'} tagline={'Paper, kits and lessons.'} columns={footer} note={'Folded in Bath'} heading={'Get the monthly drop'} text={'New components, blocks and the stories behind them. One email a month.'} /></div>
     </main>
   )
 }

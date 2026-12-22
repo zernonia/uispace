@@ -29,7 +29,7 @@ import { crew, devlog, footer, games, roles, words, themeStyle } from '../templa
         <div data-slot="template-section"><us-blog-featured [heading]="'Devlog'" [subheading]="'How the games get made, warts and all.'" [posts]="devlog"></us-blog-featured></div>
         <div data-slot="template-section" data-backdrop="voxel-wave">
           <us-voxel-wave [speed]="0.7"></us-voxel-wave>
-          <us-footer-newsletter [brand]="'Pixel Forge'" [tagline]="'Small studio, strange games.'" [columns]="footer" [note]="'Lisbon, Portugal'"></us-footer-newsletter>
+          <us-footer-newsletter [brand]="'Pixel Forge'" [tagline]="'Small studio, strange games.'" [columns]="footer" [note]="'Lisbon, Portugal'" [heading]="'Get the monthly drop'" [text]="'New components, blocks and the stories behind them. One email a month.'"></us-footer-newsletter>
         </div>
       </main>
     </div>

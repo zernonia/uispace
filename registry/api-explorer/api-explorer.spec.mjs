@@ -33,7 +33,7 @@ export default defineComponent({
     head(),
     el('div', { 'data-slot': 'api-explorer-bar' }, [
       use(NativeSelect, { ':options': 'state.options', ':value': 'state.id', '@valueChange': 'controller.pick($event.value)' }),
-      el('button', { type: 'button', 'data-slot': 'button', ':disabled': 'state.loading', '@click': 'controller.send()' }, [when('state.loading', use(Spinner, { size: 'sm', label: 'Sending' })), 'Send']),
+      el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'solid', ':disabled': 'state.loading', '@click': 'controller.send()' }, [when('state.loading', use(Spinner, { size: 'sm', label: 'Sending' })), 'Send']),
       el('span', { 'data-slot': 'block-note', 'aria-live': 'polite' }, [text('state.status')]),
     ]),
     el('div', { 'data-slot': 'api-explorer-grid' }, [

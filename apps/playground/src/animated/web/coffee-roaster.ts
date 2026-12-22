@@ -69,6 +69,8 @@ export function mount(root: HTMLElement) {
   Object.assign(b6, { tagline: 'Small-batch coffee from Bristol.' })
   Object.assign(b6, { columns: footer })
   Object.assign(b6, { note: 'Roasting since 2014' })
+  Object.assign(b6, { heading: 'Get the monthly drop' })
+  Object.assign(b6, { text: 'New components, blocks and the stories behind them. One email a month.' })
   const s6 = document.createElement('us-caustics')
   Object.assign(s6, { speed: 0.5 })
   main.append(section(b0), section(b1, s1, 'god-rays'), section(b2), section(b3), section(b4), section(b5), section(b6, s6, 'caustics'))

@@ -138,6 +138,7 @@ export class SignContractElement extends HTMLElement {
     const n23 = document.createElement('button')
     n23.setAttribute('type', "button")
     n23.setAttribute('data-slot', "button")
+    n23.setAttribute('data-variant', "solid")
     n23.addEventListener('click', () => controller.sign())
     const n24 = document.createTextNode('')
     n23.append(n24)

@@ -13,11 +13,13 @@ import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } fro
   template: `
     <section data-slot="pricing-toggle" data-block [attr.class]="hostClass()">
       <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
-      <div uiSegmentedControl [value]="state().yearly ? 'yearly' : 'monthly'" data-part="pricing-toggle-switch" aria-label="Billing period" [attr.data-yearly]="state().yearly ? '' : undefined" (valueChange)="controller.toggle($any($event) === 'yearly')">
-        <span uiSegmentedControlIndicator></span>
-        <button uiSegmentedControlItem value="monthly">Monthly</button>
-        <button uiSegmentedControlItem value="yearly">Yearly<i>−20%</i></button>
-      </div>
+      @if (state().periods) {
+        <div uiSegmentedControl [value]="state().yearly ? 'yearly' : 'monthly'" data-part="pricing-toggle-switch" aria-label="Billing period" [attr.data-yearly]="state().yearly ? '' : undefined" (valueChange)="controller.toggle($any($event) === 'yearly')">
+          <span uiSegmentedControlIndicator></span>
+          <button uiSegmentedControlItem value="monthly">Monthly</button>
+          <button uiSegmentedControlItem value="yearly">Yearly<i>−20%</i></button>
+        </div>
+      }
       <div data-slot="pricing-toggle-plans">
         @for (c of state().cards; track c.id) {
           <article data-slot="pricing-toggle-plan" [attr.data-featured]="c.featured ? '' : undefined">

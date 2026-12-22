@@ -30,7 +30,7 @@ import { footer, numbers, plans, platforms, screens, story, versus, themeStyle }
         <us-liquid-chrome [speed]="0.5"></us-liquid-chrome>
         <us-cta-download [heading]="'Your car, recognised at the bay'" [subheading]="'Set up plug and charge once; never tap a screen again.'" [app]="'Volta'" [version]="'4.6'" [platforms]="platforms"></us-cta-download>
       </div>
-      <div data-slot="template-section"><us-footer-newsletter [brand]="'Volta'" [tagline]="'Fast charging that works.'" [columns]="footer" [note]="'Powered by wind and sun'"></us-footer-newsletter></div>
+      <div data-slot="template-section"><us-footer-newsletter [brand]="'Volta'" [tagline]="'Fast charging that works.'" [columns]="footer" [note]="'Powered by wind and sun'" [heading]="'Get the monthly drop'" [text]="'New components, blocks and the stories behind them. One email a month.'"></us-footer-newsletter></div>
     </main>
   `,
 })

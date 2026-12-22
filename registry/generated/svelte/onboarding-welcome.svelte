@@ -6,9 +6,12 @@
 
   import { Radio, RadioGroup } from '@ui-sdk/svelte/radio'
 
-  let { product, roles, interests, onfinish, class: className }: {
+  let { product, question, hint, roles, interestsQuestion, interests, onfinish, class: className }: {
     product?: string
+    question?: string
+    hint?: string
     roles: Choice[]
+    interestsQuestion?: string
     interests: Choice[]
     onfinish?: (event: { role: string; interests: string[] }) => void
     class?: string
@@ -16,7 +19,10 @@
 
   const controller = createOnboardingWelcome({
     product: untrack(() => product),
+    question: untrack(() => question),
+    hint: untrack(() => hint),
     roles: untrack(() => roles),
+    interestsQuestion: untrack(() => interestsQuestion),
     interests: untrack(() => interests),
     onFinish: (event) => onfinish?.(event),
   })
@@ -25,7 +31,10 @@
   let root: HTMLElement
 
   $effect(() => controller.setProduct(product))
+  $effect(() => controller.setQuestion(question))
+  $effect(() => controller.setHint(hint))
   $effect(() => controller.setRoles(roles))
+  $effect(() => controller.setInterestsQuestion(interestsQuestion))
   $effect(() => controller.setInterests(interests))
   onMount(() => {
     Reflect.set(root, Symbol.for('uispace'), { name: 'onboarding-welcome', controller: controller, agent: {'actions':{'role':'Choose what you do: pass the role id.','interest':'Add or remove an interest: pass its id.','next':'Go to the next step.','back':'Go back a step.','restart':'Start the welcome again.'}} })
@@ -46,8 +55,13 @@
     <div data-slot="onboarding-welcome-viewport">
       <div data-slot="onboarding-welcome-track" style:--shift={view.shift}>
         <div data-slot="onboarding-welcome-step" aria-hidden={view.step !== 0 ? 'true' : undefined}>
-          <h2>Welcome to {view.product}. What do you do?</h2>
-          <p>We’ll tune examples and templates to fit.</p>
+          <h2>
+            {#if view.product}
+              <span>Welcome to {view.product}. </span>
+            {/if}
+            {view.question}
+          </h2>
+          <p>{view.hint}</p>
           <RadioGroup data-part="onboarding-welcome-chips" data-variant="chips" aria-label="Role" value={view.rolePick} onValueChange={($value: any) => controller.role($value)}>
             {#each view.roles as r (r.id)}
               <Radio style={`--i: ${r.i}`} value={r.id}>
@@ -60,7 +74,7 @@
           </RadioGroup>
         </div>
         <div data-slot="onboarding-welcome-step" aria-hidden={view.step !== 1 ? 'true' : undefined}>
-          <h2>What are you building?</h2>
+          <h2>{view.next2}</h2>
           <p>Pick as many as you like. <b>{view.picked}</b></p>
           <div data-slot="onboarding-welcome-chips" role="group" aria-label="Interests">
             {#each view.interests as x (x.id)}
@@ -80,7 +94,7 @@
             {/each}
           </span>
           <h2>You’re all set</h2>
-          <p>We picked starters for {view.summary}.</p>
+          <p>Starting with {view.summary}.</p>
           <button type="button" data-slot="button" data-variant="ghost" data-size="sm" onclick={() => controller.restart()}>Start over</button>
         </div>
       </div>

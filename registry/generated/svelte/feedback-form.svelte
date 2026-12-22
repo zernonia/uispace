@@ -59,7 +59,7 @@
         <p data-slot="feedback-form-label">What about?</p>
         <ToggleGroup items={view.topics} value={view.picked} multiple={true} onvaluechange={($event) => controller.topics($event.value)} />
         <textarea data-slot="textarea" name="note" placeholder="Anything else? (optional)" aria-label="Note"></textarea>
-        <button type="submit" data-slot="button" disabled={!view.canSend}>Send feedback</button>
+        <button type="submit" data-slot="button" data-variant="solid" disabled={!view.canSend}>Send feedback</button>
       </form>
     {/if}
   </div>

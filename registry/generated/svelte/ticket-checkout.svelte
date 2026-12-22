@@ -86,7 +86,7 @@
         {#if view.error}
           <p data-slot="ticket-checkout-error" role="alert">{view.error}</p>
         {/if}
-        <button type="submit" data-slot="button" disabled={view.paid}>{view.payLabel}</button>
+        <button type="submit" data-slot="button" data-variant="solid" disabled={view.paid}>{view.payLabel}</button>
       </form>
     </article>
     <div data-slot="ticket-checkout-stage" aria-live="polite">

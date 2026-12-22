@@ -7,7 +7,7 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-hero-terminal',
   imports: [HeroTerminal],
   template: `
-    <us-hero-terminal [badge]="'v1.0 is out'" [title]="'Motion-first components for every framework'" [subtitle]="'One install, six frameworks. Springs, gestures and physics that feel the same everywhere.'" [command]="'npx uispace add pricing-toggle'" (copy)="onCopy($event)" (start)="onStart($event)"></us-hero-terminal>
+    <us-hero-terminal [badge]="'v1.0 is out'" [title]="'Motion-first components for every framework'" [subtitle]="'One install, six frameworks. Springs, gestures and physics that feel the same everywhere.'" [command]="'npx uispace add pricing-toggle'" [output]="'Ready. Import the component and press save.'" (copy)="onCopy($event)" (start)="onStart($event)"></us-hero-terminal>
   `,
 })
 export class Example {

@@ -8,6 +8,7 @@ export interface FooterColumnsProps {
   tagline?: string
   columns: FooterColumn[]
   legal?: string
+  social?: string[]
 
   /** Added to the root element's classes. */
   class?: string
@@ -19,6 +20,7 @@ export function FooterColumns(props: FooterColumnsProps) {
     tagline: props.tagline,
     columns: props.columns,
     legal: props.legal,
+    social: props.social,
   })
   const [state, setState] = createSignal(controller.getState())
   const unsubscribe = controller.subscribe(() => setState(controller.getState()))
@@ -28,6 +30,7 @@ export function FooterColumns(props: FooterColumnsProps) {
   createEffect(() => props.tagline, (value) => controller.setTagline(value))
   createEffect(() => props.columns, (value) => controller.setColumns(value))
   createEffect(() => props.legal, (value) => controller.setLegal(value))
+  createEffect(() => props.social, (value) => controller.setSocial(value))
   onSettled(() => {
     Reflect.set(root, Symbol.for('uispace'), { name: 'footer-columns', controller: controller })
     controller.mount(root)
@@ -64,9 +67,11 @@ export function FooterColumns(props: FooterColumnsProps) {
       <div data-slot="footer-columns-bottom">
         <small>{state().legal}</small>
         <span data-slot="footer-columns-social">
-          <a aria-label="GitHub" data-icon="github" href={'#github'}></a>
-          <a aria-label="X" data-icon="x" href={'#x'}></a>
-          <a aria-label="YouTube" data-icon="youtube" href={'#youtube'}></a>
+          <For each={state().social} keyed={(n: any) => n}>
+            {(n$: () => any) => (
+              <a href={'#' + n$().toLowerCase()} aria-label={n$()} data-icon={n$().toLowerCase()}></a>
+            )}
+          </For>
         </span>
       </div>
     </footer>

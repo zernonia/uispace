@@ -35,9 +35,11 @@ onBeforeUnmount(() => {
 <template>
   <section data-slot="events-list" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header data-slot="block-head"><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></header>
-    <RadioGroup data-part="events-list-chips" data-variant="chips" aria-label="Where" :value="state.filterPick" @value-change="($value: any) => controller.filter($value)">
-      <Radio v-for="c in state.chips" :key="c.id" :value="c.id">{{ c.label }}</Radio>
-    </RadioGroup>
+    <template v-if="state.filters">
+      <RadioGroup data-part="events-list-chips" data-variant="chips" aria-label="Where" :value="state.filterPick" @value-change="($value: any) => controller.filter($value)">
+        <Radio v-for="c in state.chips" :key="c.id" :value="c.id">{{ c.label }}</Radio>
+      </RadioGroup>
+    </template>
     <div data-slot="events-list-body">
       <section v-for="g in state.groups" :key="g.id" data-slot="events-list-month">
         <h3>{{ g.label }}</h3>

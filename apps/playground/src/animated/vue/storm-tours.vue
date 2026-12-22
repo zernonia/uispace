@@ -26,7 +26,7 @@ import { faqs, footer, how, nav, numbers, reviews, tours, theme } from '../templ
       <div data-slot="template-section"><EventsList :heading="'2027 tours'" :subheading="'Eight guests per van, two guides.'" :events="tours" /></div>
       <div data-slot="template-section"><TestimonialsGrid :title="'From the van'" :subtitle="'Guests, in their own words.'" :items="reviews" /></div>
       <div data-slot="template-section"><FaqSplit :title="'The honest answers'" :subtitle="'Or call us: we love talking about weather.'" :items="faqs" /></div>
-      <div data-slot="template-section"><FooterNewsletter :brand="'Stormfront'" :tagline="'Storm-chasing tours since 2011.'" :columns="footer" :note="'Norman, Oklahoma'" /></div>
+      <div data-slot="template-section"><FooterNewsletter :brand="'Stormfront'" :tagline="'Storm-chasing tours since 2011.'" :columns="footer" :note="'Norman, Oklahoma'" :heading="'Get the monthly drop'" :text="'New components, blocks and the stories behind them. One email a month.'" /></div>
     </main>
   </div>
 </template>

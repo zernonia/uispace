@@ -12,7 +12,7 @@ export const clients = ['Stallholder', 'Rentwise', 'Cartwheel', 'Fieldhand', 'Bo
 export const cards = [
   { id: 'c1', label: 'Volume this month', value: 48.2, prefix: '$', suffix: 'M', decimals: 1, delta: 18.4, trend: [30, 34, 33, 41, 44, 49, 55, 62] },
   { id: 'c2', label: 'Payouts sent', value: 128440, delta: 9.2, trend: [50, 52, 55, 54, 60, 64, 66, 70] },
-  { id: 'c3', label: 'Failed payouts', value: 0.08, suffix: '%', decimals: 2, delta: -42, trend: [60, 52, 44, 38, 30, 24, 18, 12] },
+  { id: 'c3', label: 'Failed payouts', value: 0.08, suffix: '%', decimals: 2, delta: -42, better: 'down', trend: [60, 52, 44, 38, 30, 24, 18, 12] },
 ]
 
 export const tiles: BentoTile[] = [

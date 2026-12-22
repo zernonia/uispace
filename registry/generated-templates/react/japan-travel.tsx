@@ -25,7 +25,7 @@ export function JapanTravelPage() {
       <div data-slot="template-section"><ContactSplit heading={'Plan with a guide'} subheading={'Tell us when and what you love. A guide in Kyoto writes back within a day.'} ways={ways} city={'Kyoto'} topics={['A journey', 'Private trip', 'Press', 'Other']} /></div>
       <div data-slot="template-section" data-backdrop="sakura">
         <Sakura />
-        <FooterNewsletter brand={'Kumo'} tagline={'Japan, slowly.'} columns={footer} note={'Kyoto and London'} />
+        <FooterNewsletter brand={'Kumo'} tagline={'Japan, slowly.'} columns={footer} note={'Kyoto and London'} heading={'Get the monthly drop'} text={'New components, blocks and the stories behind them. One email a month.'} />
       </div>
     </main>
   )

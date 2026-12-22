@@ -33,13 +33,16 @@ import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } fro
           </ul>
         </div>
         <div data-slot="pricing-single-side">
-          <p data-slot="pricing-single-per"><b>{{ state().per }}</b><small> per seat / month</small></p>
+          <p data-slot="pricing-single-per">
+            <b>{{ state().per }}</b>
+            <small> {{ state().perUnit }}</small>
+          </p>
           <div data-slot="pricing-single-seats">
-            <span>Seats</span>
+            <span>{{ state().unitLabel }}</span>
             <div>
-              <button type="button" aria-label="Fewer seats" [disabled]="state().fewest" (click)="controller.seats(-1)">−</button>
+              <button type="button" [attr.aria-label]="state().fewer" [disabled]="state().fewest" (click)="controller.seats(-1)">−</button>
               <output aria-live="polite">{{ state().seats }}</output>
-              <button type="button" aria-label="More seats" (click)="controller.seats(1)">+</button>
+              <button type="button" [attr.aria-label]="state().more" (click)="controller.seats(1)">+</button>
             </div>
           </div>
           <p data-slot="pricing-single-total">
@@ -47,7 +50,7 @@ import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } fro
             <b aria-live="polite">{{ state().total }}<small> / mo</small></b>
           </p>
           <small data-slot="pricing-single-billed">{{ state().billed }}</small>
-          <button type="button" data-slot="button" data-variant="solid" (click)="controller.choose()">Start free trial</button>
+          <button type="button" data-slot="button" data-variant="solid" (click)="controller.choose()">{{ state().cta }}</button>
         </div>
       </div>
     </section>
@@ -61,6 +64,8 @@ export class PricingSingle {
   readonly currency = input<string>()
   readonly features = input.required<string[]>()
   readonly minSeats = input<number>()
+  readonly unit = input<string>()
+  readonly cta = input<string>()
   readonly choose = output<{ seats: number; yearly: boolean; total: number }>()
   /** The class on <us-pricing-single>, added to the root element's (the host lays out as display: contents). */
   readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
@@ -73,6 +78,8 @@ export class PricingSingle {
     currency: undefined,
     features: [] as string[],
     minSeats: undefined,
+    unit: undefined,
+    cta: undefined,
     onChoose: (event) => this.choose.emit(event),
   })
   protected readonly state = signal(this.controller.getState())
@@ -87,6 +94,8 @@ export class PricingSingle {
     effect(() => this.controller.setCurrency(this.currency()))
     effect(() => this.controller.setFeatures(this.features()))
     effect(() => this.controller.setMinSeats(this.minSeats()))
+    effect(() => this.controller.setUnit(this.unit()))
+    effect(() => this.controller.setCta(this.cta()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="pricing-single"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'pricing-single', controller: this.controller, agent: {'actions':{'period':'Bill yearly (true) or monthly (false).','seats':'Add or take away seats: pass how many, negative to take away.','choose':'Choose the plan as it is set.'}} })

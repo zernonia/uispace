@@ -11,14 +11,14 @@ import { createFooterNewsletter, type FooterColumn } from '@uispace/core/blocks/
     <footer data-slot="footer-newsletter" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="footer-newsletter-signup">
         <div>
-          <h2>Get the monthly drop</h2>
-          <p>
-            New components, blocks and the stories behind them. One email a month.
-          </p>
+          <h2>{{ state().heading }}</h2>
+          @if (state().text) {
+            <p>{{ state().text }}</p>
+          }
         </div>
         @if (!state().done) {
           <form data-slot="footer-newsletter-form" novalidate>
-            <input type="email" name="email" autocomplete="email" placeholder="you@company.com" aria-label="Email address" [attr.aria-invalid]="state().error ? 'true' : undefined" />
+            <input type="email" name="email" autocomplete="email" aria-label="Email address" [attr.placeholder]="state().placeholder" [attr.aria-invalid]="state().error ? 'true' : undefined" />
             <button type="submit" data-slot="button" data-variant="solid">Subscribe</button>
             <small aria-live="polite">{{ state().error }}</small>
           </form>
@@ -70,6 +70,9 @@ export class FooterNewsletter {
   readonly tagline = input<string>()
   readonly columns = input.required<FooterColumn[]>()
   readonly note = input<string>()
+  readonly heading = input<string>()
+  readonly text = input<string>()
+  readonly placeholder = input<string>()
   readonly subscribe = output<{ email: string }>()
   readonly navigate = output<{ label: string }>()
   /** The class on <us-footer-newsletter>, added to the root element's (the host lays out as display: contents). */
@@ -80,6 +83,9 @@ export class FooterNewsletter {
     tagline: undefined,
     columns: [] as FooterColumn[],
     note: undefined,
+    heading: undefined,
+    text: undefined,
+    placeholder: undefined,
     onSubscribe: (event) => this.subscribe.emit(event),
     onNavigate: (event) => this.navigate.emit(event),
   })
@@ -92,6 +98,9 @@ export class FooterNewsletter {
     effect(() => this.controller.setTagline(this.tagline()))
     effect(() => this.controller.setColumns(this.columns()))
     effect(() => this.controller.setNote(this.note()))
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setText(this.text()))
+    effect(() => this.controller.setPlaceholder(this.placeholder()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="footer-newsletter"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'footer-newsletter', controller: this.controller, agent: {'actions':{'navigate':'Follow a footer link: pass its label.','top':'Scroll back to the top of the page.'}} })

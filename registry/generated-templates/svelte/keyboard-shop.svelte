@@ -24,6 +24,6 @@
   <div data-slot="template-section"><CheckoutSummary lines={cart} deliveries={shipping} currency={'USD'} tax={0} /></div>
   <div data-slot="template-section" data-backdrop="neon-grid">
     <NeonGrid />
-    <FooterNewsletter brand={'keystroke'} tagline={'Keyboards worth the noise.'} columns={footer} note={'Built in Portland'} />
+    <FooterNewsletter brand={'keystroke'} tagline={'Keyboards worth the noise.'} columns={footer} note={'Built in Portland'} heading={'Get the monthly drop'} text={'New components, blocks and the stories behind them. One email a month.'} />
   </div>
 </main>

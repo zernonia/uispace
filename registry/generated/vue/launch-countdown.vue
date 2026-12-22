@@ -50,7 +50,7 @@ onBeforeUnmount(() => {
     <template v-else>
       <form data-slot="launch-countdown-form" novalidate>
         <input data-slot="input" type="email" name="email" placeholder="you@company.com" aria-label="Email" autocomplete="email" />
-        <button type="submit" data-slot="button">{{ state.button }}</button>
+        <button type="submit" data-slot="button" data-variant="solid">{{ state.button }}</button>
       </form>
     </template>
     <p v-if="state.error" data-slot="launch-countdown-error" role="alert">{{ state.error }}</p>

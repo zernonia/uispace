@@ -83,6 +83,8 @@ export function mountDesignToolPage(root: HTMLElement) {
   Object.assign(b8, { tagline: 'Design things that move.' })
   Object.assign(b8, { columns: footer })
   Object.assign(b8, { note: 'Made in Copenhagen' })
+  Object.assign(b8, { heading: 'Get the monthly drop' })
+  Object.assign(b8, { text: 'New components, blocks and the stories behind them. One email a month.' })
   main.append(section(b0), section(b1, s1, 'iridescent-knot'), section(b2), section(b3), section(b4), section(b5), section(b6), section(b7, s7, 'gradient-mesh'), section(b8))
   root.append(main)
 }

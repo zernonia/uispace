@@ -61,6 +61,8 @@ export function mountMeditationPage(root: HTMLElement) {
   Object.assign(b2, { button: 'Read the architecture' })
   const b3 = document.createElement('us-onboarding-welcome')
   Object.assign(b3, { product: 'Still' })
+  Object.assign(b3, { hint: 'We’ll tune examples and templates to fit.' })
+  Object.assign(b3, { interestsQuestion: 'What are you building?' })
   Object.assign(b3, { roles: goals })
   Object.assign(b3, { interests: moments })
   const b4 = document.createElement('us-testimonials-grid')

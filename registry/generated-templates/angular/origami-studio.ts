@@ -30,7 +30,7 @@ import { footer, how, kits, nav, tutorials, voices, themeStyle } from './content
         <us-particle-morph [speed]="0.5"></us-particle-morph>
         <us-cta-email [title]="'A new model every Sunday'" [subtitle]="'One diagram, one video, ten quiet minutes.'" [placeholder]="'you@email.com'" [button]="'Send me folds'"></us-cta-email>
       </div>
-      <div data-slot="template-section"><us-footer-newsletter [brand]="'Fold'" [tagline]="'Paper, kits and lessons.'" [columns]="footer" [note]="'Folded in Bath'"></us-footer-newsletter></div>
+      <div data-slot="template-section"><us-footer-newsletter [brand]="'Fold'" [tagline]="'Paper, kits and lessons.'" [columns]="footer" [note]="'Folded in Bath'" [heading]="'Get the monthly drop'" [text]="'New components, blocks and the stories behind them. One email a month.'"></us-footer-newsletter></div>
     </main>
   `,
 })

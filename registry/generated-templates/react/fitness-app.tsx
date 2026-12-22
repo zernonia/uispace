@@ -28,7 +28,7 @@ export function FitnessAppPage() {
         <RippleRings />
         <CtaDownload heading={'Your first programme is ready'} subheading={'Answer four questions; Pulse does the rest.'} app={'Pulse'} version={'4.0'} platforms={platforms} />
       </div>
-      <div data-slot="template-section"><FooterNewsletter brand={'Pulse'} tagline={'Get stronger without guessing.'} columns={footer} note={'Built in Stockholm'} /></div>
+      <div data-slot="template-section"><FooterNewsletter brand={'Pulse'} tagline={'Get stronger without guessing.'} columns={footer} note={'Built in Stockholm'} heading={'Get the monthly drop'} text={'New components, blocks and the stories behind them. One email a month.'} /></div>
     </main>
   )
 }

@@ -4,17 +4,17 @@ import { animate } from 'animejs'
 import { define } from '../define'
 
 export interface FooterColumn { id: string; title: string; links: string[] }
-type Options = { brand: string; tagline?: string; columns: FooterColumn[]; note?: string; onSubscribe?: (e: { email: string }) => void; onNavigate?: (e: { label: string }) => void }
+type Options = { brand: string; tagline?: string; columns: FooterColumn[]; note?: string; heading?: string; text?: string; placeholder?: string; onSubscribe?: (e: { email: string }) => void; onNavigate?: (e: { label: string }) => void }
 const valid = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())
 
 export function createFooterNewsletter(options: Options) {
   return define(options, {
-    props: ['brand', 'tagline', 'columns', 'note'],
-    defaults: { tagline: '', note: '' },
+    props: ['brand', 'tagline', 'columns', 'note', 'heading', 'text', 'placeholder'],
+    defaults: { tagline: '', note: '', heading: 'Stay in touch', text: 'One email a month.', placeholder: 'you@example.com' },
     local: { done: false, error: '' },
     reveal: 0.1,
     view: (p, l) => ({
-      brand: p.brand ?? '', mark: (p.brand ?? 'U').slice(0, 1), tagline: p.tagline ?? '', done: l.done, error: l.error, year: String(new Date().getFullYear()), note: p.note ?? '',
+      brand: p.brand ?? '', mark: (p.brand ?? 'U').slice(0, 1), tagline: p.tagline ?? '', done: l.done, error: l.error, year: String(new Date().getFullYear()), note: p.note ?? '', heading: p.heading ?? '', text: p.text ?? '', placeholder: p.placeholder ?? '',
       columns: (p.columns ?? []).map((c, i) => ({ ...c, i, links: c.links.map((t) => ({ id: `${c.id}:${t}`, t })) })),
     }),
     actions: (ctx) => ({

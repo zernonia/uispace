@@ -9,6 +9,8 @@ export function mount(root: HTMLElement) {
   const el = document.createElement('us-onboarding-welcome') as OnboardingWelcomeElement
   const apply = () => {
     el.product = 'uispace'
+    el.hint = 'We’ll tune examples and templates to fit.'
+    el.interestsQuestion = 'What are you building?'
     el.roles = onboardRoles
     el.interests = onboardInterests
   }

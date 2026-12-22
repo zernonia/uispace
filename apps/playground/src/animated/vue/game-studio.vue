@@ -27,7 +27,7 @@ import { crew, devlog, footer, games, roles, words, theme } from '../template-co
       <div data-slot="template-section"><BlogFeatured :heading="'Devlog'" :subheading="'How the games get made, warts and all.'" :posts="devlog" /></div>
       <div data-slot="template-section" data-backdrop="voxel-wave">
         <VoxelWave :speed="0.7" />
-        <FooterNewsletter :brand="'Pixel Forge'" :tagline="'Small studio, strange games.'" :columns="footer" :note="'Lisbon, Portugal'" />
+        <FooterNewsletter :brand="'Pixel Forge'" :tagline="'Small studio, strange games.'" :columns="footer" :note="'Lisbon, Portugal'" :heading="'Get the monthly drop'" :text="'New components, blocks and the stories behind them. One email a month.'" />
       </div>
     </main>
   </div>

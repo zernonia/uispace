@@ -35,7 +35,7 @@ import { SignaturePad } from './signature-pad'
           <small>Sign as {{ state().signer }}</small>
         </div>
         <div data-slot="block-actions">
-          <button type="button" data-slot="button" [disabled]="!state().canSign" (click)="controller.sign()">{{ state().signed ? 'Signed' : 'Sign' }}</button>
+          <button type="button" data-slot="button" data-variant="solid" [disabled]="!state().canSign" (click)="controller.sign()">{{ state().signed ? 'Signed' : 'Sign' }}</button>
         </div>
       </article>
     </section>

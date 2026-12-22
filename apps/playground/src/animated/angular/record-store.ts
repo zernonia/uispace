@@ -32,7 +32,7 @@ import { footer, gigs, nav, records, sessions, voices, words, themeStyle } from 
           <us-cta-banner [title]="'Drop the needle'" [subtitle]="'Bring a stack of records you are done with; leave with credit and something new.'" [primary]="'Sell us records'" [secondary]="'Opening hours'"></us-cta-banner>
         </div>
         <div data-slot="template-section"><us-testimonials-marquee [title]="'Regulars'" [items]="voices"></us-testimonials-marquee></div>
-        <div data-slot="template-section"><us-footer-newsletter [brand]="'Groove'" [tagline]="'Records since 1994.'" [columns]="footer" [note]="'Call Lane, Leeds'"></us-footer-newsletter></div>
+        <div data-slot="template-section"><us-footer-newsletter [brand]="'Groove'" [tagline]="'Records since 1994.'" [columns]="footer" [note]="'Call Lane, Leeds'" [heading]="'Get the monthly drop'" [text]="'New components, blocks and the stories behind them. One email a month.'"></us-footer-newsletter></div>
       </main>
     </div>
   `,

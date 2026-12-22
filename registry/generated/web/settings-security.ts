@@ -110,6 +110,7 @@ export class SettingsSecurityElement extends HTMLElement {
     const n13 = document.createElement('button')
     n13.setAttribute('type', "button")
     n13.setAttribute('data-slot', "button")
+    n13.setAttribute('data-variant', "solid")
     n13.addEventListener('click', () => controller.save())
     const n14 = document.createTextNode('')
     n13.append(n14)

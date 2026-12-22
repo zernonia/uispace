@@ -59,7 +59,7 @@
   {:else}
     <form data-slot="launch-countdown-form" novalidate>
       <input data-slot="input" type="email" name="email" placeholder="you@company.com" aria-label="Email" autocomplete="email" />
-      <button type="submit" data-slot="button">{view.button}</button>
+      <button type="submit" data-slot="button" data-variant="solid">{view.button}</button>
     </form>
   {/if}
   {#if view.error}

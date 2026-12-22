@@ -11,6 +11,8 @@ export default defineComponent({
     { name: 'tagline', type: 'string', sync: 'setTagline', optional: true },
     { name: 'columns', type: 'FooterColumn[]', sync: 'setColumns' },
     { name: 'legal', type: 'string', sync: 'setLegal', optional: true },
+    // The networks to link: GitHub, X, YouTube, Instagram, LinkedIn.
+    { name: 'social', type: 'string[]', sync: 'setSocial', optional: true },
   ],
   events: [],
   slots: [],
@@ -29,9 +31,7 @@ export default defineComponent({
     el('div', { 'data-slot': 'footer-columns-bottom' }, [
       el('small', {}, [text('state.legal')]),
       el('span', { 'data-slot': 'footer-columns-social' }, [
-        el('a', { ':href': "'#github'", 'aria-label': 'GitHub', 'data-icon': 'github' }),
-        el('a', { ':href': "'#x'", 'aria-label': 'X', 'data-icon': 'x' }),
-        el('a', { ':href': "'#youtube'", 'aria-label': 'YouTube', 'data-icon': 'youtube' }),
+        each('n', 'state.social', 'n', el('a', { ':href': "'#' + n.toLowerCase()", ':aria-label': 'n', ':data-icon': 'n.toLowerCase()' })),
       ]),
     ]),
   ]),

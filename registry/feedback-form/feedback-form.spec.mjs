@@ -40,7 +40,7 @@ export default defineComponent({
           el('p', { 'data-slot': 'feedback-form-label' }, ['What about?']),
           use(ToggleGroup, { ':items': 'state.topics', ':value': 'state.picked', ':multiple': 'true', '@valueChange': 'controller.topics($event.value)' }),
           el('textarea', { 'data-slot': 'textarea', name: 'note', placeholder: 'Anything else? (optional)', 'aria-label': 'Note' }),
-          el('button', { type: 'submit', 'data-slot': 'button', ':disabled': '!state.canSend' }, ['Send feedback']),
+          el('button', { type: 'submit', 'data-slot': 'button', 'data-variant': 'solid', ':disabled': '!state.canSend' }, ['Send feedback']),
         ])),
     ]),
   ]),

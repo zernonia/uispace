@@ -14,6 +14,8 @@ export default defineComponent({
     { name: 'subtitle', type: 'string', sync: 'setSubtitle', optional: true },
     // The command shown in the terminal and copied by the button.
     { name: 'command', type: 'string', sync: 'setCommand' },
+    // What the command prints when it is done.
+    { name: 'output', type: 'string', sync: 'setOutput', optional: true },
     { name: 'primary', type: 'string', sync: 'setPrimary', optional: true },
   ],
   events: [
@@ -51,10 +53,10 @@ export default defineComponent({
             svg([el('path', { d: 'M20 6 9 17l-5-5' })]),
           ]),
         ]),
-        when('state.done', el('p', { 'data-slot': 'hero-terminal-output', 'aria-hidden': 'true' }, ['✓ Ready. Import a component and press save.'])),
+        when('state.done && state.output', el('p', { 'data-slot': 'hero-terminal-output', 'aria-hidden': 'true' }, ['✓ ', text('state.output')])),
         el('span', { 'data-slot': 'sr-only', role: 'status' }, [text("state.copied ? 'Copied to clipboard' : ''")]),
       ]),
     ]),
   ]),
-  demo: { props: { badge: "'v1.0 is out'", title: "'Motion-first components for every framework'", subtitle: "'One install, six frameworks. Springs, gestures and physics that feel the same everywhere.'", command: "'npx uispace add pricing-toggle'" }, events: { copy: '`Copied ${e.command}`', start: "'Get started'" } },
+  demo: { props: { badge: "'v1.0 is out'", title: "'Motion-first components for every framework'", subtitle: "'One install, six frameworks. Springs, gestures and physics that feel the same everywhere.'", command: "'npx uispace add pricing-toggle'", output: "'Ready. Import the component and press save.'" }, events: { copy: '`Copied ${e.command}`', start: "'Get started'" } },
 })

@@ -24,6 +24,6 @@
   <div data-slot="template-section"><EventsList heading={'Come and taste'} subheading={'Cuppings and classes at the roastery.'} events={cuppings} /></div>
   <div data-slot="template-section" data-backdrop="caustics">
     <Caustics speed={0.5} />
-    <FooterNewsletter brand={'Ember & Bean'} tagline={'Small-batch coffee from Bristol.'} columns={footer} note={'Roasting since 2014'} />
+    <FooterNewsletter brand={'Ember & Bean'} tagline={'Small-batch coffee from Bristol.'} columns={footer} note={'Roasting since 2014'} heading={'Get the monthly drop'} text={'New components, blocks and the stories behind them. One email a month.'} />
   </div>
 </main>

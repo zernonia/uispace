@@ -24,7 +24,7 @@ import { SettingsList } from './settings-list'
           <us-password-strength label="New password" (score)="controller.score($event.score, $event.strong)"></us-password-strength>
           <div data-slot="block-actions">
             <small>{{ state().hint }}</small>
-            <button type="button" data-slot="button" [disabled]="!state().strong" [attr.data-saved]="state().saved ? '' : undefined" (click)="controller.save()">{{ state().saveLabel }}</button>
+            <button type="button" data-slot="button" data-variant="solid" [disabled]="!state().strong" [attr.data-saved]="state().saved ? '' : undefined" (click)="controller.save()">{{ state().saveLabel }}</button>
           </div>
         </div>
         <article data-slot="block-panel" data-panel="twofactor">

@@ -39,11 +39,13 @@
 
 <section data-slot="events-list" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
-  <RadioGroup data-part="events-list-chips" data-variant="chips" aria-label="Where" value={view.filterPick} onValueChange={($value: any) => controller.filter($value)}>
-    {#each view.chips as c (c.id)}
-      <Radio value={c.id}>{c.label}</Radio>
-    {/each}
-  </RadioGroup>
+  {#if view.filters}
+    <RadioGroup data-part="events-list-chips" data-variant="chips" aria-label="Where" value={view.filterPick} onValueChange={($value: any) => controller.filter($value)}>
+      {#each view.chips as c (c.id)}
+        <Radio value={c.id}>{c.label}</Radio>
+      {/each}
+    </RadioGroup>
+  {/if}
   <div data-slot="events-list-body">
     {#each view.groups as g (g.id)}
       <section data-slot="events-list-month">

@@ -55,6 +55,6 @@
       <small data-slot="release-checklist-last">{view.lastLabel} <RelativeTime date={view.last} /></small>
     </header>
     <TodoCheck items={view.items} ontoggle={($event) => controller.toggle($event.item.id, $event.done)} />
-    <button type="button" data-slot="button" disabled={!view.ready} onclick={() => controller.release()}>{view.buttonLabel}</button>
+    <button type="button" data-slot="button" data-variant="solid" disabled={!view.ready} onclick={() => controller.release()}>{view.buttonLabel}</button>
   </div>
 </section>

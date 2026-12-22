@@ -139,6 +139,7 @@ export class PricingDialElement extends HTMLElement {
     const n22 = document.createElement('button')
     n22.setAttribute('type', "button")
     n22.setAttribute('data-slot', "button")
+    n22.setAttribute('data-variant', "solid")
     const n23 = document.createTextNode("Start free trial")
     n22.append(n23)
     n12.append(n22)

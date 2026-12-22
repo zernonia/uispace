@@ -3,16 +3,16 @@
 import { define } from '../define'
 
 export interface Choice { id: string; label: string; emoji?: string }
-type Options = { product?: string; roles: Choice[]; interests: Choice[]; onFinish?: (e: { role: string; interests: string[] }) => void }
+type Options = { product?: string; question?: string; hint?: string; interestsQuestion?: string; roles: Choice[]; interests: Choice[]; onFinish?: (e: { role: string; interests: string[] }) => void }
 
 export function createOnboardingWelcome(options: Options) {
   return define(options, {
-    props: ['product', 'roles', 'interests'],
-    defaults: { product: 'uispace' },
+    props: ['product', 'question', 'hint', 'interestsQuestion', 'roles', 'interests'],
+    defaults: { product: '', question: 'What do you do?', hint: 'We’ll tune things to fit.', interestsQuestion: 'What are you here for?' },
     local: { step: 0, role: '', interests: [] as string[] },
     reveal: 0.2,
     view: (p, l) => ({
-      product: p.product ?? '', step: l.step, shift: `${l.step * -100}%`, pct: `${((l.step + 1) / 3) * 100}%`, count: `Step ${l.step + 1} of 3`,
+      product: p.product ?? '', question: p.question ?? '', hint: p.hint ?? '', next2: p.interestsQuestion ?? '', step: l.step, shift: `${l.step * -100}%`, pct: `${((l.step + 1) / 3) * 100}%`, count: `Step ${l.step + 1} of 3`,
       first: l.step === 0, last: l.step === 2,
       canNext: l.step === 0 ? !!l.role : l.step === 1 ? l.interests.length > 0 : true,
       next: l.step === 1 ? 'Finish' : 'Continue',

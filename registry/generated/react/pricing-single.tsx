@@ -14,6 +14,8 @@ export interface PricingSingleProps {
   currency?: string
   features: string[]
   minSeats?: number
+  unit?: string
+  cta?: string
   onChoose?: (event: { seats: number; yearly: boolean; total: number }) => void
 
   /** Added to the root element's classes. */
@@ -21,7 +23,7 @@ export interface PricingSingleProps {
 }
 
 export function PricingSingle(props: PricingSingleProps) {
-  const [controller] = useState(() => createPricingSingle({ plan: props.plan, text: props.text, monthly: props.monthly, yearly: props.yearly, currency: props.currency, features: props.features, minSeats: props.minSeats }))
+  const [controller] = useState(() => createPricingSingle({ plan: props.plan, text: props.text, monthly: props.monthly, yearly: props.yearly, currency: props.currency, features: props.features, minSeats: props.minSeats, unit: props.unit, cta: props.cta }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['section']>(null)
 
@@ -36,6 +38,8 @@ export function PricingSingle(props: PricingSingleProps) {
   useEffect(() => controller.setCurrency(props.currency), [controller, props.currency])
   useEffect(() => controller.setFeatures(props.features), [controller, props.features])
   useEffect(() => controller.setMinSeats(props.minSeats), [controller, props.minSeats])
+  useEffect(() => controller.setUnit(props.unit), [controller, props.unit])
+  useEffect(() => controller.setCta(props.cta), [controller, props.cta])
   useEffect(() => {
     Reflect.set(root.current!, Symbol.for('uispace'), { name: 'pricing-single', controller: controller, agent: {'actions':{'period':'Bill yearly (true) or monthly (false).','seats':'Add or take away seats: pass how many, negative to take away.','choose':'Choose the plan as it is set.'}} })
     controller.mount(root.current!)
@@ -65,13 +69,13 @@ export function PricingSingle(props: PricingSingleProps) {
           </ul>
         </div>
         <div data-slot="pricing-single-side">
-          <p data-slot="pricing-single-per"><b>{state.per}</b><small>{' per seat / month'}</small></p>
+          <p data-slot="pricing-single-per"><b>{state.per}</b><small>{' '}{state.perUnit}</small></p>
           <div data-slot="pricing-single-seats">
-            <span>Seats</span>
+            <span>{state.unitLabel}</span>
             <div>
-              <button type="button" aria-label="Fewer seats" disabled={state.fewest} onClick={() => controller.seats(-1)}>−</button>
+              <button type="button" aria-label={state.fewer} disabled={state.fewest} onClick={() => controller.seats(-1)}>−</button>
               <output aria-live="polite">{state.seats}</output>
-              <button type="button" aria-label="More seats" onClick={() => controller.seats(1)}>+</button>
+              <button type="button" aria-label={state.more} onClick={() => controller.seats(1)}>+</button>
             </div>
           </div>
           <p data-slot="pricing-single-total">
@@ -79,7 +83,7 @@ export function PricingSingle(props: PricingSingleProps) {
             <b aria-live="polite">{state.total}<small>{' / mo'}</small></b>
           </p>
           <small data-slot="pricing-single-billed">{state.billed}</small>
-          <button type="button" data-slot="button" data-variant="solid" onClick={() => controller.choose()}>Start free trial</button>
+          <button type="button" data-slot="button" data-variant="solid" onClick={() => controller.choose()}>{state.cta}</button>
         </div>
       </div>
     </section>

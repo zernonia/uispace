@@ -30,9 +30,9 @@ import { createFooterColumns, type FooterColumn } from '@uispace/core/blocks/foo
       <div data-slot="footer-columns-bottom">
         <small>{{ state().legal }}</small>
         <span data-slot="footer-columns-social">
-          <a aria-label="GitHub" data-icon="github" [attr.href]="'#github'"></a>
-          <a aria-label="X" data-icon="x" [attr.href]="'#x'"></a>
-          <a aria-label="YouTube" data-icon="youtube" [attr.href]="'#youtube'"></a>
+          @for (n of state().social; track n) {
+            <a [attr.href]="'#' + n.toLowerCase()" [attr.aria-label]="n" [attr.data-icon]="n.toLowerCase()"></a>
+          }
         </span>
       </div>
     </footer>
@@ -43,6 +43,7 @@ export class FooterColumns {
   readonly tagline = input<string>()
   readonly columns = input.required<FooterColumn[]>()
   readonly legal = input<string>()
+  readonly social = input<string[]>()
 
   /** The class on <us-footer-columns>, added to the root element's (the host lays out as display: contents). */
   readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
@@ -52,6 +53,7 @@ export class FooterColumns {
     tagline: undefined,
     columns: [] as FooterColumn[],
     legal: undefined,
+    social: undefined,
   })
   protected readonly state = signal(this.controller.getState())
 
@@ -62,6 +64,7 @@ export class FooterColumns {
     effect(() => this.controller.setTagline(this.tagline()))
     effect(() => this.controller.setColumns(this.columns()))
     effect(() => this.controller.setLegal(this.legal()))
+    effect(() => this.controller.setSocial(this.social()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="footer-columns"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'footer-columns', controller: this.controller })

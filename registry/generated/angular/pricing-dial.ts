@@ -32,7 +32,7 @@ import { NumberTicker } from './number-ticker'
           </p>
           <small>{{ state().per }}</small>
           <small data-slot="pricing-dial-save">{{ state().saving }}</small>
-          <button type="button" data-slot="button">Start free trial</button>
+          <button type="button" data-slot="button" data-variant="solid">Start free trial</button>
         </div>
       </div>
     </section>

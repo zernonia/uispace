@@ -12,6 +12,8 @@ export function mount(root: HTMLElement) {
     el.tagline = 'Motion-first components for every framework.'
     el.columns = newsletterColumns
     el.note = 'Made in Kuala Lumpur'
+    el.heading = 'Get the monthly drop'
+    el.text = 'New components, blocks and the stories behind them. One email a month.'
   }
   apply()
 

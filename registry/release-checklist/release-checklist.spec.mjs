@@ -40,7 +40,7 @@ export default defineComponent({
         el('small', { 'data-slot': 'release-checklist-last' }, [text('state.lastLabel'), ' ', use(RelativeTime, { ':date': 'state.last' })]),
       ]),
       use(TodoCheck, { ':items': 'state.items', '@toggle': 'controller.toggle($event.item.id, $event.done)' }),
-      el('button', { type: 'button', 'data-slot': 'button', ':disabled': '!state.ready', '@click': 'controller.release()' }, [text('state.buttonLabel')]),
+      el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'solid', ':disabled': '!state.ready', '@click': 'controller.release()' }, [text('state.buttonLabel')]),
     ]),
   ]),
   demo: { imports: ['releaseItems'], props: { heading: "'Ready to ship?'", subheading: "'Every box, then the button.'", version: "'v1.0.0'", items: 'releaseItems' }, events: { release: '`Released ${e.version}`' } },

@@ -3,7 +3,7 @@
 import { animate } from 'animejs'
 import { store } from '../store'
 
-export interface Plan { id: string; name: string; monthly: number; yearly: number; blurb: string; features: string[]; featured?: boolean; cta?: string }
+export interface Plan { id: string; name: string; monthly: number; yearly: number; blurb: string; features: string[]; featured?: boolean; cta?: string; /** Said after the price instead of “/ month”, e.g. “per lesson”: a price that doesn't change with the switch. */ per?: string }
 type Options = { title: string; subtitle?: string; plans: Plan[]; yearly?: boolean; currency?: string; onSelect?: (e: { plan: string; yearly: boolean }) => void }
 
 export function createPricingToggle(options: Options) {
@@ -13,8 +13,9 @@ export function createPricingToggle(options: Options) {
   const shown = new Map<string, number>()
   const money = () => new Intl.NumberFormat(undefined, { style: 'currency', currency: opts.currency ?? 'USD', maximumFractionDigits: 0 })
   const cards = () =>
-    plans.map((p) => ({ id: p.id, name: p.name, blurb: p.blurb, featured: !!p.featured, cta: p.cta ?? 'Choose plan', price: money().format(shown.get(p.id) ?? (yearly ? p.yearly : p.monthly)), per: yearly ? '/ year' : '/ month', features: p.features.map((f, i) => ({ id: `${i}`, text: f })) }))
-  const s = store({ title: options.title ?? '', subtitle: options.subtitle ?? '', yearly, cards: cards() })
+    plans.map((p) => ({ id: p.id, name: p.name, blurb: p.blurb, featured: !!p.featured, cta: p.cta ?? 'Choose plan', price: money().format(shown.get(p.id) ?? (yearly ? p.yearly : p.monthly)), per: p.per ?? (yearly ? '/ year' : '/ month'), features: p.features.map((f, i) => ({ id: `${i}`, text: f })) }))
+  const periods = () => plans.some((p) => !p.per)
+  const s = store({ title: options.title ?? '', subtitle: options.subtitle ?? '', yearly, periods: periods(), cards: cards() })
   const tween = () => {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
     for (const p of plans) {
@@ -42,7 +43,7 @@ export function createPricingToggle(options: Options) {
     setPlans(v: Plan[]) {
       plans = v ?? []
       shown.clear()
-      s.set({ cards: cards() })
+      s.set({ periods: periods(), cards: cards() })
     },
     setYearly(v: boolean | undefined) {
       if (!!v === yearly) return

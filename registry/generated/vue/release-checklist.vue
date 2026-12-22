@@ -50,7 +50,7 @@ onBeforeUnmount(() => {
         <small data-slot="release-checklist-last">{{ state.lastLabel }} <RelativeTime :date="state.last" /></small>
       </header>
       <TodoCheck :items="state.items" @toggle="controller.toggle($event.item.id, $event.done)" />
-      <button type="button" data-slot="button" :disabled="!state.ready" @click="controller.release()">{{ state.buttonLabel }}</button>
+      <button type="button" data-slot="button" data-variant="solid" :disabled="!state.ready" @click="controller.release()">{{ state.buttonLabel }}</button>
     </div>
   </section>
 </template>

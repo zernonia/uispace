@@ -85,6 +85,9 @@ export function mountSurfSchoolPage(root: HTMLElement) {
   Object.assign(b8, { tagline: 'Surf lessons in Ericeira.' })
   Object.assign(b8, { columns: footer })
   Object.assign(b8, { note: 'Ericeira, Portugal' })
+  Object.assign(b8, { heading: 'The Friday forecast' })
+  Object.assign(b8, { text: 'Which mornings are good for beginners this week, from a coach who checked.' })
+  Object.assign(b8, { placeholder: 'you@example.com' })
   main.append(section(b0), section(b1, s1, 'wave-lines'), section(b2), section(b3), section(b4), section(b5), section(b6), section(b7, s7, 'sand-dunes'), section(b8))
   root.append(main)
 }

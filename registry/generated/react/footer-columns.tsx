@@ -9,13 +9,14 @@ export interface FooterColumnsProps {
   tagline?: string
   columns: FooterColumn[]
   legal?: string
+  social?: string[]
 
   /** Added to the root element's classes. */
   className?: string
 }
 
 export function FooterColumns(props: FooterColumnsProps) {
-  const [controller] = useState(() => createFooterColumns({ brand: props.brand, tagline: props.tagline, columns: props.columns, legal: props.legal }))
+  const [controller] = useState(() => createFooterColumns({ brand: props.brand, tagline: props.tagline, columns: props.columns, legal: props.legal, social: props.social }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['footer']>(null)
 
@@ -23,6 +24,7 @@ export function FooterColumns(props: FooterColumnsProps) {
   useEffect(() => controller.setTagline(props.tagline), [controller, props.tagline])
   useEffect(() => controller.setColumns(props.columns), [controller, props.columns])
   useEffect(() => controller.setLegal(props.legal), [controller, props.legal])
+  useEffect(() => controller.setSocial(props.social), [controller, props.social])
   useEffect(() => {
     Reflect.set(root.current!, Symbol.for('uispace'), { name: 'footer-columns', controller: controller })
     controller.mount(root.current!)
@@ -52,9 +54,9 @@ export function FooterColumns(props: FooterColumnsProps) {
       <div data-slot="footer-columns-bottom">
         <small>{state.legal}</small>
         <span data-slot="footer-columns-social">
-          <a aria-label="GitHub" data-icon="github" href={'#github'}></a>
-          <a aria-label="X" data-icon="x" href={'#x'}></a>
-          <a aria-label="YouTube" data-icon="youtube" href={'#youtube'}></a>
+          {state.social.map((n) => (
+            <a key={n} href={'#' + n.toLowerCase()} aria-label={n} data-icon={n.toLowerCase()}></a>
+          ))}
         </span>
       </div>
     </footer>

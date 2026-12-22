@@ -36,7 +36,7 @@ export default defineComponent({
     el('h1', {}, [text('state.lead'), ' ', use(Typewriter, { ':words': 'state.words' })]),
     when('state.subheading', el('p', { 'data-slot': 'hero-typewriter-sub' }, [text('state.subheading')])),
     el('div', { 'data-slot': 'block-actions' }, [
-      el('button', { type: 'button', 'data-slot': 'button', '@click': "controller.action('primary')" }, [text('state.primary')]),
+      el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'solid', '@click': "controller.action('primary')" }, [text('state.primary')]),
       el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'outline', '@click': "controller.action('secondary')" }, [text('state.secondary')]),
     ]),
     when('state.logos.length', use(Marquee, { ':items': 'state.logos' })),

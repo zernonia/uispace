@@ -63,6 +63,8 @@ export function mount(root: HTMLElement) {
   Object.assign(b5, { tagline: 'Candles poured by hand.' })
   Object.assign(b5, { columns: footer })
   Object.assign(b5, { note: 'Hereford, England' })
+  Object.assign(b5, { heading: 'Get the monthly drop' })
+  Object.assign(b5, { text: 'New components, blocks and the stories behind them. One email a month.' })
   const s5 = document.createElement('us-lanterns')
   Object.assign(s5, { speed: 0.5 })
   main.append(section(b0), section(b1, s1, 'flames'), section(b2), section(b3), section(b4), section(b5, s5, 'lanterns'))

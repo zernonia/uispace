@@ -8,6 +8,7 @@ export interface HeroTerminalProps {
   title: string
   subtitle?: string
   command: string
+  output?: string
   primary?: string
   onCopy?: (event: { command: string }) => void
   onStart?: (event: { command: string }) => void
@@ -22,6 +23,7 @@ export function HeroTerminal(props: HeroTerminalProps) {
     title: props.title,
     subtitle: props.subtitle,
     command: props.command,
+    output: props.output,
     primary: props.primary,
     onCopy: (event) => props.onCopy?.(event),
     onStart: (event) => props.onStart?.(event),
@@ -34,6 +36,7 @@ export function HeroTerminal(props: HeroTerminalProps) {
   createEffect(() => props.title, (value) => controller.setTitle(value))
   createEffect(() => props.subtitle, (value) => controller.setSubtitle(value))
   createEffect(() => props.command, (value) => controller.setCommand(value))
+  createEffect(() => props.output, (value) => controller.setOutput(value))
   createEffect(() => props.primary, (value) => controller.setPrimary(value))
   onSettled(() => {
     Reflect.set(root, Symbol.for('uispace'), { name: 'hero-terminal', controller: controller, agent: {'actions':{'copy':'Copy the install command.','start':'Follow the Get started button.'}} })
@@ -72,8 +75,8 @@ export function HeroTerminal(props: HeroTerminalProps) {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
             </button>
           </div>
-          <Show when={state().done}>
-            <p data-slot="hero-terminal-output" aria-hidden="true">✓ Ready. Import a component and press save.</p>
+          <Show when={state().done && state().output}>
+            <p data-slot="hero-terminal-output" aria-hidden="true">{'✓ '}{state().output}</p>
           </Show>
           <span data-slot="sr-only" role="status">{state().copied ? 'Copied to clipboard' : ''}</span>
         </div>

@@ -32,7 +32,7 @@ import { footer, menus, plans, platforms, story, studios, tiles, voices, themeSt
         <us-gradient-mesh [speed]="0.5"></us-gradient-mesh>
         <us-cta-download [heading]="'Prismatic for desktop'" [subheading]="'Offline files, local fonts and the GPU you paid for.'" [app]="'Prismatic'" [version]="'3.4'" [platforms]="platforms"></us-cta-download>
       </div>
-      <div data-slot="template-section"><us-footer-newsletter [brand]="'Prismatic'" [tagline]="'Design things that move.'" [columns]="footer" [note]="'Made in Copenhagen'"></us-footer-newsletter></div>
+      <div data-slot="template-section"><us-footer-newsletter [brand]="'Prismatic'" [tagline]="'Design things that move.'" [columns]="footer" [note]="'Made in Copenhagen'" [heading]="'Get the monthly drop'" [text]="'New components, blocks and the stories behind them. One email a month.'"></us-footer-newsletter></div>
     </main>
   `,
 })

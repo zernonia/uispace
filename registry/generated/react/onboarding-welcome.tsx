@@ -8,7 +8,10 @@ import { Radio, RadioGroup } from '@ui-sdk/react/radio'
 
 export interface OnboardingWelcomeProps {
   product?: string
+  question?: string
+  hint?: string
   roles: Choice[]
+  interestsQuestion?: string
   interests: Choice[]
   onFinish?: (event: { role: string; interests: string[] }) => void
 
@@ -17,7 +20,7 @@ export interface OnboardingWelcomeProps {
 }
 
 export function OnboardingWelcome(props: OnboardingWelcomeProps) {
-  const [controller] = useState(() => createOnboardingWelcome({ product: props.product, roles: props.roles, interests: props.interests }))
+  const [controller] = useState(() => createOnboardingWelcome({ product: props.product, question: props.question, hint: props.hint, roles: props.roles, interestsQuestion: props.interestsQuestion, interests: props.interests }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['section']>(null)
 
@@ -26,7 +29,10 @@ export function OnboardingWelcome(props: OnboardingWelcomeProps) {
     controller.setOptions({ onFinish: props.onFinish })
   })
   useEffect(() => controller.setProduct(props.product), [controller, props.product])
+  useEffect(() => controller.setQuestion(props.question), [controller, props.question])
+  useEffect(() => controller.setHint(props.hint), [controller, props.hint])
   useEffect(() => controller.setRoles(props.roles), [controller, props.roles])
+  useEffect(() => controller.setInterestsQuestion(props.interestsQuestion), [controller, props.interestsQuestion])
   useEffect(() => controller.setInterests(props.interests), [controller, props.interests])
   useEffect(() => {
     Reflect.set(root.current!, Symbol.for('uispace'), { name: 'onboarding-welcome', controller: controller, agent: {'actions':{'role':'Choose what you do: pass the role id.','interest':'Add or remove an interest: pass its id.','next':'Go to the next step.','back':'Go back a step.','restart':'Start the welcome again.'}} })
@@ -44,8 +50,13 @@ export function OnboardingWelcome(props: OnboardingWelcomeProps) {
         <div data-slot="onboarding-welcome-viewport">
           <div data-slot="onboarding-welcome-track" style={{ '--shift': state.shift } as CSSProperties}>
             <div data-slot="onboarding-welcome-step" aria-hidden={state.step !== 0 ? 'true' : undefined}>
-              <h2>{'Welcome to '}{state.product}. What do you do?</h2>
-              <p>We’ll tune examples and templates to fit.</p>
+              <h2>
+                {state.product ? (
+                  <span>{'Welcome to '}{state.product}{'. '}</span>
+                ) : null}
+                {state.question}
+              </h2>
+              <p>{state.hint}</p>
               <RadioGroup data-part="onboarding-welcome-chips" data-variant="chips" aria-label="Role" value={state.rolePick} onValueChange={($value: any) => controller.role($value)}>
                 {state.roles.map((r) => (
                   <Radio key={r.id} style={{ '--i': r.i } as CSSProperties} value={r.id}>
@@ -58,7 +69,7 @@ export function OnboardingWelcome(props: OnboardingWelcomeProps) {
               </RadioGroup>
             </div>
             <div data-slot="onboarding-welcome-step" aria-hidden={state.step !== 1 ? 'true' : undefined}>
-              <h2>What are you building?</h2>
+              <h2>{state.next2}</h2>
               <p>{'Pick as many as you like. '}<b>{state.picked}</b></p>
               <div data-slot="onboarding-welcome-chips" role="group" aria-label="Interests">
                 {state.interests.map((x) => (
@@ -78,7 +89,7 @@ export function OnboardingWelcome(props: OnboardingWelcomeProps) {
                 ))}
               </span>
               <h2>You’re all set</h2>
-              <p>{'We picked starters for '}{state.summary}.</p>
+              <p>{'Starting with '}{state.summary}.</p>
               <button type="button" data-slot="button" data-variant="ghost" data-size="sm" onClick={() => controller.restart()}>Start over</button>
             </div>
           </div>

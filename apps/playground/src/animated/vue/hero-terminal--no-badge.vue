@@ -8,5 +8,5 @@ const log = useLog()
 </script>
 
 <template>
-  <HeroTerminal :title="'Motion-first components for every framework'" :subtitle="'One install, six frameworks. Springs, gestures and physics that feel the same everywhere.'" :command="'npx uispace add pricing-toggle'" @copy="(e) => log(`Copied ${e.command}`)" @start="(e) => log('Get started')" />
+  <HeroTerminal :title="'Motion-first components for every framework'" :subtitle="'One install, six frameworks. Springs, gestures and physics that feel the same everywhere.'" :command="'npx uispace add pricing-toggle'" :output="'Ready. Import the component and press save.'" @copy="(e) => log(`Copied ${e.command}`)" @start="(e) => log('Get started')" />
 </template>

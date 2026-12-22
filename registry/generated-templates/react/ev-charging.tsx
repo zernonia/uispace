@@ -28,7 +28,7 @@ export function EvChargingPage() {
         <LiquidChrome speed={0.5} />
         <CtaDownload heading={'Your car, recognised at the bay'} subheading={'Set up plug and charge once; never tap a screen again.'} app={'Volta'} version={'4.6'} platforms={platforms} />
       </div>
-      <div data-slot="template-section"><FooterNewsletter brand={'Volta'} tagline={'Fast charging that works.'} columns={footer} note={'Powered by wind and sun'} /></div>
+      <div data-slot="template-section"><FooterNewsletter brand={'Volta'} tagline={'Fast charging that works.'} columns={footer} note={'Powered by wind and sun'} heading={'Get the monthly drop'} text={'New components, blocks and the stories behind them. One email a month.'} /></div>
     </main>
   )
 }

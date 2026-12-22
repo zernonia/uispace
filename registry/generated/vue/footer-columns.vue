@@ -4,13 +4,14 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createFooterColumns, type FooterColumn } from '@uispace/core/blocks/footer-columns'
 
-const props = defineProps<{ brand: string; tagline?: string; columns: FooterColumn[]; legal?: string }>()
+const props = defineProps<{ brand: string; tagline?: string; columns: FooterColumn[]; legal?: string; social?: string[] }>()
 
 const controller = createFooterColumns({
   brand: props.brand,
   tagline: props.tagline,
   columns: props.columns,
   legal: props.legal,
+  social: props.social,
 })
 const state = shallowRef(controller.getState())
 const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))
@@ -20,6 +21,7 @@ watch(() => props.brand, (value) => controller.setBrand(value))
 watch(() => props.tagline, (value) => controller.setTagline(value))
 watch(() => props.columns, (value) => controller.setColumns(value))
 watch(() => props.legal, (value) => controller.setLegal(value))
+watch(() => props.social, (value) => controller.setSocial(value))
 onMounted(() => {
   Reflect.set(root.value!, Symbol.for('uispace'), { name: 'footer-columns', controller: controller })
   controller.mount(root.value!)
@@ -49,9 +51,7 @@ onBeforeUnmount(() => {
     <div data-slot="footer-columns-bottom">
       <small>{{ state.legal }}</small>
       <span data-slot="footer-columns-social">
-        <a aria-label="GitHub" data-icon="github" :href="'#github'"></a>
-        <a aria-label="X" data-icon="x" :href="'#x'"></a>
-        <a aria-label="YouTube" data-icon="youtube" :href="'#youtube'"></a>
+        <a v-for="n in state.social" :key="n" :href="'#' + n.toLowerCase()" :aria-label="n" :data-icon="n.toLowerCase()"></a>
       </span>
     </div>
   </footer>

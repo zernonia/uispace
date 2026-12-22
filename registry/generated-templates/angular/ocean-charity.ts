@@ -30,7 +30,7 @@ import { cleanups, crew, footer, how, impact, nav, themeStyle } from './content'
         <us-jellyfish></us-jellyfish>
         <us-cta-banner [title]="'Ten pounds a month replants a square metre of reef'" [subtitle]="'Cancel any time. We send a photo of your reef every spring.'" [primary]="'Give monthly'" [secondary]="'Give once'"></us-cta-banner>
       </div>
-      <div data-slot="template-section"><us-footer-newsletter [brand]="'Tidewater'" [tagline]="'For the sea.'" [columns]="footer" [note]="'Registered charity in England and Wales'"></us-footer-newsletter></div>
+      <div data-slot="template-section"><us-footer-newsletter [brand]="'Tidewater'" [tagline]="'For the sea.'" [columns]="footer" [note]="'Registered charity in England and Wales'" [heading]="'Get the monthly drop'" [text]="'New components, blocks and the stories behind them. One email a month.'"></us-footer-newsletter></div>
     </main>
   `,
 })

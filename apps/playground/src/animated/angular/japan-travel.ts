@@ -29,7 +29,7 @@ import { days, departures, footer, nav, reviews, ways, themeStyle } from '../tem
         <div data-slot="template-section"><us-contact-split [heading]="'Plan with a guide'" [subheading]="'Tell us when and what you love. A guide in Kyoto writes back within a day.'" [ways]="ways" [city]="'Kyoto'" [topics]="['A journey', 'Private trip', 'Press', 'Other']"></us-contact-split></div>
         <div data-slot="template-section" data-backdrop="sakura">
           <us-sakura></us-sakura>
-          <us-footer-newsletter [brand]="'Kumo'" [tagline]="'Japan, slowly.'" [columns]="footer" [note]="'Kyoto and London'"></us-footer-newsletter>
+          <us-footer-newsletter [brand]="'Kumo'" [tagline]="'Japan, slowly.'" [columns]="footer" [note]="'Kyoto and London'" [heading]="'Get the monthly drop'" [text]="'New components, blocks and the stories behind them. One email a month.'"></us-footer-newsletter>
         </div>
       </main>
     </div>

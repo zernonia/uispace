@@ -22,7 +22,7 @@ import { JsonViewer } from './json-viewer'
       }
       <div data-slot="api-explorer-bar">
         <us-native-select [options]="state().options" [value]="state().id" (valueChange)="controller.pick($event.value)"></us-native-select>
-        <button type="button" data-slot="button" [disabled]="state().loading" (click)="controller.send()">
+        <button type="button" data-slot="button" data-variant="solid" [disabled]="state().loading" (click)="controller.send()">
           @if (state().loading) {
             <us-spinner size="sm" label="Sending"></us-spinner>
           }

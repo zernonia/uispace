@@ -29,11 +29,11 @@ export default defineComponent({
       el('h2', {}, [text('state.title')]),
       el('p', {}, [text('state.subtitle')]),
     ]),
-    prim('SegmentedControl', { 'data-part': 'pricing-toggle-switch', 'aria-label': 'Billing period', ':value': "state.yearly ? 'yearly' : 'monthly'", '@valueChange': "controller.toggle($value === 'yearly')", ':data-yearly': "state.yearly ? '' : undefined" }, [
+    when('state.periods', prim('SegmentedControl', { 'data-part': 'pricing-toggle-switch', 'aria-label': 'Billing period', ':value': "state.yearly ? 'yearly' : 'monthly'", '@valueChange': "controller.toggle($value === 'yearly')", ':data-yearly': "state.yearly ? '' : undefined" }, [
       prim('SegmentedControlIndicator'),
       prim('SegmentedControlItem', { value: 'monthly' }, ['Monthly']),
       prim('SegmentedControlItem', { value: 'yearly' }, ['Yearly', el('i', {}, ['−20%'])]),
-    ]),
+    ])),
     el('div', { 'data-slot': 'pricing-toggle-plans' }, [
       each('c', 'state.cards', 'c.id', el('article', { 'data-slot': 'pricing-toggle-plan', ':data-featured': "c.featured ? '' : undefined" }, [
         when('c.featured', el('span', { 'data-slot': 'pricing-toggle-flag' }, ['Most popular'])),

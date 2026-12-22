@@ -9,6 +9,9 @@ export interface FooterNewsletterProps {
   tagline?: string
   columns: FooterColumn[]
   note?: string
+  heading?: string
+  text?: string
+  placeholder?: string
   onSubscribe?: (event: { email: string }) => void
   onNavigate?: (event: { label: string }) => void
 
@@ -17,7 +20,7 @@ export interface FooterNewsletterProps {
 }
 
 export function FooterNewsletter(props: FooterNewsletterProps) {
-  const [controller] = useState(() => createFooterNewsletter({ brand: props.brand, tagline: props.tagline, columns: props.columns, note: props.note }))
+  const [controller] = useState(() => createFooterNewsletter({ brand: props.brand, tagline: props.tagline, columns: props.columns, note: props.note, heading: props.heading, text: props.text, placeholder: props.placeholder }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['footer']>(null)
 
@@ -29,6 +32,9 @@ export function FooterNewsletter(props: FooterNewsletterProps) {
   useEffect(() => controller.setTagline(props.tagline), [controller, props.tagline])
   useEffect(() => controller.setColumns(props.columns), [controller, props.columns])
   useEffect(() => controller.setNote(props.note), [controller, props.note])
+  useEffect(() => controller.setHeading(props.heading), [controller, props.heading])
+  useEffect(() => controller.setText(props.text), [controller, props.text])
+  useEffect(() => controller.setPlaceholder(props.placeholder), [controller, props.placeholder])
   useEffect(() => {
     Reflect.set(root.current!, Symbol.for('uispace'), { name: 'footer-newsletter', controller: controller, agent: {'actions':{'navigate':'Follow a footer link: pass its label.','top':'Scroll back to the top of the page.'}} })
     controller.mount(root.current!)
@@ -39,14 +45,14 @@ export function FooterNewsletter(props: FooterNewsletterProps) {
     <footer data-slot="footer-newsletter" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <div data-slot="footer-newsletter-signup">
         <div>
-          <h2>Get the monthly drop</h2>
-          <p>
-            New components, blocks and the stories behind them. One email a month.
-          </p>
+          <h2>{state.heading}</h2>
+          {state.text ? (
+            <p>{state.text}</p>
+          ) : null}
         </div>
         {!state.done ? (
           <form data-slot="footer-newsletter-form" noValidate>
-            <input type="email" name="email" autoComplete="email" placeholder="you@company.com" aria-label="Email address" aria-invalid={state.error ? 'true' : undefined} />
+            <input type="email" name="email" autoComplete="email" aria-label="Email address" placeholder={state.placeholder} aria-invalid={state.error ? 'true' : undefined} />
             <button type="submit" data-slot="button" data-variant="solid">Subscribe</button>
             <small aria-live="polite">{state.error}</small>
           </form>

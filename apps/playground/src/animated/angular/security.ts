@@ -23,7 +23,7 @@ import { bento, footer, incidents, nav, plans, services, teams, versus, themeSty
         <div data-slot="template-section"><us-navbar [brand]="'bastion'" [links]="nav" [value]="'platform'" [cta]="'Protect an app'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="code-rain">
           <us-code-rain [speed]="0.6"></us-code-rain>
-          <us-hero-terminal [badge]="'New: leaked-key rotation'" [title]="'Stops the attack, not just the alert'" [subtitle]="'Bastion runs beside your services and blocks injection, SSRF and leaked keys as they happen, with under a millisecond of overhead.'" [command]="'curl -fsSL bastion.sh | sh'" [primary]="'Read the docs'"></us-hero-terminal>
+          <us-hero-terminal [badge]="'New: leaked-key rotation'" [title]="'Stops the attack, not just the alert'" [subtitle]="'Bastion runs beside your services and blocks injection, SSRF and leaked keys as they happen, with under a millisecond of overhead.'" [command]="'curl -fsSL bastion.sh | sh'" [output]="'Ready. Import the component and press save.'" [primary]="'Read the docs'"></us-hero-terminal>
         </div>
         <div data-slot="template-section"><us-logos-marquee [heading]="'Protecting production at'" [logos]="teams"></us-logos-marquee></div>
         <div data-slot="template-section"><us-features-compare [heading]="'Scanners tell you. Bastion stops it.'" [subheading]="'Runtime protection against the tools you already have.'" [us]="'Bastion'" [them]="'Scanners'" [rows]="versus"></us-features-compare></div>

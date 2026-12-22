@@ -11,6 +11,9 @@ export default defineComponent({
     { name: 'tagline', type: 'string', sync: 'setTagline', optional: true },
     { name: 'columns', type: 'FooterColumn[]', sync: 'setColumns' },
     { name: 'note', type: 'string', sync: 'setNote', optional: true },
+    { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
+    { name: 'text', type: 'string', sync: 'setText', optional: true },
+    { name: 'placeholder', type: 'string', sync: 'setPlaceholder', optional: true },
   ],
   events: [
     { name: 'subscribe', type: '{ email: string }', option: 'onSubscribe' },
@@ -27,10 +30,10 @@ export default defineComponent({
   mount: 'root',
   template: el('footer', { 'data-slot': 'footer-newsletter', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('div', { 'data-slot': 'footer-newsletter-signup' }, [
-      el('div', {}, [el('h2', {}, ['Get the monthly drop']), el('p', {}, ['New components, blocks and the stories behind them. One email a month.'])]),
+      el('div', {}, [el('h2', {}, [text('state.heading')]), when('state.text', el('p', {}, [text('state.text')]))]),
       when('!state.done',
         el('form', { 'data-slot': 'footer-newsletter-form', novalidate: '' }, [
-          el('input', { type: 'email', name: 'email', autocomplete: 'email', placeholder: 'you@company.com', 'aria-label': 'Email address', ':aria-invalid': "state.error ? 'true' : undefined" }),
+          el('input', { type: 'email', name: 'email', autocomplete: 'email', ':placeholder': 'state.placeholder', 'aria-label': 'Email address', ':aria-invalid': "state.error ? 'true' : undefined" }),
           el('button', { type: 'submit', 'data-slot': 'button', 'data-variant': 'solid' }, ['Subscribe']),
           el('small', { 'aria-live': 'polite' }, [text('state.error')]),
         ]),
@@ -48,5 +51,5 @@ export default defineComponent({
       el('button', { type: 'button', 'data-slot': 'footer-newsletter-top', '@click': 'controller.top()' }, ['Back to top', el('i', { 'aria-hidden': 'true' })]),
     ]),
   ]),
-  demo: { imports: ['newsletterColumns'], props: { brand: "'uispace'", tagline: "'Motion-first components for every framework.'", columns: 'newsletterColumns', note: "'Made in Kuala Lumpur'" }, events: { subscribe: '`Subscribed ${e.email}`', navigate: '`Go to ${e.label}`' } },
+  demo: { imports: ['newsletterColumns'], props: { brand: "'uispace'", tagline: "'Motion-first components for every framework.'", columns: 'newsletterColumns', note: "'Made in Kuala Lumpur'", heading: "'Get the monthly drop'", text: "'New components, blocks and the stories behind them. One email a month.'" }, events: { subscribe: '`Subscribed ${e.email}`', navigate: '`Go to ${e.label}`' } },
 })

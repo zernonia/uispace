@@ -30,7 +30,7 @@ export default defineComponent({
   template: section('dev-playground', [
     head(),
     el('div', { 'data-slot': 'dev-playground-grid' }, [
-      panel('code', 'Editor', [use(CodeBlock, { ':code': 'state.code', ':filename': 'state.filename' })], { aside: el('button', { type: 'button', 'data-slot': 'button', ':disabled': 'state.running', '@click': 'controller.run()' }, [text('state.runLabel')]) }),
+      panel('code', 'Editor', [use(CodeBlock, { ':code': 'state.code', ':filename': 'state.filename' })], { aside: el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'solid', ':disabled': 'state.running', '@click': 'controller.run()' }, [text('state.runLabel')]) }),
       panel('output', 'Output', [
         use(Terminal, { ':lines': 'state.lines', heading: 'zsh — playground' }),
         when('state.empty', el('p', { 'data-slot': 'block-note' }, ['Press Run to see the output.'])),

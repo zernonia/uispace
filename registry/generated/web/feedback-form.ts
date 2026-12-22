@@ -148,6 +148,7 @@ export class FeedbackFormElement extends HTMLElement {
       const n29 = document.createElement('button')
       n29.setAttribute('type', "submit")
       n29.setAttribute('data-slot', "button")
+      n29.setAttribute('data-variant', "solid")
       const n30 = document.createTextNode("Send feedback")
       n29.append(n30)
       n16.append(n29)

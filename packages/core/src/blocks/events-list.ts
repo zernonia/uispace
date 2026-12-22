@@ -20,11 +20,11 @@ export function createEventsList(options: Options) {
         const going = l.going.includes(e.id)
         const left = e.seats === undefined ? -1 : e.seats - (going ? 1 : 0)
         return { ...e, i, group: `${y}-${m}`, groupLabel: `${LONG[m - 1]} ${y}`, day: String(d), month: MONTH[m - 1], hue: e.hue ?? (i * 55 + 200) % 360, where: e.online ? 'Online' : e.place, going, full: left === 0 && !going,
-          seats: left < 0 ? '' : left === 0 ? 'Full' : `${left} seats left`, low: left > 0 && left <= 5, label: going ? 'Going' : 'RSVP' }
+          seats: left < 0 ? '' : left === 0 ? 'Full' : `${left} ${left === 1 ? 'place' : 'places'} left`, low: left > 0 && left <= 5, label: going ? 'Going' : 'RSVP' }
       })
       const groups = [...new Set(items.map((x) => x.group))].map((id) => ({ id, label: items.find((x) => x.group === id)!.groupLabel, items: items.filter((x) => x.group === id) }))
       const chip = (id: 'all' | 'online' | 'person', label: string) => ({ id, label, on: l.filter === id })
-      return { heading: p.heading ?? '', subheading: p.subheading ?? '', groups, empty: !list.length, filterPick: l.filter, chips: [chip('all', 'All'), chip('online', 'Online'), chip('person', 'In person')] }
+      return { heading: p.heading ?? '', subheading: p.subheading ?? '', groups, empty: !list.length, filters: (p.events ?? []).some((e) => e.online) && (p.events ?? []).some((e) => !e.online), filterPick: l.filter, chips: [chip('all', 'All'), chip('online', 'Online'), chip('person', 'In person')] }
     },
     actions: (ctx) => ({
       filter(id: 'all' | 'online' | 'person') {

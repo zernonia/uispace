@@ -1,6 +1,6 @@
 // Generated from registry/footer-newsletter/footer-newsletter.spec.mjs: edit the spec, then run `pnpm generate`.
 // A footer led by a newsletter sign-up that shakes on a bad address and thanks you on a good one, then link columns and a back-to-top button.
-// <us-footer-newsletter>: set `brand`, `tagline`, `columns`, `note` as properties, listen for "subscribe", "navigate" (the event's detail).
+// <us-footer-newsletter>: set `brand`, `tagline`, `columns`, `note`, `heading`, `text`, `placeholder` as properties, listen for "subscribe", "navigate" (the event's detail).
 import { createFooterNewsletter, type FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
 
@@ -11,6 +11,9 @@ export class FooterNewsletterElement extends HTMLElement {
     tagline: undefined,
     columns: [] as FooterColumn[],
     note: undefined,
+    heading: undefined,
+    text: undefined,
+    placeholder: undefined,
     onSubscribe: (detail) => this.dispatchEvent(new CustomEvent('subscribe', { detail })),
     onNavigate: (detail) => this.dispatchEvent(new CustomEvent('navigate', { detail })),
   })
@@ -50,6 +53,27 @@ export class FooterNewsletterElement extends HTMLElement {
     this.#controller.setNote(value)
   }
 
+  #heading?: string
+  get heading(): string | undefined { return this.#heading }
+  set heading(value: string | undefined) {
+    this.#heading = value
+    this.#controller.setHeading(value)
+  }
+
+  #text?: string
+  get text(): string | undefined { return this.#text }
+  set text(value: string | undefined) {
+    this.#text = value
+    this.#controller.setText(value)
+  }
+
+  #placeholder?: string
+  get placeholder(): string | undefined { return this.#placeholder }
+  set placeholder(value: string | undefined) {
+    this.#placeholder = value
+    this.#controller.setPlaceholder(value)
+  }
+
   connectedCallback() {
     if (this.#unsubscribe) return
 
@@ -67,161 +91,169 @@ export class FooterNewsletterElement extends HTMLElement {
     n1.setAttribute('data-slot', "footer-newsletter-signup")
     const n2 = document.createElement('div')
     const n3 = document.createElement('h2')
-    const n4 = document.createTextNode("Get the monthly drop")
+    const n4 = document.createTextNode('')
     n3.append(n4)
     n2.append(n3)
-    const n5 = document.createElement('p')
-    const n6 = document.createTextNode("New components, blocks and the stories behind them. One email a month.")
-    n5.append(n6)
-    n2.append(n5)
-    n1.append(n2)
-    const n7 = document.createComment('if')
-    const n7show = toggle(n7, () => {
-      const n8 = document.createElement('form')
-      n8.setAttribute('data-slot', "footer-newsletter-form")
-      n8.setAttribute('novalidate', "")
-      const n9 = document.createElement('input')
-      n9.setAttribute('type', "email")
-      n9.setAttribute('name', "email")
-      n9.setAttribute('autocomplete', "email")
-      n9.setAttribute('placeholder', "you@company.com")
-      n9.setAttribute('aria-label', "Email address")
-      n8.append(n9)
-      const n10 = document.createElement('button')
-      n10.setAttribute('type', "submit")
-      n10.setAttribute('data-slot', "button")
-      n10.setAttribute('data-variant', "solid")
-      const n11 = document.createTextNode("Subscribe")
-      n10.append(n11)
-      n8.append(n10)
-      const n12 = document.createElement('small')
-      n12.setAttribute('aria-live', "polite")
-      const n13 = document.createTextNode('')
-      n12.append(n13)
-      n8.append(n12)
-      return { nodes: [n8], update: () => {
-        attr(n9, 'aria-invalid', state.error ? 'true' : undefined)
-        n13.data = text(state.error)
-      } }
-    }, () => {
-      const n14 = document.createElement('p')
-      n14.setAttribute('data-slot', "footer-newsletter-thanks")
-      n14.setAttribute('role', "status")
-      const n15 = document.createElement('i')
-      n15.setAttribute('aria-hidden', "true")
-      n14.append(n15)
-      const n16 = document.createTextNode("Thanks! Check your inbox to confirm.")
-      n14.append(n16)
-      return { nodes: [n14], update: () => {
-      } }
-    })
-    n1.append(n7)
-    n0.append(n1)
-    const n17 = document.createElement('div')
-    n17.setAttribute('data-slot', "footer-newsletter-links")
-    const n18 = document.createElement('div')
-    n18.setAttribute('data-slot', "footer-newsletter-brand")
-    const n19 = document.createElement('p')
-    const n20 = document.createElement('i')
-    n20.setAttribute('aria-hidden', "true")
-    const n21 = document.createTextNode('')
-    n20.append(n21)
-    n19.append(n20)
-    const n22 = document.createElement('b')
-    const n23 = document.createTextNode('')
-    n22.append(n23)
-    n19.append(n22)
-    n18.append(n19)
-    const n24 = document.createElement('p')
-    const n25 = document.createTextNode('')
-    n24.append(n25)
-    n18.append(n24)
-    n17.append(n18)
-    const n26 = document.createComment('each')
-    const n26list = keyed(n26, (c: any) => c.id, (c: any) => {
-      const n27 = document.createElement('nav')
-      const n28 = document.createElement('h3')
-      const n29 = document.createTextNode('')
-      n28.append(n29)
-      n27.append(n28)
-      const n30 = document.createElement('ul')
-      const n31 = document.createComment('each')
-      const n31list = keyed(n31, (l: any) => l.id, (l: any) => {
-        const n32 = document.createElement('li')
-        const n33 = document.createElement('button')
-        n33.setAttribute('type', "button")
-        n33.addEventListener('click', () => controller.navigate(l.t))
-        const n34 = document.createTextNode('')
-        n33.append(n34)
-        n32.append(n33)
-        const update = (next: any) => {
-          l = next
-          n34.data = text(l.t)
-        }
-        update(l)
-        return { node: n32, update }
-      })
-      n30.append(n31)
-      n27.append(n30)
-      const update = (next: any) => {
-        c = next
-        attr(n27, 'aria-label', c.title)
-        n27.style.setProperty('--i', text(c.i))
-        n29.data = text(c.title)
-        n31list(c.links)
-      }
-      update(c)
-      return { node: n27, update }
-    })
-    n17.append(n26)
-    n0.append(n17)
-    const n35 = document.createElement('div')
-    n35.setAttribute('data-slot', "footer-newsletter-bottom")
-    const n36 = document.createElement('small')
-    const n37 = document.createTextNode("© ")
-    n36.append(n37)
-    const n38 = document.createTextNode('')
-    n36.append(n38)
-    const n39 = document.createTextNode(" ")
-    n36.append(n39)
-    const n40 = document.createTextNode('')
-    n36.append(n40)
-    const n41 = document.createComment('if')
-    const n41show = toggle(n41, () => {
-      const n42 = document.createElement('span')
-      const n43 = document.createTextNode(" · ")
-      n42.append(n43)
-      const n44 = document.createTextNode('')
-      n42.append(n44)
-      return { nodes: [n42], update: () => {
-        n44.data = text(state.note)
+    const n5 = document.createComment('if')
+    const n5show = toggle(n5, () => {
+      const n6 = document.createElement('p')
+      const n7 = document.createTextNode('')
+      n6.append(n7)
+      return { nodes: [n6], update: () => {
+        n7.data = text(state.text)
       } }
     }, undefined)
-    n36.append(n41)
-    n35.append(n36)
-    const n45 = document.createElement('button')
-    n45.setAttribute('type', "button")
-    n45.setAttribute('data-slot', "footer-newsletter-top")
-    n45.addEventListener('click', () => controller.top())
-    const n46 = document.createTextNode("Back to top")
-    n45.append(n46)
-    const n47 = document.createElement('i')
-    n47.setAttribute('aria-hidden', "true")
-    n45.append(n47)
-    n35.append(n45)
-    n0.append(n35)
+    n2.append(n5)
+    n1.append(n2)
+    const n8 = document.createComment('if')
+    const n8show = toggle(n8, () => {
+      const n9 = document.createElement('form')
+      n9.setAttribute('data-slot', "footer-newsletter-form")
+      n9.setAttribute('novalidate', "")
+      const n10 = document.createElement('input')
+      n10.setAttribute('type', "email")
+      n10.setAttribute('name', "email")
+      n10.setAttribute('autocomplete', "email")
+      n10.setAttribute('aria-label', "Email address")
+      n9.append(n10)
+      const n11 = document.createElement('button')
+      n11.setAttribute('type', "submit")
+      n11.setAttribute('data-slot', "button")
+      n11.setAttribute('data-variant', "solid")
+      const n12 = document.createTextNode("Subscribe")
+      n11.append(n12)
+      n9.append(n11)
+      const n13 = document.createElement('small')
+      n13.setAttribute('aria-live', "polite")
+      const n14 = document.createTextNode('')
+      n13.append(n14)
+      n9.append(n13)
+      return { nodes: [n9], update: () => {
+        attr(n10, 'placeholder', state.placeholder)
+        attr(n10, 'aria-invalid', state.error ? 'true' : undefined)
+        n14.data = text(state.error)
+      } }
+    }, () => {
+      const n15 = document.createElement('p')
+      n15.setAttribute('data-slot', "footer-newsletter-thanks")
+      n15.setAttribute('role', "status")
+      const n16 = document.createElement('i')
+      n16.setAttribute('aria-hidden', "true")
+      n15.append(n16)
+      const n17 = document.createTextNode("Thanks! Check your inbox to confirm.")
+      n15.append(n17)
+      return { nodes: [n15], update: () => {
+      } }
+    })
+    n1.append(n8)
+    n0.append(n1)
+    const n18 = document.createElement('div')
+    n18.setAttribute('data-slot', "footer-newsletter-links")
+    const n19 = document.createElement('div')
+    n19.setAttribute('data-slot', "footer-newsletter-brand")
+    const n20 = document.createElement('p')
+    const n21 = document.createElement('i')
+    n21.setAttribute('aria-hidden', "true")
+    const n22 = document.createTextNode('')
+    n21.append(n22)
+    n20.append(n21)
+    const n23 = document.createElement('b')
+    const n24 = document.createTextNode('')
+    n23.append(n24)
+    n20.append(n23)
+    n19.append(n20)
+    const n25 = document.createElement('p')
+    const n26 = document.createTextNode('')
+    n25.append(n26)
+    n19.append(n25)
+    n18.append(n19)
+    const n27 = document.createComment('each')
+    const n27list = keyed(n27, (c: any) => c.id, (c: any) => {
+      const n28 = document.createElement('nav')
+      const n29 = document.createElement('h3')
+      const n30 = document.createTextNode('')
+      n29.append(n30)
+      n28.append(n29)
+      const n31 = document.createElement('ul')
+      const n32 = document.createComment('each')
+      const n32list = keyed(n32, (l: any) => l.id, (l: any) => {
+        const n33 = document.createElement('li')
+        const n34 = document.createElement('button')
+        n34.setAttribute('type', "button")
+        n34.addEventListener('click', () => controller.navigate(l.t))
+        const n35 = document.createTextNode('')
+        n34.append(n35)
+        n33.append(n34)
+        const update = (next: any) => {
+          l = next
+          n35.data = text(l.t)
+        }
+        update(l)
+        return { node: n33, update }
+      })
+      n31.append(n32)
+      n28.append(n31)
+      const update = (next: any) => {
+        c = next
+        attr(n28, 'aria-label', c.title)
+        n28.style.setProperty('--i', text(c.i))
+        n30.data = text(c.title)
+        n32list(c.links)
+      }
+      update(c)
+      return { node: n28, update }
+    })
+    n18.append(n27)
+    n0.append(n18)
+    const n36 = document.createElement('div')
+    n36.setAttribute('data-slot', "footer-newsletter-bottom")
+    const n37 = document.createElement('small')
+    const n38 = document.createTextNode("© ")
+    n37.append(n38)
+    const n39 = document.createTextNode('')
+    n37.append(n39)
+    const n40 = document.createTextNode(" ")
+    n37.append(n40)
+    const n41 = document.createTextNode('')
+    n37.append(n41)
+    const n42 = document.createComment('if')
+    const n42show = toggle(n42, () => {
+      const n43 = document.createElement('span')
+      const n44 = document.createTextNode(" · ")
+      n43.append(n44)
+      const n45 = document.createTextNode('')
+      n43.append(n45)
+      return { nodes: [n43], update: () => {
+        n45.data = text(state.note)
+      } }
+    }, undefined)
+    n37.append(n42)
+    n36.append(n37)
+    const n46 = document.createElement('button')
+    n46.setAttribute('type', "button")
+    n46.setAttribute('data-slot', "footer-newsletter-top")
+    n46.addEventListener('click', () => controller.top())
+    const n47 = document.createTextNode("Back to top")
+    n46.append(n47)
+    const n48 = document.createElement('i')
+    n48.setAttribute('aria-hidden', "true")
+    n46.append(n48)
+    n36.append(n46)
+    n0.append(n36)
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-visible', state.visible ? '' : undefined)
       attr(n0, 'class', (this.className || undefined))
-      n7show(Boolean(!state.done))
-      n21.data = text(state.mark)
-      n23.data = text(state.brand)
-      n25.data = text(state.tagline)
-      n26list(state.columns)
-      n38.data = text(state.year)
-      n40.data = text(state.brand)
-      n41show(Boolean(state.note))
+      n4.data = text(state.heading)
+      n5show(Boolean(state.text))
+      n8show(Boolean(!state.done))
+      n22.data = text(state.mark)
+      n24.data = text(state.brand)
+      n26.data = text(state.tagline)
+      n27list(state.columns)
+      n39.data = text(state.year)
+      n41.data = text(state.brand)
+      n42show(Boolean(state.note))
     }
     update()
     this.replaceChildren(n0)

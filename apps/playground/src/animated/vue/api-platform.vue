@@ -26,7 +26,7 @@ import { examples, footer, incidents, included, integrations, menus, popular, re
       <div data-slot="template-section"><StatusPage :brand="'Relay'" :components="services" :incidents="incidents" /></div>
       <div data-slot="template-section" data-backdrop="constellation">
         <Constellation :speed="0.5" />
-        <PricingSlider :title="'Pay per message, on the page'" :subtitle="'Volume pricing for every channel. No contracts.'" :unit="'messages a month'" :stops="volume" :index="2" :features="included" />
+        <PricingSlider :title="'Pay per message, on the page'" :subtitle="'Volume pricing for every channel. No contracts.'" :unit="'messages a month'" :stops="volume" :index="2" :features="included" :cta="'Get API keys'" />
       </div>
       <div data-slot="template-section"><FooterColumns :brand="'relay'" :tagline="'Every channel, one API.'" :columns="footer" :legal="'© 2026 Relay Communications, Inc.'" /></div>
     </main>

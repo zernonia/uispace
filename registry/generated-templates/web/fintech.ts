@@ -78,6 +78,7 @@ export function mountFintechPage(root: HTMLElement) {
   Object.assign(b6, { stops: volume })
   Object.assign(b6, { index: 2 })
   Object.assign(b6, { features: included })
+  Object.assign(b6, { cta: 'Start in sandbox' })
   const b7 = document.createElement('us-faq-split')
   Object.assign(b7, { title: 'The questions finance asks' })
   Object.assign(b7, { subtitle: 'Or email compliance@ledgerline.com.' })
@@ -93,7 +94,7 @@ export function mountFintechPage(root: HTMLElement) {
   Object.assign(b9, { brand: 'Ledgerline' })
   Object.assign(b9, { tagline: 'Payouts and ledgers for marketplaces.' })
   Object.assign(b9, { columns: footer })
-  Object.assign(b9, { legal: '© 2026 Ledgerline Ltd. Authorised by the FCA (FRN 912034).' })
+  Object.assign(b9, { legal: '© 2026 Ledgerline Ltd. Sample company.' })
   main.append(section(b0), section(b1, s1, 'silk'), section(b2), section(b3), section(b4), section(b5), section(b6), section(b7), section(b8, s8, 'flow-lines'), section(b9))
   root.append(main)
 }

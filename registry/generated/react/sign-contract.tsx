@@ -60,7 +60,7 @@ export function SignContract(props: SignContractProps) {
           <small>{'Sign as '}{state.signer}</small>
         </div>
         <div data-slot="block-actions">
-          <button type="button" data-slot="button" disabled={!state.canSign} onClick={() => controller.sign()}>{state.signed ? 'Signed' : 'Sign'}</button>
+          <button type="button" data-slot="button" data-variant="solid" disabled={!state.canSign} onClick={() => controller.sign()}>{state.signed ? 'Signed' : 'Sign'}</button>
         </div>
       </article>
     </section>

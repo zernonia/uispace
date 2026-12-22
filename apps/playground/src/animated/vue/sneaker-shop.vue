@@ -24,7 +24,7 @@ import { bag, details, footer, menus, points, reviews, shades, shipping, shoes, 
       <div data-slot="template-section"><ProductDetail :name="'Stride Glide 4'" :price="140" :description="'A light daily trainer with a springy foam that lasts 800 km, and an upper knitted from 12 recycled bottles.'" :colors="shades" :sizes="['6', '7', '8', '9', '10', '11', '12']" :details="details" :rating="4.8" :reviews="1284" /></div>
       <div data-slot="template-section"><ReviewsSummary :reviews="reviews" :heading="'Runner reviews'" /></div>
       <div data-slot="template-section"><CheckoutSummary :lines="bag" :deliveries="shipping" :currency="'GBP'" :tax="0" /></div>
-      <div data-slot="template-section"><FooterNewsletter :brand="'Stride'" :tagline="'Shoes for the long way round.'" :columns="footer" :note="'Made in Manchester'" /></div>
+      <div data-slot="template-section"><FooterNewsletter :brand="'Stride'" :tagline="'Shoes for the long way round.'" :columns="footer" :note="'Made in Manchester'" :heading="'Get the monthly drop'" :text="'New components, blocks and the stories behind them. One email a month.'" /></div>
     </main>
   </div>
 </template>

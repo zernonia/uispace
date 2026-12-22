@@ -76,6 +76,9 @@ export function mountNightMarketPage(root: HTMLElement) {
   Object.assign(b7, { tagline: 'A night market by the canal.' })
   Object.assign(b7, { columns: footer })
   Object.assign(b7, { note: 'Manchester' })
+  Object.assign(b7, { heading: 'Know the next night first' })
+  Object.assign(b7, { text: 'Dates, new traders and the brass band’s set times. One email a month.' })
+  Object.assign(b7, { placeholder: 'you@example.com' })
   const s7 = document.createElement('us-fireflies')
 
   main.append(section(b0), section(b1, s1, 'lanterns'), section(b2), section(b3), section(b4), section(b5), section(b6), section(b7, s7, 'fireflies'))

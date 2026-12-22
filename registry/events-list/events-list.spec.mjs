@@ -23,9 +23,9 @@ export default defineComponent({
   mount: 'root',
   template: el('section', { 'data-slot': 'events-list', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('header', { 'data-slot': 'block-head' }, [el('h2', {}, [text('state.heading')]), el('p', {}, [text('state.subheading')])]),
-    prim('RadioGroup', { 'data-part': 'events-list-chips', 'data-variant': 'chips', ':value': "state.filterPick", '@valueChange': "controller.filter($value)", 'aria-label': 'Where' }, [
+    when('state.filters', prim('RadioGroup', { 'data-part': 'events-list-chips', 'data-variant': 'chips', ':value': "state.filterPick", '@valueChange': "controller.filter($value)", 'aria-label': 'Where' }, [
       each('c', 'state.chips', 'c.id', prim('Radio', { ':value': "c.id" }, [text('c.label')])),
-    ]),
+    ])),
     el('div', { 'data-slot': 'events-list-body' }, [
       each('g', 'state.groups', 'g.id', el('section', { 'data-slot': 'events-list-month' }, [
         el('h3', {}, [text('g.label')]),
@@ -44,5 +44,5 @@ export default defineComponent({
       when('state.empty', el('p', { 'data-slot': 'events-list-empty' }, ['Nothing here yet. Check back soon.'])),
     ]),
   ]),
-  demo: { imports: ['upcomingEvents'], props: { heading: "'Meet the team'", subheading: "'Workshops, office hours and meetups, online and in a city near you.'", events: 'upcomingEvents' }, events: { rsvp: '`${e.going ? "Going to" : "Not going to"} ${e.id}`' } },
+  demo: { imports: ['upcomingEvents'], props: { heading: "'Come and say hello'", subheading: "'Workshops, office hours and meetups, online and in a city near you.'", events: 'upcomingEvents' }, events: { rsvp: '`${e.going ? "Going to" : "Not going to"} ${e.id}`' } },
 })

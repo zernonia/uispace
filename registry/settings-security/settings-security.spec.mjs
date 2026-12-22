@@ -35,7 +35,7 @@ export default defineComponent({
         use(PasswordStrength, { label: 'New password', '@score': 'controller.score($event.score, $event.strong)' }),
         el('div', { 'data-slot': 'block-actions' }, [
           el('small', {}, [text('state.hint')]),
-          el('button', { type: 'button', 'data-slot': 'button', ':disabled': '!state.strong', ':data-saved': "state.saved ? '' : undefined", '@click': 'controller.save()' }, [text('state.saveLabel')]),
+          el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'solid', ':disabled': '!state.strong', ':data-saved': "state.saved ? '' : undefined", '@click': 'controller.save()' }, [text('state.saveLabel')]),
         ]),
       ]),
       panel('twofactor', 'Authenticator app', [use(QrCode, { ':value': 'state.otp', label: 'Scan to add the account' }), el('p', { 'data-slot': 'block-note' }, [text('state.account')])]),

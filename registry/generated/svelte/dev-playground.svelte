@@ -51,7 +51,7 @@
     <article data-slot="block-panel" data-panel="code">
       <header data-slot="block-panel-head">
         <h3>Editor</h3>
-        <button type="button" data-slot="button" disabled={view.running} onclick={() => controller.run()}>{view.runLabel}</button>
+        <button type="button" data-slot="button" data-variant="solid" disabled={view.running} onclick={() => controller.run()}>{view.runLabel}</button>
       </header>
       <CodeBlock code={view.code} filename={view.filename} />
     </article>

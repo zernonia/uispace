@@ -28,7 +28,7 @@ import { examples, footer, incidents, included, integrations, menus, popular, re
         <div data-slot="template-section"><us-status-page [brand]="'Relay'" [components]="services" [incidents]="incidents"></us-status-page></div>
         <div data-slot="template-section" data-backdrop="constellation">
           <us-constellation [speed]="0.5"></us-constellation>
-          <us-pricing-slider [title]="'Pay per message, on the page'" [subtitle]="'Volume pricing for every channel. No contracts.'" [unit]="'messages a month'" [stops]="volume" [index]="2" [features]="included"></us-pricing-slider>
+          <us-pricing-slider [title]="'Pay per message, on the page'" [subtitle]="'Volume pricing for every channel. No contracts.'" [unit]="'messages a month'" [stops]="volume" [index]="2" [features]="included" [cta]="'Get API keys'"></us-pricing-slider>
         </div>
         <div data-slot="template-section"><us-footer-columns [brand]="'relay'" [tagline]="'Every channel, one API.'" [columns]="footer" [legal]="'© 2026 Relay Communications, Inc.'"></us-footer-columns></div>
       </main>

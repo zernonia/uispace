@@ -105,6 +105,7 @@ export class DevPlaygroundElement extends HTMLElement {
     const n12 = document.createElement('button')
     n12.setAttribute('type', "button")
     n12.setAttribute('data-slot', "button")
+    n12.setAttribute('data-variant', "solid")
     n12.addEventListener('click', () => controller.run())
     const n13 = document.createTextNode('')
     n12.append(n13)

@@ -29,7 +29,7 @@ import { boards, cart, footer, menus, points, reviews, shipping, versus, themeSt
         <div data-slot="template-section"><us-checkout-summary [lines]="cart" [deliveries]="shipping" [currency]="'USD'" [tax]="0"></us-checkout-summary></div>
         <div data-slot="template-section" data-backdrop="neon-grid">
           <us-neon-grid></us-neon-grid>
-          <us-footer-newsletter [brand]="'keystroke'" [tagline]="'Keyboards worth the noise.'" [columns]="footer" [note]="'Built in Portland'"></us-footer-newsletter>
+          <us-footer-newsletter [brand]="'keystroke'" [tagline]="'Keyboards worth the noise.'" [columns]="footer" [note]="'Built in Portland'" [heading]="'Get the monthly drop'" [text]="'New components, blocks and the stories behind them. One email a month.'"></us-footer-newsletter>
         </div>
       </main>
     </div>

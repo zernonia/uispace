@@ -47,11 +47,13 @@ export function PricingToggle(props: PricingToggleProps) {
   return (
     <section data-slot="pricing-toggle" data-block="" ref={root} class={props.class}>
       <header data-slot="block-head"><h2>{state().title}</h2><p>{state().subtitle}</p></header>
-      <SegmentedControl data-part="pricing-toggle-switch" aria-label="Billing period" data-yearly={state().yearly ? '' : undefined} value={state().yearly ? 'yearly' : 'monthly'} onValueChange={($value: any) => controller.toggle($value === 'yearly')}>
-        <SegmentedControlIndicator></SegmentedControlIndicator>
-        <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
-        <SegmentedControlItem value="yearly">Yearly<i>−20%</i></SegmentedControlItem>
-      </SegmentedControl>
+      <Show when={state().periods}>
+        <SegmentedControl data-part="pricing-toggle-switch" aria-label="Billing period" data-yearly={state().yearly ? '' : undefined} value={state().yearly ? 'yearly' : 'monthly'} onValueChange={($value: any) => controller.toggle($value === 'yearly')}>
+          <SegmentedControlIndicator></SegmentedControlIndicator>
+          <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
+          <SegmentedControlItem value="yearly">Yearly<i>−20%</i></SegmentedControlItem>
+        </SegmentedControl>
+      </Show>
       <div data-slot="pricing-toggle-plans">
         <For each={state().cards} keyed={(c: any) => c.id}>
           {(c$: () => any) => (

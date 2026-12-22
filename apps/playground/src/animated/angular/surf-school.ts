@@ -34,7 +34,7 @@ import { coaches, footer, how, lessons, nav, plans, reviews, themeStyle } from '
           <us-sand-dunes [speed]="0.6"></us-sand-dunes>
           <us-cta-banner [title]="'The waves are good this week'" [subtitle]="'Book by Thursday and we hold a board in your size.'" [primary]="'Book a lesson'" [secondary]="'Ask a coach'"></us-cta-banner>
         </div>
-        <div data-slot="template-section"><us-footer-newsletter [brand]="'Swell'" [tagline]="'Surf lessons in Ericeira.'" [columns]="footer" [note]="'Ericeira, Portugal'"></us-footer-newsletter></div>
+        <div data-slot="template-section"><us-footer-newsletter [brand]="'Swell'" [tagline]="'Surf lessons in Ericeira.'" [columns]="footer" [note]="'Ericeira, Portugal'" [heading]="'The Friday forecast'" [text]="'Which mornings are good for beginners this week, from a coach who checked.'" [placeholder]="'you@example.com'"></us-footer-newsletter></div>
       </main>
     </div>
   `,

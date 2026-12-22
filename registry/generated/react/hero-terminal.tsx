@@ -9,6 +9,7 @@ export interface HeroTerminalProps {
   title: string
   subtitle?: string
   command: string
+  output?: string
   primary?: string
   onCopy?: (event: { command: string }) => void
   onStart?: (event: { command: string }) => void
@@ -18,7 +19,7 @@ export interface HeroTerminalProps {
 }
 
 export function HeroTerminal(props: HeroTerminalProps) {
-  const [controller] = useState(() => createHeroTerminal({ badge: props.badge, title: props.title, subtitle: props.subtitle, command: props.command, primary: props.primary }))
+  const [controller] = useState(() => createHeroTerminal({ badge: props.badge, title: props.title, subtitle: props.subtitle, command: props.command, output: props.output, primary: props.primary }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['section']>(null)
 
@@ -30,6 +31,7 @@ export function HeroTerminal(props: HeroTerminalProps) {
   useEffect(() => controller.setTitle(props.title), [controller, props.title])
   useEffect(() => controller.setSubtitle(props.subtitle), [controller, props.subtitle])
   useEffect(() => controller.setCommand(props.command), [controller, props.command])
+  useEffect(() => controller.setOutput(props.output), [controller, props.output])
   useEffect(() => controller.setPrimary(props.primary), [controller, props.primary])
   useEffect(() => {
     Reflect.set(root.current!, Symbol.for('uispace'), { name: 'hero-terminal', controller: controller, agent: {'actions':{'copy':'Copy the install command.','start':'Follow the Get started button.'}} })
@@ -65,8 +67,8 @@ export function HeroTerminal(props: HeroTerminalProps) {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
             </button>
           </div>
-          {state.done ? (
-            <p data-slot="hero-terminal-output" aria-hidden="true">✓ Ready. Import a component and press save.</p>
+          {state.done && state.output ? (
+            <p data-slot="hero-terminal-output" aria-hidden="true">{'✓ '}{state.output}</p>
           ) : null}
           <span data-slot="sr-only" role="status">{state.copied ? 'Copied to clipboard' : ''}</span>
         </div>

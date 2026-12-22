@@ -62,6 +62,7 @@ export function mountCompanyPage(root: HTMLElement) {
   Object.assign(b6, { tagline: 'Research studio, London and anywhere with a train station.' })
   Object.assign(b6, { columns: footer })
   Object.assign(b6, { legal: '© 2026 Fieldnote Research Ltd.' })
+  Object.assign(b6, { social: ['LinkedIn', 'Instagram'] })
   main.append(section(b0), section(b1), section(b2), section(b3), section(b4), section(b5), section(b6))
   root.append(main)
 }

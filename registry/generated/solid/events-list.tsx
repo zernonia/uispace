@@ -41,13 +41,15 @@ export function EventsList(props: EventsListProps) {
   return (
     <section data-slot="events-list" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
-      <RadioGroup data-part="events-list-chips" data-variant="chips" aria-label="Where" value={state().filterPick} onValueChange={($value: any) => controller.filter($value)}>
-        <For each={state().chips} keyed={(c: any) => c.id}>
-          {(c$: () => any) => (
-            <Radio value={c$().id}>{c$().label}</Radio>
-          )}
-        </For>
-      </RadioGroup>
+      <Show when={state().filters}>
+        <RadioGroup data-part="events-list-chips" data-variant="chips" aria-label="Where" value={state().filterPick} onValueChange={($value: any) => controller.filter($value)}>
+          <For each={state().chips} keyed={(c: any) => c.id}>
+            {(c$: () => any) => (
+              <Radio value={c$().id}>{c$().label}</Radio>
+            )}
+          </For>
+        </RadioGroup>
+      </Show>
       <div data-slot="events-list-body">
         <For each={state().groups} keyed={(g: any) => g.id}>
           {(g$: () => any) => (

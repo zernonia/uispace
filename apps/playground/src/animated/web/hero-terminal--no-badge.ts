@@ -10,6 +10,7 @@ export function mount(root: HTMLElement) {
     el.title = 'Motion-first components for every framework'
     el.subtitle = 'One install, six frameworks. Springs, gestures and physics that feel the same everywhere.'
     el.command = 'npx uispace add pricing-toggle'
+    el.output = 'Ready. Import the component and press save.'
   }
   apply()
 
