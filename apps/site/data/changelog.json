@@ -3,6 +3,18 @@
   "date": "2026-12-23",
   "notes": [
    {
+    "text": "Todo: motion skills with a before/after, and the faction count",
+    "kind": "improved",
+    "pro": false,
+    "commit": "01df678"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "d92f412"
+   },
+   {
     "text": "Sponsors card under On this page",
     "kind": "improved",
     "pro": false,
