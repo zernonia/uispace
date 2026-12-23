@@ -15,8 +15,9 @@ import docs from 'virtual:docs'
 import type { setupCustomize } from './customize'
 import { fitDesktop } from './fit'
 import { setupThemePanel, applyUserTheme } from './theme-panel'
-import { remembered, setCookie } from './cookies'
+import { getCookie, remembered, setCookie } from './cookies'
 import { setupAnatomy } from './anatomy'
+import { sendPick } from './picks'
 
 applyUserTheme()
 import { promptFor } from '../prompt'
@@ -81,11 +82,13 @@ const trackFw = (f: string) => {
 }
 const setFw = (next: Framework) => {
   if (next !== fw) track('framework_switch', { from: fw, to: next })
+  const before = getCookie('us-fw')
   fw = next
   document.documentElement.dataset.fw = next
   paintFavicon()
   setCookie('us-fw', next)
   trackFw(next)
+  sendPick(next, (FRAMEWORKS as readonly string[]).includes(before ?? '') ? (before as Framework) : null)
   for (const n of document.querySelectorAll('.fw-nudge')) n.dispatchEvent(new Event('fw-chosen'))
 }
 document.documentElement.dataset.fw = fw
@@ -335,10 +338,13 @@ function fitCard(el: HTMLElement, frame: HTMLElement, canvas = CANVAS, narrow = 
 const stopAll = (list: (() => void)[]) => { for (const stop of list.splice(0)) stop() }
 
 let stopUtilities: (() => void) | undefined
+let stopHeroPicks: (() => void) | undefined
 let stopGettingStarted: (() => void) | undefined
 let stopNotFound: (() => void) | undefined
 function teardown() {
   stopUtilities?.()
+  stopHeroPicks?.()
+  stopHeroPicks = undefined
   stopUtilities = undefined
   stopGettingStarted?.()
   stopGettingStarted = undefined
@@ -829,6 +835,7 @@ function enhance(route: Route) {
     wireToc(view)
   }
   if (notFound) enhanceNotFound(view)
+  if ($('.hero-tiles', view)) void import('./hero-picks').then((m) => { if ($('.hero-tiles', view)) stopHeroPicks ??= m.mountHeroPicks(view) })
   if (route.page === 'agents') void import('./agents-demo').then((m) => m.mountAgentsDemo(view, (el) => mountInto(el, 'rating-summary', fw, stageMounts)))
   if (route.page === 'getting-started') void import('./getting-started').then((m) => (stopGettingStarted = m.mountGettingStarted(view)))
   if (route.page === 'utilities' || route.page === 'util') void import('./utilities').then((m) => (stopUtilities = m.mountUtilities(view)))

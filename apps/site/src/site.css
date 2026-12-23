@@ -4119,9 +4119,10 @@ kbd:not([data-slot]) {
   .ht-frame::before,
   .ht-frame::after { display: none; }
   .ht-tile { inset: 0; }
+  .ht-unit { display: none; }
 
   .hero-copy {
-    padding-top: 12px;
+    padding-top: 26px;
 
     &::before { display: none; }
   }
@@ -4185,6 +4186,61 @@ kbd:not([data-slot]) {
 
 }
 
+/* How many people picked it, under the tile. Its place is kept from the first paint; the digits
+   (uispace's number ticker) roll in once the count arrives, and stay away if it never does. */
+.ht-count {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  display: flex;
+  gap: 5px;
+  align-items: baseline;
+  color: var(--dim);
+  font: 12px/1.15 var(--mono);
+  white-space: nowrap;
+  opacity: 0;
+  translate: -50% 4px;
+  transition: opacity 400ms ease, translate 500ms var(--spring), color 260ms ease;
+
+  &[data-ready] {
+    opacity: 1;
+    translate: -50% 0;
+  }
+
+  & b { font-weight: 600; }
+}
+
+.ht[aria-pressed="true"] .ht-count { color: var(--text); }
+
+.ht-bump {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 6px);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+/* The wave a pick sends out (hero-picks.ts), behind the page's content and gone by its foot. */
+#view:has(> .pick-wave) {
+  position: relative;
+  isolation: isolate;
+}
+
+.pick-wave {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  width: 100%;
+  pointer-events: none;
+  mask-image: linear-gradient(#000 calc(100% - 160px), transparent);
+}
+
+.hero-w { display: inline-block; }
+
+/* The clearing behind the words steps aside so the wave runs under them. */
+.hero-copy::before { transition: opacity 260ms ease; }
+.hero[data-wave] .hero-copy::before { opacity: 0; }
+
 /* The line under the buttons names the chosen framework. CSS from <html data-fw>, so it is
    right before any script runs. */
 .hero-fw {
@@ -4211,7 +4267,9 @@ kbd:not([data-slot]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ht-tile { transition: none; }
+  .ht-tile,
+  .ht-count,
+  .hero-copy::before { transition: none; }
 }
 
 /* ---------------------------------------------------------------- drafting marks

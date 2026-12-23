@@ -8,9 +8,6 @@ Today there is one skill, `skills/uispace` (find, add and restyle components). t
 - [ ] Site: a before/after on the Agent skill page, the same prompt with and without the skill, side by side, live and playing together. Show real outputs only, with the prompt and the model named
 - [ ] Install steps for Claude Code, Cursor, Codex, Copilot and Gemini CLI, checked in each
 
-## Homepage: pick your faction
-- [ ] Waiting on a yes: how many people picked each framework, under its logo in the hero, ticking up on your pick (one pick per visitor, can switch sides)
-
 ## Templates
 The free ones are all redesigned (see "Templates sell by showing" in CLAUDE.md for the bar). Next are the Pro ones, before Pro goes on sale: each gets its own hero, real proof and one action.
 

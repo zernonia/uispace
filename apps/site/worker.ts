@@ -1,11 +1,13 @@
 import { itemText } from './prompt'
+import { picks, PickCounter, type PicksEnv } from './picks'
 
 // The site's Worker: static assets for every page, plus a remote MCP server at /mcp so AI
 // coding agents can search uispace and pull a component's files straight into a project.
 // It speaks MCP's Streamable HTTP transport without sessions: each POST carries one JSON-RPC
 // message (or a batch) and gets JSON back. The data is the static registry in /r/.
+// /api/picks counts the framework picks shown on the home page (picks.ts).
 
-interface Env {
+interface Env extends PicksEnv {
   ASSETS: { fetch(request: Request): Promise<Response> }
 }
 
@@ -180,8 +182,9 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(request.url)
     if (pathname === '/mcp' || pathname === '/mcp/') return mcp(request, env)
+    if (pathname === '/api/picks') return picks(request, env)
     return env.ASSETS.fetch(request)
   },
 }
 
-export { handle, callTool }
+export { handle, callTool, PickCounter }

@@ -392,17 +392,20 @@ const heroCounts = (catalog: Entry[]) => {
 /** The home page's top: six framework tiles that draw in as blueprints and build into their
  *  logos around the headline, and double as the site's framework picker: the chosen one is lit
  *  (from <html data-fw>, set before first paint) and choosing another switches every preview.
+ *  Under each tile is how many people picked it, and a pick sends a wave across the page
+ *  (hero-picks.ts; without it the tiles still pick).
  *  The build-in is pure CSS (site.css, "home hero"), so it runs before any script and reserves
  *  its height; under reduced motion the tiles are simply there. */
 const hero = (catalog: Entry[]) => `<div class="hero-wrap"><section class="hero" aria-labelledby="hero-title">
     <div class="hero-tiles" role="group" aria-label="Framework for previews and code">${HERO_TILES.map((t, i) => `
       <button type="button" class="ht" data-fw-pick="${t.id}" aria-pressed="false" aria-label="${t.id === 'web' ? 'Web Components' : FRAMEWORK_LABELS[t.id as keyof typeof FRAMEWORK_LABELS]}" style="--x:${t.x}%;--y:${t.y}%;--size:${t.size}px;--at:${t.at}s;--fw:${FW_COLORS[t.id]};--float:${(5.2 + i * 0.7).toFixed(1)}s">
         <span class="ht-frame"><span class="ht-tile"><span class="ht-logo">${fwMark(t.id)}</span></span></span>
+        <span class="ht-count"><b class="ht-n"></b> <span class="ht-unit">picks</span></span>
       </button>`).join('')}
     </div>
     <div class="hero-copy">
       <p class="hero-badge">${heroCounts(catalog)}</p>
-      <h1 id="hero-title">Animated UI for every framework</h1>
+      <h1 id="hero-title">${'Animated UI for every framework'.split(' ').map((w) => `<span class="hero-w">${w}</span>`).join(' ')}</h1>
       <p class="hero-lede">Components and blocks for React, Vue, Svelte, Solid, Angular and Web Components. Copy them in and make them yours.</p>
       <p class="hero-actions"><a data-slot="button" data-variant="solid" data-size="lg" href="/installation/" data-hq-event="hero_get_started">${icon('install')}Get started</a><a data-slot="button" data-size="lg" href="#browse-body" data-hq-event="hero_browse">${icon('browse')}Browse components</a></p>
     </div>
