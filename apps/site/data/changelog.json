@@ -3,6 +3,18 @@
   "date": "2026-12-23",
   "notes": [
    {
+    "text": "Sponsors card under On this page",
+    "kind": "improved",
+    "pro": false,
+    "commit": "16c6381"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "fbe0118"
+   },
+   {
     "text": "Agent skill: which spring when, and how to tune it",
     "kind": "improved",
     "pro": false,
