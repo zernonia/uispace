@@ -3,6 +3,18 @@
   "date": "2026-12-23",
   "notes": [
    {
+    "text": "Home: count of who picked each framework, and a wave when you pick",
+    "kind": "improved",
+    "pro": false,
+    "commit": "e338464"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "db346e1"
+   },
+   {
     "text": "Todo: motion skills with a before/after, and the faction count",
     "kind": "improved",
     "pro": false,
