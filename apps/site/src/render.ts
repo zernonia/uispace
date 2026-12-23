@@ -4,6 +4,7 @@ import { KINDS, FRAMEWORK_LABELS, kindOf, type Entry, type Kind, type Doc, type 
 import { FW_PAGES, RIVALS, frameworkPage, comparePage, compareIndex, fwMeta, compareMeta, type FwPage } from './docs-landing'
 import { icon, fwMark, FW_DEFS, type IconName } from './icons'
 import { PRO } from '../flags.mjs'
+import { sponsorCard } from './sponsors'
 import { introduction, themes, skill, accessibility, changelog, compatibility, packageSizes, faqList } from './docs-pages'
 import { philosophy } from './docs-philosophy'
 import { agents } from './docs-agents'
@@ -592,7 +593,7 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
   const tocHtml = toc.length
     ? `<aside class="toc" aria-label="On this page"><p class="toc-title">${icon('steps')}On this page</p><nav><span class="toc-marker" aria-hidden="true"></span>${toc
         .map((t) => (t.kids?.length ? `<details class="toc-group"${t.id === 'demos' ? ' open' : ''}><summary><a href="#${t.id}" data-toc="${t.id}">${t.label}</a><small>${t.kids.length}</small>${icon('chevron')}</summary>${t.kids.map((c) => `<a class="toc-sub" href="#${c.id}" data-toc="${c.id}">${esc(c.label)}</a>`).join('')}</details>` : `<a href="#${t.id}" data-toc="${t.id}">${t.label}</a>`))
-        .join('')}</nav></aside>`
+        .join('')}</nav>${sponsorCard()}</aside>`
     : ''
   return `<div class="page detail" data-slug="${e.slug}" data-pro="${e.pro}" data-kind="${e.kind}">
     <div class="detail-main" id="top">
@@ -825,7 +826,7 @@ export function withToc(html: string) {
   const open = out.indexOf('>') + 1
   const close = out.lastIndexOf('</div>')
   if (items.length < 2 || !out.startsWith('<div class="page doc') || close < open) return out
-  const toc = `<aside class="toc" aria-label="On this page"><p class="toc-title">${icon('steps')}On this page</p><nav><span class="toc-marker" aria-hidden="true"></span>${items.map((t) => `<a href="#${t.id}" data-toc="${t.id}">${t.label}</a>`).join('')}</nav></aside>`
+  const toc = `<aside class="toc" aria-label="On this page"><p class="toc-title">${icon('steps')}On this page</p><nav><span class="toc-marker" aria-hidden="true"></span>${items.map((t) => `<a href="#${t.id}" data-toc="${t.id}">${t.label}</a>`).join('')}</nav>${sponsorCard()}</aside>`
   return `${out.slice(0, open - 1).replace('class="page doc', 'class="page doc has-toc')}><div class="doc-body">${out.slice(open, close)}</div>${toc}</div>${out.slice(close + 6)}`
 }
 

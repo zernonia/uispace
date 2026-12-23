@@ -2,7 +2,7 @@
 // simplified marks for the six frameworks.
 import {
   LayoutGrid, Download, Tag, PanelsTopLeft, Box, Sparkles, Wind, Shapes, Sun, Moon, Monitor, Eye, Code, Clock, ArrowDownAZ, FileCode, Braces, Copy, Check,
-  Maximize2, ArrowUpRight, SlidersHorizontal, Zap, Layers, Info, Search, Menu, Lock, SquareTerminal, Palette, Blocks, Workflow, Command, Gem, BookOpen,
+  Maximize2, ArrowUpRight, SlidersHorizontal, Zap, Layers, Heart, Info, Search, Menu, Lock, SquareTerminal, Palette, Blocks, Workflow, Command, Gem, BookOpen,
   ListTree, Accessibility, CircleHelp, Play, Puzzle, ChevronLeft, ChevronRight, FileText, Keyboard, Package, Database, Variable, ListOrdered, ChevronDown, LayoutTemplate, Tablet, Smartphone,
   RotateCcw, Bot, ChartColumn, LayoutDashboard, Plug, X, Plus, Map as MapIcon, History,
   Wrench, TextCursorInput, FolderTree, SunMoon, Network, Hand, MousePointer2, Ruler, Timer, Compass, Scale, FlaskConical, Server, Calendar, Globe, Flag, Target,
@@ -13,7 +13,7 @@ type IconNode = [string, Record<string, string | number>][]
 const LUCIDE = {
   browse: LayoutGrid, install: Download, pricing: Tag, ui: PanelsTopLeft, three: Box, webgl: Sparkles, animated: Wind, primitive: Shapes, sun: Sun, moon: Moon,
   monitor: Monitor, eye: Eye, code: Code, clock: Clock, az: ArrowDownAZ, file: FileCode, braces: Braces, copy: Copy, check: Check, expand: Maximize2,
-  arrow: ArrowUpRight, props: SlidersHorizontal, events: Zap, slots: Layers, info: Info, search: Search, menu: Menu, lock: Lock, terminal: SquareTerminal,
+  arrow: ArrowUpRight, heart: Heart, props: SlidersHorizontal, events: Zap, slots: Layers, info: Info, search: Search, menu: Menu, lock: Lock, terminal: SquareTerminal,
   palette: Palette, blocks: Blocks, flow: Workflow, command: Command, gem: Gem, docs: BookOpen, sparkles: Sparkles,
   anatomy: ListTree, a11y: Accessibility, faq: CircleHelp, play: Play, puzzle: Puzzle, prev: ChevronLeft, next: ChevronRight, markdown: FileText,
   keyboard: Keyboard, package: Package, attrs: Database, vars: Variable, steps: ListOrdered, chevron: ChevronDown, block: LayoutTemplate, tablet: Tablet, phone: Smartphone,

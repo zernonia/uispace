@@ -403,6 +403,11 @@ const toast = (text: string) => {
 }
 addEventListener('us-log', (e) => toast((e as CustomEvent<string>).detail))
 
+document.addEventListener('click', (e) => {
+  const link = (e.target as Element).closest<HTMLElement>('[data-sponsor]')
+  if (link) track('sponsor_click', { sponsor: link.dataset.sponsor!, path: location.pathname })
+})
+
 async function copyText(text: string) {
   try {
     await navigator.clipboard.writeText(text)

@@ -2460,6 +2460,87 @@ kbd:not([data-slot]) {
   }
 }
 
+/* Sponsors, under the outline (data in sponsors.ts) */
+.toc-sponsors {
+  margin-top: 28px;
+
+  & .toc-title .i {
+    transition: scale var(--us-spring-snappy-duration) var(--us-spring-snappy), color 160ms ease;
+  }
+
+  &:hover .toc-title .i {
+    scale: 1.2;
+    color: #db2777;
+  }
+
+  & .sp-empty {
+    display: grid;
+    gap: 4px;
+    padding: 14px;
+    border: 1px dashed color-mix(in oklab, var(--faint) 45%, transparent);
+    border-radius: 12px;
+    color: var(--faint);
+    line-height: 1.45;
+    transition: background-color 160ms ease, border-color 160ms ease;
+
+    & b {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    &:hover {
+      border-color: transparent;
+      background: var(--accent-soft);
+      color: var(--faint);
+    }
+  }
+
+  & .sp-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  & .sp-logo {
+    display: grid;
+    place-items: center;
+    height: 56px;
+    padding: 10px;
+    border-radius: 10px;
+    background: var(--panel);
+    color: var(--text);
+    text-align: center;
+    transition: background-color 160ms ease;
+
+    &:only-child {
+      grid-column: 1 / -1;
+      height: 72px;
+    }
+
+    &:hover {
+      background: var(--accent-soft);
+    }
+
+    & img {
+      max-width: 100%;
+      max-height: 32px;
+    }
+
+    & b {
+      font-weight: 500;
+    }
+  }
+
+  :root:not([data-theme="dark"]) & [data-dark],
+  :root[data-theme="dark"] & [data-light] {
+    display: none;
+  }
+
+  & .sp-more {
+    margin-top: 6px;
+  }
+}
+
 /* ---------------------------------------------------------------- blocks */
 .detail:is([data-kind="block"], [data-kind="template"]) .stage-preview {
   display: block;
