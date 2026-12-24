@@ -3,6 +3,36 @@
   "date": "2026-12-24",
   "notes": [
    {
+    "text": "Retake the cards, diagrams and share pictures",
+    "kind": "improved",
+    "pro": false,
+    "commit": "ba59afc"
+   },
+   {
+    "text": "Tint the selected pill from the theme's own surface",
+    "kind": "improved",
+    "pro": false,
+    "commit": "37dd9e8"
+   },
+   {
+    "text": "Fix the extra demos and the faults they showed",
+    "kind": "fixed",
+    "pro": false,
+    "commit": "a486df5"
+   },
+   {
+    "text": "Redraw the diagrams and share pictures for the new demos",
+    "kind": "improved",
+    "pro": false,
+    "commit": "f96147c"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "02656cb"
+   },
+   {
     "text": "Every demo reviewed: real content, and card pictures that show the component in use",
     "kind": "improved",
     "pro": false,
