@@ -1,7 +1,7 @@
 // Kanban: columns of cards you drag between and within columns. The card follows the
 // pointer, the others make room with a spring, and it drops into place. Keyboard: Space
 // picks a card up, arrows move it, Space drops it.
-import { animate } from 'animejs'
+import { animate, utils } from 'animejs'
 import { store } from '../store'
 import { timing } from '../motion'
 
@@ -34,14 +34,27 @@ export function createKanban(options: { columns: KanbanColumn[]; onMove?: (e: { 
     }
     return null
   }
-  // FLIP every card between a state change and the next frame.
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+  // A box whose height changed eases to the new one instead of jumping.
+  const grow = (el: HTMLElement, from: number) => {
+    utils.remove(el)
+    el.style.removeProperty('height')
+    const to = el.offsetHeight
+    if (Math.abs(from - to) > 0.5) animate(el, { height: [`${from}px`, `${to}px`], duration: 240, ease: 'outCubic', onComplete: () => el.style.removeProperty('height') })
+  }
+  // FLIP every card between a state change and the next frame, and ease the columns' heights.
   const glide = (change: () => void, skip?: string) => {
     const before = new Map<string, DOMRect>()
     root?.querySelectorAll<HTMLElement>('[data-slot="kanban-card"]').forEach((el) => before.set(el.dataset.id!, el.getBoundingClientRect()))
+    const tall = new Map([...(root?.querySelectorAll<HTMLElement>('[data-slot="kanban-column"]') ?? [])].map((el) => [el, el.offsetHeight]))
     change()
-    if (!root || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!root || still()) return
     requestAnimationFrame(() => {
+      tall.forEach((h, el) => { if (el.isConnected) grow(el, h) })
       root?.querySelectorAll<HTMLElement>('[data-slot="kanban-card"]').forEach((el) => {
+        // Measured where it will rest, not part-way through its last move.
+        utils.remove(el)
+        el.style.removeProperty('transform')
         const was = before.get(el.dataset.id!)
         if (!was || el.dataset.id === skip) return
         const now = el.getBoundingClientRect()
@@ -91,6 +104,11 @@ export function createKanban(options: { columns: KanbanColumn[]; onMove?: (e: { 
     if (!drag.moved) {
       drag.moved = true
       drag.ghost.style.display = ''
+      // The board keeps its height while a card is in the air, so the page around it stays still.
+      if (root) {
+        utils.remove(root)
+        root.style.height = `${root.offsetHeight}px`
+      }
       s.set({ dragging: drag.id })
     }
     drag.ghost.style.transform = `translate(${e.clientX - drag.dx}px, ${e.clientY - drag.dy}px) rotate(2deg)`
@@ -102,7 +120,7 @@ export function createKanban(options: { columns: KanbanColumn[]; onMove?: (e: { 
     glide(() => {
       place(drag!.id, slot.col, slot.index)
       s.set({ columns })
-    })
+    }, drag.id)
   }
   const onUp = () => {
     if (!drag) return
@@ -119,10 +137,14 @@ export function createKanban(options: { columns: KanbanColumn[]; onMove?: (e: { 
     const finish = () => {
       d.ghost.remove()
       s.set({ dragging: null })
+      if (root && !drag?.moved) {
+        if (still()) root.style.removeProperty('height')
+        else grow(root, root.offsetHeight)
+      }
       const now = where(d.id)!
       opts.onMove?.({ card: now.col.cards[now.i], from: d.from, to: now.col.id, index: now.i })
     }
-    if (r && !matchMedia('(prefers-reduced-motion: reduce)').matches) animate(d.ghost, { transform: `translate(${r.left}px, ${r.top}px) rotate(0deg)`, duration: 260, ease: 'outCubic', onComplete: finish })
+    if (r && !still()) animate(d.ghost, { transform: `translate(${r.left}px, ${r.top}px) rotate(0deg)`, duration: 260, ease: 'outCubic', onComplete: finish })
     else finish()
   }
   const onDown = (e: PointerEvent) => {

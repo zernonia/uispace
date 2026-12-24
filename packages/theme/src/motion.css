@@ -129,6 +129,10 @@
     animation: us-from-left 280ms var(--us-spring-snappy);
   }
 
+  /* The panel being left goes at once. Angular and Web Components keep it until its animations end,
+     and the one above would play again on it, with both panels stacked meanwhile. */
+  [data-slot="tabs-panel"][data-ending-style] { display: none; animation: none; }
+
   @keyframes us-from-right {
     from {
       opacity: 0;

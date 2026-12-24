@@ -1010,6 +1010,7 @@
   [data-slot="kanban"] {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
     gap: 10px;
     width: 100%;
     user-select: none;
@@ -1019,7 +1020,7 @@
     display: grid;
     align-content: start;
     gap: 8px;
-    min-height: 12rem;
+    min-height: 5.5rem;
     padding: 8px;
     border-radius: calc(var(--ui-radius) + 4px);
     background: var(--ui-muted);
@@ -1068,9 +1069,11 @@
     background: color-mix(in oklab, var(--us-raised) 92%, white);
 
     &[data-dragging] {
-      opacity: 0.35;
-      border-style: dashed;
+      border-color: transparent;
+      background: color-mix(in oklab, var(--ui-foreground) 7%, transparent);
       box-shadow: none;
+
+      & > * { visibility: hidden; }
     }
 
     &[data-lifted] {
@@ -1079,6 +1082,9 @@
       scale: 1.03;
     }
   }
+
+  /* The dropped card is itself at once: its fill never fades from the slot's grey. */
+  [data-slot="kanban"] [data-slot="kanban-card"] { transition: box-shadow 200ms ease; }
 
   [data-slot="kanban-ghost"] {
     cursor: grabbing;
