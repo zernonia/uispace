@@ -16,5 +16,5 @@ export default defineComponent({
     el('span', { 'data-slot': 'spinner-ring', 'aria-hidden': 'true' }),
     el('span', { 'data-slot': 'spinner-label' }, [text("state.label ?? 'Loading…'")]),
   ]),
-  demo: { scene: { class: 'scene-deploy', before: '<span class="scene-who"><b>Deploying to production</b><small>Step 3 of 5 · building assets</small></span>' }, state: { size: "'md'" }, props: { size: 'size' }, controls: [{ label: 'Size', set: ['size', "size === 'sm' ? 'md' : size === 'md' ? 'lg' : 'sm'"] }] },
+  demo: { scene: { class: 'scene-deploy scene-upload', before: '<img class="scene-cover" alt="" src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;q=75" /><span class="scene-who"><b>Uploading 24 photos</b><small>Kyoto album · 9 left</small></span>' }, state: { size: "'md'" }, props: { size: 'size' }, controls: [{ label: 'Size', set: ['size', "size === 'sm' ? 'md' : size === 'md' ? 'lg' : 'sm'"] }] },
 })

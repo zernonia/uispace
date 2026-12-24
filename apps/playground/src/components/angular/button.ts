@@ -4,7 +4,7 @@ import { Button } from "@ui-sdk/angular/button"
 @Component({
   imports: [Button],
   template: `
-    <button uiButton (action)="$event.waitUntil(wait(1500))" pendingAnnouncement="Saving">
+    <button uiButton data-variant="solid" (action)="$event.waitUntil(wait(1500))" pendingAnnouncement="Saving">
       Save
     </button>
   `,

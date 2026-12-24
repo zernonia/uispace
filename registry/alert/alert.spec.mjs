@@ -18,8 +18,8 @@ export default defineComponent({
     imports: ['cycle', 'alertVariants'],
     state: { variant: "'info'" },
     props: { variant: 'variant' },
-    slots: { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"></circle><path d="M12 8h.01M11 12h1v5h1"></path></svg>', title: '<span>Heads up</span>' },
-    content: '<span>Every component ships in six frameworks from one spec.</span>',
+    slots: { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"></circle><path d="M12 8h.01M11 12h1v5h1"></path></svg>', title: '<span>Your train is on time</span>' },
+    content: '<span>Kyoto, platform 14 at 09:33. Boarding opens ten minutes before.</span>',
     controls: [{ label: 'Next tone', set: ['variant', 'cycle(alertVariants, variant)'] }],
   },
 })

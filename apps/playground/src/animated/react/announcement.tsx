@@ -4,6 +4,9 @@ import { Announcement } from '@registry/react/announcement'
 
 export function Example() {
   return (
-    <Announcement tag={<span>New</span>}><span>Page templates are here</span></Announcement>
+    <div className="demo-scene scene-photo scene-photo-dusk scene-announce">
+      <Announcement tag={<span>New</span>}><span>Page templates are here</span></Announcement>
+      <b className="scene-title">Plan less, see more</b><p className="scene-text">Trips put together by people who live there.</p>
+    </div>
   )
 }

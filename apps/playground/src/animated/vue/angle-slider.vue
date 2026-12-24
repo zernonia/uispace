@@ -8,5 +8,8 @@ const log = useLog()
 </script>
 
 <template>
-  <AngleSlider :value="45" :step="1" @value-change="(e) => log(`${e.value}°`)" />
+  <div class="demo-scene scene-ring">
+    <span class="scene-who"><b>Wind direction</b><small>Blowing from the north-east</small></span>
+    <AngleSlider :value="45" :step="1" @value-change="(e) => log(`${e.value}°`)" />
+  </div>
 </template>

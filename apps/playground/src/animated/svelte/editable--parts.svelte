@@ -7,8 +7,8 @@
 </script>
 
 <div class="demo-scene scene-field">
-  <small class="scene-eyebrow">Project name</small>
-  <EditableRoot value={'Untitled project'} onvaluechange={(e) => log(`Renamed to “${e.value}”`)}>
+  <img class="scene-wide" alt="" src="https://images.unsplash.com/photo-1600759487717-62bbb608106e?auto=format&amp;fit=crop&amp;w=720&amp;h=300&amp;q=75" /><small class="scene-eyebrow">Album name</small>
+  <EditableRoot value={'Lavender, July'} onvaluechange={(e) => log(`Renamed to “${e.value}”`)}>
     <EditablePreview />
     <EditableInput />
     <EditableEdit />

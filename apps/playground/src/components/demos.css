@@ -572,3 +572,27 @@
 .frame [data-slot=toc]{box-sizing:border-box;height:17rem;padding:16px 18px;border:1px solid var(--ui-border);border-radius:18px;background:var(--us-raised);box-shadow:var(--us-inset),var(--us-shadow-md)}
 .frame [data-slot=tour]{min-height:15rem}
 .frame[data-primitive]>[data-slot=field]:has(>[data-slot=select-trigger]){min-width:15rem}
+
+.scene-wide{grid-column:1/-1;display:block;width:100%;aspect-ratio:2.4;margin-bottom:4px;border-radius:10px;object-fit:cover}
+.scene-cover{display:block;width:52px;height:52px;border-radius:10px;object-fit:cover}
+.scene-track{grid-template-columns:auto 1fr;width:24rem;padding:16px}.scene-track>[data-slot=audio-player]{grid-column:1/-1;width:100%;max-width:none;padding:4px 0 0;border:0;background:none;box-shadow:none}
+.scene-upload{grid-template-columns:auto 1fr auto}
+.scene-announce{align-content:end;justify-items:start;gap:8px;min-height:15rem;padding:22px;background:linear-gradient(rgb(14 12 20/.28),rgb(14 12 20/.28)),url("https://images.unsplash.com/photo-1510218129079-74e00c5a90ea?auto=format&fit=crop&w=760&h=460&q=75") center/cover,oklch(.4 .05 300);text-shadow:0 1px 3px rgb(0 0 0/.55)}.scene-announce .scene-text{color:#fff}.scene-announce [data-slot=announcement]{text-shadow:none}.scene-announce .scene-title{font-size:24px}
+.scene-bell>[data-slot=stack]{display:contents}.scene-bell [data-slot=controls]{grid-column:1/-1;margin-top:4px;padding-top:10px;border-top:1px solid var(--ui-border)}
+.scene-coffee{grid-template-columns:minmax(0,1fr);gap:16px;width:26rem;padding:20px 22px 8px}.scene-coffee [data-slot=ratio-slider]{--ratio-left:oklch(.36 .06 50);--ratio-left-ink:#fff;--ratio-right:oklch(.87 .05 75);--ratio-right-ink:oklch(.3 .05 50)}
+.frame [data-slot=file-upload] svg:first-of-type{color:oklch(.55 .15 235)}
+/* A line of text for the formatting buttons to act on. */
+.frame[data-primitive]>[data-slot=toggle-group][aria-label="Text formatting"],.frame[data-primitive]>[data-slot=toolbar][aria-label=Formatting]{margin-top:0}
+.frame[data-primitive]:has(>:is([data-slot=toggle-group][aria-label="Text formatting"],[data-slot=toolbar][aria-label=Formatting])){display:grid;justify-items:start;gap:14px;width:min(100%,22rem);padding:20px 22px;border:1px solid var(--ui-border);border-radius:18px;background:var(--us-raised);box-shadow:var(--us-inset),var(--us-shadow-md)}
+.frame[data-primitive]:has(>:is([data-slot=toggle-group][aria-label="Text formatting"],[data-slot=toolbar][aria-label=Formatting]))::before{content:"The best trips start with a train.";font-size:17px;line-height:1.45;color:var(--ui-foreground)}
+.frame[data-primitive]:has(>[data-slot=toggle-group][aria-label="Text formatting"] [aria-label=Bold][aria-pressed=true])::before{font-weight:700}.frame[data-primitive]:has(>[data-slot=toggle-group][aria-label="Text formatting"] [aria-label=Italic][aria-pressed=true])::before{font-style:italic}.frame[data-primitive]:has(>[data-slot=toggle-group][aria-label="Text formatting"] [aria-label=Underline][aria-pressed=true])::before{text-decoration:underline}
+.frame[data-primitive]:has(>[data-slot=toolbar] [aria-label=Bold][aria-pressed=true])::before{font-weight:700}.frame[data-primitive]:has(>[data-slot=toolbar] [aria-label=Italic][aria-pressed=true])::before{font-style:italic}.frame[data-primitive]:has(>[data-slot=toolbar] [aria-label=Underline][aria-pressed=true])::before{text-decoration:underline}
+.scene-ring [data-slot=qr-code]{padding:0;border:0;box-shadow:none;background:none}
+.frame[data-primitive]:has(>[data-slot=tooltip-trigger][aria-label="Add to library"]){display:grid;place-items:end center;width:min(100%,20rem);height:12.5rem;padding:18px;border-radius:18px;background:url("https://images.unsplash.com/photo-1531156992292-d36397ee9184?auto=format&fit=crop&w=720&h=440&q=75") center/cover,oklch(.35 .06 150);box-shadow:var(--us-shadow-md)}
+.scene-announce [data-slot=announcement]{color:var(--ui-foreground)}
+.frame [data-slot=file-upload-glyph]{background:light-dark(oklch(.94 .04 235),oklch(.36 .07 235));color:light-dark(oklch(.5 .15 235),oklch(.86 .08 235))}
+/* The drawer's goal: a big number between its two buttons. */
+[data-slot=drawer-content]>[data-slot=row]:has([aria-live]){display:flex;justify-content:center;align-items:center;gap:28px;padding-block:10px}[data-slot=drawer-content]>[data-slot=row] [data-slot=stack]:has(>[aria-live]){display:grid;justify-items:center;gap:0;min-width:7rem}[data-slot=drawer-content]>[data-slot=row] [aria-live]{font-size:40px;font-weight:700;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.scene-ring [data-slot=qr-code]{padding:12px;border-radius:12px;background:#fff}
+.frame[data-primitive]:has(>:is([data-slot=toggle-group][aria-label="Text formatting"],[data-slot=toolbar][aria-label=Formatting])){max-width:22rem}
+.frame[data-primitive]:has(>[data-slot=tooltip-trigger][aria-label="Add to library"]){max-width:20rem}

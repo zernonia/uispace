@@ -2,7 +2,7 @@ import { Toggle, ToggleGroup, ToggleIcon } from "@ui-sdk/solid/toggle"
 
 function Example() {
   return (
-    <ToggleGroup multiple aria-label="Text formatting">
+    <ToggleGroup multiple aria-label="Text formatting" defaultValue={["bold"]}>
       <Toggle value="bold" aria-label="Bold">
         <ToggleIcon>
           <svg

@@ -4,4 +4,4 @@
   const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 </script>
 
-<Button onclick={() => wait(1500)} pendingAnnouncement="Saving">Save</Button>
+<Button data-variant="solid" onclick={() => wait(1500)} pendingAnnouncement="Saving">Save</Button>

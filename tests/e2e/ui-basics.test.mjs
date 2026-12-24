@@ -65,7 +65,7 @@ for (const fw of FRAMEWORKS) {
     await pressText('#alert', 'Next tone')
     await wait(100)
     assert.equal(await attr('#alert [data-slot=alert]', 'data-variant'), 'success')
-    assert.equal(await textOf('#alert [data-slot=alert-title]'), 'Heads up')
+    assert.equal(await textOf('#alert [data-slot=alert-title]'), 'Your train is on time')
 
     await visit('badge')
     await pressText('#badge', 'Next variant')
@@ -73,7 +73,7 @@ for (const fw of FRAMEWORKS) {
     assert.equal(await attr('#badge [data-slot=badge]', 'data-variant'), 'outline')
 
     await visit('breadcrumb')
-    assert.equal(await textOf('#breadcrumb [aria-current=page]'), 'Data table')
+    assert.equal(await textOf('#breadcrumb [aria-current=page]'), 'Kyoto')
     assert.equal((await b.page.$$('#breadcrumb [data-slot=breadcrumb-item]')).length, 4, 'the middle folds away')
     await clickSel('#breadcrumb [data-slot=breadcrumb-ellipsis]')
     await wait(100)

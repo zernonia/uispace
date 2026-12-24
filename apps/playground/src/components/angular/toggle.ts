@@ -12,7 +12,7 @@ import { Toggle, ToggleGroup, ToggleIcon } from "@ui-sdk/angular/toggle"
     LucideUnderline,
   ],
   template: `
-    <div uiToggleGroup multiple aria-label="Text formatting">
+    <div uiToggleGroup multiple aria-label="Text formatting" [defaultValue]="['bold']">
       <button uiToggle value="bold" aria-label="Bold">
         <span uiToggleIcon>
           <svg lucideBold></svg>

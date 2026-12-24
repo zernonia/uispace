@@ -33,5 +33,5 @@ export default defineComponent({
       ]),
     ]),
   ]),
-  demo: { props: { value: '60' }, events: { change: '`${e.left}% / ${e.right}%`' } },
+  demo: { scene: { class: 'scene-coffee', before: '<span class="scene-who"><b>☕ Your blend</b><small>Slide between a rich and a light roast</small></span>' }, props: { value: '60' }, events: { change: '`${e.left}% / ${e.right}%`' } },
 })

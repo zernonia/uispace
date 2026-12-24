@@ -3,7 +3,7 @@ import { Button } from "@ui-sdk/angular/button"
 
 @Component({
   imports: [Button],
-  template: ` <button uiButton disabled>Disabled</button> `,
+  template: ` <button uiButton data-variant="solid" disabled>Disabled</button> `,
 })
 class Example {}
 

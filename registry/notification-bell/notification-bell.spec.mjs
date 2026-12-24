@@ -35,5 +35,5 @@ export default defineComponent({
       ]),
     ]),
   ]),
-  demo: { imports: ['notices', 'pushNotice'], state: { items: 'notices' }, props: { items: 'items' }, controls: [{ label: 'Something new', set: ['items', 'pushNotice(items)'] }], events: { open: '`Opened ${e.id}`' } },
+  demo: { scene: { class: 'scene-bar scene-bell', before: '<b class="scene-brand"><i></i>Northwind</b><nav class="scene-nav"><span>Trips</span><span>Inbox</span><span>Saved</span></nav>' }, imports: ['notices', 'pushNotice'], state: { items: 'notices' }, props: { items: 'items' }, controls: [{ label: 'Something new', set: ['items', 'pushNotice(items)'] }], events: { open: '`Opened ${e.id}`' } },
 })

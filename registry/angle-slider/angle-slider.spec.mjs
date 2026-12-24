@@ -21,5 +21,5 @@ export default defineComponent({
       el('span', { 'data-slot': 'angle-slider-value' }, [text('state.value'), '°']),
     ]),
   ]),
-  demo: { props: { value: '45', step: '1' }, events: { valueChange: '`${e.value}°`' } },
+  demo: { scene: { class: 'scene-ring', before: '<span class="scene-who"><b>Wind direction</b><small>Blowing from the north-east</small></span>' }, props: { value: '45', step: '1' }, events: { valueChange: '`${e.value}°`' } },
 })

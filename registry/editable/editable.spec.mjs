@@ -43,5 +43,5 @@ export default defineComponent({
       { name: 'Cancel', description: 'A button that puts the text back, shown while editing.', template: when('state.editing', el('button', { type: 'button', 'data-slot': 'editable-cancel', '@click': 'controller.cancel()' }, [slot('default', undefined, ['Cancel'])])), slots: [{ name: 'default' }] },
     ],
   },
-  demo: { scene: { class: 'scene-field', before: '<small class="scene-eyebrow">Project name</small>', after: '<p class="scene-hint">Click to rename · Enter saves · Esc cancels</p>' }, props: { value: "'Untitled project'" }, events: { valueChange: '`Renamed to “${e.value}”`' } },
+  demo: { scene: { class: 'scene-field', before: '<img class="scene-wide" alt="" src="https://images.unsplash.com/photo-1600759487717-62bbb608106e?auto=format&amp;fit=crop&amp;w=720&amp;h=300&amp;q=75" /><small class="scene-eyebrow">Album name</small>', after: '<p class="scene-hint">Click to rename · Enter saves · Esc cancels</p>' }, props: { value: "'Lavender, July'" }, events: { valueChange: '`Renamed to “${e.value}”`' } },
 })

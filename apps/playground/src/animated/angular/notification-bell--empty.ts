@@ -8,9 +8,12 @@ import { notices, pushNotice } from '../items'
   selector: 'demo-notification-bell--empty',
   imports: [NotificationBell],
   template: `
-    <div data-slot="stack">
-      <us-notification-bell [items]="items()" (open)="onOpen($event)"></us-notification-bell>
-      <div data-slot="controls"><button type="button" (click)="items.set(pushNotice(items()))">Something new</button></div>
+    <div class="demo-scene scene-bar scene-bell">
+      <b class="scene-brand"><i></i>Northwind</b><nav class="scene-nav"><span>Trips</span><span>Inbox</span><span>Saved</span></nav>
+      <div data-slot="stack">
+        <us-notification-bell [items]="items()" (open)="onOpen($event)"></us-notification-bell>
+        <div data-slot="controls"><button type="button" (click)="items.set(pushNotice(items()))">Something new</button></div>
+      </div>
     </div>
   `,
 })

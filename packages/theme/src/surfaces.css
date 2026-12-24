@@ -172,6 +172,22 @@
 
   /* Toasts: raised cards; UI SDK owns their stacking and swipe. */
   /* A toast holds one icon per type (data-show="success", …); only its own type's shows. */
+  /* A toggle or button that is pressed in: tinted, flat, with no edge. */
+  :is([data-slot="toggle"][data-pressed], [data-slot="button"][aria-pressed="true"]):not([data-variant]) {
+    &, &:hover, &:active {
+      border-color: transparent;
+      background: var(--us-selected-bg);
+      box-shadow: none;
+      color: var(--us-primary-ink);
+    }
+  }
+
+  /* The words take the room, so an action sits at the toast's far edge. */
+  [data-slot="toast"] > [data-slot="stack"] {
+    flex: 1;
+    min-width: 0;
+  }
+
   [data-slot="toast"] > [data-show] {
     display: none;
     flex: none;

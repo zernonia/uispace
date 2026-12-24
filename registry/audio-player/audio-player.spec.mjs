@@ -34,5 +34,5 @@ export default defineComponent({
       ]),
     ]),
   ]),
-  demo: { imports: ['demoTone'], props: { src: 'demoTone', track: "'Lofi tone'" }, events: { playChange: "e.playing ? 'Playing' : 'Paused'" } },
+  demo: { scene: { class: 'scene-track', before: '<img class="scene-cover" alt="" src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;q=75" /><span class="scene-who"><b>Low Tide</b><small>Ines Moreau · Shoreline EP</small></span>' }, imports: ['demoTone'], props: { src: 'demoTone', track: "'Lofi tone'" }, events: { playChange: "e.playing ? 'Playing' : 'Paused'" } },
 })

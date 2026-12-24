@@ -2,7 +2,7 @@
 import { Button } from "@ui-sdk/react/button"
 
 function Example() {
-  return <Button disabled>Disabled</Button>
+  return <Button data-variant="solid" disabled>Disabled</Button>
 }
 
 export { Example }

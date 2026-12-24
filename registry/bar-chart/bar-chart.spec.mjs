@@ -27,5 +27,5 @@ export default defineComponent({
         ])),
     ]),
   ]),
-  demo: { scene: { class: 'scene-chart', before: "<div class=\"scene-chart-head\"><span><small>New subscriptions</small><b>1,906</b></span><em class=\"scene-delta\">↑ 21%</em><span class=\"scene-range\">Last 6 months</span></div>" }, imports: ['monthly', 'shuffle'], state: { data: 'monthly' }, props: { data: 'data' }, controls: [{ label: 'New data', set: ['data', 'shuffle(data)'] }] },
+  demo: { scene: { class: 'scene-chart', before: "<div class=\"scene-chart-head\"><span><small>New subscriptions</small><b>1,906</b></span><em class=\"scene-delta\">↑ 21%</em><span class=\"scene-range\">Jan – Jul</span></div>" }, imports: ['monthly', 'shuffle'], state: { data: 'monthly' }, props: { data: 'data' }, controls: [{ label: 'New data', set: ['data', 'shuffle(data)'] }] },
 })

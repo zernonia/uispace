@@ -32,7 +32,7 @@
   :where(
     [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"], [role="treeitem"], [role="gridcell"],
     [data-slot="sidebar-link"], [data-slot="sidebar-sublink"], [data-slot="toc-link"], [data-slot="file-tree-row"], [data-slot="donut-chart-key"],
-    [data-slot="faq-split-question"], [data-slot="faq-search-question"], [data-part="navbar-link"], [data-slot="data-table-sort"], [data-slot="accordion-trigger"]
+    [data-slot="faq-split-question"], [data-slot="faq-search-question"], [data-part="navbar-link"], [data-slot="data-table-sort"], [data-slot="accordion-trigger"], [data-slot="collapsible-trigger"]
   ):focus-visible {
     outline: 2px solid var(--us-focus);
     outline-offset: -2px;
@@ -49,13 +49,13 @@
   /* Fields: the border turns to the ring colour and a soft halo grows around it. */
   :where(
     :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), textarea)[data-slot],
-    [data-slot="select-trigger"], [data-slot="combobox-input"]:not([data-slot="combobox-chips"] *), [data-slot="autocomplete-input"], [data-slot="password-input"],
+    [data-slot="select-trigger"], [data-slot="combobox-input"]:not([data-slot="combobox-chips"] *), [data-slot="autocomplete-input"],
     [data-slot="date-picker-input"], [data-slot="color-picker-input"], [data-slot="otp-input-slot"],
     [data-slot="contact-form-field"] :is(input, textarea), [data-slot="cta-email-input"],
     [data-slot="signup-steps-field"] input, [data-slot="not-found-search"] input
   ):focus-visible,
   :where(
-    [data-slot="input-group"], [data-slot="number-input-group"], [data-slot="token-input-host"], [data-slot="date-input"],
+    [data-slot="input-group"], [data-slot="password-input"], [data-slot="number-input-group"], [data-slot="token-input-host"], [data-slot="date-input"],
     [data-slot="time-input"], [data-slot="prompt-input"], [data-slot="chat-form"], [data-slot="editable-input"],
     [data-slot="faq-search-field"], [data-slot="integrations-grid-field"], [data-slot="combobox-chips"]
   ):has(:focus-visible),
@@ -74,7 +74,7 @@
   }
 
   /* Inside a field wrapper, the wrapper carries the focus. */
-  :where([data-slot="input-group"], [data-slot="number-input-group"], [data-slot="token-input-host"], [data-slot="date-input"], [data-slot="time-input"], [data-slot="prompt-input"], [data-slot="chat-form"], [data-slot="faq-search-field"], [data-slot="integrations-grid-field"])
+  :where([data-slot="input-group"], [data-slot="password-input"], [data-slot="number-input-group"], [data-slot="token-input-host"], [data-slot="date-input"], [data-slot="time-input"], [data-slot="prompt-input"], [data-slot="chat-form"], [data-slot="faq-search-field"], [data-slot="integrations-grid-field"])
     :is(input, textarea):focus-visible {
     outline: none;
     animation: none;

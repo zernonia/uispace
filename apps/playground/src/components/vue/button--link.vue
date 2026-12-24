@@ -9,7 +9,7 @@ import { Button } from "@ui-sdk/vue/button"
         ><a v-bind="props" href="#installation">Get Started</a></template
       >
     </Button>
-    <Button disabled>
+    <Button data-variant="solid" disabled>
       <template #render="{ props }"
         ><a v-bind="props" href="#changelog">Changelog</a></template
       >

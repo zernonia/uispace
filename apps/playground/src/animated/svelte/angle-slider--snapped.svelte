@@ -7,4 +7,7 @@
 
 </script>
 
-<AngleSlider value={90} step={15} onvaluechange={(e) => log(`${e.value}°`)} />
+<div class="demo-scene scene-ring">
+  <span class="scene-who"><b>Wind direction</b><small>Blowing from the north-east</small></span>
+  <AngleSlider value={90} step={15} onvaluechange={(e) => log(`${e.value}°`)} />
+</div>

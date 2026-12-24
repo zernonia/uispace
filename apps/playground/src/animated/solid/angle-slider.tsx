@@ -5,6 +5,9 @@ import { useLog } from '../../components/solid/log'
 export function Example() {
   const log = useLog()
   return (
-    <AngleSlider value={45} step={1} onValueChange={(e) => log(`${e.value}°`)} />
+    <div class="demo-scene scene-ring">
+      <span class="scene-who"><b>Wind direction</b><small>Blowing from the north-east</small></span>
+      <AngleSlider value={45} step={1} onValueChange={(e) => log(`${e.value}°`)} />
+    </div>
   )
 }

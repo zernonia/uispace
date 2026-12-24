@@ -3,7 +3,7 @@ import { Bold, createElement, Italic, Underline } from "lucide"
 
 function mount(root: HTMLElement) {
   root.innerHTML = `
-    <ui-toggle-group multiple aria-label="Text formatting">
+    <ui-toggle-group multiple aria-label="Text formatting" default-value="bold">
       <ui-toggle value="bold">
         <button aria-label="Bold">
           <ui-toggle-icon>${createElement(Bold, { "aria-hidden": "true" }).outerHTML}</ui-toggle-icon>

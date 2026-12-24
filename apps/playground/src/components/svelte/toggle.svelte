@@ -3,7 +3,7 @@
   import { Toggle, ToggleGroup, ToggleIcon } from "@ui-sdk/svelte/toggle"
 </script>
 
-<ToggleGroup multiple aria-label="Text formatting">
+<ToggleGroup multiple aria-label="Text formatting" defaultValue={["bold"]}>
   <Toggle value="bold" aria-label="Bold">
     <ToggleIcon>
       <BoldIcon />

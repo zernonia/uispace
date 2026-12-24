@@ -20,7 +20,7 @@ export function mount(root: HTMLElement) {
 function place(root: HTMLElement, node: HTMLElement) {
   const scene = document.createElement('div')
   scene.className = "demo-scene scene-badge"
-  scene.innerHTML = "<div class=\"scene-head\"><b>v2.4 · Twenty new blocks</b><small>Released today by Ava Lim</small></div><i data-demo-here></i><p class=\"scene-text\">Pricing sliders, cookie notices and sign-up steps, all in six frameworks.</p>"
+  scene.innerHTML = "<img class=\"scene-wide\" alt=\"\" src=\"https://images.unsplash.com/photo-1508592931388-95bc7b61033d?auto=format&amp;fit=crop&amp;w=720&amp;h=300&amp;q=75\" /><div class=\"scene-head\"><b>Lofoten in winter</b><small>Added today by Ava Lim</small></div><i data-demo-here></i><p class=\"scene-text\">Twelve cabins, two ferries and one very good bakery.</p>"
   scene.querySelector('[data-demo-here]')!.replaceWith(node)
   root.append(scene)
 }

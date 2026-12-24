@@ -2,4 +2,4 @@
   import { Button } from "@ui-sdk/svelte/button"
 </script>
 
-<Button disabled>Disabled</Button>
+<Button data-variant="solid" disabled>Disabled</Button>

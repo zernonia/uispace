@@ -5,7 +5,7 @@
   const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 </script>
 
-<Button onclick={() => wait(1500)} pendingAnnouncement="Saving">
+<Button data-variant="solid" onclick={() => wait(1500)} pendingAnnouncement="Saving">
   <ArrowDownToLineIcon data-show="idle" aria-hidden="true" />
   <LoaderCircleIcon data-show="pending" data-slot="spinner" aria-hidden="true" />
   Save

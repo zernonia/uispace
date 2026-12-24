@@ -6,8 +6,8 @@ import { Spinner } from '@registry/react/spinner'
 export function Example() {
   const [size, setSize] = useState('sm')
   return (
-    <div className="demo-scene scene-deploy">
-      <span className="scene-who"><b>Deploying to production</b><small>Step 3 of 5 · building assets</small></span>
+    <div className="demo-scene scene-deploy scene-upload">
+      <img className="scene-cover" alt="" src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;q=75" /><span className="scene-who"><b>Uploading 24 photos</b><small>Kyoto album · 9 left</small></span>
       <Spinner size={size} />
     </div>
   )

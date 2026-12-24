@@ -6,6 +6,9 @@ import { useLog } from '../../components/react/log'
 export function Example() {
   const log = useLog()
   return (
-    <RatioSlider value={60} onChange={(e) => log(`${e.left}% / ${e.right}%`)} />
+    <div className="demo-scene scene-coffee">
+      <span className="scene-who"><b>☕ Your blend</b><small>Slide between a rich and a light roast</small></span>
+      <RatioSlider value={60} onChange={(e) => log(`${e.left}% / ${e.right}%`)} />
+    </div>
   )
 }

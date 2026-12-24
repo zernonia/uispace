@@ -14,5 +14,5 @@ export default defineComponent({
     el('span', { 'data-slot': 'announcement-title' }, [slot('default', null)]),
     el('span', { 'data-slot': 'announcement-arrow', 'aria-hidden': 'true' }, ['→']),
   ]),
-  demo: { slots: { tag: '<span>New</span>' }, content: '<span>Page templates are here</span>' },
+  demo: { scene: { class: 'scene-photo scene-photo-dusk scene-announce', after: '<b class="scene-title">Plan less, see more</b><p class="scene-text">Trips put together by people who live there.</p>' }, slots: { tag: '<span>New</span>' }, content: '<span>Page templates are here</span>' },
 })

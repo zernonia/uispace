@@ -3,5 +3,5 @@ import { Button } from "@ui-sdk/vue/button"
 </script>
 
 <template>
-  <Button disabled>Disabled</Button>
+  <Button data-variant="solid" disabled>Disabled</Button>
 </template>

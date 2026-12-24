@@ -36,10 +36,28 @@ const PICTURED = new Set(['ui', 'animated', 'chart', 'map', 'primitive'])
 const OPEN = {
   dialog: { how: 'click', alone: true },
   'alert-dialog': { how: 'click', alone: true },
-  drawer: { how: 'click', alone: true },
+  drawer: { how: 'click', alone: true, inView: true },
   toast: { how: 'click', alone: true },
   // The demo's own (hidden) Open button raises the sheet to its middle snap.
   sheet: { how: 'press', sel: '[data-slot="controls"] button' },
+  // Shown in use: typed into, signed, playing, unfolded or pointed at.
+  'password-strength': { how: 'type', sel: 'input', text: 'Maple-tea-33' },
+  'password-input': { how: 'type', sel: 'input', text: 'Maple-tea-33' },
+  'otp-input': { how: 'type', sel: 'input', text: '4821' },
+  'prompt-input': { how: 'type', sel: 'textarea', text: 'Plan three slow days in Kyoto' },
+  'autocomplete': { how: 'type', sel: 'input', text: 'bl' },
+  'trigger-menu': { how: 'type', sel: 'textarea', text: 'Dinner with @' },
+  'token-input': { how: 'type', sel: '[contenteditable="true"], textarea', text: 'Dinner with @' },
+  combobox: { how: 'click', sel: '[data-slot="combobox-trigger"]' },
+  'signature-pad': { how: 'sign', sel: 'canvas' },
+  collapsible: { how: 'press', sel: '[data-slot="collapsible-trigger"]' },
+  'file-tree': { how: 'press', sel: '[data-slot="file-tree-row"][data-id="src"]' },
+  'deploy-pipeline': { how: 'press', sel: '[data-slot="deploy-pipeline"] button', wait: 2600 },
+  confetti: { how: 'press', sel: 'button', wait: 420 },
+  'hover-preview': { how: 'hover', sel: '[data-slot="hover-preview-item"]:nth-child(2)', inView: true },
+  'animated-tooltip': { how: 'hover', sel: '[data-slot="animated-tooltip-item"]:nth-child(2)' },
+  dock: { how: 'hover', sel: '[data-slot="dock-item"]:nth-child(3)' },
+  'flow-canvas': { how: 'press', sel: 'button[aria-label="Zoom in"]', times: 1, hide: '[data-slot*="minimap"]' },
   toaster: { how: 'press', sel: '[data-slot="controls"] button' },
   'radial-menu': { how: 'press', sel: '[data-slot="radial-menu-trigger"]' },
   popover: { how: 'click' },
@@ -148,7 +166,11 @@ async function picture(e, scheme) {
     for (const c of document.body.children) if (c !== shot) c.style.visibility = 'hidden'
     shot.style.minHeight = '0'
     shot.style.font = '14px/1.5 var(--sans)'
-    frame.style.cssText = 'width:1280px;scale:none;margin:0;padding:48px;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:start;box-sizing:border-box'
+    // A demo that draws its card on the frame itself (a text toolbar, a tooltip over a photo) is
+    // shown at the size it has; the rest get a wide, empty frame.
+    const own = getComputedStyle(frame)
+    if (own.backgroundImage !== 'none' || own.borderTopWidth !== '0px') { frame.style.scale = 'none'; frame.style.margin = '48px'; frame.dataset.card = '' }
+    else frame.style.cssText = 'width:1280px;scale:none;margin:0;padding:48px;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:start;box-sizing:border-box'
     for (const c of frame.querySelectorAll('[data-slot="controls"]')) c.style.display = 'none'
     await document.fonts.ready
     await new Promise((r) => setTimeout(r, 2000)) // entrance motion settles
@@ -174,6 +196,7 @@ async function picture(e, scheme) {
     scrollTo(0, 0)
     const frame = document.querySelector('#us-shot .frame')
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity
+    if (frame.hasAttribute('data-card')) { const r = frame.getBoundingClientRect(); x0 = r.left; y0 = r.top; x1 = r.right; y1 = r.bottom }
     for (const el of frame.querySelectorAll('*')) {
       const r = el.getBoundingClientRect()
       const cs = getComputedStyle(el)
@@ -213,11 +236,34 @@ async function picture(e, scheme) {
       }
       return null
     }, open.sel ?? 'button, [data-slot$="trigger"]')
-    if (open.how === 'press') {
-      await page.evaluate((sel) => document.querySelector(`#us-shot .frame :is(${sel})`)?.click(), open.sel)
+    if (open.hide) await page.$$eval(`#us-shot .frame ${open.hide}`, (l) => l.forEach((e) => { e.style.visibility = 'hidden' }))
+    if (open.how === 'type' && at) {
+      await page.mouse.click(at.x, at.y)
+      await page.keyboard.type(open.text, { delay: 40 })
       await new Promise((r) => setTimeout(r, 1400))
       box = (await measure()) ?? box
+    } else if (open.how === 'sign') {
+      const c = await page.$eval(`#us-shot .frame ${open.sel}`, (el) => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height } })
+      // A signature: a tall loop, a run of small waves and a flourish back underneath.
+      const at = (t) => (t < 0.3 ? [0.2 + 0.1 * Math.sin(t * 21), 0.42 - 0.24 * Math.sin(t * 16)] : t < 0.8 ? [0.26 + (t - 0.3) * 0.96, 0.5 - 0.09 * Math.sin((t - 0.3) * 62) * (1.25 - t)] : [0.74 - (t - 0.8) * 2.3, 0.6 + 0.05 * Math.sin((t - 0.8) * 15)])
+      for (let i = 0; i <= 150; i++) {
+        const [px, py] = at(i / 150)
+        await page.mouse.move(c.x + px * c.w, c.y + py * c.h)
+        if (!i) await page.mouse.down()
+      }
+      await page.mouse.up()
+      await new Promise((r) => setTimeout(r, 500))
+      box = (await measure()) ?? box
+    } else if (open.how === 'press') {
+      for (let i = 0; i < (open.times ?? 1); i++) {
+        await page.evaluate((sel) => document.querySelector(`#us-shot .frame :is(${sel})`)?.click(), open.sel)
+        await new Promise((r) => setTimeout(r, open.wait ?? 1400))
+      }
+      await page.evaluate(() => document.activeElement?.blur()) // no focus ring in the picture
+      box = (await measure()) ?? box
     } else if (at) {
+      await page.mouse.move(at.x - 12, at.y, { steps: 4 })
+      await new Promise((r) => setTimeout(r, 120))
       await page.mouse.move(at.x, at.y, { steps: 4 })
       if (open.how === 'context') await page.mouse.click(at.x, at.y, { button: 'right' })
       else if (open.how === 'click') await page.mouse.click(at.x, at.y)
@@ -225,10 +271,10 @@ async function picture(e, scheme) {
       box = (await measure()) ?? box
     } else console.warn(`\n${e.slug}: no trigger to open`)
   }
-  if (open && open.how !== 'press') {
+  if (open && !['press', 'sign'].includes(open.how)) {
     const pop = await popups()
     if (pop) box = open.alone || !box ? pop : { x: Math.min(box.x, pop.x), y: Math.min(box.y, pop.y), w: Math.max(box.x + box.w, pop.x + pop.w) - Math.min(box.x, pop.x), h: Math.max(box.y + box.h, pop.y + pop.h) - Math.min(box.y, pop.y) }
-    else console.warn(`\n${e.slug}: nothing opened`)
+    else if (open.how !== 'type' && open.how !== 'hover') console.warn(`\n${e.slug}: nothing opened`)
   }
   if (!box) {
     console.warn(`\n${e.slug}: nothing drawn`)
@@ -237,7 +283,7 @@ async function picture(e, scheme) {
   // Room for shadows and focus rings.
   const pad = 20
   const clip = { x: Math.max(0, Math.floor(box.x - pad)), y: Math.max(0, Math.floor(box.y - pad)), width: Math.ceil(Math.min(W, box.w + pad * 2)), height: Math.ceil(box.h + pad * 2) }
-  await save(join(OUT, `${e.slug}-${scheme}.webp`), 86, { clip, omitBackground: true, captureBeyondViewport: true })
+  await save(join(OUT, `${e.slug}-${scheme}.webp`), 86, { clip, omitBackground: true, captureBeyondViewport: !open?.inView })
   sizes[e.slug] = [clip.width, clip.height]
   if (open) {
     // What opened may have been put outside the shot: start the next one on a clean page.

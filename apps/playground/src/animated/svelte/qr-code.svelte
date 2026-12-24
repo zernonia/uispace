@@ -5,7 +5,10 @@
   let value = $state('https://uispace.dev')
 </script>
 
-<div data-slot="stack">
-  <QrCode value={value} />
-  <div data-slot="controls"><button type="button" onclick={() => (value = value.endsWith('/components/') ? 'https://uispace.dev' : 'https://uispace.dev/components/')}>Change link</button></div>
+<div class="demo-scene scene-ring">
+  <span class="scene-who"><b>☕ Café Lua</b><small>Scan to see the menu</small></span>
+  <div data-slot="stack">
+    <QrCode value={value} />
+    <div data-slot="controls"><button type="button" onclick={() => (value = value.endsWith('/components/') ? 'https://uispace.dev' : 'https://uispace.dev/components/')}>Change link</button></div>
+  </div>
 </div>

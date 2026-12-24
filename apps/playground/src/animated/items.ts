@@ -144,10 +144,10 @@ export const badgeVariants = ['default', 'solid', 'outline', 'success', 'warning
 export const statuses = ['online', 'degraded', 'offline', 'maintenance'] as const
 export const crumbs = [
   { id: 'home', label: 'Home', href: '#' },
-  { id: 'docs', label: 'Docs', href: '#' },
-  { id: 'components', label: 'Components', href: '#' },
-  { id: 'data', label: 'Data display', href: '#' },
-  { id: 'table', label: 'Data table' },
+  { id: 'guides', label: 'Guides', href: '#' },
+  { id: 'asia', label: 'Asia', href: '#' },
+  { id: 'japan', label: 'Japan', href: '#' },
+  { id: 'kyoto', label: 'Kyoto' },
 ]
 export const selectOptions = [
   { value: 'react', label: 'React' },
@@ -497,7 +497,7 @@ export const revenueRows = [
   { label: 'Q2', values: { subscriptions: 51, services: 21, marketplace: 14 } },
   { label: 'Q3', values: { subscriptions: 58, services: 17, marketplace: 19 } },
   { label: 'Q4', values: { subscriptions: 67, services: 24, marketplace: 23 } },
-  { label: 'Q5', values: { subscriptions: 74, services: 22, marketplace: 28 } },
+  { label: 'Q1 ’27', values: { subscriptions: 74, services: 22, marketplace: 28 } },
 ]
 export const skillSeries = [{ id: 'you', label: 'This team' }, { id: 'avg', label: 'Industry' }]
 export const skillRows = [
@@ -1327,7 +1327,7 @@ export const trendSeries = [{ id: 'signups', label: 'Sign-ups', kind: 'area' as 
 export const trendRows = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((label, i) => ({ label, values: { signups: Math.round(320 + Math.sin(i * 0.9) * 90 + i * 22), target: 360 + i * 15, paid: Math.round(60 + Math.cos(i) * 18 + i * 6) } }))
 export const profitBridge = [
   { label: 'Revenue', value: 480, total: true }, { label: 'Refunds', value: -36 }, { label: 'Net sales', total: true },
-  { label: 'Cost of sales', value: -142 }, { label: 'Payroll', value: -168 }, { label: 'Marketing', value: -54 },
+  { label: 'Costs', value: -142 }, { label: 'Payroll', value: -168 }, { label: 'Marketing', value: -54 },
   { label: 'Interest', value: 12 }, { label: 'Profit', total: true },
 ]
 export const cashBridge = [{ label: 'Opening', value: 120, total: true }, { label: 'Sales', value: 86 }, { label: 'Wages', value: -64 }, { label: 'Rent', value: -18 }, { label: 'Refund', value: 9 }, { label: 'Closing', total: true }]

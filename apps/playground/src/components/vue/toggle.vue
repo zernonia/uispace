@@ -4,7 +4,7 @@ import { Toggle, ToggleGroup, ToggleIcon } from "@ui-sdk/vue/toggle"
 </script>
 
 <template>
-  <ToggleGroup multiple aria-label="Text formatting">
+  <ToggleGroup multiple aria-label="Text formatting" :default-value="['bold']">
     <Toggle value="bold" aria-label="Bold">
       <ToggleIcon>
         <BoldIcon />

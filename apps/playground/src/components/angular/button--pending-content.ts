@@ -5,7 +5,7 @@ import { Button } from "@ui-sdk/angular/button"
 @Component({
   imports: [Button, LucideArrowDownToLine, LucideLoaderCircle],
   template: `
-    <button uiButton (action)="$event.waitUntil(wait(1500))" pendingAnnouncement="Saving">
+    <button uiButton data-variant="solid" (action)="$event.waitUntil(wait(1500))" pendingAnnouncement="Saving">
       <svg lucideArrowDownToLine data-show="idle"></svg>
       <svg lucideLoaderCircle data-show="pending" data-slot="spinner"></svg>
       Save

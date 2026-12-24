@@ -7,7 +7,10 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-angle-slider--hue',
   imports: [AngleSlider],
   template: `
-    <us-angle-slider [value]="200" [step]="5" (valueChange)="onValueChange($event)"></us-angle-slider>
+    <div class="demo-scene scene-ring">
+      <span class="scene-who"><b>Wind direction</b><small>Blowing from the north-east</small></span>
+      <us-angle-slider [value]="200" [step]="5" (valueChange)="onValueChange($event)"></us-angle-slider>
+    </div>
   `,
 })
 export class Example {

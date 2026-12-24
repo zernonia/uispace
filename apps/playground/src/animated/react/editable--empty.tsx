@@ -7,7 +7,7 @@ export function Example() {
   const log = useLog()
   return (
     <div className="demo-scene scene-field">
-      <small className="scene-eyebrow">Project name</small>
+      <img className="scene-wide" alt="" src="https://images.unsplash.com/photo-1600759487717-62bbb608106e?auto=format&amp;fit=crop&amp;w=720&amp;h=300&amp;q=75" /><small className="scene-eyebrow">Album name</small>
       <Editable value={''} placeholder={'Name this board'} onValueChange={(e) => log(`Renamed to “${e.value}”`)} />
       <p className="scene-hint">Click to rename · Enter saves · Esc cancels</p>
     </div>

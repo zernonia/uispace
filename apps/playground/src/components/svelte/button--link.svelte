@@ -8,7 +8,7 @@
         >Get Started</a
       >{/snippet}
   </Button>
-  <Button disabled>
+  <Button data-variant="solid" disabled>
     {#snippet render({ props })}<a {...props} href="#changelog">Changelog</a
       >{/snippet}
   </Button>

@@ -6,9 +6,12 @@ import { QrCode } from '@registry/angular/qr-code'
   selector: 'demo-qr-code--high',
   imports: [QrCode],
   template: `
-    <div data-slot="stack">
-      <us-qr-code [value]="value()" [level]="'H'"></us-qr-code>
-      <div data-slot="controls"><button type="button" (click)="value.set(value().endsWith('/components/') ? 'https://uispace.dev' : 'https://uispace.dev/components/')">Change link</button></div>
+    <div class="demo-scene scene-ring">
+      <span class="scene-who"><b>☕ Café Lua</b><small>Scan to see the menu</small></span>
+      <div data-slot="stack">
+        <us-qr-code [value]="value()" [level]="'H'"></us-qr-code>
+        <div data-slot="controls"><button type="button" (click)="value.set(value().endsWith('/components/') ? 'https://uispace.dev' : 'https://uispace.dev/components/')">Change link</button></div>
+      </div>
     </div>
   `,
 })

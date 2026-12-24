@@ -18,6 +18,7 @@ export default defineComponent({
     el('canvas', { 'data-slot': 'qr-code-canvas', 'aria-hidden': 'true' }),
   ]),
   demo: {
+    scene: { class: 'scene-ring', before: '<span class="scene-who"><b>☕ Café Lua</b><small>Scan to see the menu</small></span>' },
     state: { value: "'https://uispace.dev'" },
     props: { value: 'value' },
     controls: [{ label: 'Change link', set: ['value', "value.endsWith('/components/') ? 'https://uispace.dev' : 'https://uispace.dev/components/'"] }],

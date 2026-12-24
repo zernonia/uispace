@@ -7,7 +7,10 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-ratio-slider--disabled',
   imports: [RatioSlider],
   template: `
-    <us-ratio-slider [value]="45" [disabled]="true" (change)="onChange($event)"></us-ratio-slider>
+    <div class="demo-scene scene-coffee">
+      <span class="scene-who"><b>☕ Your blend</b><small>Slide between a rich and a light roast</small></span>
+      <us-ratio-slider [value]="45" [disabled]="true" (change)="onChange($event)"></us-ratio-slider>
+    </div>
   `,
 })
 export class Example {

@@ -10,7 +10,7 @@ export default defineComponent({
   slots: [{ name: 'default' }],
   mount: 'root',
   template: el('span', { 'data-slot': 'badge', ref: 'root', ':data-variant': "state.variant ?? 'default'" }, [slot('default', null)]),
-  demo: { scene: { class: 'scene-badge', before: '<div class="scene-head"><b>v2.4 · Twenty new blocks</b><small>Released today by Ava Lim</small></div>', after: '<p class="scene-text">Pricing sliders, cookie notices and sign-up steps, all in six frameworks.</p>' },
+  demo: { scene: { class: 'scene-badge', before: '<img class="scene-wide" alt="" src="https://images.unsplash.com/photo-1508592931388-95bc7b61033d?auto=format&amp;fit=crop&amp;w=720&amp;h=300&amp;q=75" /><div class="scene-head"><b>Lofoten in winter</b><small>Added today by Ava Lim</small></div>', after: '<p class="scene-text">Twelve cabins, two ferries and one very good bakery.</p>' },
     imports: ['cycle', 'badgeVariants'],
     state: { variant: "'solid'" },
     props: { variant: 'variant' },

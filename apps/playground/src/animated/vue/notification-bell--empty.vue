@@ -10,8 +10,11 @@ const items = ref([])
 </script>
 
 <template>
-  <div data-slot="stack">
-    <NotificationBell :items="items" @open="(e) => log(`Opened ${e.id}`)" />
-    <div data-slot="controls"><button type="button" @click="items = pushNotice(items)">Something new</button></div>
+  <div class="demo-scene scene-bar scene-bell">
+    <b class="scene-brand"><i></i>Northwind</b><nav class="scene-nav"><span>Trips</span><span>Inbox</span><span>Saved</span></nav>
+    <div data-slot="stack">
+      <NotificationBell :items="items" @open="(e) => log(`Opened ${e.id}`)" />
+      <div data-slot="controls"><button type="button" @click="items = pushNotice(items)">Something new</button></div>
+    </div>
   </div>
 </template>

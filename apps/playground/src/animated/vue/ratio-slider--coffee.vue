@@ -8,5 +8,8 @@ const log = useLog()
 </script>
 
 <template>
-  <RatioSlider :value="30" :left-label="'Espresso'" :right-label="'Milk'" :step="5" :sound="true" @change="(e) => log(`${e.left}% / ${e.right}%`)" />
+  <div class="demo-scene scene-coffee">
+    <span class="scene-who"><b>☕ Your blend</b><small>Slide between a rich and a light roast</small></span>
+    <RatioSlider :value="30" :left-label="'Espresso'" :right-label="'Milk'" :step="5" :sound="true" @change="(e) => log(`${e.left}% / ${e.right}%`)" />
+  </div>
 </template>
