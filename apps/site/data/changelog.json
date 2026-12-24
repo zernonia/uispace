@@ -6,6 +6,30 @@
     "text": "Retake the cards, diagrams and share pictures",
     "kind": "improved",
     "pro": false,
+    "commit": "f0fd6eb"
+   },
+   {
+    "text": "Fix the faults found reviewing every block and template",
+    "kind": "fixed",
+    "pro": false,
+    "commit": "4f1340a"
+   },
+   {
+    "text": "Redraw the last diagrams",
+    "kind": "improved",
+    "pro": false,
+    "commit": "0f692a7"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "8e8c677"
+   },
+   {
+    "text": "Retake the cards, diagrams and share pictures",
+    "kind": "improved",
+    "pro": false,
     "commit": "ba59afc"
    },
    {
