@@ -3,6 +3,24 @@
   "date": "2026-12-24",
   "notes": [
    {
+    "text": "Every demo reviewed: real content, and card pictures that show the component in use",
+    "kind": "improved",
+    "pro": false,
+    "commit": "5225af5"
+   },
+   {
+    "text": "More demos with real content: cards round the form controls, photos, coloured timelines and network bars",
+    "kind": "improved",
+    "pro": false,
+    "commit": "4a31472"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "be81fca"
+   },
+   {
     "text": "Demos with real colour: photos, faces and icons; kanban, sortable list, spotlight and data list can show them",
     "kind": "improved",
     "pro": false,
