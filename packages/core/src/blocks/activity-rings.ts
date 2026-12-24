@@ -23,7 +23,7 @@ export function createActivityRings(options: Options) {
         dayId: d?.id ?? '',
         rings: d?.rings ?? [],
         trends: memo.trends.map((t, i) => ({ ...t, text: `${d?.rings[i]?.value ?? 0} / ${d?.rings[i]?.max ?? 100}` })),
-        closed: `${(d?.rings ?? []).filter((r) => r.value >= (r.max ?? 100)).length} of ${(d?.rings ?? []).length} rings closed`,
+        closed: `${(d?.rings ?? []).filter((r) => r.value >= (r.max ?? 100)).length} of ${(d?.rings ?? []).length} closed`,
       }
     },
     actions: (ctx) => ({

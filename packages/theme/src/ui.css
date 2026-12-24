@@ -1064,6 +1064,8 @@
 
   [data-slot="kanban-card"] {
     position: relative;
+    /* Above its column in both modes. */
+    background: color-mix(in oklab, var(--us-raised) 92%, white);
 
     &[data-dragging] {
       opacity: 0.35;
@@ -1417,6 +1419,8 @@
     padding: 10px 0;
     overflow-x: auto;
     font: 0.8125rem/1.65 var(--ui-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    /* Each line keeps its own spaces; the markup's, which Vue and others keep inside a <pre>, drop out. */
+    white-space: normal;
 
     & code {
       display: grid;

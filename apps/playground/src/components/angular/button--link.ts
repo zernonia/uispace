@@ -5,7 +5,7 @@ import { Button } from "@ui-sdk/angular/button"
   imports: [Button],
   template: `
     <div data-slot="row">
-      <a uiButton href="#installation">Get Started</a>
+      <a uiButton data-variant="solid" href="#installation">Get Started</a>
       <a uiButton disabled href="#changelog">Changelog</a>
     </div>
   `,

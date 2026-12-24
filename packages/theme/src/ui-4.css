@@ -1629,7 +1629,7 @@
       transition: background-color 150ms ease, color 150ms ease;
 
       &[aria-pressed="true"] {
-        background: var(--us-raised);
+        background: color-mix(in oklab, var(--us-raised) 90%, white);
         box-shadow: var(--us-shadow-sm);
         color: var(--ui-foreground);
       }
@@ -3640,6 +3640,7 @@
     display: flex;
     align-items: center;
     flex: 0 1 11rem;
+    container-type: inline-size;
     min-width: 0;
     height: 34px;
     padding-right: 4px;
@@ -3708,6 +3709,12 @@
     cursor: pointer;
 
     &:hover { background: var(--ui-muted); color: var(--ui-foreground); }
+  }
+
+  /* On a small tab the close button would take most of it, and a click meant to open the tab would
+     close it. As in a browser, only the open tab keeps its button then. */
+  @container (width < 76px) {
+    [data-slot="browser-tabs-tab"]:not([data-active]) > [data-slot="browser-tabs-close"] { display: none; }
   }
 
   [data-slot="browser-tabs-new"] {

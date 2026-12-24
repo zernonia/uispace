@@ -4,13 +4,13 @@ The `@uispace/*` packages are published to npm with **trusted publishing**: GitH
 
 ```mermaid
 flowchart LR
-  A["pnpm release 0.2.0<br/>(your machine)"] -->|"bumps 9 packages,<br/>tags v0.2.0, pushes"| B["GitHub<br/>release.yml"]
+  A["pnpm release 0.2.0<br/>(your machine)"] -->|"bumps 11 packages,<br/>tags v0.2.0, pushes"| B["GitHub<br/>release.yml"]
   B -->|"waits for you in the<br/>npm environment"| C["Approve<br/>(optional)"]
   C --> D["build → pack → npm publish"]
   D -->|"OIDC: repo + workflow + environment"| E["npm<br/>@uispace/*"]
 ```
 
-Published, in order: `core`, `theme`, `scenes`, `web`, `react`, `vue`, `svelte`, `solid`, `angular` (the list is in `scripts/packages.mjs`). `@uispace/pro` is private and never published.
+Published, in order: `core`, `theme`, `scenes`, `maps`, `sound`, `web`, `react`, `vue`, `svelte`, `solid`, `angular` (the list is in `scripts/packages.mjs`). `@uispace/pro` is private and never published.
 
 ## One-time setup
 
@@ -22,9 +22,9 @@ npm can only trust a workflow for a package that already exists, so 0.1.0 goes o
    ```sh
    git pull && pnpm install
    npm login
-   pnpm publish:first          # builds, then publishes the 9 packages
+   pnpm publish:first          # builds, then publishes them all
    ```
-4. **Trust the workflow** for all nine packages:
+4. **Trust the workflow** for every package:
    ```sh
    pnpm trust                  # approve the first prompt with 2FA, tick "skip 2FA for 5 minutes"
    ```
@@ -39,7 +39,7 @@ pnpm test                    # full suite before a release
 pnpm release patch           # or minor, major, or an exact version like 0.2.0
 ```
 
-That bumps all nine `package.json` files to the same version, commits `Release v0.1.1`, tags `v0.1.1` and pushes. The tag starts the **Release** workflow; follow it in the Actions tab. It checks the tag matches every package version, builds, and publishes only versions that aren't on npm yet, so re-running a failed release is safe.
+That bumps all 11 `package.json` files to the same version, commits `Release v0.1.1`, tags `v0.1.1` and pushes. The tag starts the **Release** workflow; follow it in the Actions tab. It checks the tag matches every package version, builds, and publishes only versions that aren't on npm yet, so re-running a failed release is safe.
 
 - **Dry run on GitHub:** Actions → Release → Run workflow (dry run is on by default).
 - **Dry run locally:** `pnpm release:check` (also runs `pnpm check:shake`, which fails if a package stops tree-shaking).

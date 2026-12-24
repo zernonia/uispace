@@ -72,7 +72,7 @@ const REWRITE = {
   // A real photo to crop, a clear main action, and a few toppings that look like themselves.
   'image-cropper': (code) => code.replace(/`data:image\/svg\+xml,\$\{encodeURIComponent\([\s\S]*?\)\}`/, '"/demo/fuji.jpg"').replaceAll('Mountains at sunset', 'Mount Fuji at sunset'),
   // The save is the filled button; the text toolbar opens with bold already on.
-  button: (code) => code.replace(/(<Button|<button uiButton)(\s)/, '$1 data-variant="solid"$2').replace('<button>Save', '<button data-variant="solid">Save'),
+  button: (code) => code.replace(/(<Button|<button uiButton)(?=[\s>])/, '$1 data-variant="solid"').replace('<button>Save', '<button data-variant="solid">Save').replace('<ui-button><a ', '<ui-button><a data-variant="solid" ').replace('<a uiButton href="#installation"', '<a uiButton data-variant="solid" href="#installation"'),
   toggle: (code) => code.replace(/(<ToggleGroup|<div uiToggleGroup|<ui-toggle-group) multiple aria-label="Text formatting"/, (m, tag) => `${m} ${tag.startsWith('<div') ? `[defaultValue]="['bold']"` : tag.startsWith('<ui') ? 'default-value="bold"' : code.includes('<template>') ? `:default-value="['bold']"` : 'defaultValue={["bold"]}'}`),
   // A delete is red, a save is filled, and plans and parcels are easy to tell apart.
   'alert-dialog': (code) => code.replace(/data-variant="solid"(\s+)value="confirm"/, 'data-variant="destructive"$1value="confirm"').replace(/(<ui-alert-dialog-close value="confirm">\s*<button)(?: data-variant="solid")?/, '$1 data-variant="destructive"'),

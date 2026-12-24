@@ -429,6 +429,7 @@
   }
 
   [data-slot="line-chart-label"] {
+    white-space: nowrap;
     position: absolute;
     left: var(--x);
     translate: -50% 0;

@@ -4,12 +4,12 @@ import { Button } from "@ui-sdk/vue/button"
 
 <template>
   <div data-slot="row">
-    <Button>
+    <Button data-variant="solid">
       <template #render="{ props }"
         ><a v-bind="props" href="#installation">Get Started</a></template
       >
     </Button>
-    <Button data-variant="solid" disabled>
+    <Button disabled>
       <template #render="{ props }"
         ><a v-bind="props" href="#changelog">Changelog</a></template
       >

@@ -3,12 +3,12 @@
 </script>
 
 <div data-slot="row">
-  <Button>
+  <Button data-variant="solid">
     {#snippet render({ props })}<a {...props} href="#installation"
         >Get Started</a
       >{/snippet}
   </Button>
-  <Button data-variant="solid" disabled>
+  <Button disabled>
     {#snippet render({ props })}<a {...props} href="#changelog">Changelog</a
       >{/snippet}
   </Button>

@@ -380,10 +380,7 @@
 
   [data-slot="hero-rotating-word"] {
     grid-area: 1 / 1;
-    background-image: var(--ui-primary);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--us-primary-ink);
     white-space: nowrap;
     opacity: 0;
     translate: 0 100%;
@@ -2058,6 +2055,7 @@
 
     & span {
       display: inline-block;
+      margin-inline-start: 0.35em;
       transition: translate 300ms var(--us-spring-bouncy);
     }
 
@@ -2150,10 +2148,7 @@
 
   [data-slot="not-found-digit"] {
     display: block;
-    background-image: var(--ui-foreground);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--ui-foreground);
     font-size: clamp(5rem, 22cqi, 11rem);
     font-weight: 800;
     line-height: 0.9;
@@ -2231,7 +2226,8 @@
     }
 
     & strong::after {
-      content: " →";
+      content: "→";
+      margin-inline-start: 0.35em;
       display: inline-block;
       transition: translate 300ms var(--us-spring-bouncy);
     }

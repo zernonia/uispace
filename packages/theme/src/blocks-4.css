@@ -4527,6 +4527,6 @@
   [data-slot="blog-featured-author"] > span:has(> img) { position: relative; overflow: hidden; color: transparent; }
   [data-slot="blog-featured-avatar"] { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
   [data-slot="hero-waitlist-avatars"] > i:has(> img) { overflow: hidden; isolation: isolate; }
-  [data-slot="product-detail-thumbs"] > button:has(> img) { position: relative; overflow: hidden; }
+  [data-slot="product-detail-thumbs"] > button:has(> img) { position: relative; overflow: hidden; isolation: isolate; }
   [data-slot="product-detail-thumbs"] > button:has(> img) > i { display: none; }
 }
