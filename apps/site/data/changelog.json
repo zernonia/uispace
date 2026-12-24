@@ -3,6 +3,24 @@
   "date": "2026-12-24",
   "notes": [
    {
+    "text": "Demos with real colour: photos, faces and icons; kanban, sortable list, spotlight and data list can show them",
+    "kind": "improved",
+    "pro": false,
+    "commit": "bcbcb50"
+   },
+   {
+    "text": "Pictures for the Sound page and the Toaster",
+    "kind": "improved",
+    "pro": false,
+    "commit": "a440261"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "faaa867"
+   },
+   {
     "text": "Add @uispace/sound: one call gives every component a sound",
     "kind": "new",
     "pro": false,
