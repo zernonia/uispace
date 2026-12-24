@@ -79,6 +79,7 @@ export class DataListElement extends HTMLElement {
       const update = (next: any) => {
         row = next
         n4.data = text(row.label)
+        attr(n5, 'data-tone', row.tone)
         n7.data = text(row.value)
         n8show(Boolean(row.copyable))
       }

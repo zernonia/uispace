@@ -3616,11 +3616,12 @@
 
   [data-slot="browser-tabs-lights"] {
     display: flex;
+    flex: none;
     gap: 6px;
     align-self: center;
     margin: 0 10px 6px 4px;
 
-    & i { width: 11px; height: 11px; border-radius: 50%; background: oklch(0.7 0.18 25); }
+    & i { flex: none; width: 11px; height: 11px; border-radius: 50%; background: oklch(0.7 0.18 25); }
     & i:nth-child(2) { background: oklch(0.82 0.15 85); }
     & i:nth-child(3) { background: oklch(0.72 0.17 145); }
   }

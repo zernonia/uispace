@@ -34,7 +34,7 @@
   {#each view.rows as row (row.id)}
     <div data-slot="data-list-item">
       <dt data-slot="data-list-label">{row.label}</dt>
-      <dd data-slot="data-list-value">
+      <dd data-slot="data-list-value" data-tone={row.tone}>
         <span>{row.value}</span>
         {#if row.copyable}
           <button type="button" data-slot="data-list-copy" aria-label={row.copied ? 'Copied' : 'Copy ' + row.label} data-copied={row.copied ? '' : undefined} onclick={() => controller.copy(row.id)}><span data-slot="clipboard-icon" aria-hidden="true"></span></button>

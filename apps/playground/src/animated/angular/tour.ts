@@ -8,7 +8,7 @@ import { tourSteps } from '../items'
   selector: 'demo-tour',
   imports: [Tour],
   template: `
-    <us-tour [steps]="tourSteps" (finish)="onFinish($event)"><div class="tour-demo"><span class="tour-demo-logo">◆</span><span class="tour-demo-search">Search…</span><button class="tour-demo-new" type="button">+ New</button><span class="tour-demo-avatar">ZN</span></div></us-tour>
+    <us-tour [steps]="tourSteps" (finish)="onFinish($event)"><div class="tour-demo"><span class="tour-demo-logo">◆</span><span class="tour-demo-search">Search…</span><button class="tour-demo-new" type="button">+ New</button><span class="tour-demo-avatar" data-who="ada"></span></div></us-tour>
   `,
 })
 export class Example {

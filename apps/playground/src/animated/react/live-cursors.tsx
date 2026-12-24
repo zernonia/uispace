@@ -5,6 +5,6 @@ import { peers } from '../items'
 
 export function Example() {
   return (
-    <LiveCursors peers={peers}><div className="scene-plan"><b>Launch plan</b><span>Q3 · 4 people editing</span><i></i><i></i><i></i></div></LiveCursors>
+    <LiveCursors peers={peers}><div className="scene-plan"><b>Launch plan</b><span>Q3 · 4 people editing</span><i className="scene-plan-photo"></i><i></i><i></i></div></LiveCursors>
   )
 }

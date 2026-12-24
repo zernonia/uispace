@@ -2,6 +2,22 @@
 
 Release notes for the uispace packages. The day-by-day log is on the site: https://uispace.dev/changelog/
 
+## 0.3.5 (24 December 2026)
+
+More colour: four components take pictures, faces, icons and status dots, and the demos show real content.
+
+### Upgrading from 0.3.4
+
+1. **Update core and theme together.** The new fields need both `@uispace/core` and `@uispace/theme` at 0.3.5.
+2. **Re-add a component to get its new fields.** Copies you already have keep working. Re-add `kanban`, `sortable-list`, `spotlight` or `data-list` with your CLI.
+3. **Rating stars are amber.** Set `--us-star` to change them, for example `--us-star: var(--ui-primary)` for the old look.
+
+### Highlights
+
+- Kanban cards take an `image`, a tag `hue` and `people`. Sortable rows take an `image` and `meta`. Spotlight cards take an `icon` and `hue`. Data list rows take a `tone`.
+- A listbox now shows its selected row.
+- The window buttons in browser tabs no longer squash when there is little room.
+
 ## 0.3.4 (24 December 2026)
 
 Sound: a new optional package that gives every component a sound with one call.

@@ -307,7 +307,7 @@ for (const fw of FRAMEWORKS) {
     const C = '[id="kanban--own-cards"] [data-slot=kanban'
     assert.equal(await count('[id="kanban--own-cards"] .kanban-own-meta'), 5, 'every card is drawn by the card slot')
     assert.equal(await count('[id="kanban--own-cards"] .kanban-own-head'), 3, 'and every head by the header slot')
-    assert.equal(await p.$eval('[id="kanban--own-cards"] .kanban-own-meta', (e) => e.textContent), 'core#k1', 'with the card it was given')
+    assert.equal(await p.$eval('[id="kanban--own-cards"] .kanban-own-meta', (e) => e.textContent), 'Photo#k1', 'with the card it was given')
     // Dragging still moves the data, and the moved card keeps its own look.
     const card = await p.$eval(`${C}-card]`, (e) => { e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 } })
     const done = await p.$$eval(`${C}-column]`, (l) => { const r = l[2].getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.bottom - 30 } })
@@ -319,7 +319,7 @@ for (const fw of FRAMEWORKS) {
     }
     await p.mouse.up()
     await wait(600)
-    assert.match(await p.$eval('#log', (e) => e.textContent), /Write the spec → done/)
+    assert.match(await p.$eval('#log', (e) => e.textContent), /Autumn cover shoot → done/)
     assert.equal(await count(`${C}-column]:nth-child(3) [data-slot=kanban-card]`), 2, 'the card lands in Done')
     assert.equal(await p.$$eval(`${C}-column]:nth-child(3) .kanban-own-head + [data-slot=kanban-count]`, (l) => l[0]?.textContent), '2', 'the header slot gets the new count')
     assert.equal(await count(`${C}-column]:nth-child(3) .kanban-own-meta`), 2, 'drawn by the slot after the move too')

@@ -12,6 +12,7 @@ export default defineComponent({
   template: el('div', { 'data-slot': 'spotlight', ref: 'root' }, [
     each('item', 'state.items', 'item.id',
       el('article', { 'data-slot': 'spotlight-card' }, [
+        when('item.icon', el('span', { 'data-slot': 'spotlight-icon', 'aria-hidden': 'true', ':data-hue': "item.hue === undefined ? undefined : ''", '--hue': 'item.hue ?? 0' }, [text("item.icon ?? ''")])),
         el('h3', { 'data-slot': 'spotlight-title' }, [text('item.title')]),
         when('item.body', el('p', { 'data-slot': 'spotlight-body' }, [text('item.body')])),
       ])),

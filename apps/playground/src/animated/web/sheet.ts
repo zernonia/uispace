@@ -7,7 +7,7 @@ export function mount(root: HTMLElement) {
   root.innerHTML = `
     <div class="sheet-demo">
       <div data-slot="controls"><button type="button" data-snap="1">Open</button><button type="button" data-snap="2">Full</button></div>
-      <us-sheet><h3>Up next</h3><ul class="sheet-rows">${tracks.map((t) => `<li>${t}</li>`).join('')}</ul></us-sheet>
+      <us-sheet><h3>Up next</h3><ul class="sheet-rows">${tracks.map((t) => `<li><img src="${t.image}" alt="" /><b>${t.title}</b><small>${t.artist}</small></li>`).join('')}</ul></us-sheet>
     </div>`
   const sheet = root.querySelector('us-sheet') as SheetElement
   sheet.snaps = SNAPS

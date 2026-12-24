@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/kanban/kanban.spec.mjs: edit the spec, then run `pnpm generate`.
 // Columns of cards you drag within and between columns; the others make room with a spring. Space and arrows work too.
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
 import { createKanban, type KanbanColumn, type KanbanCard } from '@uispace/core/kanban'
 
 export interface KanbanProps {
@@ -46,9 +46,23 @@ export function Kanban(props: KanbanProps) {
               <div key={c.id} data-slot="kanban-card" tabIndex={0} role="button" data-id={c.id} data-dragging={state.dragging === c.id ? '' : undefined} data-lifted={state.lifted === c.id ? '' : undefined} aria-pressed={state.lifted === c.id ? 'true' : 'false'}>
                 {props.renderCard ? props.renderCard(c) : (
                   <>
+                    {c.image ? (
+                      <img data-slot="kanban-card-image" alt="" draggable="false" decoding="async" src={c.image ?? ''} />
+                    ) : null}
                     <span data-slot="kanban-card-title">{c.title}</span>
-                    {c.tag ? (
-                      <span data-slot="kanban-card-tag">{c.tag ?? ''}</span>
+                    {c.tag || c.people ? (
+                      <span data-slot="kanban-card-foot">
+                        {c.tag ? (
+                          <span data-slot="kanban-card-tag" data-hue={c.hue === undefined ? undefined : ''} style={{ '--hue': c.hue ?? 0 } as CSSProperties}>{c.tag ?? ''}</span>
+                        ) : null}
+                        {c.people ? (
+                          <span data-slot="kanban-card-people">
+                            {(c.people ?? []).map((who) => (
+                              <img key={who.name} draggable="false" decoding="async" src={who.src ?? ''} alt={who.name} />
+                            ))}
+                          </span>
+                        ) : null}
+                      </span>
                     ) : null}
                   </>
                 )}

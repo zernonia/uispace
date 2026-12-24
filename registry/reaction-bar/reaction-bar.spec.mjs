@@ -36,5 +36,5 @@ export default defineComponent({
       ]),
     ]),
   ]),
-  demo: { scene: { class: 'scene-post', before: '<span class="scene-avatar">MC</span><span class="scene-who"><b>Maya Chen</b><small>Shipped the new onboarding flow. Week-one retention is up 9%.</small></span>' }, imports: ['reactions'], props: { reactions: 'reactions' }, events: { react: '`${e.on ? "Added" : "Removed"} ${e.emoji}`' } },
+  demo: { scene: { class: 'scene-post', before: '<span class="scene-avatar" data-who="maya"></span><span class="scene-who"><b>Maya Chen</b><small>Shipped the new onboarding flow. Week-one retention is up 9%.</small></span>' }, imports: ['reactions'], props: { reactions: 'reactions' }, events: { react: '`${e.on ? "Added" : "Removed"} ${e.emoji}`' } },
 })

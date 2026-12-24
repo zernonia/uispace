@@ -28,10 +28,10 @@ import {
 })
 class Example {
   readonly toppings = [
-    { value: "cheese", label: "Cheese" },
-    { value: "mushrooms", label: "Mushrooms" },
-    { value: "olives", label: "Olives" },
-    { value: "peppers", label: "Peppers" },
+    { value: "cheese", label: "🧀 Cheese" },
+    { value: "mushrooms", label: "🍄 Mushrooms" },
+    { value: "olives", label: "🫒 Olives" },
+    { value: "peppers", label: "🌶️ Peppers" },
   ]
 }
 

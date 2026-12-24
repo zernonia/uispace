@@ -34,7 +34,13 @@ export function SortableList(props: SortableListProps) {
       {state.items.map((item) => (
         <li key={item.id} data-slot="sortable-item" data-id={item.id}>
           <button type="button" data-slot="sortable-handle" aria-label={'Move ' + item.label + ' (Alt+Arrow keys)'}></button>
+          {item.image ? (
+            <img data-slot="sortable-image" alt="" draggable="false" decoding="async" src={item.image ?? ''} />
+          ) : null}
           <span data-slot="sortable-label">{item.label}</span>
+          {item.meta ? (
+            <span data-slot="sortable-meta">{item.meta ?? ''}</span>
+          ) : null}
         </li>
       ))}
     </ul>

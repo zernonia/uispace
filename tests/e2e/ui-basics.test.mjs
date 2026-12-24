@@ -84,7 +84,7 @@ for (const fw of FRAMEWORKS) {
     assert.equal(await has('#card [data-slot=card-footer]:not([data-us-empty])'), true)
 
     await visit('empty')
-    assert.equal(await textOf('#empty [data-slot=empty-title]'), 'No projects yet')
+    assert.equal(await textOf('#empty [data-slot=empty-title]'), 'No photos yet')
 
     await visit('kbd')
     assert.deepEqual(await b.page.$$eval('#kbd kbd', (l) => l.map((k) => k.textContent)), ['⇧', 'K'])
@@ -128,16 +128,16 @@ for (const fw of FRAMEWORKS) {
 
     await visit('data-table')
     const names = () => b.page.$$eval('#data-table tbody tr', (l) => l.map((r) => r.cells[0].textContent.trim()))
-    const size = await b.page.$$eval('#data-table [data-slot=data-table-sort]', (l) => l.findIndex((e) => e.textContent.includes('Size')))
+    const size = await b.page.$$eval('#data-table [data-slot=data-table-sort]', (l) => l.findIndex((e) => e.textContent.includes('From')))
     const sortButtons = await b.page.$$('#data-table [data-slot=data-table-sort]')
     const sb = await sortButtons[size].boundingBox()
     await b.page.mouse.click(sb.x + sb.width / 2, sb.y + sb.height / 2)
     await wait(700)
-    assert.deepEqual(await names(), ['Dock', 'Data table', 'Swipe deck', 'Aurora', 'Globe'], 'sorted by size')
+    assert.deepEqual(await names(), ['🏺 Marrakesh', '🍋 Lisbon', '🌵 Oaxaca', '🌋 Reykjavík', '🍁 Kyoto'], 'sorted by size')
     assert.equal(await lastLog(), 'Sorted by size, ascending')
     await b.page.mouse.click(sb.x + sb.width / 2, sb.y + sb.height / 2)
     await wait(700)
-    assert.deepEqual(await names(), ['Globe', 'Aurora', 'Swipe deck', 'Data table', 'Dock'], 'then reversed')
+    assert.deepEqual(await names(), ['🍁 Kyoto', '🌋 Reykjavík', '🌵 Oaxaca', '🍋 Lisbon', '🏺 Marrakesh'], 'then reversed')
     const offsets = await b.page.$$eval('#data-table tbody tr', (l) => l.map((r) => Math.abs(new DOMMatrix(getComputedStyle(r).transform).m42)))
     assert.ok(offsets.every((o) => o < 0.5), `rows settle in place (${offsets})`)
 

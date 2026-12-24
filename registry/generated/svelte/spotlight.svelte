@@ -30,6 +30,9 @@
 <div data-slot="spotlight" bind:this={root} class={className}>
   {#each view.items as item (item.id)}
     <article data-slot="spotlight-card">
+      {#if item.icon}
+        <span data-slot="spotlight-icon" aria-hidden="true" data-hue={item.hue === undefined ? undefined : ''} style:--hue={item.hue ?? 0}>{item.icon ?? ''}</span>
+      {/if}
       <h3 data-slot="spotlight-title">{item.title}</h3>
       {#if item.body}
         <p data-slot="spotlight-body">{item.body}</p>

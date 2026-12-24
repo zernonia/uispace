@@ -14,7 +14,7 @@ import { SNAPS, tracks, snapName } from '../items'
       <us-sheet [snaps]="snaps" [snap]="snap()" (snapChange)="snap.set($event.snap); log(snapName($event.snap))">
         <h3>Up next</h3>
         <ul class="sheet-rows">
-          @for (t of tracks; track t) { <li>{{ t }}</li> }
+          @for (t of tracks; track t.id) { <li><img [src]="t.image" alt="" /><b>{{ t.title }}</b><small>{{ t.artist }}</small></li> }
         </ul>
       </us-sheet>
     </div>

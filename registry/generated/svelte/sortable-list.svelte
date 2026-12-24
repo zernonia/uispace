@@ -33,7 +33,13 @@
   {#each view.items as item (item.id)}
     <li data-slot="sortable-item" data-id={item.id}>
       <button type="button" data-slot="sortable-handle" aria-label={'Move ' + item.label + ' (Alt+Arrow keys)'}></button>
+      {#if item.image}
+        <img data-slot="sortable-image" alt="" draggable="false" decoding="async" src={item.image ?? ''} />
+      {/if}
       <span data-slot="sortable-label">{item.label}</span>
+      {#if item.meta}
+        <span data-slot="sortable-meta">{item.meta ?? ''}</span>
+      {/if}
     </li>
   {/each}
 </ul>

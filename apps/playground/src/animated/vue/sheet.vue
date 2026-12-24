@@ -17,7 +17,7 @@ const onSnap = (e: { snap: number }) => { snap.value = e.snap; log(snapName(e.sn
     </div>
     <Sheet :snaps="SNAPS" :snap="snap" @snap-change="onSnap">
       <h3>Up next</h3>
-      <ul class="sheet-rows"><li v-for="t in tracks" :key="t">{{ t }}</li></ul>
+      <ul class="sheet-rows"><li v-for="t in tracks" :key="t.id"><img :src="t.image" alt="" /><b>{{ t.title }}</b><small>{{ t.artist }}</small></li></ul>
     </Sheet>
   </div>
 </template>

@@ -12,7 +12,7 @@ import { createDataList, type DataEntry } from '@uispace/core/data-list'
       @for (row of state().rows; track row.id) {
         <div data-slot="data-list-item">
           <dt data-slot="data-list-label">{{ row.label }}</dt>
-          <dd data-slot="data-list-value">
+          <dd data-slot="data-list-value" [attr.data-tone]="row.tone">
             <span>{{ row.value }}</span>
             @if (row.copyable) {
               <button type="button" data-slot="data-list-copy" [attr.aria-label]="row.copied ? 'Copied' : 'Copy ' + row.label" [attr.data-copied]="row.copied ? '' : undefined" (click)="controller.copy(row.id)"><span data-slot="clipboard-icon" aria-hidden="true"></span></button>

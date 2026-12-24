@@ -27,7 +27,20 @@ export const photos: LightboxItem[] = [
 ]
 
 export const SNAPS = [0, 0.4, 0.92]
-export const tracks = Array.from({ length: 14 }, (_, i) => `Track ${i + 1}`)
+export const tracks = [
+  { id: 't1', title: 'Low Tide', artist: 'Ines Moreau', image: photo(P.shore, 96, 96) },
+  { id: 't2', title: 'Paper Lanterns', artist: 'Kofi Mensah', image: photo(P.ember, 96, 96) },
+  { id: 't3', title: 'Northbound', artist: 'The Fjords', image: photo(P.aurora, 96, 96) },
+  { id: 't4', title: 'Lavender Hour', artist: 'Mira Sol', image: photo(P.lavender, 96, 96) },
+  { id: 't5', title: 'Dune Drive', artist: 'Ines Moreau', image: photo(P.dunes, 96, 96) },
+  { id: 't6', title: 'Moss', artist: 'Small Weather', image: photo(P.moss, 96, 96) },
+  { id: 't7', title: 'Red Clay', artist: 'Oaxaca Radio', image: photo(P.lava, 96, 96) },
+  { id: 't8', title: 'Prism', artist: 'Aiko Tanaka', image: photo(P.prism, 96, 96) },
+  { id: 't9', title: 'First Frost', artist: 'The Fjords', image: photo(P.frost, 96, 96) },
+  { id: 't10', title: 'Night Souk', artist: 'Kofi Mensah', image: photo(P.souk, 96, 96) },
+  { id: 't11', title: 'Shoreline', artist: 'Mira Sol', image: photo(P.barrel, 96, 96) },
+  { id: 't12', title: 'Fuji, Early', artist: 'Aiko Tanaka', image: photo(P.fuji, 96, 96) },
+]
 export const snapName = (snap: number) => ['Closed', 'Half open', 'Fully open'][snap]
 
 import type { DockItem } from '@uispace/core/dock'
@@ -35,9 +48,9 @@ import type { DockItem } from '@uispace/core/dock'
 export const apps: DockItem[] = [
   { id: 'files', label: 'Files', icon: '🗂', color: 'oklch(0.5 0.15 250)' },
   { id: 'compass', label: 'Compass', icon: '🧭', color: 'oklch(0.5 0.12 200)' },
-  { id: 'mail', label: 'Mail', icon: '✉', color: 'oklch(0.6 0.16 265)' },
-  { id: 'music', label: 'Music', icon: '♫', color: 'oklch(0.5 0.2 15)' },
-  { id: 'photos', label: 'Photos', icon: '✿', color: 'oklch(0.72 0.15 80)' },
+  { id: 'mail', label: 'Mail', icon: '💌', color: 'oklch(0.6 0.16 265)' },
+  { id: 'music', label: 'Music', icon: '🎧', color: 'oklch(0.5 0.2 15)' },
+  { id: 'photos', label: 'Photos', icon: '🌷', color: 'oklch(0.72 0.15 80)' },
   { id: 'settings', label: 'Settings', icon: '⚙', color: 'oklch(0.55 0.02 260)' },
 ]
 
@@ -64,10 +77,10 @@ export const tabs = [
   { id: 'billing', label: 'Billing' },
 ]
 export const features = [
-  { id: 'springs', title: 'Real springs', body: 'Motion keeps the velocity your hand gave it.' },
-  { id: 'six', title: 'Six frameworks', body: 'One spec, idiomatic code for each.' },
-  { id: 'theme', title: 'One theme', body: 'A single stylesheet styles them all.' },
-  { id: 'tests', title: 'Real-mouse tests', body: 'Every gesture, every framework.' },
+  { id: 'springs', title: 'Real springs', body: 'Motion keeps the velocity your hand gave it.', icon: '🪀', hue: 25 },
+  { id: 'six', title: 'Six frameworks', body: 'One spec, idiomatic code for each.', icon: '🧩', hue: 150 },
+  { id: 'theme', title: 'One theme', body: 'A single stylesheet styles them all.', icon: '🎨', hue: 300 },
+  { id: 'tests', title: 'Real-mouse tests', body: 'Every gesture, every framework.', icon: '🖱️', hue: 230 },
 ]
 export const covers = [
   { id: 'dawn', title: 'Dawn', color: 'oklch(0.72 0.14 60)', image: photo(P.dawn, 480, 480) },
@@ -99,29 +112,29 @@ export const stepsList = [
   { id: 'done', label: 'Done' },
 ]
 export const todos = [
-  { id: 'spec', label: 'Write the spec', done: true },
-  { id: 'generate', label: 'Generate six frameworks' },
-  { id: 'test', label: 'Run real-mouse tests' },
-  { id: 'ship', label: 'Ship it' },
+  { id: 'tickets', label: 'Book the train to Kyoto', done: true },
+  { id: 'camera', label: 'Charge the camera' },
+  { id: 'ryokan', label: 'Email the ryokan' },
+  { id: 'snacks', label: 'Buy far too many snacks' },
 ]
 export const tracksList = [
-  { id: 'intro', label: 'Intro' },
-  { id: 'motion', label: 'Motion' },
-  { id: 'springs', label: 'Springs' },
-  { id: 'gestures', label: 'Gestures' },
-  { id: 'outro', label: 'Outro' },
+  { id: 'tide', label: 'Low Tide', meta: '3:42', image: photo(P.shore, 96, 96) },
+  { id: 'lanterns', label: 'Paper Lanterns', meta: '4:08', image: photo(P.ember, 96, 96) },
+  { id: 'north', label: 'Northbound', meta: '2:57', image: photo(P.aurora, 96, 96) },
+  { id: 'lavender', label: 'Lavender Hour', meta: '5:16', image: photo(P.lavender, 96, 96) },
+  { id: 'dune', label: 'Dune Drive', meta: '3:30', image: photo(P.dunes, 96, 96) },
 ]
 export const projects = [
-  { id: 'aurora', title: 'Aurora', meta: 'WebGL · 2026', color: 'oklch(0.6 0.16 280)', image: photo(P.aurora, 560, 380) },
-  { id: 'deck', title: 'Swipe deck', meta: 'Gestures · 2026', color: 'oklch(0.5 0.16 25)', image: photo(P.kyoto, 560, 380) },
-  { id: 'globe', title: 'Globe', meta: 'WebGL · 2026', color: 'oklch(0.6 0.12 210)', image: photo(P.earth, 560, 380) },
-  { id: 'dock', title: 'Dock', meta: 'Motion · 2026', color: 'oklch(0.7 0.14 80)', image: photo(P.fjord, 560, 380) },
+  { id: 'aurora', title: 'Northern lights', meta: 'Tromsø · Feb', color: 'oklch(0.6 0.16 280)', image: photo(P.aurora, 560, 380) },
+  { id: 'kyoto', title: 'Temple season', meta: 'Kyoto · Nov', color: 'oklch(0.5 0.16 25)', image: photo(P.kyoto, 560, 380) },
+  { id: 'lavender', title: 'Lavender rows', meta: 'Provence · Jul', color: 'oklch(0.6 0.12 300)', image: photo(P.lavender, 560, 380) },
+  { id: 'fjord', title: 'Fjord crossing', meta: 'Lofoten · Jun', color: 'oklch(0.7 0.14 220)', image: photo(P.fjord, 560, 380) },
 ]
 export const actions = [
-  { id: 'note', label: 'New note', icon: '✎' },
-  { id: 'photo', label: 'Photo', icon: '◉' },
-  { id: 'link', label: 'Link', icon: '⌘' },
-  { id: 'file', label: 'File', icon: '⎙' },
+  { id: 'note', label: 'New note', icon: '📝' },
+  { id: 'photo', label: 'Photo', icon: '📷' },
+  { id: 'link', label: 'Link', icon: '🔗' },
+  { id: 'file', label: 'File', icon: '📄' },
 ]
 
 // UI components
@@ -145,16 +158,16 @@ export const selectOptions = [
   { value: 'web', label: 'Web Components' },
 ]
 export const tableColumns = [
-  { key: 'name', label: 'Component', sortable: true },
-  { key: 'kind', label: 'Kind', sortable: true },
-  { key: 'size', label: 'Size (kB)', sortable: true, align: 'end' as const },
+  { key: 'name', label: 'Trip', sortable: true },
+  { key: 'kind', label: 'Season', sortable: true },
+  { key: 'size', label: 'From ($)', sortable: true, align: 'end' as const },
 ]
 export const tableRows = [
-  { id: 'deck', name: 'Swipe deck', kind: 'Gesture', size: 4.2 },
-  { id: 'aurora', name: 'Aurora', kind: 'WebGL', size: 6.8 },
-  { id: 'dock', name: 'Dock', kind: 'Motion', size: 2.1 },
-  { id: 'table', name: 'Data table', kind: 'Data', size: 3.4 },
-  { id: 'globe', name: 'Globe', kind: 'WebGL', size: 7.5 },
+  { id: 'kyoto', name: '🍁 Kyoto', kind: 'Autumn', size: 1240 },
+  { id: 'lisbon', name: '🍋 Lisbon', kind: 'Spring', size: 680 },
+  { id: 'reykjavik', name: '🌋 Reykjavík', kind: 'Winter', size: 920 },
+  { id: 'oaxaca', name: '🌵 Oaxaca', kind: 'Summer', size: 760 },
+  { id: 'marrakesh', name: '🏺 Marrakesh', kind: 'Spring', size: 590 },
 ]
 export const menuItems = [
   { id: 'back', label: 'Back', shortcut: '⌘[' },
@@ -190,14 +203,14 @@ export const fileNodes = [
 ]
 export const kanbanColumns = [
   { id: 'todo', title: 'To do', cards: [
-    { id: 'k1', title: 'Write the spec', tag: 'core' },
-    { id: 'k2', title: 'Theme tokens', tag: 'design' },
+    { id: 'k1', title: 'Autumn cover shoot', tag: 'Photo', hue: 25, image: photo(P.kyoto, 400, 225), people: [{ name: 'Maya Chen', src: who('Maya Chen', 48) }] },
+    { id: 'k2', title: 'Write the travel guide', tag: 'Editorial', hue: 290, people: [{ name: 'Kofi Mensah', src: who('Kofi Mensah', 48) }] },
   ] },
   { id: 'doing', title: 'In progress', cards: [
-    { id: 'k3', title: 'Kanban drag', tag: 'motion' },
-    { id: 'k4', title: 'Angular adapter', tag: 'adapter' },
+    { id: 'k3', title: 'Homepage refresh', tag: 'Design', hue: 340, people: [{ name: 'Priya Nair', src: who('Priya Nair', 48) }, { name: 'Jonas Weber', src: who('Jonas Weber', 48) }] },
+    { id: 'k4', title: 'Lisbon city page', tag: 'Web', hue: 230, image: photo(P.lisbon, 400, 225), people: [{ name: 'Aiko Tanaka', src: who('Aiko Tanaka', 48) }] },
   ] },
-  { id: 'done', title: 'Done', cards: [{ id: 'k5', title: 'Ship v1', tag: 'launch' }] },
+  { id: 'done', title: 'Done', cards: [{ id: 'k5', title: 'New logo', tag: 'Brand', hue: 150, people: [{ name: 'Ada Lovelace', src: who('Ada Lovelace', 48) }] }] },
 ]
 export const tourSteps = [
   { id: 'search', target: '.tour-demo-search', title: 'Search anything', body: 'Find components, docs and settings from one box.' },
@@ -256,7 +269,7 @@ export const pinItems = [
   { id: 'p-d', title: 'Angular notes', meta: 'Edited last week' },
 ]
 export const dataEntries = [
-  { id: 'd1', label: 'Status', value: 'Active' },
+  { id: 'd1', label: 'Status', value: 'Active', tone: 'ok' as const },
   { id: 'd2', label: 'Plan', value: 'Pro · lifetime' },
   { id: 'd3', label: 'License key', value: 'UV-7Q2K-91XP', copyable: true },
   { id: 'd4', label: 'Frameworks', value: '6' },
@@ -299,13 +312,13 @@ export const beamFrom = [{ id: 'react', label: 'React', icon: 'R' }, { id: 'vue'
 export const beamTo = [{ id: 'solid', label: 'Solid', icon: 'S' }, { id: 'angular', label: 'Angular', icon: 'A' }, { id: 'web', label: 'Web', icon: 'W' }]
 export const sidebarGroups = [
   { id: 'main', label: 'Workspace', items: [
-    { id: 'home', label: 'Home', icon: '⌂' },
-    { id: 'inbox', label: 'Inbox', icon: '✉', badge: '4' },
-    { id: 'projects', label: 'Projects', icon: '▤', children: [{ id: 'p-site', label: 'Website' }, { id: 'p-app', label: 'Mobile app' }, { id: 'p-brand', label: 'Brand' }] },
+    { id: 'home', label: 'Home', icon: '🏡' },
+    { id: 'inbox', label: 'Inbox', icon: '📬', badge: '4' },
+    { id: 'projects', label: 'Projects', icon: '🗂️', children: [{ id: 'p-site', label: 'Website' }, { id: 'p-app', label: 'Mobile app' }, { id: 'p-brand', label: 'Brand' }] },
   ] },
   { id: 'more', label: 'Account', items: [
-    { id: 'billing', label: 'Billing', icon: '◈' },
-    { id: 'settings', label: 'Settings', icon: '⚙' },
+    { id: 'billing', label: 'Billing', icon: '💳' },
+    { id: 'settings', label: 'Settings', icon: '⚙️' },
   ] },
 ]
 export const promptModels = [{ id: 'opus', label: 'Opus' }, { id: 'sonnet', label: 'Sonnet' }, { id: 'haiku', label: 'Haiku' }]

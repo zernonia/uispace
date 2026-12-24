@@ -51,9 +51,25 @@ export function Kanban(props: KanbanProps) {
                   <div data-slot="kanban-card" tabindex="0" role="button" data-id={c$().id} data-dragging={state().dragging === c$().id ? '' : undefined} data-lifted={state().lifted === c$().id ? '' : undefined} aria-pressed={state().lifted === c$().id ? 'true' : 'false'}>
                     {props.renderCard ? props.renderCard(c$()) : (
                       <>
+                        <Show when={c$().image}>
+                          <img data-slot="kanban-card-image" alt="" draggable="false" decoding="async" src={c$().image ?? ''} />
+                        </Show>
                         <span data-slot="kanban-card-title">{c$().title}</span>
-                        <Show when={c$().tag}>
-                          <span data-slot="kanban-card-tag">{c$().tag ?? ''}</span>
+                        <Show when={c$().tag || c$().people}>
+                          <span data-slot="kanban-card-foot">
+                            <Show when={c$().tag}>
+                              <span data-slot="kanban-card-tag" data-hue={c$().hue === undefined ? undefined : ''} style={{ '--hue': c$().hue ?? 0 }}>{c$().tag ?? ''}</span>
+                            </Show>
+                            <Show when={c$().people}>
+                              <span data-slot="kanban-card-people">
+                                <For each={(c$().people ?? [])} keyed={(who: any) => who.name}>
+                                  {(who$: () => any) => (
+                                    <img draggable="false" decoding="async" src={who$().src ?? ''} alt={who$().name} />
+                                  )}
+                                </For>
+                              </span>
+                            </Show>
+                          </span>
                         </Show>
                       </>
                     )}

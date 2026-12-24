@@ -76,24 +76,71 @@ export class KanbanElement extends HTMLElement {
         n12.style.display = 'contents'
         const n12render = this.renderCard
         const n12fallback = n12render ? undefined : (() => {
-          const n13 = document.createElement('span')
-          n13.setAttribute('data-slot', "kanban-card-title")
-          const n14 = document.createTextNode('')
-          n13.append(n14)
-          const n15 = document.createComment('if')
-          const n15show = toggle(n15, () => {
-            const n16 = document.createElement('span')
-            n16.setAttribute('data-slot', "kanban-card-tag")
-            const n17 = document.createTextNode('')
-            n16.append(n17)
-            return { nodes: [n16], update: () => {
-              n17.data = text(c.tag ?? '')
+          const n13 = document.createComment('if')
+          const n13show = toggle(n13, () => {
+            const n14 = document.createElement('img')
+            n14.setAttribute('data-slot', "kanban-card-image")
+            n14.setAttribute('alt', "")
+            n14.setAttribute('draggable', "false")
+            n14.setAttribute('decoding', "async")
+            return { nodes: [n14], update: () => {
+              attr(n14, 'src', c.image ?? '')
             } }
           }, undefined)
-          n12.append(n13, n15)
+          const n15 = document.createElement('span')
+          n15.setAttribute('data-slot', "kanban-card-title")
+          const n16 = document.createTextNode('')
+          n15.append(n16)
+          const n17 = document.createComment('if')
+          const n17show = toggle(n17, () => {
+            const n18 = document.createElement('span')
+            n18.setAttribute('data-slot', "kanban-card-foot")
+            const n19 = document.createComment('if')
+            const n19show = toggle(n19, () => {
+              const n20 = document.createElement('span')
+              n20.setAttribute('data-slot', "kanban-card-tag")
+              const n21 = document.createTextNode('')
+              n20.append(n21)
+              return { nodes: [n20], update: () => {
+                attr(n20, 'data-hue', c.hue === undefined ? undefined : '')
+                n20.style.setProperty('--hue', text(c.hue ?? 0))
+                n21.data = text(c.tag ?? '')
+              } }
+            }, undefined)
+            n18.append(n19)
+            const n22 = document.createComment('if')
+            const n22show = toggle(n22, () => {
+              const n23 = document.createElement('span')
+              n23.setAttribute('data-slot', "kanban-card-people")
+              const n24 = document.createComment('each')
+              const n24list = keyed(n24, (who: any) => who.name, (who: any) => {
+                const n25 = document.createElement('img')
+                n25.setAttribute('draggable', "false")
+                n25.setAttribute('decoding', "async")
+                const update = (next: any) => {
+                  who = next
+                  attr(n25, 'src', who.src ?? '')
+                  attr(n25, 'alt', who.name)
+                }
+                update(who)
+                return { node: n25, update }
+              })
+              n23.append(n24)
+              return { nodes: [n23], update: () => {
+                n24list((c.people ?? []))
+              } }
+            }, undefined)
+            n18.append(n22)
+            return { nodes: [n18], update: () => {
+              n19show(Boolean(c.tag))
+              n22show(Boolean(c.people))
+            } }
+          }, undefined)
+          n12.append(n13, n15, n17)
           return () => {
-            n14.data = text(c.title)
-            n15show(Boolean(c.tag))
+            n13show(Boolean(c.image))
+            n16.data = text(c.title)
+            n17show(Boolean(c.tag || c.people))
           }
         })()
         let n12last: unknown

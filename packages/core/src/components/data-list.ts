@@ -2,7 +2,7 @@
 // optional copy button on values marked copyable.
 import { store } from '../store'
 
-export interface DataEntry { id: string; label: string; value: string; copyable?: boolean }
+export interface DataEntry { id: string; label: string; value: string; copyable?: boolean; tone?: 'ok' | 'warn' | 'danger' }
 export interface DataRow extends DataEntry { copied: boolean }
 
 export function createDataList(options: { items: DataEntry[]; orientation?: 'horizontal' | 'vertical' }) {

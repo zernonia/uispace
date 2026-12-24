@@ -2,10 +2,10 @@ import "@ui-sdk/web/checkbox"
 import { Check, createElement, Minus } from "lucide"
 
 const toppings = [
-  { value: "cheese", label: "Cheese" },
-  { value: "mushrooms", label: "Mushrooms" },
-  { value: "olives", label: "Olives" },
-  { value: "peppers", label: "Peppers" },
+  { value: "cheese", label: "🧀 Cheese" },
+  { value: "mushrooms", label: "🍄 Mushrooms" },
+  { value: "olives", label: "🫒 Olives" },
+  { value: "peppers", label: "🌶️ Peppers" },
 ]
 
 function mount(root: HTMLElement) {

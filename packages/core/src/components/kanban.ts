@@ -5,7 +5,18 @@ import { animate } from 'animejs'
 import { store } from '../store'
 import { timing } from '../motion'
 
-export interface KanbanCard { id: string; title: string; tag?: string }
+export interface KanbanPerson { name: string; src?: string }
+export interface KanbanCard {
+  id: string
+  title: string
+  tag?: string
+  /** The tag's colour, as a hue (0 to 360). Without it the tag takes the accent. */
+  hue?: number
+  /** A picture across the top of the card. */
+  image?: string
+  /** Faces at the foot of the card. */
+  people?: KanbanPerson[]
+}
 export interface KanbanColumn { id: string; title: string; cards: KanbanCard[] }
 
 const SPRING = { type: 'spring', stiffness: 380, damping: 32 } as const

@@ -7,10 +7,10 @@ import {
 import { CheckIcon, MinusIcon } from "lucide-react"
 
 const toppings = [
-  { value: "cheese", label: "Cheese" },
-  { value: "mushrooms", label: "Mushrooms" },
-  { value: "olives", label: "Olives" },
-  { value: "peppers", label: "Peppers" },
+  { value: "cheese", label: "🧀 Cheese" },
+  { value: "mushrooms", label: "🍄 Mushrooms" },
+  { value: "olives", label: "🫒 Olives" },
+  { value: "peppers", label: "🌶️ Peppers" },
 ]
 
 function Example() {

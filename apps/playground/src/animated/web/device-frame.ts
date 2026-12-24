@@ -5,7 +5,7 @@ export function mount(root: HTMLElement) {
   defineDeviceFrame()
   let device = 'iphone'
   const el = document.createElement('us-device-frame') as DeviceFrameElement
-  el.innerHTML = "<div class=\"device-demo\"><small>9:41</small><strong>Good morning</strong><span>3 tasks today</span><i></i><i></i><i></i></div>"
+  el.innerHTML = "<div class=\"device-demo\"><small>9:41</small><strong>Good morning</strong><span>Kyoto is 14° and clear</span><i class=\"device-demo-photo\"></i><b>Today</b><em>🍵 Tea house, 10:00</em><em>⛩️ Fushimi Inari, 13:30</em><em>🍜 Ramen with Maya</em></div>"
   const apply = () => {
     el.device = device
   }

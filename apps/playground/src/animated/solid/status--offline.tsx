@@ -7,9 +7,9 @@ export function Example() {
   const [status, setStatus] = createSignal('offline')
   return (
     <div class="demo-scene scene-people">
-      <span class="scene-avatar">AL</span><span class="scene-who"><b>API gateway</b><small>eu-west · 99.98% this month</small></span>
+      <span class="scene-icon scene-icon-api">⚡</span><span class="scene-who"><b>API gateway</b><small>eu-west · 99.98% this month</small></span>
       <Status status={status()} />
-      <span class="scene-avatar scene-avatar-2">KC</span><span class="scene-who"><b>Webhooks</b><small>us-east · 100% this month</small></span><span class="scene-pill">Online</span>
+      <span class="scene-icon scene-icon-hook">🪝</span><span class="scene-who"><b>Webhooks</b><small>us-east · 100% this month</small></span><span class="scene-pill">Online</span>
     </div>
   )
 }

@@ -1,6 +1,6 @@
 // Generated from registry/sortable-list/sortable-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Drag a row by its handle; the others slide aside, and everything springs into its new place. Alt+Arrow moves a row too.
-import { createEffect, createSignal, flush, For, onSettled } from 'solid-js'
+import { createEffect, createSignal, flush, For, onSettled, Show } from 'solid-js'
 import { createSortableList, type SortableItem } from '@uispace/core/sortable-list'
 
 export interface SortableListProps {
@@ -36,7 +36,13 @@ export function SortableList(props: SortableListProps) {
         {(item$: () => any) => (
           <li data-slot="sortable-item" data-id={item$().id}>
             <button type="button" data-slot="sortable-handle" aria-label={'Move ' + item$().label + ' (Alt+Arrow keys)'}></button>
+            <Show when={item$().image}>
+              <img data-slot="sortable-image" alt="" draggable="false" decoding="async" src={item$().image ?? ''} />
+            </Show>
             <span data-slot="sortable-label">{item$().label}</span>
+            <Show when={item$().meta}>
+              <span data-slot="sortable-meta">{item$().meta ?? ''}</span>
+            </Show>
           </li>
         )}
       </For>

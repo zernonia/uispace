@@ -7,7 +7,7 @@ export function Example() {
   const [date, setDate] = createSignal(Date.now() - 4000)
   return (
     <div class="demo-scene scene-comment">
-      <span class="scene-avatar">AL</span><b>Ava Lim</b>
+      <span class="scene-avatar" data-who="ava"></span><b>Ava Lim</b>
       <div data-slot="stack">
         <RelativeTime date={date()} />
         <div data-slot="controls"><button type="button" onClick={() => setDate(Date.now())}>Now</button><button type="button" onClick={() => setDate(hoursAgo(3))}>3 h ago</button><button type="button" onClick={() => setDate(hoursAgo(170))}>Last week</button></div>

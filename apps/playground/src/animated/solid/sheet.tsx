@@ -14,7 +14,7 @@ export function Example() {
       </div>
       <Sheet snaps={SNAPS} snap={snap()} onSnapChange={(e) => { setSnap(e.snap); log(snapName(e.snap)) }}>
         <h3>Up next</h3>
-        <ul class="sheet-rows"><For each={tracks}>{(t) => <li>{t}</li>}</For></ul>
+        <ul class="sheet-rows"><For each={tracks}>{(t) => <li><img src={t.image} alt="" /><b>{t.title}</b><small>{t.artist}</small></li>}</For></ul>
       </Sheet>
     </div>
   )

@@ -107,11 +107,11 @@ for (const fw of FRAMEWORKS) {
     assert.equal(await textOf('#steps [aria-current=step] [data-slot=steps-label]'), 'Team')
 
     await visit('todo-check')
-    await clickSel('#todo-check [aria-label="Ship it"]')
+    await clickSel('#todo-check [aria-label="Charge the camera"]')
     await wait(100)
-    assert.equal(await attr('#todo-check [aria-label="Ship it"]', 'aria-checked'), 'true')
+    assert.equal(await attr('#todo-check [aria-label="Charge the camera"]', 'aria-checked'), 'true')
     assert.equal(await textOf('#todo-check [data-slot=todo-check-summary]'), '2 left')
-    assert.equal(await lastLog(), 'Ship it: done')
+    assert.equal(await lastLog(), 'Charge the camera: done')
 
     await visit('compare-slider')
     r = await box('#compare-slider [data-slot=compare-slider]')
@@ -140,15 +140,15 @@ for (const fw of FRAMEWORKS) {
     for (let i = 1; i <= 12; i++) { await b.page.mouse.move(r.x + r.w / 2, r.y + r.h / 2 + (step * 2.1 * i) / 12); await wait(16) }
     await b.page.mouse.up()
     await wait(700)
-    assert.equal(await order(), 'Motion,Springs,Intro,Gestures,Outro')
-    assert.equal(await lastLog(), 'Moved Intro to 3')
+    assert.equal(await order(), 'Paper Lanterns,Northbound,Low Tide,Lavender Hour,Dune Drive')
+    assert.equal(await lastLog(), 'Moved Low Tide to 3')
 
     await visit('hover-preview')
     r = await box('#hover-preview [data-slot=hover-preview-item]:nth-child(2)')
     await b.page.mouse.move(r.x + 40, r.y + r.h / 2, { steps: 4 })
     await wait(300)
     assert.ok(await b.page.$eval('#hover-preview [data-slot=hover-preview-card]', (e) => e.hasAttribute('data-open')))
-    assert.equal(await textOf('#hover-preview [data-slot=hover-preview-card]'), 'Swipe deck')
+    assert.equal(await textOf('#hover-preview [data-slot=hover-preview-card]'), 'Temple season')
 
     await visit('flip-clock')
     const l1 = await attr('#flip-clock [data-slot=flip-clock]', 'aria-label')

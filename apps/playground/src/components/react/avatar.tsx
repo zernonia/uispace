@@ -3,7 +3,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@ui-sdk/react/avatar"
 
 const person = {
   name: "Ada Lovelace",
-  src: "/demo/avatar.svg",
+  src: "/demo/ada.jpg",
 }
 
 export function Example() {

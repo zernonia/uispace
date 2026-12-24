@@ -13,7 +13,7 @@ export default defineComponent({
   slots: [],
   mount: 'root',
   template: el('time', { 'data-slot': 'relative-time', ref: 'root', ':datetime': 'state.iso', ':title': 'state.title' }, [text('state.text')]),
-  demo: { scene: { class: 'scene-comment', before: '<span class="scene-avatar">AL</span><b>Ava Lim</b>', after: '<p class="scene-text">Looks great on mobile too. Shipping it after lunch.</p>' },
+  demo: { scene: { class: 'scene-comment', before: '<span class="scene-avatar" data-who="ava"></span><b>Ava Lim</b>', after: '<p class="scene-text">Looks great on mobile too. Shipping it after lunch.</p>' },
     imports: ['hoursAgo'],
     state: { date: 'Date.now() - 4000' },
     props: { date: 'date' },

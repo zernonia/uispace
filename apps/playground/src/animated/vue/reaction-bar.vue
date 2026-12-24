@@ -10,7 +10,7 @@ const log = useLog()
 
 <template>
   <div class="demo-scene scene-post">
-    <span class="scene-avatar">MC</span><span class="scene-who"><b>Maya Chen</b><small>Shipped the new onboarding flow. Week-one retention is up 9%.</small></span>
+    <span class="scene-avatar" data-who="maya"></span><span class="scene-who"><b>Maya Chen</b><small>Shipped the new onboarding flow. Week-one retention is up 9%.</small></span>
     <ReactionBar :reactions="reactions" @react="(e) => log(`${e.on ? 'Added' : 'Removed'} ${e.emoji}`)" />
   </div>
 </template>

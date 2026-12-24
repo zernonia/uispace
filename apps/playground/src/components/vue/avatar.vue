@@ -3,7 +3,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@ui-sdk/vue/avatar"
 
 const person = {
   name: "Ada Lovelace",
-  src: "/demo/avatar.svg",
+  src: "/demo/ada.jpg",
 }
 </script>
 

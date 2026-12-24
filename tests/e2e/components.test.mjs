@@ -53,7 +53,7 @@ for (const fw of FRAMEWORKS) {
       failed: [...document.querySelectorAll('[data-error]')].map((e) => e.id),
       bare: [...document.querySelectorAll('.frame')].filter((f) => !f.querySelector('[data-slot]')).map((f) => f.closest('.card').id),
     }))
-    assert.equal(r.cards, 481)
+    assert.equal(r.cards, 490)
     assert.deepEqual(r.failed, [])
     assert.equal(r.ready, r.cards)
     assert.deepEqual(r.bare, [])

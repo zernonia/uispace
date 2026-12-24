@@ -2,7 +2,7 @@
 // Drag a row by its handle; the others slide aside, and everything springs into its new place. Alt+Arrow moves a row too.
 // <us-sortable-list>: set `items` as properties, listen for "reorder" (the event's detail).
 import { createSortableList, type SortableItem } from '@uispace/core/sortable-list'
-import { attr, keyed, text } from '@uispace/web/render'
+import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class SortableListElement extends HTMLElement {
 
@@ -45,16 +45,41 @@ export class SortableListElement extends HTMLElement {
       n3.setAttribute('type', "button")
       n3.setAttribute('data-slot', "sortable-handle")
       n2.append(n3)
-      const n4 = document.createElement('span')
-      n4.setAttribute('data-slot', "sortable-label")
-      const n5 = document.createTextNode('')
-      n4.append(n5)
+      const n4 = document.createComment('if')
+      const n4show = toggle(n4, () => {
+        const n5 = document.createElement('img')
+        n5.setAttribute('data-slot', "sortable-image")
+        n5.setAttribute('alt', "")
+        n5.setAttribute('draggable', "false")
+        n5.setAttribute('decoding', "async")
+        return { nodes: [n5], update: () => {
+          attr(n5, 'src', item.image ?? '')
+        } }
+      }, undefined)
       n2.append(n4)
+      const n6 = document.createElement('span')
+      n6.setAttribute('data-slot', "sortable-label")
+      const n7 = document.createTextNode('')
+      n6.append(n7)
+      n2.append(n6)
+      const n8 = document.createComment('if')
+      const n8show = toggle(n8, () => {
+        const n9 = document.createElement('span')
+        n9.setAttribute('data-slot', "sortable-meta")
+        const n10 = document.createTextNode('')
+        n9.append(n10)
+        return { nodes: [n9], update: () => {
+          n10.data = text(item.meta ?? '')
+        } }
+      }, undefined)
+      n2.append(n8)
       const update = (next: any) => {
         item = next
         attr(n2, 'data-id', item.id)
         attr(n3, 'aria-label', 'Move ' + item.label + ' (Alt+Arrow keys)')
-        n5.data = text(item.label)
+        n4show(Boolean(item.image))
+        n7.data = text(item.label)
+        n8show(Boolean(item.meta))
       }
       update(item)
       return { node: n2, update }

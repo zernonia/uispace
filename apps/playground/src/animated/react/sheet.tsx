@@ -15,7 +15,7 @@ export function Example() {
       </div>
       <Sheet snaps={SNAPS} snap={snap} onSnapChange={(e) => { setSnap(e.snap); log(snapName(e.snap)) }}>
         <h3>Up next</h3>
-        <ul className="sheet-rows">{tracks.map((t) => <li key={t}>{t}</li>)}</ul>
+        <ul className="sheet-rows">{tracks.map((t) => <li key={t.id}><img src={t.image} alt="" /><b>{t.title}</b><small>{t.artist}</small></li>)}</ul>
       </Sheet>
     </div>
   )

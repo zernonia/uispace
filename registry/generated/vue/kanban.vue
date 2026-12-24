@@ -39,8 +39,14 @@ onBeforeUnmount(() => {
       <div data-slot="kanban-cards">
         <div v-for="c in col.cards" :key="c.id" data-slot="kanban-card" tabindex="0" role="button" :data-id="c.id" :data-dragging="state.dragging === c.id ? '' : undefined" :data-lifted="state.lifted === c.id ? '' : undefined" :aria-pressed="state.lifted === c.id ? 'true' : 'false'">
           <slot name="card" :card="c">
+            <img v-if="c.image" data-slot="kanban-card-image" alt="" draggable="false" decoding="async" :src="c.image ?? ''" />
             <span data-slot="kanban-card-title">{{ c.title }}</span>
-            <span v-if="c.tag" data-slot="kanban-card-tag">{{ c.tag ?? '' }}</span>
+            <span v-if="c.tag || c.people" data-slot="kanban-card-foot">
+              <span v-if="c.tag" data-slot="kanban-card-tag" :data-hue="c.hue === undefined ? undefined : ''" :style="{ '--hue': c.hue ?? 0 }">{{ c.tag ?? '' }}</span>
+              <span v-if="c.people" data-slot="kanban-card-people">
+                <img v-for="who in (c.people ?? [])" :key="who.name" draggable="false" decoding="async" :src="who.src ?? ''" :alt="who.name" />
+              </span>
+            </span>
           </slot>
         </div>
       </div>

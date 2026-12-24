@@ -2,7 +2,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@ui-sdk/solid/avatar"
 
 const person = {
   name: "Ada Lovelace",
-  src: "/demo/avatar.svg",
+  src: "/demo/ada.jpg",
 }
 
 function Example() {

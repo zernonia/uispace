@@ -107,7 +107,7 @@ for (const fw of FRAMEWORKS) {
     const done = await cols[2].boundingBox()
     await drag({ x: card.x + card.w / 2, y: card.y + card.h / 2 }, { x: done.x + done.width / 2, y: done.y + done.height - 30 })
     await wait(500)
-    assert.match(await lastLog(), /^Write the spec → /)
+    assert.match(await lastLog(), /^Autumn cover shoot → /)
     assert.equal(await count('#kanban [data-slot=kanban-column]:nth-child(3) [data-slot=kanban-card]'), 2, 'the card lands in Done')
     assert.equal(await has('[data-slot=kanban-ghost]'), false, 'and the ghost is gone')
 

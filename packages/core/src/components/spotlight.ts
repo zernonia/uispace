@@ -6,6 +6,10 @@ export interface SpotlightItem {
   id: string
   title: string
   body?: string
+  /** An emoji or a character, shown in a tile above the title. */
+  icon?: string
+  /** The tile's colour, as a hue (0 to 360). */
+  hue?: number
 }
 
 export interface SpotlightState<T extends SpotlightItem = SpotlightItem> {

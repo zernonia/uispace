@@ -241,6 +241,21 @@ const longDate = (d: string) => {
 type Release = { version: string; date: string; summary: string; upgrade: [string, string][]; highlights: string[] }
 export const RELEASES: Release[] = [
   {
+    version: '0.3.5',
+    date: '2026-12-24',
+    summary: 'More colour: four components take pictures, faces, icons and status dots, and the demos show real content.',
+    upgrade: [
+      ['Update core and theme together', 'The new fields need both `@uispace/core` and `@uispace/theme` at 0.3.5.'],
+      ['Re-add a component to get its new fields', 'Copies you already have keep working. Re-add `kanban`, `sortable-list`, `spotlight` or `data-list` with your CLI.'],
+      ['Rating stars are amber', 'Set `--us-star` to change them, for example `--us-star: var(--ui-primary)` for the old look.'],
+    ],
+    highlights: [
+      'Kanban cards take an `image`, a tag `hue` and `people`. Sortable rows take an `image` and `meta`. Spotlight cards take an `icon` and `hue`. Data list rows take a `tone`.',
+      'A listbox now shows its selected row.',
+      'The window buttons in browser tabs no longer squash when there is little room.',
+    ],
+  },
+  {
     version: '0.3.4',
     date: '2026-12-24',
     summary: 'Sound: a new optional package that gives every component a sound with one call.',

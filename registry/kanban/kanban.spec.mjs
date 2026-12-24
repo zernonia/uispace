@@ -25,8 +25,14 @@ export default defineComponent({
           each('c', 'col.cards', 'c.id',
             el('div', { 'data-slot': 'kanban-card', tabindex: '0', role: 'button', ':data-id': 'c.id', ':data-dragging': "state.dragging === c.id ? '' : undefined", ':data-lifted': "state.lifted === c.id ? '' : undefined", ':aria-pressed': "state.lifted === c.id ? 'true' : 'false'" }, [
               slot('card', 'c', [
+                when('c.image', el('img', { 'data-slot': 'kanban-card-image', ':src': "c.image ?? ''", alt: '', draggable: 'false', decoding: 'async' })),
                 el('span', { 'data-slot': 'kanban-card-title' }, [text('c.title')]),
-                when('c.tag', el('span', { 'data-slot': 'kanban-card-tag' }, [text("c.tag ?? ''")])),
+                when('c.tag || c.people', el('span', { 'data-slot': 'kanban-card-foot' }, [
+                  when('c.tag', el('span', { 'data-slot': 'kanban-card-tag', ':data-hue': "c.hue === undefined ? undefined : ''", '--hue': 'c.hue ?? 0' }, [text("c.tag ?? ''")])),
+                  when('c.people', el('span', { 'data-slot': 'kanban-card-people' }, [
+                    each('who', '(c.people ?? [])', 'who.name', el('img', { ':src': "who.src ?? ''", ':alt': 'who.name', draggable: 'false', decoding: 'async' })),
+                  ])),
+                ])),
               ]),
             ])),
         ]),

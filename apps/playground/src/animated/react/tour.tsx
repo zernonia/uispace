@@ -7,6 +7,6 @@ import { tourSteps } from '../items'
 export function Example() {
   const log = useLog()
   return (
-    <Tour steps={tourSteps} onFinish={(e) => log(e.completed ? 'Tour finished' : 'Tour skipped')}><div className="tour-demo"><span className="tour-demo-logo">◆</span><span className="tour-demo-search">Search…</span><button className="tour-demo-new" type="button">+ New</button><span className="tour-demo-avatar">ZN</span></div></Tour>
+    <Tour steps={tourSteps} onFinish={(e) => log(e.completed ? 'Tour finished' : 'Tour skipped')}><div className="tour-demo"><span className="tour-demo-logo">◆</span><span className="tour-demo-search">Search…</span><button className="tour-demo-new" type="button">+ New</button><span className="tour-demo-avatar" data-who="ada"></span></div></Tour>
   )
 }

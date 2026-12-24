@@ -11,6 +11,9 @@ import { createSpotlight, type SpotlightItem } from '@uispace/core/spotlight'
     <div data-slot="spotlight" [attr.class]="hostClass()">
       @for (item of state().items; track item.id) {
         <article data-slot="spotlight-card">
+          @if (item.icon) {
+            <span data-slot="spotlight-icon" aria-hidden="true" [attr.data-hue]="item.hue === undefined ? undefined : ''" [style.--hue]="item.hue ?? 0">{{ item.icon ?? '' }}</span>
+          }
           <h3 data-slot="spotlight-title">{{ item.title }}</h3>
           @if (item.body) {
             <p data-slot="spotlight-body">{{ item.body }}</p>

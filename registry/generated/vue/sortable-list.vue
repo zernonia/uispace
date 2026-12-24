@@ -30,7 +30,9 @@ onBeforeUnmount(() => {
   <ul data-slot="sortable-list" ref="root">
     <li v-for="item in state.items" :key="item.id" data-slot="sortable-item" :data-id="item.id">
       <button type="button" data-slot="sortable-handle" :aria-label="'Move ' + item.label + ' (Alt+Arrow keys)'"></button>
+      <img v-if="item.image" data-slot="sortable-image" alt="" draggable="false" decoding="async" :src="item.image ?? ''" />
       <span data-slot="sortable-label">{{ item.label }}</span>
+      <span v-if="item.meta" data-slot="sortable-meta">{{ item.meta ?? '' }}</span>
     </li>
   </ul>
 </template>

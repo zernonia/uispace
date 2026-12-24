@@ -8,4 +8,4 @@
 
 </script>
 
-<Tour steps={tourSteps} onfinish={(e) => log(e.completed ? 'Tour finished' : 'Tour skipped')}><div class="tour-demo"><span class="tour-demo-logo">◆</span><span class="tour-demo-search">Search…</span><button class="tour-demo-new" type="button">+ New</button><span class="tour-demo-avatar">ZN</span></div></Tour>
+<Tour steps={tourSteps} onfinish={(e) => log(e.completed ? 'Tour finished' : 'Tour skipped')}><div class="tour-demo"><span class="tour-demo-logo">◆</span><span class="tour-demo-search">Search…</span><button class="tour-demo-new" type="button">+ New</button><span class="tour-demo-avatar" data-who="ada"></span></div></Tour>

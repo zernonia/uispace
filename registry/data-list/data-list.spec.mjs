@@ -22,7 +22,7 @@ export default defineComponent({
     each('row', 'state.rows', 'row.id',
       el('div', { 'data-slot': 'data-list-item' }, [
         el('dt', { 'data-slot': 'data-list-label' }, [text('row.label')]),
-        el('dd', { 'data-slot': 'data-list-value' }, [
+        el('dd', { 'data-slot': 'data-list-value', ':data-tone': 'row.tone' }, [
           el('span', {}, [text('row.value')]),
           when('row.copyable', el('button', { type: 'button', 'data-slot': 'data-list-copy', ':aria-label': "row.copied ? 'Copied' : 'Copy ' + row.label", ':data-copied': "row.copied ? '' : undefined", '@click': 'controller.copy(row.id)' }, [
             el('span', { 'data-slot': 'clipboard-icon', 'aria-hidden': 'true' }),

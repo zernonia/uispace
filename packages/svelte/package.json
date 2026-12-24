@@ -1,6 +1,6 @@
 {
   "name": "@uispace/svelte",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "uispace for Svelte: Motion helpers and reactive utilities (useDark, useMagicKeys, useSpring…).",
   "license": "MIT",
   "author": "zernonia",

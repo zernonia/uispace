@@ -68,7 +68,10 @@ const adapt = {
 // sRGB gamut, a sliver at most hues (the rest is a checkerboard); HSV fills its square.
 const REWRITE = {
   // The avatar shows a picture of our own, not a stranger's profile photo off GitHub.
-  avatar: (code) => code.replaceAll('https://github.com/shadcn.png', '/demo/avatar.svg').replace(/name: "shadcn"/, 'name: "Ada Lovelace"').replace(/alt="shadcn"/g, 'alt="Ada Lovelace"').replace(/>CN</, '>AL<').replace(/>shadcn</, '>Ada Lovelace<'),
+  avatar: (code) => code.replaceAll('https://github.com/shadcn.png', '/demo/ada.jpg').replace(/name: "shadcn"/, 'name: "Ada Lovelace"').replace(/alt="shadcn"/g, 'alt="Ada Lovelace"').replace(/>CN</, '>AL<').replace(/>shadcn</, '>Ada Lovelace<'),
+  // A real photo to crop, a clear main action, and a few toppings that look like themselves.
+  'image-cropper': (code) => code.replace(/`data:image\/svg\+xml,\$\{encodeURIComponent\([\s\S]*?\)\}`/, '"/demo/fuji.jpg"').replaceAll('Mountains at sunset', 'Mount Fuji at sunset'),
+  checkbox: (code) => code.replace(/label: "Cheese"/, 'label: "🧀 Cheese"').replace(/label: "Mushrooms"/, 'label: "🍄 Mushrooms"').replace(/label: "Olives"/, 'label: "🫒 Olives"').replace(/label: "Peppers"/, 'label: "🌶️ Peppers"'),
   'color-picker': (code) => code
     .replace(/space="oklch"/, 'space="hsv" format="hex"')
     .replace(/(default-value|defaultValue)="oklch\(0\.62 0\.19 259\)"/, '$1="#3b82f6"')

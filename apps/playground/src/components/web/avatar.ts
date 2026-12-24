@@ -2,7 +2,7 @@ import "@ui-sdk/web/avatar"
 
 const person = {
   name: "Ada Lovelace",
-  src: "/demo/avatar.svg",
+  src: "/demo/ada.jpg",
 }
 
 function mount(root: HTMLElement) {

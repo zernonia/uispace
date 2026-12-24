@@ -1,6 +1,6 @@
 {
   "name": "@uispace/web",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "uispace adapter for Web Components (no framework).",
   "license": "MIT",
   "author": "zernonia",

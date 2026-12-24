@@ -7,7 +7,7 @@ import { DeviceFrame } from '@registry/angular/device-frame'
   imports: [DeviceFrame],
   template: `
     <div data-slot="stack">
-      <us-device-frame [device]="device()"><div class="device-demo"><small>9:41</small><strong>Good morning</strong><span>3 tasks today</span><i></i><i></i><i></i></div></us-device-frame>
+      <us-device-frame [device]="device()"><div class="device-demo"><small>9:41</small><strong>Good morning</strong><span>Kyoto is 14° and clear</span><i class="device-demo-photo"></i><b>Today</b><em>🍵 Tea house, 10:00</em><em>⛩️ Fushimi Inari, 13:30</em><em>🍜 Ramen with Maya</em></div></us-device-frame>
       <div data-slot="controls"><button type="button" (click)="device.set('iphone')">iPhone</button><button type="button" (click)="device.set('android')">Android</button><button type="button" (click)="device.set('browser')">Browser</button></div>
     </div>
   `,

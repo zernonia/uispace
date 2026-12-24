@@ -30,7 +30,7 @@ export function DataList(props: DataListProps) {
       {state.rows.map((row) => (
         <div key={row.id} data-slot="data-list-item">
           <dt data-slot="data-list-label">{row.label}</dt>
-          <dd data-slot="data-list-value">
+          <dd data-slot="data-list-value" data-tone={row.tone}>
             <span>{row.value}</span>
             {row.copyable ? (
               <button type="button" data-slot="data-list-copy" aria-label={row.copied ? 'Copied' : 'Copy ' + row.label} data-copied={row.copied ? '' : undefined} onClick={() => controller.copy(row.id)}><span data-slot="clipboard-icon" aria-hidden="true"></span></button>

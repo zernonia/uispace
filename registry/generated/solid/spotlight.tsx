@@ -33,6 +33,9 @@ export function Spotlight(props: SpotlightProps) {
       <For each={state().items} keyed={(item: any) => item.id}>
         {(item$: () => any) => (
           <article data-slot="spotlight-card">
+            <Show when={item$().icon}>
+              <span data-slot="spotlight-icon" aria-hidden="true" data-hue={item$().hue === undefined ? undefined : ''} style={{ '--hue': item$().hue ?? 0 }}>{item$().icon ?? ''}</span>
+            </Show>
             <h3 data-slot="spotlight-title">{item$().title}</h3>
             <Show when={item$().body}>
               <p data-slot="spotlight-body">{item$().body}</p>

@@ -97,6 +97,8 @@
     animation: us-pop var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
   }
 
+  [data-slot="rating"] { --ui-primary: var(--us-star); }
+
   [data-slot="rating-item"] {
     transition: color 150ms ease, scale var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
 

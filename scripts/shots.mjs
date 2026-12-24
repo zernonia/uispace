@@ -40,6 +40,7 @@ const OPEN = {
   toast: { how: 'click', alone: true },
   // The demo's own (hidden) Open button raises the sheet to its middle snap.
   sheet: { how: 'press', sel: '[data-slot="controls"] button' },
+  toaster: { how: 'press', sel: '[data-slot="controls"] button' },
   popover: { how: 'click' },
   menu: { how: 'click' },
   menubar: { how: 'click' },

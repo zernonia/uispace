@@ -6,7 +6,14 @@ import { animate } from 'animejs'
 import { timing } from '../motion'
 import { store } from '../store'
 
-export interface SortableItem { id: string; label: string }
+export interface SortableItem {
+  id: string
+  label: string
+  /** A second, quieter line. */
+  meta?: string
+  /** A small square picture before the label. */
+  image?: string
+}
 export interface SortableState<T extends SortableItem = SortableItem> { items: T[] }
 
 export function createSortableList<T extends SortableItem>(options: { items: T[]; onReorder?: (e: { items: T[]; item: T; from: number; to: number }) => void }) {

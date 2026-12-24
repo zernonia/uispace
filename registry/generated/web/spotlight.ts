@@ -40,26 +40,41 @@ export class SpotlightElement extends HTMLElement {
     const n1list = keyed(n1, (item: any) => item.id, (item: any) => {
       const n2 = document.createElement('article')
       n2.setAttribute('data-slot', "spotlight-card")
-      const n3 = document.createElement('h3')
-      n3.setAttribute('data-slot', "spotlight-title")
-      const n4 = document.createTextNode('')
-      n3.append(n4)
-      n2.append(n3)
-      const n5 = document.createComment('if')
-      const n5show = toggle(n5, () => {
-        const n6 = document.createElement('p')
-        n6.setAttribute('data-slot', "spotlight-body")
-        const n7 = document.createTextNode('')
-        n6.append(n7)
-        return { nodes: [n6], update: () => {
-          n7.data = text(item.body)
+      const n3 = document.createComment('if')
+      const n3show = toggle(n3, () => {
+        const n4 = document.createElement('span')
+        n4.setAttribute('data-slot', "spotlight-icon")
+        n4.setAttribute('aria-hidden', "true")
+        const n5 = document.createTextNode('')
+        n4.append(n5)
+        return { nodes: [n4], update: () => {
+          attr(n4, 'data-hue', item.hue === undefined ? undefined : '')
+          n4.style.setProperty('--hue', text(item.hue ?? 0))
+          n5.data = text(item.icon ?? '')
         } }
       }, undefined)
-      n2.append(n5)
+      n2.append(n3)
+      const n6 = document.createElement('h3')
+      n6.setAttribute('data-slot', "spotlight-title")
+      const n7 = document.createTextNode('')
+      n6.append(n7)
+      n2.append(n6)
+      const n8 = document.createComment('if')
+      const n8show = toggle(n8, () => {
+        const n9 = document.createElement('p')
+        n9.setAttribute('data-slot', "spotlight-body")
+        const n10 = document.createTextNode('')
+        n9.append(n10)
+        return { nodes: [n9], update: () => {
+          n10.data = text(item.body)
+        } }
+      }, undefined)
+      n2.append(n8)
       const update = (next: any) => {
         item = next
-        n4.data = text(item.title)
-        n5show(Boolean(item.body))
+        n3show(Boolean(item.icon))
+        n7.data = text(item.title)
+        n8show(Boolean(item.body))
       }
       update(item)
       return { node: n2, update }

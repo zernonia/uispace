@@ -18,7 +18,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@ui-sdk/angular/avatar"
 class Example {
   readonly person = {
     name: "Ada Lovelace",
-    src: "/demo/avatar.svg",
+    src: "/demo/ada.jpg",
   }
 }
 

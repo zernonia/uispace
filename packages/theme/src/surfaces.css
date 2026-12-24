@@ -60,6 +60,14 @@
     }
   }
 
+  /* The chosen row of a listbox stays tinted, so the choice can be seen when nothing is hovered. */
+  [data-slot="listbox-item"][data-selected] {
+    background: var(--us-selected-bg);
+    font-weight: 500;
+
+    & [data-slot="listbox-item-icon"] { color: var(--us-primary-ink); }
+  }
+
   /* A select with a search field and groups: the field is the popup's first row, and each group
      has a small quiet heading. */
   [data-slot="select-input"] {

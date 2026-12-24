@@ -28,9 +28,23 @@ import { createKanban, type KanbanColumn, type KanbanCard } from '@uispace/core/
                 @if (cardTemplate(); as template) {
                   <ng-container *ngTemplateOutlet="template; context: { $implicit: c }" />
                 } @else {
+                  @if (c.image) {
+                    <img data-slot="kanban-card-image" alt draggable="false" decoding="async" [attr.src]="c.image ?? ''" />
+                  }
                   <span data-slot="kanban-card-title">{{ c.title }}</span>
-                  @if (c.tag) {
-                    <span data-slot="kanban-card-tag">{{ c.tag ?? '' }}</span>
+                  @if (c.tag || c.people) {
+                    <span data-slot="kanban-card-foot">
+                      @if (c.tag) {
+                        <span data-slot="kanban-card-tag" [attr.data-hue]="c.hue === undefined ? undefined : ''" [style.--hue]="c.hue ?? 0">{{ c.tag ?? '' }}</span>
+                      }
+                      @if (c.people) {
+                        <span data-slot="kanban-card-people">
+                          @for (who of (c.people ?? []); track who.name) {
+                            <img draggable="false" decoding="async" [attr.src]="who.src ?? ''" [attr.alt]="who.name" />
+                          }
+                        </span>
+                      }
+                    </span>
                   }
                 }
               </div>
