@@ -65,6 +65,7 @@ const CASES = [
   ['The same, from the package root', '@uispace/scenes', `import { createAurora } from '@uispace/scenes'; console.log(createAurora)`, { id: 'scene-root', not: ['createGalaxy', 'createStarfield'] }],
   ['One map', '@uispace/maps', `import { createChoroplethMap } from '@uispace/maps/choropleth-map'; console.log(createChoroplethMap)`, { same: 'map-root' }],
   ['The same, from the package root', '@uispace/maps', `import { createChoroplethMap } from '@uispace/maps'; console.log(createChoroplethMap)`, { id: 'map-root', not: ['createFlowMap', 'createGlobeMap'] }],
+  ['Sound for every component', '@uispace/sound', `import { createSound } from '@uispace/sound'; console.log(createSound)`, {}],
 ]
 
 console.log('\nBundles (esbuild, minified; framework and engine packages external)')

@@ -9,6 +9,7 @@ import { introduction, themes, skill, accessibility, changelog, compatibility, p
 import { philosophy } from './docs-philosophy'
 import { agents } from './docs-agents'
 import { styling, cssFrameworks, animation, composition, customization, typescript, datesAndTimes, serverRendering } from './docs-handbook'
+import { soundPage } from './docs-sound'
 import { cli, darkMode, utilities, forms, registry, llmsTxt, gettingStarted } from './docs-guides'
 import skillData from '../data/skill.json'
 import { utilPage, utilMeta, sidebarUtils } from './docs-utils'
@@ -47,6 +48,7 @@ export type Route =
   | { page: 'changelog' }
   | { page: 'cli' }
   | { page: 'dark-mode' }
+  | { page: 'sound' }
   | { page: 'utilities' }
   | { page: 'util'; slug: string }
   | { page: 'forms' }
@@ -84,7 +86,7 @@ export function parse(path: string, search = ''): Route {
 }
 
 /** The Docs pages with no data of their own in the route, by their path segment. */
-export const DOC_PAGES = ['introduction', 'getting-started', 'philosophy', 'styling', 'css-frameworks', 'animation', 'composition', 'customization', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'agents', 'accessibility', 'changelog', 'compatibility', 'package-sizes', 'cli', 'dark-mode', 'utilities', 'forms', 'registry', 'llms-txt'] as const
+export const DOC_PAGES = ['introduction', 'getting-started', 'philosophy', 'styling', 'css-frameworks', 'animation', 'composition', 'customization', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'agents', 'accessibility', 'changelog', 'compatibility', 'package-sizes', 'cli', 'dark-mode', 'sound', 'utilities', 'forms', 'registry', 'llms-txt'] as const
 
 export const href = {
   browse: (kind?: Kind) => (kind ? `/browse/${kind}/` : '/'),
@@ -162,6 +164,8 @@ export function meta(catalog: Entry[], route: Route) {
       return { title: 'CLI | uispace', description: 'Add uispace components, blocks and templates with the shadcn CLI: components.json, add, flags, what gets installed and monorepos.' }
     case 'dark-mode':
       return { title: 'Dark mode | uispace', description: 'Follow the system, let people choose with useDark and data-us-scheme, and avoid a flash of the wrong colours on load.' }
+    case 'sound':
+      return { title: 'Sound for UI components | uispace', description: 'Interface sounds for React, Vue, Svelte, Solid, Angular and Web Components in one call: three packs, no audio files, under 4 kB, and only uispace components are heard.' }
     case 'utilities':
       return { title: 'Utilities | uispace', description: 'useMagicKeys, useHotkey, useElementSize, useScroll, useSpring, useInertia, useLocalStorage, useDark and more, the same in React, Vue, Svelte, Solid, Angular and Web Components.' }
     case 'util': {
@@ -279,6 +283,7 @@ export function sidebar(catalog: Entry[], route: Route) {
         ${doc('Themes and modes', '/themes/', route.page === 'themes', 'sun')}
         ${doc('Dark mode', '/dark-mode/', route.page === 'dark-mode', 'scheme')}
         ${doc('Animation', '/animation/', route.page === 'animation', 'animated')}
+        ${doc('Sound', '/sound/', route.page === 'sound', 'volume')}
         ${doc('Composition', '/composition/', route.page === 'composition', 'puzzle')}
         ${doc('Customization', '/customization/', route.page === 'customization', 'wrench')}
         ${doc('Forms', '/forms/', route.page === 'forms', 'form')}
@@ -302,6 +307,7 @@ export function sidebar(catalog: Entry[], route: Route) {
     ${PRO ? `<a class="side-pro" href="/pricing/">${icon('gem')} Get Pro <b>$99 lifetime</b></a>` : ''}
     ${seg('Theme', 'theme-choice', [['light', 'Light', 'sun'], ['dark', 'Dark', 'moon'], ['system', 'Auto', 'monitor']], 'system', 'theme-switch')}
     <button type="button" class="theme-custom" data-theme-panel-toggle aria-expanded="false" aria-controls="theme-panel">${icon('palette')}<span>Customize theme</span><i class="theme-dot" aria-hidden="true"></i></button>
+    <button type="button" class="theme-custom sound-switch" data-sound-switch data-sound="off" aria-pressed="false">${icon('volume')}<span>Sound</span><b data-sound-state>Off</b></button>
     <div class="theme-panel" id="theme-panel" data-theme-panel role="dialog" aria-label="Theme" hidden></div>
   </div>`
 }
@@ -867,6 +873,7 @@ function pageBody(catalog: Entry[], route: Route, doc?: Doc) {
     case 'changelog': return changelog(catalog)
     case 'cli': return cli()
     case 'dark-mode': return darkMode()
+    case 'sound': return soundPage()
     case 'utilities': return utilities()
     case 'util': return utilPage(route.slug)
     case 'forms': return forms()

@@ -241,6 +241,19 @@ const longDate = (d: string) => {
 type Release = { version: string; date: string; summary: string; upgrade: [string, string][]; highlights: string[] }
 export const RELEASES: Release[] = [
   {
+    version: '0.3.4',
+    date: '2026-12-24',
+    summary: 'Sound: a new optional package that gives every component a sound with one call.',
+    upgrade: [
+      ['Nothing to change', 'Sound is a separate package. Install `@uispace/sound` and call `createSound()` once; your components stay as they are.'],
+      ['Update core and theme together for toast types', 'The new toast types need `@uispace/core` and `@uispace/theme` at 0.3.4. A Toaster you copied before gets them too, with no re-add.'],
+    ],
+    highlights: [
+      'New package `@uispace/sound`: eleven cues in three packs (`felt`, `kalimba`, `soft`), made in the browser with no audio files, under 4 kB gzipped. Only uispace components are heard, in all six frameworks, and `data-sound` silences or changes any element.',
+      'Toasts take a `type`: `info`, `success`, `warning` or `error`, with an icon in its colour and its own sound.',
+    ],
+  },
+  {
     version: '0.3.3',
     date: '2026-12-23',
     summary: 'Five more heroes you can try, a complete sign-in page, and seven redesigned templates.',

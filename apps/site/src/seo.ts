@@ -125,6 +125,13 @@ export function seoHead(opts: { site: string; repo: string; page: SeoPage; route
 
 /** Questions a docs page answers on the page itself (its FAQ section prints these same pairs). */
 export const PAGE_FAQ: Record<string, [string, string][]> = {
+  sound: [
+    ['How do I add sound to uispace components?', 'Install `@uispace/sound` and call `createSound()` once in the browser. Your components don’t change: it reads the attributes they already set and plays a cue for each action.'],
+    ['Does it work in React, Vue, Svelte, Solid and Angular?', 'Yes, and with Web Components. It listens to the page, not to a framework, so the same call gives the same sounds in all six.'],
+    ['Are there audio files to load?', 'No. Every sound is made in the browser with the Web Audio API as it plays. The whole package, with its three packs, is under 4 kB gzipped.'],
+    ['Will it make sounds for the rest of my app?', 'No. Only uispace components are heard. Plain HTML controls and other libraries’ components stay silent, and `data-sound="off"` silences anything else.'],
+    ['Should sound be on by default?', 'No. Start with `muted: true` and let people turn it on with a switch, as this site does.'],
+  ],
   styling: [
     ['Do uispace components need cn() or tailwind-merge?', 'No. A uispace component’s look lives in the theme stylesheet, in cascade layers, not in class strings inside the component. A class you pass is added to its root and wins over the theme, so there is nothing to merge.'],
     ['How do I pass a class to a uispace component?', 'Give it className in React and class in Vue, Svelte, Solid, Angular and Web Components. It lands on the component’s root element, like on any element.'],

@@ -1,7 +1,7 @@
 // The packages that go to npm, in publish order (dependencies first). @uispace/pro is private and never listed.
 import { readFileSync } from 'node:fs'
 
-const ORDER = ['core', 'theme', 'scenes', 'maps', 'web', 'react', 'vue', 'svelte', 'solid', 'angular']
+const ORDER = ['core', 'theme', 'scenes', 'maps', 'sound', 'web', 'react', 'vue', 'svelte', 'solid', 'angular']
 
 export const REPO = 'zernonia/uispace'
 export const WORKFLOW = 'release.yml'

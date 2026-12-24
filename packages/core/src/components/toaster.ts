@@ -8,9 +8,13 @@ import { bindDrag, dragThreshold } from '@ui-sdk/core'
 import { createVelocityTracker } from '@ui-sdk/core/gesture'
 import { spring, type SpringRun } from '../physics'
 
+export type ToastType = 'info' | 'success' | 'warning' | 'error'
+
 export interface ToastInput {
   title: string
   description?: string
+  /** What kind of news it is: the theme gives it an icon, and @uispace/sound its own cue. */
+  type?: ToastType
   /** Milliseconds before it leaves on its own (default 4000; Infinity to stay). */
   duration?: number
 }
@@ -94,6 +98,11 @@ export function createToaster(options: ToasterOptions = {}): Toaster {
   // Positions come from the toasts' real heights, so layout runs after every render.
   const layout = () => {
     if (!root) return
+    // The type is written here, not in the template, so a Toaster copied before types existed has them too.
+    for (const el of root.querySelectorAll<HTMLElement>('[data-slot="toaster-toast"]')) {
+      const type = state.toasts.find((t) => t.id === el.dataset.toastId)?.type
+      if (type && el.dataset.type !== type) el.dataset.type = type
+    }
     const els = [...root.querySelectorAll<HTMLElement>('[data-slot="toaster-toast"]')]
     const live = els.filter((el) => !el.hasAttribute('data-leaving'))
     const front = live[0]?.offsetHeight ?? 0

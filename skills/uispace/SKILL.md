@@ -103,6 +103,8 @@ More tokens, the state attributes and the house style: [references/restyle.md](r
 
 Need keys, sizes, scroll, a spring, storage or dark mode around a component? Use uispace's utilities instead of writing listeners: `useMagicKeys`, `useHotkey`, `useElementSize`, `useScroll`, `useSpring`, `useLocalStorage`, `useDark` and more from `@uispace/react` / `vue` / `svelte` / `solid` (`injectX` from `@uispace/angular`, `createX` from `@uispace/core/utils`). List: https://uispace.dev/utilities/
 
+Asked for interface sounds? Install `@uispace/sound` and call `createSound({ pack: 'felt', muted: true })` once in the browser: every uispace component is heard, nothing else is, and no component changes. Packs: `felt`, `kalimba`, `soft`. Give people a switch that calls `setMuted(false)`; never turn sound on by default. `data-sound="off"` silences an element. Details: https://uispace.dev/sound/
+
 ## 5. Make it agent-ready (when asked, or when the app has an assistant)
 
 uispace components can be read and operated by an AI agent through one bridge, `createAgent`

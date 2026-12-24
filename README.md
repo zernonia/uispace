@@ -122,6 +122,7 @@ Each component is one spec in `registry/<name>/<name>.spec.mjs`: its controller 
 | `@uispace/theme` | The stylesheet: tokens, motion, focus, light and dark |
 | `@uispace/react` · `vue` · `svelte` · `solid` · `angular` · `web` | Thin adapters: motion and presence helpers, utilities such as `useSpring` and `useMagicKeys`, and the agent bridge |
 | `@uispace/maps` | The maps and map blocks (d3-geo, with MapLibre as an optional peer) |
+| `@uispace/sound` | Optional sound for the components: one call, no audio files |
 | `@uispace/scenes` | The WebGL and Three.js engine and the open scenes |
 
 The packages are ESM only and tree-shakable; sizes are on [Package sizes](https://uispace.dev/package-sizes/). The reasoning behind the design is on [Philosophy](https://uispace.dev/philosophy/).

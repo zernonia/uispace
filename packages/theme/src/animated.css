@@ -482,6 +482,31 @@
     }
   }
 
+  /* A toast with a type: its icon, in its own colour, where the text would start. */
+  [data-slot="toaster-toast"][data-type] {
+    padding-left: calc(var(--ui-spacing) * 10.5);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: calc(var(--ui-spacing) * 3 + 0.125em);
+      left: calc(var(--ui-spacing) * 4);
+      width: 1.125rem;
+      height: 1.125rem;
+      background: currentColor;
+      mask: var(--toast-icon) center / contain no-repeat;
+      transition: opacity 150ms ease;
+    }
+
+    &:not(:first-child)::before { opacity: 0; }
+    &[data-type="info"] { --toast-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4M12 8h.01'/%3E%3C/svg%3E"); &::before { color: var(--us-primary-ink); } }
+    &[data-type="success"] { --toast-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E"); &::before { color: var(--us-ink-ok); } }
+    &[data-type="warning"] { --toast-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3M12 9v4M12 17h.01'/%3E%3C/svg%3E"); &::before { color: var(--us-ink-warn); } }
+    &[data-type="error"] { --toast-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m15 9-6 6M9 9l6 6'/%3E%3C/svg%3E"); &::before { color: var(--us-ink-danger); } }
+  }
+
+  [data-slot="toaster"][data-expanded] [data-slot="toaster-toast"]::before { opacity: 1; }
+
   [data-slot="toaster-toast-title"] {
     font-weight: 600;
   }

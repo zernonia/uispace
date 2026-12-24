@@ -18,6 +18,7 @@ import { setupThemePanel, applyUserTheme } from './theme-panel'
 import { getCookie, remembered, setCookie } from './cookies'
 import { setupAnatomy } from './anatomy'
 import { sendPick } from './picks'
+import { wireSoundSwitch } from './site-sound'
 
 applyUserTheme()
 import { promptFor } from '../prompt'
@@ -339,12 +340,15 @@ const stopAll = (list: (() => void)[]) => { for (const stop of list.splice(0)) s
 
 let stopUtilities: (() => void) | undefined
 let stopHeroPicks: (() => void) | undefined
+let stopSound: (() => void) | undefined
 let stopGettingStarted: (() => void) | undefined
 let stopNotFound: (() => void) | undefined
 function teardown() {
   stopUtilities?.()
   stopHeroPicks?.()
   stopHeroPicks = undefined
+  stopSound?.()
+  stopSound = undefined
   stopUtilities = undefined
   stopGettingStarted?.()
   stopGettingStarted = undefined
@@ -830,12 +834,13 @@ function enhance(route: Route) {
   const notFound = route.page === 'missing' || (route.page === 'detail' && !$('.detail', view))
   if (route.page === 'detail' && !notFound) enhanceDetail($('.detail', view)!)
   if (route.page === 'browse') enhanceBrowse($('.browse', view)!)
-  if (['installation', 'ai', 'introduction', 'philosophy', 'getting-started', 'styling', 'css-frameworks', 'animation', 'composition', 'customization', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'agents', 'accessibility', 'changelog', 'compatibility', 'package-sizes', 'cli', 'dark-mode', 'utilities', 'util', 'forms', 'registry', 'llms-txt', 'for', 'compare'].includes(route.page)) {
+  if (['installation', 'ai', 'introduction', 'philosophy', 'getting-started', 'styling', 'css-frameworks', 'animation', 'composition', 'customization', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'agents', 'accessibility', 'changelog', 'compatibility', 'package-sizes', 'cli', 'dark-mode', 'sound', 'utilities', 'util', 'forms', 'registry', 'llms-txt', 'for', 'compare'].includes(route.page)) {
     enhanceSnippets(view)
     wireToc(view)
   }
   if (notFound) enhanceNotFound(view)
   if ($('.hero-tiles', view)) void import('./hero-picks').then((m) => { if ($('.hero-tiles', view)) stopHeroPicks ??= m.mountHeroPicks(view) })
+  if (route.page === 'sound') void import('./sound-demo').then((m) => { if ($('[data-snd]', view)) stopSound ??= m.mountSoundDemo(view) })
   if (route.page === 'agents') void import('./agents-demo').then((m) => m.mountAgentsDemo(view, (el) => mountInto(el, 'rating-summary', fw, stageMounts)))
   if (route.page === 'getting-started') void import('./getting-started').then((m) => (stopGettingStarted = m.mountGettingStarted(view)))
   if (route.page === 'utilities' || route.page === 'util') void import('./utilities').then((m) => (stopUtilities = m.mountUtilities(view)))
@@ -928,6 +933,7 @@ function wireSidebar() {
       themeTimer = setTimeout(remountPreviews, 450)
     },
   })
+  wireSoundSwitch(side)
   revealCurrent(true)
 }
 

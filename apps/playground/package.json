@@ -30,6 +30,7 @@
     "@uispace/react": "workspace:*",
     "@uispace/scenes": "workspace:*",
     "@uispace/solid": "workspace:*",
+    "@uispace/sound": "workspace:*",
     "@uispace/svelte": "workspace:*",
     "@uispace/theme": "workspace:*",
     "@uispace/vue": "workspace:*",

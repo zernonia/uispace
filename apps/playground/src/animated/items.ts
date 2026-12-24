@@ -14,6 +14,7 @@ export const trips: SwipeDeckItem[] = [
 
 export const describe = (e: { item: SwipeDeckItem; dir: 1 | -1 }) => `${e.dir > 0 ? 'Liked' : 'Passed on'} ${e.item.title}`
 
+import type { ToastInput } from '@uispace/core/toaster'
 import type { LightboxItem } from '@uispace/core/lightbox'
 
 export const photos: LightboxItem[] = [
@@ -42,9 +43,11 @@ export const apps: DockItem[] = [
 
 export const money: Intl.NumberFormatOptions = { style: 'currency', currency: 'USD' }
 export const nextValue = (v: number) => Math.round((v + (Math.random() * 2400 - 600)) * 100) / 100
-const messages = [
+const messages: ToastInput[] = [
   { title: 'Event created', description: 'Friday, 10:00 — Design review' },
-  { title: 'Saved', description: 'All changes are synced.' },
+  { type: 'success', title: 'Saved', description: 'All changes are synced.' },
+  { type: 'warning', title: 'You are offline', description: 'Changes will sync when you are back.' },
+  { type: 'error', title: 'Payment failed', description: 'Your card was declined.' },
   { title: 'Invite sent', description: 'Ada will get an email shortly.' },
   { title: 'Copied to clipboard' },
 ]

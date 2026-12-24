@@ -98,6 +98,9 @@ importers:
       '@uispace/solid':
         specifier: workspace:*
         version: link:../../packages/solid
+      '@uispace/sound':
+        specifier: workspace:*
+        version: link:../../packages/sound
       '@uispace/svelte':
         specifier: workspace:*
         version: link:../../packages/svelte
@@ -246,6 +249,9 @@ importers:
       '@uispace/solid':
         specifier: workspace:*
         version: link:../../packages/solid
+      '@uispace/sound':
+        specifier: workspace:*
+        version: link:../../packages/sound
       '@uispace/svelte':
         specifier: workspace:*
         version: link:../../packages/svelte
@@ -466,6 +472,8 @@ importers:
       solid-js:
         specifier: ^2.0.5
         version: 2.0.5
+
+  packages/sound: {}
 
   packages/svelte:
     dependencies:

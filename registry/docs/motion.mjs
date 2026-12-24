@@ -220,7 +220,7 @@ export default {
     related: ['credit-card', 'spotlight', 'magnetic', 'hologram-card'],
   },
   toaster: {
-    intro: ['Stacked toasts. Older ones tuck behind the newest, hovering fans them out and pauses their timers, and each one swipes away sideways. Call `toast({ title })` from anywhere.'],
+    intro: ['Stacked toasts. Older ones tuck behind the newest, hovering fans them out and pauses their timers, and each one swipes away sideways. Call `toast({ title })` from anywhere.', 'Give a toast a `type` (`info`, `success`, `warning` or `error`) for an icon in that colour: `toast({ type: \'success\', title: \'Saved\' })`. With `@uispace/sound` on, each type also has its own sound.'],
     a11y: ['The stack is a labelled `aria-live="polite"` region and each toast a `role="status"`, so messages are read without moving focus.', 'Each toast has a Dismiss button, and hovering or focusing pauses the timers.'],
     props: { store: ['shared', 'A toast store, if you need more than one stack.'] },
     pairs: ['button', 'alert'],
