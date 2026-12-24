@@ -694,7 +694,7 @@
   /* Without an indicator in the list, the selected tab carries the pill itself. */
   /* :where keeps this easy to override, for a component that draws its own pill (pill tabs). */
   :where([data-slot="tabs-list"]:not(:has(> [data-slot="tabs-indicator"][data-visible]))) > [data-slot="tabs-tab"][data-selected] {
-    background: var(--us-pill);
+    background: color-mix(in oklab, var(--us-raised) 90%, white);
     box-shadow: var(--us-inset), var(--us-shadow-sm);
   }
 
@@ -708,7 +708,7 @@
     width: var(--active-tab-width);
     height: var(--active-tab-height);
     border-radius: var(--ui-radius);
-    background: var(--us-pill);
+    background: color-mix(in oklab, var(--us-raised) 90%, white);
     box-shadow: var(--us-inset), var(--us-shadow-sm);
     pointer-events: none;
     transition:
@@ -731,7 +731,7 @@
   [data-slot="segmented-control-indicator"] {
     border-color: transparent;
     border-radius: var(--ui-radius);
-    background: var(--us-pill);
+    background: color-mix(in oklab, var(--us-raised) 90%, white);
     box-shadow: var(--us-inset), var(--us-shadow-sm);
     transition:
       left var(--us-spring-bouncy-duration) var(--us-spring-bouncy),

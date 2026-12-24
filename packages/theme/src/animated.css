@@ -682,7 +682,7 @@
   [data-slot="pill-tabs-pill"] {
     translate: var(--pill-x, 0) 0;
     width: var(--pill-w, 0);
-    background: var(--us-pill);
+    background: color-mix(in oklab, var(--us-raised) 90%, white);
     box-shadow: var(--us-inset), var(--us-shadow-sm);
     transition: var(--pill-transition, translate var(--us-spring-bouncy-duration) var(--us-spring-bouncy), width var(--us-spring-bouncy-duration) var(--us-spring-bouncy));
   }

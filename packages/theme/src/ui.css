@@ -906,7 +906,7 @@
     z-index: -1;
     width: 0;
     border-radius: var(--ui-radius);
-    background: var(--us-pill);
+    background: color-mix(in oklab, var(--us-raised) 90%, white);
     box-shadow: var(--us-inset), var(--us-shadow-sm);
     opacity: 0;
   }
@@ -932,7 +932,7 @@
     }
 
     [data-multiple] &[aria-pressed="true"] {
-      background: var(--us-pill);
+      background: color-mix(in oklab, var(--us-raised) 90%, white);
       box-shadow: var(--us-inset), var(--us-shadow-sm);
       color: var(--us-primary-ink);
     }
