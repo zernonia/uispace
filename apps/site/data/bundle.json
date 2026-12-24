@@ -45,8 +45,8 @@
       "label": "Everything in the root",
       "pkg": "@uispace/core",
       "code": "import * as all from '@uispace/core'",
-      "bytes": 188778,
-      "gzip": 65152,
+      "bytes": 188803,
+      "gzip": 65162,
       "whole": true
     },
     {
@@ -139,28 +139,28 @@
     }
   ],
   "theme": {
-    "bytes": 719294,
-    "gzip": 120274,
+    "bytes": 722529,
+    "gzip": 120980,
     "files": [
       {
         "file": "blocks-4.css",
-        "bytes": 99913,
+        "bytes": 99931,
         "gzip": 17946
       },
       {
         "file": "ui-4.css",
-        "bytes": 83162,
-        "gzip": 15609
+        "bytes": 83500,
+        "gzip": 15696
       },
       {
         "file": "ui.css",
-        "bytes": 44428,
-        "gzip": 9128
+        "bytes": 44693,
+        "gzip": 9175
       },
       {
         "file": "blocks-2.css",
-        "bytes": 42937,
-        "gzip": 8472
+        "bytes": 42834,
+        "gzip": 8457
       },
       {
         "file": "loaders.css",
@@ -169,8 +169,8 @@
       },
       {
         "file": "blocks-5.css",
-        "bytes": 41721,
-        "gzip": 7460
+        "bytes": 41873,
+        "gzip": 7479
       },
       {
         "file": "blocks-6.css",
@@ -179,8 +179,8 @@
       },
       {
         "file": "animated.css",
-        "bytes": 33180,
-        "gzip": 6929
+        "bytes": 33417,
+        "gzip": 6967
       },
       {
         "file": "blocks.css",
@@ -189,13 +189,13 @@
       },
       {
         "file": "charts-2.css",
-        "bytes": 29025,
-        "gzip": 5211
+        "bytes": 29301,
+        "gzip": 5284
       },
       {
         "file": "data.css",
-        "bytes": 23881,
-        "gzip": 5077
+        "bytes": 23900,
+        "gzip": 5082
       },
       {
         "file": "charts.css",
@@ -208,6 +208,11 @@
         "gzip": 4354
       },
       {
+        "file": "controls.css",
+        "bytes": 17408,
+        "gzip": 3605
+      },
+      {
         "file": "canvas.css",
         "bytes": 15151,
         "gzip": 3503
@@ -218,14 +223,9 @@
         "gzip": 3464
       },
       {
-        "file": "controls.css",
-        "bytes": 16119,
-        "gzip": 3379
-      },
-      {
         "file": "extras.css",
-        "bytes": 13509,
-        "gzip": 2984
+        "bytes": 13858,
+        "gzip": 3035
       },
       {
         "file": "flow.css",
@@ -234,18 +234,18 @@
       },
       {
         "file": "blocks-maps.css",
-        "bytes": 8153,
-        "gzip": 1942
+        "bytes": 8172,
+        "gzip": 1949
       },
       {
         "file": "surfaces.css",
-        "bytes": 6868,
-        "gzip": 1604
+        "bytes": 7141,
+        "gzip": 1674
       },
       {
         "file": "motion.css",
-        "bytes": 6223,
-        "gzip": 1510
+        "bytes": 6267,
+        "gzip": 1529
       },
       {
         "file": "templates.css",
@@ -264,8 +264,8 @@
       },
       {
         "file": "focus.css",
-        "bytes": 3267,
-        "gzip": 931
+        "bytes": 3326,
+        "gzip": 938
       },
       {
         "file": "helpers.css",
@@ -279,12 +279,12 @@
       "name": "@uispace/core",
       "version": "0.3.5",
       "description": "Framework-free motion and gesture core for uispace.",
-      "packed": 510288,
-      "unpacked": 2398778,
+      "packed": 510419,
+      "unpacked": 2399024,
       "files": 618,
       "parts": {
-        "code": 1191955,
-        "docs": 1146702,
+        "code": 1192303,
+        "docs": 1146600,
         "skill": 17232,
         "other": 42889
       },
@@ -301,11 +301,11 @@
       "name": "@uispace/theme",
       "version": "0.3.5",
       "description": "uispace's soft, tactile theme for UI SDK components in every framework, with spring motion built in.",
-      "packed": 150534,
-      "unpacked": 903471,
+      "packed": 151946,
+      "unpacked": 909016,
       "files": 30,
       "parts": {
-        "code": 900697,
+        "code": 906242,
         "docs": 0,
         "skill": 0,
         "other": 2774
@@ -320,11 +320,11 @@
       "name": "@uispace/scenes",
       "version": "0.3.5",
       "description": "uispace scenes: open WebGL and Three.js backgrounds and objects, and the engine they share (one WebGL context for any number of scenes).",
-      "packed": 31681,
-      "unpacked": 110425,
+      "packed": 31678,
+      "unpacked": 110446,
       "files": 58,
       "parts": {
-        "code": 104687,
+        "code": 104708,
         "docs": 0,
         "skill": 0,
         "other": 5738
@@ -342,7 +342,7 @@
       "name": "@uispace/maps",
       "version": "0.3.5",
       "description": "uispace maps: drawn world maps (d3-geo) and tile maps (MapLibre), and the blocks built on them.",
-      "packed": 33666,
+      "packed": 33664,
       "unpacked": 144486,
       "files": 49,
       "parts": {
