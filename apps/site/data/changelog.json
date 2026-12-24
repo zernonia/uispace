@@ -1,7 +1,25 @@
 [
  {
+  "date": "2026-12-24",
+  "notes": [
+   {
+    "text": "Add @uispace/sound: one call gives every component a sound",
+    "kind": "new",
+    "pro": false,
+    "commit": "2ebb2c7"
+   }
+  ],
+  "added": []
+ },
+ {
   "date": "2026-12-23",
   "notes": [
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "0bb94b5"
+   },
    {
     "text": "Home: count of who picked each framework, and a wave when you pick",
     "kind": "improved",
