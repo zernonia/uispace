@@ -5,4 +5,7 @@
   let value = $state(100)
 </script>
 
-<ProgressRing value={value} />
+<div class="demo-scene scene-ring">
+  <span class="scene-who"><b>Reading goal</b><small>12 books this year</small></span>
+  <ProgressRing value={value} />
+</div>

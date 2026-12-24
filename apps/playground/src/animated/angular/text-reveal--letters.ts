@@ -7,7 +7,7 @@ import { lines, nextLine } from '../items'
   selector: 'demo-text-reveal--letters',
   imports: [TextReveal],
   template: `
-    <div class="demo-scene scene-hero">
+    <div class="demo-scene scene-hero scene-photo scene-photo-words">
       <small class="scene-eyebrow">Our manifesto</small>
       <div data-slot="stack">
         <us-text-reveal [text]="line()" [by]="'letter'"></us-text-reveal>

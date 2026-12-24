@@ -5,6 +5,9 @@ import { ProgressRing } from '@registry/solid/progress-ring'
 export function Example() {
   const [value, setValue] = createSignal(100)
   return (
-    <ProgressRing value={value()} />
+    <div class="demo-scene scene-ring">
+      <span class="scene-who"><b>Reading goal</b><small>12 books this year</small></span>
+      <ProgressRing value={value()} />
+    </div>
   )
 }

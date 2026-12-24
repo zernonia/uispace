@@ -56,7 +56,7 @@ import { type DialogContentState } from "@ui-sdk/angular/dialog"
           </div>
           <div data-slot="row">
             <button uiAlertDialogClose>Cancel</button>
-            <button uiAlertDialogClose data-variant="solid" value="confirm">
+            <button uiAlertDialogClose data-variant="destructive" value="confirm">
               Delete
             </button>
           </div>

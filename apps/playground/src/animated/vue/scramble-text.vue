@@ -8,8 +8,11 @@ const line = ref(lines[1])
 </script>
 
 <template>
-  <div data-slot="stack">
-    <ScrambleText :text="line" />
-    <div data-slot="controls"><button type="button" @click="line = nextLine(line)">Next line</button></div>
+  <div class="demo-scene scene-hero scene-departures">
+    <small class="scene-eyebrow">Now boarding</small>
+    <div data-slot="stack">
+      <ScrambleText :text="line" />
+      <div data-slot="controls"><button type="button" @click="line = nextLine(line)">Next line</button></div>
+    </div>
   </div>
 </template>

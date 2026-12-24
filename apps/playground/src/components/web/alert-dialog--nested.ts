@@ -33,7 +33,7 @@ function mount(root: HTMLElement) {
                   <button>Go Back</button>
                 </ui-alert-dialog-close>
                 <ui-alert-dialog-close value="confirm">
-                  <button data-variant="solid">Delete Workspace</button>
+                  <button data-variant="destructive">Delete Workspace</button>
                 </ui-alert-dialog-close>
               </div>
             </ui-alert-dialog-content>

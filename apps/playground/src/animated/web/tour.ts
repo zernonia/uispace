@@ -7,7 +7,7 @@ export function mount(root: HTMLElement) {
   defineTour()
 
   const el = document.createElement('us-tour') as TourElement
-  el.innerHTML = "<div class=\"tour-demo\"><span class=\"tour-demo-logo\">◆</span><span class=\"tour-demo-search\">Search…</span><button class=\"tour-demo-new\" type=\"button\">+ New</button><span class=\"tour-demo-avatar\" data-who=\"ada\"></span></div>"
+  el.innerHTML = "<div class=\"tour-demo\"><span class=\"tour-demo-logo\">◆</span><span class=\"tour-demo-search\">Search…</span><button class=\"tour-demo-new\" type=\"button\">+ New</button><span class=\"tour-demo-avatar\" data-who=\"ada\"></span><span class=\"tour-demo-grid\"><i></i><i></i><i></i></span></div>"
   const apply = () => {
     el.steps = tourSteps
   }

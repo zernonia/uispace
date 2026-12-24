@@ -6,6 +6,9 @@ import { useLog } from '../../components/react/log'
 export function Example() {
   const log = useLog()
   return (
-    <Timer duration={10} onComplete={(e) => log(`${e.duration}s are up`)} />
+    <div className="demo-scene scene-ring">
+      <span className="scene-who"><b>🍵 Green tea</b><small>Steep, then pour</small></span>
+      <Timer duration={10} onComplete={(e) => log(`${e.duration}s are up`)} />
+    </div>
   )
 }

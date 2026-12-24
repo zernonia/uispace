@@ -8,7 +8,7 @@ import { Ripple } from '@registry/angular/ripple'
   template: `
     <div class="demo-scene scene-deploy">
       <span class="scene-who"><b>Hold to confirm</b><small>Deletes 14 archived projects</small></span>
-      <us-ripple><button type="button" data-slot="button" data-variant="solid">Press and hold</button></us-ripple>
+      <us-ripple><button type="button" data-slot="button" data-variant="destructive">Press and hold</button></us-ripple>
     </div>
   `,
 })

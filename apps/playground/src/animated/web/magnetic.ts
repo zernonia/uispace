@@ -18,7 +18,7 @@ export function mount(root: HTMLElement) {
 // The demo's scene: static markup around the component.
 function place(root: HTMLElement, node: HTMLElement) {
   const scene = document.createElement('div')
-  scene.className = "demo-scene scene-canvas"
+  scene.className = "demo-scene scene-canvas scene-photo"
   scene.innerHTML = "<p class=\"scene-hint\">Move the pointer close: the button leans toward it</p><i data-demo-here></i>"
   scene.querySelector('[data-demo-here]')!.replaceWith(node)
   root.append(scene)

@@ -80,7 +80,7 @@ for (const fw of FRAMEWORKS) {
     assert.equal((await b.page.$$('#breadcrumb [data-slot=breadcrumb-item]')).length, 5, 'and unfolds on click')
 
     await visit('card')
-    assert.equal(await textOf('#card [data-slot=card-title]'), 'Upgrade to Team')
+    assert.equal(await textOf('#card [data-slot=card-title]'), 'Cabin in Lofoten')
     assert.equal(await has('#card [data-slot=card-footer]:not([data-us-empty])'), true)
 
     await visit('empty')

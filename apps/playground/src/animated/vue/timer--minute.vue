@@ -8,5 +8,8 @@ const log = useLog()
 </script>
 
 <template>
-  <Timer :duration="60" @complete="(e) => log(`${e.duration}s are up`)" />
+  <div class="demo-scene scene-ring">
+    <span class="scene-who"><b>🍵 Green tea</b><small>Steep, then pour</small></span>
+    <Timer :duration="60" @complete="(e) => log(`${e.duration}s are up`)" />
+  </div>
 </template>

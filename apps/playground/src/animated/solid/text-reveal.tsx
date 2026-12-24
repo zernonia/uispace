@@ -6,7 +6,7 @@ import { lines, nextLine } from '../items'
 export function Example() {
   const [line, setLine] = createSignal(lines[0])
   return (
-    <div class="demo-scene scene-hero">
+    <div class="demo-scene scene-hero scene-photo scene-photo-words">
       <small class="scene-eyebrow">Our manifesto</small>
       <div data-slot="stack">
         <TextReveal text={line()} />

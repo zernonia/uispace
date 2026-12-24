@@ -21,5 +21,5 @@ export default defineComponent({
       el('button', { type: 'button', 'data-slot': 'radial-menu-item', ':aria-label': 'item.label', ':title': 'item.label', ':tabindex': 'state.open ? 0 : -1', '--angle': 'item.angle', '--i': 'item.i', '@click': 'controller.select(item.id)' }, [text('item.icon')])),
     el('button', { type: 'button', 'data-slot': 'radial-menu-trigger', 'aria-label': 'Actions', ':aria-expanded': "state.open ? 'true' : 'false'", '@click': 'controller.toggle()' }),
   ]),
-  demo: { scene: { class: 'scene-canvas', before: '<p class="scene-hint">Press + for quick actions</p>' }, imports: ['actions'], props: { items: 'actions' }, events: { select: '`${e.item.label}`' } },
+  demo: { scene: { class: 'scene-canvas scene-photo scene-photo-dusk', before: '<p class="scene-hint">Press + for quick actions</p>' }, imports: ['actions'], props: { items: 'actions' }, events: { select: '`${e.item.label}`' } },
 })

@@ -7,9 +7,9 @@
   } from "@ui-sdk/svelte/collapsible"
 
   const items = [
-    { name: "Linen shirt", price: "$48.00" },
-    { name: "Canvas tote", price: "$18.00" },
-    { name: "Wool socks", price: "$18.00" },
+    { name: "👕 Linen shirt", price: "$48.00" },
+    { name: "👜 Canvas tote", price: "$18.00" },
+    { name: "🧦 Wool socks", price: "$18.00" },
   ]
 </script>
 

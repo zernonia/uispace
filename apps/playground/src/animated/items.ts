@@ -244,12 +244,12 @@ export const terminalLines = [
   { id: 't6', kind: 'success' as const, text: '➜ Local: http://localhost:5173/' },
 ]
 export const chatMessages = [
-  { id: 'm1', from: 'them' as const, text: 'Did the Angular build pass?', time: '9:41' },
-  { id: 'm2', from: 'me' as const, text: 'Yes, all six frameworks green.', time: '9:42' },
-  { id: 'm3', from: 'me' as const, text: 'Shipping the kanban next 🚀', time: '9:42' },
+  { id: 'm1', from: 'them' as const, text: 'Did you book the ryokan?', time: '9:41' },
+  { id: 'm2', from: 'me' as const, text: 'Booked, garden view 🌸', time: '9:42' },
+  { id: 'm3', from: 'me' as const, text: 'Packing snacks first 🍡', time: '9:42' },
 ]
 export const addReply = <T extends { id: string }>(list: T[]) =>
-  [...list, { id: `m${list.length + 1}`, from: list.length % 2 ? 'them' : 'me', text: list.length % 2 ? 'Nice, the springs feel great.' : 'Thanks! Next up: the tour.', time: '9:43' }] as T[]
+  [...list, { id: `m${list.length + 1}`, from: list.length % 2 ? 'them' : 'me', text: list.length % 2 ? 'Perfect. See you at the station 🚄' : 'Can’t wait!', time: '9:43' }] as T[]
 export const limelightItems = [
   { id: 'home', label: 'Home', icon: '⌂' },
   { id: 'search', label: 'Search', icon: '⌕' },
@@ -263,10 +263,10 @@ export const tooltipPeople = [
   { id: 'p4', name: 'Mia Tan', role: 'Product', initials: 'MT', color: 'oklch(0.5 0.14 140)', image: faceN(10) },
 ]
 export const pinItems = [
-  { id: 'p-a', title: 'Launch checklist', meta: 'Edited 2h ago', pinned: true },
-  { id: 'p-b', title: 'Pricing page copy', meta: 'Edited yesterday' },
-  { id: 'p-c', title: 'Spring tokens', meta: 'Edited 3 days ago' },
-  { id: 'p-d', title: 'Angular notes', meta: 'Edited last week' },
+  { id: 'p-a', title: '🚀 Launch checklist', meta: 'Edited 2h ago', pinned: true },
+  { id: 'p-b', title: '💸 Pricing page copy', meta: 'Edited yesterday' },
+  { id: 'p-c', title: '🌷 Spring campaign', meta: 'Edited 3 days ago' },
+  { id: 'p-d', title: '🎧 Podcast ideas', meta: 'Edited last week' },
 ]
 export const dataEntries = [
   { id: 'd1', label: 'Status', value: 'Active', tone: 'ok' as const },

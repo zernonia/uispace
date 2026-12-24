@@ -6,9 +6,12 @@ import { ProgressRing } from '@registry/angular/progress-ring'
   selector: 'demo-progress-ring',
   imports: [ProgressRing],
   template: `
-    <div data-slot="stack">
-      <us-progress-ring [value]="value()"></us-progress-ring>
-      <div data-slot="controls"><button type="button" (click)="value.set(Math.round(Math.random() * 100))">Shuffle</button></div>
+    <div class="demo-scene scene-ring">
+      <span class="scene-who"><b>Reading goal</b><small>12 books this year</small></span>
+      <div data-slot="stack">
+        <us-progress-ring [value]="value()"></us-progress-ring>
+        <div data-slot="controls"><button type="button" (click)="value.set(Math.round(Math.random() * 100))">Shuffle</button></div>
+      </div>
     </div>
   `,
 })

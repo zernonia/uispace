@@ -6,5 +6,5 @@ import Card from '@registry/vue/card.vue'
 </script>
 
 <template>
-  <Card><p class="card-demo">Ten seats, shared libraries and a private Figma kit.</p><template #title><span>Upgrade to Team</span></template><template #description><span>Shared libraries for everyone, every framework.</span></template><template #action><span data-slot="badge" data-variant="solid">$24</span></template><template #footer><button data-slot="button" type="button">Upgrade</button></template></Card>
+  <Card><div class="card-demo"><img class="card-demo-photo" alt="" src="https://images.unsplash.com/photo-1508592931388-95bc7b61033d?auto=format&amp;fit=crop&amp;w=720&amp;h=360&amp;q=75" /><span>On the edge of a quiet fjord, with a sauna and a rowing boat.</span></div><template #title><span>Cabin in Lofoten</span></template><template #description><span>Two nights, 11 to 13 March</span></template><template #action><span data-slot="badge" >★ 4.9</span></template><template #footer><button data-slot="button" data-variant="solid" type="button">Reserve for $240</button></template></Card>
 </template>

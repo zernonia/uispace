@@ -32,7 +32,7 @@ import {
         </div>
         <div data-slot="row">
           <button uiAlertDialogClose>Cancel</button>
-          <button uiAlertDialogClose data-variant="solid" value="confirm">
+          <button uiAlertDialogClose data-variant="destructive" value="confirm">
             Leave
           </button>
         </div>

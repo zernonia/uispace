@@ -5,7 +5,7 @@
 
 </script>
 
-<div class="demo-scene scene-canvas">
+<div class="demo-scene scene-canvas scene-photo">
   <p class="scene-hint">Move the pointer close: the button leans toward it</p>
   <Magnetic strength={0.8}><button type="button" data-slot="button" data-variant="solid">Hover near me</button></Magnetic>
 </div>

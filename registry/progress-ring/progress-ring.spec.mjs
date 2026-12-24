@@ -15,5 +15,5 @@ export default defineComponent({
   template: el('div', { 'data-slot': 'progress-ring', ref: 'root', role: 'progressbar', 'aria-label': 'Progress', 'aria-valuemin': '0', ':aria-valuemax': 'state.max', ':aria-valuenow': 'state.value' }, [
     el('span', { 'data-slot': 'progress-ring-value' }, [text('state.label')]),
   ]),
-  demo: { state: { value: '42' }, props: { value: 'value' }, controls: [{ label: 'Shuffle', set: ['value', 'Math.round(Math.random() * 100)'] }] },
+  demo: { scene: { class: 'scene-ring', before: '<span class="scene-who"><b>Reading goal</b><small>12 books this year</small></span>' }, state: { value: '42' }, props: { value: 'value' }, controls: [{ label: 'Shuffle', set: ['value', 'Math.round(Math.random() * 100)'] }] },
 })

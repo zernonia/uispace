@@ -7,8 +7,11 @@ const value = ref(42)
 </script>
 
 <template>
-  <div data-slot="stack">
-    <ProgressRing :value="value" />
-    <div data-slot="controls"><button type="button" @click="value = Math.round(Math.random() * 100)">Shuffle</button></div>
+  <div class="demo-scene scene-ring">
+    <span class="scene-who"><b>Reading goal</b><small>12 books this year</small></span>
+    <div data-slot="stack">
+      <ProgressRing :value="value" />
+      <div data-slot="controls"><button type="button" @click="value = Math.round(Math.random() * 100)">Shuffle</button></div>
+    </div>
   </div>
 </template>

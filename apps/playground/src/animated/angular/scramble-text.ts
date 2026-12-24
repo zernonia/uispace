@@ -7,9 +7,12 @@ import { lines, nextLine } from '../items'
   selector: 'demo-scramble-text',
   imports: [ScrambleText],
   template: `
-    <div data-slot="stack">
-      <us-scramble-text [text]="line()"></us-scramble-text>
-      <div data-slot="controls"><button type="button" (click)="line.set(nextLine(line()))">Next line</button></div>
+    <div class="demo-scene scene-hero scene-departures">
+      <small class="scene-eyebrow">Now boarding</small>
+      <div data-slot="stack">
+        <us-scramble-text [text]="line()"></us-scramble-text>
+        <div data-slot="controls"><button type="button" (click)="line.set(nextLine(line()))">Next line</button></div>
+      </div>
     </div>
   `,
 })

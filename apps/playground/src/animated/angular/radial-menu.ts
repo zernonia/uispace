@@ -8,7 +8,7 @@ import { actions } from '../items'
   selector: 'demo-radial-menu',
   imports: [RadialMenu],
   template: `
-    <div class="demo-scene scene-canvas">
+    <div class="demo-scene scene-canvas scene-photo scene-photo-dusk">
       <p class="scene-hint">Press + for quick actions</p>
       <us-radial-menu [items]="actions" (select)="onSelect($event)"></us-radial-menu>
     </div>

@@ -32,7 +32,7 @@ function Example() {
             </AlertDialogDescription>
           </div>
           <AlertDialogClose
-            data-variant="solid"
+            data-variant="destructive"
             value="confirm"
             action={deleteProject}
             render={(props, state) => (

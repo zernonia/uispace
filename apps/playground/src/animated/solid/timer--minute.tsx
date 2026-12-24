@@ -5,6 +5,9 @@ import { useLog } from '../../components/solid/log'
 export function Example() {
   const log = useLog()
   return (
-    <Timer duration={60} onComplete={(e) => log(`${e.duration}s are up`)} />
+    <div class="demo-scene scene-ring">
+      <span class="scene-who"><b>🍵 Green tea</b><small>Steep, then pour</small></span>
+      <Timer duration={60} onComplete={(e) => log(`${e.duration}s are up`)} />
+    </div>
   )
 }

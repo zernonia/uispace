@@ -7,9 +7,12 @@ import { thought } from '../items'
   selector: 'demo-reasoning--done',
   imports: [Reasoning],
   template: `
-    <div data-slot="stack">
-      <us-reasoning [text]="thought" [streaming]="streaming()" [duration]="4"></us-reasoning>
-      <div data-slot="controls"><button type="button" (click)="streaming.set(!streaming())">Toggle streaming</button></div>
+    <div class="demo-scene scene-answer">
+      <p class="scene-ask">Why does the motion feel the same everywhere?</p>
+      <div data-slot="stack">
+        <us-reasoning [text]="thought" [streaming]="streaming()" [duration]="4"></us-reasoning>
+        <div data-slot="controls"><button type="button" (click)="streaming.set(!streaming())">Toggle streaming</button></div>
+      </div>
     </div>
   `,
 })

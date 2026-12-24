@@ -6,6 +6,9 @@ import { ProgressRing } from '@registry/react/progress-ring'
 export function Example() {
   const [value, setValue] = useState(100)
   return (
-    <ProgressRing value={value} />
+    <div className="demo-scene scene-ring">
+      <span className="scene-who"><b>Reading goal</b><small>12 books this year</small></span>
+      <ProgressRing value={value} />
+    </div>
   )
 }

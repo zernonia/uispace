@@ -6,7 +6,7 @@ import { actions } from '../items'
 export function Example() {
   const log = useLog()
   return (
-    <div class="demo-scene scene-canvas">
+    <div class="demo-scene scene-canvas scene-photo scene-photo-dusk">
       <p class="scene-hint">Press + for quick actions</p>
       <RadialMenu items={actions} onSelect={(e) => log(`${e.item.label}`)} />
     </div>

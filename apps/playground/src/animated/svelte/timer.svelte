@@ -7,4 +7,7 @@
 
 </script>
 
-<Timer duration={10} oncomplete={(e) => log(`${e.duration}s are up`)} />
+<div class="demo-scene scene-ring">
+  <span class="scene-who"><b>🍵 Green tea</b><small>Steep, then pour</small></span>
+  <Timer duration={10} oncomplete={(e) => log(`${e.duration}s are up`)} />
+</div>

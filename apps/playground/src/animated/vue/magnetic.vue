@@ -6,7 +6,7 @@ import Magnetic from '@registry/vue/magnetic.vue'
 </script>
 
 <template>
-  <div class="demo-scene scene-canvas">
+  <div class="demo-scene scene-canvas scene-photo">
     <p class="scene-hint">Move the pointer close: the button leans toward it</p>
     <Magnetic><button type="button" data-slot="button" data-variant="solid">Hover near me</button></Magnetic>
   </div>

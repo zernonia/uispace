@@ -7,9 +7,12 @@ import { stepsList } from '../items'
   selector: 'demo-steps',
   imports: [Steps],
   template: `
-    <div data-slot="stack">
-      <us-steps [items]="stepsList" [current]="current()"></us-steps>
-      <div data-slot="controls"><button type="button" (click)="current.set(Math.max(0, current() - 1))">Back</button><button type="button" (click)="current.set(Math.min(3, current() + 1))">Next</button></div>
+    <div class="demo-scene scene-steps">
+      <span class="scene-who"><b>Set up your account</b><small>About two minutes left</small></span>
+      <div data-slot="stack">
+        <us-steps [items]="stepsList" [current]="current()"></us-steps>
+        <div data-slot="controls"><button type="button" (click)="current.set(Math.max(0, current() - 1))">Back</button><button type="button" (click)="current.set(Math.min(3, current() + 1))">Next</button></div>
+      </div>
     </div>
   `,
 })

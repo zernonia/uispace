@@ -21,6 +21,7 @@ export default defineComponent({
       ])),
   ]),
   demo: {
+    scene: { class: 'scene-steps', before: '<span class="scene-who"><b>Set up your account</b><small>About two minutes left</small></span>' },
     imports: ['stepsList'],
     state: { current: '1' },
     props: { items: 'stepsList', current: 'current' },

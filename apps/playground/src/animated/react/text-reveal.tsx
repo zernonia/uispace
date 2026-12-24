@@ -7,7 +7,7 @@ import { lines, nextLine } from '../items'
 export function Example() {
   const [line, setLine] = useState(lines[0])
   return (
-    <div className="demo-scene scene-hero">
+    <div className="demo-scene scene-hero scene-photo scene-photo-words">
       <small className="scene-eyebrow">Our manifesto</small>
       <div data-slot="stack">
         <TextReveal text={line} />

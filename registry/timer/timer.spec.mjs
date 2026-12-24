@@ -26,5 +26,5 @@ export default defineComponent({
       el('button', { type: 'button', 'data-slot': 'timer-reset', '@click': 'controller.reset()' }, ['Reset']),
     ]),
   ]),
-  demo: { props: { duration: '10' }, events: { complete: '`${e.duration}s are up`' } },
+  demo: { scene: { class: 'scene-ring', before: '<span class="scene-who"><b>🍵 Green tea</b><small>Steep, then pour</small></span>' }, props: { duration: '10' }, events: { complete: '`${e.duration}s are up`' } },
 })

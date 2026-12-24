@@ -31,5 +31,5 @@ export default defineComponent({
       el('div', { 'data-slot': 'reasoning-content' }, [el('p', {}, [text('state.text')])]),
     ]),
   ]),
-  demo: { imports: ['thought'], state: { streaming: 'true' }, props: { text: 'thought', streaming: 'streaming' }, controls: [{ label: 'Toggle streaming', set: ['streaming', '!streaming'] }] },
+  demo: { scene: { class: 'scene-answer', before: '<p class="scene-ask">Why does the motion feel the same everywhere?</p>' }, imports: ['thought'], state: { streaming: 'true' }, props: { text: 'thought', streaming: 'streaming' }, controls: [{ label: 'Toggle streaming', set: ['streaming', '!streaming'] }] },
 })

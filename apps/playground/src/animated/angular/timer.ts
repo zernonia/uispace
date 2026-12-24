@@ -7,7 +7,10 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-timer',
   imports: [Timer],
   template: `
-    <us-timer [duration]="10" (complete)="onComplete($event)"></us-timer>
+    <div class="demo-scene scene-ring">
+      <span class="scene-who"><b>🍵 Green tea</b><small>Steep, then pour</small></span>
+      <us-timer [duration]="10" (complete)="onComplete($event)"></us-timer>
+    </div>
   `,
 })
 export class Example {

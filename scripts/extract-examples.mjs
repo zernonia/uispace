@@ -71,6 +71,10 @@ const REWRITE = {
   avatar: (code) => code.replaceAll('https://github.com/shadcn.png', '/demo/ada.jpg').replace(/name: "shadcn"/, 'name: "Ada Lovelace"').replace(/alt="shadcn"/g, 'alt="Ada Lovelace"').replace(/>CN</, '>AL<').replace(/>shadcn</, '>Ada Lovelace<'),
   // A real photo to crop, a clear main action, and a few toppings that look like themselves.
   'image-cropper': (code) => code.replace(/`data:image\/svg\+xml,\$\{encodeURIComponent\([\s\S]*?\)\}`/, '"/demo/fuji.jpg"').replaceAll('Mountains at sunset', 'Mount Fuji at sunset'),
+  // A delete is red, a save is filled, and plans and parcels are easy to tell apart.
+  'alert-dialog': (code) => code.replace(/data-variant="solid"(\s+)value="confirm"/, 'data-variant="destructive"$1value="confirm"').replace(/(<ui-alert-dialog-close value="confirm">\s*<button)(?: data-variant="solid")?/, '$1 data-variant="destructive"'),
+  radio: (code) => code.replace(/label: "Hobby"/, 'label: "🌱 Hobby"').replace(/label: "Pro"/, 'label: "⚡ Pro"').replace(/label: "Enterprise"/, 'label: "🏢 Enterprise"'),
+  collapsible: (code) => code.replace(/"Linen shirt"/, '"👕 Linen shirt"').replace(/"Canvas tote"/, '"👜 Canvas tote"').replace(/"Wool socks"/, '"🧦 Wool socks"'),
   checkbox: (code) => code.replace(/label: "Cheese"/, 'label: "🧀 Cheese"').replace(/label: "Mushrooms"/, 'label: "🍄 Mushrooms"').replace(/label: "Olives"/, 'label: "🫒 Olives"').replace(/label: "Peppers"/, 'label: "🌶️ Peppers"'),
   'color-picker': (code) => code
     .replace(/space="oklch"/, 'space="hsv" format="hex"')

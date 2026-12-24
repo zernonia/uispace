@@ -41,7 +41,7 @@ import {
               <button
                 uiAlertDialogClose
                 #alertDialogClose="uiAlertDialogClose"
-                data-variant="solid"
+                data-variant="destructive"
                 value="confirm"
                 (action)="$event.waitUntil(deleteProject())"
               >

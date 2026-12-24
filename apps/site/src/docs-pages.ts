@@ -252,6 +252,7 @@ export const RELEASES: Release[] = [
     highlights: [
       'Kanban cards take an `image`, a tag `hue` and `people`. Sortable rows take an `image` and `meta`. Spotlight cards take an `icon` and `hue`. Data list rows take a `tone`.',
       'A listbox now shows its selected row.',
+      'A closed branch in a tree points along its row, where it used to point up.',
       'The window buttons in browser tabs no longer squash when there is little room.',
     ],
   },

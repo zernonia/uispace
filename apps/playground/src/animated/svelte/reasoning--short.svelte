@@ -6,7 +6,10 @@
   let streaming = $state(true)
 </script>
 
-<div data-slot="stack">
-  <Reasoning text={shortThought} streaming={streaming} />
-  <div data-slot="controls"><button type="button" onclick={() => (streaming = !streaming)}>Toggle streaming</button></div>
+<div class="demo-scene scene-answer">
+  <p class="scene-ask">Why does the motion feel the same everywhere?</p>
+  <div data-slot="stack">
+    <Reasoning text={shortThought} streaming={streaming} />
+    <div data-slot="controls"><button type="button" onclick={() => (streaming = !streaming)}>Toggle streaming</button></div>
+  </div>
 </div>

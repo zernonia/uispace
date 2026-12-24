@@ -67,7 +67,7 @@
         </div>
         <div data-slot="row">
           <AlertDialogClose>Cancel</AlertDialogClose>
-          <AlertDialogClose data-variant="solid" value="confirm"
+          <AlertDialogClose data-variant="destructive" value="confirm"
             >Delete</AlertDialogClose
           >
         </div>

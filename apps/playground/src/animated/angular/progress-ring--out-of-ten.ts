@@ -6,7 +6,10 @@ import { ProgressRing } from '@registry/angular/progress-ring'
   selector: 'demo-progress-ring--out-of-ten',
   imports: [ProgressRing],
   template: `
-    <us-progress-ring [value]="value()" [max]="10"></us-progress-ring>
+    <div class="demo-scene scene-ring">
+      <span class="scene-who"><b>Reading goal</b><small>12 books this year</small></span>
+      <us-progress-ring [value]="value()" [max]="10"></us-progress-ring>
+    </div>
   `,
 })
 export class Example {

@@ -24,9 +24,10 @@ export default defineComponent({
       el('div', { 'data-slot': 'skeleton-content' }, [slot('default', null)])),
   ]),
   demo: {
+    scene: { class: 'scene-steps' },
     state: { loading: 'true' },
     props: { loading: 'loading', lines: '3', avatar: 'true' },
-    content: '<div class="skeleton-demo"><span class="skeleton-demo-avatar">Z</span><div><b>zernonia</b><p>Shipped 20 more Pro scenes today.</p></div></div>',
+    content: '<div class="skeleton-demo"><span class="skeleton-demo-avatar" data-who="maya"></span><div><b>Maya Chen</b><p>Back from Kyoto with 900 photos and one very full suitcase.</p></div></div>',
     controls: [{ label: 'Toggle loading', set: ['loading', '!loading'] }],
   },
 })

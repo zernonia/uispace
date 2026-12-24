@@ -14,5 +14,5 @@ export default defineComponent({
     each('char', 'state.chars', 'char.key',
       el('span', { 'data-slot': 'scramble-text-char', 'aria-hidden': 'true', ':data-settled': "char.settled ? '' : undefined" }, [text('char.char')])),
   ]),
-  demo: { imports: ['lines', 'nextLine'], state: { line: 'lines[1]' }, props: { text: 'line' }, controls: [{ label: 'Next line', set: ['line', 'nextLine(line)'] }] },
+  demo: { scene: { class: 'scene-hero scene-departures', before: '<small class="scene-eyebrow">Now boarding</small>' }, imports: ['lines', 'nextLine'], state: { line: 'lines[1]' }, props: { text: 'line' }, controls: [{ label: 'Next line', set: ['line', 'nextLine(line)'] }] },
 })

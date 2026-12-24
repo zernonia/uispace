@@ -9,7 +9,7 @@ const log = useLog()
 </script>
 
 <template>
-  <div class="demo-scene scene-canvas">
+  <div class="demo-scene scene-canvas scene-photo scene-photo-dusk">
     <p class="scene-hint">Press + for quick actions</p>
     <RadialMenu :items="actionsMore" @select="(e) => log(`${e.item.label}`)" />
   </div>

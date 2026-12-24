@@ -31,7 +31,7 @@
           history for everyone on your team.
         </AlertDialogDescription>
       </div>
-      <AlertDialogClose data-variant="solid" value="confirm" action={deleteProject}>
+      <AlertDialogClose data-variant="destructive" value="confirm" action={deleteProject}>
         {#snippet render({ props, state })}
           <div data-slot="stack">
             <p data-slot="hint" role="alert">

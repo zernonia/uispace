@@ -8,8 +8,11 @@ const streaming = ref(false)
 </script>
 
 <template>
-  <div data-slot="stack">
-    <Reasoning :text="thought" :streaming="streaming" :duration="4" />
-    <div data-slot="controls"><button type="button" @click="streaming = !streaming">Toggle streaming</button></div>
+  <div class="demo-scene scene-answer">
+    <p class="scene-ask">Why does the motion feel the same everywhere?</p>
+    <div data-slot="stack">
+      <Reasoning :text="thought" :streaming="streaming" :duration="4" />
+      <div data-slot="controls"><button type="button" @click="streaming = !streaming">Toggle streaming</button></div>
+    </div>
   </div>
 </template>

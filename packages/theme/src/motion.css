@@ -62,8 +62,14 @@
     rotate: 180deg;
   }
 
+  /* A chevron that points along the row while the branch is closed, and down when it opens. */
   [data-slot="tree-indicator"] {
+    rotate: 0deg;
     transition: rotate var(--us-spring-snappy-duration) var(--us-spring-snappy);
+
+    &:is([dir="rtl"] *) {
+      rotate: 180deg;
+    }
 
     &[data-expanded] {
       rotate: 90deg;

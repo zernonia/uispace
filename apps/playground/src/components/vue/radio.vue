@@ -5,17 +5,17 @@ import { Radio, RadioGroup, RadioIndicator } from "@ui-sdk/vue/radio"
 const plans = [
   {
     value: "hobby",
-    label: "Hobby",
+    label: "🌱 Hobby",
     description: "Free for personal projects.",
   },
   {
     value: "pro",
-    label: "Pro",
+    label: "⚡ Pro",
     description: "$20 per month for growing teams.",
   },
   {
     value: "enterprise",
-    label: "Enterprise",
+    label: "🏢 Enterprise",
     description: "Custom pricing and support.",
   },
 ]

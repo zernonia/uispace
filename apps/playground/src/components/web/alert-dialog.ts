@@ -19,7 +19,7 @@ function mount(root: HTMLElement) {
             <button>Cancel</button>
           </ui-alert-dialog-close>
           <ui-alert-dialog-close value="confirm">
-            <button data-variant="solid">Delete</button>
+            <button data-variant="destructive">Delete</button>
           </ui-alert-dialog-close>
         </div>
       </ui-alert-dialog-content>

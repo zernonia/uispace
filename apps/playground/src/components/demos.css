@@ -532,3 +532,43 @@
 .frame[data-primitive] [data-slot=files]>li{align-items:center}
 .frame [data-slot=spotlight]{grid-template-columns:repeat(2,minmax(0,1fr))}
 .toast-demo{width:24rem;max-width:100%}
+
+.card-demo{display:grid;gap:12px}.card-demo-photo{display:block;width:100%;aspect-ratio:2;border-radius:12px;object-fit:cover}
+.prose-demo-photo{display:block;width:100%;aspect-ratio:2.4;margin:0 0 18px;border-radius:12px;object-fit:cover}
+.frame:has(>[data-slot=prose]),.frame:has(>*>[data-slot=prose]:only-child){width:min(100%,30rem)}.frame [data-slot=prose]{padding:20px 22px;border:1px solid var(--ui-border);border-radius:18px;background:var(--us-raised);box-shadow:var(--us-inset),var(--us-shadow-md)}
+.tour-demo{flex-wrap:wrap}.tour-demo-grid{display:grid;flex-basis:100%;grid-template-columns:repeat(3,1fr);gap:8px}.tour-demo-grid i{height:84px;border-radius:10px;background:url("https://images.unsplash.com/photo-1585208798174-6cedd86e019a?auto=format&fit=crop&w=280&h=210&q=75") center/cover}.tour-demo-grid i:nth-child(2){background:url("https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=280&h=210&q=75") center/cover}.tour-demo-grid i:nth-child(3){background:url("https://images.unsplash.com/photo-1542401886-65d6c61db217?auto=format&fit=crop&w=280&h=210&q=75") center/cover}
+.scene-photo{border:0;background:url("https://images.unsplash.com/photo-1478265409131-1f65c88f965c?auto=format&fit=crop&w=760&h=460&q=75") center/cover,oklch(.45 .05 230);color:#fff}.scene-photo-dusk{background:url("https://images.unsplash.com/photo-1510218129079-74e00c5a90ea?auto=format&fit=crop&w=760&h=460&q=75") center/cover,oklch(.4 .05 300)}.scene-photo>.scene-hint{align-self:start;padding:5px 12px;border-radius:999px;background:rgb(20 20 24/.72);color:#fff}
+.scene-ring{justify-items:center;width:17rem;padding:22px;gap:16px;text-align:center}.scene-ring .scene-who,.scene-steps .scene-who{gap:2px}.scene-ring .scene-who{justify-items:center}.scene-ring [data-slot=stack],.scene-ring [data-slot=controls]{justify-items:center;justify-content:center}
+.scene-steps{grid-template-columns:minmax(0,1fr);gap:18px;width:26rem;padding:20px 22px}
+.scene-departures{background:oklch(.2 .015 270);color:#fbf3d9;border-color:transparent;font-size:18px}.scene-departures .scene-eyebrow{color:oklch(.83 .14 85)!important}
+.scene-ask{justify-self:end;max-width:85%;margin:0;padding:9px 14px;border-radius:16px 16px 4px 16px;background:var(--ui-muted);font-size:13px;line-height:1.45}
+.ticker-demo{padding:24px 28px;border:1px solid var(--ui-border);border-radius:18px;background:var(--us-raised);box-shadow:var(--us-inset),var(--us-shadow-md);min-width:18rem}
+.frame [data-slot=lightbox-grid]{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* An empty state with something to look forward to: three prints, fanned. */
+.frame [data-slot=empty-media]{position:relative;width:132px;height:84px;margin-bottom:6px;border:0;background:none;box-shadow:none}.frame [data-slot=empty-media] svg{display:none}
+.frame [data-slot=empty-media]::before,.frame [data-slot=empty-media]::after{content:"";position:absolute;top:8px;width:66px;height:66px;border:4px solid light-dark(#fff,oklch(.9 0 0));border-radius:12px;box-shadow:var(--us-shadow-md);box-sizing:border-box}
+.frame [data-slot=empty-media]::before{left:14px;rotate:-9deg;background:url("https://images.unsplash.com/photo-1600759487717-62bbb608106e?auto=format&fit=crop&w=160&h=160&q=75") center/cover}.frame [data-slot=empty-media]::after{right:14px;rotate:8deg;background:url("https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&fit=crop&w=160&h=160&q=75") center/cover}
+/* The page inside the browser tabs: a site with pictures on it. */
+.frame [data-slot=browser-tabs-page]{gap:14px;align-content:center;padding:18px 20px}.frame [data-slot=browser-tabs-page]::after{content:"";width:100%;height:84px;border-radius:10px;background:url("https://images.unsplash.com/photo-1483347756197-71ef80e95f73?auto=format&fit=crop&w=760&h=180&q=75") center/cover}
+/* Form controls on their own: a card, as in a form. */
+.frame[data-primitive]>[data-slot=field]:not([data-variant=card]),.frame[data-primitive]>*:not([data-slot])>[data-slot=field]:only-child:not([data-variant=card]),.frame[data-primitive]>[data-slot=stack]:has(>[data-slot=field]:only-child),.frame[data-primitive]>:is([data-slot=autocomplete],[data-slot=combobox],[data-slot=trigger-menu]),.frame[data-primitive]>[data-slot=stack]:has(>:is([data-slot=autocomplete-label],[data-slot=combobox-label])),.frame[data-primitive]>[data-slot=timeline]{padding:20px 22px 22px;border:1px solid var(--ui-border);border-radius:18px;background:var(--us-raised);box-shadow:var(--us-inset),var(--us-shadow-md)}
+.frame[data-primitive]>[data-slot=field]:has(>[data-slot=radio-group]){padding:0;border:0;background:none;box-shadow:none}
+/* What happened, by colour: shipped, passed, merged, asked. */
+.frame[data-primitive] [data-slot=timeline-item]:nth-child(4n+1){--ui-primary:oklch(.62 .17 150)}.frame[data-primitive] [data-slot=timeline-item]:nth-child(4n+2){--ui-primary:oklch(.6 .15 235)}.frame[data-primitive] [data-slot=timeline-item]:nth-child(4n+3){--ui-primary:oklch(.58 .2 300)}.frame[data-primitive] [data-slot=timeline-item]:nth-child(4n){--ui-primary:oklch(.72 .16 70)}
+/* Network requests by kind, as a browser's own panel paints them. */
+.frame[data-primitive] [data-slot=waterfall-row]:nth-child(6n+2){--ui-primary:oklch(.6 .15 235)}.frame[data-primitive] [data-slot=waterfall-row]:nth-child(6n+3){--ui-primary:oklch(.62 .2 320)}.frame[data-primitive] [data-slot=waterfall-row]:nth-child(6n+4){--ui-primary:oklch(.76 .16 75)}.frame[data-primitive] [data-slot=waterfall-row]:nth-child(6n+5){--ui-primary:oklch(.63 .12 190)}.frame[data-primitive] [data-slot=waterfall-row]:nth-child(6n){--ui-primary:oklch(.62 .17 150)}.frame[data-primitive] [data-slot=waterfall-row]:nth-child(6n+1){--ui-primary:oklch(.64 .2 20)}
+/* Icons with a job of their own colour: mail tabs, folders, uploads. */
+.frame[data-primitive] [data-slot=tabs-tab]:nth-of-type(1) [data-slot=tabs-tab-icon]{color:oklch(.58 .17 250)}.frame[data-primitive] [data-slot=tabs-tab]:nth-of-type(2) [data-slot=tabs-tab-icon]{color:oklch(.58 .15 150)}.frame[data-primitive] [data-slot=tabs-tab]:nth-of-type(3) [data-slot=tabs-tab-icon]{color:oklch(.68 .16 60)}
+.frame[data-primitive] [data-slot=tree-label][data-branch]>svg:has(+svg),.frame[data-primitive] [data-slot=tree-label][data-branch]>svg+svg{color:oklch(.62 .14 235);fill:color-mix(in oklab,oklch(.72 .14 235) 28%,transparent)}
+/* A folder draws its open or its closed icon, not both. */
+.frame[data-primitive] [data-slot=tree-label][data-expanded]>svg:has(+svg),.frame[data-primitive] [data-slot=tree-label][data-branch]:not([data-expanded])>svg+svg{display:none}
+.frame[data-primitive] [data-slot=file-input-dropzone]{background:var(--us-raised)}.frame[data-primitive] [data-slot=file-input-dropzone]>svg:first-child{box-sizing:content-box;padding:11px;border-radius:13px;background:light-dark(oklch(.94 .04 235),oklch(.36 .07 235));color:light-dark(oklch(.5 .15 235),oklch(.86 .08 235))}
+.frame[data-primitive]>[data-slot=resizable]{background:var(--us-raised);box-shadow:var(--us-shadow-md)}
+.frame[data-primitive] [data-slot=resizable] li::before{content:"";display:inline-block;width:8px;height:8px;margin-inline-end:8px;border-radius:3px;background:oklch(.6 .15 235)}.frame[data-primitive] [data-slot=resizable] li:last-child::before{background:oklch(.62 .2 320)}
+
+.scene-bar-site{overflow:hidden;row-gap:12px}.scene-site{grid-column:1/-1;display:grid;align-content:end;gap:2px;min-height:9.5rem;margin:0 -12px -10px -16px;padding:18px;background:linear-gradient(rgb(12 16 24/.38),rgb(12 16 24/.38)),url("https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=960&h=380&q=75") center/cover,oklch(.4 .05 250);color:#fff;text-shadow:0 1px 3px rgb(0 0 0/.7),0 0 20px rgb(0 0 0/.55)}.scene-site b{font-size:18px}.scene-site span{font-size:13px}
+.scene-photo-words{min-height:12rem;align-content:end;background:linear-gradient(rgb(10 14 20/.62),rgb(10 14 20/.62)),url("https://images.unsplash.com/photo-1483347756197-71ef80e95f73?auto=format&fit=crop&w=840&h=420&q=75") center/cover,oklch(.25 .04 200)}.scene-photo-words .scene-eyebrow{color:oklch(.9 .1 160)!important}
+.scene-loaders .scene-who{justify-items:center}
+.frame [data-slot=toc]{box-sizing:border-box;height:17rem;padding:16px 18px;border:1px solid var(--ui-border);border-radius:18px;background:var(--us-raised);box-shadow:var(--us-inset),var(--us-shadow-md)}
+.frame [data-slot=tour]{min-height:15rem}
+.frame[data-primitive]>[data-slot=field]:has(>[data-slot=select-trigger]){min-width:15rem}
