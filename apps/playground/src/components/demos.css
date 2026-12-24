@@ -175,10 +175,10 @@
 .scene-pill{justify-self:end;padding:2px 9px;border-radius:999px;background:color-mix(in oklab,var(--us-chart-5) 16%,transparent);color:color-mix(in oklab,var(--us-chart-5) 80%,var(--ui-foreground));font-size:11px;font-weight:600}
 .scene-badge{grid-template-columns:1fr auto}.scene-head{display:grid;gap:2px}
 .scene-keys{grid-template-columns:1fr auto;gap:12px 28px}.scene-keys p{display:contents}.scene-keys p .scene-kbd{justify-self:end;padding:1px 6px;border:1px solid var(--ui-border);border-radius:6px;background:var(--ui-muted);color:var(--ui-muted-foreground);font:12px ui-monospace,monospace}.scene-label{font-weight:600}
-.scene-people{grid-template-columns:auto 1fr auto}.scene-people>:not(.scene-avatar,.scene-who,.scene-pill){justify-self:end}
+.scene-people{grid-template-columns:auto 1fr auto}.scene-people>:not(.scene-avatar,.scene-who,.scene-pill),.scene-people>[style*="contents"]>*{justify-self:end}
 .scene-deploy,.scene-success{grid-template-columns:1fr auto}.scene-success{grid-template-columns:auto 1fr auto}
 .scene-check{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:color-mix(in oklab,var(--us-chart-5) 18%,transparent);color:var(--us-ink-ok);font-weight:700}
-.scene-comment{grid-template-columns:auto auto 1fr;gap:6px 10px}.scene-comment>:nth-child(3){color:var(--ui-muted-foreground)}
+.scene-comment{grid-template-columns:auto auto 1fr;gap:6px 10px}.scene-comment>:nth-child(3),.scene-comment>[style*="contents"]:nth-child(3)>*{color:var(--ui-muted-foreground)}
 .scene-field{gap:6px}.scene-field .scene-hint{margin-top:2px}
 .scene-bar{grid-template-columns:auto 1fr auto;width:30rem;padding:10px 12px 10px 16px;border-radius:14px}.scene-brand{display:flex;align-items:center;gap:8px}.scene-brand i{width:18px;height:18px;border-radius:6px;background:var(--ui-primary)}.scene-nav{display:flex;gap:16px;color:var(--ui-muted-foreground)}
 .scene-doc{width:24rem}.scene-hero{gap:6px;width:26rem;padding:22px 24px;font-size:22px;font-weight:650;letter-spacing:-.02em}.scene-hero .scene-eyebrow{font-size:10.5px}
@@ -187,7 +187,8 @@
 .scene-page{gap:8px}.scene-title{font-size:20px;letter-spacing:-.02em}
 .scene-editor{gap:12px;width:24rem}.scene-editor .scene-text{color:var(--ui-foreground);font-size:15px}
 .scene-answer{gap:12px;width:24rem}.scene-answer .scene-text{color:var(--ui-foreground)}
-.scene-meeting{grid-template-columns:1fr auto}.scene-meeting .scene-who small{white-space:nowrap}.scene-meeting .scene-hint{grid-column:1/-1}
+/* The stack has a row of its own: it spreads out under the pointer. */
+.scene-meeting{grid-template-columns:minmax(0,1fr)}.scene-meeting [data-slot="avatar-stack"]{justify-self:start}
 /* Chart scenes: each chart in a dashboard card with a title, a figure and its change. */
 .scene-chart{grid-template-columns:minmax(0,1fr);gap:14px;width:42rem;padding:20px 22px 18px;border-radius:20px}
 .scene-chart-wide{width:54rem}.scene-chart-narrow{width:32rem}.scene-chart-gauge{width:22rem}
@@ -199,14 +200,14 @@
 .scene-chart-head .scene-delta{grid-row:2;grid-column:1}.scene-delta-down{background:color-mix(in oklab,var(--us-chart-3) 14%,transparent);color:color-mix(in oklab,var(--us-chart-3) 80%,var(--ui-foreground))}
 .scene-range{grid-row:1;grid-column:2;align-self:start;padding:4px 10px;border-radius:8px;background:var(--ui-muted);color:var(--ui-muted-foreground);font-size:12px;font-weight:500}
 .scene-kpi{grid-template-columns:1fr auto;width:20rem}.scene-big{font-size:28px;letter-spacing:-.035em;font-variant-numeric:tabular-nums}.scene-kpi [data-slot="sparkline"]{width:8rem;height:3rem}
-.scene-post{grid-template-columns:auto 1fr;align-items:start}.scene-post>:last-child{grid-column:1/-1}
+.scene-post{grid-template-columns:auto 1fr;align-items:start}.scene-post>:last-child,.scene-post>[style*="contents"]:last-child>*{grid-column:1/-1}
 .scene-plan{display:grid;gap:6px;align-content:start;min-height:13rem;padding:18px;border-radius:12px;background:var(--us-raised);box-shadow:var(--us-inset),var(--us-shadow-sm)}:where(.scene-plan span:not([data-slot])){color:var(--ui-muted-foreground);font-size:12px}.scene-plan i{display:block;height:10px;border-radius:5px;background:var(--ui-muted)}.scene-plan i:nth-of-type(1){width:80%;margin-top:10px}.scene-plan i:nth-of-type(2){width:65%}.scene-plan i:nth-of-type(3){width:72%}
 .scene-loaders{display:grid;justify-items:center;gap:18px;min-width:18rem;padding:28px 24px;text-align:center}.scene-loaders .scene-who{display:grid;gap:2px}.scene-loaders .scene-who small{color:var(--ui-muted-foreground);font-size:12px}
 /* Demos that cycle a component through its variants (the Amicro ports): the component gets a
    fixed-height stage of its own, so the button below keeps clear space and stays put while the
    variants change size. */
 .scene-cycle [data-slot="stack"]{gap:20px;justify-items:center}
-.scene-cycle [data-slot="stack"]>:first-child{display:grid;place-items:center;min-width:12rem;min-height:7rem}
+.scene-cycle [data-slot="stack"]>:first-child,.scene-cycle [data-slot="stack"]>[style*="contents"]:first-child>*{display:grid;place-items:center;min-width:12rem;min-height:7rem}
 .scene-cycle [data-slot="controls"]{justify-content:center}
 /* A demo's buttons sit apart from the component they drive, not tucked under it. */
 [data-slot="stack"]>[data-slot="controls"]:last-child{margin-top:18px}
@@ -214,12 +215,12 @@
 /* A comment whose time has demo buttons: the time stays in the header, the buttons get a row of
    their own under the comment. */
 .scene-comment>[data-slot="stack"]{display:contents}
-.scene-comment>[data-slot="stack"]>:first-child{align-self:center;color:var(--ui-muted-foreground)}
+.scene-comment>[data-slot="stack"]>:first-child,.scene-comment>[data-slot="stack"]>[style*="contents"]:first-child>*{align-self:center;color:var(--ui-muted-foreground)}
 .scene-comment>[data-slot="stack"]>[data-slot="controls"]{grid-row:3;grid-column:1/-1;margin-top:12px}
 /* A badge, status or spinner sitting in a row of a card: the component stays in its place in the
    row and its demo button gets a row of its own at the foot of the card. */
 :is(.scene-badge,.scene-people,.scene-deploy)>[data-slot="stack"]{display:contents}
-:is(.scene-badge,.scene-people,.scene-deploy)>[data-slot="stack"]>:first-child{justify-self:end;align-self:center}
+:is(.scene-badge,.scene-people,.scene-deploy)>[data-slot="stack"]>:first-child,:is(.scene-badge,.scene-people,.scene-deploy)>[data-slot="stack"]>[style*="contents"]:first-child>*{justify-self:end;align-self:center}
 :is(.scene-badge,.scene-people,.scene-deploy)>[data-slot="stack"]>[data-slot="controls"]{order:1;grid-column:1/-1;justify-content:flex-start;margin-top:10px;padding-top:12px;border-top:1px solid var(--ui-border)}
 /* Tool rows that sit above a component (aspect, view) get a little room from it. */
 [data-slot="stack"]>[data-slot="controls"]:first-child:not(:last-child){margin-bottom:6px}

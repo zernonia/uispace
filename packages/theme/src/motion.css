@@ -105,6 +105,9 @@
 
   [data-slot="rating"] { --ui-primary: var(--us-star); }
 
+  /* The stars under the pointer keep their colour (UI SDK greys them). */
+  [data-slot="rating-item"][data-highlighted] { --ui-rating-color: var(--us-star); }
+
   [data-slot="rating-item"] {
     transition: color 150ms ease, scale var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
 

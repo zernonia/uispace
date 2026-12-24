@@ -80,6 +80,15 @@
     animation: none;
   }
 
+  /* The stepper's edge is drawn by its three parts: the outside takes the focus colour, the
+     dividers stay quiet. */
+  [data-slot="number-input-group"]:has(input:focus-visible) {
+    & [data-slot="number-input-control"] { border-inline-color: var(--ui-input); }
+    & :is([data-slot="number-input-control"], [data-slot="number-input-decrement"], [data-slot="number-input-increment"]) { border-block-color: var(--us-focus); }
+    & [data-slot="number-input-decrement"] { border-inline-start-color: var(--us-focus); }
+    & [data-slot="number-input-increment"] { border-inline-end-color: var(--us-focus); }
+  }
+
   /* Invalid fields keep their error colour while focused. */
   :where([aria-invalid="true"], [data-invalid]):is(input, textarea, [data-slot]),
   :where([aria-invalid="true"], [data-invalid]):is(input, textarea, [data-slot]):focus-visible {
