@@ -69,12 +69,12 @@ export default {
   ],
   'password-strength': [v('long', 'Longer minimum', '`minLength` of 12, with its own `label`.', { props: { minLength: '12', label: "'New password'" } })],
   'product-card': [
-    v('sale', 'On sale', 'A `badge` and a `compareAt` price show the discount.', { props: { name: "'Field cap'", price: '24', compareAt: '32', badge: "'Sale'", sizes: null, rating: '4.4', reviews: '86' } }),
+    v('sale', 'On sale', 'A `badge` and a `compareAt` price show the discount.', { props: { price: '96', compareAt: '128', badge: "'Sale'", sizes: null } }),
     v('plain', 'Without extras', 'No badge, sizes or old price: just colours and the button.', { props: { badge: null, sizes: null, compareAt: null } }),
   ],
   'rating-summary': [
     v('mixed', 'Mixed reviews', 'Opinions spread across every star.', { props: { counts: '[120, 140, 90, 60, 80]' } }),
-    v('new', 'A new product', 'Only a handful of reviews so far.', { props: { counts: '[3, 1, 0, 0, 1]', label: "'5 reviews'" } }),
+    v('new', 'A new product', 'Only a handful of reviews so far.', { props: { counts: '[3, 1, 0, 0, 1]' } }),
   ],
   'reaction-bar': [
     v('busy', 'A popular post', 'Many reactions, each with its count.', { imports: ['reactionsBusy'], props: { reactions: 'reactionsBusy' } }),
@@ -104,7 +104,7 @@ export default {
   reasoning: [v('short', 'A short thought', 'Short reasoning settles in one line.', { imports: ['shortThought'], props: { text: 'shortThought' } })],
   sidebar: [v('settings', 'Another page open', '`value` picks the current item.', { props: { value: "'settings'" } })],
   sources: [v('two', 'Two sources', 'Fewer sources, fewer stacked icons.', { props: { items: 'sourceLinks.slice(0, 2)' } })],
-  'angle-slider': [v('hue', 'A hue', 'Steps of 5°, starting at 200°.', { props: { value: '200', step: '5' } })],
+  'angle-slider': [v('hue', 'A hue', 'Steps of 5°, starting at 200°.', { scene: { class: 'scene-ring', before: '<span class="scene-who"><b>Hue</b><small>200° is a clear blue</small></span>' }, props: { value: '200', step: '5' } })],
   'animated-tooltip': [v('pair', 'Two people', 'A pair of avatars.', { props: { items: 'tooltipPeople.slice(0, 2)' } })],
   chat: [v('empty', 'A new conversation', 'No messages yet: send the first one.', { state: { messages: '[]', typing: 'false' } })],
   'code-block': [v('css', 'CSS', 'Any language; highlighting is by line number only.', { imports: ['cssSample'], props: { code: 'cssSample', filename: "'theme.css'", highlight: "'6-8'" } })],
@@ -121,7 +121,7 @@ export default {
   'mini-calendar': [v('picked', 'A day picked', '`value` sets the chosen day.', { props: { value: "'2026-12-24'" } })],
   'pin-list': [v('none', 'Nothing pinned', 'Pin one and it moves to the top.', { imports: ['pinItemsUnpinned'], props: { items: 'pinItemsUnpinned' } })],
   terminal: [v('build', 'A failed build, then a fix', 'Commands, their output and a success line.', { imports: ['terminalError'], props: { lines: 'terminalError', heading: "'~/projects/app'" } })],
-  timer: [v('pomodoro', 'Twenty-five minutes', '`duration` in seconds: 1500.', { props: { duration: '1500' } })],
+  timer: [v('pomodoro', 'Twenty-five minutes', '`duration` in seconds: 1500.', { scene: { class: 'scene-ring', before: '<span class="scene-who"><b>🍅 Focus</b><small>One task, no other tabs</small></span>' }, props: { duration: '1500' } })],
   'toggle-group': [v('centered', 'Starting value', '`value` picks the pressed option.', { props: { value: "['center']" } })],
   alert: [
     v('warning', 'Warning', 'Something the reader should check.', { state: { variant: "'warning'" }, slots: { title: '<span>Card expires soon</span>' }, content: '<span>Update it before 1 January to keep Pro.</span>', controls: [] }),
@@ -129,12 +129,12 @@ export default {
   ],
   'aspect-ratio': [v('portrait', 'Portrait', 'A `ratio` of 3 / 4.', { state: { ratio: '3 / 4' }, controls: [] })],
   badge: [
-    v('success', 'Success', '`variant="success"`.', { state: { variant: "'success'" }, controls: [], content: '<span>Paid</span>' }),
-    v('warning', 'Warning', '`variant="warning"`.', { state: { variant: "'warning'" }, controls: [], content: '<span>Due soon</span>' }),
-    v('destructive', 'Destructive', '`variant="destructive"`.', { state: { variant: "'destructive'" }, controls: [], content: '<span>Overdue</span>' }),
+    v('success', 'Success', '`variant="success"`.', { state: { variant: "'success'" }, controls: [], content: '<span>Available</span>' }),
+    v('warning', 'Warning', '`variant="warning"`.', { state: { variant: "'warning'" }, controls: [], content: '<span>Two left</span>' }),
+    v('destructive', 'Destructive', '`variant="destructive"`.', { state: { variant: "'destructive'" }, controls: [], content: '<span>Sold out</span>' }),
   ],
   breadcrumb: [v('two', 'Two levels', 'Short trails need no collapsing.', { props: { items: 'crumbs.slice(3)' } })],
-  clipboard: [v('url', 'A link', 'Any text: here, a URL to share.', { props: { value: "'https://uispace.dev'" } })],
+  clipboard: [v('url', 'A link', 'Any text: here, a URL to share.', { scene: { class: 'scene-field', before: '<small class="scene-eyebrow">Share</small><b>Send this page to a friend</b>', after: '<p class="scene-hint">Anyone with the link can open it.</p>' }, props: { value: "'https://uispace.dev'" } })],
   'data-table': [
     v('two-columns', 'Fewer columns', 'Columns are whatever you pass.', { props: { columns: 'tableColumns.slice(0, 2)' } }),
     v('three-rows', 'Fewer rows', 'Three rows.', { props: { rows: 'tableRows.slice(0, 3)' } }),
@@ -158,7 +158,7 @@ export default {
 
   'ratio-slider': [
     v('coffee', 'Espresso and milk', 'Own labels, a `step` of 5 and a soft tick on each step.', { props: { value: '30', leftLabel: "'Espresso'", rightLabel: "'Milk'", step: '5', sound: 'true' } }),
-    v('narrow', 'Lopsided', 'At 92%, the right label steps off the bar.', { props: { value: '92', leftLabel: "'Stocks'", rightLabel: "'Bonds'" } }),
+    v('narrow', 'Lopsided', 'At 92%, the right label steps off the bar.', { scene: { class: 'scene-coffee scene-funds', before: '<span class="scene-who"><b>Your portfolio</b><small>How it is split today</small></span>' }, props: { value: '92', leftLabel: "'Stocks'", rightLabel: "'Bonds'" } }),
     v('disabled', 'Disabled', '`disabled` stops dragging and keys.', { props: { value: '45', disabled: 'true' } }),
   ],
   'blossom-picker': [
@@ -205,15 +205,15 @@ export default {
         { part: 'Header', children: [{ tag: 'span', class: 'sidebar-parts-brand', children: ['Acme'] }, 'Trigger'] },
         { part: 'Nav', children: [
           { part: 'Group', attrs: { label: 'Workspace' }, children: [
-            { part: 'Item', attrs: { value: 'inbox', icon: '✉', badge: '4' }, text: 'Inbox' },
-            { part: 'Item', attrs: { value: 'calendar', icon: '◷' }, text: 'Calendar' },
-            { part: 'Sub', attrs: { value: 'projects', label: 'Projects', icon: '▦' }, children: [
+            { part: 'Item', attrs: { value: 'inbox', icon: '📬', badge: '4' }, text: 'Inbox' },
+            { part: 'Item', attrs: { value: 'calendar', icon: '📅' }, text: 'Calendar' },
+            { part: 'Sub', attrs: { value: 'projects', label: 'Projects', icon: '🗂️' }, children: [
               { part: 'SubItem', attrs: { value: 'roadmap' }, text: 'Roadmap' },
               { part: 'SubItem', attrs: { value: 'launch' }, text: 'Launch' },
             ] },
           ] },
           { part: 'Group', attrs: { label: 'Account' }, children: [
-            { part: 'Item', attrs: { value: 'settings', icon: '⚙' }, text: 'Settings' },
+            { part: 'Item', attrs: { value: 'settings', icon: '⚙️' }, text: 'Settings' },
           ] },
         ] },
       ],
@@ -223,7 +223,7 @@ export default {
   tour: [
     v('parts', 'Your own layout', 'Built from parts: the card is written out (title first, a step count by the buttons), and the start button has its own label.', {
       parts: [
-        '<div class="tour-demo"><span class="tour-demo-logo">◆</span><span class="tour-demo-search">Search…</span><button class="tour-demo-new" type="button">+ New</button><span class="tour-demo-avatar">ZN</span></div>',
+        '<div class="tour-demo"><span class="tour-demo-logo">◆</span><span class="tour-demo-search">Search…</span><button class="tour-demo-new" type="button">+ New</button><span class="tour-demo-avatar" data-who="ada"></span><span class="tour-demo-grid"><i></i><i></i><i></i></span></div>',
         { part: 'Start', text: 'Show me around' },
         { part: 'Popup', children: ['Title', 'Description', { part: 'Actions', children: ['Count', 'Skip', 'Back', { part: 'Next', text: 'Continue' }] }] },
       ],
@@ -275,7 +275,7 @@ export default {
   'area-chart': [
     v('overlap', 'Overlapping', 'Series drawn over each other, not stacked, to compare them directly.', { props: { stacked: 'false' } }),
     v('linear', 'Straight lines', '`curve="linear"` joins the points with straight segments.', { props: { curve: "'linear'" } }),
-    v('money', 'Currency', '`format` takes `Intl.NumberFormat` options for the axis and tooltip.', { imports: ['money'], props: { format: 'money' } }),
+    v('money', 'Currency', '`format` takes `Intl.NumberFormat` options for the axis and tooltip.', { scene: head('Revenue by channel', '$184,920', 'Jan – Dec'), imports: ['money'], props: { format: 'money' } }),
     v('two-series', 'Two series', 'Series are whatever you pass.', { props: { series: 'trafficSeries.slice(0, 2)' } }),
   ],
   'bar-list': [
@@ -288,13 +288,13 @@ export default {
     v('monthly', 'Many groups', 'Twelve months of three channels.', { scene: head('Visitors by channel', '184,920', 'Jan – Dec'), imports: ['trafficSeries', 'trafficRows'], state: { data: 'trafficRows' }, props: { series: 'trafficSeries' } }),
   ],
   'funnel-chart': [v('short', 'Three stages', 'Any number of stages.', { state: { data: 'signupFunnel.slice(0, 3)' } })],
-  'gauge-chart': [v('latency', 'Low is good', 'Zones that run from good to bad as the value rises.', { scene: head('API gateway', 'Latency', 'Updated 1m ago', 'scene-chart scene-chart-gauge'), imports: ['latencyZones'], state: { value: '182' }, props: { zones: 'latencyZones', max: '400', label: "'Latency, ms'" } }), v('plain', 'Without zones', 'No `zones`: a single colour.', { props: { zones: null, label: "'CPU'" } })],
+  'gauge-chart': [v('latency', 'Low is good', 'Zones that run from good to bad as the value rises.', { scene: head('API gateway', 'Latency', 'Updated 1m ago', 'scene-chart scene-chart-gauge'), imports: ['latencyZones'], state: { value: '182' }, props: { zones: 'latencyZones', max: '400', label: "'Latency, ms'" } }), v('plain', 'Without zones', 'No `zones`: a single colour.', { scene: head('web-1', 'Load', 'Updated just now', 'scene-chart scene-chart-gauge'), props: { zones: null, label: "'CPU'" } })],
   'heatmap-chart': [v('levels', 'Three levels', '`levels` of 3 for coarser shading.', { props: { levels: '3' } })],
-  'pie-chart': [v('devices', 'Three slices', 'Visits by device.', { imports: ['devices'], state: { data: 'devices' } }), v('sources', 'Four slices', 'Traffic by source.', { imports: ['traffic'], state: { data: 'traffic' } })],
+  'pie-chart': [v('devices', 'Three slices', 'Visits by device.', { scene: head('Devices', '10,370', 'Sessions, May', 'scene-chart scene-chart-narrow'), imports: ['devices'], state: { data: 'devices' } }), v('sources', 'Four slices', 'Traffic by source.', { scene: head('Traffic sources', '9,640', 'Sessions, May', 'scene-chart scene-chart-narrow'), imports: ['traffic'], state: { data: 'traffic' } })],
   'radar-chart': [v('one', 'One series', 'A single shape, no comparison.', { props: { series: 'skillSeries.slice(0, 1)' } }), v('scaled', 'Fixed scale', '`max` of 100 keeps the outer ring at a fixed value.', { props: { max: '100' } })],
   'radial-bar-chart': [v('two', 'Two goals', 'Fewer rings.', { state: { data: 'goals.slice(0, 2)' } })],
   'scatter-chart': [v('one-series', 'One series', 'A single series of points.', { props: { series: 'dealSeries.slice(0, 1)' } }), v('unlabelled', 'Without axis labels', 'Leave out `xLabel` and `yLabel`.', { props: { xLabel: null, yLabel: null } })],
-  sparkline: [v('flat', 'Neutral', '`tone="neutral"` for a trend that is neither good nor bad.', { props: { data: 'sparkSets[2]', label: "'Response time'", tone: "'neutral'" } })],
+  sparkline: [v('flat', 'Neutral', '`tone="neutral"` for a trend that is neither good nor bad.', { scene: { class: 'scene-kpi', before: '<span class="scene-who"><small>Response time</small><b class="scene-big">200 ms</b><em class="scene-delta" data-flat="">Steady</em></span>' }, props: { data: 'sparkSets[2]', label: "'Response time'", tone: "'neutral'" } })],
   'treemap-chart': [
     v('spend', 'Three levels', 'Nodes nest to any depth; each open shows one level.', { scene: head('Spend by team', '$1.94M', 'Click a tile to open it'), imports: ['spendTree', 'usdCompact'], state: { data: 'spendTree' }, props: { label: "'Spend'", format: 'usdCompact' } }),
     v('flat', 'One level', 'Leaves only: a plain treemap with nothing to open.', { scene: head('Browsers', '11,820', 'Sessions, May'), imports: ['browsers'], state: { data: 'browsers' }, props: { label: "'Browsers'", format: null } }),
@@ -312,9 +312,9 @@ export default {
     v('forecast', 'A forecast', 'The band widens as the forecast gets less sure.', { scene: head('Sales forecast', '$2.1k', 'Next ten weeks'), imports: ['salesForecast'], state: { data: 'salesForecast' }, props: { label: "'Forecast'", format: null } }),
     v('band', 'Band only', 'Leave out `value` for a band with no line.', { scene: head('Lisbon, daily range', '8° – 28°', 'Lows and highs'), imports: ['bandOnly'], state: { data: 'bandOnly' } }),
   ],
-  'bar-chart': [v('weekly', 'By day', 'Another dataset: a week of visitors.', { imports: ['visitors'], state: { data: 'visitors' } })],
-  'donut-chart': [v('browsers', 'Five slices', 'Visitors by browser.', { imports: ['browsers'], props: { data: 'browsers', label: "'Visitors'" } })],
-  'line-chart': [v('money', 'Currency', '`format` for the axis and tooltip.', { imports: ['money', 'monthly'], state: { data: 'monthly' }, props: { format: 'money' } })],
+  'bar-chart': [v('weekly', 'By day', 'Another dataset: a week of visitors.', { scene: head('Daily visitors', '13,870', 'This week'), imports: ['visitors'], state: { data: 'visitors' } })],
+  'donut-chart': [v('browsers', 'Five slices', 'Visitors by browser.', { scene: head('Browsers', '11,820', 'This week', 'scene-chart scene-chart-narrow'), imports: ['browsers'], props: { data: 'browsers', label: "'Visitors'" } })],
+  'line-chart': [v('money', 'Currency', '`format` for the axis and tooltip.', { scene: head('Monthly revenue', '$1,692', 'Jan – Jul'), imports: ['money', 'monthly'], state: { data: 'monthly' }, props: { format: 'money' } })],
   // ---------------------------------------------------------------- Maps
   'choropleth-map': [
     v('natural', 'Natural Earth, three steps', '`projection` and `steps`: rounder edges and coarser bands.', { scene: head('Life expectancy at birth', '73.4 years', 'Three bands', 'scene-map'), props: { projection: "'natural-earth'", steps: '3' } }),

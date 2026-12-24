@@ -793,6 +793,15 @@
     }
   }
 
+  /* One line: a short event has no room for a second. */
+  [data-slot="agenda-event"] > :is(b, small) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  [data-slot="agenda-event"] > b { flex: none; max-width: 100%; }
+
   [data-slot="agenda-event"] {
     --c: oklch(0.6 0.18 290);
     position: absolute;
@@ -801,7 +810,7 @@
     right: 6px;
     z-index: 1;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-content: start;
     column-gap: 8px;
     box-sizing: border-box;

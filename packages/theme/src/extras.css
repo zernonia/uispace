@@ -310,6 +310,17 @@
     z-index: 1;
   }
 
+  /* A marker with an icon in it grows to hold it. */
+  [data-slot="timeline-marker"]:has(> svg) {
+    display: grid;
+    place-items: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--ui-primary-foreground);
+
+    & > svg { width: 0.75rem; height: 0.75rem; stroke-width: 3; }
+  }
+
   [data-slot="timeline-connector"] {
     position: absolute;
     inset-block: 0.875rem -0.125rem;
@@ -630,7 +641,14 @@
     & svg {
       width: 16px;
       height: 16px;
+      margin: 0;
     }
+  }
+  :is([data-slot="autocomplete-clear"], [data-slot="autocomplete-trigger"], [data-slot="combobox-clear"])[data-slot] {
+    flex: none;
+    padding-inline: 0;
+
+    & > svg { margin-inline: 0; }
   }
 
   [data-slot="row"]:has(> [data-slot="autocomplete-input"]) {

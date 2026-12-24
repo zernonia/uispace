@@ -58,6 +58,7 @@ export class TextRevealElement extends HTMLElement {
       n4.append(n5)
       const update = (next: any) => {
         part = next
+        attr(n4, 'data-space', part.space ? '' : undefined)
         n4.style.setProperty('--i', text(part.index))
         n5.data = text(part.text)
       }

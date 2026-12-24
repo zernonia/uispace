@@ -7,7 +7,7 @@
 </script>
 
 <div class="demo-scene scene-chart">
-  <div class="scene-chart-head"><span><small>Visitors by channel</small><b>184,920</b></span><em class="scene-delta">↑ 12.4%</em><span class="scene-range">Jan – Sep</span></div>
+  <div class="scene-chart-head"><span><small>Visitors by channel</small><b>184,920</b></span><em class="scene-delta">↑ 12.4%</em><span class="scene-range">Jan – Dec</span></div>
   <div data-slot="stack">
     <AreaChart series={trafficSeries.slice(0, 2)} data={data} stacked={true} />
     <div data-slot="controls"><button type="button" onclick={() => (data = shuffleRows(data))}>New data</button></div>

@@ -8,7 +8,7 @@ import { tabs } from '../items'
   selector: 'demo-pill-tabs--second',
   imports: [PillTabs],
   template: `
-    <us-pill-tabs [items]="tabs" [value]="'svelte'" (change)="onChange($event)"></us-pill-tabs>
+    <us-pill-tabs [items]="tabs" [value]="'settings'" (change)="onChange($event)"></us-pill-tabs>
   `,
 })
 export class Example {

@@ -9,5 +9,5 @@ const log = useLog()
 </script>
 
 <template>
-  <ProductCard :name="'Field cap'" :price="24" :compare-at="32" :colors="shoeColors" :rating="4.4" :reviews="86" :badge="'Sale'" @add="(e) => log(`Added ${e.color}, size ${e.size}`)" />
+  <ProductCard :name="'Trail Runner 2'" :price="96" :compare-at="128" :colors="shoeColors" :rating="4.7" :reviews="312" :badge="'Sale'" @add="(e) => log(`Added ${e.color}, size ${e.size}`)" />
 </template>

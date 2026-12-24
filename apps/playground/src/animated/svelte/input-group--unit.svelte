@@ -8,7 +8,7 @@
 </script>
 
 <div class="demo-scene scene-field">
-  <small class="scene-eyebrow">Your site address</small>
+  <small class="scene-eyebrow">Canvas width</small>
   <InputGroup placeholder={'1200'} type={'number'} onvaluechange={(e) => log(`Width: ${e.value}px`)}>{#snippet suffix()}<span>px</span>{/snippet}</InputGroup>
-  <p class="scene-hint">Lowercase letters, numbers and dashes. You can add your own domain later.</p>
+  <p class="scene-hint">Between 320 and 3840 pixels.</p>
 </div>

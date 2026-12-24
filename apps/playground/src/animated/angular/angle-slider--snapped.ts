@@ -8,7 +8,7 @@ import { useLog } from '../../components/angular/log'
   imports: [AngleSlider],
   template: `
     <div class="demo-scene scene-ring">
-      <span class="scene-who"><b>Wind direction</b><small>Blowing from the north-east</small></span>
+      <span class="scene-who"><b>Rotate</b><small>Snaps every 15°</small></span>
       <us-angle-slider [value]="90" [step]="15" (valueChange)="onValueChange($event)"></us-angle-slider>
     </div>
   `,

@@ -76,7 +76,7 @@ const REWRITE = {
   toggle: (code) => code.replace(/(<ToggleGroup|<div uiToggleGroup|<ui-toggle-group) multiple aria-label="Text formatting"/, (m, tag) => `${m} ${tag.startsWith('<div') ? `[defaultValue]="['bold']"` : tag.startsWith('<ui') ? 'default-value="bold"' : code.includes('<template>') ? `:default-value="['bold']"` : 'defaultValue={["bold"]}'}`),
   // A delete is red, a save is filled, and plans and parcels are easy to tell apart.
   'alert-dialog': (code) => code.replace(/data-variant="solid"(\s+)value="confirm"/, 'data-variant="destructive"$1value="confirm"').replace(/(<ui-alert-dialog-close value="confirm">\s*<button)(?: data-variant="solid")?/, '$1 data-variant="destructive"'),
-  radio: (code) => code.replace(/label: "Hobby"/, 'label: "🌱 Hobby"').replace(/label: "Pro"/, 'label: "⚡ Pro"').replace(/label: "Enterprise"/, 'label: "🏢 Enterprise"'),
+  radio: (code) => !code.includes('"Hobby"') ? code : code.replace(/label: "Hobby"/, 'label: "🌱 Hobby"').replace(/label: "Pro"/, 'label: "⚡ Pro"').replace(/label: "Enterprise"/, 'label: "🏢 Enterprise"'),
   collapsible: (code) => code.replace(/"Linen shirt"/, '"👕 Linen shirt"').replace(/"Canvas tote"/, '"👜 Canvas tote"').replace(/"Wool socks"/, '"🧦 Wool socks"'),
   checkbox: (code) => code.replace(/label: "Cheese"/, 'label: "🧀 Cheese"').replace(/label: "Mushrooms"/, 'label: "🍄 Mushrooms"').replace(/label: "Olives"/, 'label: "🫒 Olives"').replace(/label: "Peppers"/, 'label: "🌶️ Peppers"'),
   'color-picker': (code) => code

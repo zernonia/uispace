@@ -12,7 +12,7 @@ export function createBreadcrumb(options: { items: Crumb[]; max?: number }) {
   const build = (): BreadcrumbEntry[] => {
     const all = items.map((c, i) => ({ ...c, current: i === items.length - 1, ellipsis: false }))
     if (expanded || all.length <= max) return all
-    return [all[0], { id: '…', label: '…', current: false, ellipsis: true }, ...all.slice(all.length - (max - 2))]
+    return [all[0], { id: '…', label: '…', current: false, ellipsis: true }, ...all.slice(all.length - Math.max(1, max - 2))]
   }
   const s = store({ entries: build() })
   const update = () => s.set({ entries: build() })

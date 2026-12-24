@@ -22,7 +22,7 @@ export function mount(root: HTMLElement) {
 function place(root: HTMLElement, node: HTMLElement) {
   const scene = document.createElement('div')
   scene.className = "demo-scene scene-field"
-  scene.innerHTML = "<small class=\"scene-eyebrow\">Install</small><b>Add uispace to a React app</b><i data-demo-here></i><p class=\"scene-hint\">Then import the theme once in your entry file.</p>"
+  scene.innerHTML = "<small class=\"scene-eyebrow\">API key</small><b>Your secret key</b><i data-demo-here></i><p class=\"scene-hint\">Keep it on the server.</p>"
   scene.querySelector('[data-demo-here]')!.replaceWith(node)
   root.append(scene)
 }

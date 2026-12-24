@@ -5,6 +5,8 @@ export interface TextRevealPart {
   key: string
   text: string
   index: number
+  /** Only a space: where a line may break when the text comes in letter by letter. */
+  space: boolean
 }
 
 export interface TextRevealState {
@@ -39,7 +41,7 @@ export function createTextReveal(options: TextRevealOptions): TextReveal {
     run++
     // Inputs can arrive after the component is created (Angular, Web Components).
     const pieces = by === 'letter' ? [...(text ?? '')] : (text ?? '').split(/(?<=\s)/)
-    return { text: text ?? '', parts: pieces.map((t, index) => ({ key: `${run}-${index}`, text: t, index })) }
+    return { text: text ?? '', parts: pieces.map((t, index) => ({ key: `${run}-${index}`, text: t, index, space: !t.trim() })) }
   }
   let state = split()
   const commit = () => {

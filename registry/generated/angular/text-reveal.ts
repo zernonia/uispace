@@ -11,7 +11,7 @@ import { createTextReveal } from '@uispace/core/text-reveal'
     <span data-slot="text-reveal" [attr.class]="hostClass()">
       <span data-slot="sr-only">{{ state().text }}</span>
       @for (part of state().parts; track part.key) {
-        <span data-slot="text-reveal-part" aria-hidden="true" [style.--i]="part.index">{{ part.text }}</span>
+        <span data-slot="text-reveal-part" aria-hidden="true" [attr.data-space]="part.space ? '' : undefined" [style.--i]="part.index">{{ part.text }}</span>
       }
     </span>
   `,

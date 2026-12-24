@@ -9,5 +9,5 @@ const log = useLog()
 </script>
 
 <template>
-  <PillTabs :items="tabs" :value="'svelte'" @change="(e) => log(`Showing ${e.item.label}`)" />
+  <PillTabs :items="tabs" :value="'settings'" @change="(e) => log(`Showing ${e.item.label}`)" />
 </template>

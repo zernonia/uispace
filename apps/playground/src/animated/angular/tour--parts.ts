@@ -9,7 +9,7 @@ import { tourSteps } from '../items'
   imports: [TourParts],
   template: `
     <us-tour-root [steps]="tourSteps" (finish)="onFinish($event)">
-      <div class="tour-demo"><span class="tour-demo-logo">◆</span><span class="tour-demo-search">Search…</span><button class="tour-demo-new" type="button">+ New</button><span class="tour-demo-avatar">ZN</span></div>
+      <div class="tour-demo"><span class="tour-demo-logo">◆</span><span class="tour-demo-search">Search…</span><button class="tour-demo-new" type="button">+ New</button><span class="tour-demo-avatar" data-who="ada"></span><span class="tour-demo-grid"><i></i><i></i><i></i></span></div>
       <us-tour-start>Show me around</us-tour-start>
       <us-tour-popup>
         <us-tour-title></us-tour-title>

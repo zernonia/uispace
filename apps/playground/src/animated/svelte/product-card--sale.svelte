@@ -8,4 +8,4 @@
 
 </script>
 
-<ProductCard name={'Field cap'} price={24} compareAt={32} colors={shoeColors} rating={4.4} reviews={86} badge={'Sale'} onadd={(e) => log(`Added ${e.color}, size ${e.size}`)} />
+<ProductCard name={'Trail Runner 2'} price={96} compareAt={128} colors={shoeColors} rating={4.7} reviews={312} badge={'Sale'} onadd={(e) => log(`Added ${e.color}, size ${e.size}`)} />

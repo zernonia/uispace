@@ -8,12 +8,12 @@ export function mount(root: HTMLElement) {
 
   const el = document.createElement('us-product-card') as ProductCardElement
   const apply = () => {
-    el.name = 'Field cap'
-    el.price = 24
-    el.compareAt = 32
+    el.name = 'Trail Runner 2'
+    el.price = 96
+    el.compareAt = 128
     el.colors = shoeColors
-    el.rating = 4.4
-    el.reviews = 86
+    el.rating = 4.7
+    el.reviews = 312
     el.badge = 'Sale'
   }
   apply()

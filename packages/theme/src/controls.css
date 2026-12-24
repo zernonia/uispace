@@ -293,6 +293,43 @@
     & > [data-slot="date-picker-trigger"]:last-child { margin-inline-end: var(--ui-spacing); }
   }
 
+  /* A range keeps the gap between its two dates; its trigger is pulled back by that gap as well. */
+  [data-slot="date-picker"][data-mode="range"] [data-slot="date-picker-input"] + [data-slot="date-picker-trigger"] {
+    margin-inline: calc(var(--ui-spacing) * -9) var(--ui-spacing);
+  }
+
+  /* A combobox's open button is part of its input: no frame of its own, no gap between them. */
+  [data-slot="row"]:has(> [data-slot="combobox-input"] + [data-slot="combobox-trigger"]) { column-gap: 0; }
+  [data-slot="combobox-input"] + [data-slot="combobox-trigger"] {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    color: var(--ui-muted-foreground);
+  }
+
+  /* A leading icon stays beside the chosen value; the chevron keeps the far edge. */
+  [data-slot="select-trigger"] > [data-slot="select-value-icon"] + [data-slot="select-value"] { margin-inline-end: auto; }
+
+  /* A label that is cut with an ellipsis clips to its line: leave room for g, p and y. */
+  [data-slot="tooltip-trigger"] > span { line-height: 1.5; }
+
+  /* Progress with no known end: a piece of the bar runs along the track. */
+  [data-slot="progress-indicator"][data-indeterminate] {
+    inset-inline: 0 60%;
+    animation: us-progress-run 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  [data-slot="progress-track"]:has(> [data-indeterminate]) { overflow: hidden; }
+  @keyframes us-progress-run {
+    from { translate: -100% 0; }
+    to { translate: 250% 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="progress-indicator"][data-indeterminate] { inset-inline: 0; animation: none; opacity: 0.5; }
+  }
+
+  /* Months that no longer fit side by side stack in the middle of the calendar. */
+  [data-slot="calendar"] > [data-slot="row"]:has(> [data-slot="calendar-grid"]) { justify-content: center; }
+
   /* One height for every control: fields match buttons (36px). UI SDK draws its fields at 32px;
      parts inside a field (an input group's input, a date's segments) fill the field instead. */
   :is(
@@ -304,6 +341,7 @@
     [data-slot="password-input"],
     [data-slot="input-group"],
     [data-slot="date-picker-input"],
+    [data-slot="combobox-input"],
     [data-slot="color-picker-input"],
     [data-slot="number-input-decrement"],
     [data-slot="number-input-increment"],
@@ -536,6 +574,11 @@
     }
   }
 
+  /* The dot sits on the radio's own fill, so it takes the colour made to be read there. */
+  [data-slot="radio-group"]:not([data-variant]) [data-slot="radio-indicator"] {
+    background: var(--ui-primary-foreground);
+  }
+
   [data-slot="radio-indicator"][data-checked] {
     animation: us-pop var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
   }
@@ -651,7 +694,7 @@
   /* Without an indicator in the list, the selected tab carries the pill itself. */
   /* :where keeps this easy to override, for a component that draws its own pill (pill tabs). */
   :where([data-slot="tabs-list"]:not(:has(> [data-slot="tabs-indicator"][data-visible]))) > [data-slot="tabs-tab"][data-selected] {
-    background: var(--us-raised);
+    background: var(--us-pill);
     box-shadow: var(--us-inset), var(--us-shadow-sm);
   }
 
@@ -665,7 +708,7 @@
     width: var(--active-tab-width);
     height: var(--active-tab-height);
     border-radius: var(--ui-radius);
-    background: var(--us-raised);
+    background: var(--us-pill);
     box-shadow: var(--us-inset), var(--us-shadow-sm);
     pointer-events: none;
     transition:
@@ -688,7 +731,7 @@
   [data-slot="segmented-control-indicator"] {
     border-color: transparent;
     border-radius: var(--ui-radius);
-    background: var(--us-raised);
+    background: var(--us-pill);
     box-shadow: var(--us-inset), var(--us-shadow-sm);
     transition:
       left var(--us-spring-bouncy-duration) var(--us-spring-bouncy),

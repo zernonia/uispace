@@ -8,7 +8,7 @@ import { browsers, shuffle, traffic } from '../items'
   imports: [PieChart],
   template: `
     <div class="demo-scene scene-chart scene-chart-narrow">
-      <div class="scene-chart-head"><span><small>Browsers</small><b>52,300</b></span><span class="scene-range">Sessions, May</span></div>
+      <div class="scene-chart-head"><span><small>Traffic sources</small><b>9,640</b></span><span class="scene-range">Sessions, May</span></div>
       <div data-slot="stack">
         <us-pie-chart [data]="data()"></us-pie-chart>
         <div data-slot="controls"><button type="button" (click)="data.set(shuffle(data()))">New data</button></div>

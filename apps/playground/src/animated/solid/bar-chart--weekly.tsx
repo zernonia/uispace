@@ -7,7 +7,7 @@ export function Example() {
   const [data, setData] = createSignal(visitors)
   return (
     <div class="demo-scene scene-chart">
-      <div class="scene-chart-head"><span><small>New subscriptions</small><b>1,906</b></span><em class="scene-delta">↑ 21%</em><span class="scene-range">Jan – Jul</span></div>
+      <div class="scene-chart-head"><span><small>Daily visitors</small><b>13,870</b></span><span class="scene-range">This week</span></div>
       <div data-slot="stack">
         <BarChart data={data()} />
         <div data-slot="controls"><button type="button" onClick={() => setData(shuffle(data()))}>New data</button></div>

@@ -6,7 +6,7 @@ export function mount(root: HTMLElement) {
   defineBadge()
   let variant = 'success'
   const el = document.createElement('us-badge') as BadgeElement
-  el.innerHTML = "<span>Paid</span>"
+  el.innerHTML = "<span>Available</span>"
   const apply = () => {
     el.variant = variant
   }

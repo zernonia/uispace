@@ -119,7 +119,7 @@
   }
 
   /* Components placed straight in a grid fill their cell. */
-  :is([data-slot$="-grid"]:not([data-block]), [data-slot="settings-developer-key"], [data-slot="settings-security-password"], [data-slot="notification-center-inbox"], [data-slot="file-manager-side"]) > [data-slot]:not([data-slot="block-panel"], [data-slot="block-actions"], [data-slot="block-note"], [data-slot="settings-developer-key"], [data-slot="settings-security-password"], [data-slot="notification-center-inbox"], [data-slot="file-manager-side"], [data-slot^="podcast-player-"], [data-slot="onboarding-setup-progress"], [data-slot="ticket-checkout-stage"], [data-slot="product-reviews-list"], [data-slot="collab-doc-page"]) {
+  :is([data-slot$="-grid"]:not([data-block]), [data-slot="settings-developer-key"], [data-slot="settings-security-password"], [data-slot="notification-center-inbox"], [data-slot="file-manager-side"]) > [data-slot]:not([data-slot="block-panel"], [data-slot="block-actions"], [data-slot="block-note"], [data-slot="settings-developer-key"], [data-slot="settings-security-password"], [data-slot="notification-center-inbox"], [data-slot="file-manager-side"], [data-slot^="podcast-player-"], [data-slot="onboarding-setup-progress"], [data-slot="ticket-checkout-stage"], [data-slot="product-reviews-list"], [data-slot="collab-doc-page"], [data-slot^="agenda-"]) {
     width: 100%;
     max-width: none;
     min-width: 0;

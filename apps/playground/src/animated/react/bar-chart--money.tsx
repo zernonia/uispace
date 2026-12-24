@@ -8,7 +8,7 @@ export function Example() {
   const [data, setData] = useState(monthly)
   return (
     <div className="demo-scene scene-chart">
-      <div className="scene-chart-head"><span><small>New subscriptions</small><b>1,906</b></span><em className="scene-delta">↑ 21%</em><span className="scene-range">Jan – Jul</span></div>
+      <div className="scene-chart-head"><span><small>Monthly revenue</small><b>$1,692</b></span><span className="scene-range">Jan – Jul</span></div>
       <div data-slot="stack">
         <BarChart data={data} format={{ style: 'currency', currency: 'USD', maximumFractionDigits: 0 }} />
         <div data-slot="controls"><button type="button" onClick={() => setData(shuffle(data))}>New data</button></div>

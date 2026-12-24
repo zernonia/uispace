@@ -8,7 +8,7 @@ export function Example() {
   const log = useLog()
   return (
     <TourRoot steps={tourSteps} onFinish={(e) => log(e.completed ? 'Tour finished' : 'Tour skipped')}>
-      <div className="tour-demo"><span className="tour-demo-logo">◆</span><span className="tour-demo-search">Search…</span><button className="tour-demo-new" type="button">+ New</button><span className="tour-demo-avatar">ZN</span></div>
+      <div className="tour-demo"><span className="tour-demo-logo">◆</span><span className="tour-demo-search">Search…</span><button className="tour-demo-new" type="button">+ New</button><span className="tour-demo-avatar" data-who="ada"></span><span className="tour-demo-grid"><i></i><i></i><i></i></span></div>
       <TourStart>Show me around</TourStart>
       <TourPopup>
         <TourTitle />

@@ -9,8 +9,8 @@ const log = useLog()
 
 <template>
   <div class="demo-scene scene-field">
-    <small class="scene-eyebrow">Your site address</small>
+    <small class="scene-eyebrow">Canvas width</small>
     <InputGroup :placeholder="'1200'" :type="'number'" @value-change="(e) => log(`Width: ${e.value}px`)"><template #suffix><span>px</span></template></InputGroup>
-    <p class="scene-hint">Lowercase letters, numbers and dashes. You can add your own domain later.</p>
+    <p class="scene-hint">Between 320 and 3840 pixels.</p>
   </div>
 </template>

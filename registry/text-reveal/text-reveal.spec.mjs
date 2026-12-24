@@ -15,7 +15,7 @@ export default defineComponent({
   template: el('span', { 'data-slot': 'text-reveal', ref: 'root' }, [
     el('span', { 'data-slot': 'sr-only' }, [text('state.text')]),
     each('part', 'state.parts', 'part.key',
-      el('span', { 'data-slot': 'text-reveal-part', 'aria-hidden': 'true', '--i': 'part.index' }, [text('part.text')])),
+      el('span', { 'data-slot': 'text-reveal-part', 'aria-hidden': 'true', ':data-space': "part.space ? '' : undefined", '--i': 'part.index' }, [text('part.text')])),
   ]),
   demo: { scene: { class: 'scene-hero scene-photo scene-photo-words', before: '<small class="scene-eyebrow">Our manifesto</small>' },
     imports: ['lines', 'nextLine'],

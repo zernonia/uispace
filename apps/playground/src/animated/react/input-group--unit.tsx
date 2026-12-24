@@ -7,9 +7,9 @@ export function Example() {
   const log = useLog()
   return (
     <div className="demo-scene scene-field">
-      <small className="scene-eyebrow">Your site address</small>
+      <small className="scene-eyebrow">Canvas width</small>
       <InputGroup placeholder={'1200'} type={'number'} onValueChange={(e) => log(`Width: ${e.value}px`)} suffix={<span>px</span>} />
-      <p className="scene-hint">Lowercase letters, numbers and dashes. You can add your own domain later.</p>
+      <p className="scene-hint">Between 320 and 3840 pixels.</p>
     </div>
   )
 }

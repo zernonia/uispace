@@ -97,7 +97,7 @@ export default {
     intro: ['A trend the size of a word, for tables, stat cards and lists. It draws itself in when it scrolls into view, ends on a dot that breathes, and turns green when the trend is up and red when it is down, unless you choose the tone.'],
     a11y: ['A `role="img"` that reads the direction and the first and last values (“Signups this week: up from 12 to 28”).', 'Under reduced motion the line is simply there and the dot is still.'],
     props: { data: ['', 'The values, oldest first.'], label: ['', 'What the line shows, read before the trend.'], tone: ["'auto'", '`auto` follows the direction; `up`, `down` or `neutral` fix the colour.'], format: FORMAT },
-    demos: [{ id: 'down', name: 'Falling', text: 'A downward trend colours itself red.', props: { data: 'sparkSets[1]', label: "'Churn'" } }],
+    demos: [{ id: 'down', name: 'Falling', text: 'A downward trend colours itself red.', scene: { class: 'scene-kpi', before: '<span class="scene-who"><small>Open rate</small><b class="scene-big">24%</b><em class="scene-delta" data-down="">↓ 40%</em></span>' }, props: { data: 'sparkSets[1]', label: "'Open rate'" } }],
     pairs: ['stats-cards', 'data-table', 'number-ticker'],
     related: ['line-chart', 'area-chart', 'stats-cards', 'number-ticker'],
   },

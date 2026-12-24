@@ -16,15 +16,15 @@
   </SidebarHeader>
   <SidebarNav>
     <SidebarGroup label="Workspace">
-      <SidebarItem value="inbox" icon="✉" badge="4">Inbox</SidebarItem>
-      <SidebarItem value="calendar" icon="◷">Calendar</SidebarItem>
-      <SidebarSub value="projects" label="Projects" icon="▦">
+      <SidebarItem value="inbox" icon="📬" badge="4">Inbox</SidebarItem>
+      <SidebarItem value="calendar" icon="📅">Calendar</SidebarItem>
+      <SidebarSub value="projects" label="Projects" icon="🗂️">
         <SidebarSubItem value="roadmap">Roadmap</SidebarSubItem>
         <SidebarSubItem value="launch">Launch</SidebarSubItem>
       </SidebarSub>
     </SidebarGroup>
     <SidebarGroup label="Account">
-      <SidebarItem value="settings" icon="⚙">Settings</SidebarItem>
+      <SidebarItem value="settings" icon="⚙️">Settings</SidebarItem>
     </SidebarGroup>
   </SidebarNav>
 </SidebarRoot>

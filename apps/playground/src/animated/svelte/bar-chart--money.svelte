@@ -7,7 +7,7 @@
 </script>
 
 <div class="demo-scene scene-chart">
-  <div class="scene-chart-head"><span><small>New subscriptions</small><b>1,906</b></span><em class="scene-delta">↑ 21%</em><span class="scene-range">Jan – Jul</span></div>
+  <div class="scene-chart-head"><span><small>Monthly revenue</small><b>$1,692</b></span><span class="scene-range">Jan – Jul</span></div>
   <div data-slot="stack">
     <BarChart data={data} format={{ style: 'currency', currency: 'USD', maximumFractionDigits: 0 }} />
     <div data-slot="controls"><button type="button" onclick={() => (data = shuffle(data))}>New data</button></div>

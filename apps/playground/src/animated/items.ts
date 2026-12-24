@@ -187,6 +187,11 @@ export const alignOptions = [
   { value: 'right', label: 'Right' },
   { value: 'justify', label: 'Justify' },
 ]
+export const styleOptions = [
+  { value: 'bold', label: 'Bold' },
+  { value: 'italic', label: 'Italic' },
+  { value: 'underline', label: 'Underline' },
+]
 export const fileNodes = [
   { id: 'src', name: 'src', children: [
     { id: 'components', name: 'components', children: [
@@ -999,7 +1004,7 @@ export const browserTabsMany: BrowserTab[] = [
 ]
 export const paletteSorbet: Swatch[] = [{ name: 'Peach', value: '#ffb4a2' }, { name: 'Blush', value: '#e5989b' }, { name: 'Lilac', value: '#b5838d' }, { name: 'Mint', value: '#b8e0d2' }, { name: 'Butter', value: '#fbe7a1' }]
 export const paletteGraphite: Swatch[] = [{ name: 'Ink', value: '#111214' }, { name: 'Lead', value: '#3a3d42' }, { name: 'Ash', value: '#7a7f87' }, { name: 'Fog', value: '#c9cdd2' }, { name: 'Paper', value: '#f4f5f6' }]
-export const threadSolo: ThreadComment[] = [{ id: 's1', author: 'Kofi Mensah', text: 'Can we get the same fling on the swipe deck?', time: '35m', likes: 3 }]
+export const threadSolo: ThreadComment[] = [{ id: 's1', author: 'Kofi Mensah', avatar: who('Kofi Mensah', 72), text: 'Can we get the same fling on the swipe deck?', time: '35m', likes: 3 }]
 export const stagesGreen: Stage[] = [{ id: 'clone', name: 'Clone', seconds: 2 }, { id: 'install', name: 'Install', seconds: 5 }, { id: 'build', name: 'Build', seconds: 8 }, { id: 'test', name: 'Test', seconds: 6 }, { id: 'deploy', name: 'Deploy', seconds: 3 }]
 export const peersCrowd: Peer[] = [...peers, { id: 'p4', name: 'Jonas', hue: 220 }, { id: 'p5', name: 'Ines', hue: 100 }]
 export const noticesRead: Notice[] = notices.map((n) => ({ ...n, unread: false }))

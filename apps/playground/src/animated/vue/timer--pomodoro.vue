@@ -9,7 +9,7 @@ const log = useLog()
 
 <template>
   <div class="demo-scene scene-ring">
-    <span class="scene-who"><b>🍵 Green tea</b><small>Steep, then pour</small></span>
+    <span class="scene-who"><b>🍅 Focus</b><small>One task, no other tabs</small></span>
     <Timer :duration="1500" @complete="(e) => log(`${e.duration}s are up`)" />
   </div>
 </template>

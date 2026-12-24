@@ -6,7 +6,7 @@ import { sparkSets } from '../items'
 export function Example() {
   return (
     <div className="demo-scene scene-kpi">
-      <span className="scene-who"><small>Signups this week</small><b className="scene-big">1,284</b><em className="scene-delta">↑ 18%</em></span>
+      <span className="scene-who"><small>Response time</small><b className="scene-big">200 ms</b><em className="scene-delta" data-flat="">Steady</em></span>
       <Sparkline data={sparkSets[2]} label={'Response time'} tone={'neutral'} />
     </div>
   )

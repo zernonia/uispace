@@ -33,7 +33,7 @@ export function mount(root: HTMLElement) {
 function place(root: HTMLElement, node: HTMLElement) {
   const scene = document.createElement('div')
   scene.className = "demo-scene scene-chart"
-  scene.innerHTML = "<div class=\"scene-chart-head\"><span><small>Daily visitors</small><b>3,214</b></span><em class=\"scene-delta\">↑ 4.6%</em><span class=\"scene-range\">This week</span></div><i data-demo-here></i>"
+  scene.innerHTML = "<div class=\"scene-chart-head\"><span><small>Monthly revenue</small><b>$1,692</b></span><span class=\"scene-range\">Jan – Jul</span></div><i data-demo-here></i>"
   scene.querySelector('[data-demo-here]')!.replaceWith(node)
   root.append(scene)
 }

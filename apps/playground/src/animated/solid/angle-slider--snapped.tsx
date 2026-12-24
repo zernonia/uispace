@@ -6,7 +6,7 @@ export function Example() {
   const log = useLog()
   return (
     <div class="demo-scene scene-ring">
-      <span class="scene-who"><b>Wind direction</b><small>Blowing from the north-east</small></span>
+      <span class="scene-who"><b>Rotate</b><small>Snaps every 15°</small></span>
       <AngleSlider value={90} step={15} onValueChange={(e) => log(`${e.value}°`)} />
     </div>
   )

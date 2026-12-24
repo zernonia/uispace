@@ -20,6 +20,14 @@ More colour: four components take pictures, faces, icons and status dots, and th
 - A pressed toggle, or a button with `aria-pressed`, now looks pressed. A toast’s action sits at its far edge.
 - Typing in a password field shows one focus ring, not two.
 - A collapsible’s keyboard focus ring is no longer cut off by its card.
+- A checked radio shows its dot: it was drawn in the same colour as the fill behind it.
+- Fields: the open button of a combobox sits inside its input at one height, and a date range keeps its calendar button inside the second date.
+- Progress with no known end now moves along its track.
+- Text reveal, letter by letter, no longer breaks a line inside a word. Treemap tiles leave out what doesn't fit instead of cutting it.
+- A usage meter that is exactly full says "At the limit", not "Over the limit".
+- In dark mode the pill behind a selected tab or segment is lighter than its track, as in light mode.
+- A breadcrumb with `max` at 2 keeps the current page; it used to drop it.
+- An agenda cut to a few hours no longer lets an event run past its end, and leaves out the ones outside it.
 - The window buttons in browser tabs no longer squash when there is little room.
 
 ## 0.3.4 (24 December 2026)

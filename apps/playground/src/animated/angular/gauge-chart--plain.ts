@@ -8,7 +8,7 @@ import { gaugeZones, nextScore } from '../items'
   imports: [GaugeChart],
   template: `
     <div class="demo-scene scene-chart scene-chart-gauge">
-      <div class="scene-chart-head"><span><small>Hollow Oak Coffee</small><b>Account health</b></span><span class="scene-range">Updated 5m ago</span></div>
+      <div class="scene-chart-head"><span><small>web-1</small><b>Load</b></span><span class="scene-range">Updated just now</span></div>
       <div data-slot="stack">
         <us-gauge-chart [value]="value()" [label]="'CPU'"></us-gauge-chart>
         <div data-slot="controls"><button type="button" (click)="value.set(nextScore(value()))">New value</button></div>

@@ -8,7 +8,7 @@ export function mount(root: HTMLElement) {
   const el = document.createElement('us-sparkline') as SparklineElement
   const apply = () => {
     el.data = sparkSets[1]
-    el.label = 'Churn'
+    el.label = 'Open rate'
   }
   apply()
 
@@ -20,7 +20,7 @@ export function mount(root: HTMLElement) {
 function place(root: HTMLElement, node: HTMLElement) {
   const scene = document.createElement('div')
   scene.className = "demo-scene scene-kpi"
-  scene.innerHTML = "<span class=\"scene-who\"><small>Signups this week</small><b class=\"scene-big\">1,284</b><em class=\"scene-delta\">↑ 18%</em></span><i data-demo-here></i>"
+  scene.innerHTML = "<span class=\"scene-who\"><small>Open rate</small><b class=\"scene-big\">24%</b><em class=\"scene-delta\" data-down=\"\">↓ 40%</em></span><i data-demo-here></i>"
   scene.querySelector('[data-demo-here]')!.replaceWith(node)
   root.append(scene)
 }

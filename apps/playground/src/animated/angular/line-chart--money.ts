@@ -8,7 +8,7 @@ import { visitors, shuffle, money, monthly } from '../items'
   imports: [LineChart],
   template: `
     <div class="demo-scene scene-chart">
-      <div class="scene-chart-head"><span><small>Daily visitors</small><b>3,214</b></span><em class="scene-delta">↑ 4.6%</em><span class="scene-range">This week</span></div>
+      <div class="scene-chart-head"><span><small>Monthly revenue</small><b>$1,692</b></span><span class="scene-range">Jan – Jul</span></div>
       <div data-slot="stack">
         <us-line-chart [data]="data()" [format]="money"></us-line-chart>
         <div data-slot="controls"><button type="button" (click)="data.set(shuffle(data()))">New data</button></div>

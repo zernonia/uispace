@@ -17,9 +17,11 @@ export function createAgenda(options: Options) {
       const from = p.from ?? 8, to = Math.max(from + 1, p.to ?? 18)
       const span = (to - from) * 60
       const at = (t: string) => `${(((mins(t) - from * 60) / span) * 100).toFixed(2)}%`
-      const events = [...(p.events ?? [])].sort((a, b) => mins(a.start) - mins(b.start)).map((e, i) => ({
+      // Only what falls between `from` and `to`; an event that runs past either end is cut there.
+      const open = from * 60, shut = to * 60
+      const events = [...(p.events ?? [])].filter((e) => mins(e.end) > open && mins(e.start) < shut).sort((a, b) => mins(a.start) - mins(b.start)).map((e, i) => ({
         ...e, i, tone: e.tone ?? 'violet', where: e.where ?? '',
-        top: at(e.start), height: `${Math.max(4, ((mins(e.end) - mins(e.start)) / span) * 100).toFixed(2)}%`,
+        top: `${((Math.max(0, mins(e.start) - open) / span) * 100).toFixed(2)}%`, height: `${Math.max(4, ((Math.min(shut, mins(e.end)) - Math.max(open, mins(e.start))) / span) * 100).toFixed(2)}%`,
         time: `${e.start}–${e.end}`, on: l.selected === e.id,
       }))
       const nowOk = !!p.now && mins(p.now) >= from * 60 && mins(p.now) <= to * 60

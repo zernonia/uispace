@@ -8,5 +8,5 @@ const log = useLog()
 </script>
 
 <template>
-  <RatingSummary :counts="[3, 1, 0, 0, 1]" :label="'5 reviews'" @filter="(e) => log(e.stars ? `Showing ${e.stars}-star reviews` : 'Showing every review')" />
+  <RatingSummary :counts="[3, 1, 0, 0, 1]" @filter="(e) => log(e.stars ? `Showing ${e.stars}-star reviews` : 'Showing every review')" />
 </template>

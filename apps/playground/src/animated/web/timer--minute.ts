@@ -22,7 +22,7 @@ export function mount(root: HTMLElement) {
 function place(root: HTMLElement, node: HTMLElement) {
   const scene = document.createElement('div')
   scene.className = "demo-scene scene-ring"
-  scene.innerHTML = "<span class=\"scene-who\"><b>🍵 Green tea</b><small>Steep, then pour</small></span><i data-demo-here></i>"
+  scene.innerHTML = "<span class=\"scene-who\"><b>🧘 Breathe</b><small>In for four, out for six</small></span><i data-demo-here></i>"
   scene.querySelector('[data-demo-here]')!.replaceWith(node)
   root.append(scene)
 }

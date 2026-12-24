@@ -8,7 +8,7 @@ export function mount(root: HTMLElement) {
   const el = document.createElement('us-editable') as EditableElement
   const apply = () => {
     el.value = ''
-    el.placeholder = 'Name this board'
+    el.placeholder = 'Name this album'
   }
   apply()
 

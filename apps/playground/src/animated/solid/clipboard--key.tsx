@@ -6,9 +6,9 @@ export function Example() {
   const log = useLog()
   return (
     <div class="demo-scene scene-field">
-      <small class="scene-eyebrow">Install</small><b>Add uispace to a React app</b>
+      <small class="scene-eyebrow">API key</small><b>Your secret key</b>
       <Clipboard value={'sk_live_7Q2K91XPv3'} onCopied={(e) => log('Key copied')} />
-      <p class="scene-hint">Then import the theme once in your entry file.</p>
+      <p class="scene-hint">Keep it on the server.</p>
     </div>
   )
 }

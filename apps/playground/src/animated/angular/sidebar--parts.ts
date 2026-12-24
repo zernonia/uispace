@@ -17,15 +17,15 @@ import { sidebarGroups } from '../items'
       </us-sidebar-header>
       <us-sidebar-nav>
         <us-sidebar-group label="Workspace">
-          <us-sidebar-item value="inbox" icon="✉" badge="4">Inbox</us-sidebar-item>
-          <us-sidebar-item value="calendar" icon="◷">Calendar</us-sidebar-item>
-          <us-sidebar-sub value="projects" label="Projects" icon="▦">
+          <us-sidebar-item value="inbox" icon="📬" badge="4">Inbox</us-sidebar-item>
+          <us-sidebar-item value="calendar" icon="📅">Calendar</us-sidebar-item>
+          <us-sidebar-sub value="projects" label="Projects" icon="🗂️">
             <us-sidebar-sub-item value="roadmap">Roadmap</us-sidebar-sub-item>
             <us-sidebar-sub-item value="launch">Launch</us-sidebar-sub-item>
           </us-sidebar-sub>
         </us-sidebar-group>
         <us-sidebar-group label="Account">
-          <us-sidebar-item value="settings" icon="⚙">Settings</us-sidebar-item>
+          <us-sidebar-item value="settings" icon="⚙️">Settings</us-sidebar-item>
         </us-sidebar-group>
       </us-sidebar-nav>
     </us-sidebar-root>

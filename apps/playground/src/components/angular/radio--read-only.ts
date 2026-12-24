@@ -31,7 +31,7 @@ import { Radio, RadioGroup, RadioIndicator } from "@ui-sdk/angular/radio"
 class Example {
   readonly plans = [
     { value: "free", label: "Free" },
-    { value: "pro", label: "⚡ Pro" },
+    { value: "pro", label: "Pro" },
     { value: "team", label: "Team" },
   ]
 }

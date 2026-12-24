@@ -8,7 +8,7 @@ import { shoeColors } from '../items'
   selector: 'demo-product-card--sale',
   imports: [ProductCard],
   template: `
-    <us-product-card [name]="'Field cap'" [price]="24" [compareAt]="32" [colors]="shoeColors" [rating]="4.4" [reviews]="86" [badge]="'Sale'" (add)="onAdd($event)"></us-product-card>
+    <us-product-card [name]="'Trail Runner 2'" [price]="96" [compareAt]="128" [colors]="shoeColors" [rating]="4.7" [reviews]="312" [badge]="'Sale'" (add)="onAdd($event)"></us-product-card>
   `,
 })
 export class Example {

@@ -36,7 +36,7 @@ export function createCandlestickChart(options: Options) {
         vol: d.volume ? `${grown ? (d.volume / vmax) * 100 : 0}%` : '',
         active: i === active,
         dim: active >= 0 && i !== active,
-        minor: n > 12 && i % Math.ceil(n / 8) !== 0,
+        minor: n > 7 && i % Math.ceil(n / 8) !== 0,
       }
     })
     const d = data[active]

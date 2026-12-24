@@ -15,7 +15,7 @@ export function createUsageMeter(options: Options) {
       const items = (p.items ?? []).map((u, i) => {
         const share = u.limit ? u.used / u.limit : 0
         return { ...u, i, unit: u.unit ?? '', pct: `${Math.min(100, share * 100).toFixed(1)}%`, level: share >= 1 ? 'over' : share >= 0.8 ? 'near' : 'ok',
-          text: `${fmt(u.used)} / ${fmt(u.limit)}${u.unit ? ` ${u.unit}` : ''}`, left: share >= 1 ? 'Over the limit' : `${Math.round((1 - share) * 100)}% left` }
+          text: `${fmt(u.used)} / ${fmt(u.limit)}${u.unit ? ` ${u.unit}` : ''}`, left: share > 1 ? 'Over the limit' : share === 1 ? 'At the limit' : `${Math.round((1 - share) * 100)}% left` }
       })
       return { plan: p.plan ?? '', resets: p.resets ?? '', items, warn: items.some((u) => u.level !== 'ok') }
     },

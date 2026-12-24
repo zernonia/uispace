@@ -8,7 +8,6 @@ export function mount(root: HTMLElement) {
   const el = document.createElement('us-rating-summary') as RatingSummaryElement
   const apply = () => {
     el.counts = [3, 1, 0, 0, 1]
-    el.label = '5 reviews'
   }
   apply()
 

@@ -7,7 +7,7 @@
 
 </script>
 
-<div class="demo-scene scene-coffee">
-  <span class="scene-who"><b>☕ Your blend</b><small>Slide between a rich and a light roast</small></span>
+<div class="demo-scene scene-coffee scene-funds">
+  <span class="scene-who"><b>Your portfolio</b><small>How it is split today</small></span>
   <RatioSlider value={92} leftLabel={'Stocks'} rightLabel={'Bonds'} onchange={(e) => log(`${e.left}% / ${e.right}%`)} />
 </div>

@@ -26,7 +26,7 @@ export default {
     a11y: ['Bars are a list, and each one is focusable and labelled with its label and value (“Mar: 237”).', 'Under reduced motion bars appear at full height.'],
     keys: [['Tab', 'Move from bar to bar, showing each value']],
     props: { data: ['', 'Values: `label` and `value`.'], format: ['', '`Intl.NumberFormat` options, such as `{ style: "currency", currency: "USD" }`.'] },
-    demos: [{ id: 'money', name: 'Currency', text: 'Values and the scale formatted as dollars.', props: { format: "{ style: 'currency', currency: 'USD', maximumFractionDigits: 0 }" } }],
+    demos: [{ id: 'money', name: 'Currency', text: 'Values and the scale formatted as dollars.', scene: { class: 'scene-chart', before: '<div class="scene-chart-head"><span><small>Monthly revenue</small><b>$1,692</b></span><span class="scene-range">Jan – Jul</span></div>' }, props: { format: "{ style: 'currency', currency: 'USD', maximumFractionDigits: 0 }" } }],
     faq: [['Does it handle negative values?', 'No: bars start at zero. For values that go below zero, use [[line-chart]].']],
     pairs: ['card', 'toggle-group', 'tabs'],
     related: ['line-chart', 'donut-chart', 'progress-ring', 'number-ticker'],

@@ -308,6 +308,7 @@
     font: inherit;
     text-align: left;
     overflow: hidden;
+    container-type: size;
     cursor: default;
     transition: left 650ms var(--us-spring-snappy), top 650ms var(--us-spring-snappy), width 650ms var(--us-spring-snappy), height 650ms var(--us-spring-snappy), filter 200ms ease, opacity 200ms ease, scale 500ms var(--us-spring-bouncy);
 
@@ -330,7 +331,19 @@
       opacity: 0.72;
     }
 
+    /* What doesn't fit the tile is left out, not cut: the tooltip has it all. */
+    @container (height < 66px) or (width < 60px) {
+      & > [data-slot="treemap-chart-count"] { display: none; }
+    }
+    @container (height < 40px) or (width < 34px) {
+      & > [data-slot="treemap-chart-value"] { display: none; }
+    }
+    @container (height < 17px) or (width < 24px) {
+      & > b { display: none; }
+    }
+
     & b {
+      flex: none;
       max-width: 100%;
       overflow: hidden;
       font-size: 0.8125rem;

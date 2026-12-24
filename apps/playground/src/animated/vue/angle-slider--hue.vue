@@ -9,7 +9,7 @@ const log = useLog()
 
 <template>
   <div class="demo-scene scene-ring">
-    <span class="scene-who"><b>Wind direction</b><small>Blowing from the north-east</small></span>
+    <span class="scene-who"><b>Hue</b><small>200° is a clear blue</small></span>
     <AngleSlider :value="200" :step="5" @value-change="(e) => log(`${e.value}°`)" />
   </div>
 </template>

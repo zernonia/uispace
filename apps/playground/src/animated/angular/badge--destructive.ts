@@ -9,7 +9,7 @@ import { cycle, badgeVariants } from '../items'
   template: `
     <div class="demo-scene scene-badge">
       <img class="scene-wide" alt="" src="https://images.unsplash.com/photo-1508592931388-95bc7b61033d?auto=format&amp;fit=crop&amp;w=720&amp;h=300&amp;q=75" /><div class="scene-head"><b>Lofoten in winter</b><small>Added today by Ava Lim</small></div>
-      <us-badge [variant]="variant()"><span>Overdue</span></us-badge>
+      <us-badge [variant]="variant()"><span>Sold out</span></us-badge>
       <p class="scene-text">Twelve cabins, two ferries and one very good bakery.</p>
     </div>
   `,

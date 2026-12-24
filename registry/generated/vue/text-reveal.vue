@@ -29,6 +29,6 @@ onBeforeUnmount(() => {
 <template>
   <span data-slot="text-reveal" ref="root">
     <span data-slot="sr-only">{{ state.text }}</span>
-    <span v-for="part in state.parts" :key="part.key" data-slot="text-reveal-part" aria-hidden="true" :style="{ '--i': part.index }">{{ part.text }}</span>
+    <span v-for="part in state.parts" :key="part.key" data-slot="text-reveal-part" aria-hidden="true" :data-space="part.space ? '' : undefined" :style="{ '--i': part.index }">{{ part.text }}</span>
   </span>
 </template>

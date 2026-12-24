@@ -8,4 +8,4 @@
 
 </script>
 
-<PillTabs items={tabs} value={'svelte'} onchange={(e) => log(`Showing ${e.item.label}`)} />
+<PillTabs items={tabs} value={'settings'} onchange={(e) => log(`Showing ${e.item.label}`)} />

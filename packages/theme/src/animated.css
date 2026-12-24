@@ -601,6 +601,10 @@
     filter: blur(4px);
   }
 
+  /* Letter by letter, a line breaks at the spaces only, never inside a word. */
+  [data-slot="text-reveal"]:has(> [data-space]) { white-space: nowrap; }
+  [data-slot="text-reveal-part"][data-space] { display: inline; white-space: pre-wrap; }
+
   [data-slot="text-reveal"][data-visible] [data-slot="text-reveal-part"] {
     opacity: 1;
     translate: 0 0;
@@ -678,7 +682,7 @@
   [data-slot="pill-tabs-pill"] {
     translate: var(--pill-x, 0) 0;
     width: var(--pill-w, 0);
-    background: var(--us-raised);
+    background: var(--us-pill);
     box-shadow: var(--us-inset), var(--us-shadow-sm);
     transition: var(--pill-transition, translate var(--us-spring-bouncy-duration) var(--us-spring-bouncy), width var(--us-spring-bouncy-duration) var(--us-spring-bouncy));
   }

@@ -5,7 +5,7 @@ import { traffic, browsers } from '../items'
 export function Example() {
   return (
     <div class="demo-scene scene-chart scene-chart-narrow">
-      <div class="scene-chart-head"><span><small>Traffic sources</small><b>9,640</b></span><em class="scene-delta">↑ 3.2%</em><span class="scene-range">This week</span></div>
+      <div class="scene-chart-head"><span><small>Browsers</small><b>11,820</b></span><span class="scene-range">This week</span></div>
       <DonutChart data={browsers} label={'Visitors'} />
     </div>
   )

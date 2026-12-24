@@ -3,7 +3,7 @@ import "@ui-sdk/web/radio"
 
 const plans = [
   { value: "free", label: "Free" },
-  { value: "pro", label: "⚡ Pro" },
+  { value: "pro", label: "Pro" },
   { value: "team", label: "Team" },
 ]
 

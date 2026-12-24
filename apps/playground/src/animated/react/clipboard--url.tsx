@@ -7,9 +7,9 @@ export function Example() {
   const log = useLog()
   return (
     <div className="demo-scene scene-field">
-      <small className="scene-eyebrow">Install</small><b>Add uispace to a React app</b>
+      <small className="scene-eyebrow">Share</small><b>Send this page to a friend</b>
       <Clipboard value={'https://uispace.dev'} onCopied={(e) => log(`Copied “${e.value}”`)} />
-      <p className="scene-hint">Then import the theme once in your entry file.</p>
+      <p className="scene-hint">Anyone with the link can open it.</p>
     </div>
   )
 }

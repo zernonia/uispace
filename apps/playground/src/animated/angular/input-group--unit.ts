@@ -8,9 +8,9 @@ import { useLog } from '../../components/angular/log'
   imports: [InputGroup],
   template: `
     <div class="demo-scene scene-field">
-      <small class="scene-eyebrow">Your site address</small>
+      <small class="scene-eyebrow">Canvas width</small>
       <us-input-group [placeholder]="'1200'" [type]="'number'" (valueChange)="onValueChange($event)"><span slot="suffix">px</span></us-input-group>
-      <p class="scene-hint">Lowercase letters, numbers and dashes. You can add your own domain later.</p>
+      <p class="scene-hint">Between 320 and 3840 pixels.</p>
     </div>
   `,
 })

@@ -8,7 +8,7 @@
 </script>
 
 <div class="demo-scene scene-field">
-  <small class="scene-eyebrow">Install</small><b>Add uispace to a React app</b>
+  <small class="scene-eyebrow">Share</small><b>Send this page to a friend</b>
   <Clipboard value={'https://uispace.dev'} oncopied={(e) => log(`Copied “${e.value}”`)} />
-  <p class="scene-hint">Then import the theme once in your entry file.</p>
+  <p class="scene-hint">Anyone with the link can open it.</p>
 </div>

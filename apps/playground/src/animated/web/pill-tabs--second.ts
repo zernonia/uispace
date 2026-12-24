@@ -9,7 +9,7 @@ export function mount(root: HTMLElement) {
   const el = document.createElement('us-pill-tabs') as PillTabsElement
   const apply = () => {
     el.items = tabs
-    el.value = 'svelte'
+    el.value = 'settings'
   }
   apply()
 

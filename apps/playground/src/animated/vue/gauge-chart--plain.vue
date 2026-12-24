@@ -9,7 +9,7 @@ const value = ref(72)
 
 <template>
   <div class="demo-scene scene-chart scene-chart-gauge">
-    <div class="scene-chart-head"><span><small>Hollow Oak Coffee</small><b>Account health</b></span><span class="scene-range">Updated 5m ago</span></div>
+    <div class="scene-chart-head"><span><small>web-1</small><b>Load</b></span><span class="scene-range">Updated just now</span></div>
     <div data-slot="stack">
       <GaugeChart :value="value" :label="'CPU'" />
       <div data-slot="controls"><button type="button" @click="value = nextScore(value)">New value</button></div>

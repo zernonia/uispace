@@ -7,7 +7,7 @@ export function Example() {
   const [data, setData] = createSignal(devices)
   return (
     <div class="demo-scene scene-chart scene-chart-narrow">
-      <div class="scene-chart-head"><span><small>Browsers</small><b>52,300</b></span><span class="scene-range">Sessions, May</span></div>
+      <div class="scene-chart-head"><span><small>Devices</small><b>10,370</b></span><span class="scene-range">Sessions, May</span></div>
       <div data-slot="stack">
         <PieChart data={data()} />
         <div data-slot="controls"><button type="button" onClick={() => setData(shuffle(data()))}>New data</button></div>

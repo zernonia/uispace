@@ -109,7 +109,7 @@ export default {
     keys: [['Tab', 'Move to the tabs'], ['Enter / Space', 'Choose the focused tab']],
     props: { items: ['', 'Tabs: `id` and `label`.'], value: ['first tab', 'The chosen tab’s id.'] },
     events: { change: 'When another tab is chosen.' },
-    demos: [{ id: 'second', name: 'Starting elsewhere', text: 'Set `value`.', props: { value: "'svelte'" } }],
+    demos: [{ id: 'second', name: 'Starting elsewhere', text: 'Set `value`.', props: { value: "'settings'" } }],
     pairs: ['tabs', 'card'],
     related: ['toggle-group', 'limelight-nav', 'segmented-control', 'tabs'],
   },

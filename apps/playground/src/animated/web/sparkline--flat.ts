@@ -21,7 +21,7 @@ export function mount(root: HTMLElement) {
 function place(root: HTMLElement, node: HTMLElement) {
   const scene = document.createElement('div')
   scene.className = "demo-scene scene-kpi"
-  scene.innerHTML = "<span class=\"scene-who\"><small>Signups this week</small><b class=\"scene-big\">1,284</b><em class=\"scene-delta\">↑ 18%</em></span><i data-demo-here></i>"
+  scene.innerHTML = "<span class=\"scene-who\"><small>Response time</small><b class=\"scene-big\">200 ms</b><em class=\"scene-delta\" data-flat=\"\">Steady</em></span><i data-demo-here></i>"
   scene.querySelector('[data-demo-here]')!.replaceWith(node)
   root.append(scene)
 }

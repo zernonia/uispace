@@ -8,9 +8,9 @@ import { useLog } from '../../components/angular/log'
   imports: [Clipboard],
   template: `
     <div class="demo-scene scene-field">
-      <small class="scene-eyebrow">Install</small><b>Add uispace to a React app</b>
+      <small class="scene-eyebrow">API key</small><b>Your secret key</b>
       <us-clipboard [value]="'sk_live_7Q2K91XPv3'" (copied)="onCopied($event)"></us-clipboard>
-      <p class="scene-hint">Then import the theme once in your entry file.</p>
+      <p class="scene-hint">Keep it on the server.</p>
     </div>
   `,
 })

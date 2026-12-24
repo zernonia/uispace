@@ -7,4 +7,4 @@
 
 </script>
 
-<RatingSummary counts={[3, 1, 0, 0, 1]} label={'5 reviews'} onfilter={(e) => log(e.stars ? `Showing ${e.stars}-star reviews` : 'Showing every review')} />
+<RatingSummary counts={[3, 1, 0, 0, 1]} onfilter={(e) => log(e.stars ? `Showing ${e.stars}-star reviews` : 'Showing every review')} />
