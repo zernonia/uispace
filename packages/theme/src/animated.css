@@ -1642,7 +1642,7 @@
       width: 1.1rem;
       height: 2px;
       border-radius: 1px;
-      background: white;
+      background: var(--ui-primary-foreground);
       translate: -50% -50%;
     }
 
