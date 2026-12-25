@@ -449,9 +449,13 @@ export function compatibility() {
     if (!p) return `<span class="cm-cell" data-state="none">Not run</span>`
     return `<span class="cm-cell" data-state="${p.ok ? 'pass' : 'fail'}">${icon(p.ok ? 'check' : 'close')}${p.ok ? 'Pass' : 'Fail'}</span>`
   }
-  const passed = pms.reduce((n, m) => n + reports[m]!.projects.filter((p) => p.ok).length, 0)
-  const runs = pms.reduce((n, m) => n + reports[m]!.projects.length, 0)
   const list = (xs: readonly string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`)
+  // One sentence for each version and day, so an older run is never passed off as this one.
+  const checks = [...new Set(pms.map((m) => `${reports[m]!.uispace} ${reports[m]!.checked}`))].map((key) => {
+    const own = pms.filter((m) => `${reports[m]!.uispace} ${reports[m]!.checked}` === key)
+    const all = own.flatMap((m) => reports[m]!.projects), { uispace, checked, projects } = reports[own[0]]!
+    return `uispace ${esc(uispace)}, checked ${longDate(checked)}: <b>${all.filter((p) => p.ok).length} of ${all.length}</b> runs pass, ${projects.length} projects with ${list(own)}.`
+  })
   const steps: [IconName, string, string][] = [
     ['terminal', 'Create', 'A fresh app, or an existing one that already has shadcn components'],
     ['registry', 'Add the registry', 'The @uispace namespace in components.json'],
@@ -464,7 +468,7 @@ export function compatibility() {
     ${head('Compatibility', `Every release is installed into ${lead.projects.length} real projects, new and existing, through each framework’s shadcn CLI or by hand, then built and rendered in a browser. This page is that run’s report.`)}
     <figure class="doc-figure cm-run" aria-label="What each project goes through">
       <ol class="cm-steps">${steps.map(([i, t, d]) => `<li><span class="cm-step-icon">${icon(i)}</span><b>${t}</b><small>${d}</small></li>`).join('')}</ol>
-      <figcaption>uispace ${esc(lead.uispace)}, checked ${longDate(lead.checked)}: <b>${passed} of ${runs}</b> runs pass, ${lead.projects.length} projects with ${list(pms)}.</figcaption>
+      <figcaption>${checks.join(' ')}</figcaption>
     </figure>
     <h2 class="doc-h2">${icon('check')}Results</h2>
     <div class="cm-table-wrap" tabindex="0" role="region" aria-label="Results by project and package manager"><table class="cm-table">
