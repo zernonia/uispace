@@ -96,7 +96,7 @@ export function createVinylPlayer(options: ThreeEffectOptions = {}) {
           playing = !playing
         },
         resize(aspect) {
-          ctx.camera.position.setLength(aspect < 1.3 ? 8 / aspect : 7.6)
+          ctx.camera.position.setLength(7.6 * Math.max(1, 1.45 / aspect))
         },
       }
     },

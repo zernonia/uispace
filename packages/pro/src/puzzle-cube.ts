@@ -80,6 +80,8 @@ export function createPuzzleCube(options: ThreeEffectOptions = {}) {
         move = undefined
       }
       const q = new Quaternion()
+      // From the corner at once: three faces show, also in a single still frame.
+      cube.rotation.set(0.5, 0.6, 0)
       return {
         update(dt, t) {
           const u = ctx.uniforms
@@ -97,7 +99,7 @@ export function createPuzzleCube(options: ThreeEffectOptions = {}) {
             }
           }
           cube.rotation.x += (0.5 + (0.5 - u.uPointer.value.y) * 0.8 * u.uHover.value - cube.rotation.x) * (1 - Math.exp(-dt * 3))
-          cube.rotation.y += (t * 0.25 + (u.uPointer.value.x - 0.5) * 1.2 * u.uHover.value - cube.rotation.y) * (1 - Math.exp(-dt * 3))
+          cube.rotation.y += (0.6 + t * 0.25 + (u.uPointer.value.x - 0.5) * 1.2 * u.uHover.value - cube.rotation.y) * (1 - Math.exp(-dt * 3))
         },
         press() {
           wait = 0

@@ -245,7 +245,7 @@ export const RELEASES: Release[] = [
     date: '2026-12-25',
     summary: 'Fixes from pressing every component, in all six frameworks, with a real mouse.',
     upgrade: [
-      ['Update core and theme together', 'The kanban fix needs both `@uispace/core` and `@uispace/theme` at 0.3.6. That covers everything below except the event fix.'],
+      ['Update core and theme together', 'The kanban fix needs both `@uispace/core` and `@uispace/theme` at 0.3.6. If you use the scenes, update `@uispace/scenes` too. That covers everything below except the event fix.'],
       ['On Angular and Web Components, re-add components that send `change`, `select` or `copy`', 'The event fix is in the component’s own file, so a copy you already have keeps the fault until you add it again. The ones most likely to matter are `settings-list`, `settings-notifications`, `settings-appearance`, `theme-toggle`, `ratio-slider`, `compare-slider`, `pill-tabs`, `pricing-toggle`, `pricing-slider`, `pricing-dial`, `budget-planner`, `commit-list` and `api-key`. If you changed the file, add only the new `addEventListener` line from the registry’s copy.'],
     ],
     highlights: [
@@ -258,6 +258,9 @@ export const RELEASES: Release[] = [
       'The plus on a radial menu follows the theme’s `--ui-primary-foreground`, so it shows on a light primary colour too.',
       'Small buttons (send, close, the names on a colour palette) use the page’s font instead of the browser’s.',
       'The notes hero no longer makes a tablet page scroll sideways.',
+      'WebGL and Three.js scenes follow the theme while they run: light and dark, a new accent, and a panel pinned to its own scheme. They used to keep the colours they started with.',
+      'With reduced motion on, a scene shows a settled picture instead of the first frame of its entrance.',
+      'Scenes no longer blink while their box is resized, and the galaxy stays visible on a tall phone screen.',
     ],
   },
   {

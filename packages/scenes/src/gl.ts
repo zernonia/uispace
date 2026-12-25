@@ -14,6 +14,8 @@ export interface Scene {
   dpr: number
   /** Seconds since start (frozen under reduced motion). */
   time: number
+  /** Reduced motion is on: draw the finished picture, since no later frame will complete it. */
+  readonly still: boolean
 }
 
 export interface Renderer {
@@ -88,9 +90,10 @@ let jobs: Jobs | undefined
 /**
  * Runs `make` the first time the canvas comes on screen (and again after the shared context
  * is lost and restored), then draws frames only while the canvas is on screen and the tab
- * is visible. Reduced motion renders a still frame.
+ * is visible. Reduced motion renders a still frame. `onTheme` runs when the theme the canvas
+ * sits in changes (light or dark, the accent), to read its colours again.
  */
-export function createStage(canvas: HTMLCanvasElement, make: (scene: Scene) => Renderer): Stage {
+export function createStage(canvas: HTMLCanvasElement, make: (scene: Scene) => Renderer, onTheme?: () => void): Stage {
   const still = matchMedia('(prefers-reduced-motion: reduce)')
   const host = sharedContext()
   const out = host ? canvas.getContext('2d') : null
@@ -99,7 +102,7 @@ export function createStage(canvas: HTMLCanvasElement, make: (scene: Scene) => R
     return { scene: undefined, wake() {}, destroy() {} }
   }
   const { gl } = host
-  const scene: Scene = { gl, canvas, width: 1, height: 1, dpr: 1, time: 0 }
+  const scene: Scene = { gl, canvas, width: 1, height: 1, dpr: 1, time: 0, get still() { return still.matches } }
   let renderer: Renderer | undefined
   let frame = 0
   let last = 0
@@ -203,7 +206,12 @@ export function createStage(canvas: HTMLCanvasElement, make: (scene: Scene) => R
   const sizes = new ResizeObserver(() => {
     if (renderer && fit()) {
       renderer.resize?.(scene)
-      wake()
+      awake = true
+      // A new size empties the canvas: draw again before this frame is painted, or it blinks.
+      if (visible && !lost) {
+        cancelAnimationFrame(frame)
+        tick(performance.now())
+      }
     }
   })
   sizes.observe(canvas)
@@ -216,6 +224,7 @@ export function createStage(canvas: HTMLCanvasElement, make: (scene: Scene) => R
   const onVisibility = () => (document.hidden ? sleep() : wake())
   document.addEventListener('visibilitychange', onVisibility)
   still.addEventListener('change', wake)
+  const unwatch = onTheme && watchTheme(canvas, onTheme)
 
   const stage: Stage = {
     scene: undefined,
@@ -226,6 +235,7 @@ export function createStage(canvas: HTMLCanvasElement, make: (scene: Scene) => R
       seen.disconnect()
       document.removeEventListener('visibilitychange', onVisibility)
       still.removeEventListener('change', wake)
+      unwatch?.()
       host.members.delete(member)
       if (!lost) compiling.forEach((job) => discard(gl, job))
       compiling.clear()
@@ -282,10 +292,50 @@ export function program(gl: WebGL2RenderingContext, vertex: string, fragment: st
   }
 }
 
-/** Any CSS colour (oklch, color-mix(), relative colours…) as 0–1 sRGB. */
-export function rgb(color: string): [number, number, number] {
+/** Calls `fn` when the colours `el` inherits change: the scheme or theme on any element around it, a stylesheet, the system setting. */
+function watchTheme(el: Element, fn: () => void) {
+  const read = () => {
+    const css = getComputedStyle(el)
+    return [schemeOf(el), css.getPropertyValue('--ui-primary'), css.getPropertyValue('--ui-foreground'), el.parentElement && getComputedStyle(el.parentElement).backgroundColor].join()
+  }
+  const system = matchMedia('(prefers-color-scheme: dark)')
+  let was = read()
+  let frame = 0
+  // Once a frame at most, and only a real change of colour counts: class and style change often.
+  const check = () => {
+    frame ||= requestAnimationFrame(() => {
+      frame = 0
+      const now = read()
+      if (now !== was) {
+        was = now
+        fn()
+      }
+    })
+  }
+  const seen = new MutationObserver(check)
+  const attributeFilter = ['class', 'data-theme', 'data-us-scheme', 'data-color-scheme']
+  for (let p = el.parentElement; p; p = p.parentElement) seen.observe(p, { attributes: true, attributeFilter: p === document.documentElement ? [...attributeFilter, 'style'] : attributeFilter })
+  seen.observe(document.head, { childList: true, subtree: true, characterData: true })
+  system.addEventListener('change', check)
+  return () => {
+    cancelAnimationFrame(frame)
+    seen.disconnect()
+    system.removeEventListener('change', check)
+  }
+}
+
+/** The colour scheme `el` shows: `light` or `dark`, with the system's answer where both are allowed. */
+function schemeOf(el: Element) {
+  const set = getComputedStyle(el).colorScheme
+  const [light, dark] = [/\blight\b/.test(set), /\bdark\b/.test(set)]
+  return dark && (!light || matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'
+}
+
+/** Any CSS colour (oklch, color-mix(), light-dark(), relative colours…) as 0–1 sRGB, in the scheme of `el` (the page's without it). */
+export function rgb(color: string, el?: Element): [number, number, number] {
   // The page's CSS engine resolves the colour; the canvas converts whatever it computes to sRGB.
   const probe = document.createElement('i')
+  if (el) probe.style.colorScheme = schemeOf(el)
   probe.style.color = color
   probe.style.display = 'none'
   document.body.append(probe)

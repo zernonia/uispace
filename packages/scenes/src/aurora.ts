@@ -78,7 +78,7 @@ export function createAurora(options: AuroraOptions = {}): Aurora {
     const list = colors?.length
       ? colors
       : [`color-mix(in oklab, ${primary} 35%, black)`, primary, `oklch(from ${primary} 0.72 0.13 calc(h - 70))`, `oklch(from ${primary} 0.8 0.11 calc(h + 60))`]
-    palette = [0, 1, 2, 3].map((i) => rgb(list[i % list.length]))
+    palette = [0, 1, 2, 3].map((i) => rgb(list[i % list.length], root))
     stage?.wake()
   }
   const onMove = (e: PointerEvent) => {
@@ -123,7 +123,7 @@ export function createAurora(options: AuroraOptions = {}): Aurora {
             prog?.destroy()
           },
         }
-      })
+      }, resolvePalette)
       el.addEventListener('pointermove', onMove)
     },
     setColors(next) {

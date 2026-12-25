@@ -13,7 +13,7 @@ float sdf(vec3 p) {
   return length(p) - 1.0 + 0.16 * noise(p * 2.2 + time * 0.35) + 0.06 * noise(p * 5.0 - time * 0.5);
 }
 void main() {
-  vec2 q = (uv - 0.5) * vec2(size.x / size.y, 1.0) * 3.0;
+  vec2 q = (uv - 0.5) * vec2(size.x / size.y, 1.0) * 3.0 * max(1.0, 0.95 * size.y / size.x);
   vec2 look = (pointer - 0.5) * 0.9 * hover;
   // A perspective camera that drifts toward the pointer, always looking at the orb.
   vec3 ro = vec3(look * 2.0, 4.0);

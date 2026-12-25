@@ -84,7 +84,7 @@ export function createOrrery(options: ThreeEffectOptions = {}) {
           wind = 6
         },
         resize(aspect) {
-          ctx.camera.position.setLength(aspect < 1.3 ? 11 / aspect : 10)
+          ctx.camera.position.setLength(10 * Math.max(1, 1.5 / aspect))
           ctx.camera.lookAt(0, -0.3, 0)
         },
       }

@@ -98,7 +98,7 @@ export function createGlobe(options: GlobeOptions = {}): Globe {
   let stopDrag: (() => void) | undefined
 
   const resolveColour = () => {
-    if (root) colour = rgb(color ?? cssColor(root, '--ui-primary', 'oklch(0.55 0.2 277)'))
+    if (root) colour = rgb(color ?? cssColor(root, '--ui-primary', 'oklch(0.55 0.2 277)'), root)
     stage?.wake()
   }
 
@@ -187,7 +187,7 @@ export function createGlobe(options: GlobeOptions = {}): Globe {
             prog?.destroy()
           },
         }
-      })
+      }, resolveColour)
       el.addEventListener('pointerdown', onDown)
     },
     setColor(next) {

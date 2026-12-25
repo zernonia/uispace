@@ -118,6 +118,10 @@ export function createPaperBoat(options: ThreeEffectOptions = {}) {
           boat.position.set(Math.sin(t * 0.2) * 0.4, Math.sin(t * 1.3) * 0.03, Math.cos(t * 0.17) * 0.3)
           boat.rotation.set(Math.sin(t * 1.1) * 0.05 + rock, t * 0.08, Math.sin(t * 0.9) * 0.06 + rock * 0.5)
         },
+        resize(aspect) {
+          ctx.camera.position.set(0, 2.6, 5.2).multiplyScalar(Math.max(1, 0.95 / aspect))
+          ctx.camera.lookAt(0, 0.3, 0)
+        },
         press() {
           drop(boat.position.x + 0.8, boat.position.z, 4)
           rockV += 2.5

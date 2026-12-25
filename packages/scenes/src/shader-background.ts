@@ -22,7 +22,7 @@ export function shaderBackground(slot: string, fragment: string, options: { colo
   const p = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, a: 0, ta: 0 }
   const resolve = () => {
     if (!root) return
-    colour = rgb(color ?? cssColor(root, '--ui-primary', 'oklch(0.55 0.2 277)'))
+    colour = rgb(color ?? cssColor(root, '--ui-primary', 'oklch(0.55 0.2 277)'), root)
     bg = rgb(getComputedStyle(root).backgroundColor || 'black')
     stage?.wake()
   }
@@ -73,7 +73,7 @@ export function shaderBackground(slot: string, fragment: string, options: { colo
             prog?.destroy()
           },
         }
-      })
+      }, resolve)
       el.addEventListener('pointermove', onMove)
       el.addEventListener('pointerleave', onLeave)
     },

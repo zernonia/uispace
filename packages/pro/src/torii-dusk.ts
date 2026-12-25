@@ -84,7 +84,9 @@ export function createToriiDusk(options: ThreeEffectOptions = {}) {
         update(dt, t) {
           const u = ctx.uniforms
           angle += ((u.uPointer.value.x - 0.5) * 1.2 * u.uHover.value + Math.sin(t * 0.1) * 0.15 - angle) * (1 - Math.exp(-dt * 2))
-          ctx.camera.position.set(Math.sin(angle) * 9, 1.3 + (u.uPointer.value.y - 0.5) * 0.8, Math.cos(angle) * 9)
+          // Far enough back that a narrow box still holds the whole gate.
+          const away = 9 * Math.max(1, 0.95 / ctx.aspect)
+          ctx.camera.position.set(Math.sin(angle) * away, 1.3 + (u.uPointer.value.y - 0.5) * 0.8, Math.cos(angle) * away)
           ctx.camera.lookAt(0, 1.3, 0)
           glow.value += (0.6 + u.uPress.value * 1.4 - glow.value) * (1 - Math.exp(-dt * 4))
           seeds.forEach((l, i) => {

@@ -70,7 +70,8 @@ export function createTornado(options: ThreeEffectOptions = {}) {
       return {
         update(dt) {
           const u = ctx.uniforms
-          dpr.value = Math.min(devicePixelRatio || 1, 2)
+          // Seen from further off (a narrow box), the points keep most of their size or they'd vanish.
+          dpr.value = Math.min(devicePixelRatio || 1, 2) * Math.max(1, ctx.camera.position.z / 6) ** 0.7
           const h = Math.tan((ctx.camera.fov * Math.PI) / 360) * ctx.camera.position.z
           const target = u.uHover.value * (u.uPointer.value.x - 0.5) * 2 * h * ctx.aspect * 0.8
           base.value += (target - base.value) * (1 - Math.exp(-dt * 2))

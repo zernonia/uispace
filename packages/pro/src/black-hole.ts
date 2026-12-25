@@ -27,7 +27,7 @@ vec3 diskColor(float t) {
   return mix(c, c * (0.6 + uColor1), 0.18);
 }
 void main() {
-  vec2 uv = centred(vUv);
+  vec2 uv = centred(vUv) * max(1.0, uResolution.y / uResolution.x);
   vec2 tilt = (uPointer - 0.5) * uHover;
   float pitch = 0.16 + tilt.y * 0.22;
   float yaw = tilt.x * 0.5;

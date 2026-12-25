@@ -57,13 +57,14 @@ export function createGalaxy(options: ThreeEffectOptions = {}) {
       ctx.scene.add(galaxy)
       return {
         update() {
-          dpr.value = Math.min(devicePixelRatio || 1, 2)
+          // Seen from further off (a narrow box), the points keep most of their size or they'd vanish.
+          dpr.value = Math.min(devicePixelRatio || 1, 2) * Math.max(1, ctx.camera.position.z / 5) ** 0.7
           const u = ctx.uniforms
           galaxy.rotation.x = 0.55 - (u.uPointer.value.y - 0.5) * 0.9
           galaxy.rotation.z = (u.uPointer.value.x - 0.5) * 0.5
         },
         resize(aspect) {
-          ctx.camera.position.z = aspect < 1 ? 5 / aspect : 5
+          ctx.camera.position.z = 5 / Math.min(1, Math.max(aspect, 0.65))
         },
       }
     },

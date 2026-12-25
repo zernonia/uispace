@@ -49,7 +49,8 @@ export function createBreathingSphere(options: ThreeEffectOptions = {}) {
       ctx.scene.add(dots)
       return {
         update(_dt, t) {
-          dpr.value = Math.min(devicePixelRatio || 1, 2)
+          // Seen from further off (a narrow box), the points keep most of their size or they'd vanish.
+          dpr.value = Math.min(devicePixelRatio || 1, 2) * Math.max(1, ctx.camera.position.z / 5) ** 0.7
           const u = ctx.uniforms
           dots.rotation.y = t * 0.12
           dots.rotation.x = Math.sin(t * 0.2) * 0.2

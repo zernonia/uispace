@@ -78,7 +78,7 @@ export function createParticleText(options: ParticleTextOptions): ParticleText {
   let colour: [number, number, number] = [0, 0, 0]
 
   const resolveColour = () => {
-    if (root) colour = rgb(color ?? cssColor(root, '--ui-foreground', '#111'))
+    if (root) colour = rgb(color ?? cssColor(root, '--ui-foreground', '#111'), root)
     stage?.wake()
   }
 
@@ -175,6 +175,13 @@ export function createParticleText(options: ParticleTextOptions): ParticleText {
             let moving = 0
             for (let i = 0; i < count; i++) {
               const ix = i * 2, iy = ix + 1
+              if (scene.still) {
+                pos[ix] = tgt[ix]
+                pos[iy] = tgt[iy]
+                vel[ix] = vel[iy] = 0
+                alpha[i] = alphaTarget[i]
+                continue
+              }
               let ax = (tgt[ix] - pos[ix]) * 90
               let ay = (tgt[iy] - pos[iy]) * 90
               const dx = pos[ix] - pointer.x, dy = pos[iy] - pointer.y
@@ -216,7 +223,7 @@ export function createParticleText(options: ParticleTextOptions): ParticleText {
             prog?.destroy()
           },
         }
-      })
+      }, resolveColour)
       el.addEventListener('pointermove', onMove)
       el.addEventListener('pointerleave', onLeave)
     },

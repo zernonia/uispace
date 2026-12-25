@@ -14,7 +14,9 @@ float tendril(vec2 p, float angle, float seed, float reach) {
   return body;
 }
 void main() {
-  vec2 p = centred(vUv);
+  // In a box taller than wide the ball shrinks to fit.
+  float fitted = max(1.0, 0.9 * uResolution.y / uResolution.x);
+  vec2 p = centred(vUv) * fitted;
   float R = 0.4;
   float r = length(p);
   vec3 color = uBg;
@@ -27,7 +29,7 @@ void main() {
     light += tendril(p, angle, fi, R);
   }
   // The tendril that follows the pointer.
-  vec2 aim = centred(uPointer);
+  vec2 aim = centred(uPointer) * fitted;
   light += tendril(p, atan(aim.y, aim.x), 9.0, min(length(aim), R)) * uHover * 1.4;
   vec3 arc = mix(uColor1, vec3(1.0), 0.5);
   color += (arc * light * 1.3 + uColor2 * light * 0.4) * inside;

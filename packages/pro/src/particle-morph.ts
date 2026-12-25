@@ -98,7 +98,8 @@ export function createParticleMorph(options: ThreeEffectOptions = {}) {
       ctx.scene.add(points)
       return {
         update(dt, t) {
-          dpr.value = Math.min(devicePixelRatio || 1, 2)
+          // Seen from further off (a narrow box), the points keep most of their size or they'd vanish.
+          dpr.value = Math.min(devicePixelRatio || 1, 2) * Math.max(1, ctx.camera.position.z / 5) ** 0.7
           morph.value = Math.min(1, morph.value + dt * 0.55)
           const u = ctx.uniforms
           points.rotation.y = t * 0.2 + (u.uPointer.value.x - 0.5) * 0.6
@@ -106,6 +107,9 @@ export function createParticleMorph(options: ThreeEffectOptions = {}) {
           // Pointer on the z = 0 plane, in world units.
           const h = Math.tan((ctx.camera.fov * Math.PI) / 360) * ctx.camera.position.z
           cursor.value.set((u.uPointer.value.x - 0.5) * 2 * h * ctx.aspect, (u.uPointer.value.y - 0.5) * 2 * h, 0)
+        },
+        resize(aspect) {
+          ctx.camera.position.z = 5 * Math.max(1, 0.9 / aspect)
         },
         press() {
           // Start the next flight from wherever the particles are now (close enough: the

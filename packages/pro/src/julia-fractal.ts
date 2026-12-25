@@ -1,4 +1,4 @@
-// Julia fractal: an endlessly shifting Julia set. Its constant drifts along a loop; hover
+// Julia fractal: an endlessly shifting Julia set. Its constant sways along an arc; hover
 // and the pointer takes over the constant, reshaping the whole set. Holding down zooms in.
 import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
 
@@ -7,8 +7,9 @@ varying vec2 vUv;
 uniform float uZoom;
 void main() {
   vec2 z = centred(vUv) * 3.0 / uZoom;
-  float t = uTime * 0.12;
-  vec2 drift = 0.7885 * vec2(cos(t), sin(t));
+  // Left alone it sways through the stretch of the loop with the lightning and the spirals.
+  float t = 2.66 + 0.3 * cos(uTime * 0.12);
+  vec2 drift = 0.76 * vec2(cos(t), sin(t));
   // The pointer picks a constant near the edge of the Mandelbrot set, where Julia sets are richest.
   float pa = uPointer.x * TAU;
   vec2 c = mix(drift, (0.66 + uPointer.y * 0.2) * vec2(cos(pa), sin(pa)), uHover);

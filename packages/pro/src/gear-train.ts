@@ -85,7 +85,7 @@ export function createGearTrain(options: ThreeEffectOptions = {}) {
           dir = -dir
         },
         resize(aspect) {
-          ctx.camera.position.z = aspect < 1.3 ? 12 / aspect * 1.3 : 12
+          ctx.camera.position.z = 12 * Math.max(1, 1.5 / aspect)
         },
       }
     },

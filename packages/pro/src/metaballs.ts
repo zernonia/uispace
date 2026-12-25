@@ -52,7 +52,7 @@ export function createMetaballs(options: MetaballsOptions = {}): Metaballs {
     if (!root) return
     const primary = cssColor(root, '--ui-primary', 'oklch(0.55 0.2 277)')
     const list = colors?.length ? colors : [primary, `oklch(from ${primary} 0.75 0.15 calc(h - 60))`]
-    palette = [rgb(list[0]), rgb(list[1] ?? list[0])]
+    palette = [rgb(list[0], root), rgb(list[1] ?? list[0], root)]
     stage?.wake()
   }
   const onMove = (e: PointerEvent) => {
@@ -112,7 +112,7 @@ export function createMetaballs(options: MetaballsOptions = {}): Metaballs {
             prog?.destroy()
           },
         }
-      })
+      }, resolve)
       el.addEventListener('pointermove', onMove)
       el.addEventListener('pointerleave', onLeave)
     },

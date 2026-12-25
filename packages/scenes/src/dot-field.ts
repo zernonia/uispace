@@ -74,7 +74,7 @@ export function createDotField(options: DotFieldOptions = {}): DotField {
   let rebuild = true
 
   const resolve = () => {
-    if (root) colour = rgb(color ?? cssColor(root, '--ui-primary', 'oklch(0.55 0.2 277)'))
+    if (root) colour = rgb(color ?? cssColor(root, '--ui-primary', 'oklch(0.55 0.2 277)'), root)
     stage?.wake()
   }
   const local = (e: PointerEvent) => {
@@ -158,7 +158,7 @@ export function createDotField(options: DotFieldOptions = {}): DotField {
             prog?.destroy()
           },
         }
-      })
+      }, resolve)
       el.addEventListener('pointermove', onMove)
       el.addEventListener('pointerleave', onLeave)
       el.addEventListener('pointerdown', onDown)

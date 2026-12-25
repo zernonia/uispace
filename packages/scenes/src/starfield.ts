@@ -50,7 +50,7 @@ export function createStarfield(options: { color?: string } = {}) {
   let warp = 0
   let warping = false
   const resolve = () => {
-    if (root) colour = rgb(color ?? cssColor(root, '--ui-primary', 'oklch(0.55 0.2 277)'))
+    if (root) colour = rgb(color ?? cssColor(root, '--ui-primary', 'oklch(0.55 0.2 277)'), root)
   }
   const onMove = (e: PointerEvent) => {
     const r = root!.getBoundingClientRect()
@@ -113,7 +113,7 @@ export function createStarfield(options: { color?: string } = {}) {
             prog?.destroy()
           },
         }
-      })
+      }, resolve)
       el.addEventListener('pointermove', onMove)
       el.addEventListener('pointerdown', onDown)
       addEventListener('pointerup', onUp)

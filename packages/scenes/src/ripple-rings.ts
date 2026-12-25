@@ -46,7 +46,11 @@ export function createRippleRings(options: ThreeEffectOptions = {}) {
         next = (next + 1) % DROPS
       }
       fullscreenShader(FRAGMENT, { uDrops: { value: drops } })(ctx)
-      drop(0, 0)
+      // Two stones already in, so the first frame (the only one under reduced motion) shows rings.
+      drop(-0.28, 0.08)
+      drop(0.34, -0.12)
+      drops[0].z = 1.1
+      drops[1].z = 0.55
       return {
         update(dt) {
           for (const d of drops) d.z += dt

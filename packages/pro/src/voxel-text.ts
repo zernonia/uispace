@@ -38,6 +38,7 @@ export function createVoxelText(options: VoxelTextOptions = {}): ThreeController
         spin = home.map(() => new Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(8))
         mesh.count = home.length
         fit()
+        ctx.wake()
       }
       const fit = () => {
         const h = Math.tan((ctx.camera.fov * Math.PI) / 360)
@@ -54,6 +55,10 @@ export function createVoxelText(options: VoxelTextOptions = {}): ThreeController
           const h = Math.tan((ctx.camera.fov * Math.PI) / 360) * ctx.camera.position.z
           cursor.set((u.uPointer.value.x - 0.5) * 2 * h * ctx.aspect, (u.uPointer.value.y - 0.5) * 2 * h, 0)
           for (let i = 0; i < home.length; i++) {
+            if (ctx.still) {
+              pos[i].copy(home[i])
+              vel[i].set(0, 0, 0)
+            }
             vel[i].addScaledVector(d.copy(home[i]).sub(pos[i]), dt * 28)
             d.copy(pos[i]).sub(cursor)
             const dist = d.length()

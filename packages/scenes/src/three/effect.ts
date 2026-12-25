@@ -50,6 +50,10 @@ export interface EffectContext {
   aspect: number
   /** Where the pointer is now (0–1, y up), before easing. */
   pointer: { readonly tx: number; readonly ty: number }
+  /** Reduced motion is on: show the finished picture, since no later frame will complete it. */
+  readonly still: boolean
+  /** Ask for a frame, after a change of your own. */
+  wake(): void
 }
 
 export interface Effect {
@@ -93,7 +97,7 @@ export function threeEffect(slug: string, build: (ctx: EffectContext) => Effect 
     const list = colors?.length
       ? colors
       : [primary, `oklch(from ${primary} 0.78 0.14 calc(h + 65))`, `oklch(from ${primary} 0.7 0.16 calc(h - 75))`]
-    palette = [0, 1, 2].map((i) => rgb(list[i % list.length]))
+    palette = [0, 1, 2].map((i) => rgb(list[i % list.length], root))
     const back = getComputedStyle(root).backgroundColor
     bg = back && back !== 'rgba(0, 0, 0, 0)' ? rgb(back) : [0.05, 0.05, 0.08]
     if (live) paint(live.uniforms)
@@ -157,9 +161,11 @@ export function threeEffect(slug: string, build: (ctx: EffectContext) => Effect 
           uBg: { value: new Vector3() },
         }
         paint(uniforms)
-        const ctx: EffectContext = { scene, camera, renderer, uniforms, aspect: s.width / s.height, pointer: p }
+        const ctx: EffectContext = { scene, camera, renderer, uniforms, aspect: s.width / s.height, pointer: p, get still() { return s.still }, wake: () => stage?.wake() }
         const effect = build(ctx)
         live = { uniforms, effect }
+        // Reduced motion shows one frame: let the scene settle first, so it isn't caught mid-entrance.
+        let settle = s.still ? 20 : 0
         return {
           resize(s) {
             ctx.aspect = camera.aspect = s.width / s.height
@@ -178,7 +184,15 @@ export function threeEffect(slug: string, build: (ctx: EffectContext) => Effect 
             uniforms.uPointer.value.set(p.x, p.y)
             uniforms.uHover.value = p.h
             uniforms.uPress.value = p.d
+            if (s.still) for (; settle > 0; settle--) effect?.update?.(0.05, (time += 0.05 * speed))
+            uniforms.uTime.value = time
             effect?.update?.(dt, time)
+            // A scene that backs away to fit a narrow box or a long word must not leave what the camera can see.
+            const reach = camera.position.length() * 1.5 + 30
+            if (reach > camera.far) {
+              camera.far = reach
+              camera.updateProjectionMatrix()
+            }
             // The context is shared with every other Pro component: forget cached GL state,
             // and draw into this component's corner of the shared buffer.
             renderer.resetState()
@@ -193,7 +207,7 @@ export function threeEffect(slug: string, build: (ctx: EffectContext) => Effect 
             renderer.dispose()
           },
         }
-      })
+      }, resolve)
       el.addEventListener('pointermove', onMove)
       el.addEventListener('pointerleave', onLeave)
       el.addEventListener('pointerdown', onDown)

@@ -101,16 +101,16 @@
       "label": "One scene",
       "pkg": "@uispace/scenes",
       "code": "import { createAurora } from '@uispace/scenes/aurora'",
-      "bytes": 7888,
-      "gzip": 3730,
+      "bytes": 8961,
+      "gzip": 4104,
       "whole": false
     },
     {
       "label": "The same, from the package root",
       "pkg": "@uispace/scenes",
       "code": "import { createAurora } from '@uispace/scenes'",
-      "bytes": 7888,
-      "gzip": 3731,
+      "bytes": 8961,
+      "gzip": 4105,
       "whole": false
     },
     {
@@ -277,9 +277,9 @@
   "packages": [
     {
       "name": "@uispace/core",
-      "version": "0.3.5",
+      "version": "0.3.6",
       "description": "Framework-free motion and gesture core for uispace.",
-      "packed": 510657,
+      "packed": 510671,
       "unpacked": 2399803,
       "files": 618,
       "parts": {
@@ -299,7 +299,7 @@
     },
     {
       "name": "@uispace/theme",
-      "version": "0.3.5",
+      "version": "0.3.6",
       "description": "uispace's soft, tactile theme for UI SDK components in every framework, with spring motion built in.",
       "packed": 152484,
       "unpacked": 910895,
@@ -318,13 +318,13 @@
     },
     {
       "name": "@uispace/scenes",
-      "version": "0.3.5",
+      "version": "0.3.6",
       "description": "uispace scenes: open WebGL and Three.js backgrounds and objects, and the engine they share (one WebGL context for any number of scenes).",
-      "packed": 31678,
-      "unpacked": 110446,
+      "packed": 32794,
+      "unpacked": 113681,
       "files": 58,
       "parts": {
-        "code": 104708,
+        "code": 107943,
         "docs": 0,
         "skill": 0,
         "other": 5738
@@ -340,7 +340,7 @@
     },
     {
       "name": "@uispace/maps",
-      "version": "0.3.5",
+      "version": "0.3.6",
       "description": "uispace maps: drawn world maps (d3-geo) and tile maps (MapLibre), and the blocks built on them.",
       "packed": 33663,
       "unpacked": 144486,
@@ -366,7 +366,7 @@
     },
     {
       "name": "@uispace/sound",
-      "version": "0.3.5",
+      "version": "0.3.6",
       "description": "Sound for uispace components: one call, every framework, no audio files.",
       "packed": 8226,
       "unpacked": 21787,
@@ -383,7 +383,7 @@
     },
     {
       "name": "@uispace/web",
-      "version": "0.3.5",
+      "version": "0.3.6",
       "description": "uispace adapter for Web Components (no framework).",
       "packed": 3621,
       "unpacked": 8529,
@@ -402,7 +402,7 @@
     },
     {
       "name": "@uispace/react",
-      "version": "0.3.5",
+      "version": "0.3.6",
       "description": "uispace for React: Motion helpers and reactive utilities (useDark, useMagicKeys, useSpring…).",
       "packed": 4049,
       "unpacked": 13208,
@@ -423,9 +423,9 @@
     },
     {
       "name": "@uispace/vue",
-      "version": "0.3.5",
+      "version": "0.3.6",
       "description": "uispace for Vue: Motion helpers and reactive utilities (useDark, useMagicKeys, useSpring…).",
-      "packed": 4388,
+      "packed": 4389,
       "unpacked": 15789,
       "files": 7,
       "parts": {
@@ -444,9 +444,9 @@
     },
     {
       "name": "@uispace/svelte",
-      "version": "0.3.5",
+      "version": "0.3.6",
       "description": "uispace for Svelte: Motion helpers and reactive utilities (useDark, useMagicKeys, useSpring…).",
-      "packed": 3769,
+      "packed": 3770,
       "unpacked": 12357,
       "files": 11,
       "parts": {
@@ -465,7 +465,7 @@
     },
     {
       "name": "@uispace/solid",
-      "version": "0.3.5",
+      "version": "0.3.6",
       "description": "uispace for Solid: Motion helpers and reactive utilities (useDark, useMagicKeys, useSpring…).",
       "packed": 3860,
       "unpacked": 12688,
@@ -488,7 +488,7 @@
     },
     {
       "name": "@uispace/angular",
-      "version": "0.3.5",
+      "version": "0.3.6",
       "description": "uispace for Angular: Motion helpers and reactive utilities (injectDark, injectMagicKeys, injectSpring…).",
       "packed": 6804,
       "unpacked": 27218,
@@ -555,8 +555,8 @@
     {
       "label": "One WebGL scene",
       "note": "Aurora: a shader on raw WebGL, no Three.js",
-      "bytes": 7888,
-      "gzip": 3730
+      "bytes": 8961,
+      "gzip": 4104
     }
   ]
 }

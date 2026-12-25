@@ -33,7 +33,7 @@ export function createCursorTrail(options: { color?: string } = {}) {
   // Newest first: x, y, time.
   const trail: { x: number; y: number; t: number }[] = []
   const resolve = () => {
-    if (root) colour = rgb(color ?? cssColor(root, '--ui-primary', 'oklch(0.55 0.2 277)'))
+    if (root) colour = rgb(color ?? cssColor(root, '--ui-primary', 'oklch(0.55 0.2 277)'), root)
   }
   const onMove = (e: PointerEvent) => {
     const r = root!.getBoundingClientRect()
@@ -95,7 +95,7 @@ export function createCursorTrail(options: { color?: string } = {}) {
             prog?.destroy()
           },
         }
-      })
+      }, resolve)
       el.addEventListener('pointermove', onMove)
     },
     setColor(next: string | undefined) {
