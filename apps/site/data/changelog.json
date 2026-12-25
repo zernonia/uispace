@@ -3,6 +3,24 @@
   "date": "2026-12-25",
   "notes": [
    {
+    "text": "Scenes: follow the theme, settle for reduced motion, fit narrow boxes, no blink on resize",
+    "kind": "improved",
+    "pro": false,
+    "commit": "b899b60"
+   },
+   {
+    "text": "Release v0.3.6",
+    "kind": "improved",
+    "pro": false,
+    "commit": "073e667"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "6dd4b11"
+   },
+   {
     "text": "Release notes for 0.3.6",
     "kind": "improved",
     "pro": false,
