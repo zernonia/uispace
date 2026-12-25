@@ -100,6 +100,7 @@ export class ColorPaletteElement extends HTMLElement {
     this.#unsubscribe = controller.subscribe(update)
     this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'color-palette', controller: controller, agent: {'actions':{'copy':'Copy a swatch’s value: pass the value as shown.'}} })
+    root.addEventListener('copy', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
     controller.mount(root)
   }
 

@@ -54,6 +54,7 @@ export class ApiKey {
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="api-key"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'api-key', controller: this.controller, agent: {'actions':{'reveal':'Show or mask the key.','copy':'Copy the key to the clipboard.','rotate':'Replace the API key with a new one. The old key stops being shown.'},'confirm':{'rotate':'Replace the API key with a new one.'}} })
+      el.addEventListener('copy', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -42,6 +42,7 @@ export class SignaturePad {
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="signature-pad"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'signature-pad', controller: this.controller, agent: {'actions':{'undo':'Take back the last stroke.','clear':'Clear the signature.','toDataURL':'Read the signature as a PNG data URL.'}} })
+      el.addEventListener('change', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -80,6 +80,7 @@ export class BudgetPlanner {
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="budget-planner"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'budget-planner', controller: this.controller, agent: {'actions':{'spend':'Set the share of income that is spent, 0 to 100; the rest is saved.','needs':'Set the share of spending that goes on needs, 0 to 100; the rest is wants.'}} })
+      el.addEventListener('change', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

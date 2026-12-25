@@ -80,6 +80,7 @@ export class FileTreeElement extends HTMLElement {
     this.#unsubscribe = controller.subscribe(update)
     this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'file-tree', controller: controller, agent: {'actions':{'choose':'Pick a file: pass its id.'}} })
+    root.addEventListener('select', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
     controller.mount(root)
   }
 

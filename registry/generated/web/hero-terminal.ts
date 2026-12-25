@@ -228,6 +228,7 @@ export class HeroTerminalElement extends HTMLElement {
     this.#unsubscribe = controller.subscribe(update)
     this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'hero-terminal', controller: controller, agent: {'actions':{'copy':'Copy the install command.','start':'Follow the Get started button.'}} })
+    root.addEventListener('copy', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
     controller.mount(root)
   }
 

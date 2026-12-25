@@ -32,6 +32,7 @@ export class ThemeToggle {
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="theme-toggle"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'theme-toggle', controller: this.controller, agent: {'actions':{'toggle':'Switch between light and dark.'}} })
+      el.addEventListener('change', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

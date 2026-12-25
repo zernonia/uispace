@@ -69,6 +69,7 @@ export class SettingsNotifications {
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="settings-notifications"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'settings-notifications', controller: this.controller, agent: {'actions':{'flip':'Switch one event on a channel on or off: pass the event id and the channel id.','column':'Switch a whole channel on or off: pass the channel id.','pause':'Pause every notification, or resume them. The choices are kept.'}} })
+      el.addEventListener('change', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

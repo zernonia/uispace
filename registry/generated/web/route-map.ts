@@ -201,6 +201,7 @@ export class RouteMapElement extends HTMLElement {
     this.#unsubscribe = controller.subscribe(update)
     this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'route-map', controller: controller, agent: {'actions':{'select':'Open one stop: pass its id.','play':'Play the trip along the route.','pause':'Pause the trip.','toggle':'Play the trip, or pause it.','seek':'Jump along the route: pass 0 (start) to 1 (end).','fit':'Fit the whole route in view.'}} })
+    root.addEventListener('select', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
     controller.mount(root)
   }
 

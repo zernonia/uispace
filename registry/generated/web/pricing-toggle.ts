@@ -198,6 +198,7 @@ export class PricingToggleElement extends HTMLElement {
     this.#unsubscribe = controller.subscribe(update)
     this.#update = update
     Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-toggle', controller: controller, agent: {'actions':{'toggle':'Switch between monthly and yearly: pass true for yearly, false for monthly, nothing to switch.','choose':'Choose a plan: pass its id.'}} })
+    root.addEventListener('select', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
     controller.mount(root)
   }
 

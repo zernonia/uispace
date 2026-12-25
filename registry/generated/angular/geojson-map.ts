@@ -98,6 +98,7 @@ export class GeojsonMap {
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="geojson-map"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'geojson-map', controller: this.controller, agent: {'actions':{'select':'Open one feature: pass its id.','toggle':'Hide or show one kind of feature: pass the kind as in the legend.','zoomIn':'Zoom in.','zoomOut':'Zoom out.','fitAll':'Fit every feature in view.'}} })
+      el.addEventListener('select', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

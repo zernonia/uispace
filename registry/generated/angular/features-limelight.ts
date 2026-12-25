@@ -64,6 +64,7 @@ export class FeaturesLimelight {
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="features-limelight"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'features-limelight', controller: this.controller, agent: {'actions':{'pick':'Show one feature: pass its id.'}} })
+      el.addEventListener('change', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

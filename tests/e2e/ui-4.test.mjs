@@ -310,6 +310,10 @@ for (const fw of FRAMEWORKS) {
     await tap('#settings-list [data-slot=settings-list-switch]')
     assert.notEqual(await attr('#settings-list [data-slot=settings-list-switch]', 'aria-checked'), on)
     assert.equal(await count('#settings-list [data-slot=settings-list-saved]'), 1, 'a change says Saved')
+    // One event a change: the inner radio's own `change` stays inside the component.
+    await b.page.evaluate(() => { const log = document.querySelector('#log'); window.logged = []; new MutationObserver(() => window.logged.push(log.textContent)).observe(log, { childList: true, subtree: true, characterData: true }) })
+    await tap('#settings-list [role=radio]')
+    assert.deepEqual(await b.page.evaluate(() => window.logged), ['theme → Light'])
 
     await visit('uptime-bars')
     assert.equal(await count('#uptime-bars [data-slot=uptime-bars-day]'), 135)

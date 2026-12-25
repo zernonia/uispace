@@ -51,6 +51,7 @@ export class GalleryCoverflow {
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="gallery-coverflow"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'gallery-coverflow', controller: this.controller, agent: {'actions':{'at':'Bring a cover to the front by its index.'}} })
+      el.addEventListener('change', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

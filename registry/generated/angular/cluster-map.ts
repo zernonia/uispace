@@ -93,6 +93,7 @@ export class ClusterMap {
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="cluster-map"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'cluster-map', controller: this.controller, agent: {'actions':{'select':'Open one place: pass its id.','zoomIn':'Zoom in.','zoomOut':'Zoom out.','fitAll':'Fit every place in view.'}} })
+      el.addEventListener('select', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

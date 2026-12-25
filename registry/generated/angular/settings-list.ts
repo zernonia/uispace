@@ -63,6 +63,7 @@ export class SettingsList {
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="settings-list"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'settings-list', controller: this.controller, agent: {'actions':{'flip':'Switch a setting on or off: pass its id.','choose':'Set a choice: pass the setting id and the value.'}} })
+      el.addEventListener('change', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -78,6 +78,7 @@ export class StoreLocator {
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="store-locator"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'store-locator', controller: this.controller, agent: {'actions':{'search':'Filter the stores: pass the search text.','select':'Choose a store, in the list and on the map: pass its id.'}} })
+      el.addEventListener('select', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

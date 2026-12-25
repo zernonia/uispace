@@ -67,6 +67,7 @@ export class Agenda {
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="agenda"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'agenda', controller: this.controller, agent: {'actions':{'select':'Lift an event to show its details: pass the event id.'}} })
+      el.addEventListener('select', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

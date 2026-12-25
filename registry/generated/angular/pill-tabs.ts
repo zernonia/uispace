@@ -46,6 +46,7 @@ export class PillTabs {
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="pill-tabs"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'pill-tabs', controller: this.controller, agent: {'actions':{'select':'Switch to a tab: pass its id.'}} })
+      el.addEventListener('change', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

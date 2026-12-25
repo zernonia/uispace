@@ -73,6 +73,7 @@ export class CommitList {
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="commit-list"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'commit-list', controller: this.controller, agent: {'actions':{'toggle':'Unfold or fold a commit’s body: pass its id.','copy':'Copy a commit’s hash: pass the hash.'}} })
+      el.addEventListener('copy', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -72,6 +72,7 @@ export class PricingToggle {
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="pricing-toggle"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'pricing-toggle', controller: this.controller, agent: {'actions':{'toggle':'Switch between monthly and yearly: pass true for yearly, false for monthly, nothing to switch.','choose':'Choose a plan: pass its id.'}} })
+      el.addEventListener('select', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

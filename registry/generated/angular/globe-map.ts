@@ -81,6 +81,7 @@ export class GlobeMap {
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="globe-map"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'globe-map', controller: this.controller, agent: {'actions':{'focus':'Turn the globe to face a place and select it: pass its id.'}} })
+      el.addEventListener('select', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

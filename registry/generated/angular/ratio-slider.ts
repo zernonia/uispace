@@ -61,6 +61,7 @@ export class RatioSlider {
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="ratio-slider"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'ratio-slider', controller: this.controller, agent: {'actions':{'to':'Set the ratio, 0 to 100.'}} })
+      el.addEventListener('change', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

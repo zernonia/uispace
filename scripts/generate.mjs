@@ -17,6 +17,11 @@ const mark = (el, spec, self = 'controller') => {
   const base = spec.base ?? spec
   return `Reflect.set(${el}, Symbol.for('uispace'), { name: '${base.slug}', controller: ${self}${base.agent ? `, agent: ${JSON.stringify(base.agent).replace(/'/g, "\\'").replace(/"/g, "'")}` : ''} })`
 }
+// Angular and Web Components hear a component's event on its host element, where the browser's own
+// event of that name (a radio's `change`, a field's `select`, a `copy`) would arrive too, without the
+// component's data. A component that has such an event keeps the browser's one inside its root.
+const BUBBLING = new Set(['change', 'input', 'select', 'submit', 'reset', 'copy', 'cut', 'paste', 'drop', 'click'])
+const contain = (el, spec, n) => (spec.events ?? []).filter((e) => BUBBLING.has(e.name.toLowerCase())).map((e) => `\n${' '.repeat(n)}${el}.addEventListener('${e.name.toLowerCase()}', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })`).join('')
 const VOID = new Set(['img', 'input', 'br', 'hr', 'source', 'meta', 'link', 'area', 'col', 'embed', 'track', 'wbr'])
 // HTML attributes React spells differently.
 // SVG elements: the Web Components output must create them in the SVG namespace.
@@ -628,7 +633,7 @@ ${ctxNames(spec).map((n) => `  protected readonly ${n} = inject(${R}).${n}`).joi
 ${spec.props.map((p) => `    effect(() => this.controller.${p.sync}(this.${p.name}()))`).join('\n')}
 ${spec.controller.flush ? '    const changes = inject(ChangeDetectorRef)\n' : ''}    afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="${findSlot(spec.template, spec.mount)}"]')!
-      ${mark('el', spec, 'this.controller')}
+      ${mark('el', spec, 'this.controller')}${contain('el', spec, 6)}
       this.controller.mount(el${spec.controller.flush ? ', () => changes.detectChanges()' : ''})
     })
     inject(DestroyRef).onDestroy(() => {
@@ -877,8 +882,8 @@ ${indent(u.join('\n'), 6)}
     this.replaceChildren(${rootVar})
     this.#unsubscribe = controller.subscribe(update)${spec.rootClass ? '\n    this.#update = update' : ''}
 ${spec.role === 'root' ? `    // Once the parts inside have connected and drawn themselves.
-    ${mark(spec.mount, spec)}
-    queueMicrotask(() => controller.mount(${spec.mount}${spec.controller.flush ? ', () => {}' : ''}))` : `    ${mark(spec.mount, spec)}
+    ${mark(spec.mount, spec)}${contain(spec.mount, spec, 4)}
+    queueMicrotask(() => controller.mount(${spec.mount}${spec.controller.flush ? ', () => {}' : ''}))` : `    ${mark(spec.mount, spec)}${contain(spec.mount, spec, 4)}
     controller.mount(${spec.mount}${spec.controller.flush ? ', () => {}' : ''})`}
   }
 

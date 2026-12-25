@@ -59,6 +59,7 @@ export class BlossomPicker {
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="blossom-picker"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'blossom-picker', controller: this.controller, agent: {'actions':{'pick':'Pick a colour by its petal index (outer petals first).','shadeTo':'Set the shade from 0 (lightest) to 100 (darkest).','toggle':'Fold the petals shut or open them: pass true to open, false to close, nothing to switch.'}} })
+      el.addEventListener('change', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

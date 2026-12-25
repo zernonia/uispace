@@ -69,6 +69,7 @@ export class CalendarPlanner {
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="calendar-planner"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'calendar-planner', controller: this.controller, agent: {'actions':{'pick':'Show a day’s events: pass the date as YYYY-MM-DD.'}} })
+      el.addEventListener('select', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

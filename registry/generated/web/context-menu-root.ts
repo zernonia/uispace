@@ -62,6 +62,7 @@ export class ContextMenuRootElement extends HTMLElement {
     this.#update = update
     // Once the parts inside have connected and drawn themselves.
     Reflect.set(root, Symbol.for('uispace'), { name: 'context-menu', controller: controller, agent: {'actions':{'select':'Choose a menu item: pass its id.','close':'Close the menu.'}} })
+    root.addEventListener('select', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
     queueMicrotask(() => controller.mount(root))
   }
 

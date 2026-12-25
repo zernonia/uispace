@@ -83,6 +83,7 @@ export class CommunityGlobe {
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="community-globe"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'community-globe', controller: this.controller, agent: {'actions':{'select':'Turn the globe to a member: pass their id.','toggleAwake':'Keep only members in daytime, or show everyone again.'}} })
+      el.addEventListener('select', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

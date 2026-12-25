@@ -1,5 +1,8 @@
 /* Buttons, inputs and toggles: a lit top edge, a soft drop, and a spring when pressed. */
 @layer uispace {
+  /* Browsers give form controls a font of their own; ours take the page's unless a rule says otherwise. */
+  :where([data-us]) :where(button, input, select, textarea) { font-family: inherit; }
+
   /* Plain <button>s inside helper rows, or any container marked data-us-plain, look like Button.
      UI SDK styles these parts itself; this gives the same base to the few it leaves bare. */
   :is(

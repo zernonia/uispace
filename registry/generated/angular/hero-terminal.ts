@@ -80,6 +80,7 @@ export class HeroTerminal {
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="hero-terminal"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'hero-terminal', controller: this.controller, agent: {'actions':{'copy':'Copy the install command.','start':'Follow the Get started button.'}} })
+      el.addEventListener('copy', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

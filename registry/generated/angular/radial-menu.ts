@@ -35,6 +35,7 @@ export class RadialMenu {
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="radial-menu"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'radial-menu', controller: this.controller, agent: {'actions':{'toggle':'Fan the actions out, or fold them back.','select':'Choose an action: pass its id.'}} })
+      el.addEventListener('select', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

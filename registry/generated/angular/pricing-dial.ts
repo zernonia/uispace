@@ -72,6 +72,7 @@ export class PricingDial {
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="pricing-dial"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'pricing-dial', controller: this.controller, agent: {'actions':{'billing':'Switch billing: pass [\'monthly\'] or [\'yearly\'].'}} })
+      el.addEventListener('change', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {
