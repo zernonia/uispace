@@ -130,8 +130,8 @@
 .pro-label,.scene-label{font-size:1.25rem;color:#fff;text-shadow:0 1px 10px rgb(0 0 0/.35)}
 /* A flat shade behind the words, so they stay readable when the scene gets bright: along the
    bottom edge, or around words in the middle. */
-.pro-label,.scene-label{position:relative;isolation:isolate}
-.pro-label::before,.scene-label::before{content:"";position:absolute;z-index:-1;inset:-3.5rem -100vw -2rem;background:oklch(.15 .015 275/.56);mask:linear-gradient(to top,#000 40%,transparent)}
+[data-slot$="-content"] :is(.pro-label,.scene-label){position:relative;isolation:isolate}
+[data-slot$="-content"] :is(.pro-label,.scene-label)::before{content:"";position:absolute;z-index:-1;inset:-3.5rem -100vw -2rem;background:oklch(.15 .015 275/.56);mask:linear-gradient(to top,#000 40%,transparent)}
 :is([data-slot="dot-field-content"],[data-slot="halftone-content"],[data-slot="starfield-content"],[data-slot="wave-lines-content"],[data-slot="metaballs-content"],[data-slot="cursor-trail-content"],[data-slot="orb-content"]) :is(.pro-label,.scene-label)::before{inset:-4rem -7rem;mask:radial-gradient(closest-side,#000,transparent)}
 .shine-demo{display:grid;gap:4px;padding:18px 22px;min-width:15rem}.shine-demo span{color:var(--ui-muted-foreground);font-size:13px}
 .compare-demo{display:grid;place-items:center;width:20rem;max-width:100%;aspect-ratio:16/10;color:#fff;font-size:1.25rem}

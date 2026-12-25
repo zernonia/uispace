@@ -7,6 +7,8 @@
 //
 //   pnpm shots            only what changed since the last run (sources hashed in manifest.json)
 //   pnpm shots --all      everything
+//   pnpm shots --next=30  the next 30 that changed: repeat until it says they are up to date, and a
+//                         run that is cut off loses one batch, not the lot
 //   pnpm shots <slug>… --rest-unchanged   only these, and mark the others as current
 //   pnpm shots hero-product pricing-cards   just these
 //
@@ -55,8 +57,9 @@ const OPEN = {
   'deploy-pipeline': { how: 'press', sel: '[data-slot="deploy-pipeline"] button', wait: 2600 },
   confetti: { how: 'press', sel: 'button', wait: 420 },
   'hover-preview': { how: 'hover', sel: '[data-slot="hover-preview-item"]:nth-child(2)', inView: true },
-  'animated-tooltip': { how: 'hover', sel: '[data-slot="animated-tooltip-item"]:nth-child(2)' },
-  dock: { how: 'hover', sel: '[data-slot="dock-item"]:nth-child(3)' },
+  'animated-tooltip': { how: 'hover', sel: '[data-slot="animated-tooltip-item"]:nth-child(2)', inView: true },
+  // In view: a picture beyond the viewport takes the pointer off, so the dock shrinks back and the tooltip fades.
+  dock: { how: 'hover', sel: '[data-slot="dock-item"]:nth-child(3)', inView: true, headroom: 96 },
   'flow-canvas': { how: 'press', sel: 'button[aria-label="Zoom in"]', times: 1, hide: '[data-slot*="minimap"]' },
   toaster: { how: 'press', sel: '[data-slot="controls"] button' },
   'radial-menu': { how: 'press', sel: '[data-slot="radial-menu-trigger"]' },
@@ -84,6 +87,7 @@ const all = args.includes('--all')
 // --heights: only measure every block's height, at 1280px and at a phone's 390px (no screenshots).
 const heightsOnly = args.includes('--heights')
 const only = args.filter((a) => !a.startsWith('--'))
+const next = Number(args.find((a) => a.startsWith('--next='))?.slice(7)) || Infinity
 
 // Everything a card's picture depends on: the spec folder, its core file, the template content,
 // and the theme.
@@ -112,12 +116,13 @@ const entries = catalog.filter((e) => e.kind === 'block' || e.kind === 'template
 const sizes = existsSync(SIZES) ? JSON.parse(readFileSync(SIZES, 'utf8')) : {}
 const heights = existsSync(HEIGHTS) ? JSON.parse(readFileSync(HEIGHTS, 'utf8')) : {}
 const phone = existsSync(PHONE) ? JSON.parse(readFileSync(PHONE, 'utf8')) : {}
-const todo = entries.filter((e) => {
+const changed = entries.filter((e) => {
   if (heightsOnly) return e.kind === 'block'
   if (only.length) return only.includes(e.slug)
   if (all) return true
   return manifest[e.slug] !== hashOf(e.slug) || SCHEMES.some((s) => !existsSync(join(OUT, `${e.slug}-${s}.webp`))) || (PICTURED.has(e.kind) && !sizes[e.slug])
 })
+const todo = changed.slice(0, next)
 if (!todo.length) {
   console.log(`Card images up to date (${entries.length}).`)
   process.exit(0)
@@ -214,6 +219,7 @@ async function picture(e, scheme) {
     }
     return x0 === Infinity ? null : { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }
   })
+  if (open?.headroom) await page.$eval('#us-shot .frame', (el, px) => { el.style.paddingTop = `${px}px` }, open.headroom)
   let box = await measure()
   // A wide or fluid component (a chart, an accordion, a table) is shown at 560px, the width it
   // has on a docs page, so its text stays readable on a card.
@@ -431,4 +437,4 @@ await writeFile(`${MANIFEST}.tmp`, `${JSON.stringify(Object.fromEntries(Object.e
 await rename(`${MANIFEST}.tmp`, MANIFEST)
 await browser.close()
 server.close()
-console.log(heightsOnly ? `\n${todo.length} block heights measured.` : `\n${todo.length} card image pairs written.`)
+console.log(heightsOnly ? `\n${todo.length} block heights measured.` : `\n${todo.length} card image pairs written${changed.length > todo.length ? `, ${changed.length - todo.length} to go` : ''}.`)
