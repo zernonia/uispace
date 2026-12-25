@@ -1,7 +1,67 @@
 [
  {
+  "date": "2026-12-25",
+  "notes": [
+   {
+    "text": "Components' own buttons and fields take the page's font",
+    "kind": "improved",
+    "pro": false,
+    "commit": "9fc0d75"
+   },
+   {
+    "text": "Angular and Web Components: one event a change, without the browser's own",
+    "kind": "improved",
+    "pro": false,
+    "commit": "b74f587"
+   },
+   {
+    "text": "Cover flow: a click on a side cover brings it to the front",
+    "kind": "improved",
+    "pro": false,
+    "commit": "3629753"
+   },
+   {
+    "text": "Radial menu's plus shows in dark mode",
+    "kind": "improved",
+    "pro": false,
+    "commit": "51e1697"
+   },
+   {
+    "text": "Kanban holds still while dragging, tabs no longer stack panels in Angular and web",
+    "kind": "improved",
+    "pro": false,
+    "commit": "a79fd62"
+   },
+   {
+    "text": "Colour palette labels use the page's font",
+    "kind": "improved",
+    "pro": false,
+    "commit": "d52b7f1"
+   },
+   {
+    "text": "Fix star hover colour, stepper focus ring, and demo cards in Angular and web",
+    "kind": "fixed",
+    "pro": false,
+    "commit": "6674182"
+   }
+  ],
+  "added": []
+ },
+ {
   "date": "2026-12-24",
   "notes": [
+   {
+    "text": "Redraw the last diagrams and refresh bundle sizes",
+    "kind": "improved",
+    "pro": false,
+    "commit": "bed757a"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "aab903e"
+   },
    {
     "text": "Retake the cards, diagrams and share pictures",
     "kind": "improved",
