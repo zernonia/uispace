@@ -241,6 +241,26 @@ const longDate = (d: string) => {
 type Release = { version: string; date: string; summary: string; upgrade: [string, string][]; highlights: string[] }
 export const RELEASES: Release[] = [
   {
+    version: '0.3.6',
+    date: '2026-12-25',
+    summary: 'Fixes from pressing every component, in all six frameworks, with a real mouse.',
+    upgrade: [
+      ['Update core and theme together', 'The kanban fix needs both `@uispace/core` and `@uispace/theme` at 0.3.6. That covers everything below except the event fix.'],
+      ['On Angular and Web Components, re-add components that send `change`, `select` or `copy`', 'The event fix is in the component’s own file, so a copy you already have keeps the fault until you add it again. The ones most likely to matter are `settings-list`, `settings-notifications`, `settings-appearance`, `theme-toggle`, `ratio-slider`, `compare-slider`, `pill-tabs`, `pricing-toggle`, `pricing-slider`, `pricing-dial`, `budget-planner`, `commit-list` and `api-key`. If you changed the file, add only the new `addEventListener` line from the registry’s copy.'],
+    ],
+    highlights: [
+      'Angular and Web Components: a component’s `change`, `select` or `copy` arrives once, with its data. The browser’s own event of the same name used to arrive as well, without any.',
+      'Tabs in Angular and Web Components no longer show the old and the new panel together for a moment, which made the page jump.',
+      'A kanban board holds still while you drag: columns are as tall as their cards, heights change smoothly, and the place a card will land is an empty slot.',
+      'A click on a side cover in the cover flow brings it to the front.',
+      'Rating stars keep their colour under the pointer; they used to turn grey.',
+      'A focused number input shows one ring round the whole field, not a second one inside it.',
+      'The plus on a radial menu follows the theme’s `--ui-primary-foreground`, so it shows on a light primary colour too.',
+      'Small buttons (send, close, the names on a colour palette) use the page’s font instead of the browser’s.',
+      'The notes hero no longer makes a tablet page scroll sideways.',
+    ],
+  },
+  {
     version: '0.3.5',
     date: '2026-12-24',
     summary: 'More colour: four components take pictures, faces, icons and status dots, and the demos show real content.',
