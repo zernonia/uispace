@@ -3,6 +3,18 @@
   "date": "2026-12-25",
   "notes": [
    {
+    "text": "A sweep that presses everything with a real mouse, and the faults it found",
+    "kind": "improved",
+    "pro": false,
+    "commit": "c00041f"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "aa753cb"
+   },
+   {
     "text": "Components' own buttons and fields take the page's font",
     "kind": "improved",
     "pro": false,

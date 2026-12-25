@@ -45,8 +45,8 @@
       "label": "Everything in the root",
       "pkg": "@uispace/core",
       "code": "import * as all from '@uispace/core'",
-      "bytes": 188803,
-      "gzip": 65162,
+      "bytes": 189304,
+      "gzip": 65375,
       "whole": true
     },
     {
@@ -139,8 +139,8 @@
     }
   ],
   "theme": {
-    "bytes": 722529,
-    "gzip": 120980,
+    "bytes": 723470,
+    "gzip": 121130,
     "files": [
       {
         "file": "blocks-4.css",
@@ -149,13 +149,13 @@
       },
       {
         "file": "ui-4.css",
-        "bytes": 83500,
-        "gzip": 15696
+        "bytes": 83520,
+        "gzip": 15698
       },
       {
         "file": "ui.css",
-        "bytes": 44693,
-        "gzip": 9175
+        "bytes": 44868,
+        "gzip": 9202
       },
       {
         "file": "blocks-2.css",
@@ -174,13 +174,13 @@
       },
       {
         "file": "blocks-6.css",
-        "bytes": 32518,
-        "gzip": 7300
+        "bytes": 32557,
+        "gzip": 7310
       },
       {
         "file": "animated.css",
-        "bytes": 33417,
-        "gzip": 6967
+        "bytes": 33481,
+        "gzip": 6979
       },
       {
         "file": "blocks.css",
@@ -209,8 +209,8 @@
       },
       {
         "file": "controls.css",
-        "bytes": 17408,
-        "gzip": 3605
+        "bytes": 17484,
+        "gzip": 3625
       },
       {
         "file": "canvas.css",
@@ -244,8 +244,8 @@
       },
       {
         "file": "motion.css",
-        "bytes": 6267,
-        "gzip": 1529
+        "bytes": 6413,
+        "gzip": 1563
       },
       {
         "file": "templates.css",
@@ -264,8 +264,8 @@
       },
       {
         "file": "focus.css",
-        "bytes": 3326,
-        "gzip": 938
+        "bytes": 3747,
+        "gzip": 1017
       },
       {
         "file": "helpers.css",
@@ -279,11 +279,11 @@
       "name": "@uispace/core",
       "version": "0.3.5",
       "description": "Framework-free motion and gesture core for uispace.",
-      "packed": 510419,
-      "unpacked": 2399024,
+      "packed": 510657,
+      "unpacked": 2399803,
       "files": 618,
       "parts": {
-        "code": 1192303,
+        "code": 1193082,
         "docs": 1146600,
         "skill": 17232,
         "other": 42889
@@ -301,11 +301,11 @@
       "name": "@uispace/theme",
       "version": "0.3.5",
       "description": "uispace's soft, tactile theme for UI SDK components in every framework, with spring motion built in.",
-      "packed": 151946,
-      "unpacked": 909016,
+      "packed": 152484,
+      "unpacked": 910895,
       "files": 30,
       "parts": {
-        "code": 906242,
+        "code": 908121,
         "docs": 0,
         "skill": 0,
         "other": 2774
@@ -342,7 +342,7 @@
       "name": "@uispace/maps",
       "version": "0.3.5",
       "description": "uispace maps: drawn world maps (d3-geo) and tile maps (MapLibre), and the blocks built on them.",
-      "packed": 33664,
+      "packed": 33663,
       "unpacked": 144486,
       "files": 49,
       "parts": {
@@ -537,8 +537,8 @@
     {
       "label": "Dock as a Web Component",
       "note": "The springy one again, with no framework at all",
-      "bytes": 40275,
-      "gzip": 16235
+      "bytes": 40355,
+      "gzip": 16260
     },
     {
       "label": "anime.js, as uispace uses it",
