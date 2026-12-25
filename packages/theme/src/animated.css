@@ -814,9 +814,12 @@
     height: 10rem;
     perspective: 900px;
     transform-style: preserve-3d;
+    /* The side covers sit behind the stage's own plane, which would take their clicks. */
+    pointer-events: none;
   }
 
   [data-slot="coverflow-item"] {
+    pointer-events: auto;
     position: absolute;
     top: 0;
     left: 50%;
