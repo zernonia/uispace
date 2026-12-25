@@ -1,6 +1,6 @@
 {
   "name": "@uispace/scenes",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "description": "uispace scenes: open WebGL and Three.js backgrounds and objects, and the engine they share (one WebGL context for any number of scenes).",
   "license": "MIT",
   "author": "zernonia",
