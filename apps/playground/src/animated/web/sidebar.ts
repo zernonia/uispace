@@ -5,16 +5,18 @@ import { sidebarGroups } from '../items'
 
 export function mount(root: HTMLElement) {
   defineSidebar()
-
+  let page = 'inbox'
   const el = document.createElement('us-sidebar') as SidebarElement
   const apply = () => {
     el.groups = sidebarGroups
-    el.value = 'inbox'
+    el.value = page
   }
   apply()
 
   el.addEventListener('valuechange', (event) => {
     const e = (event as CustomEvent).detail
+    page = e.value
+    apply()
     log(root, `Opened ${e.value}`)
   })
   root.append(el)

@@ -29,10 +29,11 @@ export default defineComponent({
     ]),
   ]),
   demo: {
-    imports: ['chatMessages', 'addReply'],
+    imports: ['chatMessages', 'addReply', 'sayIn'],
     state: { messages: 'chatMessages', typing: 'true' },
     props: { messages: 'messages', typing: 'typing' },
     events: { send: '`You sent “${e.text}”`' },
+    sets: { send: ['messages', 'sayIn(messages, e.text)'] },
     controls: [{ label: 'New message', set: ['messages', 'addReply(messages)'] }, { label: 'Typing', set: ['typing', '!typing'] }],
   },
 })

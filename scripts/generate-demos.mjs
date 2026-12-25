@@ -7,6 +7,7 @@
 //     state: { word: 'words[0]' },              // local state, initial values
 //     props: { text: 'word' },                  // component props (expressions)
 //     events: { change: '`Picked ${e.item.label}`' },  // log a message; `e` is the event
+//     sets: { change: ['word', 'e.value'] },   // …and set a state variable from it, so a controlled prop follows
 //     content: '<button data-slot="button">Hi</button>', // default slot (HTML)
 //     slots: { before: '<div>…</div>' },        // named slots without an argument (HTML)
 //     controls: [{ label: 'Next word', set: ['word', 'nextWord(word)'] }],
@@ -26,6 +27,8 @@ const indent = (s, n) => s.split('\n').map((l) => (l ? ' '.repeat(n) + l : l)).j
 const vars = (d) => Object.keys(d.state ?? {})
 /** Rewrite references to state variables (`word` → `word()`), for Solid and Angular. */
 const call = (d, expr) => vars(d).reduce((e, v) => e.replace(new RegExp(`(?<![.\\w])${v}(?![\\w(])`, 'g'), `${v}()`), expr)
+/** What an event does: sets its state variable (`sets`), then logs. `set(name, expr)` is the framework's way to set. */
+const handler = (d, k, e, set) => (d.sets?.[k] ? `{ ${set(...d.sets[k])}; log(${e}) }` : `log(${e})`)
 const itemsImport = (d) => (d.imports?.length ? `import { ${d.imports.join(', ')} } from '../items'\n` : '')
 const usesLog = (d) => Object.keys(d.events ?? {}).length > 0
 /** Put the demo in its scene: a wrapper with some static markup around it, so it is seen in use. */
@@ -42,7 +45,7 @@ function react(spec, d, from, solid = false) {
   const state = vars(d).map((k) => (solid ? `  const [${k}, set${cap(k)}] = createSignal(${d.state[k]})` : `  const [${k}, set${cap(k)}] = useState(${d.state[k]})`))
   const attrs = [
     ...Object.entries(d.props ?? {}).map(([k, e]) => `${k}={${v(e)}}`),
-    ...Object.entries(d.events ?? {}).map(([k, e]) => `on${cap(k)}={(e) => log(${e})}`),
+    ...Object.entries(d.events ?? {}).map(([k, e]) => `on${cap(k)}={(e) => ${handler(d, k, e, (n, x) => `set${cap(n)}(${v(x)})`)}}`),
   ]
   const jsx = (html) => (solid ? html : html.replace(/ class=/g, ' className=').replace(/ for=/g, ' htmlFor='))
   const content = d.content ? jsx(d.content) : ''
@@ -66,7 +69,7 @@ function vue(spec, d, from) {
   const N = spec.name
   const attrs = [
     ...Object.entries(d.props ?? {}).map(([k, e]) => `:${kebab(k)}="${e.replace(/"/g, "'")}"`),
-    ...Object.entries(d.events ?? {}).map(([k, e]) => `@${kebab(k)}="(e) => log(${e.replace(/"/g, "'")})"`),
+    ...Object.entries(d.events ?? {}).map(([k, e]) => `@${kebab(k)}="(e) => ${handler(d, k, e, (n, x) => `${n} = ${x}`).replace(/"/g, "'")}"`),
   ]
   const inner = (d.content ?? '') + Object.entries(d.slots ?? {}).map(([k, html]) => `<template #${k}>${html}</template>`).join('') + renders(d).map(([k, html]) => `<template #${k}="{ ${spec.slots.find((x) => x.name === k).arg.name}: item }">${renderAs('vue', html)}</template>`).join('')
   const tag = `<${N}${attrs.length ? ' ' + attrs.join(' ') : ''}${inner ? `>${inner}</${N}>` : ' />'}`
@@ -89,7 +92,7 @@ function svelte(spec, d, from) {
   const N = spec.name
   const attrs = [
     ...Object.entries(d.props ?? {}).map(([k, e]) => `${k}={${e}}`),
-    ...Object.entries(d.events ?? {}).map(([k, e]) => `on${lower(k)}={(e) => log(${e})}`),
+    ...Object.entries(d.events ?? {}).map(([k, e]) => `on${lower(k)}={(e) => ${handler(d, k, e, (n, x) => `${n} = ${x}`)}}`),
   ]
   const inner = (d.content ?? '') + Object.entries(d.slots ?? {}).map(([k, html]) => `{#snippet ${k}()}${html}{/snippet}`).join('') + renders(d).map(([k, html]) => `{#snippet ${k}(item)}${renderAs('svelte', html)}{/snippet}`).join('')
   const tag = `<${N}${attrs.length ? ' ' + attrs.join(' ') : ''}${inner ? `>${inner}</${N}>` : ' />'}`
@@ -125,7 +128,7 @@ function angular(spec, d, from) {
     ...vars(d).map((k) => `  protected readonly ${k} = signal(${d.state[k]})`),
     ...(usesLog(d) ? ['  protected readonly log = useLog()'] : []),
     // eslint-disable-next-line
-    ...Object.entries(d.events ?? {}).map(([k, e]) => `  protected on${cap(k)}(e: any) {\n    this.log(${e})\n  }`),
+    ...Object.entries(d.events ?? {}).map(([k, e]) => `  protected on${cap(k)}(e: any) {\n${d.sets?.[k] ? `    this.${d.sets[k][0]}.set(${vars(d).reduce((x, n) => x.replace(new RegExp(`(?<![.\\w])${n}(?![\\w(])`, 'g'), `this.${n}()`), d.sets[k][1])})\n` : ''}    this.log(${e})\n  }`),
   ]
   return `// ${MARK}: edit registry spec, then run \`pnpm generate\`.
 import { Component${vars(d).length ? ', signal' : ''} } from '@angular/core'
@@ -160,7 +163,7 @@ ${indent(assign.join('\n') || '  // no props', 2)}
   }
   apply()
 ${renders(d).map(([k, html]) => `  el.render${cap(k)} = (item: any) => {\n    const node = document.createElement('div')\n    node.style.display = 'contents'\n    node.innerHTML = \`${renderAs('web', html)}\`\n    return node\n  }`).join('\n')}
-${Object.entries(d.events ?? {}).map(([k, e]) => `  el.addEventListener('${lower(k)}', (event) => {\n    const e = (event as CustomEvent).detail\n    log(root, ${e})\n  })`).join('\n')}
+${Object.entries(d.events ?? {}).map(([k, e]) => `  el.addEventListener('${lower(k)}', (event) => {\n    const e = (event as CustomEvent).detail\n${d.sets?.[k] ? `    ${d.sets[k][0]} = ${d.sets[k][1]}\n    apply()\n` : ''}    log(root, ${e})\n  })`).join('\n')}
 ${controls.length ? `  const stack = document.createElement('div')
   stack.dataset.slot = 'stack'
   const row = document.createElement('div')
@@ -294,6 +297,8 @@ function variant(base, v, id) {
     state: merge(base.state, v.state),
     props: merge(base.props, v.props),
     events: merge(base.events, v.events),
+    // A demo that fixes the prop itself has no variable to set.
+    sets: Object.fromEntries(Object.entries(merge(base.sets, v.sets) ?? {}).filter(([, [n]]) => n in (merge(base.state, v.state) ?? {}))),
     ...(v.content !== undefined ? { content: v.content } : {}),
     ...(v.slots !== undefined ? { slots: v.slots } : {}),
     ...(v.controls !== undefined ? { controls: v.controls } : {}),

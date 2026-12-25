@@ -36,6 +36,7 @@ npm can only trust a workflow for a package that already exists, so 0.1.0 goes o
 
 ```sh
 pnpm test                    # full suite before a release
+pnpm sweep && pnpm sweep --set=blocks,templates --fw=react,angular,web   # a real mouse on everything
 pnpm release patch           # or minor, major, or an exact version like 0.2.0
 ```
 

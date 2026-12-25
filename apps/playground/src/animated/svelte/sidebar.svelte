@@ -5,7 +5,7 @@
   import { sidebarGroups } from '../items'
 
   const log = useLog()
-
+  let page = $state('inbox')
 </script>
 
-<Sidebar groups={sidebarGroups} value={'inbox'} onvaluechange={(e) => log(`Opened ${e.value}`)} />
+<Sidebar groups={sidebarGroups} value={page} onvaluechange={(e) => { page = e.value; log(`Opened ${e.value}`) }} />

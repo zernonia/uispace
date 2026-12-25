@@ -3,7 +3,7 @@
 import { ref } from 'vue'
 import Chat from '@registry/vue/chat.vue'
 import { useLog } from '../../components/vue/log'
-import { chatMessages, addReply } from '../items'
+import { chatMessages, addReply, sayIn } from '../items'
 
 const log = useLog()
 const messages = ref(chatMessages)
@@ -12,7 +12,7 @@ const typing = ref(true)
 
 <template>
   <div data-slot="stack">
-    <Chat :messages="messages" :typing="typing" @send="(e) => log(`You sent “${e.text}”`)" />
+    <Chat :messages="messages" :typing="typing" @send="(e) => { messages = sayIn(messages, e.text); log(`You sent “${e.text}”`) }" />
     <div data-slot="controls"><button type="button" @click="messages = addReply(messages)">New message</button><button type="button" @click="typing = !typing">Typing</button></div>
   </div>
 </template>

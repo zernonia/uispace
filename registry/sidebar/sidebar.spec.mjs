@@ -118,5 +118,5 @@ export default defineComponent({
       },
     ],
   },
-  demo: { imports: ['sidebarGroups'], props: { groups: 'sidebarGroups', value: "'inbox'" }, events: { valueChange: '`Opened ${e.value}`' } },
+  demo: { imports: ['sidebarGroups'], state: { page: "'inbox'" }, props: { groups: 'sidebarGroups', value: 'page' }, events: { valueChange: '`Opened ${e.value}`' }, sets: { valueChange: ['page', 'e.value'] } },
 })

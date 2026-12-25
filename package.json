@@ -18,6 +18,7 @@
     "deploy:site": "pnpm --filter site exec wrangler deploy",
     "test:changed": "pnpm build && pnpm build:playground && vitest run --changed",
     "test:since": "pnpm build && pnpm build:playground && vitest run --since-last-run",
+    "sweep": "node scripts/sweep.mjs",
     "test:install": "node scripts/test-install.mjs",
     "test:css": "node scripts/test-css.mjs",
     "site-data": "node scripts/site-data.mjs",

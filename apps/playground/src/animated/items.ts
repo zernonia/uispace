@@ -255,6 +255,9 @@ export const chatMessages = [
 ]
 export const addReply = <T extends { id: string }>(list: T[]) =>
   [...list, { id: `m${list.length + 1}`, from: list.length % 2 ? 'them' : 'me', text: list.length % 2 ? 'Perfect. See you at the station 🚄' : 'Can’t wait!', time: '9:43' }] as T[]
+/** A chat's message of your own, just sent. */
+export const sayIn = <T extends { id: string }>(list: T[], text: string) =>
+  [...list, { id: `m${list.length + 1}`, from: 'me', text, time: '9:44' }] as T[]
 export const limelightItems = [
   { id: 'home', label: 'Home', icon: '⌂' },
   { id: 'search', label: 'Search', icon: '⌕' },

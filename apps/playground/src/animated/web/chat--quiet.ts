@@ -1,7 +1,7 @@
 // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
 import { defineChat, type ChatElement } from '@registry/web/chat'
 import { log } from '../../components/web/log'
-import { chatMessages, addReply } from '../items'
+import { chatMessages, addReply, sayIn } from '../items'
 
 export function mount(root: HTMLElement) {
   defineChat()
@@ -16,6 +16,8 @@ export function mount(root: HTMLElement) {
 
   el.addEventListener('send', (event) => {
     const e = (event as CustomEvent).detail
+    messages = sayIn(messages, e.text)
+    apply()
     log(root, `You sent “${e.text}”`)
   })
   const stack = document.createElement('div')

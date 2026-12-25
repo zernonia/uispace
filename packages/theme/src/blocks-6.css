@@ -622,6 +622,9 @@
   :is([data-slot="hero-game-note"], [data-slot="hero-issue-note"], [data-slot="hero-answer-note"]) { color: var(--ui-muted-foreground); font-size: 0.875rem; }
 
   /* --- Notes ------------------------------------------------------------------------------- */
+  /* A tilted note may lean past the edge of a narrow page; the page must not scroll for it. */
+  [data-slot="hero-notes"] { overflow-x: clip; }
+
   [data-slot="hero-notes-stage"] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; justify-items: center; }
 
   [data-slot="hero-notes-table"] {

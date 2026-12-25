@@ -2,7 +2,7 @@
 import { Component, signal } from '@angular/core'
 import { Chat } from '@registry/angular/chat'
 import { useLog } from '../../components/angular/log'
-import { chatMessages, addReply } from '../items'
+import { chatMessages, addReply, sayIn } from '../items'
 
 @Component({
   selector: 'demo-chat--quiet',
@@ -17,10 +17,12 @@ import { chatMessages, addReply } from '../items'
 export class Example {
   protected readonly chatMessages = chatMessages
   protected readonly addReply = addReply
+  protected readonly sayIn = sayIn
   protected readonly messages = signal(chatMessages)
   protected readonly typing = signal(false)
   protected readonly log = useLog()
   protected onSend(e: any) {
+    this.messages.set(sayIn(this.messages(), e.text))
     this.log(`You sent “${e.text}”`)
   }
 }
