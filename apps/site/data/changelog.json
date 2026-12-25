@@ -3,6 +3,18 @@
   "date": "2026-12-25",
   "notes": [
    {
+    "text": "Release notes for 0.3.6",
+    "kind": "improved",
+    "pro": false,
+    "commit": "e8cc52d"
+   },
+   {
+    "text": "Refresh site data and bundle sizes",
+    "kind": "improved",
+    "pro": false,
+    "commit": "a27b370"
+   },
+   {
     "text": "A sweep that presses everything with a real mouse, and the faults it found",
     "kind": "improved",
     "pro": false,
