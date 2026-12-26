@@ -475,6 +475,7 @@
     position: absolute;
     top: calc(50% - var(--face) / 2);
     left: calc(50% - var(--face) / 2);
+    will-change: transform;
     width: var(--face);
     height: var(--face);
     padding: 0;

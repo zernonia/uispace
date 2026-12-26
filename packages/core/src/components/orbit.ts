@@ -33,8 +33,18 @@ export function createOrbit(options: Options) {
         return { ...x, i, image: x.image ?? '', icon: x.icon ?? '', text: x.text ?? '', color: x.color ?? '', at: (seat[r]++ / count[r]) * 360 + r * 37, r: auto === 1 ? 1 : 0.52 + (0.48 * r) / (auto - 1), dir: r % 2 ? -1 : 1, on: x.id === on }
       }),
     })
+    if (root) requestAnimationFrame(paint)
   }
-  const paint = () => root?.style.setProperty('--turn', `${angle.toFixed(3)}deg`)
+  /** Moves each item itself: a variable on the root would restyle everything inside it, every frame. */
+  const paint = () => {
+    const list = s.getState().items
+    root?.querySelectorAll<HTMLElement>('[data-slot="orbit-item"]').forEach((el, i) => {
+      const x = list[i]
+      if (!x) return
+      const a = ((x.at + angle * x.dir) * Math.PI) / 180
+      el.style.transform = `translate(calc(${Math.cos(a).toFixed(5)} * var(--d)), calc(${Math.sin(a).toFixed(5)} * var(--d)))`
+    })
+  }
   const tick = (t: number) => {
     frame = 0
     const dt = last ? Math.min(64, t - last) : 0
