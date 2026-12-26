@@ -32,7 +32,7 @@ const handler = (d, k, e, set) => (d.sets?.[k] ? `{ ${set(...d.sets[k])}; log(${
 const itemsImport = (d) => (d.imports?.length ? `import { ${d.imports.join(', ')} } from '../items'\n` : '')
 const usesLog = (d) => Object.keys(d.events ?? {}).length > 0
 /** Put the demo in its scene: a wrapper with some static markup around it, so it is seen in use. */
-const scened = (d, body, html = (x) => x, cls = 'class') => (d.scene ? `<div ${cls}="demo-scene ${d.scene.class ?? ''}">\n${indent([html(d.scene.before ?? ''), body, html(d.scene.after ?? '')].filter(Boolean).join('\n'), 2)}\n</div>` : body)
+const scened = (d, body, html = (x) => x, cls = 'class') => (d.scene ? `<div ${cls}="demo-scene ${d.scene.class ?? ''}"${/scene-scroll/.test(d.scene.class) ? ` role="region" aria-label="Scroll here" ${cls === 'className' ? 'tabIndex={0}' : 'tabindex="0"'}` : ''}>\n${indent([html(d.scene.before ?? ''), body, html(d.scene.after ?? '')].filter(Boolean).join('\n'), 2)}\n</div>` : body)
 
 // A slot that passes a value (a kanban card): `renders: { card: '<b>{item.title}</b>' }` is
 // written in each framework's syntax, with the value named `item` and {…} as its expressions.
@@ -184,7 +184,7 @@ ${d.scene ? `
 function place(root: HTMLElement, node: HTMLElement) {
   const scene = document.createElement('div')
   scene.className = ${JSON.stringify(`demo-scene ${d.scene.class ?? ''}`.trim())}
-  scene.innerHTML = ${JSON.stringify(`${d.scene.before ?? ''}<i data-demo-here></i>${d.scene.after ?? ''}`)}
+${/scene-scroll/.test(d.scene.class) ? "  scene.tabIndex = 0\n  scene.setAttribute('role', 'region')\n  scene.setAttribute('aria-label', 'Scroll here')\n" : ''}  scene.innerHTML = ${JSON.stringify(`${d.scene.before ?? ''}<i data-demo-here></i>${d.scene.after ?? ''}`)}
   scene.querySelector('[data-demo-here]')!.replaceWith(node)
   root.append(scene)
 }

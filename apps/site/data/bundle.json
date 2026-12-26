@@ -139,8 +139,8 @@
     }
   ],
   "theme": {
-    "bytes": 774158,
-    "gzip": 130120,
+    "bytes": 830420,
+    "gzip": 139919,
     "files": [
       {
         "file": "blocks-4.css",
@@ -168,9 +168,14 @@
         "gzip": 8312
       },
       {
+        "file": "work-apps.css",
+        "bytes": 42022,
+        "gzip": 8226
+      },
+      {
         "file": "blocks-5.css",
-        "bytes": 41873,
-        "gzip": 7479
+        "bytes": 41939,
+        "gzip": 7483
       },
       {
         "file": "blocks-6.css",
@@ -238,6 +243,11 @@
         "gzip": 3464
       },
       {
+        "file": "blocks-7.css",
+        "bytes": 14176,
+        "gzip": 3405
+      },
+      {
         "file": "extras.css",
         "bytes": 13858,
         "gzip": 3035
@@ -299,14 +309,14 @@
       "name": "@uispace/core",
       "version": "0.3.6",
       "description": "Framework-free motion and gesture core for uispace.",
-      "packed": 600868,
-      "unpacked": 2708099,
-      "files": 680,
+      "packed": 659232,
+      "unpacked": 2927847,
+      "files": 700,
       "parts": {
-        "code": 1434178,
-        "docs": 1210725,
+        "code": 1613695,
+        "docs": 1249103,
         "skill": 17232,
-        "other": 45964
+        "other": 47817
       },
       "dependencies": [
         "qrcode-generator"
@@ -315,17 +325,22 @@
         "@ui-sdk/core",
         "animejs"
       ],
-      "optional": []
+      "optional": [
+        "@tiptap/core",
+        "@tiptap/pm",
+        "@tiptap/starter-kit",
+        "pdfjs-dist"
+      ]
     },
     {
       "name": "@uispace/theme",
       "version": "0.3.6",
       "description": "uispace's soft, tactile theme for UI SDK components in every framework, with spring motion built in.",
-      "packed": 163797,
-      "unpacked": 982376,
-      "files": 34,
+      "packed": 175525,
+      "unpacked": 1059339,
+      "files": 36,
       "parts": {
-        "code": 979602,
+        "code": 1056565,
         "docs": 0,
         "skill": 0,
         "other": 2774
@@ -362,7 +377,7 @@
       "name": "@uispace/maps",
       "version": "0.3.6",
       "description": "uispace maps: drawn world maps (d3-geo) and tile maps (MapLibre), and the blocks built on them.",
-      "packed": 33667,
+      "packed": 33666,
       "unpacked": 144486,
       "files": 49,
       "parts": {

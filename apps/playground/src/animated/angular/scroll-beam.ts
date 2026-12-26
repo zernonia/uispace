@@ -8,7 +8,7 @@ import { beamStops } from '../items'
   selector: 'demo-scroll-beam',
   imports: [ScrollBeam],
   template: `
-    <div class="demo-scene scene-scroll">
+    <div class="demo-scene scene-scroll" role="region" aria-label="Scroll here" tabindex="0">
       <us-scroll-beam [stops]="beamStops" [label]="'From grape to glass'" (reach)="onReach($event)"></us-scroll-beam>
     </div>
   `,

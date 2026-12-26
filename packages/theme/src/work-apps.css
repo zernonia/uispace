@@ -1063,10 +1063,6 @@
       text-align: center;
     }
 
-    &[data-rest] {
-      opacity: 0.75;
-    }
-
     &[data-today] i {
       background: var(--ui-primary);
       color: var(--ui-primary-foreground);
@@ -1778,7 +1774,7 @@
     }
   }
 
-  @container sankey (max-width: 30rem) {
+  @container sankey (max-width: 38rem) {
     [data-slot="sankey-chart-stop"] {
       max-width: 29cqi;
       font-size: 0.75rem;
@@ -2163,7 +2159,7 @@
     display: flex;
     flex: 1;
     min-height: 0;
-    background: light-dark(oklch(0.945 0.006 265), oklch(0.2 0.008 270));
+    background: light-dark(color-mix(in oklab, var(--ui-foreground) 7%, var(--us-raised)), color-mix(in oklab, black 30%, var(--us-raised)));
   }
 
   [data-slot="pdf-viewer-thumbs"] {

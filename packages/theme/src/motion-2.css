@@ -702,14 +702,19 @@
       padding-bottom: 0;
     }
 
-    & > div {
-      opacity: 0.62;
+    /* What isn't reached yet: a quiet title and a pale picture. The words stay readable. */
+    & h3 {
+      color: var(--ui-muted-foreground);
+      transition: color 320ms ease;
+    }
+
+    & img {
+      opacity: 0.55;
       transition: opacity 320ms ease;
     }
 
-    &[data-on] > div {
-      opacity: 1;
-    }
+    &[data-on] h3 { color: var(--ui-foreground); }
+    &[data-on] img { opacity: 1; }
 
     & small {
       color: var(--ui-muted-foreground);

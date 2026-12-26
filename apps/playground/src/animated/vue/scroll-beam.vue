@@ -9,7 +9,7 @@ const log = useLog()
 </script>
 
 <template>
-  <div class="demo-scene scene-scroll">
+  <div class="demo-scene scene-scroll" role="region" aria-label="Scroll here" tabindex="0">
     <ScrollBeam :stops="beamStops" :label="'From grape to glass'" @reach="(e) => log(`Reached stop ${e.index + 1}`)" />
   </div>
 </template>

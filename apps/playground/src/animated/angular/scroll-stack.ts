@@ -7,7 +7,7 @@ import { stackCards } from '../items'
   selector: 'demo-scroll-stack',
   imports: [ScrollStack],
   template: `
-    <div class="demo-scene scene-scroll">
+    <div class="demo-scene scene-scroll" role="region" aria-label="Scroll here" tabindex="0">
       <us-scroll-stack [items]="stackCards" [label]="'A day in Kyoto'"></us-scroll-stack>
     </div>
   `,

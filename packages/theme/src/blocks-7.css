@@ -140,7 +140,7 @@
     gap: 14px;
     min-width: 0;
     padding: clamp(20px, 4cqi, 30px);
-    background: light-dark(oklch(0.972 0.006 80), oklch(0.215 0.008 275));
+    background: light-dark(color-mix(in oklab, var(--ui-foreground) 3.5%, var(--us-raised)), color-mix(in oklab, black 24%, var(--us-raised)));
 
     & > small { color: var(--ui-muted-foreground); font-size: 0.875rem; }
     & > [data-slot="button"] { width: 100%; }

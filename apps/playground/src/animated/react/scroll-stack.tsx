@@ -5,7 +5,7 @@ import { stackCards } from '../items'
 
 export function Example() {
   return (
-    <div className="demo-scene scene-scroll">
+    <div className="demo-scene scene-scroll" role="region" aria-label="Scroll here" tabIndex={0}>
       <ScrollStack items={stackCards} label={'A day in Kyoto'} />
     </div>
   )

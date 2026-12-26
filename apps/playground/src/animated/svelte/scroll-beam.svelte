@@ -8,6 +8,6 @@
 
 </script>
 
-<div class="demo-scene scene-scroll">
+<div class="demo-scene scene-scroll" role="region" aria-label="Scroll here" tabindex="0">
   <ScrollBeam stops={beamStops} label={'From grape to glass'} onreach={(e) => log(`Reached stop ${e.index + 1}`)} />
 </div>
