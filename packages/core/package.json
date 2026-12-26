@@ -1,6 +1,6 @@
 {
   "name": "@uispace/core",
-  "version": "0.3.6",
+  "version": "0.4.0",
   "description": "Framework-free motion and gesture core for uispace.",
   "license": "MIT",
   "author": "zernonia",

@@ -1,6 +1,6 @@
 {
   "name": "@uispace/angular",
-  "version": "0.3.6",
+  "version": "0.4.0",
   "description": "uispace for Angular: Motion helpers and reactive utilities (injectDark, injectMagicKeys, injectSpring…).",
   "license": "MIT",
   "author": "zernonia",
