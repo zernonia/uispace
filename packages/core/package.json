@@ -1336,6 +1336,18 @@
     "./pdf-viewer": {
       "types": "./dist/components/pdf-viewer.d.ts",
       "import": "./dist/components/pdf-viewer.js"
+    },
+    "./waveform-trimmer": {
+      "types": "./dist/components/waveform-trimmer.d.ts",
+      "import": "./dist/components/waveform-trimmer.js"
+    },
+    "./blocks/quote-calculator": {
+      "types": "./dist/blocks/quote-calculator.d.ts",
+      "import": "./dist/blocks/quote-calculator.js"
+    },
+    "./blocks/seat-picker": {
+      "types": "./dist/blocks/seat-picker.d.ts",
+      "import": "./dist/blocks/seat-picker.js"
     }
   },
   "scripts": {

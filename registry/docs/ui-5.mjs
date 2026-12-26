@@ -341,4 +341,14 @@ export default {
     pairs: ['file-upload', 'signature-pad', 'file-manager'],
     related: ['device-frame', 'lightbox', 'prose'],
   },
+  'waveform-trimmer': {
+    intro: ['For voice notes, samples and podcast clips. Pull the handles to choose a piece, drag the piece itself to slide it along, and switch between keeping it and cutting it out.', 'Play gives you exactly the result, on a loop if you like, and goes on while you move a handle. A cut is joined with a very short cross-fade, so it doesn’t click.', 'Save makes a WAV file in the browser and hands it to you in the `save` event; nothing is uploaded. `trimSamples` and `toWav` are exported if you want only those.'],
+    a11y: ['Both handles are sliders that say their time in seconds.', 'The group’s name sums up what is kept or cut.', 'Nothing plays until someone presses play or a spot on the waveform.'],
+    keys: [['Left / Right', 'Move a handle by 0.05 s; with Shift by a second'], ['Page Up / Page Down', 'By a second'], ['Home / End', 'To the very start or end'], ['Space', 'Play or stop, while on a handle']],
+    props: { src: ['', 'An address, or a `Blob`: a file somebody picked, or a recording.'], name: ["'Sound'", 'Shown at the top, and the name of the saved file.'], start: ['0', 'Where the piece starts, in seconds.'], end: ['', 'Where it ends; the end of the sound by default.'], cut: ['false', 'Take the piece out instead of keeping it.'], loop: ['true', 'Play the result over and over.'], minLength: ['0.2', 'The shortest piece, in seconds.'] },
+    events: { change: 'While a handle moves and when the mode changes: start, end, whether it is cut, and the length of the result.', save: 'When Save clip is pressed: the same, with the file and its name.' },
+    demos: [{ id: 'cut', name: 'Cut something out', text: 'The striped piece goes, the rest is joined.', props: { src: 'harbourTune', name: "'Harbour, without the middle'", start: '2.2', end: '3.9', cut: 'true' } }],
+    pairs: ['file-upload', 'voice-input', 'audio-player'],
+    related: ['audio-player', 'video-player', 'photo-cropper'],
+  },
 }

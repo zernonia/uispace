@@ -1780,7 +1780,11 @@
 
   @container sankey (max-width: 30rem) {
     [data-slot="sankey-chart-stop"] {
+      max-width: 29cqi;
       font-size: 0.75rem;
+      line-height: 1.2;
+      white-space: normal;
+      text-wrap: balance;
 
       & b {
         display: none;

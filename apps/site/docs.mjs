@@ -250,7 +250,7 @@ function specComments(src) {
 
 // ---------------------------------------------------------------- usage per framework
 
-const placeholder = (p) => (p.type.endsWith('[]') ? p.name : p.type === 'string' ? `'…'` : p.type.startsWith('string |') ? `'/guide.pdf'` : p.type === 'number' ? '1' : p.type === 'boolean' ? 'true' : p.name)
+const placeholder = (p) => (p.type.endsWith('[]') ? p.name : p.type === 'string' ? `'…'` : p.type === 'string | Blob' ? `'/voice-note.mp3'` : p.type.startsWith('string |') ? `'/guide.pdf'` : p.type === 'number' ? '1' : p.type === 'boolean' ? 'true' : p.name)
 
 // Usage that compiles when pasted: a required list prop gets a short sample of the demo's own data
 // (the playground's items.ts, evaluated once), typed with the component's own type.

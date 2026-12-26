@@ -487,4 +487,21 @@ export default {
     pairs: ['notification-center', 'social-post'],
     related: ['reaction-bar', 'relative-time', 'loader'],
   }),
+  'quote-calculator': b({
+    intro: ['Lets people work out their own price before they talk to you. Sliders, choices and extras each move the total, and a bar shows what it is made of.', 'A `range` costs its `price` for every unit. A `choice` adds a price, or multiplies everything before it with `times` (1.25 for a weekend). An `extra` is on or off.', '`quoteOf(fields, answers, base)` does the same sums without the page: work the price out again on your server before you charge it.'],
+    a11y: ['Sliders are native and say their value with its unit; choices are a radio group; extras are switches.', RM],
+    props: { ...HEAD, fields: ['', 'The questions: `id`, `label`, `kind` (`range`, `choice` or `extra`), and what each costs.'], base: ['0', 'What everyone pays.'], baseLabel: ["'To start'", 'The base’s line in the breakdown.'], currency: ["'USD'", 'Currency.'], totalLabel: ["'Your price'", 'Above the total.'], note: ["''", 'Under the button.'], cta: ["'Send me this quote'", 'The button.'] },
+    events: { change: 'On every answer: the total, the answers and the lines.', send: 'When the button is pressed, with the same.' },
+    pairs: ['faq-split', 'testimonials-grid'],
+    related: ['pricing-dial', 'pricing-slider', 'checkout-summary'],
+  }),
+  'seat-picker': b({
+    intro: ['A room, a plane or a ferry, drawn from a few lines of text: one letter for each seat, `_` for an aisle. Point at a seat for its price, press to take it.', '“Best seats for” finds free seats side by side, as near the middle as there are, and lights them one after the other. `bestSeats` and `layoutSeats` are exported.', 'Give `taken` a new list when someone else books; the seats change in place.'],
+    a11y: ['Every seat is a button that says its row, number, kind and price, and whether it is taken.', 'The room is one Tab stop: arrow keys go from seat to seat, past the taken ones.', 'The count and total are announced.', RM],
+    props: { ...HEAD, rows: ['', 'Front to back: a `label` and the `seats`, such as `ss_cccc_ss`.'], kinds: ['', 'What each letter is: `id`, `label`, `price`, and optionally a `color`.'], taken: ['[]', 'Ids of the seats already gone, such as `C7`.'], picked: ['[]', 'Ids of the seats picked; ours change it too.'], max: ['6', 'The most someone may pick.'], curve: ['0.5', 'How much the rows bend toward the stage: 0 for straight.'], currency: ["'USD'", 'Currency.'], stage: ["'Stage'", 'What everyone looks at.'], bestLabel: ["'Best seats for'", 'Before the counts.'], emptyLabel: ["'Pick a seat, or let us find the best ones left.'", 'While nothing is picked.'], takenLabel: ["'Taken'", 'In the key.'], totalLabel: ["'Total'", 'Before the total.'], cta: ["'Book'", 'The button.'] },
+    events: { change: 'When the picks change: the ids and the total.', book: 'When the button is pressed, with the same.' },
+    demos: [{ id: 'club', name: 'A small club', text: 'Straight rows, two kinds of seat, four at most.', imports: ['jazzRows', 'jazzKinds', 'jazzTaken'], props: { heading: "'Late set, 22:00'", subheading: "'Trio in the cellar. Doors at nine.'", rows: 'jazzRows', kinds: 'jazzKinds', taken: 'jazzTaken', max: '4', curve: '0', currency: "'EUR'" } }],
+    pairs: ['ticket-checkout', 'events-list'],
+    related: ['ticket-checkout', 'event-ticket', 'calendar-planner'],
+  }),
 }

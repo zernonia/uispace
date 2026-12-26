@@ -1,0 +1,613 @@
+/* Quote calculator, seat picker (blocks) and the waveform trimmer. */
+@layer uispace {
+  /* ---------------------------------------------------------------- Quote calculator */
+  [data-slot="quote-calculator-card"],
+  [data-slot="seat-picker-card"] {
+    display: flex;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+    width: min(100%, 62rem);
+    margin-inline: auto;
+    overflow: hidden;
+    border: 1px solid var(--ui-border);
+    border-radius: calc(var(--ui-radius) + 12px);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
+  }
+
+  [data-slot="quote-calculator-form"] {
+    display: grid;
+    flex: 1.55 1 min(100%, 24rem);
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 22px;
+    min-width: 0;
+    padding: clamp(20px, 4cqi, 34px);
+  }
+
+  [data-slot="quote-calculator-field"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    & p {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 10px;
+    }
+
+    & b { font-weight: 600; }
+    & output { font-variant-numeric: tabular-nums; font-weight: 600; }
+    & small { color: var(--ui-muted-foreground); font-size: 0.8125rem; }
+
+    /* Extras sit close together, as one list. */
+    &:has([data-slot="quote-calculator-extra"]) + & { margin-top: -12px; }
+  }
+
+  [data-slot="quote-calculator-range"] {
+    --track: color-mix(in oklab, var(--ui-foreground) 10%, transparent);
+    display: block;
+    width: 100%;
+    height: 28px;
+    margin: 0;
+    appearance: none;
+    background: none;
+    cursor: pointer;
+    touch-action: pan-y;
+
+    &::-webkit-slider-runnable-track { height: 10px; border-radius: 9px; background: linear-gradient(to right, var(--c) var(--fill), var(--track) var(--fill)); }
+    &::-moz-range-track { height: 10px; border-radius: 9px; background: linear-gradient(to right, var(--c) var(--fill), var(--track) var(--fill)); }
+    &::-webkit-slider-thumb { width: 26px; height: 26px; margin-top: -8px; appearance: none; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px oklch(0 0 0 / 0.08), var(--us-shadow-md); transition: scale var(--us-spring-snappy-duration) var(--us-spring-snappy); }
+    &::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px oklch(0 0 0 / 0.08), var(--us-shadow-md); }
+    &:hover::-webkit-slider-thumb { scale: 1.1; }
+    &:active::-webkit-slider-thumb { scale: 1.18; }
+    &:focus-visible { outline: none; animation: none; }
+    &:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--us-focus); outline-offset: 2px; }
+    &:focus-visible::-moz-range-thumb { outline: 2px solid var(--us-focus); outline-offset: 2px; }
+  }
+
+  [data-part="quote-calculator-options"][data-slot="radio-group"][data-variant="tiles"] {
+    & > [data-slot="radio"] {
+      flex: 1 1 7rem;
+      display: grid;
+      align-content: start;
+      gap: 2px;
+      padding: 12px 14px;
+      text-align: start;
+
+      & > span:not([data-slot]) { margin-top: 6px; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+    }
+  }
+
+  [data-slot="quote-calculator-extra"] {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--ui-border);
+    border-radius: calc(var(--ui-radius) + 4px);
+    background: transparent;
+    color: var(--ui-foreground);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition: background-color 180ms ease, border-color 180ms ease;
+
+    & > span { display: grid; flex: 1; min-width: 0; }
+    & em { color: var(--ui-muted-foreground); font-style: normal; font-size: 0.875rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    & > i {
+      position: relative;
+      flex: none;
+      width: 42px;
+      height: 25px;
+      border-radius: 99px;
+      background: color-mix(in oklab, var(--ui-foreground) 18%, transparent);
+      transition: background-color 200ms ease;
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 19px;
+        height: 19px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 1px 3px oklch(0 0 0 / 0.3);
+        transition: translate var(--us-spring-snappy-duration) var(--us-spring-snappy);
+      }
+    }
+
+    &:hover { background: color-mix(in oklab, var(--ui-foreground) 3%, transparent); }
+
+    &[aria-checked="true"] {
+      border-color: transparent;
+      background: color-mix(in oklab, var(--c) 13%, transparent);
+
+      & > i { background: var(--c); }
+      & > i::after { translate: 17px 0; }
+      & :is(small, em) { color: color-mix(in oklab, var(--ui-foreground) 78%, transparent); }
+    }
+  }
+
+  [data-slot="quote-calculator-sum"],
+  [data-slot="seat-picker-side"] {
+    display: flex;
+    flex: 1 1 min(100%, 16.5rem);
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    padding: clamp(20px, 4cqi, 30px);
+    background: light-dark(oklch(0.972 0.006 80), oklch(0.215 0.008 275));
+
+    & > small { color: var(--ui-muted-foreground); font-size: 0.875rem; }
+    & > [data-slot="button"] { width: 100%; }
+  }
+
+  [data-slot="quote-calculator-total"] {
+    margin: -8px 0 0;
+    font-size: clamp(2.75rem, 8cqi, 3.75rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1.1;
+  }
+
+  [data-slot="quote-calculator-bar"] {
+    display: flex;
+    gap: 3px;
+    height: 14px;
+
+    & i {
+      flex: 0 0 auto;
+      width: calc(var(--w) - 3px);
+      min-width: 4px;
+      border-radius: 5px;
+      background: var(--c);
+      transition: width var(--us-spring-smooth-duration, 500ms) var(--us-spring-smooth, ease);
+    }
+  }
+
+  [data-slot="quote-calculator-lines"],
+  [data-slot="seat-picker-list"] {
+    display: grid;
+    flex: 1;
+    align-content: start;
+    gap: 9px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9375rem;
+
+    & li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: us-line-in 260ms ease backwards;
+    }
+
+    & li > i { flex: none; width: 10px; height: 10px; border-radius: 4px; background: var(--c); }
+    & span { flex: 1; min-width: 0; color: color-mix(in oklab, var(--ui-foreground) 78%, transparent); }
+    & b { font-weight: 550; font-variant-numeric: tabular-nums; }
+  }
+
+  @keyframes us-line-in {
+    from { opacity: 0; translate: 0 -6px; }
+  }
+
+  [data-slot="quote-calculator-note"] { text-align: center; }
+
+  /* ---------------------------------------------------------------- Seat picker */
+  [data-slot="seat-picker-hall"] {
+    display: grid;
+    flex: 1.9 1 min(100%, 25rem);
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 14px;
+    min-width: 0;
+    padding: clamp(18px, 3.5cqi, 32px);
+  }
+
+  [data-slot="seat-picker-stage"] {
+    position: relative;
+    margin: 0;
+    padding-top: 22px;
+    color: var(--ui-muted-foreground);
+    font-size: 0.8125rem;
+    text-align: center;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 10% auto;
+      height: 42px;
+      border-top: 5px solid light-dark(oklch(0.75 0.07 250), oklch(0.72 0.1 250));
+      border-radius: 50%;
+      mask: linear-gradient(#000 14px, #0000 14px);
+    }
+  }
+
+  [data-slot="seat-picker-room"] {
+    position: relative;
+    aspect-ratio: var(--ratio);
+    container-type: inline-size;
+  }
+
+  [data-slot="seat-picker-seat"] {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    display: grid;
+    place-items: center;
+    width: calc(var(--cell) * 0.82);
+    height: calc(var(--cell) * 0.82);
+    padding: 0;
+    border: 0;
+    border-radius: 34% 34% 26% 26%;
+    background: color-mix(in oklab, var(--c) light-dark(30%, 42%), var(--us-raised));
+    color: #fff;
+    translate: -50% -50%;
+    rotate: var(--turn);
+    cursor: pointer;
+    transition: background-color 180ms ease var(--late), scale var(--us-spring-bouncy-duration, 420ms) var(--us-spring-bouncy, ease) var(--late), opacity 180ms ease;
+
+    /* A finger needs more room than the seat has. */
+    &::before { content: ""; position: absolute; inset: -11%; }
+
+    /* The seat's front edge. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: auto 14% -9%;
+      height: 16%;
+      border-radius: 99px;
+      background: color-mix(in oklab, var(--c) light-dark(62%, 72%), var(--us-raised));
+      transition: background-color 180ms ease var(--late);
+    }
+
+    & svg {
+      width: 66%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 11;
+      stroke-dashoffset: 11;
+      transition: stroke-dashoffset 220ms ease var(--late);
+    }
+
+    &:hover { z-index: 1; scale: 1.14; }
+
+    &[aria-pressed="true"] {
+      background: oklch(from var(--c) min(l, 0.56) c h);
+      scale: 1.12;
+
+      &::after { background: oklch(from var(--c) min(l, 0.44) c h); }
+      & svg { stroke-dashoffset: 0; }
+    }
+
+    &[aria-disabled="true"] {
+      background: color-mix(in oklab, var(--ui-foreground) 7%, transparent);
+      cursor: default;
+      scale: 0.86;
+
+      &::after { background: color-mix(in oklab, var(--ui-foreground) 9%, transparent); }
+    }
+
+    &:focus-visible { outline-offset: 2px; z-index: 2; }
+  }
+
+  [data-slot="seat-picker-tip"] {
+    position: absolute;
+    z-index: 5;
+    left: clamp(4.75rem, var(--x), calc(100% - 4.75rem));
+    top: var(--y);
+    display: grid;
+    justify-items: center;
+    padding: 7px 14px 8px;
+    border: 1px solid var(--ui-border);
+    border-radius: calc(var(--ui-radius) + 2px);
+    background: var(--us-raised);
+    box-shadow: var(--us-shadow-lg);
+    white-space: nowrap;
+    translate: -50% calc(-100% - 6cqi);
+    pointer-events: none;
+    transition: left var(--us-spring-snappy-duration) var(--us-spring-snappy), top var(--us-spring-snappy-duration) var(--us-spring-snappy);
+    animation: us-event-in 150ms ease backwards;
+
+    & b { font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+    & small { color: var(--ui-muted-foreground); font-size: 0.75rem; }
+  }
+
+  [data-slot="seat-picker-key"] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 20px;
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+
+    & li { display: flex; align-items: center; gap: 7px; }
+    & i { width: 15px; height: 15px; border-radius: 34% 34% 26% 26%; background: var(--c); }
+    & b { font-weight: 600; font-variant-numeric: tabular-nums; }
+    & [data-taken] { color: var(--ui-muted-foreground); }
+    & [data-taken] i { background: color-mix(in oklab, var(--ui-foreground) 16%, transparent); }
+  }
+
+  [data-slot="seat-picker-best"] {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    & span { flex: 1; font-weight: 600; }
+  }
+
+  [data-slot="seat-picker-count"] {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: var(--ui-radius);
+    background: color-mix(in oklab, var(--ui-foreground) 7%, transparent);
+    color: var(--ui-foreground);
+    font: inherit;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background-color 140ms ease, scale var(--us-spring-snappy-duration) var(--us-spring-snappy);
+
+    &:hover { background: color-mix(in oklab, var(--ui-foreground) 13%, transparent); }
+    &:active { scale: 0.92; }
+  }
+
+  [data-slot="seat-picker-empty"] {
+    flex: 1;
+    margin: 0;
+    color: var(--ui-muted-foreground);
+    text-wrap: pretty;
+  }
+
+  [data-slot="seat-picker-side"] { min-height: 21rem; }
+
+  [data-slot="seat-picker-list"] {
+    & button {
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border: 0;
+      border-radius: 8px;
+      background: none;
+      color: var(--ui-muted-foreground);
+      cursor: pointer;
+
+      &:hover { background: color-mix(in oklab, var(--ui-foreground) 8%, transparent); color: var(--ui-foreground); }
+    }
+
+    & svg { width: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+  }
+
+  [data-slot="seat-picker-total"] {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--ui-border);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+
+    & small { color: var(--ui-muted-foreground); font-size: 0.9375rem; font-weight: 500; letter-spacing: 0; }
+  }
+
+  /* ---------------------------------------------------------------- Waveform trimmer */
+  [data-slot="waveform-trimmer"] {
+    --wave: var(--ui-primary);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 18px 20px 20px;
+    border: 1px solid var(--ui-border);
+    border-radius: calc(var(--ui-radius) + 10px);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
+    color: var(--ui-foreground);
+    font-size: 0.875rem;
+  }
+
+  [data-slot="waveform-trimmer-head"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+
+    & > span { display: grid; min-width: 0; }
+    & b { font-size: 1rem; font-weight: 600; }
+    & small { color: var(--ui-muted-foreground); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+  }
+
+  [data-slot="waveform-trimmer-track"] {
+    position: relative;
+    container-type: inline-size;
+    height: var(--waveform-trimmer-height, 9rem);
+    margin: 26px 9px 0;
+    cursor: pointer;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  [data-slot="waveform-trimmer-wave"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+
+    & path {
+      fill: none;
+      stroke: color-mix(in oklab, var(--ui-foreground) 20%, transparent);
+      stroke-width: clamp(1.25px, 0.62cqi, 3px);
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+      transition: stroke 220ms ease;
+    }
+
+    &[data-in] {
+      clip-path: inset(0 calc(100% - var(--b)) 0 var(--a));
+
+      & path { stroke: var(--wave); }
+    }
+
+    /* Cutting out: the piece goes pale and the rest is what you keep. */
+    [data-cut] > * > &:not([data-in]) path { stroke: var(--wave); }
+    [data-cut] > * > &[data-in] path { stroke: light-dark(oklch(0.72 0.09 20), oklch(0.55 0.1 20)); }
+    [data-cut] > * > &:not([data-in]) { clip-path: polygon(0 0, var(--a) 0, var(--a) 100%, var(--b) 100%, var(--b) 0, 100% 0, 100% 100%, 0 100%); }
+  }
+
+  [data-slot="waveform-trimmer-piece"] {
+    position: absolute;
+    inset: 0 calc(100% - var(--b)) 0 var(--a);
+    border-block: 3px solid var(--wave);
+    background: color-mix(in oklab, var(--wave) 9%, transparent);
+    cursor: grab;
+    transition: background-color 220ms ease, border-color 220ms ease;
+
+    [data-holding] & { cursor: grabbing; }
+
+    [data-cut] & {
+      --wave: light-dark(oklch(0.62 0.19 22), oklch(0.66 0.17 22));
+      background: repeating-linear-gradient(-45deg, color-mix(in oklab, var(--wave) 13%, transparent) 0 6px, color-mix(in oklab, var(--wave) 5%, transparent) 6px 12px);
+    }
+  }
+
+  [data-slot="waveform-trimmer-handle"] {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    bottom: 0;
+    left: var(--a);
+    width: 18px;
+    border-radius: 9px 3px 3px 9px;
+    background: var(--wave);
+    translate: -100% 0;
+    cursor: ew-resize;
+    touch-action: none;
+    transition: background-color 220ms ease;
+
+    &[data-handle="end"] { left: var(--b); border-radius: 3px 9px 9px 3px; translate: 0 0; }
+    &::before { content: ""; position: absolute; inset: -8px -10px; }
+
+    & i {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 3px;
+      height: 26px;
+      border-radius: 3px;
+      background: oklch(1 0 0 / 0.85);
+      translate: -50% -50%;
+      transition: height var(--us-spring-snappy-duration) var(--us-spring-snappy);
+    }
+
+    &:hover i { height: 38px; }
+    &[data-held] i { height: 50px; }
+
+    & span {
+      position: absolute;
+      bottom: calc(100% + 6px);
+      right: 0;
+      color: var(--ui-muted-foreground);
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      transition: color 160ms ease;
+    }
+
+    &[data-handle="end"] span { right: auto; left: 0; }
+    &:is(:hover, [data-held], :focus-visible) span { color: var(--ui-foreground); font-weight: 600; }
+    [data-cut] & { --wave: light-dark(oklch(0.62 0.19 22), oklch(0.66 0.17 22)); }
+  }
+
+  [data-slot="waveform-trimmer-playhead"] {
+    position: absolute;
+    z-index: 3;
+    top: -5px;
+    bottom: -5px;
+    left: var(--head, 0%);
+    width: 2px;
+    margin-left: -1px;
+    border-radius: 2px;
+    background: var(--ui-foreground);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease;
+
+    [data-playing] & { opacity: 1; }
+  }
+
+  [data-slot="waveform-trimmer-wait"] {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    color: var(--ui-muted-foreground);
+  }
+
+  [data-slot="waveform-trimmer"]:not([data-status="ready"]) :is([data-slot="waveform-trimmer-handle"], [data-slot="waveform-trimmer-piece"]) { visibility: hidden; }
+
+  [data-slot="waveform-trimmer-foot"] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  :is([data-slot="waveform-trimmer-play"], [data-slot="waveform-trimmer-loop"]) {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--ui-foreground) 8%, transparent);
+    color: var(--ui-foreground);
+    cursor: pointer;
+    transition: background-color 140ms ease, scale var(--us-spring-snappy-duration) var(--us-spring-snappy);
+
+    & svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    &:hover { background: color-mix(in oklab, var(--ui-foreground) 13%, transparent); }
+    &:active { scale: 0.93; }
+    &:disabled { opacity: 0.5; cursor: default; }
+  }
+
+  [data-slot="waveform-trimmer-play"] svg { fill: currentColor; }
+
+  [data-slot="waveform-trimmer-loop"] {
+    background: transparent;
+    color: var(--ui-muted-foreground);
+
+    &[aria-pressed="true"] { background: var(--us-selected-bg); color: var(--us-primary-ink); }
+  }
+
+  [data-slot="waveform-trimmer-length"] {
+    display: grid;
+    flex: 1;
+    padding-inline-start: 6px;
+    line-height: 1.25;
+
+    & small { color: var(--ui-muted-foreground); font-size: 0.75rem; }
+    & b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  }
+}

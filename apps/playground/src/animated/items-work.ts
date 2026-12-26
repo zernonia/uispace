@@ -1,6 +1,8 @@
 // Demo data for the work apps of 0.4: calendar, grid, Gantt, org chart, editor, viewer.
 import type { CalendarItem } from '@uispace/core/event-calendar'
 import type { OrgPerson } from '@uispace/core/org-chart'
+import type { QuoteField } from '@uispace/core/blocks/quote-calculator'
+import type { SeatKind, SeatRow } from '@uispace/core/blocks/seat-picker'
 import type { SankeyFlow, SankeyStop } from '@uispace/core/sankey-chart'
 import type { GanttTask } from '@uispace/core/gantt-chart'
 import { FACES, face } from './photos'
@@ -108,3 +110,32 @@ export const boatNote = '<h2>No ferry on Thursday morning</h2><p>We are lifting 
 export const yardTeam: OrgPerson[] = ferryCrew.filter((p) => p.id === 'yard' || p.reportsTo === 'yard').map((p) => (p.id === 'yard' ? { ...p, reportsTo: undefined } : p))
 export const shopStops: SankeyStop[] = [{ id: 'bread', label: 'Bread', color: c.amber }, { id: 'coffee', label: 'Coffee', color: c.violet }, { id: 'cake', label: 'Cakes', color: c.rose }, { id: 'till', label: 'The till', color: c.blue }, { id: 'flour', label: 'Ingredients', color: c.amber }, { id: 'pay', label: 'Wages', color: c.teal }, { id: 'rent', label: 'Rent', color: 'oklch(0.6 0.02 260)' }, { id: 'keep', label: 'Left over', color: c.green }]
 export const shopFlows = [flow('bread', 'till', 9200), flow('coffee', 'till', 7400), flow('cake', 'till', 5100), flow('till', 'flour', 6300), flow('till', 'pay', 9800), flow('till', 'rent', 2600), flow('till', 'keep', 3000)]
+
+/** A few seconds of a plucked tune with a breath of sea under it, made on the fly. */
+function harbour() {
+  if (typeof URL === 'undefined' || !URL.createObjectURL) return ''
+  const rate = 22050, secs = 7.2, n = Math.floor(rate * secs), v = new DataView(new ArrayBuffer(44 + n * 2)), d = new Float32Array(n)
+  const str = (o: number, s: string) => [...s].forEach((ch, i) => v.setUint8(o + i, ch.charCodeAt(0)))
+  str(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); str(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, n * 2, true)
+  const tune: [number, number, number][] = [[0.3, 0, 0.5], [0.65, 7, 0.4], [1, 12, 0.6], [1.6, 9, 0.95], [1.95, 7, 0.6], [2.3, 4, 0.8], [2.65, 12, 1], [3, 16, 0.9], [3.35, 14, 0.7], [3.7, 12, 0.85], [4.05, 9, 0.55], [4.4, 7, 0.7], [5.1, 5, 0.4], [5.45, 4, 0.45], [5.8, 0, 0.6]]
+  for (const [at, semi, loud] of tune) { const f = 262 * 2 ** (semi / 12), from = Math.floor(at * rate); for (let i = 0; from + i < n && i < rate * 1.3; i++) { const t = i / rate, e = Math.min(1, t * 400) * Math.exp(-t * 4.2); d[from + i] += e * loud * 0.3 * (Math.sin(6.2832 * f * t) + 0.28 * Math.exp(-t * 6) * Math.sin(6.2832 * f * 2 * t) + 0.12 * Math.exp(-t * 14) * Math.sin(6.2832 * f * 5.4 * t)) } }
+  let sea = 0
+  for (let i = 0; i < n; i++) { sea = sea * 0.97 + (Math.random() - 0.5) * 0.03; v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, d[i] + sea * (0.5 + 0.5 * Math.sin(i / rate * 1.6)))) * 30000, true) }
+  return URL.createObjectURL(new Blob([v.buffer], { type: 'audio/wav' }))
+}
+export const harbourTune = /* @__PURE__ */ harbour()
+
+export const movingDay: QuoteField[] = [
+  { id: 'boxes', label: 'How many boxes?', line: 'Boxes', kind: 'range', min: 5, max: 80, step: 5, value: 30, unit: 'boxes', price: 3.5, color: c.amber },
+  { id: 'km', label: 'How far?', line: 'The drive', kind: 'range', min: 0, max: 60, step: 2, value: 14, unit: 'km', price: 2.4, color: c.blue },
+  { id: 'day', label: 'Which day?', kind: 'choice', value: 'week', color: c.rose, options: [{ value: 'week', label: 'Tuesday to Thursday', note: 'Quiet streets', times: 1 }, { value: 'fri', label: 'Monday or Friday', note: 'A bit busier', times: 1.1 }, { value: 'sat', label: 'Weekend', note: 'Everyone moves then', times: 1.25 }] },
+  { id: 'pack', label: 'Pack it all for me', line: 'Packing', note: 'We bring the boxes and the paper', kind: 'extra', price: 140, color: c.violet },
+  { id: 'piano', label: 'There is a piano', line: 'The piano', note: 'Four people and a lot of care', kind: 'extra', price: 95, value: true, color: c.teal },
+]
+
+export const cinemaKinds: SeatKind[] = [{ id: 's', label: 'Standard', price: 11, color: c.blue }, { id: 'c', label: 'Middle', price: 14, color: c.violet }, { id: 'l', label: 'Sofa', price: 19, color: c.rose }]
+export const cinemaRows: SeatRow[] = [{ label: 'A', seats: 'ss_ssssss_ss' }, { label: 'B', seats: 'sss_ssssss_sss' }, { label: 'C', seats: 'sss_ssssss_sss' }, { label: 'D', seats: 'sss_cccccc_sss' }, { label: 'E', seats: 'sss_cccccc_sss' }, { label: 'F', seats: 'sss_cccccc_sss' }, { label: 'G', seats: 'sss_ssssss_sss' }, { label: 'H', seats: 'll_llllll_ll' }]
+export const cinemaTaken = ['A4', 'B5', 'B6', 'C1', 'C2', 'C8', 'C9', 'D4', 'D5', 'D11', 'D12', 'E6', 'E7', 'E8', 'E1', 'F4', 'F5', 'F9', 'F10', 'F12', 'G2', 'G3', 'G7', 'H3', 'H4', 'H9', 'H10']
+export const jazzRows: SeatRow[] = [{ label: 'A', seats: 'tttttt' }, { label: 'B', seats: 'tttt_tttt' }, { label: 'C', seats: 'bbbb_bbbb' }]
+export const jazzKinds: SeatKind[] = [{ id: 't', label: 'At a table', price: 32, color: c.amber }, { id: 'b', label: 'On the balcony', price: 22, color: c.teal }]
+export const jazzTaken = ['A2', 'A3', 'B7', 'C1', 'C2']
