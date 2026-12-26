@@ -1,7 +1,232 @@
 [
  {
+  "date": "2026-12-26",
+  "notes": [
+   {
+    "text": "Orbit: move each item itself, and the count of components in the tests",
+    "kind": "improved",
+    "pro": false,
+    "commit": "3873791"
+   },
+   {
+    "text": "Pictures, anatomy drawings and share images for the new components",
+    "kind": "improved",
+    "pro": false,
+    "commit": "80c596d"
+   },
+   {
+    "text": "Contrast, keyboard scrolling and dark panels in the new components",
+    "kind": "improved",
+    "pro": false,
+    "commit": "9e5cbfc"
+   },
+   {
+    "text": "Waveform trimmer, quote calculator and seat picker",
+    "kind": "new",
+    "pro": false,
+    "commit": "9b9c2a9"
+   },
+   {
+    "text": "Sankey chart, org chart, rich text and PDF viewer",
+    "kind": "new",
+    "pro": false,
+    "commit": "5acc578"
+   },
+   {
+    "text": "Event calendar, data grid and Gantt chart",
+    "kind": "new",
+    "pro": false,
+    "commit": "cf833f1"
+   },
+   {
+    "text": "Persona and persona group: avatars drawn from a name that look at you and show what someone is doing, in 13 styles",
+    "kind": "new",
+    "pro": false,
+    "commit": "4fca5d4"
+   },
+   {
+    "text": "Eight motion components: stories, dynamic island, orbit, scroll stack, scroll beam, photo pile, split-flap, image lens",
+    "kind": "new",
+    "pro": false,
+    "commit": "c5780e8"
+   },
+   {
+    "text": "Five AI components: tool call, agent run, streaming message, inline citation, voice input",
+    "kind": "new",
+    "pro": false,
+    "commit": "87342b5"
+   },
+   {
+    "text": "Seven form components: wheel picker, masked, phone and mention inputs, filter builder, schedule editor, barcode",
+    "kind": "new",
+    "pro": false,
+    "commit": "0660346"
+   },
+   {
+    "text": "Retake the card and share pictures that changed in 0.3.6",
+    "kind": "improved",
+    "pro": false,
+    "commit": "22d1dd5"
+   },
+   {
+    "text": "Keep the caption shade to scenes (it darkened the kbd demo); card pictures can be taken in batches",
+    "kind": "improved",
+    "pro": false,
+    "commit": "fa13402"
+   }
+  ],
+  "added": [
+   {
+    "slug": "barcode",
+    "pro": false
+   },
+   {
+    "slug": "filter-builder",
+    "pro": false
+   },
+   {
+    "slug": "masked-input",
+    "pro": false
+   },
+   {
+    "slug": "mention-input",
+    "pro": false
+   },
+   {
+    "slug": "phone-input",
+    "pro": false
+   },
+   {
+    "slug": "schedule-editor",
+    "pro": false
+   },
+   {
+    "slug": "wheel-picker",
+    "pro": false
+   },
+   {
+    "slug": "agent-run",
+    "pro": false
+   },
+   {
+    "slug": "inline-citation",
+    "pro": false
+   },
+   {
+    "slug": "streaming-message",
+    "pro": false
+   },
+   {
+    "slug": "tool-call",
+    "pro": false
+   },
+   {
+    "slug": "voice-input",
+    "pro": false
+   },
+   {
+    "slug": "dynamic-island",
+    "pro": false
+   },
+   {
+    "slug": "image-lens",
+    "pro": false
+   },
+   {
+    "slug": "orbit",
+    "pro": false
+   },
+   {
+    "slug": "photo-pile",
+    "pro": false
+   },
+   {
+    "slug": "scroll-beam",
+    "pro": false
+   },
+   {
+    "slug": "scroll-stack",
+    "pro": false
+   },
+   {
+    "slug": "split-flap",
+    "pro": false
+   },
+   {
+    "slug": "stories",
+    "pro": false
+   },
+   {
+    "slug": "persona-group",
+    "pro": false
+   },
+   {
+    "slug": "persona",
+    "pro": false
+   },
+   {
+    "slug": "data-grid",
+    "pro": false
+   },
+   {
+    "slug": "event-calendar",
+    "pro": false
+   },
+   {
+    "slug": "gantt-chart",
+    "pro": false
+   },
+   {
+    "slug": "org-chart",
+    "pro": false
+   },
+   {
+    "slug": "pdf-viewer",
+    "pro": false
+   },
+   {
+    "slug": "rich-text",
+    "pro": false
+   },
+   {
+    "slug": "sankey-chart",
+    "pro": false
+   },
+   {
+    "slug": "quote-calculator",
+    "pro": false
+   },
+   {
+    "slug": "seat-picker",
+    "pro": false
+   },
+   {
+    "slug": "waveform-trimmer",
+    "pro": false
+   }
+  ]
+ },
+ {
   "date": "2026-12-25",
   "notes": [
+   {
+    "text": "Compatibility: 0.3.6 with npm, pnpm, Yarn and Bun, and the summary names each version it covers",
+    "kind": "improved",
+    "pro": false,
+    "commit": "91695c0"
+   },
+   {
+    "text": "Compatibility: checked with 0.3.6 from npm",
+    "kind": "improved",
+    "pro": false,
+    "commit": "49120d1"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "c26c74c"
+   },
    {
     "text": "Scenes: follow the theme, settle for reduced motion, fit narrow boxes, no blink on resize",
     "kind": "improved",
