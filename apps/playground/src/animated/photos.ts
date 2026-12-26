@@ -70,5 +70,6 @@ const WHO: Record<string, number> = {
   'Ada Lovelace': 0, 'Maya Chen': 2, 'Jonas Weber': 3, 'Priya Nair': 12, 'Kofi Mensah': 9, 'Tom Hardy': 5, 'Aiko Tanaka': 6,
   'Sam Ortiz': 1, 'Tomás Rivera': 7, 'Aisha Bello': 13, 'Leo Martin': 1, 'Hana Sato': 11, 'Sam Okafor': 9, 'Elena Rossi': 8,
   'Zernonia': 1, 'Lena Fischer': 10, 'Tom Okafor': 7, 'Ava Lim': 10, 'Kenji Chua': 7, 'Mia Tan': 4,
+  'Maya Lindqvist': 2, 'Ines Carvalho': 8, 'Kenji Mori': 7, 'Sofia Reyes': 4, 'Lars Holm': 3,
 }
 export const who = (name: string, size = 160) => (name in WHO ? faceN(WHO[name], size) : undefined)

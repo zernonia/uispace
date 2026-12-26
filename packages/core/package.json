@@ -1264,6 +1264,38 @@
     "./voice-input": {
       "types": "./dist/components/voice-input.d.ts",
       "import": "./dist/components/voice-input.js"
+    },
+    "./stories": {
+      "types": "./dist/components/stories.d.ts",
+      "import": "./dist/components/stories.js"
+    },
+    "./dynamic-island": {
+      "types": "./dist/components/dynamic-island.d.ts",
+      "import": "./dist/components/dynamic-island.js"
+    },
+    "./orbit": {
+      "types": "./dist/components/orbit.d.ts",
+      "import": "./dist/components/orbit.js"
+    },
+    "./scroll-stack": {
+      "types": "./dist/components/scroll-stack.d.ts",
+      "import": "./dist/components/scroll-stack.js"
+    },
+    "./scroll-beam": {
+      "types": "./dist/components/scroll-beam.d.ts",
+      "import": "./dist/components/scroll-beam.js"
+    },
+    "./photo-pile": {
+      "types": "./dist/components/photo-pile.d.ts",
+      "import": "./dist/components/photo-pile.js"
+    },
+    "./split-flap": {
+      "types": "./dist/components/split-flap.d.ts",
+      "import": "./dist/components/split-flap.js"
+    },
+    "./image-lens": {
+      "types": "./dist/components/image-lens.d.ts",
+      "import": "./dist/components/image-lens.js"
     }
   },
   "scripts": {

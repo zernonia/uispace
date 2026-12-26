@@ -4,7 +4,13 @@ import type { FilterField, FilterGroup } from '@uispace/core/filter-builder'
 import type { MentionTrigger } from '@uispace/core/mention-input'
 import type { AgentQueued, AgentStep } from '@uispace/core/agent-run'
 import type { Citation } from '@uispace/core/inline-citation'
-import { who } from './photos'
+import type { IslandActivity } from '@uispace/core/dynamic-island'
+import type { OrbitItem } from '@uispace/core/orbit'
+import type { PilePhoto } from '@uispace/core/photo-pile'
+import type { BeamStop } from '@uispace/core/scroll-beam'
+import type { ScrollStackItem } from '@uispace/core/scroll-stack'
+import type { Story } from '@uispace/core/stories'
+import { FACES, P, face, photo, who } from './photos'
 
 export const wakeColumns = timeColumns({ step: 5 })
 export const wakeColumns24 = timeColumns({ step: 1, hour12: false })
@@ -85,3 +91,40 @@ export const citedSources: Citation[] = [
   { title: 'Purring in clinics: a survey of 1,100 cats', url: 'https://example.com/clinic', site: 'Feline Care Review', date: '2024', quote: 'about one in five purred during painful procedures' },
   { title: 'Vibration and bone density', url: 'https://example.com/bone', site: 'Bone and Motion', date: '2019', quote: 'frequencies between 25 and 50 Hz were linked to faster repair in lab animals' },
 ]
+
+// ---------------------------------------------------------------- Motion
+const tall = (id: string) => photo(id, 640, 1138)
+export const tripStories: Story[] = [
+  { id: 'coast', image: tall(P.vik), alt: 'A black beach under cliffs', title: 'Day 1, the south coast', text: 'Black sand, and wind that leans on you.' },
+  { id: 'ice', image: tall(P.glacier), alt: 'A glacier running down to the water', title: 'Under the glacier', text: 'It creaks. Nobody warned us that it creaks.' },
+  { id: 'peaks', image: tall(P.stokksnes), alt: 'Sharp peaks over a flat shore', title: 'Stokksnes at six', text: 'Four of us, one thermos.' },
+  { id: 'sky', image: tall(P.aurora), alt: 'Green northern lights', title: 'And then this', text: 'We had already gone to bed.' },
+]
+export const storyAuthor = 'Maya Lindqvist'
+export const storyFace = who('Maya Lindqvist', 64)
+export const islandCall: IslandActivity = { id: 'call', kind: 'call', title: 'Ines Carvalho', text: 'Incoming call', image: who('Ines Carvalho', 112), value: 'Ringing', actions: [{ id: 'decline', label: 'Decline', tone: 'danger' }, { id: 'answer', label: 'Answer', tone: 'ok' }] }
+export const islandTimer: IslandActivity = { id: 'timer', kind: 'timer', title: 'Sourdough', text: 'Out of the oven at 18:40', value: '12:04', progress: 0.62, actions: [{ id: 'pause', label: 'Pause' }, { id: 'more', label: 'Add 5 min' }] }
+export const islandSong: IslandActivity = { id: 'song', kind: 'music', title: 'Low Tide', text: 'Harbour Lights', image: photo(P.shore, 112, 112), progress: 0.38, actions: [{ id: 'back', label: 'Back' }, { id: 'pause', label: 'Pause' }, { id: 'next', label: 'Next' }] }
+export const orbitTeam: OrbitItem[] = [['Maya Lindqvist', 'Design'], ['Tom Okafor', 'Engineering'], ['Ines Carvalho', 'Support'], ['Kenji Mori', 'Engineering'], ['Sofia Reyes', 'Marketing'], ['Lars Holm', 'Finance'], ['Ava Lim', 'Research'], ['Kofi Mensah', 'Sales'], ['Priya Nair', 'Data']].map(([label, text], i) => ({ id: `m${i}`, label, text, image: face(FACES[i % FACES.length], 112), ring: i < 3 ? 1 : 2 }))
+export const orbitTools: OrbitItem[] = [['Calendar', '📅'], ['Mail', '✉️'], ['Notes', '📝'], ['Maps', '🗺️'], ['Music', '🎧'], ['Photos', '📷']].map(([label, icon], i) => ({ id: `t${i}`, label, icon, ring: 1 }))
+export const stackCards: ScrollStackItem[] = [
+  { id: 'dawn', eyebrow: '05:40', title: 'Beat the crowd to the gates', text: 'Fushimi Inari never closes. Before six you have the path to yourself.', image: photo(P.kyoto, 720, 480), color: 'oklch(0.93 0.05 45)' },
+  { id: 'moss', eyebrow: '09:00', title: 'Sit still in the moss garden', text: 'You copy a sutra first, then walk. Book it a month ahead.', image: photo(P.moss, 720, 480), color: 'oklch(0.93 0.05 135)' },
+  { id: 'lunch', eyebrow: '12:30', title: 'Eat where the taxis are parked', text: 'Cold soba, a paper cup of tea, back outside in twenty minutes.', image: photo(P.fern, 720, 480), color: 'oklch(0.93 0.04 200)' },
+  { id: 'night', eyebrow: '19:15', title: 'Walk the river when the lamps come on', text: 'Follow it south until the music starts.', image: photo(P.dusk, 720, 480), color: 'oklch(0.92 0.045 300)' },
+]
+export const beamStops: BeamStop[] = [
+  { id: 'pick', label: 'September', title: 'Picked by hand at night', text: 'Cool grapes keep their scent, so the crew starts at two and stops at sunrise.', image: photo(P.lavender, 560, 260) },
+  { id: 'press', label: 'The same morning', title: 'Pressed within the hour', text: 'Whole bunches, stems and all, very slowly.' },
+  { id: 'rest', label: 'October to March', title: 'Left alone in the cellar', text: 'Eleven degrees, no light, and nobody opens a barrel to check.', image: photo(P.barrel, 560, 260) },
+  { id: 'glass', label: 'May', title: 'Poured for the first time', text: 'At the long table, for whoever helped with the picking.' },
+]
+export const pilePhotos: PilePhoto[] = [['vik', 'Vík, 9 am'], ['glacier', 'The glacier'], ['aurora', 'Day three'], ['ice', 'Blue ice'], ['stokksnes', 'Stokksnes'], ['lava', 'Do not touch'], ['frost', 'Our window']].map(([id, caption]) => ({ id, caption, image: photo(P[id as keyof typeof P], 320, 320) }))
+const boardMorning = ['08:14  LISBON    04', '08:32  PORTO     11', '08:55  MADRID    02', '09:10  FARO      07']
+const boardEvening = ['19:05  SEVILLE   03', '19:20  LISBON    09', '19:48  COIMBRA   01', '20:02  DELAYED   --']
+export const boards = [boardMorning, boardEvening]
+export const boardHello = ['HELLO WORLD!']
+export const lensPhoto = photo(P.sneakerRed, 720, 480)
+export const lensLarge = photo(P.sneakerRed, 2160, 1440)
+export const lensMap = photo(P.night, 720, 480)
+export const lensMapLarge = photo(P.night, 2160, 1440)
