@@ -1,5 +1,7 @@
 // Demo data for the work apps of 0.4: calendar, grid, Gantt, org chart, editor, viewer.
 import type { CalendarItem } from '@uispace/core/event-calendar'
+import type { OrgPerson } from '@uispace/core/org-chart'
+import type { SankeyFlow, SankeyStop } from '@uispace/core/sankey-chart'
 import type { GanttTask } from '@uispace/core/gantt-chart'
 import { FACES, face } from './photos'
 import type { GridColumn, GridRow } from '@uispace/core/data-grid'
@@ -79,3 +81,30 @@ export const kioskPlan: GanttTask[] = [
   { id: 'fit', group: 'On board', label: 'Fit it by the gangway', start: day(29), end: day(30), color: c.green, after: ['salt', 'app'], image: face(FACES[0], 44) },
   { id: 'go', group: 'On board', label: 'First ticket sold', start: day(31), end: day(31), milestone: true, color: c.amber, after: ['fit'] },
 ]
+
+export const euro: Intl.NumberFormatOptions = { style: 'currency', currency: 'EUR' }
+export const ticketStops: SankeyStop[] = [
+  { id: 'web', label: 'Bought online', color: c.blue }, { id: 'kiosk', label: 'At the kiosk', color: c.violet }, { id: 'pass', label: 'Season pass', color: c.teal },
+  { id: 'fare', label: 'The fare', color: c.green }, { id: 'extra', label: 'Car and bike deck', color: c.amber },
+  { id: 'boat', label: 'Keeping it sailing', color: c.blue }, { id: 'people', label: 'People', color: c.rose }, { id: 'state', label: 'Port and tax', color: 'oklch(0.6 0.02 260)' },
+  { id: 'fuel', label: 'Fuel', color: c.amber }, { id: 'repair', label: 'Repairs', color: c.violet }, { id: 'crew', label: 'Crew', color: c.rose }, { id: 'office', label: 'Office', color: c.teal }, { id: 'left', label: 'New boats', color: c.green },
+]
+const flow = (from: string, to: string, value: number): SankeyFlow => ({ from, to, value })
+export const ticketFlows = [flow('web', 'fare', 9.6), flow('web', 'extra', 3.1), flow('kiosk', 'fare', 5.2), flow('kiosk', 'extra', 1.4), flow('pass', 'fare', 4.7), flow('fare', 'boat', 8.1), flow('fare', 'people', 7.6), flow('fare', 'state', 3.8), flow('extra', 'boat', 2.4), flow('extra', 'people', 2.1), flow('boat', 'fuel', 5.3), flow('boat', 'repair', 2.6), flow('boat', 'left', 2.6), flow('people', 'crew', 7.2), flow('people', 'office', 2.5)]
+export const ticketWinter = [flow('web', 'fare', 5.1), flow('web', 'extra', 1.2), flow('kiosk', 'fare', 2.3), flow('kiosk', 'extra', 0.6), flow('pass', 'fare', 14.8), flow('fare', 'boat', 10.9), flow('fare', 'people', 8.7), flow('fare', 'state', 2.6), flow('extra', 'boat', 1.0), flow('extra', 'people', 0.8), flow('boat', 'fuel', 6.4), flow('boat', 'repair', 4.9), flow('boat', 'left', 0.6), flow('people', 'crew', 7.4), flow('people', 'office', 2.1)]
+
+const crew = (id: string, name: string, role: string, reportsTo?: string, f?: number, extra: Partial<OrgPerson> = {}): OrgPerson => ({ id, name, role, reportsTo, image: f === undefined ? undefined : face(FACES[f % FACES.length], 80), ...extra })
+export const ferryCrew: OrgPerson[] = [
+  crew('ida', 'Ida Halden', 'Runs the company', undefined, 0),
+  crew('capt', 'Lars Holm', 'Captain', 'ida', 1), crew('noor', 'Noor Haddad', 'Passengers', 'ida', 2), crew('yard', 'Mateo Reyes', 'The yard', 'ida', 3), crew('ben', 'Ben Archer', 'Money', 'ida', 5),
+  crew('mate', 'Yuki Sato', 'First mate', 'capt', 6), crew('eng', 'Omar Bello', 'Engineer', 'capt', 7), crew('deck', 'Elena Popa', 'Deckhand', 'capt', 8),
+  crew('kiosk', 'Maya Lindqvist', 'Ticket kiosk', 'noor', 9), crew('cafe', 'Lucia Ferri', 'Café', 'noor', 10), crew('web', 'Kofi Mensah', 'Website', 'noor', 11),
+  crew('cook', 'Tomás Carvalho', 'Cook', 'cafe', undefined, { color: c.amber }), crew('bar', 'Priya Nair', 'Coffee and cakes', 'cafe', undefined, { color: c.rose }),
+  crew('weld', 'Jonas Weber', 'Welder', 'yard', undefined, { color: c.teal }), crew('paint', 'Aisha Bello', 'Painter', 'yard', undefined, { color: c.violet }), crew('elec', 'Hugo Petit', 'Electrics', 'yard', undefined, { color: c.blue }),
+]
+
+export const ferryGuide: string = '/demo/ferry-guide.pdf'
+export const boatNote = '<h2>No ferry on Thursday morning</h2><p>We are lifting <strong>Halden II</strong> out of the water to paint her hull. The first boat leaves at <strong>12:15</strong>, and after that <em>everything runs as usual</em>.</p><blockquote><p>She has carried us for eleven years. She can have a morning off.</p></blockquote><p>If you need to cross before noon:</p><ul><li><p>Bus 14 goes round by the bridge, every twenty minutes</p></li><li><p>Your ferry ticket is <a href="https://uispace.dev">good on the bus</a></p></li><li><p>Bikes go free, if there is room</p></li></ul>'
+export const yardTeam: OrgPerson[] = ferryCrew.filter((p) => p.id === 'yard' || p.reportsTo === 'yard').map((p) => (p.id === 'yard' ? { ...p, reportsTo: undefined } : p))
+export const shopStops: SankeyStop[] = [{ id: 'bread', label: 'Bread', color: c.amber }, { id: 'coffee', label: 'Coffee', color: c.violet }, { id: 'cake', label: 'Cakes', color: c.rose }, { id: 'till', label: 'The till', color: c.blue }, { id: 'flour', label: 'Ingredients', color: c.amber }, { id: 'pay', label: 'Wages', color: c.teal }, { id: 'rent', label: 'Rent', color: 'oklch(0.6 0.02 260)' }, { id: 'keep', label: 'Left over', color: c.green }]
+export const shopFlows = [flow('bread', 'till', 9200), flow('coffee', 'till', 7400), flow('cake', 'till', 5100), flow('till', 'flour', 6300), flow('till', 'pay', 9800), flow('till', 'rent', 2600), flow('till', 'keep', 3000)]

@@ -17,7 +17,7 @@ import { packages } from './packages.mjs'
 
 const root = resolve(import.meta.dirname, '..')
 const nodePaths = [join(root, 'apps/playground/node_modules'), join(root, 'node_modules')]
-const EXTERNAL = ['animejs', '@ui-sdk/core', 'react', 'react-dom', 'vue', 'solid-js', 'solid-js/*', 'svelte', 'svelte/*', '@angular/*', 'three', 'three/*', 'maplibre-gl', 'd3-geo', 'topojson-client', 'qrcode-generator', '@solid-primitives/*', 'tslib']
+const EXTERNAL = ['animejs', '@ui-sdk/core', 'react', 'react-dom', 'vue', 'solid-js', 'solid-js/*', 'svelte', 'svelte/*', '@angular/*', 'three', 'three/*', 'maplibre-gl', '@tiptap/*', 'pdfjs-dist', 'pdfjs-dist/*', 'd3-geo', 'topojson-client', 'qrcode-generator', '@solid-primitives/*', 'tslib']
 const failures = []
 const fail = (m) => { failures.push(m); console.log(`  ✗ ${m}`) }
 

@@ -250,7 +250,7 @@ function specComments(src) {
 
 // ---------------------------------------------------------------- usage per framework
 
-const placeholder = (p) => (p.type.endsWith('[]') ? p.name : p.type === 'string' ? `'…'` : p.type === 'number' ? '1' : p.type === 'boolean' ? 'true' : p.name)
+const placeholder = (p) => (p.type.endsWith('[]') ? p.name : p.type === 'string' ? `'…'` : p.type.startsWith('string |') ? `'/guide.pdf'` : p.type === 'number' ? '1' : p.type === 'boolean' ? 'true' : p.name)
 
 // Usage that compiles when pasted: a required list prop gets a short sample of the demo's own data
 // (the playground's items.ts, evaluated once), typed with the component's own type.
@@ -416,10 +416,13 @@ function usesPrims(node, seen = new Set()) {
   return [...(node.children ?? []), ...(node.then ?? []), ...(node.else ?? []), ...(node.fallback ?? []), ...(node.body ? [node.body] : [])].some((c) => usesPrims(c, seen))
 }
 
+// What a component loads by itself when it first shows, and an app has to have.
+const PEERS = { 'rich-text': ['@tiptap/core@3', '@tiptap/pm@3', '@tiptap/starter-kit@3'], 'pdf-viewer': ['pdfjs-dist@6'] }
+
 function install(kind, pro, slug = '', spec = null) {
   if (kind === 'primitive') return Object.fromEntries(FWS.map((f) => [f, [`@ui-sdk/${f}`, '@uispace/theme']]))
   const scene = kind === 'three' || kind === 'webgl'
-  const base = ['@uispace/core', '@uispace/theme', '@ui-sdk/core', 'animejs', ...(scene ? [pro ? '@uispace/pro' : '@uispace/scenes', 'three'] : []), ...(MAPS.has(slug) ? ['@uispace/maps'] : []), ...(TILE_MAPS.has(slug) ? ['maplibre-gl@5'] : [])]
+  const base = ['@uispace/core', '@uispace/theme', '@ui-sdk/core', 'animejs', ...(scene ? [pro ? '@uispace/pro' : '@uispace/scenes', 'three'] : []), ...(MAPS.has(slug) ? ['@uispace/maps'] : []), ...(TILE_MAPS.has(slug) ? ['maplibre-gl@5'] : []), ...(PEERS[slug] ?? [])]
   const prims = !!spec && usesPrims(spec.template)
   return Object.fromEntries(FWS.map((f) => [f, [...base, ...(prims ? [`@ui-sdk/${f}`] : []), ...(f === 'web' ? ['@uispace/web'] : [])]]))
 }

@@ -1320,6 +1320,22 @@
     "./gantt-chart": {
       "types": "./dist/components/gantt-chart.d.ts",
       "import": "./dist/components/gantt-chart.js"
+    },
+    "./org-chart": {
+      "types": "./dist/components/org-chart.d.ts",
+      "import": "./dist/components/org-chart.js"
+    },
+    "./sankey-chart": {
+      "types": "./dist/components/sankey-chart.d.ts",
+      "import": "./dist/components/sankey-chart.js"
+    },
+    "./rich-text": {
+      "types": "./dist/components/rich-text.d.ts",
+      "import": "./dist/components/rich-text.js"
+    },
+    "./pdf-viewer": {
+      "types": "./dist/components/pdf-viewer.d.ts",
+      "import": "./dist/components/pdf-viewer.js"
     }
   },
   "scripts": {
@@ -1328,16 +1344,38 @@
   },
   "peerDependencies": {
     "@ui-sdk/core": ">=0.1.0-beta.24",
-    "animejs": "^5.0.0"
+    "animejs": "^5.0.0",
+    "@tiptap/core": "^3.0.0",
+    "@tiptap/pm": "^3.0.0",
+    "@tiptap/starter-kit": "^3.0.0",
+    "pdfjs-dist": "^6.0.0"
   },
   "devDependencies": {
     "@ui-sdk/core": "0.1.0-beta.24",
-    "animejs": "^5.1.0"
+    "animejs": "^5.1.0",
+    "@tiptap/core": "^3.35.3",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
+    "pdfjs-dist": "^6.5.438"
   },
   "dependencies": {
     "qrcode-generator": "^2.0.4"
   },
   "publishConfig": {
     "access": "public"
+  },
+  "peerDependenciesMeta": {
+    "@tiptap/core": {
+      "optional": true
+    },
+    "@tiptap/pm": {
+      "optional": true
+    },
+    "@tiptap/starter-kit": {
+      "optional": true
+    },
+    "pdfjs-dist": {
+      "optional": true
+    }
   }
 }
