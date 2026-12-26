@@ -1,7 +1,25 @@
 [
  {
+  "date": "2026-12-27",
+  "notes": [
+   {
+    "text": "A scoped theme that leaves shadcn/ui, Nuxt UI and other libraries alone, and release notes for 0.4.0",
+    "kind": "improved",
+    "pro": false,
+    "commit": "8afb437"
+   }
+  ],
+  "added": []
+ },
+ {
   "date": "2026-12-26",
   "notes": [
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "1211aec"
+   },
    {
     "text": "Work apps take the full width of their page, and PDF keeps its capitals",
     "kind": "improved",
