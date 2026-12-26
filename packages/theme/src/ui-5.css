@@ -379,7 +379,7 @@
     padding: 5px;
     border: 1px solid var(--ui-border);
     border-radius: calc(var(--ui-radius) * 1.25);
-    background: var(--ui-popover);
+    background: var(--us-raised);
     box-shadow: var(--us-shadow-lg);
     line-height: 1.35;
     transform-origin: 20px 0;
@@ -719,6 +719,7 @@
   [data-slot="schedule-editor"] {
     box-sizing: border-box;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
     width: min(100%, 25rem);
     overflow: hidden;

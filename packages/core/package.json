@@ -1244,6 +1244,26 @@
     "./filter-builder": {
       "types": "./dist/components/filter-builder.d.ts",
       "import": "./dist/components/filter-builder.js"
+    },
+    "./tool-call": {
+      "types": "./dist/components/tool-call.d.ts",
+      "import": "./dist/components/tool-call.js"
+    },
+    "./agent-run": {
+      "types": "./dist/components/agent-run.d.ts",
+      "import": "./dist/components/agent-run.js"
+    },
+    "./streaming-message": {
+      "types": "./dist/components/streaming-message.d.ts",
+      "import": "./dist/components/streaming-message.js"
+    },
+    "./inline-citation": {
+      "types": "./dist/components/inline-citation.d.ts",
+      "import": "./dist/components/inline-citation.js"
+    },
+    "./voice-input": {
+      "types": "./dist/components/voice-input.d.ts",
+      "import": "./dist/components/voice-input.js"
     }
   },
   "scripts": {
