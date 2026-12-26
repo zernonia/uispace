@@ -3,6 +3,18 @@
   "date": "2026-12-26",
   "notes": [
    {
+    "text": "Work apps take the full width of their page, and PDF keeps its capitals",
+    "kind": "improved",
+    "pro": false,
+    "commit": "1b6c425"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "1f03b65"
+   },
+   {
     "text": "Orbit: move each item itself, and the count of components in the tests",
     "kind": "improved",
     "pro": false,
