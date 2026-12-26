@@ -35,7 +35,7 @@
   })
 </script>
 
-<section data-slot="usage-meter" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="usage-meter" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="usage-meter-head">
     <div>
       <h3>{view.plan}</h3>

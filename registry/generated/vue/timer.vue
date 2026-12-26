@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="timer" ref="root" :data-running="state.running ? '' : undefined" :data-done="state.done ? '' : undefined" :style="{ '--timer-progress': state.progress }">
+  <div data-slot="timer" data-us="" ref="root" :data-running="state.running ? '' : undefined" :data-done="state.done ? '' : undefined" :style="{ '--timer-progress': state.progress }">
     <div data-slot="timer-face" role="timer" :aria-label="state.label">
       <span data-slot="timer-ring" aria-hidden="true"></span>
       <span data-slot="timer-text">{{ state.text }}</span>

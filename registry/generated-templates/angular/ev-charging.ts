@@ -16,7 +16,7 @@ import { footer, numbers, plans, platforms, screens, story, versus, themeStyle }
   selector: 'app-ev-charging',
   imports: [Navbar, HeroApp, StatsCounters, FeaturesScroll, FeaturesCompare, PricingToggle, CtaDownload, FooterNewsletter, PlasmaBall, LiquidChrome],
   template: `
-    <main data-template="ev-charging" data-us-scheme="dark" [attr.style]="themeStyle">
+    <main data-template="ev-charging" data-us="" data-us-scheme="dark" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-navbar [brand]="'Volta'" [links]="[{ id: 'charge', label: 'Charge' }, { id: 'hubs', label: 'Hubs' }, { id: 'fleet', label: 'Fleet' }]" [value]="'charge'" [cta]="'Get the app'"></us-navbar></div>
       <div data-slot="template-section" data-backdrop="plasma-ball">
         <us-plasma-ball [speed]="0.6"></us-plasma-ball>

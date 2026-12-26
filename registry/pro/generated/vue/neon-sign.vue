@@ -30,7 +30,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="neon-sign" ref="root">
+  <div data-slot="neon-sign" data-us="" ref="root">
     <canvas data-slot="neon-sign-canvas" aria-hidden="true"></canvas>
     <div data-slot="neon-sign-content">
       <slot>

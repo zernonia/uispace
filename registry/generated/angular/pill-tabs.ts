@@ -11,7 +11,7 @@ import { Tabs, TabsList, TabsTab } from '@ui-sdk/angular/tabs'
   imports: [Tabs, TabsList, TabsTab],
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="pill-tabs" [attr.class]="hostClass()">
+    <div data-slot="pill-tabs" data-us [attr.class]="hostClass()">
       <span data-slot="pill-tabs-hover" aria-hidden="true"></span>
       <span data-slot="pill-tabs-pill" aria-hidden="true"></span>
       <div uiTabs [value]="state().value" data-part="pill-tabs-root" (valueChange)="controller.select($any($event))">

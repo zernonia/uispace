@@ -13,7 +13,7 @@
   import { camps, coaches, faqs, footer, hero, levels, morning, mornings, nav, reviews, themeStyle } from './content'
 </script>
 
-<main data-template="surf-school" data-us-scheme="light" style={themeStyle}>
+<main data-template="surf-school" data-us="" data-us-scheme="light" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Swell'} links={nav} value={'lessons'} cta={'Book a lesson'} /></div>
   <div data-slot="template-section"><HeroBooking heading={'Stand up on your first morning'} image={hero} choices={levels} days={mornings} subheading={'Two hours with a coach who pushes you into the right wave. Board and wetsuit included.'} alt={'Three surfers riding the same small green wave'} ink={'dark'} note={'4.9 from 1,280 first-timers'} choicesLabel={'Who’s surfing?'} daysLabel={'Which morning in January?'} currency={'EUR'} done={'{what}, {when}. We’re holding your board.'} /></div>
   <div data-slot="template-section"><FeaturesAlternating items={morning} heading={'Your first morning'} /></div>

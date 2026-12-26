@@ -8,7 +8,7 @@ import { createFireflies } from '@uispace/scenes/fireflies'
   selector: 'us-fireflies',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="fireflies" [attr.class]="hostClass()">
+    <div data-slot="fireflies" data-us [attr.class]="hostClass()">
       <canvas data-slot="fireflies-canvas" aria-hidden="true"></canvas>
       <div data-slot="fireflies-content">
         <ng-content>

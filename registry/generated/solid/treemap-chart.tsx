@@ -35,7 +35,7 @@ export function TreemapChart(props: TreemapChartProps) {
   })
 
   return (
-    <figure data-slot="treemap-chart" ref={root} data-shown={state().shown ? '' : undefined} class={props.class}>
+    <figure data-slot="treemap-chart" data-us="" ref={root} data-shown={state().shown ? '' : undefined} class={props.class}>
       <nav data-slot="treemap-chart-crumbs" aria-label="Level">
         <For each={state().crumbs} keyed={(c: any) => c.id}>
           {(c$: () => any) => (

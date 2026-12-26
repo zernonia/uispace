@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="ringed-planet" ref="root">
+  <div data-slot="ringed-planet" data-us="" ref="root">
     <canvas data-slot="ringed-planet-canvas" aria-hidden="true"></canvas>
     <div data-slot="ringed-planet-content">
       <slot>

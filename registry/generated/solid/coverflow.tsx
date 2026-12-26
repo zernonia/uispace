@@ -31,7 +31,7 @@ export function Coverflow(props: CoverflowProps) {
   })
 
   return (
-    <div data-slot="coverflow" tabindex="0" role="group" aria-roledescription="carousel" ref={root} class={props.class}>
+    <div data-slot="coverflow" tabindex="0" role="group" aria-roledescription="carousel" data-us="" ref={root} class={props.class}>
       <div data-slot="coverflow-stage">
         <For each={state().items} keyed={(item: any) => item.id}>
           {(item$: () => any) => (

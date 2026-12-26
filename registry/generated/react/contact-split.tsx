@@ -39,7 +39,7 @@ export function ContactSplit(props: ContactSplitProps) {
   }, [controller])
 
   return (
-    <section data-slot="contact-split" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="contact-split" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <div data-slot="contact-split-card">
         <div data-slot="contact-split-info">
           <h2>{state.heading}</h2>

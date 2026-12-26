@@ -26,7 +26,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <span data-slot="badge" ref="root" :data-variant="state.variant ?? 'default'">
+  <span data-slot="badge" data-us="" ref="root" :data-variant="state.variant ?? 'default'">
     <slot>
 
     </slot>

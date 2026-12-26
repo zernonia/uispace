@@ -12,7 +12,7 @@ import { days, departures, footer, nav, reviews, ways, theme } from './content'
 // Travel journeys: Kumo, small-group journeys through Japan: a serif page that opens on a torii gate at dusk, days told in alternating rows, departures with seats left, reviews, a contact half with a map and cherry blossom falling behind the footer.
 export function JapanTravelPage() {
   return (
-    <main data-template="japan-travel" data-us-scheme="light" style={theme}>
+    <main data-template="japan-travel" data-us="" data-us-scheme="light" style={theme}>
       <div data-slot="template-section"><Navbar brand={'Kumo'} links={nav} value={'journeys'} cta={'Plan a journey'} /></div>
       <div data-slot="template-section" data-backdrop="torii-dusk">
         <ToriiDusk speed={0.6} />

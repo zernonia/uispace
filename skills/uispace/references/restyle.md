@@ -4,8 +4,9 @@ Restyle with CSS. Never edit a component's behaviour or copy its logic into app 
 
 ## Tokens
 
-Colours, radius, spacing and motion are CSS variables. Set them on `:root`, or on any element
-to restyle only what is inside it.
+Colours, radius, spacing and motion are CSS variables. Set them on `:root, [data-us]` (the
+second is for `@uispace/theme/scoped`, whose variables live on each uispace component), or on any
+element to restyle only what is inside it (with the scoped theme, give it `data-us`).
 
 | Token | What it sets |
 | --- | --- |

@@ -37,7 +37,7 @@ export function RichText(props: RichTextProps) {
   }, [controller])
 
   return (
-    <section data-slot="rich-text" ref={root} data-ready={state.ready ? '' : undefined} className={props.className}>
+    <section data-slot="rich-text" data-us="" ref={root} data-ready={state.ready ? '' : undefined} className={props.className}>
       {state.tools ? (
         <div data-slot="rich-text-bar" role="toolbar" aria-label="Formatting">
           <span data-slot="rich-text-kinds">

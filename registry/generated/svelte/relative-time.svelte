@@ -30,4 +30,4 @@
   })
 </script>
 
-<time data-slot="relative-time" bind:this={root} datetime={view.iso} title={view.title} class={className}>{view.text}</time>
+<time data-slot="relative-time" data-us="" bind:this={root} datetime={view.iso} title={view.title} class={className}>{view.text}</time>

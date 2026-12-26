@@ -36,7 +36,7 @@ export function BannerAnnouncement(props: BannerAnnouncementProps) {
   }, [controller])
 
   return (
-    <section data-slot="banner-announcement" data-block="" aria-label="Announcement" ref={root} data-closing={state.closing ? '' : undefined} data-closed={state.closed ? '' : undefined} className={props.className}>
+    <section data-slot="banner-announcement" data-block="" aria-label="Announcement" data-us="" ref={root} data-closing={state.closing ? '' : undefined} data-closed={state.closed ? '' : undefined} className={props.className}>
       {!state.closed ? (
         <div data-slot="banner-announcement-fold">
           <div data-slot="banner-announcement-bar">

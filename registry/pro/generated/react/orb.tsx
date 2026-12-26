@@ -24,7 +24,7 @@ export function Orb(props: OrbProps) {
   }, [controller])
 
   return (
-    <div data-slot="orb" ref={root} className={props.className}>
+    <div data-slot="orb" data-us="" ref={root} className={props.className}>
       <canvas data-slot="orb-canvas" aria-hidden="true"></canvas>
       <div data-slot="orb-content">{props.children}</div>
     </div>

@@ -32,7 +32,7 @@
   })
 </script>
 
-<div data-slot="password-strength" bind:this={root} data-score={view.score} class={className}>
+<div data-slot="password-strength" data-us="" bind:this={root} data-score={view.score} class={className}>
   <label data-slot="password-strength-label">
     {view.label}
     <span data-slot="password-strength-field">

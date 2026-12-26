@@ -32,7 +32,7 @@ export function ScatterChart(props: ScatterChartProps) {
   }, [controller])
 
   return (
-    <figure data-slot="scatter-chart" ref={root} className={props.className}>
+    <figure data-slot="scatter-chart" data-us="" ref={root} className={props.className}>
       <div data-slot="scatter-chart-legend" role="group" aria-label="Series">
         {state.legend.map((l) => (
           <button key={l.id} type="button" data-slot="scatter-chart-legend-item" aria-pressed={l.on ? 'true' : 'false'} onClick={() => controller.toggle(l.id)} style={{ '--c': l.color } as CSSProperties}>

@@ -38,7 +38,7 @@
   })
 </script>
 
-<section data-slot="cta-email" data-block="" bind:this={root} data-done={view.done ? '' : undefined} class={className}>
+<section data-slot="cta-email" data-block="" data-us="" bind:this={root} data-done={view.done ? '' : undefined} class={className}>
   <div data-slot="cta-email-panel">
     <h2>{view.title}</h2>
     <p>{view.subtitle}</p>

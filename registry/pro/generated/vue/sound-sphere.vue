@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="sound-sphere" ref="root">
+  <div data-slot="sound-sphere" data-us="" ref="root">
     <canvas data-slot="sound-sphere-canvas" aria-hidden="true"></canvas>
     <div data-slot="sound-sphere-content">
       <slot>

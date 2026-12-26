@@ -41,7 +41,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="launch-countdown" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="launch-countdown" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header v-if="state.heading" data-slot="block-head"><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></header>
     <FlipClock :to="state.to" />
     <template v-if="state.joined">

@@ -8,7 +8,7 @@ import { createTypewriter } from '@uispace/core/typewriter'
   selector: 'us-typewriter',
   host: { style: 'display: contents' },
   template: `
-    <span data-slot="typewriter" [attr.data-typing]="state().typing ? '' : undefined" [attr.class]="hostClass()">
+    <span data-slot="typewriter" data-us [attr.data-typing]="state().typing ? '' : undefined" [attr.class]="hostClass()">
       <span data-slot="typewriter-text">{{ state().text }}</span>
       <span data-slot="typewriter-caret" aria-hidden="true"></span>
     </span>

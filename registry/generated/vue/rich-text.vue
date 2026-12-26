@@ -36,7 +36,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="rich-text" ref="root" :data-ready="state.ready ? '' : undefined">
+  <section data-slot="rich-text" data-us="" ref="root" :data-ready="state.ready ? '' : undefined">
     <div v-if="state.tools" data-slot="rich-text-bar" role="toolbar" aria-label="Formatting">
       <span data-slot="rich-text-kinds">
         <select data-slot="rich-text-kind" aria-label="Kind of block">

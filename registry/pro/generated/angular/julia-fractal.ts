@@ -8,7 +8,7 @@ import { createJuliaFractal } from '@uispace/pro/julia-fractal'
   selector: 'us-julia-fractal',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="julia-fractal" [attr.class]="hostClass()">
+    <div data-slot="julia-fractal" data-us [attr.class]="hostClass()">
       <canvas data-slot="julia-fractal-canvas" aria-hidden="true"></canvas>
       <div data-slot="julia-fractal-content">
         <ng-content>

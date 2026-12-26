@@ -12,7 +12,7 @@ import { UptimeBars } from './uptime-bars'
   imports: [Status, TileMap, UptimeBars],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="uptime-monitor" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="uptime-monitor" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>

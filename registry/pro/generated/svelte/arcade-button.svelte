@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="arcade-button" bind:this={root} class={className}>
+<div data-slot="arcade-button" data-us="" bind:this={root} class={className}>
   <canvas data-slot="arcade-button-canvas" aria-hidden="true"></canvas>
   <div data-slot="arcade-button-content">{@render children?.()}</div>
 </div>

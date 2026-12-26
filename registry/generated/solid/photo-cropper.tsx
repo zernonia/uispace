@@ -46,7 +46,7 @@ export function PhotoCropper(props: PhotoCropperProps) {
   })
 
   return (
-    <figure data-slot="photo-cropper" ref={root} data-moving={state().moving ? '' : undefined} data-round={state().round ? '' : undefined} data-ready={state().ready ? '' : undefined} class={props.class}>
+    <figure data-slot="photo-cropper" data-us="" ref={root} data-moving={state().moving ? '' : undefined} data-round={state().round ? '' : undefined} data-ready={state().ready ? '' : undefined} class={props.class}>
       <div data-slot="photo-cropper-stage" tabindex="0" role="group" aria-roledescription="image cropper" aria-label="Drag to move the image, arrow keys to nudge it, + and − to zoom, R to rotate" style={{ '--fw': state().frame.w, '--fh': state().frame.h }}>
         <img data-slot="photo-cropper-image" decoding="async" draggable="false" src={state().image} alt={state().alt} style={{ '--w': state().media.w, '--h': state().media.h, '--x': state().media.x, '--y': state().media.y, '--zoom': state().media.zoom, '--scale': state().media.scale, '--rotate': state().media.rotate }} />
         <div data-slot="photo-cropper-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>

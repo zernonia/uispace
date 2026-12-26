@@ -72,7 +72,7 @@ export function AuthSplit(props: AuthSplitProps) {
   })
 
   return (
-    <section data-slot="auth-split" data-block="" ref={root} class={props.class}>
+    <section data-slot="auth-split" data-block="" data-us="" ref={root} class={props.class}>
       <div data-slot="auth-split-layout">
         <div data-slot="auth-split-main">
           <p data-slot="auth-split-brand"><i aria-hidden="true">{state().mark}</i>{state().brand}</p>

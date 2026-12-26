@@ -34,7 +34,7 @@
   })
 </script>
 
-<div data-slot="transform-box" bind:this={root} data-mode={view.mode || undefined} class={className}>
+<div data-slot="transform-box" data-us="" bind:this={root} data-mode={view.mode || undefined} class={className}>
   <div data-slot="transform-box-board" tabindex="-1" role="group" aria-roledescription="design board" aria-label={view.summary}>
     {#each view.items as i (i.id)}
       <div data-slot="transform-box-item" tabindex="0" role="button" data-id={i.id} data-kind={i.kind} aria-pressed={i.selected ? 'true' : 'false'} aria-label={i.aria} style:--x={i.x} style:--y={i.y} style:--w={i.w} style:--h={i.h} style:--rotate={i.rotate} style:--c={i.color} style:--z={i.z}>

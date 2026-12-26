@@ -8,7 +8,7 @@ import { createHalftone } from '@uispace/scenes/halftone'
   selector: 'us-halftone',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="halftone" [attr.class]="hostClass()">
+    <div data-slot="halftone" data-us [attr.class]="hostClass()">
       <canvas data-slot="halftone-canvas" aria-hidden="true"></canvas>
       <div data-slot="halftone-content">
         <ng-content>

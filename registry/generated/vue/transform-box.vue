@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="transform-box" ref="root" :data-mode="state.mode || undefined">
+  <div data-slot="transform-box" data-us="" ref="root" :data-mode="state.mode || undefined">
     <div data-slot="transform-box-board" tabindex="-1" role="group" aria-roledescription="design board" :aria-label="state.summary">
       <div v-for="i in state.items" :key="i.id" data-slot="transform-box-item" tabindex="0" role="button" :data-id="i.id" :data-kind="i.kind" :aria-pressed="i.selected ? 'true' : 'false'" :aria-label="i.aria" :style="{ '--x': i.x, '--y': i.y, '--w': i.w, '--h': i.h, '--rotate': i.rotate, '--c': i.color, '--z': i.z }">
         <img v-if="i.kind === 'image'" alt="" decoding="async" draggable="false" :src="i.src" />

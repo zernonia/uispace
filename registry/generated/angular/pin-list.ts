@@ -8,7 +8,7 @@ import { createPinList, type PinItem } from '@uispace/core/pin-list'
   selector: 'us-pin-list',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="pin-list" [attr.class]="hostClass()">
+    <div data-slot="pin-list" data-us [attr.class]="hostClass()">
       @if (state().pinned.length) {
         <p data-slot="pin-list-heading">Pinned</p>
       }

@@ -11,7 +11,7 @@ import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
   imports: [Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="settings-billing" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="settings-billing" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="settings-billing-grid">
         <div data-slot="settings-billing-plan" [attr.data-changing]="state().changing ? '' : undefined">
           <div data-slot="settings-billing-current">

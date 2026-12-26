@@ -8,7 +8,7 @@ import { createPhotoPile, type PilePhoto } from '@uispace/core/photo-pile'
   selector: 'us-photo-pile',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="photo-pile" role="group" [attr.aria-label]="state().label" [attr.class]="hostClass()">
+    <section data-slot="photo-pile" role="group" data-us [attr.aria-label]="state().label" [attr.class]="hostClass()">
       <div data-slot="photo-pile-table">
         @for (p of state().photos; track p.id) {
           <figure data-slot="photo-pile-print" tabindex="0" role="group" [attr.data-id]="p.id" [attr.aria-label]="p.label" [style.--i]="p.i">

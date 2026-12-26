@@ -36,7 +36,7 @@
   })
 </script>
 
-<section data-slot="bento-product" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="bento-product" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="bento-product-head">
     {#if view.eyebrow}
       <p data-slot="block-eyebrow">{view.eyebrow}</p>

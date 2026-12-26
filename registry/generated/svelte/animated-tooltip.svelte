@@ -27,7 +27,7 @@
   })
 </script>
 
-<div data-slot="animated-tooltip" bind:this={root} class={className}>
+<div data-slot="animated-tooltip" data-us="" bind:this={root} class={className}>
   {#each view.items as person (person.id)}
     <button type="button" data-slot="animated-tooltip-item" data-id={person.id} onfocus={() => controller.focusItem(person.id)} onblur={() => controller.focusItem(null)} style:--person-color={person.color}>
       {#if person.image}

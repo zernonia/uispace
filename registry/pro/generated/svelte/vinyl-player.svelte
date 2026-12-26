@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="vinyl-player" bind:this={root} class={className}>
+<div data-slot="vinyl-player" data-us="" bind:this={root} class={className}>
   <canvas data-slot="vinyl-player-canvas" aria-hidden="true"></canvas>
   <div data-slot="vinyl-player-content">{@render children?.()}</div>
 </div>

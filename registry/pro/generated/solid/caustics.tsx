@@ -34,7 +34,7 @@ export function Caustics(props: CausticsProps) {
   })
 
   return (
-    <div data-slot="caustics" ref={root} class={props.class}>
+    <div data-slot="caustics" data-us="" ref={root} class={props.class}>
       <canvas data-slot="caustics-canvas" aria-hidden="true"></canvas>
       <div data-slot="caustics-content">{props.children}</div>
     </div>

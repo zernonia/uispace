@@ -8,7 +8,7 @@ import { createLoader, type LoaderVariant } from '@uispace/core/loader'
   selector: 'us-loader',
   host: { style: 'display: contents' },
   template: `
-    <span role="status" data-slot="loader" [attr.data-size]="state().size" [attr.class]="hostClass()">
+    <span role="status" data-slot="loader" data-us [attr.data-size]="state().size" [attr.class]="hostClass()">
       <span data-slot="loader-art" aria-hidden="true" [attr.data-loader]="state().variant" [style.--n]="state().count">
         @for (p of state().parts; track p.i) {
           <i [style.--i]="p.i">{{ p.t }}</i>

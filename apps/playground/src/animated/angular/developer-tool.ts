@@ -18,7 +18,7 @@ import { bento, footer, included, integrations, minutes, nav, steps, teams, test
   imports: [Navbar, HeroTerminal, LogosMarquee, FeaturesSteps, BentoProduct, IntegrationsGrid, PricingSlider, TestimonialsMarquee, CtaBanner, FooterColumns],
   template: `
     <div data-slot="template-page">
-      <main data-template="developer-tool" data-us-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
+      <main data-template="developer-tool" data-us="" data-us-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
         <div data-slot="template-section"><us-navbar [brand]="'kiln'" [links]="nav" [value]="'docs'" [cta]="'Deploy a preview'"></us-navbar></div>
         <div data-slot="template-section"><us-hero-terminal [title]="'A preview for every pull request, in 400ms'" [command]="'npx kiln init'" [output]="'Ready in 412ms. pr-482.kiln.dev'" [badge]="'v2 · database branching is here'" [subtitle]="'Kiln boots your branch with its own URL, its own database and real seed data, then tears it down when you merge.'" [primary]="'Read the quickstart'"></us-hero-terminal></div>
         <div data-slot="template-section"><us-logos-marquee [logos]="teams" [heading]="'Shipping previews at'"></us-logos-marquee></div>

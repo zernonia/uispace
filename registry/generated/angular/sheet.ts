@@ -8,7 +8,7 @@ import { createSheet } from '@uispace/core/sheet'
   selector: 'us-sheet',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="sheet" [attr.data-snap]="state().snap" [attr.class]="hostClass()">
+    <div data-slot="sheet" data-us [attr.data-snap]="state().snap" [attr.class]="hostClass()">
       <div data-slot="sheet-backdrop"></div>
       <div data-slot="sheet-panel" role="dialog" aria-modal="false" aria-label="Sheet">
         <button type="button" data-slot="sheet-handle" aria-label="Resize sheet" aria-keyshortcuts="ArrowUp ArrowDown Home End"></button>

@@ -8,7 +8,7 @@ import { createRingedPlanet } from '@uispace/pro/ringed-planet'
   selector: 'us-ringed-planet',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="ringed-planet" [attr.class]="hostClass()">
+    <div data-slot="ringed-planet" data-us [attr.class]="hostClass()">
       <canvas data-slot="ringed-planet-canvas" aria-hidden="true"></canvas>
       <div data-slot="ringed-planet-content">
         <ng-content>

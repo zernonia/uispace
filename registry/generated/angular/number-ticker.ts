@@ -8,7 +8,7 @@ import { createNumberTicker } from '@uispace/core/number-ticker'
   selector: 'us-number-ticker',
   host: { style: 'display: contents' },
   template: `
-    <span data-slot="number-ticker" role="img" [attr.aria-label]="state().label" [attr.class]="hostClass()">
+    <span data-slot="number-ticker" role="img" data-us [attr.aria-label]="state().label" [attr.class]="hostClass()">
       @for (char of state().chars; track char.key) {
         <span data-slot="number-ticker-char" aria-hidden="true" [attr.data-digit]="char.digit" [style.--digit]="char.digit ?? 0">
           @if (char.digit !== null) {

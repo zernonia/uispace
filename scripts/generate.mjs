@@ -977,8 +977,23 @@ const tidy = (code) => pruneImports(pruneState(pruneWeb(pruneAngular(code))))
 // Like any element, a component takes the caller's class (className in React) on its root,
 // added to its own. Vue does this by itself (attribute fallthrough); Angular and Web
 // Components put it on a host that lays out as `display: contents`, so they pass it on.
+// `data-us` says that a part is uispace's: on every root, and on the popups a component opens
+// elsewhere in the page. The scoped theme (scripts/scope-theme.mjs) applies only inside them.
+const PORTALS = new Set(['PopoverContent'])
+function marked(spec) {
+  if (spec.role === 'part') return spec
+  const walk = (n) => {
+    if (Array.isArray(n)) return n.map(walk)
+    if (!n || typeof n !== 'object') return n
+    const next = Object.fromEntries(Object.entries(n).map(([k, v]) => [k, k === 'props' || k === 'component' ? v : walk(v)]))
+    return n.t === 'prim' && PORTALS.has(n.name) ? { ...next, props: { ...n.props, 'data-us': '' } } : next
+  }
+  const template = walk(spec.template)
+  return { ...spec, template: template?.t === 'el' ? { ...template, props: { ...template.props, 'data-us': '' } } : template }
+}
 const HOST_CLASS = { react: 'props.className', svelte: 'className', solid: 'props.class', angular: 'props.hostClass', web: '(this.className || undefined)' }
-function classed(spec, fw) {
+function classed(plain, fw) {
+  const spec = marked(plain)
   const e = HOST_CLASS[fw]
   if (!e || spec.role === 'part' || spec.template?.t !== 'el') return spec
   const props = { ...spec.template.props }

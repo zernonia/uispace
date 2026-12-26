@@ -41,7 +41,7 @@
   })
 </script>
 
-<section data-slot="cta-countdown" data-block="" bind:this={root} data-done={view.done ? '' : undefined} class={className}>
+<section data-slot="cta-countdown" data-block="" data-us="" bind:this={root} data-done={view.done ? '' : undefined} class={className}>
   <div data-slot="cta-countdown-panel">
     <h2>{view.title}</h2>
     <p>{view.subtitle}</p>

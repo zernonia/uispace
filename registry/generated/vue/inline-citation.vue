@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="inline-citation" role="group" ref="root" :aria-label="state.label">
+  <div data-slot="inline-citation" role="group" data-us="" ref="root" :aria-label="state.label">
     <p data-slot="inline-citation-text">
       <span v-for="x in state.parts" :key="x.id">
         <template v-if="x.cite">

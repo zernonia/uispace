@@ -32,7 +32,7 @@
   })
 </script>
 
-<nav data-slot="limelight-nav" bind:this={root} class={className}>
+<nav data-slot="limelight-nav" data-us="" bind:this={root} class={className}>
   <span data-slot="limelight-nav-light" aria-hidden="true"></span>
   {#each view.tabs as tab (tab.id)}
     <button type="button" data-slot="limelight-nav-tab" data-id={tab.id} aria-label={tab.label} aria-current={tab.active ? 'page' : undefined} onclick={() => controller.select(tab.id)}>

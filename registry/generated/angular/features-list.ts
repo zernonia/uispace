@@ -8,7 +8,7 @@ import { createFeaturesList, type ListFeature } from '@uispace/core/blocks/featu
   selector: 'us-features-list',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="features-list" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="features-list" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="features-list-copy">
         @if (state().eyebrow) {
           <p data-slot="block-eyebrow">{{ state().eyebrow }}</p>

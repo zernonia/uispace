@@ -8,7 +8,7 @@ import { createHorizonSun } from '@uispace/pro/horizon-sun'
   selector: 'us-horizon-sun',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="horizon-sun" [attr.class]="hostClass()">
+    <div data-slot="horizon-sun" data-us [attr.class]="hostClass()">
       <canvas data-slot="horizon-sun-canvas" aria-hidden="true"></canvas>
       <div data-slot="horizon-sun-content">
         <ng-content>

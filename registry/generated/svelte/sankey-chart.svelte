@@ -38,7 +38,7 @@
   })
 </script>
 
-<figure data-slot="sankey-chart" role="group" bind:this={root} aria-label={view.summary} data-shown={view.shown ? '' : undefined} data-busy={view.busy ? '' : undefined} class={className} onpointerleave={() => controller.highlight('')}>
+<figure data-slot="sankey-chart" role="group" data-us="" bind:this={root} aria-label={view.summary} data-shown={view.shown ? '' : undefined} data-busy={view.busy ? '' : undefined} class={className} onpointerleave={() => controller.highlight('')}>
   <svg data-slot="sankey-chart-flows" viewBox="0 0 1000 460" preserveAspectRatio="none" aria-hidden="true">
     {#each view.links as l (l.id)}
       <g data-slot="sankey-chart-flow" data-lit={l.lit ? '' : undefined} data-dim={l.dim ? '' : undefined} onpointerenter={() => controller.highlight(l.id)} style:--c={l.color} style:--late={l.late}>

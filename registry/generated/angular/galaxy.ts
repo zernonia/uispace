@@ -8,7 +8,7 @@ import { createGalaxy } from '@uispace/scenes/galaxy'
   selector: 'us-galaxy',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="galaxy" [attr.class]="hostClass()">
+    <div data-slot="galaxy" data-us [attr.class]="hostClass()">
       <canvas data-slot="galaxy-canvas" aria-hidden="true"></canvas>
       <div data-slot="galaxy-content">
         <ng-content>

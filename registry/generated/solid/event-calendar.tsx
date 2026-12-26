@@ -58,7 +58,7 @@ export function EventCalendar(props: EventCalendarProps) {
   })
 
   return (
-    <section data-slot="event-calendar" ref={root} data-view={state().view} data-dragging={state().dragging ? '' : undefined} aria-label={state().title} class={props.class} style={{ '--cols': state().cols, '--weeks': state().weeks, '--span': state().span }}>
+    <section data-slot="event-calendar" data-us="" ref={root} data-view={state().view} data-dragging={state().dragging ? '' : undefined} aria-label={state().title} class={props.class} style={{ '--cols': state().cols, '--weeks': state().weeks, '--span': state().span }}>
       <header data-slot="event-calendar-bar">
         <h3 data-slot="event-calendar-title" aria-live="polite">{state().title}</h3>
         <div data-slot="event-calendar-nav">

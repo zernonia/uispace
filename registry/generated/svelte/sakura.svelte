@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="sakura" bind:this={root} class={className}>
+<div data-slot="sakura" data-us="" bind:this={root} class={className}>
   <canvas data-slot="sakura-canvas" aria-hidden="true"></canvas>
   <div data-slot="sakura-content">{@render children?.()}</div>
 </div>

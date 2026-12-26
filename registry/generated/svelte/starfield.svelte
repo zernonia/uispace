@@ -28,7 +28,7 @@
   })
 </script>
 
-<div data-slot="starfield" bind:this={root} class={className}>
+<div data-slot="starfield" data-us="" bind:this={root} class={className}>
   <canvas data-slot="starfield-canvas" aria-hidden="true"></canvas>
   <div data-slot="starfield-content">{@render children?.()}</div>
 </div>

@@ -8,7 +8,7 @@ import { createWarpTunnel } from '@uispace/pro/warp-tunnel'
   selector: 'us-warp-tunnel',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="warp-tunnel" [attr.class]="hostClass()">
+    <div data-slot="warp-tunnel" data-us [attr.class]="hostClass()">
       <canvas data-slot="warp-tunnel-canvas" aria-hidden="true"></canvas>
       <div data-slot="warp-tunnel-content">
         <ng-content>

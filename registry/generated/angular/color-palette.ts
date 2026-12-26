@@ -8,7 +8,7 @@ import { createColorPalette, type Swatch } from '@uispace/core/color-palette'
   selector: 'us-color-palette',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="color-palette" [attr.class]="hostClass()">
+    <div data-slot="color-palette" data-us [attr.class]="hostClass()">
       @if (state().heading) {
         <p data-slot="color-palette-title">{{ state().heading }}</p>
       }

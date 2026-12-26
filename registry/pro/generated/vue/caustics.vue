@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="caustics" ref="root">
+  <div data-slot="caustics" data-us="" ref="root">
     <canvas data-slot="caustics-canvas" aria-hidden="true"></canvas>
     <div data-slot="caustics-content">
       <slot>

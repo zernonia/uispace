@@ -28,7 +28,7 @@ export function ImageZoom(props: ImageZoomProps) {
   }, [controller])
 
   return (
-    <div data-slot="image-zoom" ref={root} data-active={state.active ? '' : undefined} className={props.className}>
+    <div data-slot="image-zoom" data-us="" ref={root} data-active={state.active ? '' : undefined} className={props.className}>
       <img data-slot="image-zoom-image" draggable="false" src={state.src} alt={state.alt} />
       {state.active ? (
         <div data-slot="image-zoom-lens" aria-hidden="true"><span data-slot="image-zoom-level">{state.zoom}×</span></div>

@@ -24,7 +24,7 @@ export function TiltCard(props: TiltCardProps) {
   }, [controller])
 
   return (
-    <div data-slot="tilt-card" ref={root} className={props.className}>
+    <div data-slot="tilt-card" data-us="" ref={root} className={props.className}>
       <div data-slot="tilt-card-inner">
         {props.children}
         <span data-slot="tilt-card-glare" aria-hidden="true"></span>

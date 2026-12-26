@@ -35,7 +35,7 @@
   })
 </script>
 
-<div data-slot="native-select" bind:this={root} class={className}>
+<div data-slot="native-select" data-us="" bind:this={root} class={className}>
   <select data-slot="native-select-field" aria-label={view.placeholder ?? 'Choose'}>
     {#if view.placeholder}
       <option value="" disabled>{view.placeholder}</option>

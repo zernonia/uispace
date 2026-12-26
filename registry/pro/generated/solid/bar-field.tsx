@@ -34,7 +34,7 @@ export function BarField(props: BarFieldProps) {
   })
 
   return (
-    <div data-slot="bar-field" ref={root} class={props.class}>
+    <div data-slot="bar-field" data-us="" ref={root} class={props.class}>
       <canvas data-slot="bar-field-canvas" aria-hidden="true"></canvas>
       <div data-slot="bar-field-content">{props.children}</div>
     </div>

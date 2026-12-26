@@ -8,7 +8,7 @@ import { createCaseStudy, type CaseMetric } from '@uispace/core/blocks/case-stud
   selector: 'us-case-study',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="case-study" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()" [style.--hue]="state().hue">
+    <section data-slot="case-study" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()" [style.--hue]="state().hue">
       <div data-slot="case-study-card">
         <div data-slot="case-study-quote">
           <p data-slot="case-study-company">

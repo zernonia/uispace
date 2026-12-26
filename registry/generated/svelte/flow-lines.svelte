@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="flow-lines" bind:this={root} class={className}>
+<div data-slot="flow-lines" data-us="" bind:this={root} class={className}>
   <canvas data-slot="flow-lines-canvas" aria-hidden="true"></canvas>
   <div data-slot="flow-lines-content">{@render children?.()}</div>
 </div>

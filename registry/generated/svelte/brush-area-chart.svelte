@@ -38,7 +38,7 @@
   })
 </script>
 
-<figure data-slot="brush-area-chart" bind:this={root} data-dragging={view.dragging || undefined} class={className}>
+<figure data-slot="brush-area-chart" data-us="" bind:this={root} data-dragging={view.dragging || undefined} class={className}>
   <div data-slot="brush-area-chart-legend" role="group" aria-label="Series">
     {#each view.legend as l (l.id)}
       <button type="button" data-slot="brush-area-chart-legend-item" aria-pressed={l.on ? 'true' : 'false'} onclick={() => controller.toggle(l.id)} style:--c={l.color}>

@@ -70,6 +70,7 @@ export class PhoneInputElement extends HTMLElement {
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "phone-input")
     n0.setAttribute('role', "group")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('ui-popover')
     n1.addEventListener('openchange', (ev: Event) => { const $value = (ev as CustomEvent).detail?.value; controller.setOpen($value) })
@@ -97,6 +98,7 @@ export class PhoneInputElement extends HTMLElement {
     const n8 = document.createElement('ui-popover-content')
     n8.setAttribute('data-part', "phone-input-picker")
     n8.setAttribute('aria-label', "Country")
+    n8.setAttribute('data-us', "")
     n8.setAttribute('side', "bottom")
     n8.setAttribute('align', "start")
     const n9 = document.createElement('input')

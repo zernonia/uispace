@@ -30,7 +30,7 @@
   })
 </script>
 
-<ol data-slot="steps" bind:this={root} class={className}>
+<ol data-slot="steps" data-us="" bind:this={root} class={className}>
   <span data-slot="steps-line" aria-hidden="true"></span>
   {#each view.steps as step (step.id)}
     <li data-slot="steps-item" data-status={step.status} aria-current={step.status === 'current' ? 'step' : undefined}>

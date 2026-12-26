@@ -26,7 +26,7 @@ export function ParticleText(props: ParticleTextProps) {
   }, [controller])
 
   return (
-    <div data-slot="particle-text" role="img" ref={root} aria-label={state.text} className={props.className}>
+    <div data-slot="particle-text" role="img" data-us="" ref={root} aria-label={state.text} className={props.className}>
       <canvas data-slot="particle-text-canvas" aria-hidden="true"></canvas>
     </div>
   )

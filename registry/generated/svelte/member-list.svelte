@@ -31,7 +31,7 @@
   })
 </script>
 
-<section data-slot="member-list" bind:this={root} class={className}>
+<section data-slot="member-list" data-us="" bind:this={root} class={className}>
   <header data-slot="member-list-head"><h3>Members</h3><small>{view.count}</small></header>
   <ul>
     {#each view.members as m (m.id)}

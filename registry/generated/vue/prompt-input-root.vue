@@ -42,7 +42,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <form data-slot="prompt-input" ref="root" :data-loading="state.loading ? '' : undefined">
+  <form data-slot="prompt-input" data-us="" ref="root" :data-loading="state.loading ? '' : undefined">
     <slot>
 
     </slot>

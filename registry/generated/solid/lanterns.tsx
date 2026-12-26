@@ -34,7 +34,7 @@ export function Lanterns(props: LanternsProps) {
   })
 
   return (
-    <div data-slot="lanterns" ref={root} class={props.class}>
+    <div data-slot="lanterns" data-us="" ref={root} class={props.class}>
       <canvas data-slot="lanterns-canvas" aria-hidden="true"></canvas>
       <div data-slot="lanterns-content">{props.children}</div>
     </div>

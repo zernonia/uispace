@@ -8,7 +8,7 @@ import { createFilterBuilder, type FilterField, type FilterGroup } from '@uispac
   selector: 'us-filter-builder',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="filter-builder" role="group" aria-label="Filters" [attr.class]="hostClass()">
+    <section data-slot="filter-builder" role="group" aria-label="Filters" data-us [attr.class]="hostClass()">
       <ul data-slot="filter-builder-rows">
         @for (r of state().rows; track r.id) {
           <li data-slot="filter-builder-row" [attr.data-level]="r.level" [attr.data-start]="r.start" [attr.data-end]="r.end">

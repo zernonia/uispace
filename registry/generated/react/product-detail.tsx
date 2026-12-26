@@ -49,7 +49,7 @@ export function ProductDetail(props: ProductDetailProps) {
   }, [controller])
 
   return (
-    <section data-slot="product-detail" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className} style={{ '--hue': state.hue } as CSSProperties}>
+    <section data-slot="product-detail" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className} style={{ '--hue': state.hue } as CSSProperties}>
       <div data-slot="product-detail-gallery">
         <div data-slot="product-detail-stage" role="group" aria-roledescription="carousel" aria-label="Product photos">
           <div data-slot="product-detail-strip" style={{ '--shift': state.shift } as CSSProperties}>

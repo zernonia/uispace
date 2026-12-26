@@ -47,7 +47,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="invoice-card" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="invoice-card" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header v-if="state.heading" data-slot="block-head"><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></header>
     <article data-slot="invoice-card-sheet" :data-paid="state.paid ? '' : undefined">
       <header>

@@ -31,7 +31,7 @@ export function AudioPlayer(props: AudioPlayerProps) {
   }, [controller])
 
   return (
-    <div data-slot="audio-player" ref={root} data-playing={state.playing ? '' : undefined} className={props.className}>
+    <div data-slot="audio-player" data-us="" ref={root} data-playing={state.playing ? '' : undefined} className={props.className}>
       <button type="button" data-slot="audio-player-toggle" aria-label={state.playing ? 'Pause' : 'Play'} onClick={() => controller.toggle()}>
         <span data-slot="audio-player-icon" aria-hidden="true"></span>
       </button>

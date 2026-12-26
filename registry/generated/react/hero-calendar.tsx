@@ -56,7 +56,7 @@ export function HeroCalendar(props: HeroCalendarProps) {
   }, [controller])
 
   return (
-    <section data-slot="hero-calendar" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="hero-calendar" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <div data-slot="hero-calendar-copy">
         <h1>{state.heading}</h1>
         <div data-slot="hero-calendar-side">

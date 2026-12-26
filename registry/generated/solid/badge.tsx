@@ -31,6 +31,6 @@ export function Badge(props: BadgeProps) {
   })
 
   return (
-    <span data-slot="badge" ref={root} data-variant={state().variant ?? 'default'} class={props.class}>{props.children}</span>
+    <span data-slot="badge" data-us="" ref={root} data-variant={state().variant ?? 'default'} class={props.class}>{props.children}</span>
   )
 }

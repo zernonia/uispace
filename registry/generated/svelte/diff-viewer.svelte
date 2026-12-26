@@ -39,7 +39,7 @@
   })
 </script>
 
-<section data-slot="diff-viewer" bind:this={root} data-mode={view.split ? 'split' : 'unified'} class={className}>
+<section data-slot="diff-viewer" data-us="" bind:this={root} data-mode={view.split ? 'split' : 'unified'} class={className}>
   <header data-slot="diff-viewer-head">
     <b>{view.file}</b>
     <span data-slot="diff-viewer-stats"><ins>{view.added}</ins><del>{view.removed}</del></span>

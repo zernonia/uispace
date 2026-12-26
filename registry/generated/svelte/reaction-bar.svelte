@@ -34,7 +34,7 @@
   })
 </script>
 
-<div data-slot="reaction-bar" role="group" aria-label="Reactions" bind:this={root} class={className}>
+<div data-slot="reaction-bar" role="group" aria-label="Reactions" data-us="" bind:this={root} class={className}>
   {#each view.pills as r (r.emoji)}
     <button type="button" data-slot="reaction-bar-pill" aria-pressed={r.on ? 'true' : 'false'} aria-label={r.aria} data-bump={r.bump ? '' : undefined} onclick={() => controller.toggle(r.emoji)}>
       <span aria-hidden="true">{r.emoji}</span>
@@ -44,7 +44,7 @@
   <span data-slot="reaction-bar-add">
     <Popover open={view.open} onOpenChange={($value: any) => controller.picker($value)}>
       <PopoverTrigger data-part="reaction-bar-more" aria-label="Add a reaction">+</PopoverTrigger>
-      <PopoverContent data-part="reaction-bar-picker" aria-label="Pick a reaction" side="top" align="start">
+      <PopoverContent data-part="reaction-bar-picker" aria-label="Pick a reaction" data-us="" side="top" align="start">
         {#each view.palette as x (x.emoji)}
           <button type="button" aria-label={x.label} onclick={() => controller.pick(x.emoji, x.label)} style:--i={x.i}><span aria-hidden="true">{x.emoji}</span></button>
         {/each}

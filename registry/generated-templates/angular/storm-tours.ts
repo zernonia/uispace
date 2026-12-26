@@ -15,7 +15,7 @@ import { faqs, footer, how, nav, numbers, reviews, tours, themeStyle } from './c
   selector: 'app-storm-tours',
   imports: [Navbar, HeroCentered, StatsCounters, FeaturesSteps, EventsList, TestimonialsGrid, FaqSplit, FooterNewsletter, Tornado],
   template: `
-    <main data-template="storm-tours" data-us-scheme="dark" [attr.style]="themeStyle">
+    <main data-template="storm-tours" data-us="" data-us-scheme="dark" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-navbar [brand]="'Stormfront'" [links]="nav" [value]="'tours'" [cta]="'Book a seat'"></us-navbar></div>
       <div data-slot="template-section" data-backdrop="tornado">
         <us-tornado [speed]="0.6"></us-tornado>

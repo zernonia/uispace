@@ -10,7 +10,7 @@ import { DotMap } from './dot-map'
   imports: [DotMap],
   host: { style: 'display: contents' },
   template: `
-    <article data-slot="analytics-card" [attr.class]="hostClass()">
+    <article data-slot="analytics-card" data-us [attr.class]="hostClass()">
       <header data-slot="analytics-card-head">
         <small>{{ state().label }}</small>
         <p>

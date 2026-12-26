@@ -43,7 +43,7 @@ export function EmojiPickerRoot(props: EmojiPickerRootProps) {
 
   return (
     <EmojiPickerContext value={{ controller, state }}>
-      <div data-slot="emoji-picker" ref={root} data-searching={state().searching ? '' : undefined} class={props.class} style={{ '--cols': state().columns, '--tab': state().tab, '--tabs': state().tabs.length }}>{props.children}</div>
+      <div data-slot="emoji-picker" data-us="" ref={root} data-searching={state().searching ? '' : undefined} class={props.class} style={{ '--cols': state().columns, '--tab': state().tab, '--tabs': state().tabs.length }}>{props.children}</div>
     </EmojiPickerContext>
   )
 }

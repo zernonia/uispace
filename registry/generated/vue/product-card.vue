@@ -45,7 +45,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <article data-slot="product-card" ref="root" :style="{ '--hue': state.hue }">
+  <article data-slot="product-card" data-us="" ref="root" :style="{ '--hue': state.hue }">
     <div data-slot="product-card-media">
       <div data-slot="product-card-strip" aria-hidden="true" :style="{ '--shift': state.shift }">
         <span v-for="c in state.colors" :key="c.id" data-slot="product-card-shot" :style="{ '--hue': c.hue }">

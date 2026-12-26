@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="sound-sphere" bind:this={root} class={className}>
+<div data-slot="sound-sphere" data-us="" bind:this={root} class={className}>
   <canvas data-slot="sound-sphere-canvas" aria-hidden="true"></canvas>
   <div data-slot="sound-sphere-content">{@render children?.()}</div>
 </div>

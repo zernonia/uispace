@@ -8,7 +8,7 @@ import { createScatterChart, type ChartSeries, type ScatterPoint } from '@uispac
   selector: 'us-scatter-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="scatter-chart" [attr.class]="hostClass()">
+    <figure data-slot="scatter-chart" data-us [attr.class]="hostClass()">
       <div data-slot="scatter-chart-legend" role="group" aria-label="Series">
         @for (l of state().legend; track l.id) {
           <button type="button" data-slot="scatter-chart-legend-item" [attr.aria-pressed]="l.on ? 'true' : 'false'" (click)="controller.toggle(l.id)" [style.--c]="l.color">

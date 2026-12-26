@@ -28,7 +28,7 @@ export function TreemapChart(props: TreemapChartProps) {
   }, [controller])
 
   return (
-    <figure data-slot="treemap-chart" ref={root} data-shown={state.shown ? '' : undefined} className={props.className}>
+    <figure data-slot="treemap-chart" data-us="" ref={root} data-shown={state.shown ? '' : undefined} className={props.className}>
       <nav data-slot="treemap-chart-crumbs" aria-label="Level">
         {state.crumbs.map((c) => (
           <button key={c.id} type="button" data-slot="treemap-chart-crumb" aria-current={c.last ? 'true' : undefined} disabled={c.last} onClick={() => controller.up(c.depth)}>{c.label}</button>

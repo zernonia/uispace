@@ -37,7 +37,7 @@ export function UsageMeter(props: UsageMeterProps) {
   })
 
   return (
-    <section data-slot="usage-meter" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
+    <section data-slot="usage-meter" data-us="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <header data-slot="usage-meter-head">
         <div>
           <h3>{state().plan}</h3>

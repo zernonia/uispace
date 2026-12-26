@@ -34,7 +34,7 @@ export function PuzzleCube(props: PuzzleCubeProps) {
   })
 
   return (
-    <div data-slot="puzzle-cube" ref={root} class={props.class}>
+    <div data-slot="puzzle-cube" data-us="" ref={root} class={props.class}>
       <canvas data-slot="puzzle-cube-canvas" aria-hidden="true"></canvas>
       <div data-slot="puzzle-cube-content">{props.children}</div>
     </div>

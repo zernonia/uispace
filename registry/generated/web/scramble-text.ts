@@ -35,6 +35,7 @@ export class ScrambleTextElement extends HTMLElement {
     let root!: HTMLElement
     const n0 = document.createElement('span')
     n0.setAttribute('data-slot', "scramble-text")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('span')
     n1.setAttribute('data-slot', "sr-only")

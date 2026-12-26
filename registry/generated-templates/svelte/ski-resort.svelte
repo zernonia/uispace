@@ -12,7 +12,7 @@
   import { compare, footer, lessons, menus, reviews, slopes, tiers, ways, themeStyle } from './content'
 </script>
 
-<main data-template="ski-resort" data-us-scheme="light" style={themeStyle}>
+<main data-template="ski-resort" data-us="" data-us-scheme="light" style={themeStyle}>
   <div data-slot="template-section"><NavbarMega brand={'Whitepeak'} menus={menus} links={['Snow report', 'Passes']} cta={'Book your week'} /></div>
   <div data-slot="template-section" data-backdrop="snow-globe">
     <SnowGlobe speed={0.5} />

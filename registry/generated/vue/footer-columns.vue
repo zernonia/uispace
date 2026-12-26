@@ -33,7 +33,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <footer data-slot="footer-columns" data-block="" ref="root">
+  <footer data-slot="footer-columns" data-block="" data-us="" ref="root">
     <div data-slot="footer-columns-top">
       <div data-slot="footer-columns-brand">
         <b><i aria-hidden="true"></i>{{ state.brand }}</b>

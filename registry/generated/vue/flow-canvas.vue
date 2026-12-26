@@ -53,7 +53,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="flow-canvas" tabindex="0" role="application" aria-roledescription="flow editor" ref="root" :aria-label="state.summary" :data-dragging="state.dragging || undefined" :data-connecting="state.connecting ? '' : undefined" :data-locked="state.locked ? '' : undefined">
+  <div data-slot="flow-canvas" tabindex="0" role="application" aria-roledescription="flow editor" data-us="" ref="root" :aria-label="state.summary" :data-dragging="state.dragging || undefined" :data-connecting="state.connecting ? '' : undefined" :data-locked="state.locked ? '' : undefined">
     <div v-if="state.background !== 'none'" data-slot="flow-canvas-background" aria-hidden="true" :data-variant="state.background" :style="{ '--gap': state.bg.size, '--bx': state.bg.x, '--by': state.bg.y, '--dot': state.bg.dot }"></div>
     <div data-slot="flow-canvas-viewport" :style="{ '--vx': state.viewport.x, '--vy': state.viewport.y, '--vz': state.viewport.zoom }">
       <svg data-slot="flow-canvas-edges" aria-hidden="true">

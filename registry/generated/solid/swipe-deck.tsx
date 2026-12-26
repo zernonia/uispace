@@ -35,7 +35,7 @@ export function SwipeDeck(props: SwipeDeckProps) {
   })
 
   return (
-    <div data-slot="swipe-deck" class={props.class}>
+    <div data-slot="swipe-deck" data-us="" class={props.class}>
       <div data-slot="swipe-deck-stack" ref={stack}>
         <For each={state().cards} keyed={(item: any) => item.id}>
           {(item$: () => any) => (

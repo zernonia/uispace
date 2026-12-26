@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="nebula" bind:this={root} class={className}>
+<div data-slot="nebula" data-us="" bind:this={root} class={className}>
   <canvas data-slot="nebula-canvas" aria-hidden="true"></canvas>
   <div data-slot="nebula-content">{@render children?.()}</div>
 </div>

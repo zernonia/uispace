@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="synth-terrain" bind:this={root} class={className}>
+<div data-slot="synth-terrain" data-us="" bind:this={root} class={className}>
   <canvas data-slot="synth-terrain-canvas" aria-hidden="true"></canvas>
   <div data-slot="synth-terrain-content">{@render children?.()}</div>
 </div>

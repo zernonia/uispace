@@ -35,7 +35,7 @@
   })
 </script>
 
-<figure data-slot="code-block" bind:this={root} data-clipped={view.clipped ? '' : undefined} class={className}>
+<figure data-slot="code-block" data-us="" bind:this={root} data-clipped={view.clipped ? '' : undefined} class={className}>
   <figcaption data-slot="code-block-head">
     <span data-slot="code-block-name">{view.filename}</span>
     <button type="button" data-slot="code-block-copy" aria-label={view.copied ? 'Copied' : 'Copy code'} data-copied={view.copied ? '' : undefined} onclick={() => controller.copy()}><span data-slot="clipboard-icon" aria-hidden="true"></span></button>

@@ -8,7 +8,7 @@ import { createAnimatedTooltip, type TooltipPerson } from '@uispace/core/animate
   selector: 'us-animated-tooltip',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="animated-tooltip" [attr.class]="hostClass()">
+    <div data-slot="animated-tooltip" data-us [attr.class]="hostClass()">
       @for (person of state().items; track person.id) {
         <button type="button" data-slot="animated-tooltip-item" [attr.data-id]="person.id" (focus)="controller.focusItem(person.id)" (blur)="controller.focusItem(null)" [style.--person-color]="person.color">
           @if (person.image) {

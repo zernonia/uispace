@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="filter-builder" role="group" aria-label="Filters" ref="root">
+  <section data-slot="filter-builder" role="group" aria-label="Filters" data-us="" ref="root">
     <ul data-slot="filter-builder-rows">
       <li v-for="r in state.rows" :key="r.id" data-slot="filter-builder-row" :data-level="r.level" :data-start="r.start" :data-end="r.end">
         <div data-slot="filter-builder-line" :data-group="r.group ? '' : undefined">

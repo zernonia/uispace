@@ -35,7 +35,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="features-limelight" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="features-limelight" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header v-if="state.heading" data-slot="block-head"><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></header>
     <LimelightNav :items="state.items" :value="state.value" @valueChange="controller.pick($event.value)" />
     <article data-slot="features-limelight-card" aria-live="polite">

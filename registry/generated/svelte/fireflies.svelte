@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="fireflies" bind:this={root} class={className}>
+<div data-slot="fireflies" data-us="" bind:this={root} class={className}>
   <canvas data-slot="fireflies-canvas" aria-hidden="true"></canvas>
   <div data-slot="fireflies-content">{@render children?.()}</div>
 </div>

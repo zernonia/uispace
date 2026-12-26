@@ -49,7 +49,7 @@ export function RouteMap(props: RouteMapProps) {
   })
 
   return (
-    <div data-slot="route-map" role="group" ref={root} aria-label={state().summary} data-ready={state().ready ? '' : undefined} data-playing={state().playing ? '' : undefined} class={props.class}>
+    <div data-slot="route-map" role="group" data-us="" ref={root} aria-label={state().summary} data-ready={state().ready ? '' : undefined} data-playing={state().playing ? '' : undefined} class={props.class}>
       <div data-slot="route-map-canvas"></div>
       <div data-slot="route-map-panel">
         <div data-slot="route-map-trip">

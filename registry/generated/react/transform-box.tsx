@@ -32,7 +32,7 @@ export function TransformBox(props: TransformBoxProps) {
   }, [controller])
 
   return (
-    <div data-slot="transform-box" ref={root} data-mode={state.mode || undefined} className={props.className}>
+    <div data-slot="transform-box" data-us="" ref={root} data-mode={state.mode || undefined} className={props.className}>
       <div data-slot="transform-box-board" tabIndex={-1} role="group" aria-roledescription="design board" aria-label={state.summary}>
         {state.items.map((i) => (
           <div key={i.id} data-slot="transform-box-item" tabIndex={0} role="button" data-id={i.id} data-kind={i.kind} aria-pressed={i.selected ? 'true' : 'false'} aria-label={i.aria} style={{ '--x': i.x, '--y': i.y, '--w': i.w, '--h': i.h, '--rotate': i.rotate, '--c': i.color, '--z': i.z } as CSSProperties}>

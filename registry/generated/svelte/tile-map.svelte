@@ -45,7 +45,7 @@
   })
 </script>
 
-<div data-slot="tile-map" role="group" bind:this={root} aria-label={view.summary} data-ready={view.ready ? '' : undefined} class={className}>
+<div data-slot="tile-map" role="group" data-us="" bind:this={root} aria-label={view.summary} data-ready={view.ready ? '' : undefined} class={className}>
   <div data-slot="tile-map-canvas"></div>
   <div data-slot="tile-map-controls">
     <button type="button" aria-label="Zoom in" disabled={view.zoomedIn} onclick={() => controller.zoomIn()}>

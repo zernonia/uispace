@@ -14,7 +14,7 @@ import { courses, faqs, footer, library, nav, plans, voices, words, theme } from
 // Online school: Fractal School, courses in creative coding: an endlessly morphing Julia set behind a rotating word, courses in tabs, a library, students, plans, searchable answers and a banner on Truchet tiles.
 export function CodingSchoolPage() {
   return (
-    <main data-template="coding-school" data-us-scheme="dark" style={theme}>
+    <main data-template="coding-school" data-us="" data-us-scheme="dark" style={theme}>
       <div data-slot="template-section"><Navbar brand={'fractal.school'} links={nav} value={'courses'} cta={'Enrol'} /></div>
       <div data-slot="template-section" data-backdrop="julia-fractal">
         <JuliaFractal speed={0.5} />

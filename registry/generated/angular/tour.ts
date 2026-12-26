@@ -8,7 +8,7 @@ import { createTour, type TourStep } from '@uispace/core/tour'
   selector: 'us-tour',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="tour" [attr.data-open]="state().open ? '' : undefined" [attr.class]="hostClass()">
+    <div data-slot="tour" data-us [attr.data-open]="state().open ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="tour-stage">
         <ng-content>
 

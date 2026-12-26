@@ -32,7 +32,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <label data-slot="input-group" ref="root">
+  <label data-slot="input-group" data-us="" ref="root">
     <span data-slot="input-group-addon" data-side="start">
       <slot name="prefix">
 

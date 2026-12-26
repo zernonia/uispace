@@ -34,7 +34,7 @@ export function Lighthouse(props: LighthouseProps) {
   })
 
   return (
-    <div data-slot="lighthouse" ref={root} class={props.class}>
+    <div data-slot="lighthouse" data-us="" ref={root} class={props.class}>
       <canvas data-slot="lighthouse-canvas" aria-hidden="true"></canvas>
       <div data-slot="lighthouse-content">{props.children}</div>
     </div>

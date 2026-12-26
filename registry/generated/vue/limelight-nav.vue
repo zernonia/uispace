@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <nav data-slot="limelight-nav" ref="root">
+  <nav data-slot="limelight-nav" data-us="" ref="root">
     <span data-slot="limelight-nav-light" aria-hidden="true"></span>
     <button v-for="tab in state.tabs" :key="tab.id" type="button" data-slot="limelight-nav-tab" :data-id="tab.id" :aria-label="tab.label" :aria-current="tab.active ? 'page' : undefined" @click="controller.select(tab.id)">
       <span data-slot="limelight-nav-icon" aria-hidden="true">{{ tab.icon }}</span>

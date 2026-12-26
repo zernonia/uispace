@@ -36,7 +36,7 @@
   })
 </script>
 
-<section data-slot="testimonials-grid" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="testimonials-grid" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
   <div data-slot="testimonials-grid-wall">
     {#each view.cards as c (c.id)}

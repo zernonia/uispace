@@ -16,7 +16,7 @@ import { camps, coaches, faqs, footer, hero, levels, morning, mornings, nav, rev
   selector: 'app-surf-school',
   imports: [Navbar, HeroBooking, FeaturesAlternating, TestimonialsGrid, TeamGrid, EventsList, FaqSplit, CtaBanner, FooterNewsletter, WaveLines],
   template: `
-    <main data-template="surf-school" data-us-scheme="light" [attr.style]="themeStyle">
+    <main data-template="surf-school" data-us="" data-us-scheme="light" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-navbar [brand]="'Swell'" [links]="nav" [value]="'lessons'" [cta]="'Book a lesson'"></us-navbar></div>
       <div data-slot="template-section"><us-hero-booking [heading]="'Stand up on your first morning'" [image]="hero" [choices]="levels" [days]="mornings" [subheading]="'Two hours with a coach who pushes you into the right wave. Board and wetsuit included.'" [alt]="'Three surfers riding the same small green wave'" [ink]="'dark'" [note]="'4.9 from 1,280 first-timers'" [choicesLabel]="'Who’s surfing?'" [daysLabel]="'Which morning in January?'" [currency]="'EUR'" [done]="'{what}, {when}. We’re holding your board.'"></us-hero-booking></div>
       <div data-slot="template-section"><us-features-alternating [items]="morning" [heading]="'Your first morning'"></us-features-alternating></div>

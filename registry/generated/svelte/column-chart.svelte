@@ -36,7 +36,7 @@
   })
 </script>
 
-<figure data-slot="column-chart" bind:this={root} data-stacked={view.stacked ? '' : undefined} class={className}>
+<figure data-slot="column-chart" data-us="" bind:this={root} data-stacked={view.stacked ? '' : undefined} class={className}>
   <div data-slot="column-chart-legend" role="group" aria-label="Series">
     {#each view.legend as l (l.id)}
       <button type="button" data-slot="column-chart-legend-item" aria-pressed={l.on ? 'true' : 'false'} onclick={() => controller.toggle(l.id)} style:--c={l.color}>

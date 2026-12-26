@@ -43,7 +43,7 @@ export function HeroNotes(props: HeroNotesProps) {
   }, [controller])
 
   return (
-    <section data-slot="hero-notes" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="hero-notes" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <div data-slot="hero-notes-layout">
         <div data-slot="hero-notes-copy">
           <h1>{state.heading}</h1>

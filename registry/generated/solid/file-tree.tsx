@@ -31,7 +31,7 @@ export function FileTree(props: FileTreeProps) {
   })
 
   return (
-    <div role="tree" aria-label="Files" data-slot="file-tree" ref={root} class={props.class}>
+    <div role="tree" aria-label="Files" data-slot="file-tree" data-us="" ref={root} class={props.class}>
       <For each={state().rows} keyed={(row: any) => row.id}>
         {(row$: () => any) => (
           <button type="button" role="treeitem" data-slot="file-tree-row" data-id={row$().id} data-kind={row$().folder ? 'folder' : 'file'} data-ext={row$().ext} aria-expanded={row$().folder ? (row$().open ? 'true' : 'false') : undefined} aria-selected={row$().selected ? 'true' : 'false'} tabindex={row$().tabindex} onClick={() => controller.choose(row$().id)} style={{ '--depth': row$().depth }}>

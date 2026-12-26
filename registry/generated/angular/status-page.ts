@@ -8,7 +8,7 @@ import { createStatusPage, type StatusComponent, type Incident } from '@uispace/
   selector: 'us-status-page',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="status-page" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="status-page" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="status-page-head">
         <b>{{ state().brand }} status</b>
         <button type="button" data-slot="button" data-variant="outline" data-size="sm" [disabled]="state().subscribed" (click)="controller.follow()">

@@ -43,7 +43,7 @@
   })
 </script>
 
-<section data-slot="data-grid" bind:this={root} class={className} style:--height={view.height}>
+<section data-slot="data-grid" data-us="" bind:this={root} class={className} style:--height={view.height}>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div data-slot="data-grid-view" role="grid" tabindex="0" aria-multiselectable="true" aria-label={view.label} aria-rowcount={view.rowCount} aria-colcount={view.colCount} aria-activedescendant={view.active}>
     <div data-slot="data-grid-heads" role="row" aria-rowindex={1} style:--wide={view.wide}>

@@ -38,7 +38,7 @@ export function BarList(props: BarListProps) {
   })
 
   return (
-    <figure data-slot="bar-list" ref={root} class={props.class}>
+    <figure data-slot="bar-list" data-us="" ref={root} class={props.class}>
       <ol data-slot="bar-list-rows" aria-label={'Ranked by ' + state().valueLabel}>
         <For each={state().rows} keyed={(r: any) => r.id}>
           {(r$: () => any) => (

@@ -18,7 +18,7 @@ import { cards, clients, faqs, footer, included, nav, points, results, tiles, vo
   selector: 'app-fintech',
   imports: [Navbar, HeroSplit, LogosCycle, StatsCards, FeaturesBento, CaseStudy, PricingSlider, FaqSplit, CtaEmail, FooterColumns, Silk, FlowLines],
   template: `
-    <main data-template="fintech" data-us-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
+    <main data-template="fintech" data-us="" data-us-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-navbar [brand]="'Ledgerline'" [links]="nav" [value]="'product'" [cta]="'Get API keys'"></us-navbar></div>
       <div data-slot="template-section" data-backdrop="silk">
         <us-silk [speed]="0.5"></us-silk>

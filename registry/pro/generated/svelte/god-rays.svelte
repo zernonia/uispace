@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="god-rays" bind:this={root} class={className}>
+<div data-slot="god-rays" data-us="" bind:this={root} class={className}>
   <canvas data-slot="god-rays-canvas" aria-hidden="true"></canvas>
   <div data-slot="god-rays-content">{@render children?.()}</div>
 </div>

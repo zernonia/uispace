@@ -22,7 +22,7 @@ export function ShineBorder(props: ShineBorderProps) {
   }, [controller])
 
   return (
-    <div data-slot="shine-border" ref={root} className={props.className}>
+    <div data-slot="shine-border" data-us="" ref={root} className={props.className}>
       <div data-slot="shine-border-content">{props.children}</div>
     </div>
   )

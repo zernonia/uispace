@@ -46,6 +46,7 @@ export class ProgressRingElement extends HTMLElement {
     n0.setAttribute('role', "progressbar")
     n0.setAttribute('aria-label', "Progress")
     n0.setAttribute('aria-valuemin', "0")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('span')
     n1.setAttribute('data-slot', "progress-ring-value")

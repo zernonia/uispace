@@ -47,7 +47,7 @@
   })
 </script>
 
-<div data-slot="voice-input" role="group" aria-label="Voice input" bind:this={root} data-phase={view.phase} class={className}>
+<div data-slot="voice-input" role="group" aria-label="Voice input" data-us="" bind:this={root} data-phase={view.phase} class={className}>
   <p data-slot="voice-input-words" aria-live="polite">
     {#if view.error}
       <span data-slot="voice-input-error">{view.error}</span>

@@ -33,7 +33,7 @@
   })
 </script>
 
-<section data-slot="features-grid" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="features-grid" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
   <ul data-slot="features-grid-list">
     {#each view.items as f (f.id)}

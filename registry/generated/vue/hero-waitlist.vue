@@ -37,7 +37,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="hero-waitlist" data-block="" ref="root" :data-visible="state.visible ? '' : undefined" :data-joined="state.joined ? '' : undefined">
+  <section data-slot="hero-waitlist" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined" :data-joined="state.joined ? '' : undefined">
     <div data-slot="hero-waitlist-inner">
       <p v-if="state.badge" data-slot="hero-waitlist-badge"><i aria-hidden="true"></i>{{ state.badge }}</p>
       <h1>{{ state.heading }}</h1>

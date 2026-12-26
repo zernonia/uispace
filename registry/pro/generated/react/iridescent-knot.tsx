@@ -26,7 +26,7 @@ export function IridescentKnot(props: IridescentKnotProps) {
   }, [controller])
 
   return (
-    <div data-slot="iridescent-knot" ref={root} className={props.className}>
+    <div data-slot="iridescent-knot" data-us="" ref={root} className={props.className}>
       <canvas data-slot="iridescent-knot-canvas" aria-hidden="true"></canvas>
       <div data-slot="iridescent-knot-content">{props.children}</div>
     </div>

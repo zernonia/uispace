@@ -38,7 +38,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <article data-slot="streaming-message" ref="root" :data-busy="state.busy ? '' : undefined" :aria-busy="state.busy ? 'true' : 'false'">
+  <article data-slot="streaming-message" data-us="" ref="root" :data-busy="state.busy ? '' : undefined" :aria-busy="state.busy ? 'true' : 'false'">
     <div data-slot="streaming-message-text"></div>
     <footer data-slot="streaming-message-actions" :inert="state.busy ? true : undefined">
       <span v-if="state.many" data-slot="streaming-message-turn">

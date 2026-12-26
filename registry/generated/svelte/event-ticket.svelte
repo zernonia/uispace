@@ -47,7 +47,7 @@
   })
 </script>
 
-<div data-slot="event-ticket" bind:this={root} data-torn={view.torn ? '' : undefined} class={className} style:--hue={view.hue}>
+<div data-slot="event-ticket" data-us="" bind:this={root} data-torn={view.torn ? '' : undefined} class={className} style:--hue={view.hue}>
   <div data-slot="event-ticket-card">
     <div data-slot="event-ticket-main">
       <small data-slot="event-ticket-kicker">Admit one</small>

@@ -8,7 +8,7 @@ import { createAngleSlider } from '@uispace/core/angle-slider'
   selector: 'us-angle-slider',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="angle-slider" [attr.data-dragging]="state().dragging ? '' : undefined" [attr.class]="hostClass()" [style.--angle]="state().value + 'deg'">
+    <div data-slot="angle-slider" data-us [attr.data-dragging]="state().dragging ? '' : undefined" [attr.class]="hostClass()" [style.--angle]="state().value + 'deg'">
       <div data-slot="angle-slider-dial">
         <span data-slot="angle-slider-arc" aria-hidden="true"></span>
         <span data-slot="angle-slider-hand">

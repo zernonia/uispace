@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="avatar-stack" ref="root">
+  <div data-slot="avatar-stack" data-us="" ref="root">
     <span v-for="person in state.shown" :key="person.id" data-slot="avatar-stack-item" role="img" :title="person.name" :aria-label="person.name" :style="{ '--avatar-color': person.color }">
       <img v-if="person.src" data-slot="avatar-stack-image" alt="" draggable="false" decoding="async" :src="person.src" />
       {{ person.initials }}

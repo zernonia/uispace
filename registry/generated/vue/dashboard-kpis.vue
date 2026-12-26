@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="dashboard-kpis" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="dashboard-kpis" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <h2 v-if="state.heading" data-slot="dashboard-heading">{{ state.heading }}</h2>
     <ul data-slot="dashboard-kpis-list">
       <li v-for="k in state.items" :key="k.id" data-slot="dashboard-kpis-card" :style="{ '--i': k.index }">

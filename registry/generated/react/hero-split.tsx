@@ -39,7 +39,7 @@ export function HeroSplit(props: HeroSplitProps) {
   }, [controller])
 
   return (
-    <section data-slot="hero-split" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="hero-split" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <div data-slot="hero-split-layout">
         <div data-slot="hero-split-copy">
           <h1 data-slot="hero-split-title">{state.title}</h1>

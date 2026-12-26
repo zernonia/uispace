@@ -8,7 +8,7 @@ import { createMiniCalendar } from '@uispace/core/mini-calendar'
   selector: 'us-mini-calendar',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="mini-calendar" [attr.class]="hostClass()">
+    <div data-slot="mini-calendar" data-us [attr.class]="hostClass()">
       <div data-slot="mini-calendar-head">
         <span data-slot="mini-calendar-month" aria-live="polite">{{ state().month }}</span>
         <div data-slot="mini-calendar-nav">

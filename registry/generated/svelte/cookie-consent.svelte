@@ -35,7 +35,7 @@
   })
 </script>
 
-<section data-slot="cookie-consent" data-block="" bind:this={root} class={className}>
+<section data-slot="cookie-consent" data-block="" data-us="" bind:this={root} class={className}>
   {#if !view.decided}
     <div data-slot="cookie-consent-card" role="region" aria-label={view.title} data-leaving={view.leaving ? '' : undefined} data-open={view.open ? '' : undefined}>
       <h2>{view.title}</h2>

@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure data-slot="treemap-chart" ref="root" :data-shown="state.shown ? '' : undefined">
+  <figure data-slot="treemap-chart" data-us="" ref="root" :data-shown="state.shown ? '' : undefined">
     <nav data-slot="treemap-chart-crumbs" aria-label="Level">
       <button v-for="c in state.crumbs" :key="c.id" type="button" data-slot="treemap-chart-crumb" :aria-current="c.last ? 'true' : undefined" :disabled="c.last" @click="controller.up(c.depth)">{{ c.label }}</button>
       <span data-slot="treemap-chart-total">{{ state.total }}</span>

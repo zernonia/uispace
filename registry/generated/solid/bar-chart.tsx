@@ -32,7 +32,7 @@ export function BarChart(props: BarChartProps) {
   })
 
   return (
-    <figure data-slot="bar-chart" ref={root} class={props.class}>
+    <figure data-slot="bar-chart" data-us="" ref={root} class={props.class}>
       <div data-slot="bar-chart-grid" aria-hidden="true">
         <For each={state().ticks} keyed={(tick: any) => tick.id}>
           {(tick$: () => any) => (

@@ -43,6 +43,7 @@ export class MarqueeElement extends HTMLElement {
     let root!: HTMLElement
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "marquee")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('div')
     n1.setAttribute('data-slot', "marquee-track")

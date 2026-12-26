@@ -26,7 +26,7 @@ export function Lanterns(props: LanternsProps) {
   }, [controller])
 
   return (
-    <div data-slot="lanterns" ref={root} className={props.className}>
+    <div data-slot="lanterns" data-us="" ref={root} className={props.className}>
       <canvas data-slot="lanterns-canvas" aria-hidden="true"></canvas>
       <div data-slot="lanterns-content">{props.children}</div>
     </div>

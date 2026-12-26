@@ -8,7 +8,7 @@ import { createBlackHole } from '@uispace/pro/black-hole'
   selector: 'us-black-hole',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="black-hole" [attr.class]="hostClass()">
+    <div data-slot="black-hole" data-us [attr.class]="hostClass()">
       <canvas data-slot="black-hole-canvas" aria-hidden="true"></canvas>
       <div data-slot="black-hole-content">
         <ng-content>

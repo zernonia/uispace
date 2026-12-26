@@ -35,7 +35,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="project-team" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="project-team" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header v-if="state.heading" data-slot="block-head"><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></header>
     <div data-slot="project-team-grid">
       <article data-slot="block-panel" data-panel="work">

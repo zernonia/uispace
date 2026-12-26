@@ -33,7 +33,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="dynamic-island" role="region" ref="root" :aria-label="state.label">
+  <div data-slot="dynamic-island" role="region" data-us="" ref="root" :aria-label="state.label">
     <div data-slot="dynamic-island-shell" :data-open="state.open ? '' : undefined" :data-kind="state.kind">
       <div v-for="f in state.faces" :key="f.id" data-slot="dynamic-island-face" :data-face="state.open ? 'full' : state.has ? 'small' : 'rest'">
         <button v-if="state.has" type="button" data-slot="dynamic-island-toggle" :aria-expanded="state.open ? 'true' : 'false'" @click="controller.toggle()">

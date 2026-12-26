@@ -8,7 +8,7 @@ import { createWheelPicker, type WheelColumn } from '@uispace/core/wheel-picker'
   selector: 'us-wheel-picker',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="wheel-picker" role="group" [attr.aria-label]="state().label" [attr.class]="hostClass()">
+    <div data-slot="wheel-picker" role="group" data-us [attr.aria-label]="state().label" [attr.class]="hostClass()">
       @for (c of state().columns; track c.id) {
         <div data-slot="wheel-picker-column" role="spinbutton" tabindex="0" aria-valuemin="0" [attr.data-id]="c.id" [attr.aria-label]="c.label" [attr.aria-valuenow]="c.index" [attr.aria-valuemax]="c.last" [attr.aria-valuetext]="c.text">
           <div data-slot="wheel-picker-drum" aria-hidden="true">

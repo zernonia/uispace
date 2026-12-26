@@ -34,7 +34,7 @@ export function SandDunes(props: SandDunesProps) {
   })
 
   return (
-    <div data-slot="sand-dunes" ref={root} class={props.class}>
+    <div data-slot="sand-dunes" data-us="" ref={root} class={props.class}>
       <canvas data-slot="sand-dunes-canvas" aria-hidden="true"></canvas>
       <div data-slot="sand-dunes-content">{props.children}</div>
     </div>

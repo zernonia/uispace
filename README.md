@@ -46,7 +46,7 @@
 
 ## Quick start
 
-uispace is a [shadcn registry](https://ui.shadcn.com/docs/registry). The CLI writes the component into `components/uispace/`, installs its packages and adds `@import "@uispace/theme"` to your CSS.
+uispace is a [shadcn registry](https://ui.shadcn.com/docs/registry). The CLI writes the component into `components/uispace/`, installs its packages and adds `@import "@uispace/theme/scoped"` to your CSS: the theme for uispace components only, so your own shadcn components stay as they are.
 
 **React and Vue.** Add the registry to `components.json` once:
 
@@ -86,9 +86,10 @@ export function Revenue() {
 
 Styling comes from one stylesheet, `@uispace/theme`, and you restyle with CSS instead of editing components:
 
-- **Tokens.** Colours, radius and motion are CSS variables (`--ui-primary`, `--ui-radius`, `--us-spring-bouncy`). Set them on `:root`, or on any element to restyle part of a page.
+- **Tokens.** Colours, radius and motion are CSS variables (`--ui-primary`, `--ui-radius`, `--us-spring-bouncy`). Set them on `:root` (on `[data-us]` with the scoped theme), or on any element to restyle part of a page.
 - **Parts.** Every part has a `data-slot`, such as `[data-slot="number-ticker-char"]`.
 - **Light and dark.** The theme follows `color-scheme`; `data-us-scheme="dark"` forces a scheme on part of a page.
+- **Beside another library.** `@uispace/theme` also dresses bare UI SDK parts. If your project has shadcn/ui, Nuxt UI or another library that names parts with `data-slot`, import `@uispace/theme/scoped` instead: it styles only uispace components.
 - **Your CSS wins.** The theme sits in a cascade layer, so you never need `!important`.
 
 See [Themes and modes](https://uispace.dev/themes/) and [Styling](https://uispace.dev/styling/).

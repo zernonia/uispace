@@ -26,7 +26,7 @@ export function Caustics(props: CausticsProps) {
   }, [controller])
 
   return (
-    <div data-slot="caustics" ref={root} className={props.className}>
+    <div data-slot="caustics" data-us="" ref={root} className={props.className}>
       <canvas data-slot="caustics-canvas" aria-hidden="true"></canvas>
       <div data-slot="caustics-content">{props.children}</div>
     </div>

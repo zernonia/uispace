@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure data-slot="bar-chart" ref="root">
+  <figure data-slot="bar-chart" data-us="" ref="root">
     <div data-slot="bar-chart-grid" aria-hidden="true">
       <span v-for="tick in state.ticks" :key="tick.id" data-slot="bar-chart-tick">{{ tick.label }}</span>
     </div>

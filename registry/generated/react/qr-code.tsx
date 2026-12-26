@@ -28,7 +28,7 @@ export function QrCode(props: QrCodeProps) {
   }, [controller])
 
   return (
-    <div data-slot="qr-code" role="img" ref={root} aria-label={state.label} className={props.className}>
+    <div data-slot="qr-code" role="img" data-us="" ref={root} aria-label={state.label} className={props.className}>
       <canvas data-slot="qr-code-canvas" aria-hidden="true"></canvas>
     </div>
   )

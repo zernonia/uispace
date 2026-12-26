@@ -30,7 +30,7 @@
   })
 </script>
 
-<span data-slot="number-ticker" role="img" bind:this={root} aria-label={view.label} class={className}>
+<span data-slot="number-ticker" role="img" data-us="" bind:this={root} aria-label={view.label} class={className}>
   {#each view.chars as char (char.key)}
     <span data-slot="number-ticker-char" aria-hidden="true" data-digit={char.digit} style:--digit={char.digit ?? 0}>
       {#if char.digit !== null}

@@ -12,7 +12,7 @@ import { NumberTicker } from './number-ticker'
   imports: [AngleSlider, ToggleGroup, NumberTicker],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="pricing-dial" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="pricing-dial" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>

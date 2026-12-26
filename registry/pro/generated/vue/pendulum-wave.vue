@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="pendulum-wave" ref="root">
+  <div data-slot="pendulum-wave" data-us="" ref="root">
     <canvas data-slot="pendulum-wave-canvas" aria-hidden="true"></canvas>
     <div data-slot="pendulum-wave-content">
       <slot>

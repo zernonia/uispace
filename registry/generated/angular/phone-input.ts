@@ -11,14 +11,14 @@ import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/angular/popover
   imports: [Popover, PopoverContent, PopoverTrigger],
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="phone-input" role="group" [attr.aria-label]="state().label" [attr.data-valid]="state().valid ? '' : undefined" [attr.data-disabled]="state().disabled ? '' : undefined" [attr.class]="hostClass()">
+    <div data-slot="phone-input" role="group" data-us [attr.aria-label]="state().label" [attr.data-valid]="state().valid ? '' : undefined" [attr.data-disabled]="state().disabled ? '' : undefined" [attr.class]="hostClass()">
       <ng-container uiPopover [open]="state().open" (openChange)="controller.setOpen($any($event))">
         <button uiPopoverTrigger [disabled]="state().disabled" data-part="phone-input-country" [attr.aria-label]="state().countryLabel">
           <span data-slot="phone-input-flag" aria-hidden="true">{{ state().flag }}</span>
           <span data-slot="phone-input-dial" aria-hidden="true">{{ state().dial }}</span>
           <i data-slot="phone-input-arrow" aria-hidden="true"></i>
         </button>
-        <div *uiPopoverContent="{ side: 'bottom', align: 'start' }" data-part="phone-input-picker" aria-label="Country">
+        <div *uiPopoverContent="{ side: 'bottom', align: 'start' }" data-part="phone-input-picker" aria-label="Country" data-us>
           <input data-slot="phone-input-search" type="search" placeholder="Search a country or code" autocomplete="off" role="combobox" aria-label="Search a country or code" aria-expanded="true" aria-controls="phone-input-countries" aria-autocomplete="list" [attr.aria-activedescendant]="state().activeId" />
           <div data-slot="phone-input-list" id="phone-input-countries" role="listbox" aria-label="Countries">
             @for (c of state().options; track c.id) {

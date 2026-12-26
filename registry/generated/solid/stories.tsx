@@ -50,7 +50,7 @@ export function Stories(props: StoriesProps) {
   })
 
   return (
-    <section data-slot="stories" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Stories" ref={root} data-paused={state().paused ? '' : undefined} class={props.class}>
+    <section data-slot="stories" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Stories" data-us="" ref={root} data-paused={state().paused ? '' : undefined} class={props.class}>
       <div data-slot="stories-stage">
         <For each={state().items} keyed={(x: any) => x.id}>
           {(x$: () => any) => (

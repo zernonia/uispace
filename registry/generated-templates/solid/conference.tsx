@@ -14,7 +14,7 @@ import { faqs, footer, menus, schedule, speakers, tickets, theme } from './conte
 // Conference: ShaderConf, two days about graphics on the web: a tunnel of neon rings, a countdown, the schedule, flip-card speakers, tickets, searchable FAQs and a sign-off over ribbons of light.
 export function ConferencePage() {
   return (
-    <main data-template="conference" data-us-scheme="dark" style={theme}>
+    <main data-template="conference" data-us="" data-us-scheme="dark" style={theme}>
       <div data-slot="template-section"><NavbarMega brand={'ShaderConf'} menus={menus} links={['Sponsors', '2026']} cta={'Get a ticket'} /></div>
       <div data-slot="template-section" data-backdrop="neon-rings">
         <NeonRings />

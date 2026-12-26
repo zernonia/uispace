@@ -8,7 +8,7 @@ import { createGridLayout, type GridItem } from '@uispace/core/grid-layout'
   selector: 'us-grid-layout',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="grid-layout" [attr.data-dragging]="state().dragging || undefined" [attr.class]="hostClass()">
+    <div data-slot="grid-layout" data-us [attr.data-dragging]="state().dragging || undefined" [attr.class]="hostClass()">
       <div data-slot="grid-layout-board" [style.--cols]="state().cols" [style.--col]="state().col" [style.--row]="state().row" [style.--gap]="state().gap" [style.--height]="state().height">
         @if (state().placeholder) {
           <div data-slot="grid-layout-placeholder" aria-hidden="true" [style.--x]="state().placeholder?.x ?? '0'" [style.--y]="state().placeholder?.y ?? '0'" [style.--w]="state().placeholder?.w ?? '1'" [style.--h]="state().placeholder?.h ?? '1'"></div>

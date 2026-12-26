@@ -8,7 +8,7 @@ import { createBirdFlock } from '@uispace/pro/bird-flock'
   selector: 'us-bird-flock',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="bird-flock" [attr.class]="hostClass()">
+    <div data-slot="bird-flock" data-us [attr.class]="hostClass()">
       <canvas data-slot="bird-flock-canvas" aria-hidden="true"></canvas>
       <div data-slot="bird-flock-content">
         <ng-content>

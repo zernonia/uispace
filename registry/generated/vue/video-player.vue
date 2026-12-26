@@ -37,7 +37,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure data-slot="video-player" ref="root" :data-playing="state.playing ? '' : undefined" :data-started="state.started ? '' : undefined">
+  <figure data-slot="video-player" data-us="" ref="root" :data-playing="state.playing ? '' : undefined" :data-started="state.started ? '' : undefined">
     <template v-if="state.hasSrc">
       <video data-slot="video-player-video" preload="metadata" :src="state.src" :poster="state.poster">
         <track v-if="state.captions" kind="captions" label="Captions" :src="state.captions" :srclang="state.captionsLang" :default="true" />

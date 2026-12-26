@@ -8,7 +8,7 @@ import { createTeamMembers, type Person } from '@uispace/core/blocks/team-member
   selector: 'us-team-members',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="team-members" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="team-members" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="block-head">
         <h2>{{ state().heading }}</h2>
         <p>{{ state().subheading }}</p>

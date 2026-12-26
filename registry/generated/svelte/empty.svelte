@@ -28,7 +28,7 @@
   })
 </script>
 
-<div data-slot="empty" bind:this={root} class={className}>
+<div data-slot="empty" data-us="" bind:this={root} class={className}>
   <div data-slot="empty-media" aria-hidden="true">{@render icon?.()}</div>
   <div data-slot="empty-title">{@render title?.()}</div>
   <div data-slot="empty-description">{@render children?.()}</div>

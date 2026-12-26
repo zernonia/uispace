@@ -30,7 +30,7 @@ export function BarList(props: BarListProps) {
   }, [controller])
 
   return (
-    <figure data-slot="bar-list" ref={root} className={props.className}>
+    <figure data-slot="bar-list" data-us="" ref={root} className={props.className}>
       <ol data-slot="bar-list-rows" aria-label={'Ranked by ' + state.valueLabel}>
         {state.rows.map((r) => (
           <li key={r.id} data-slot="bar-list-row" style={{ '--w': r.width, '--i': r.index } as CSSProperties}>

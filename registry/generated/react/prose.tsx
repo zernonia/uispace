@@ -22,6 +22,6 @@ export function Prose(props: ProseProps) {
   }, [controller])
 
   return (
-    <div data-slot="prose" ref={root} className={props.className}>{props.children}</div>
+    <div data-slot="prose" data-us="" ref={root} className={props.className}>{props.children}</div>
   )
 }

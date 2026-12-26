@@ -37,6 +37,7 @@ export class ToasterElement extends HTMLElement {
     n0.setAttribute('data-slot', "toaster")
     n0.setAttribute('aria-label', "Notifications")
     n0.setAttribute('aria-live', "polite")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createComment('each')
     const n1list = keyed(n1, (item: any) => item.id, (item: any) => {

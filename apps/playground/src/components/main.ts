@@ -1,6 +1,8 @@
 // Gallery: every UI SDK component example in one framework at a time (?fw=react),
 // all styled by the single @uispace/theme stylesheet.
-import '@uispace/theme'
+// ?scoped: the theme for a project with another UI library (tests/e2e/scoped.test.mjs).
+if (new URLSearchParams(location.search).has('scoped')) await import('@uispace/theme/scoped')
+else await import('@uispace/theme')
 import '@uispace/scenes/styles.css'
 import '@uispace/pro/styles.css'
 import './demos.css'

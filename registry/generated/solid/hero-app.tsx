@@ -43,7 +43,7 @@ export function HeroApp(props: HeroAppProps) {
   })
 
   return (
-    <section data-slot="hero-app" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
+    <section data-slot="hero-app" data-block="" data-us="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <div data-slot="hero-app-copy">
         <h1>{state().heading}</h1>
         <p>{state().subheading}</p>

@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="ripple-rings" bind:this={root} class={className}>
+<div data-slot="ripple-rings" data-us="" bind:this={root} class={className}>
   <canvas data-slot="ripple-rings-canvas" aria-hidden="true"></canvas>
   <div data-slot="ripple-rings-content">{@render children?.()}</div>
 </div>

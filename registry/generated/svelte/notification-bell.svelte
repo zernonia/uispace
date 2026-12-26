@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="notification-bell" bind:this={root} data-open={view.open ? '' : undefined} class={className}>
+<div data-slot="notification-bell" data-us="" bind:this={root} data-open={view.open ? '' : undefined} class={className}>
   <Popover open={view.open} onOpenChange={($value: any) => controller.setOpen($value)}>
     <PopoverTrigger data-part="notification-bell-button" aria-label={view.label} data-ringing={view.ringing ? '' : undefined}>
       <span data-slot="notification-bell-icon" aria-hidden="true"></span>
@@ -39,7 +39,7 @@
         <span data-slot="notification-bell-badge" aria-hidden="true" data-bump={view.bump}>{view.count}</span>
       {/if}
     </PopoverTrigger>
-    <PopoverContent data-part="notification-bell-panel" aria-label="Notifications" align="end">
+    <PopoverContent data-part="notification-bell-panel" aria-label="Notifications" data-us="" align="end">
       <p data-slot="notification-bell-title">Notifications</p>
       <ul>
         {#each view.items as n (n.id)}

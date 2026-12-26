@@ -13,7 +13,7 @@
   import { coach, feed, footer, incoming, numbers, plans, platforms, screens, themeStyle } from './content'
 </script>
 
-<main data-template="fitness-app" data-us-scheme="dark" style={themeStyle}>
+<main data-template="fitness-app" data-us="" data-us-scheme="dark" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'PULSE'} links={[{ id: 'train', label: 'Train' }, { id: 'science', label: 'Science' }, { id: 'pricing', label: 'Pricing' }]} value={'train'} cta={'Start training'} /></div>
   <div data-slot="template-section" data-backdrop="plasma">
     <Plasma speed={0.5} />

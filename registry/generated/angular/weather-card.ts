@@ -8,7 +8,7 @@ import { createWeatherCard, type Sky, type WeatherHour } from '@uispace/core/wea
   selector: 'us-weather-card',
   host: { style: 'display: contents' },
   template: `
-    <article data-slot="weather-card" [attr.data-sky]="state().sky" [attr.class]="hostClass()">
+    <article data-slot="weather-card" data-us [attr.data-sky]="state().sky" [attr.class]="hostClass()">
       <div data-slot="weather-card-sky" aria-hidden="true">
         <span data-slot="weather-card-sun"></span>
         <span data-slot="weather-card-cloud"></span>

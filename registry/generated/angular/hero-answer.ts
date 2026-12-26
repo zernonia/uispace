@@ -11,7 +11,7 @@ import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
   imports: [Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="hero-answer" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="hero-answer" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="hero-answer-copy">
         <h1>{{ state().heading }}</h1>
         @if (state().subheading) {

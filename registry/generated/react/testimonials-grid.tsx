@@ -30,7 +30,7 @@ export function TestimonialsGrid(props: TestimonialsGridProps) {
   }, [controller])
 
   return (
-    <section data-slot="testimonials-grid" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="testimonials-grid" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <header data-slot="block-head"><h2>{state.title}</h2><p>{state.subtitle}</p></header>
       <div data-slot="testimonials-grid-wall">
         {state.cards.map((c) => (

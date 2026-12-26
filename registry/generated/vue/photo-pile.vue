@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="photo-pile" role="group" ref="root" :aria-label="state.label">
+  <section data-slot="photo-pile" role="group" data-us="" ref="root" :aria-label="state.label">
     <div data-slot="photo-pile-table">
       <figure v-for="p in state.photos" :key="p.id" data-slot="photo-pile-print" tabindex="0" role="group" :data-id="p.id" :aria-label="p.label" :style="{ '--i': p.i }">
         <img draggable="false" decoding="async" :src="p.image" :alt="p.alt" />

@@ -45,7 +45,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="pricing-single" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="pricing-single" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <div data-slot="pricing-single-card">
       <div data-slot="pricing-single-main">
         <h2>{{ state.plan }}</h2>

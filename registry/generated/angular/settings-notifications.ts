@@ -8,7 +8,7 @@ import { createSettingsNotifications, type NotifyEvent } from '@uispace/core/blo
   selector: 'us-settings-notifications',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="settings-notifications" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.data-paused]="state().paused ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="settings-notifications" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.data-paused]="state().paused ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="settings-notifications-card">
         <header>
           <div>

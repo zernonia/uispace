@@ -31,7 +31,7 @@ export function TodoCheck(props: TodoCheckProps) {
   })
 
   return (
-    <div data-slot="todo-check" ref={root} class={props.class}>
+    <div data-slot="todo-check" data-us="" ref={root} class={props.class}>
       <ul data-slot="todo-check-list">
         <For each={state().items} keyed={(item: any) => item.id}>
           {(item$: () => any) => (

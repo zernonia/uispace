@@ -14,7 +14,7 @@ import { cleanups, crew, footer, how, impact, nav, theme } from './content'
 </script>
 
 <template>
-  <main data-template="ocean-charity" data-us-scheme="light" :style="theme">
+  <main data-template="ocean-charity" data-us="" data-us-scheme="light" :style="theme">
     <div data-slot="template-section"><Navbar :brand="'Tidewater'" :links="nav" :value="'work'" :cta="'Donate'" /></div>
     <div data-slot="template-section" data-backdrop="ocean">
       <Ocean :speed="0.6" />

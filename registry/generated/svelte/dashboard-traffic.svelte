@@ -41,7 +41,7 @@
   })
 </script>
 
-<section data-slot="dashboard-traffic" data-block="" bind:this={root} class={className}>
+<section data-slot="dashboard-traffic" data-block="" data-us="" bind:this={root} class={className}>
   <div data-slot="dashboard-traffic-layout">
     <div data-slot="dashboard-card">
       <header data-slot="dashboard-card-head">

@@ -26,7 +26,7 @@ export function HologramCard(props: HologramCardProps) {
   }, [controller])
 
   return (
-    <div data-slot="hologram-card" ref={root} className={props.className}>
+    <div data-slot="hologram-card" data-us="" ref={root} className={props.className}>
       <canvas data-slot="hologram-card-canvas" aria-hidden="true"></canvas>
       <div data-slot="hologram-card-content">{props.children}</div>
     </div>

@@ -35,7 +35,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure data-slot="gauge-chart" role="meter" ref="root" :aria-label="state.label || 'Gauge'" :aria-valuenow="state.valueNow" :aria-valuemin="state.valueMin" :aria-valuemax="state.valueMax" :aria-valuetext="state.valueText" :data-tone="state.tone">
+  <figure data-slot="gauge-chart" role="meter" data-us="" ref="root" :aria-label="state.label || 'Gauge'" :aria-valuenow="state.valueNow" :aria-valuemin="state.valueMin" :aria-valuemax="state.valueMax" :aria-valuetext="state.valueText" :data-tone="state.tone">
     <svg data-slot="gauge-chart-svg" viewBox="0 0 200 112" aria-hidden="true">
       <path data-slot="gauge-chart-track" d="M20,100 A80,80 0 0 1 180,100"></path>
       <path v-for="z in state.arcs" :key="z.id" data-slot="gauge-chart-zone" d="M6,100 A94,94 0 0 1 194,100" pathLength="100" :data-tone="z.tone" :stroke-dasharray="z.dash" :stroke-dashoffset="z.offset"></path>

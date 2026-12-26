@@ -33,7 +33,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="emoji-picker" ref="root" :data-searching="state.searching ? '' : undefined" :style="{ '--cols': state.columns, '--tab': state.tab, '--tabs': state.tabs.length }">
+  <div data-slot="emoji-picker" data-us="" ref="root" :data-searching="state.searching ? '' : undefined" :style="{ '--cols': state.columns, '--tab': state.tab, '--tabs': state.tabs.length }">
     <input type="search" data-slot="emoji-picker-search" autocomplete="off" :placeholder="state.placeholder" :aria-label="state.placeholder" />
     <nav data-slot="emoji-picker-tabs" aria-label="Categories">
       <button v-for="t in state.tabs" :key="t.id" type="button" data-slot="emoji-picker-tab" :aria-label="t.label" :title="t.label" :aria-current="t.on ? 'true' : undefined" @click="controller.go(t.id)">{{ t.icon }}</button>

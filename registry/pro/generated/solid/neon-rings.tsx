@@ -34,7 +34,7 @@ export function NeonRings(props: NeonRingsProps) {
   })
 
   return (
-    <div data-slot="neon-rings" ref={root} class={props.class}>
+    <div data-slot="neon-rings" data-us="" ref={root} class={props.class}>
       <canvas data-slot="neon-rings-canvas" aria-hidden="true"></canvas>
       <div data-slot="neon-rings-content">{props.children}</div>
     </div>

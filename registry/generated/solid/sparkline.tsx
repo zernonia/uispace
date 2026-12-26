@@ -38,7 +38,7 @@ export function Sparkline(props: SparklineProps) {
   })
 
   return (
-    <span data-slot="sparkline" role="img" ref={root} aria-label={state().aria} data-tone={state().tone} class={props.class}>
+    <span data-slot="sparkline" role="img" data-us="" ref={root} aria-label={state().aria} data-tone={state().tone} class={props.class}>
       <svg data-slot="sparkline-svg" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
         <path data-slot="sparkline-area" d={state().area}></path>
         <path data-slot="sparkline-line" d={state().line}></path>

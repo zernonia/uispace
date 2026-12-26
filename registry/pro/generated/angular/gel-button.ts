@@ -8,7 +8,7 @@ import { createGelButton } from '@uispace/pro/gel-button'
   selector: 'us-gel-button',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="gel-button" [attr.class]="hostClass()">
+    <div data-slot="gel-button" data-us [attr.class]="hostClass()">
       <canvas data-slot="gel-button-canvas" aria-hidden="true"></canvas>
       <div data-slot="gel-button-content">
         <ng-content>

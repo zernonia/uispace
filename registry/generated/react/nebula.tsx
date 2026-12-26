@@ -26,7 +26,7 @@ export function Nebula(props: NebulaProps) {
   }, [controller])
 
   return (
-    <div data-slot="nebula" ref={root} className={props.className}>
+    <div data-slot="nebula" data-us="" ref={root} className={props.className}>
       <canvas data-slot="nebula-canvas" aria-hidden="true"></canvas>
       <div data-slot="nebula-content">{props.children}</div>
     </div>

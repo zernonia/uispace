@@ -42,7 +42,7 @@ export function ProductGrid(props: ProductGridProps) {
   })
 
   return (
-    <section data-slot="product-grid" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
+    <section data-slot="product-grid" data-block="" data-us="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <header data-slot="product-grid-head">
         <div><h2>{state().heading}</h2><p>{state().subheading}</p></div>
         <RadioGroup data-part="product-grid-sort" data-variant="chips" aria-label="Sort" value={state().sortPick} onValueChange={($value: any) => controller.sort($value)}>

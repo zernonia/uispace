@@ -27,7 +27,7 @@
   })
 </script>
 
-<div data-slot="spotlight" bind:this={root} class={className}>
+<div data-slot="spotlight" data-us="" bind:this={root} class={className}>
   {#each view.items as item (item.id)}
     <article data-slot="spotlight-card">
       {#if item.icon}

@@ -35,7 +35,7 @@ export function EmojiPicker(props: EmojiPickerProps) {
   }, [controller])
 
   return (
-    <div data-slot="emoji-picker" ref={root} data-searching={state.searching ? '' : undefined} className={props.className} style={{ '--cols': state.columns, '--tab': state.tab, '--tabs': state.tabs.length } as CSSProperties}>
+    <div data-slot="emoji-picker" data-us="" ref={root} data-searching={state.searching ? '' : undefined} className={props.className} style={{ '--cols': state.columns, '--tab': state.tab, '--tabs': state.tabs.length } as CSSProperties}>
       <input type="search" data-slot="emoji-picker-search" autoComplete="off" placeholder={state.placeholder} aria-label={state.placeholder} />
       <nav data-slot="emoji-picker-tabs" aria-label="Categories">
         {state.tabs.map((t) => (

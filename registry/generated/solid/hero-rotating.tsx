@@ -46,7 +46,7 @@ export function HeroRotating(props: HeroRotatingProps) {
   })
 
   return (
-    <section data-slot="hero-rotating" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
+    <section data-slot="hero-rotating" data-block="" data-us="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <div data-slot="hero-rotating-layout">
         <h1>
           <span aria-hidden="true">

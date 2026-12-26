@@ -49,7 +49,7 @@ export function VoiceInput(props: VoiceInputProps) {
   })
 
   return (
-    <div data-slot="voice-input" role="group" aria-label="Voice input" ref={root} data-phase={state().phase} class={props.class}>
+    <div data-slot="voice-input" role="group" aria-label="Voice input" data-us="" ref={root} data-phase={state().phase} class={props.class}>
       <p data-slot="voice-input-words" aria-live="polite">
         <Show when={state().error} fallback={<span>
           <Show when={state().text} fallback={<span data-slot="voice-input-hint">{state().on ? 'Listening…' : state().hint}</span>}>

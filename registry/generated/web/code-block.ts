@@ -52,6 +52,7 @@ export class CodeBlockElement extends HTMLElement {
     let root!: HTMLElement
     const n0 = document.createElement('figure')
     n0.setAttribute('data-slot', "code-block")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('figcaption')
     n1.setAttribute('data-slot', "code-block-head")

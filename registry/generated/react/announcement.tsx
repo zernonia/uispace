@@ -26,7 +26,7 @@ export function Announcement(props: AnnouncementProps) {
   }, [controller])
 
   return (
-    <a data-slot="announcement" ref={root} href={state.href ?? '#'} className={props.className}>
+    <a data-slot="announcement" data-us="" ref={root} href={state.href ?? '#'} className={props.className}>
       <span data-slot="announcement-tag">{props.tag}</span>
       <span data-slot="announcement-title">{props.children}</span>
       <span data-slot="announcement-arrow" aria-hidden="true">→</span>

@@ -33,7 +33,7 @@
   })
 </script>
 
-<section data-slot="logos-cycle" data-block="" bind:this={root} class={className}>
+<section data-slot="logos-cycle" data-block="" data-us="" bind:this={root} class={className}>
   <p data-slot="logos-cycle-title">{view.heading}</p>
   <ul data-slot="logos-cycle-grid">
     {#each view.cells as c (c.key)}

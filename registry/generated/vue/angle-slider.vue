@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="angle-slider" ref="root" :data-dragging="state.dragging ? '' : undefined" :style="{ '--angle': state.value + 'deg' }">
+  <div data-slot="angle-slider" data-us="" ref="root" :data-dragging="state.dragging ? '' : undefined" :style="{ '--angle': state.value + 'deg' }">
     <div data-slot="angle-slider-dial">
       <span data-slot="angle-slider-arc" aria-hidden="true"></span>
       <span data-slot="angle-slider-hand">

@@ -29,7 +29,7 @@
   })
 </script>
 
-<ul data-slot="comment-thread" bind:this={root} class={className}>
+<ul data-slot="comment-thread" data-us="" bind:this={root} class={className}>
   {#each view.comments as c (c.id)}
     <li data-slot="comment-thread-item" style:--i={c.i}>
       <article data-slot="comment-thread-comment">

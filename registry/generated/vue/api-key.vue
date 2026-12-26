@@ -34,7 +34,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="api-key" ref="root" :data-rolling="state.rolling ? '' : undefined">
+  <div data-slot="api-key" data-us="" ref="root" :data-rolling="state.rolling ? '' : undefined">
     <div data-slot="api-key-head">
       <b>{{ state.name }}</b>
       <small v-if="state.created">{{ state.created }}</small>

@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="glass-cubes" ref="root">
+  <div data-slot="glass-cubes" data-us="" ref="root">
     <canvas data-slot="glass-cubes-canvas" aria-hidden="true"></canvas>
     <div data-slot="glass-cubes-content">
       <slot>

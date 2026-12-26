@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="breathing-sphere" bind:this={root} class={className}>
+<div data-slot="breathing-sphere" data-us="" bind:this={root} class={className}>
   <canvas data-slot="breathing-sphere-canvas" aria-hidden="true"></canvas>
   <div data-slot="breathing-sphere-content">{@render children?.()}</div>
 </div>

@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="neon-grid" ref="root">
+  <div data-slot="neon-grid" data-us="" ref="root">
     <canvas data-slot="neon-grid-canvas" aria-hidden="true"></canvas>
     <div data-slot="neon-grid-content">
       <slot>

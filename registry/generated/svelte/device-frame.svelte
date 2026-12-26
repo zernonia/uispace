@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="device-frame" bind:this={root} data-device={view.device} class={className}>
+<div data-slot="device-frame" data-us="" bind:this={root} data-device={view.device} class={className}>
   {#if view.device === 'browser'}
     <div data-slot="device-frame-bar">
       <span data-slot="device-frame-dots" aria-hidden="true"></span>

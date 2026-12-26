@@ -29,7 +29,7 @@
   })
 </script>
 
-<a data-slot="announcement" bind:this={root} href={view.href ?? '#'} class={className}>
+<a data-slot="announcement" data-us="" bind:this={root} href={view.href ?? '#'} class={className}>
   <span data-slot="announcement-tag">{@render tag?.()}</span>
   <span data-slot="announcement-title">{@render children?.()}</span>
   <span data-slot="announcement-arrow" aria-hidden="true">→</span>

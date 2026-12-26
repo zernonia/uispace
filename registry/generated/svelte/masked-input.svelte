@@ -47,7 +47,7 @@
   })
 </script>
 
-<div data-slot="masked-input" bind:this={root} data-complete={view.complete ? '' : undefined} class={className}>
+<div data-slot="masked-input" data-us="" bind:this={root} data-complete={view.complete ? '' : undefined} class={className}>
   {#if view.before}
     <span data-slot="masked-input-unit" aria-hidden="true">{view.before}</span>
   {/if}

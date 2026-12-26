@@ -36,7 +36,7 @@
   })
 </script>
 
-<figure data-slot="bar-list" bind:this={root} class={className}>
+<figure data-slot="bar-list" data-us="" bind:this={root} class={className}>
   <ol data-slot="bar-list-rows" aria-label={'Ranked by ' + view.valueLabel}>
     {#each view.rows as r (r.id)}
       <li data-slot="bar-list-row" style:--w={r.width} style:--i={r.index}>

@@ -15,7 +15,7 @@ import { footer, nav, reviews, rooms, stays, ways, themeStyle } from './content'
   selector: 'app-coastal-hotel',
   imports: [Navbar, HeroCentered, FeaturesAlternating, EventsList, ReviewsSummary, ContactSplit, FooterNewsletter, Lighthouse, WaveLines],
   template: `
-    <main data-template="coastal-hotel" data-us-scheme="dark" [attr.style]="themeStyle">
+    <main data-template="coastal-hotel" data-us="" data-us-scheme="dark" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-navbar [brand]="'Beacon House'" [links]="nav" [value]="'rooms'" [cta]="'Book a stay'"></us-navbar></div>
       <div data-slot="template-section" data-backdrop="lighthouse">
         <us-lighthouse [speed]="0.5"></us-lighthouse>

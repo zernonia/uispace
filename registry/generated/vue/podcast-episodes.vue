@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="podcast-episodes" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="podcast-episodes" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header data-slot="podcast-episodes-head">
       <p data-slot="block-eyebrow">{{ state.show }}</p>
       <h2>{{ state.heading }}</h2>

@@ -18,7 +18,7 @@ import { coach, feed, footer, incoming, numbers, plans, platforms, screens, them
   imports: [Navbar, HeroApp, StatsCounters, FeaturesScroll, DashboardActivity, PricingToggle, CtaDownload, FooterNewsletter, Plasma, RippleRings],
   template: `
     <div data-slot="template-page">
-      <main data-template="fitness-app" data-us-scheme="dark" [attr.style]="themeStyle">
+      <main data-template="fitness-app" data-us="" data-us-scheme="dark" [attr.style]="themeStyle">
         <div data-slot="template-section"><us-navbar [brand]="'PULSE'" [links]="[{ id: 'train', label: 'Train' }, { id: 'science', label: 'Science' }, { id: 'pricing', label: 'Pricing' }]" [value]="'train'" [cta]="'Start training'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="plasma">
           <us-plasma [speed]="0.5"></us-plasma>

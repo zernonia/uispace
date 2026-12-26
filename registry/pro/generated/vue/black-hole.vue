@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="black-hole" ref="root">
+  <div data-slot="black-hole" data-us="" ref="root">
     <canvas data-slot="black-hole-canvas" aria-hidden="true"></canvas>
     <div data-slot="black-hole-content">
       <slot>

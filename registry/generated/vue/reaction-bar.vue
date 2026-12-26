@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="reaction-bar" role="group" aria-label="Reactions" ref="root">
+  <div data-slot="reaction-bar" role="group" aria-label="Reactions" data-us="" ref="root">
     <button v-for="r in state.pills" :key="r.emoji" type="button" data-slot="reaction-bar-pill" :aria-pressed="r.on ? 'true' : 'false'" :aria-label="r.aria" :data-bump="r.bump ? '' : undefined" @click="controller.toggle(r.emoji)">
       <span aria-hidden="true">{{ r.emoji }}</span>
       <b aria-hidden="true">{{ r.count }}</b>
@@ -39,7 +39,7 @@ onBeforeUnmount(() => {
     <span data-slot="reaction-bar-add">
       <Popover :open="state.open" @open-change="($value: any) => controller.picker($value)">
         <PopoverTrigger data-part="reaction-bar-more" aria-label="Add a reaction">+</PopoverTrigger>
-        <PopoverContent data-part="reaction-bar-picker" aria-label="Pick a reaction" side="top" align="start">
+        <PopoverContent data-part="reaction-bar-picker" aria-label="Pick a reaction" data-us="" side="top" align="start">
           <button v-for="x in state.palette" :key="x.emoji" type="button" :aria-label="x.label" @click="controller.pick(x.emoji, x.label)" :style="{ '--i': x.i }"><span aria-hidden="true">{{ x.emoji }}</span></button>
         </PopoverContent>
       </Popover>

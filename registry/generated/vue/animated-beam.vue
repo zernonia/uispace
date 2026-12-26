@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="animated-beam" ref="root">
+  <div data-slot="animated-beam" data-us="" ref="root">
     <svg data-slot="animated-beam-paths" aria-hidden="true" :viewBox="'0 0 ' + state.width + ' ' + state.height">
       <g v-for="p in state.paths" :key="p.id">
         <path data-slot="animated-beam-path" :d="p.d"></path>

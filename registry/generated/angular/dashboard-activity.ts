@@ -8,7 +8,7 @@ import { createDashboardActivity, type Activity } from '@uispace/core/blocks/das
   selector: 'us-dashboard-activity',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="dashboard-activity" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.data-live]="state().live ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="dashboard-activity" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.data-live]="state().live ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="dashboard-activity-card">
         <header data-slot="dashboard-activity-head">
           <h2>{{ state().heading }}</h2>

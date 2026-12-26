@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="image-zoom" ref="root" :data-active="state.active ? '' : undefined">
+  <div data-slot="image-zoom" data-us="" ref="root" :data-active="state.active ? '' : undefined">
     <img data-slot="image-zoom-image" draggable="false" :src="state.src" :alt="state.alt" />
     <div v-if="state.active" data-slot="image-zoom-lens" aria-hidden="true"><span data-slot="image-zoom-level">{{ state.zoom }}×</span></div>
   </div>

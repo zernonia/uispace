@@ -8,7 +8,7 @@ import { createImageLens } from '@uispace/core/image-lens'
   selector: 'us-image-lens',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="image-lens" tabindex="0" role="group" [attr.aria-label]="state().hint" [attr.data-on]="state().on ? '' : undefined" [attr.class]="hostClass()">
+    <div data-slot="image-lens" tabindex="0" role="group" data-us [attr.aria-label]="state().hint" [attr.data-on]="state().on ? '' : undefined" [attr.class]="hostClass()">
       <img data-slot="image-lens-picture" draggable="false" decoding="async" [attr.src]="state().src" [attr.alt]="state().alt" />
       <span data-slot="image-lens-clip" aria-hidden="true">
         <span data-slot="image-lens-glass">

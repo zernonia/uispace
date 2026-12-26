@@ -8,7 +8,7 @@ import { createFaqSearch, type FaqEntry } from '@uispace/core/blocks/faq-search'
   selector: 'us-faq-search',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="faq-search" data-block [attr.class]="hostClass()">
+    <section data-slot="faq-search" data-block data-us [attr.class]="hostClass()">
       <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
       <div data-slot="faq-search-body">
         <div data-slot="faq-search-field">

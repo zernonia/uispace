@@ -28,7 +28,7 @@ export function ScrollStack(props: ScrollStackProps) {
   }, [controller])
 
   return (
-    <div data-slot="scroll-stack" role="list" ref={root} aria-label={state.label} className={props.className}>
+    <div data-slot="scroll-stack" role="list" data-us="" ref={root} aria-label={state.label} className={props.className}>
       {state.items.map((x) => (
         <div key={x.id} data-slot="scroll-stack-item" role="listitem" style={{ '--i': x.i } as CSSProperties}>
           <article data-slot="scroll-stack-card" style={{ '--tint': x.color } as CSSProperties}>

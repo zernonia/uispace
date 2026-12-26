@@ -40,7 +40,7 @@ export function GridLayout(props: GridLayoutProps) {
   })
 
   return (
-    <div data-slot="grid-layout" ref={root} data-dragging={state().dragging || undefined} class={props.class}>
+    <div data-slot="grid-layout" data-us="" ref={root} data-dragging={state().dragging || undefined} class={props.class}>
       <div data-slot="grid-layout-board" style={{ '--cols': state().cols, '--col': state().col, '--row': state().row, '--gap': state().gap, '--height': state().height }}>
         <Show when={state().placeholder}>
           <div data-slot="grid-layout-placeholder" aria-hidden="true" style={{ '--x': state().placeholder?.x ?? '0', '--y': state().placeholder?.y ?? '0', '--w': state().placeholder?.w ?? '1', '--h': state().placeholder?.h ?? '1' }}></div>

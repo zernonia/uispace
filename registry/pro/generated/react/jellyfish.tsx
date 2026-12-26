@@ -26,7 +26,7 @@ export function Jellyfish(props: JellyfishProps) {
   }, [controller])
 
   return (
-    <div data-slot="jellyfish" ref={root} className={props.className}>
+    <div data-slot="jellyfish" data-us="" ref={root} className={props.className}>
       <canvas data-slot="jellyfish-canvas" aria-hidden="true"></canvas>
       <div data-slot="jellyfish-content">{props.children}</div>
     </div>

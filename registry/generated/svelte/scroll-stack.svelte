@@ -33,7 +33,7 @@
   })
 </script>
 
-<div data-slot="scroll-stack" role="list" bind:this={root} aria-label={view.label} class={className}>
+<div data-slot="scroll-stack" role="list" data-us="" bind:this={root} aria-label={view.label} class={className}>
   {#each view.items as x (x.id)}
     <div data-slot="scroll-stack-item" role="listitem" style:--i={x.i}>
       <article data-slot="scroll-stack-card" style:--tint={x.color}>

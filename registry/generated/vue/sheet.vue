@@ -30,7 +30,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="sheet" ref="root" :data-snap="state.snap">
+  <div data-slot="sheet" data-us="" ref="root" :data-snap="state.snap">
     <div data-slot="sheet-backdrop"></div>
     <div data-slot="sheet-panel" role="dialog" aria-modal="false" aria-label="Sheet">
       <button type="button" data-slot="sheet-handle" aria-label="Resize sheet" aria-keyshortcuts="ArrowUp ArrowDown Home End"></button>

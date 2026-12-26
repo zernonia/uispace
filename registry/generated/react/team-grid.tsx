@@ -28,7 +28,7 @@ export function TeamGrid(props: TeamGridProps) {
   }, [controller])
 
   return (
-    <section data-slot="team-grid" data-block="" ref={root} className={props.className}>
+    <section data-slot="team-grid" data-block="" data-us="" ref={root} className={props.className}>
       <header data-slot="block-head"><h2>{state.title}</h2><p>{state.subtitle}</p></header>
       <ul data-slot="team-grid-list">
         {state.members.map((m) => (

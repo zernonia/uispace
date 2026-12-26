@@ -8,7 +8,7 @@ import { createPersona, type PersonaStyle, type PersonaStatus, type PersonaTrait
   selector: 'us-persona',
   host: { style: 'display: contents' },
   template: `
-    <span data-slot="persona" [attr.data-status]="state().status" [attr.class]="hostClass()" [style.--persona-size]="state().size">
+    <span data-slot="persona" data-us [attr.data-status]="state().status" [attr.class]="hostClass()" [style.--persona-size]="state().size">
       <img data-slot="persona-picture" draggable="false" [attr.src]="state().src" [attr.alt]="state().alt" />
     </span>
   `,

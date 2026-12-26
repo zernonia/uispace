@@ -15,7 +15,7 @@ import { compare, footer, lessons, menus, reviews, slopes, tiers, ways, themeSty
   selector: 'app-ski-resort',
   imports: [NavbarMega, HeroCentered, FeaturesAlternating, EventsList, PricingCompare, ReviewsSummary, ContactSplit, FooterNewsletter, SnowGlobe],
   template: `
-    <main data-template="ski-resort" data-us-scheme="light" [attr.style]="themeStyle">
+    <main data-template="ski-resort" data-us="" data-us-scheme="light" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-navbar-mega [brand]="'Whitepeak'" [menus]="menus" [links]="['Snow report', 'Passes']" [cta]="'Book your week'"></us-navbar-mega></div>
       <div data-slot="template-section" data-backdrop="snow-globe">
         <us-snow-globe [speed]="0.5"></us-snow-globe>

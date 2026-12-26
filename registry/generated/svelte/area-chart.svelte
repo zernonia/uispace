@@ -39,7 +39,7 @@
   })
 </script>
 
-<figure data-slot="area-chart" bind:this={root} class={className}>
+<figure data-slot="area-chart" data-us="" bind:this={root} class={className}>
   <div data-slot="area-chart-legend" role="group" aria-label="Series">
     {#each view.legend as l (l.id)}
       <button type="button" data-slot="area-chart-legend-item" aria-pressed={l.on ? 'true' : 'false'} onclick={() => controller.toggle(l.id)} style:--c={l.color}>

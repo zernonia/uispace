@@ -8,7 +8,7 @@ import { createRadialBarChart, type RadialDatum } from '@uispace/core/radial-bar
   selector: 'us-radial-bar-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="radial-bar-chart" [attr.class]="hostClass()">
+    <figure data-slot="radial-bar-chart" data-us [attr.class]="hostClass()">
       <div data-slot="radial-bar-chart-plot" role="img" [attr.aria-label]="state().summary">
         <svg data-slot="radial-bar-chart-svg" viewBox="0 0 200 200" aria-hidden="true">
           @for (r of state().rings; track r.id) {

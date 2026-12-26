@@ -43,6 +43,7 @@ export class FunnelChartElement extends HTMLElement {
     let root!: HTMLElement
     const n0 = document.createElement('figure')
     n0.setAttribute('data-slot', "funnel-chart")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('ol')
     n1.setAttribute('data-slot', "funnel-chart-stages")

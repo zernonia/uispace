@@ -26,7 +26,7 @@ export function ShortcutList(props: ShortcutListProps) {
   }, [controller])
 
   return (
-    <div data-slot="shortcut-list" ref={root} className={props.className}>
+    <div data-slot="shortcut-list" data-us="" ref={root} className={props.className}>
       <input type="search" data-slot="shortcut-list-search" placeholder={state.placeholder} aria-label={state.placeholder} />
       {state.groups.map((g) => (
         <section key={g.id} data-slot="shortcut-list-group">

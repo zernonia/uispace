@@ -51,6 +51,7 @@ export class ReasoningElement extends HTMLElement {
     let root!: HTMLElement
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "reasoning")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('button')
     n1.setAttribute('type', "button")

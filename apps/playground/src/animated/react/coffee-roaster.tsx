@@ -16,7 +16,7 @@ import { coffees, cuppings, footer, nav, reviews, story, theme } from '../templa
 export function Example() {
   return (
     <div data-slot="template-page">
-      <main data-template="coffee-roaster" data-us-scheme="light" style={theme as CSSProperties}>
+      <main data-template="coffee-roaster" data-us="" data-us-scheme="light" style={theme as CSSProperties}>
         <div data-slot="template-section"><Navbar brand={'Ember & Bean'} links={nav} value={'shop'} cta={'Subscribe'} /></div>
         <div data-slot="template-section" data-backdrop="god-rays">
           <GodRays speed={0.6} />

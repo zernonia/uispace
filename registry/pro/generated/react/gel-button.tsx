@@ -26,7 +26,7 @@ export function GelButton(props: GelButtonProps) {
   }, [controller])
 
   return (
-    <div data-slot="gel-button" ref={root} className={props.className}>
+    <div data-slot="gel-button" data-us="" ref={root} className={props.className}>
       <canvas data-slot="gel-button-canvas" aria-hidden="true"></canvas>
       <div data-slot="gel-button-content">{props.children}</div>
     </div>

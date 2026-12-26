@@ -39,6 +39,7 @@ export class CoverflowElement extends HTMLElement {
     n0.setAttribute('tabindex', "0")
     n0.setAttribute('role', "group")
     n0.setAttribute('aria-roledescription', "carousel")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('div')
     n1.setAttribute('data-slot', "coverflow-stage")

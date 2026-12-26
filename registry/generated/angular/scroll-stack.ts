@@ -8,7 +8,7 @@ import { createScrollStack, type ScrollStackItem } from '@uispace/core/scroll-st
   selector: 'us-scroll-stack',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="scroll-stack" role="list" [attr.aria-label]="state().label" [attr.class]="hostClass()">
+    <div data-slot="scroll-stack" role="list" data-us [attr.aria-label]="state().label" [attr.class]="hostClass()">
       @for (x of state().items; track x.id) {
         <div data-slot="scroll-stack-item" role="listitem" [style.--i]="x.i">
           <article data-slot="scroll-stack-card" [style.--tint]="x.color">

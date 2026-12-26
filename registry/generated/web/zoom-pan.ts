@@ -82,6 +82,7 @@ export class ZoomPanElement extends HTMLElement {
     n0.setAttribute('role', "group")
     n0.setAttribute('aria-roledescription', "zoomable view")
     n0.setAttribute('aria-label', "Drag to pan, wheel or pinch to zoom")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('div')
     n1.setAttribute('data-slot', "zoom-pan-content")

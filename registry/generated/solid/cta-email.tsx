@@ -40,7 +40,7 @@ export function CtaEmail(props: CtaEmailProps) {
   })
 
   return (
-    <section data-slot="cta-email" data-block="" ref={root} data-done={state().done ? '' : undefined} class={props.class}>
+    <section data-slot="cta-email" data-block="" data-us="" ref={root} data-done={state().done ? '' : undefined} class={props.class}>
       <div data-slot="cta-email-panel">
         <h2>{state().title}</h2>
         <p>{state().subtitle}</p>

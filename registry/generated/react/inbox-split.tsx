@@ -30,7 +30,7 @@ export function InboxSplit(props: InboxSplitProps) {
   }, [controller])
 
   return (
-    <section data-slot="inbox-split" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="inbox-split" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <div data-slot="inbox-split-app" data-shown={state.shown ? '' : undefined}>
         <div data-slot="inbox-split-list">
           <header><h2>Inbox</h2><small>{state.unread}{' unread'}</small></header>

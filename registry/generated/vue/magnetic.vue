@@ -26,7 +26,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <span data-slot="magnetic" ref="root">
+  <span data-slot="magnetic" data-us="" ref="root">
     <span data-slot="magnetic-content">
       <slot>
 

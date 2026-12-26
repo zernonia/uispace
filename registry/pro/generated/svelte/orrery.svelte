@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="orrery" bind:this={root} class={className}>
+<div data-slot="orrery" data-us="" bind:this={root} class={className}>
   <canvas data-slot="orrery-canvas" aria-hidden="true"></canvas>
   <div data-slot="orrery-content">{@render children?.()}</div>
 </div>

@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="tornado" bind:this={root} class={className}>
+<div data-slot="tornado" data-us="" bind:this={root} class={className}>
   <canvas data-slot="tornado-canvas" aria-hidden="true"></canvas>
   <div data-slot="tornado-content">{@render children?.()}</div>
 </div>

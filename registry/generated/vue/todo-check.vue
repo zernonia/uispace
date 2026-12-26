@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="todo-check" ref="root">
+  <div data-slot="todo-check" data-us="" ref="root">
     <ul data-slot="todo-check-list">
       <li v-for="item in state.items" :key="item.id" data-slot="todo-check-item" :data-done="item.done ? '' : undefined">
         <button type="button" role="checkbox" data-slot="todo-check-box" :aria-checked="item.done ? 'true' : 'false'" :aria-label="item.label" @click="controller.toggle(item.id)"></button>

@@ -45,7 +45,7 @@
   })
 </script>
 
-<form data-slot="login-card" data-block="" novalidate bind:this={root} class={className}>
+<form data-slot="login-card" data-block="" novalidate data-us="" bind:this={root} class={className}>
   <span data-slot="login-card-logo" aria-hidden="true"></span>
   <h2>{view.heading}</h2>
   <p data-slot="login-card-subtitle">{view.subtitle}</p>

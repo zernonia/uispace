@@ -35,7 +35,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="dashboard-traffic" data-block="" ref="root">
+  <section data-slot="dashboard-traffic" data-block="" data-us="" ref="root">
     <div data-slot="dashboard-traffic-layout">
       <div data-slot="dashboard-card">
         <header data-slot="dashboard-card-head">

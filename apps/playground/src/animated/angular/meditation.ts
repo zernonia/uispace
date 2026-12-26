@@ -19,7 +19,7 @@ import { faqs, footer, goals, moments, nav, plans, practices, reviews, themeStyl
   imports: [Navbar, HeroCentered, FeaturesList, OnboardingWelcome, TestimonialsGrid, PricingToggle, FaqSplit, CtaBanner, FooterColumns, BreathingSphere, Aurora],
   template: `
     <div data-slot="template-page">
-      <main data-template="meditation" data-us-scheme="light" [attr.style]="themeStyle">
+      <main data-template="meditation" data-us="" data-us-scheme="light" [attr.style]="themeStyle">
         <div data-slot="template-section"><us-navbar [brand]="'Still'" [links]="nav" [value]="'practice'" [cta]="'Start breathing'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="breathing-sphere">
           <us-breathing-sphere [speed]="0.6" [colors]="['oklch(0.5 0.12 150)', 'oklch(0.58 0.1 175)', 'oklch(0.56 0.11 125)']"></us-breathing-sphere>

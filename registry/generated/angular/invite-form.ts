@@ -8,7 +8,7 @@ import { createInviteForm } from '@uispace/core/invite-form'
   selector: 'us-invite-form',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="invite-form" [attr.class]="hostClass()">
+    <section data-slot="invite-form" data-us [attr.class]="hostClass()">
       <h3>Invite your team</h3>
       <div data-slot="invite-form-box" [attr.data-bad]="state().bad ? '' : undefined">
         @for (c of state().chips; track c.id) {

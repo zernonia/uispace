@@ -8,7 +8,7 @@ import { createScrambleText } from '@uispace/core/scramble-text'
   selector: 'us-scramble-text',
   host: { style: 'display: contents' },
   template: `
-    <span data-slot="scramble-text" [attr.class]="hostClass()">
+    <span data-slot="scramble-text" data-us [attr.class]="hostClass()">
       <span data-slot="sr-only">{{ state().text }}</span>
       @for (char of state().chars; track char.key) {
         <span data-slot="scramble-text-char" aria-hidden="true" [attr.data-settled]="char.settled ? '' : undefined">{{ char.char }}</span>

@@ -12,7 +12,7 @@
   import { footer, nav, offers, stories, ways, words, themeStyle } from './content'
 </script>
 
-<main data-template="photography" data-us-scheme="dark" style={themeStyle}>
+<main data-template="photography" data-us="" data-us-scheme="dark" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Afterlight'} links={nav} value={'stories'} cta={'Shop prints'} /></div>
   <div data-slot="template-section" data-backdrop="horizon-sun">
     <HorizonSun speed={0.5} />

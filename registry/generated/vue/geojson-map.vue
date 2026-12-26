@@ -39,7 +39,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="geojson-map" role="group" ref="root" :aria-label="state.summary" :data-ready="state.ready ? '' : undefined">
+  <div data-slot="geojson-map" role="group" data-us="" ref="root" :aria-label="state.summary" :data-ready="state.ready ? '' : undefined">
     <div data-slot="geojson-map-canvas"></div>
     <div data-slot="geojson-map-legend" role="group" aria-label="Show or hide">
       <button v-for="k in state.legend" :key="k.id" type="button" :aria-pressed="k.shown ? 'true' : 'false'" @click="controller.toggle(k.id)" :style="{ '--c': k.color }">

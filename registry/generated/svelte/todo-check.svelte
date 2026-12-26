@@ -29,7 +29,7 @@
   })
 </script>
 
-<div data-slot="todo-check" bind:this={root} class={className}>
+<div data-slot="todo-check" data-us="" bind:this={root} class={className}>
   <ul data-slot="todo-check-list">
     {#each view.items as item (item.id)}
       <li data-slot="todo-check-item" data-done={item.done ? '' : undefined}>

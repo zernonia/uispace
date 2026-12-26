@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="flames" bind:this={root} class={className}>
+<div data-slot="flames" data-us="" bind:this={root} class={className}>
   <canvas data-slot="flames-canvas" aria-hidden="true"></canvas>
   <div data-slot="flames-content">{@render children?.()}</div>
 </div>

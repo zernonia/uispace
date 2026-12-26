@@ -8,7 +8,7 @@ import { createPyramidChart, type PyramidRow } from '@uispace/core/pyramid-chart
   selector: 'us-pyramid-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="pyramid-chart" [attr.class]="hostClass()">
+    <figure data-slot="pyramid-chart" data-us [attr.class]="hostClass()">
       <div data-slot="pyramid-chart-sides" role="group" aria-label="Sides">
         @for (s of state().sides; track s.id) {
           <button type="button" data-slot="pyramid-chart-side" [attr.data-side]="s.id" [attr.aria-pressed]="s.on ? 'true' : 'false'" (click)="controller.toggle(s.id)" [style.--c]="s.color">

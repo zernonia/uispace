@@ -14,7 +14,7 @@ import { ages, cheers, footer, how, library, loves, nav, parents, plans, rounds,
 // Kids learning app: Pebble, maths games for curious kids: a bright, rounded page whose hero is the first game, make ten, with bubbles rising behind it; then three steps, a welcome flow for parents, a library, parents’ voices, plans and a banner over bouncing voxels.
 export function KidsLearningPage() {
   return (
-    <main data-template="kids-learning" data-us-scheme="light" style={theme}>
+    <main data-template="kids-learning" data-us="" data-us-scheme="light" style={theme}>
       <div data-slot="template-section"><Navbar brand={'Pebble'} links={nav} value={'games'} cta={'Play free'} /></div>
       <div data-slot="template-section" data-backdrop="bubbles">
         <Bubbles />

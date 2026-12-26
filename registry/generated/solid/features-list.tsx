@@ -43,7 +43,7 @@ export function FeaturesList(props: FeaturesListProps) {
   })
 
   return (
-    <section data-slot="features-list" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
+    <section data-slot="features-list" data-block="" data-us="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <div data-slot="features-list-copy">
         <Show when={state().eyebrow}>
           <p data-slot="block-eyebrow">{state().eyebrow}</p>

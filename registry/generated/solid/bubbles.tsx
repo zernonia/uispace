@@ -34,7 +34,7 @@ export function Bubbles(props: BubblesProps) {
   })
 
   return (
-    <div data-slot="bubbles" ref={root} class={props.class}>
+    <div data-slot="bubbles" data-us="" ref={root} class={props.class}>
       <canvas data-slot="bubbles-canvas" aria-hidden="true"></canvas>
       <div data-slot="bubbles-content">{props.children}</div>
     </div>

@@ -38,7 +38,7 @@ export function NotFound(props: NotFoundProps) {
   }, [controller])
 
   return (
-    <section data-slot="not-found" data-block="" ref={root} className={props.className}>
+    <section data-slot="not-found" data-block="" data-us="" ref={root} className={props.className}>
       <div data-slot="not-found-layout">
         <p data-slot="not-found-code">
           <span data-slot="sr-only">{'Error ' + state.code}</span>

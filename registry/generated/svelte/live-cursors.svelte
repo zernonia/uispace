@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="live-cursors" bind:this={root} class={className}>
+<div data-slot="live-cursors" data-us="" bind:this={root} class={className}>
   <div data-slot="live-cursors-area" data-me={view.me ? '' : undefined}>
     {@render children?.()}
     {#each view.peers as p (p.id)}

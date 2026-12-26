@@ -8,7 +8,7 @@ import { createDiceRoll } from '@uispace/pro/dice-roll'
   selector: 'us-dice-roll',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="dice-roll" [attr.class]="hostClass()">
+    <div data-slot="dice-roll" data-us [attr.class]="hostClass()">
       <canvas data-slot="dice-roll-canvas" aria-hidden="true"></canvas>
       <div data-slot="dice-roll-content">
         <ng-content>

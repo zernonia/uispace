@@ -8,7 +8,7 @@ import { createToaster, type ToastStore } from '@uispace/core/toaster'
   selector: 'us-toaster',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="toaster" aria-label="Notifications" aria-live="polite" [attr.data-expanded]="state().expanded ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="toaster" aria-label="Notifications" aria-live="polite" data-us [attr.data-expanded]="state().expanded ? '' : undefined" [attr.class]="hostClass()">
       @for (item of state().toasts; track item.id) {
         <div data-slot="toaster-toast" role="status" [attr.data-toast-id]="item.id" [attr.data-leaving]="item.leaving ? '' : undefined">
           <div data-slot="toaster-toast-title">{{ item.title }}</div>

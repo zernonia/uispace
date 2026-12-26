@@ -54,7 +54,7 @@ export function TicketCheckout(props: TicketCheckoutProps) {
   })
 
   return (
-    <section data-slot="ticket-checkout" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
+    <section data-slot="ticket-checkout" data-block="" data-us="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       </Show>

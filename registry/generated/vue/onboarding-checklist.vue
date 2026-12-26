@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="onboarding-checklist" ref="root" :data-finished="state.finished ? '' : undefined">
+  <section data-slot="onboarding-checklist" data-us="" ref="root" :data-finished="state.finished ? '' : undefined">
     <header data-slot="onboarding-checklist-head">
       <span data-slot="onboarding-checklist-ring" aria-hidden="true" :style="{ '--pct': state.pct }"></span>
       <div>

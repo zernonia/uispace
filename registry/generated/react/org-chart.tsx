@@ -33,7 +33,7 @@ export function OrgChart(props: OrgChartProps) {
   }, [controller])
 
   return (
-    <section data-slot="org-chart" role="group" ref={root} aria-label={state.label} className={props.className}>
+    <section data-slot="org-chart" role="group" data-us="" ref={root} aria-label={state.label} className={props.className}>
       <div data-slot="org-chart-view" data-grabbing={state.grabbing ? '' : undefined}>
         <div data-slot="org-chart-sheet" style={{ '--w': state.w, '--h': state.h } as CSSProperties}>
           <svg data-slot="org-chart-lines" aria-hidden="true">

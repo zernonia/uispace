@@ -8,7 +8,7 @@ import { createGlassCubes } from '@uispace/pro/glass-cubes'
   selector: 'us-glass-cubes',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="glass-cubes" [attr.class]="hostClass()">
+    <div data-slot="glass-cubes" data-us [attr.class]="hostClass()">
       <canvas data-slot="glass-cubes-canvas" aria-hidden="true"></canvas>
       <div data-slot="glass-cubes-content">
         <ng-content>

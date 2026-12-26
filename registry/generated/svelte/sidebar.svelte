@@ -40,7 +40,7 @@
   })
 </script>
 
-<aside data-slot="sidebar" bind:this={root} data-collapsed={view.collapsed ? '' : undefined} data-narrow={view.narrow} class={className}>
+<aside data-slot="sidebar" data-us="" bind:this={root} data-collapsed={view.collapsed ? '' : undefined} data-narrow={view.narrow} class={className}>
   <div data-slot="sidebar-head">
     <span data-slot="sidebar-brand"><i aria-hidden="true"></i><b>Northwind</b></span>
     <button type="button" data-slot="sidebar-toggle" aria-label={view.toggleLabel} aria-expanded={view.expanded ? 'true' : 'false'} onclick={() => controller.toggle()}></button>

@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="black-hole" bind:this={root} class={className}>
+<div data-slot="black-hole" data-us="" bind:this={root} class={className}>
   <canvas data-slot="black-hole-canvas" aria-hidden="true"></canvas>
   <div data-slot="black-hole-content">{@render children?.()}</div>
 </div>

@@ -19,7 +19,7 @@ import { carriers, footer, included, menus, numbers, results, steps, volume, the
   imports: [NavbarMega, HeroCentered, LogosCycle, StatsCounters, FeaturesScroll, CaseStudy, PricingSlider, CtaEmail, FooterColumns, Globe, DotField],
   template: `
     <div data-slot="template-page">
-      <main data-template="logistics" data-us-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
+      <main data-template="logistics" data-us="" data-us-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
         <div data-slot="template-section"><us-navbar-mega [brand]="'Meridian'" [menus]="menus" [links]="['Pricing', 'Track']" [cta]="'Get a quote'"></us-navbar-mega></div>
         <div data-slot="template-section" data-backdrop="globe">
           <us-globe [speed]="0.5"></us-globe>

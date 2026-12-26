@@ -17,7 +17,7 @@ import { compare, footer, journey, launches, menus, numbers, tiers, voices, them
 
 <template>
   <div data-slot="template-page">
-    <main data-template="space-travel" data-us-scheme="dark" :style="theme">
+    <main data-template="space-travel" data-us="" data-us-scheme="dark" :style="theme">
       <div data-slot="template-section"><NavbarMega :brand="'ORBITAL'" :menus="menus" :links="['Safety', 'Crew']" :cta="'Reserve a seat'" /></div>
       <div data-slot="template-section" data-backdrop="black-hole">
         <BlackHole :speed="0.6" />

@@ -16,7 +16,7 @@ import { cases, footer, incidents, included, integrations, menus, reasons, resul
   selector: 'app-api-platform',
   imports: [NavbarMega, HeroRequest, FeaturesList, CaseStudy, StatusPage, IntegrationsGrid, PricingSlider, CtaBanner, FooterColumns, FlowLines],
   template: `
-    <main data-template="api-platform" data-us-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
+    <main data-template="api-platform" data-us="" data-us-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-navbar-mega [brand]="'relay'" [menus]="menus" [links]="['Pricing', 'Status']" [cta]="'Get API keys'"></us-navbar-mega></div>
       <div data-slot="template-section"><us-hero-request [heading]="'Send it once. It arrives.'" [samples]="samples" [cases]="cases" [subheading]="'One endpoint for WhatsApp, SMS, email and push. If one channel can’t reach someone, the next one does.'" [primary]="'Get API keys'" [secondary]="'Read the docs'" [note]="'1,000 messages free every month. No card.'" [sender]="'Corner Bakery'" [message]="'Your order is ready. Show 4829 at the counter.'"></us-hero-request></div>
       <div data-slot="template-section"><us-features-list [heading]="'The parts you’d rather not build'" [items]="reasons" [subheading]="'Every messaging system ends up needing these. Yours starts with them.'" [button]="'Read the quickstart'"></us-features-list></div>

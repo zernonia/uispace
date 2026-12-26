@@ -16,7 +16,7 @@
   import { bento, faqs, footer, labs, menus, plans, questions, steps, versus, voices, themeStyle } from './content'
 </script>
 
-<main data-template="ai-agent" data-us-scheme="dark" style={themeStyle}>
+<main data-template="ai-agent" data-us="" data-us-scheme="dark" style={themeStyle}>
   <div data-slot="template-section"><NavbarMega brand={'Lumen'} menus={menus} links={['Pricing', 'Research']} cta={'Start free'} /></div>
   <div data-slot="template-section" data-backdrop="galaxy">
     <Galaxy speed={0.5} />

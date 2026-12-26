@@ -37,7 +37,7 @@
   })
 </script>
 
-<div data-slot="dynamic-island" role="region" bind:this={root} aria-label={view.label} class={className}>
+<div data-slot="dynamic-island" role="region" data-us="" bind:this={root} aria-label={view.label} class={className}>
   <div data-slot="dynamic-island-shell" data-open={view.open ? '' : undefined} data-kind={view.kind}>
     {#each view.faces as f (f.id)}
       <div data-slot="dynamic-island-face" data-face={view.open ? 'full' : view.has ? 'small' : 'rest'}>

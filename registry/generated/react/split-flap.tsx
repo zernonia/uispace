@@ -35,7 +35,7 @@ export function SplitFlap(props: SplitFlapProps) {
   }, [controller])
 
   return (
-    <div data-slot="split-flap" role="group" ref={root} aria-label={state.label} className={props.className} style={{ '--cols': state.columns } as CSSProperties}>
+    <div data-slot="split-flap" role="group" data-us="" ref={root} aria-label={state.label} className={props.className} style={{ '--cols': state.columns } as CSSProperties}>
       <p data-slot="sr-only" aria-live="polite">{state.text}</p>
       {state.rows.map((r) => (
         <div key={r.id} data-slot="split-flap-row" aria-hidden="true">

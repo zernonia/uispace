@@ -8,7 +8,7 @@ import { createPasswordStrength } from '@uispace/core/password-strength'
   selector: 'us-password-strength',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="password-strength" [attr.data-score]="state().score" [attr.class]="hostClass()">
+    <div data-slot="password-strength" data-us [attr.data-score]="state().score" [attr.class]="hostClass()">
       <label data-slot="password-strength-label">
         {{ state().label }}
         <span data-slot="password-strength-field">

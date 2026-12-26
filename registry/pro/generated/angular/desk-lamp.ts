@@ -8,7 +8,7 @@ import { createDeskLamp } from '@uispace/pro/desk-lamp'
   selector: 'us-desk-lamp',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="desk-lamp" [attr.class]="hostClass()">
+    <div data-slot="desk-lamp" data-us [attr.class]="hostClass()">
       <canvas data-slot="desk-lamp-canvas" aria-hidden="true"></canvas>
       <div data-slot="desk-lamp-content">
         <ng-content>

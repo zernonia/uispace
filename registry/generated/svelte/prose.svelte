@@ -25,4 +25,4 @@
   })
 </script>
 
-<div data-slot="prose" bind:this={root} class={className}>{@render children?.()}</div>
+<div data-slot="prose" data-us="" bind:this={root} class={className}>{@render children?.()}</div>

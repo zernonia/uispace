@@ -40,7 +40,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="choropleth-report" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="choropleth-report" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header v-if="state.heading" data-slot="block-head"><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></header>
     <div data-slot="choropleth-report-bar">
       <PillTabs :items="state.tabs" :value="state.metricId" @change="controller.metric($event.item.id)" />

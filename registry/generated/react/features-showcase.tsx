@@ -32,7 +32,7 @@ export function FeaturesShowcase(props: FeaturesShowcaseProps) {
   }, [controller])
 
   return (
-    <section data-slot="features-showcase" data-block="" ref={root} data-visible={state.visible ? '' : undefined} data-paused={state.paused ? '' : undefined} data-auto={state.auto ? '' : undefined} className={props.className} style={{ '--duration': state.duration } as CSSProperties}>
+    <section data-slot="features-showcase" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} data-paused={state.paused ? '' : undefined} data-auto={state.auto ? '' : undefined} className={props.className} style={{ '--duration': state.duration } as CSSProperties}>
       <header data-slot="features-showcase-head">
         {state.eyebrow ? (
           <p data-slot="block-eyebrow">{state.eyebrow}</p>

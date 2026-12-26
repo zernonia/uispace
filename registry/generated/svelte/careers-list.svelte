@@ -37,7 +37,7 @@
   })
 </script>
 
-<section data-slot="careers-list" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="careers-list" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   <div data-slot="careers-list-tools">
     <RadioGroup data-part="careers-list-teams" data-variant="chips" aria-label="Team" value={view.teamPick} onValueChange={($value: any) => controller.team($value)}>

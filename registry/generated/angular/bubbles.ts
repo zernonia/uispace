@@ -8,7 +8,7 @@ import { createBubbles } from '@uispace/scenes/bubbles'
   selector: 'us-bubbles',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="bubbles" [attr.class]="hostClass()">
+    <div data-slot="bubbles" data-us [attr.class]="hostClass()">
       <canvas data-slot="bubbles-canvas" aria-hidden="true"></canvas>
       <div data-slot="bubbles-content">
         <ng-content>

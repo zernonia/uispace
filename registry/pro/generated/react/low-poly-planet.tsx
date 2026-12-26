@@ -26,7 +26,7 @@ export function LowPolyPlanet(props: LowPolyPlanetProps) {
   }, [controller])
 
   return (
-    <div data-slot="low-poly-planet" ref={root} className={props.className}>
+    <div data-slot="low-poly-planet" data-us="" ref={root} className={props.className}>
       <canvas data-slot="low-poly-planet-canvas" aria-hidden="true"></canvas>
       <div data-slot="low-poly-planet-content">{props.children}</div>
     </div>

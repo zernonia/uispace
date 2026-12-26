@@ -8,7 +8,7 @@ import { createFunnelChart, type ChartDatum } from '@uispace/core/funnel-chart'
   selector: 'us-funnel-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="funnel-chart" [attr.class]="hostClass()">
+    <figure data-slot="funnel-chart" data-us [attr.class]="hostClass()">
       <ol data-slot="funnel-chart-stages">
         @for (st of state().stages; track st.id) {
           <li data-slot="funnel-chart-stage" [style.--i]="st.index" [style.--w]="st.width">

@@ -13,7 +13,7 @@
   import { footer, nav, news, numbers, people, programmes, roles, themeStyle } from './content'
 </script>
 
-<main data-template="biotech" data-us-scheme="light" style={themeStyle}>
+<main data-template="biotech" data-us="" data-us-scheme="light" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Helixa'} links={nav} value={'science'} cta={'For patients'} /></div>
   <div data-slot="template-section" data-backdrop="dna-helix">
     <DnaHelix speed={0.5} />

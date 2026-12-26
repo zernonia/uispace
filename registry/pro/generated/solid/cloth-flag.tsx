@@ -34,7 +34,7 @@ export function ClothFlag(props: ClothFlagProps) {
   })
 
   return (
-    <div data-slot="cloth-flag" ref={root} class={props.class}>
+    <div data-slot="cloth-flag" data-us="" ref={root} class={props.class}>
       <canvas data-slot="cloth-flag-canvas" aria-hidden="true"></canvas>
       <div data-slot="cloth-flag-content">{props.children}</div>
     </div>

@@ -8,7 +8,7 @@ import { createFeaturesScroll, type ScrollFeature } from '@uispace/core/blocks/f
   selector: 'us-features-scroll',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="features-scroll" data-block [attr.class]="hostClass()">
+    <section data-slot="features-scroll" data-block data-us [attr.class]="hostClass()">
       <header data-slot="block-head">
         <h2>{{ state().heading }}</h2>
         <p>{{ state().subheading }}</p>

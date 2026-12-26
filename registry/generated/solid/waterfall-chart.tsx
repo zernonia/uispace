@@ -32,7 +32,7 @@ export function WaterfallChart(props: WaterfallChartProps) {
   })
 
   return (
-    <figure data-slot="waterfall-chart" ref={root} class={props.class}>
+    <figure data-slot="waterfall-chart" data-us="" ref={root} class={props.class}>
       <div data-slot="waterfall-chart-key" aria-hidden="true">
         <span data-kind="up">{'Increase'}</span>
         <span data-kind="down">{'Decrease'}</span>

@@ -8,7 +8,7 @@ import { createHourglass } from '@uispace/pro/hourglass'
   selector: 'us-hourglass',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="hourglass" [attr.class]="hostClass()">
+    <div data-slot="hourglass" data-us [attr.class]="hostClass()">
       <canvas data-slot="hourglass-canvas" aria-hidden="true"></canvas>
       <div data-slot="hourglass-content">
         <ng-content>

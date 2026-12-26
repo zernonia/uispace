@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <span data-slot="status" ref="root" :data-status="state.status">
+  <span data-slot="status" data-us="" ref="root" :data-status="state.status">
     <span data-slot="status-dot" aria-hidden="true"></span>
     <span data-slot="status-label">{{ state.text }}</span>
   </span>

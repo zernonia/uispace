@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="liquid-chrome" ref="root">
+  <div data-slot="liquid-chrome" data-us="" ref="root">
     <canvas data-slot="liquid-chrome-canvas" aria-hidden="true"></canvas>
     <div data-slot="liquid-chrome-content">
       <slot>

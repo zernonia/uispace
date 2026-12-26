@@ -33,7 +33,7 @@
   })
 </script>
 
-<section data-slot="stats-counters" data-block="" bind:this={root} class={className}>
+<section data-slot="stats-counters" data-block="" data-us="" bind:this={root} class={className}>
   <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subtitle}</p></header>
   <dl data-slot="stats-counters-list">
     {#each view.items as s (s.id)}

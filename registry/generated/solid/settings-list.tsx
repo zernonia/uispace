@@ -33,7 +33,7 @@ export function SettingsList(props: SettingsListProps) {
   })
 
   return (
-    <div data-slot="settings-list" ref={root} class={props.class}>
+    <div data-slot="settings-list" data-us="" ref={root} class={props.class}>
       <For each={state().groups} keyed={(g: any) => g.id}>
         {(g$: () => any) => (
           <section data-slot="settings-list-group">

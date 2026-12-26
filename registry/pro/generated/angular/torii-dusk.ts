@@ -8,7 +8,7 @@ import { createToriiDusk } from '@uispace/pro/torii-dusk'
   selector: 'us-torii-dusk',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="torii-dusk" [attr.class]="hostClass()">
+    <div data-slot="torii-dusk" data-us [attr.class]="hostClass()">
       <canvas data-slot="torii-dusk-canvas" aria-hidden="true"></canvas>
       <div data-slot="torii-dusk-content">
         <ng-content>

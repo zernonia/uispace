@@ -26,7 +26,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="orb" ref="root">
+  <div data-slot="orb" data-us="" ref="root">
     <canvas data-slot="orb-canvas" aria-hidden="true"></canvas>
     <div data-slot="orb-content">
       <slot>

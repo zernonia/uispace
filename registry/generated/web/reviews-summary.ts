@@ -45,6 +45,7 @@ export class ReviewsSummaryElement extends HTMLElement {
     const n0 = document.createElement('section')
     n0.setAttribute('data-slot', "reviews-summary")
     n0.setAttribute('data-block', "")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('aside')
     n1.setAttribute('data-slot', "reviews-summary-side")

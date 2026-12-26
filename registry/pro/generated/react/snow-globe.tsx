@@ -26,7 +26,7 @@ export function SnowGlobe(props: SnowGlobeProps) {
   }, [controller])
 
   return (
-    <div data-slot="snow-globe" ref={root} className={props.className}>
+    <div data-slot="snow-globe" data-us="" ref={root} className={props.className}>
       <canvas data-slot="snow-globe-canvas" aria-hidden="true"></canvas>
       <div data-slot="snow-globe-content">{props.children}</div>
     </div>

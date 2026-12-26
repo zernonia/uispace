@@ -37,7 +37,7 @@ export function ScheduleEditor(props: ScheduleEditorProps) {
   }, [controller])
 
   return (
-    <section data-slot="schedule-editor" role="group" ref={root} aria-label={state.label} className={props.className}>
+    <section data-slot="schedule-editor" role="group" data-us="" ref={root} aria-label={state.label} className={props.className}>
       <div data-slot="schedule-editor-row">
         <span data-slot="schedule-editor-label">Every</span>
         <SegmentedControl data-part="schedule-editor-every" aria-label="Repeat every" value={state.every} onValueChange={($value: any) => controller.repeat($value)}>

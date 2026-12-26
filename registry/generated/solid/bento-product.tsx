@@ -38,7 +38,7 @@ export function BentoProduct(props: BentoProductProps) {
   })
 
   return (
-    <section data-slot="bento-product" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
+    <section data-slot="bento-product" data-block="" data-us="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <header data-slot="bento-product-head">
         <Show when={state().eyebrow}>
           <p data-slot="block-eyebrow">{state().eyebrow}</p>

@@ -38,7 +38,7 @@ export function StatCard(props: StatCardProps) {
   }, [controller])
 
   return (
-    <article data-slot="stat-card" ref={root} data-visible={state.visible ? '' : undefined} data-tone={state.tone} className={props.className}>
+    <article data-slot="stat-card" data-us="" ref={root} data-visible={state.visible ? '' : undefined} data-tone={state.tone} className={props.className}>
       <p data-slot="stat-card-label">{state.label}</p>
       <p data-slot="stat-card-value">{state.display}</p>
       <p data-slot="stat-card-delta" data-dir={state.dir}>

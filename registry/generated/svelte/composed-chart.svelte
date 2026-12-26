@@ -36,7 +36,7 @@
   })
 </script>
 
-<figure data-slot="composed-chart" bind:this={root} class={className}>
+<figure data-slot="composed-chart" data-us="" bind:this={root} class={className}>
   <div data-slot="composed-chart-legend" role="group" aria-label="Series">
     {#each view.legend as l (l.id)}
       <button type="button" data-slot="composed-chart-legend-item" data-kind={l.kind} aria-pressed={l.on ? 'true' : 'false'} onclick={() => controller.toggle(l.id)} style:--c={l.color}>

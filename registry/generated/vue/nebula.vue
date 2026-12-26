@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="nebula" ref="root">
+  <div data-slot="nebula" data-us="" ref="root">
     <canvas data-slot="nebula-canvas" aria-hidden="true"></canvas>
     <div data-slot="nebula-content">
       <slot>

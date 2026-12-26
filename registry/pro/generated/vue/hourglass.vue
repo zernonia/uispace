@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="hourglass" ref="root">
+  <div data-slot="hourglass" data-us="" ref="root">
     <canvas data-slot="hourglass-canvas" aria-hidden="true"></canvas>
     <div data-slot="hourglass-content">
       <slot>

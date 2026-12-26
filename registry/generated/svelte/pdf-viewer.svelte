@@ -46,7 +46,7 @@
   })
 </script>
 
-<section data-slot="pdf-viewer" role="group" bind:this={root} aria-label={view.label} data-status={view.status} class={className} style:--height={view.height}>
+<section data-slot="pdf-viewer" role="group" data-us="" bind:this={root} aria-label={view.label} data-status={view.status} class={className} style:--height={view.height}>
   <div data-slot="pdf-viewer-bar">
     <button type="button" data-slot="pdf-viewer-tool" aria-label="Thumbnails" aria-pressed={view.side ? 'true' : 'false'} onclick={() => controller.toggleThumbnails()}>
       <svg viewBox="0 0 16 16" aria-hidden="true">

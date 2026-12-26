@@ -8,7 +8,7 @@ import { createJellyCube } from '@uispace/pro/jelly-cube'
   selector: 'us-jelly-cube',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="jelly-cube" [attr.class]="hostClass()">
+    <div data-slot="jelly-cube" data-us [attr.class]="hostClass()">
       <canvas data-slot="jelly-cube-canvas" aria-hidden="true"></canvas>
       <div data-slot="jelly-cube-content">
         <ng-content>

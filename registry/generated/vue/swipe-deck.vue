@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="swipe-deck">
+  <div data-slot="swipe-deck" data-us="">
     <div data-slot="swipe-deck-stack" ref="stack">
       <article v-for="item in state.cards" :key="item.id" data-slot="swipe-deck-card" data-card="" :data-id="item.id" :style="{ '--swipe-deck-card-color': item.color }">
         <img v-if="item.image" data-slot="swipe-deck-card-image" alt="" draggable="false" decoding="async" :src="item.image" />

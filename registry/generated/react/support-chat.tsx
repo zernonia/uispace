@@ -42,7 +42,7 @@ export function SupportChat(props: SupportChatProps) {
   }, [controller])
 
   return (
-    <section data-slot="support-chat" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="support-chat" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

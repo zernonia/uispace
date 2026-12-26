@@ -34,7 +34,7 @@
   })
 </script>
 
-<section data-slot="notification-list" aria-label="Notifications" bind:this={root} class={className}>
+<section data-slot="notification-list" aria-label="Notifications" data-us="" bind:this={root} class={className}>
   <header data-slot="notification-list-head">
     <h3>{view.heading}</h3>
     <span data-slot="notification-list-count" data-unread={view.unread ? '' : undefined}>{view.count}</span>

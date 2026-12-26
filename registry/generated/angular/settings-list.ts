@@ -11,7 +11,7 @@ import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } fro
   imports: [SegmentedControl, SegmentedControlIndicator, SegmentedControlItem],
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="settings-list" [attr.class]="hostClass()">
+    <div data-slot="settings-list" data-us [attr.class]="hostClass()">
       @for (g of state().groups; track g.id) {
         <section data-slot="settings-list-group">
           <h4>{{ g.label }}</h4>

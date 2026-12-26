@@ -32,7 +32,7 @@ export function TextReveal(props: TextRevealProps) {
   })
 
   return (
-    <span data-slot="text-reveal" ref={root} class={props.class}>
+    <span data-slot="text-reveal" data-us="" ref={root} class={props.class}>
       <span data-slot="sr-only">{state().text}</span>
       <For each={state().parts} keyed={(part: any) => part.key}>
         {(part$: () => any) => (

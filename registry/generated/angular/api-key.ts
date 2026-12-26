@@ -8,7 +8,7 @@ import { createApiKey } from '@uispace/core/api-key'
   selector: 'us-api-key',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="api-key" [attr.data-rolling]="state().rolling ? '' : undefined" [attr.class]="hostClass()">
+    <div data-slot="api-key" data-us [attr.data-rolling]="state().rolling ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="api-key-head">
         <b>{{ state().name }}</b>
         @if (state().created) {

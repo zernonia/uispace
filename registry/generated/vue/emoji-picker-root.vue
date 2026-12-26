@@ -36,7 +36,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="emoji-picker" ref="root" :data-searching="state.searching ? '' : undefined" :style="{ '--cols': state.columns, '--tab': state.tab, '--tabs': state.tabs.length }">
+  <div data-slot="emoji-picker" data-us="" ref="root" :data-searching="state.searching ? '' : undefined" :style="{ '--cols': state.columns, '--tab': state.tab, '--tabs': state.tabs.length }">
     <slot>
 
     </slot>

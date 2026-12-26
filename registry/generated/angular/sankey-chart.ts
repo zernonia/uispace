@@ -8,7 +8,7 @@ import { createSankeyChart, type SankeyStop, type SankeyFlow } from '@uispace/co
   selector: 'us-sankey-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="sankey-chart" role="group" [attr.aria-label]="state().summary" [attr.data-shown]="state().shown ? '' : undefined" [attr.data-busy]="state().busy ? '' : undefined" [attr.class]="hostClass()" (pointerleave)="controller.highlight('')">
+    <figure data-slot="sankey-chart" role="group" data-us [attr.aria-label]="state().summary" [attr.data-shown]="state().shown ? '' : undefined" [attr.data-busy]="state().busy ? '' : undefined" [attr.class]="hostClass()" (pointerleave)="controller.highlight('')">
       <svg data-slot="sankey-chart-flows" viewBox="0 0 1000 460" preserveAspectRatio="none" aria-hidden="true">
         @for (l of state().links; track l.id) {
           <g data-slot="sankey-chart-flow" [attr.data-lit]="l.lit ? '' : undefined" [attr.data-dim]="l.dim ? '' : undefined" (pointerenter)="controller.highlight(l.id)" [style.--c]="l.color" [style.--late]="l.late">

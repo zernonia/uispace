@@ -25,7 +25,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <span data-slot="scramble-text" ref="root">
+  <span data-slot="scramble-text" data-us="" ref="root">
     <span data-slot="sr-only">{{ state.text }}</span>
     <span v-for="char in state.chars" :key="char.key" data-slot="scramble-text-char" aria-hidden="true" :data-settled="char.settled ? '' : undefined">{{ char.char }}</span>
   </span>

@@ -17,7 +17,7 @@ import { footer, menus, plans, platforms, story, studios, tiles, voices, themeSt
   selector: 'app-design-tool',
   imports: [NavbarMega, HeroCentered, LogosMarquee, FeaturesBento, FeaturesScroll, TestimonialsMarquee, PricingToggle, CtaDownload, FooterNewsletter, IridescentKnot, GradientMesh],
   template: `
-    <main data-template="design-tool" data-us-scheme="dark" [attr.style]="themeStyle">
+    <main data-template="design-tool" data-us="" data-us-scheme="dark" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-navbar-mega [brand]="'Prismatic'" [menus]="menus" [links]="['Pricing', 'Enterprise']" [cta]="'Start designing'"></us-navbar-mega></div>
       <div data-slot="template-section" data-backdrop="iridescent-knot">
         <us-iridescent-knot [speed]="0.5"></us-iridescent-knot>

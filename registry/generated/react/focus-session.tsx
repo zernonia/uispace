@@ -38,7 +38,7 @@ export function FocusSession(props: FocusSessionProps) {
   }, [controller])
 
   return (
-    <section data-slot="focus-session" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="focus-session" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

@@ -8,7 +8,7 @@ import { createGearTrain } from '@uispace/pro/gear-train'
   selector: 'us-gear-train',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="gear-train" [attr.class]="hostClass()">
+    <div data-slot="gear-train" data-us [attr.class]="hostClass()">
       <canvas data-slot="gear-train-canvas" aria-hidden="true"></canvas>
       <div data-slot="gear-train-content">
         <ng-content>

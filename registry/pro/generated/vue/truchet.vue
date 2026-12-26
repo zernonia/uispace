@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="truchet" ref="root">
+  <div data-slot="truchet" data-us="" ref="root">
     <canvas data-slot="truchet-canvas" aria-hidden="true"></canvas>
     <div data-slot="truchet-content">
       <slot>

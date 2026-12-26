@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <ol data-slot="steps" ref="root">
+  <ol data-slot="steps" data-us="" ref="root">
     <span data-slot="steps-line" aria-hidden="true"></span>
     <li v-for="step in state.steps" :key="step.id" data-slot="steps-item" :data-status="step.status" :aria-current="step.status === 'current' ? 'step' : undefined">
       <span data-slot="steps-dot">{{ step.number }}</span>

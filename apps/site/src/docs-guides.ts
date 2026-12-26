@@ -30,7 +30,7 @@ export function cli() {
     <div class="dp-tree-row in1 add"><span>${icon('file')}</span>components.json <i>registries</i></div>
     <div class="dp-tree-row in1 add"><span>${icon('package')}</span>package.json <i>+ @uispace/core, animejs</i></div>
     <div class="dp-tree-row in1"><span>${icon('tree')}</span>src/</div>
-    <div class="dp-tree-row in2 add"><span>${icon('palette')}</span>app.css <i>@import "@uispace/theme"</i></div>
+    <div class="dp-tree-row in2 add"><span>${icon('palette')}</span>app.css <i>@import "@uispace/theme/scoped"</i></div>
     <div class="dp-tree-row in2"><span>${icon('tree')}</span>components/uispace/</div>
     <div class="dp-tree-row in3 new"><span>${icon('file')}</span>pricing-slider.tsx <i>new</i></div>
   </div>`

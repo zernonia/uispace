@@ -34,7 +34,7 @@ export function SnowGlobe(props: SnowGlobeProps) {
   })
 
   return (
-    <div data-slot="snow-globe" ref={root} class={props.class}>
+    <div data-slot="snow-globe" data-us="" ref={root} class={props.class}>
       <canvas data-slot="snow-globe-canvas" aria-hidden="true"></canvas>
       <div data-slot="snow-globe-content">{props.children}</div>
     </div>

@@ -13,7 +13,7 @@ import { faqs, footer, how, nav, numbers, reviews, tours, theme } from './conten
 // Adventure tours: Stormfront, storm-chasing tours on the Great Plains: a tornado twisting behind the hero, numbers, how a day goes, dates with seats left, guests’ words and honest answers.
 export function StormToursPage() {
   return (
-    <main data-template="storm-tours" data-us-scheme="dark" style={theme as CSSProperties}>
+    <main data-template="storm-tours" data-us="" data-us-scheme="dark" style={theme as CSSProperties}>
       <div data-slot="template-section"><Navbar brand={'Stormfront'} links={nav} value={'tours'} cta={'Book a seat'} /></div>
       <div data-slot="template-section" data-backdrop="tornado">
         <Tornado speed={0.6} />

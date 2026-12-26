@@ -34,7 +34,7 @@ export function CodeRain(props: CodeRainProps) {
   })
 
   return (
-    <div data-slot="code-rain" ref={root} class={props.class}>
+    <div data-slot="code-rain" data-us="" ref={root} class={props.class}>
       <canvas data-slot="code-rain-canvas" aria-hidden="true"></canvas>
       <div data-slot="code-rain-content">{props.children}</div>
     </div>

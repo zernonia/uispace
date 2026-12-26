@@ -54,7 +54,7 @@
   })
 </script>
 
-<section data-slot="hero-answer" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="hero-answer" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="hero-answer-copy">
     <h1>{view.heading}</h1>
     {#if view.subheading}

@@ -62,6 +62,7 @@ export class NavbarElement extends HTMLElement {
     const n0 = document.createElement('header')
     n0.setAttribute('data-slot', "navbar")
     n0.setAttribute('data-block', "")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('div')
     n1.setAttribute('data-slot', "navbar-bar")

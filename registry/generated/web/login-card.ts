@@ -72,6 +72,7 @@ export class LoginCardElement extends HTMLElement {
     n0.setAttribute('data-slot', "login-card")
     n0.setAttribute('data-block', "")
     n0.setAttribute('novalidate', "")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('span')
     n1.setAttribute('data-slot', "login-card-logo")

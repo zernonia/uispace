@@ -18,7 +18,7 @@ import { compare, footer, journey, launches, menus, numbers, tiers, voices, them
 export function Example() {
   return (
     <div data-slot="template-page">
-      <main data-template="space-travel" data-us-scheme="dark" style={theme as CSSProperties}>
+      <main data-template="space-travel" data-us="" data-us-scheme="dark" style={theme as CSSProperties}>
         <div data-slot="template-section"><NavbarMega brand={'ORBITAL'} menus={menus} links={['Safety', 'Crew']} cta={'Reserve a seat'} /></div>
         <div data-slot="template-section" data-backdrop="black-hole">
           <BlackHole speed={0.6} />

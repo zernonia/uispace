@@ -8,7 +8,7 @@ import { createRelativeTime } from '@uispace/core/relative-time'
   selector: 'us-relative-time',
   host: { style: 'display: contents' },
   template: `
-    <time data-slot="relative-time" [attr.datetime]="state().iso" [attr.title]="state().title" [attr.class]="hostClass()">{{ state().text }}</time>
+    <time data-slot="relative-time" data-us [attr.datetime]="state().iso" [attr.title]="state().title" [attr.class]="hostClass()">{{ state().text }}</time>
   `,
 })
 export class RelativeTime {

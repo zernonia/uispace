@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="compare-slider" tabindex="0" role="slider" aria-label="Before and after" aria-valuemin="0" aria-valuemax="100" bind:this={root} aria-valuenow={view.rounded} aria-valuetext={view.label} class={className}>
+<div data-slot="compare-slider" tabindex="0" role="slider" aria-label="Before and after" aria-valuemin="0" aria-valuemax="100" data-us="" bind:this={root} aria-valuenow={view.rounded} aria-valuetext={view.label} class={className}>
   <div data-slot="compare-slider-after">{@render after?.()}</div>
   <div data-slot="compare-slider-before">{@render before?.()}</div>
   <span data-slot="compare-slider-handle" aria-hidden="true"></span>

@@ -32,7 +32,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure data-slot="barcode" ref="root" :data-invalid="state.ok ? undefined : ''">
+  <figure data-slot="barcode" data-us="" ref="root" :data-invalid="state.ok ? undefined : ''">
     <template v-if="state.ok">
       <svg data-slot="barcode-bars" preserveAspectRatio="none" role="img" :viewBox="state.box" :aria-label="state.label" :style="{ '--w': state.width }">
         <rect v-for="b in state.bars" :key="b.id" y="0" height="60" :x="b.x" :width="b.w" :style="{ '--d': b.d }"></rect>

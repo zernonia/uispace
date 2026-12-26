@@ -8,7 +8,7 @@ import { createTerminal, type TerminalLine } from '@uispace/core/terminal'
   selector: 'us-terminal',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="terminal" [attr.data-done]="state().done ? '' : undefined" [attr.class]="hostClass()">
+    <div data-slot="terminal" data-us [attr.data-done]="state().done ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="terminal-bar">
         <span data-slot="terminal-dots" aria-hidden="true"></span>
         <span data-slot="terminal-title">{{ state().title }}</span>

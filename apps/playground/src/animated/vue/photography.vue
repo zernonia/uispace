@@ -15,7 +15,7 @@ import { footer, nav, offers, stories, ways, words, theme } from '../template-co
 
 <template>
   <div data-slot="template-page">
-    <main data-template="photography" data-us-scheme="dark" :style="theme">
+    <main data-template="photography" data-us="" data-us-scheme="dark" :style="theme">
       <div data-slot="template-section"><Navbar :brand="'Afterlight'" :links="nav" :value="'stories'" :cta="'Shop prints'" /></div>
       <div data-slot="template-section" data-backdrop="horizon-sun">
         <HorizonSun :speed="0.5" />

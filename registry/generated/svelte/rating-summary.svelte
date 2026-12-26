@@ -32,7 +32,7 @@
   })
 </script>
 
-<section data-slot="rating-summary" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="rating-summary" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="rating-summary-score">
     <b>{view.average}</b>
     <span data-slot="rating-summary-stars" role="img" aria-label={view.aria}>

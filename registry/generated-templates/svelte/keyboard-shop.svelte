@@ -12,7 +12,7 @@
   import { boards, cart, footer, menus, points, reviews, shipping, versus, themeStyle } from './content'
 </script>
 
-<main data-template="keyboard-shop" data-us-scheme="dark" style={themeStyle}>
+<main data-template="keyboard-shop" data-us="" data-us-scheme="dark" style={themeStyle}>
   <div data-slot="template-section"><NavbarMega brand={'keystroke'} menus={menus} links={['Sound tests', 'Build guide']} cta={'Shop boards'} /></div>
   <div data-slot="template-section" data-backdrop="keycaps">
     <Keycaps speed={0.6} />

@@ -34,7 +34,7 @@ export function PlasmaBall(props: PlasmaBallProps) {
   })
 
   return (
-    <div data-slot="plasma-ball" ref={root} class={props.class}>
+    <div data-slot="plasma-ball" data-us="" ref={root} class={props.class}>
       <canvas data-slot="plasma-ball-canvas" aria-hidden="true"></canvas>
       <div data-slot="plasma-ball-content">{props.children}</div>
     </div>

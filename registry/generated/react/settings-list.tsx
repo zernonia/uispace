@@ -31,7 +31,7 @@ export function SettingsList(props: SettingsListProps) {
   }, [controller])
 
   return (
-    <div data-slot="settings-list" ref={root} className={props.className}>
+    <div data-slot="settings-list" data-us="" ref={root} className={props.className}>
       {state.groups.map((g) => (
         <section key={g.id} data-slot="settings-list-group">
           <h4>{g.label}</h4>

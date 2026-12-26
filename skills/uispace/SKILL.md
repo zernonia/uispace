@@ -64,8 +64,10 @@ The CLI writes the file, installs the packages and adds the theme import.
 1. Install the item's `dependencies` exactly as listed (usually `@uispace/core`, `@uispace/theme`
    and `animejs`; a primitive's UI SDK package; `@uispace/web` for Web Components; tile maps
    pin `maplibre-gl@5`).
-2. Load the theme once, from the global stylesheet: `@import "@uispace/theme";` (the CLIs add
-   this line; a CSS import in a `.ts` entry file fails TypeScript 6 without a declaration).
+2. Load the theme once, from the global stylesheet: `@import "@uispace/theme";` (a CSS import in
+   a `.ts` entry file fails TypeScript 6 without a declaration). In a project with another
+   component library (shadcn/ui, Nuxt UI…) use `@import "@uispace/theme/scoped";`, which the CLIs
+   add: it styles only uispace components. Never load both.
 3. Write the item's files at their `path`, exactly as given, then do the same for every slug in
    its `uses` (and a template's `blocks`): those are the uispace components its files import.
 4. Use it with the props and events from its page.
@@ -78,7 +80,9 @@ behaviour belongs to `@uispace/core`, and the adapter only mounts it.
 Restyle with CSS, not by editing the component:
 
 - **Tokens**: colours, radius and motion are CSS variables (`--ui-primary`, `--ui-radius`,
-  `--us-spring-bouncy`, …). Set them on `:root` or on any element to restyle a part of the page.
+  `--us-spring-bouncy`, …). Set them on `:root, [data-us]`: `:root` for
+  `@uispace/theme`, `[data-us]` for `@uispace/theme/scoped`. To restyle a part of the page, set
+  them on an element around it (with the scoped theme, one that has `data-us`).
 - **A class**: every component takes `className` (React) or `class` (the rest) and puts it on its
   root. No `cn()` or `tailwind-merge`: the component carries no classes of its own to merge with.
 - **Parts**: every part has a `data-slot`, e.g. `[data-slot="pricing-slider-thumb"]`; a part that is

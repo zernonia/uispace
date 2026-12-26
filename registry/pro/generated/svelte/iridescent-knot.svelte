@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="iridescent-knot" bind:this={root} class={className}>
+<div data-slot="iridescent-knot" data-us="" bind:this={root} class={className}>
   <canvas data-slot="iridescent-knot-canvas" aria-hidden="true"></canvas>
   <div data-slot="iridescent-knot-content">{@render children?.()}</div>
 </div>

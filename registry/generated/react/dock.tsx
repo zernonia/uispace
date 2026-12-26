@@ -29,7 +29,7 @@ export function Dock(props: DockProps) {
   }, [controller])
 
   return (
-    <nav data-slot="dock" ref={root} className={props.className}>
+    <nav data-slot="dock" data-us="" ref={root} className={props.className}>
       {state.items.map((item) => (
         <button key={item.id} type="button" data-slot="dock-item" data-id={item.id} aria-label={item.label} onClick={() => controller.select(item.id)} style={{ '--dock-color': item.color } as CSSProperties}>
           <span data-slot="dock-icon" aria-hidden="true">{item.icon}</span>

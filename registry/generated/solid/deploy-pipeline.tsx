@@ -34,7 +34,7 @@ export function DeployPipeline(props: DeployPipelineProps) {
   })
 
   return (
-    <section data-slot="deploy-pipeline" ref={root} data-running={state().running ? '' : undefined} data-failed={state().failed ? '' : undefined} data-done={state().done ? '' : undefined} class={props.class}>
+    <section data-slot="deploy-pipeline" data-us="" ref={root} data-running={state().running ? '' : undefined} data-failed={state().failed ? '' : undefined} data-done={state().done ? '' : undefined} class={props.class}>
       <header data-slot="deploy-pipeline-head">
         <p aria-live="polite">{state().summary}</p>
         <button type="button" data-slot="button" data-variant="solid" data-size="sm" disabled={state().running} onClick={() => controller.deploy()}>{state().action}</button>

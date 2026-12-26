@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="isometric-city" ref="root">
+  <div data-slot="isometric-city" data-us="" ref="root">
     <canvas data-slot="isometric-city-canvas" aria-hidden="true"></canvas>
     <div data-slot="isometric-city-content">
       <slot>

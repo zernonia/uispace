@@ -43,6 +43,7 @@ export class CompareSliderElement extends HTMLElement {
     n0.setAttribute('aria-label', "Before and after")
     n0.setAttribute('aria-valuemin', "0")
     n0.setAttribute('aria-valuemax', "100")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('div')
     n1.setAttribute('data-slot', "compare-slider-after")

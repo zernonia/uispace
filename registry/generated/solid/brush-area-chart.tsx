@@ -40,7 +40,7 @@ export function BrushAreaChart(props: BrushAreaChartProps) {
   })
 
   return (
-    <figure data-slot="brush-area-chart" ref={root} data-dragging={state().dragging || undefined} class={props.class}>
+    <figure data-slot="brush-area-chart" data-us="" ref={root} data-dragging={state().dragging || undefined} class={props.class}>
       <div data-slot="brush-area-chart-legend" role="group" aria-label="Series">
         <For each={state().legend} keyed={(l: any) => l.id}>
           {(l$: () => any) => (

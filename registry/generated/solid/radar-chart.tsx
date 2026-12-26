@@ -38,7 +38,7 @@ export function RadarChart(props: RadarChartProps) {
   })
 
   return (
-    <figure data-slot="radar-chart" ref={root} class={props.class}>
+    <figure data-slot="radar-chart" data-us="" ref={root} class={props.class}>
       <div data-slot="radar-chart-legend" role="group" aria-label="Series">
         <For each={state().legend} keyed={(l: any) => l.id}>
           {(l$: () => any) => (

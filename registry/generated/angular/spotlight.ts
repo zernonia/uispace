@@ -8,7 +8,7 @@ import { createSpotlight, type SpotlightItem } from '@uispace/core/spotlight'
   selector: 'us-spotlight',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="spotlight" [attr.class]="hostClass()">
+    <div data-slot="spotlight" data-us [attr.class]="hostClass()">
       @for (item of state().items; track item.id) {
         <article data-slot="spotlight-card">
           @if (item.icon) {

@@ -14,7 +14,7 @@ import { faqs, footer, nav, nights, stalls, traders, theme } from './content'
 // Night market: Lantern Row, a monthly night market by the canal: lanterns rising behind the hero, a countdown to the next night, dates, what is on, the traders and fireflies over the footer.
 export function NightMarketPage() {
   return (
-    <main data-template="night-market" data-us-scheme="dark" style={theme as CSSProperties}>
+    <main data-template="night-market" data-us="" data-us-scheme="dark" style={theme as CSSProperties}>
       <div data-slot="template-section"><Navbar brand={'Lantern Row'} links={nav} value={'nights'} cta={'Next night'} /></div>
       <div data-slot="template-section" data-backdrop="lanterns">
         <Lanterns speed={0.6} />

@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure data-slot="composed-chart" ref="root">
+  <figure data-slot="composed-chart" data-us="" ref="root">
     <div data-slot="composed-chart-legend" role="group" aria-label="Series">
       <button v-for="l in state.legend" :key="l.id" type="button" data-slot="composed-chart-legend-item" :data-kind="l.kind" :aria-pressed="l.on ? 'true' : 'false'" @click="controller.toggle(l.id)" :style="{ '--c': l.color }">
         <span data-slot="composed-chart-swatch" aria-hidden="true"></span>

@@ -8,7 +8,7 @@ import { createDynamicIsland, type IslandActivity } from '@uispace/core/dynamic-
   selector: 'us-dynamic-island',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="dynamic-island" role="region" [attr.aria-label]="state().label" [attr.class]="hostClass()">
+    <div data-slot="dynamic-island" role="region" data-us [attr.aria-label]="state().label" [attr.class]="hostClass()">
       <div data-slot="dynamic-island-shell" [attr.data-open]="state().open ? '' : undefined" [attr.data-kind]="state().kind">
         @for (f of state().faces; track f.id) {
           <div data-slot="dynamic-island-face" [attr.data-face]="state().open ? 'full' : state().has ? 'small' : 'rest'">

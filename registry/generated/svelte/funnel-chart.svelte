@@ -30,7 +30,7 @@
   })
 </script>
 
-<figure data-slot="funnel-chart" bind:this={root} class={className}>
+<figure data-slot="funnel-chart" data-us="" bind:this={root} class={className}>
   <ol data-slot="funnel-chart-stages">
     {#each view.stages as st (st.id)}
       <li data-slot="funnel-chart-stage" style:--i={st.index} style:--w={st.width}>

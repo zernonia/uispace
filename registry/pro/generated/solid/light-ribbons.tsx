@@ -34,7 +34,7 @@ export function LightRibbons(props: LightRibbonsProps) {
   })
 
   return (
-    <div data-slot="light-ribbons" ref={root} class={props.class}>
+    <div data-slot="light-ribbons" data-us="" ref={root} class={props.class}>
       <canvas data-slot="light-ribbons-canvas" aria-hidden="true"></canvas>
       <div data-slot="light-ribbons-content">{props.children}</div>
     </div>

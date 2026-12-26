@@ -66,7 +66,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <span data-slot="persona" ref="root" :data-status="state.status" :style="{ '--persona-size': state.size }">
+  <span data-slot="persona" data-us="" ref="root" :data-status="state.status" :style="{ '--persona-size': state.size }">
     <img data-slot="persona-picture" draggable="false" :src="state.src" :alt="state.alt" />
   </span>
 </template>

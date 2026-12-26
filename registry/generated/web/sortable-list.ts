@@ -36,6 +36,7 @@ export class SortableListElement extends HTMLElement {
     let root!: HTMLElement
     const n0 = document.createElement('ul')
     n0.setAttribute('data-slot', "sortable-list")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createComment('each')
     const n1list = keyed(n1, (item: any) => item.id, (item: any) => {

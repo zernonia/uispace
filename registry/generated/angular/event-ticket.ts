@@ -8,7 +8,7 @@ import { createEventTicket } from '@uispace/core/event-ticket'
   selector: 'us-event-ticket',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="event-ticket" [attr.data-torn]="state().torn ? '' : undefined" [attr.class]="hostClass()" [style.--hue]="state().hue">
+    <div data-slot="event-ticket" data-us [attr.data-torn]="state().torn ? '' : undefined" [attr.class]="hostClass()" [style.--hue]="state().hue">
       <div data-slot="event-ticket-card">
         <div data-slot="event-ticket-main">
           <small data-slot="event-ticket-kicker">Admit one</small>

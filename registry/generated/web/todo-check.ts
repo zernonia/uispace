@@ -36,6 +36,7 @@ export class TodoCheckElement extends HTMLElement {
     let root!: HTMLElement
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "todo-check")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('ul')
     n1.setAttribute('data-slot', "todo-check-list")

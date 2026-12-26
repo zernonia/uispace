@@ -70,6 +70,7 @@ export class ImageLensElement extends HTMLElement {
     n0.setAttribute('data-slot', "image-lens")
     n0.setAttribute('tabindex', "0")
     n0.setAttribute('role', "group")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('img')
     n1.setAttribute('data-slot', "image-lens-picture")

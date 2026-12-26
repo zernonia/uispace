@@ -17,7 +17,7 @@ import { courses, faqs, footer, library, nav, plans, voices, words, themeStyle }
   selector: 'app-coding-school',
   imports: [Navbar, HeroRotating, FeaturesTabs, ResourceLibrary, TestimonialsMarquee, PricingToggle, FaqSearch, CtaBanner, FooterNewsletter, JuliaFractal, Truchet],
   template: `
-    <main data-template="coding-school" data-us-scheme="dark" [attr.style]="themeStyle">
+    <main data-template="coding-school" data-us="" data-us-scheme="dark" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-navbar [brand]="'fractal.school'" [links]="nav" [value]="'courses'" [cta]="'Enrol'"></us-navbar></div>
       <div data-slot="template-section" data-backdrop="julia-fractal">
         <us-julia-fractal [speed]="0.5"></us-julia-fractal>

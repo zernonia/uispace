@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="dashboard-activity" data-block="" ref="root" :data-visible="state.visible ? '' : undefined" :data-live="state.live ? '' : undefined">
+  <section data-slot="dashboard-activity" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined" :data-live="state.live ? '' : undefined">
     <div data-slot="dashboard-activity-card">
       <header data-slot="dashboard-activity-head">
         <h2>{{ state.heading }}</h2>

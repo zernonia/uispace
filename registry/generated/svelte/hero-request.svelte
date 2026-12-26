@@ -61,7 +61,7 @@
   })
 </script>
 
-<section data-slot="hero-request" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="hero-request" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="hero-request-layout">
     <div data-slot="hero-request-copy">
       <h1>{view.heading}</h1>

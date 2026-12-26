@@ -36,7 +36,7 @@
   })
 </script>
 
-<figure data-slot="pyramid-chart" bind:this={root} class={className}>
+<figure data-slot="pyramid-chart" data-us="" bind:this={root} class={className}>
   <div data-slot="pyramid-chart-sides" role="group" aria-label="Sides">
     {#each view.sides as s (s.id)}
       <button type="button" data-slot="pyramid-chart-side" data-side={s.id} aria-pressed={s.on ? 'true' : 'false'} onclick={() => controller.toggle(s.id)} style:--c={s.color}>

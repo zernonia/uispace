@@ -8,7 +8,7 @@ import { createSignaturePad } from '@uispace/core/signature-pad'
   selector: 'us-signature-pad',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="signature-pad" [attr.data-empty-pad]="state().empty ? '' : undefined" [attr.class]="hostClass()">
+    <div data-slot="signature-pad" data-us [attr.data-empty-pad]="state().empty ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="signature-pad-surface" role="img" [attr.aria-label]="state().empty ? 'Signature, empty' : 'Signature'">
         <canvas data-slot="signature-pad-canvas" aria-hidden="true"></canvas>
       </div>

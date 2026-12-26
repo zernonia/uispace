@@ -26,7 +26,7 @@ export function Ferrofluid(props: FerrofluidProps) {
   }, [controller])
 
   return (
-    <div data-slot="ferrofluid" ref={root} className={props.className}>
+    <div data-slot="ferrofluid" data-us="" ref={root} className={props.className}>
       <canvas data-slot="ferrofluid-canvas" aria-hidden="true"></canvas>
       <div data-slot="ferrofluid-content">{props.children}</div>
     </div>

@@ -8,7 +8,7 @@ import { createNeonSign } from '@uispace/pro/neon-sign'
   selector: 'us-neon-sign',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="neon-sign" [attr.class]="hostClass()">
+    <div data-slot="neon-sign" data-us [attr.class]="hostClass()">
       <canvas data-slot="neon-sign-canvas" aria-hidden="true"></canvas>
       <div data-slot="neon-sign-content">
         <ng-content>

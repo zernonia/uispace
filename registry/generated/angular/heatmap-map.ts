@@ -8,7 +8,7 @@ import { createHeatmapMap, type MapPoint, type LngLat, type MapInstance } from '
   selector: 'us-heatmap-map',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="heatmap-map" role="group" [attr.aria-label]="state().summary" [attr.data-ready]="state().ready ? '' : undefined" [attr.data-globe]="state().globe ? '' : undefined" [attr.class]="hostClass()">
+    <div data-slot="heatmap-map" role="group" data-us [attr.aria-label]="state().summary" [attr.data-ready]="state().ready ? '' : undefined" [attr.data-globe]="state().globe ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="heatmap-map-canvas"></div>
       <div data-slot="heatmap-map-legend">
         <p>

@@ -36,7 +36,7 @@
   })
 </script>
 
-<figure data-slot="heatmap-chart" bind:this={root} data-shown={view.shown ? '' : undefined} class={className} style:--weeks={view.weeks}>
+<figure data-slot="heatmap-chart" data-us="" bind:this={root} data-shown={view.shown ? '' : undefined} class={className} style:--weeks={view.weeks}>
   <div data-slot="heatmap-chart-scroll">
     <div data-slot="heatmap-chart-months" aria-hidden="true">
       {#each view.months as m (m.id)}

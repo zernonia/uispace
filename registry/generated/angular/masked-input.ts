@@ -8,7 +8,7 @@ import { createMaskedInput, type MaskPreset } from '@uispace/core/masked-input'
   selector: 'us-masked-input',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="masked-input" [attr.data-complete]="state().complete ? '' : undefined" [attr.class]="hostClass()">
+    <div data-slot="masked-input" data-us [attr.data-complete]="state().complete ? '' : undefined" [attr.class]="hostClass()">
       @if (state().before) {
         <span data-slot="masked-input-unit" aria-hidden="true">{{ state().before }}</span>
       }

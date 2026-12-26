@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="dna-helix" ref="root">
+  <div data-slot="dna-helix" data-us="" ref="root">
     <canvas data-slot="dna-helix-canvas" aria-hidden="true"></canvas>
     <div data-slot="dna-helix-content">
       <slot>

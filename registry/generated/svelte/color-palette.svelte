@@ -32,7 +32,7 @@
   })
 </script>
 
-<div data-slot="color-palette" bind:this={root} class={className}>
+<div data-slot="color-palette" data-us="" bind:this={root} class={className}>
   {#if view.heading}
     <p data-slot="color-palette-title">{view.heading}</p>
   {/if}

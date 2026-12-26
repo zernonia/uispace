@@ -8,7 +8,7 @@ import { createPlasmaBall } from '@uispace/pro/plasma-ball'
   selector: 'us-plasma-ball',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="plasma-ball" [attr.class]="hostClass()">
+    <div data-slot="plasma-ball" data-us [attr.class]="hostClass()">
       <canvas data-slot="plasma-ball-canvas" aria-hidden="true"></canvas>
       <div data-slot="plasma-ball-content">
         <ng-content>

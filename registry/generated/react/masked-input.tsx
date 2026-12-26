@@ -41,7 +41,7 @@ export function MaskedInput(props: MaskedInputProps) {
   }, [controller])
 
   return (
-    <div data-slot="masked-input" ref={root} data-complete={state.complete ? '' : undefined} className={props.className}>
+    <div data-slot="masked-input" data-us="" ref={root} data-complete={state.complete ? '' : undefined} className={props.className}>
       {state.before ? (
         <span data-slot="masked-input-unit" aria-hidden="true">{state.before}</span>
       ) : null}

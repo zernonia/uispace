@@ -33,7 +33,7 @@
   })
 </script>
 
-<div data-slot="image-zoom" bind:this={root} data-active={view.active ? '' : undefined} class={className}>
+<div data-slot="image-zoom" data-us="" bind:this={root} data-active={view.active ? '' : undefined} class={className}>
   <img data-slot="image-zoom-image" draggable="false" src={view.src} alt={view.alt} />
   {#if view.active}
     <div data-slot="image-zoom-lens" aria-hidden="true"><span data-slot="image-zoom-level">{view.zoom}×</span></div>

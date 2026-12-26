@@ -8,7 +8,7 @@ import { createTestimonialsGrid, type Review } from '@uispace/core/blocks/testim
   selector: 'us-testimonials-grid',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="testimonials-grid" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="testimonials-grid" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
       <div data-slot="testimonials-grid-wall">
         @for (c of state().cards; track c.id) {

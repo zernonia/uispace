@@ -53,7 +53,7 @@
   })
 </script>
 
-<figure data-slot="globe-map" bind:this={root} data-dragging={view.dragging ? '' : undefined} class={className}>
+<figure data-slot="globe-map" data-us="" bind:this={root} data-dragging={view.dragging ? '' : undefined} class={className}>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div data-slot="globe-map-plot" tabindex="0" role="application" aria-roledescription="map" aria-label={view.summary}>
     <canvas data-slot="globe-map-canvas" aria-hidden="true"></canvas>

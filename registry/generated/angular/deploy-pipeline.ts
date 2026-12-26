@@ -8,7 +8,7 @@ import { createDeployPipeline, type Stage } from '@uispace/core/deploy-pipeline'
   selector: 'us-deploy-pipeline',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="deploy-pipeline" [attr.data-running]="state().running ? '' : undefined" [attr.data-failed]="state().failed ? '' : undefined" [attr.data-done]="state().done ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="deploy-pipeline" data-us [attr.data-running]="state().running ? '' : undefined" [attr.data-failed]="state().failed ? '' : undefined" [attr.data-done]="state().done ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="deploy-pipeline-head">
         <p aria-live="polite">{{ state().summary }}</p>
         <button type="button" data-slot="button" data-variant="solid" data-size="sm" [disabled]="state().running" (click)="controller.deploy()">{{ state().action }}</button>

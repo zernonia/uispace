@@ -46,7 +46,7 @@
   })
 </script>
 
-<section data-slot="onboarding-welcome" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="onboarding-welcome" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="onboarding-welcome-card" data-last={view.last ? '' : undefined}>
     <div data-slot="onboarding-welcome-top">
       <span data-slot="onboarding-welcome-progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-label="Progress" aria-valuenow={view.step + 1} style:--pct={view.pct}></span>

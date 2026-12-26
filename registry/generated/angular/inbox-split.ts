@@ -8,7 +8,7 @@ import { createInboxSplit, type Mail } from '@uispace/core/blocks/inbox-split'
   selector: 'us-inbox-split',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="inbox-split" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="inbox-split" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="inbox-split-app" [attr.data-shown]="state().shown ? '' : undefined">
         <div data-slot="inbox-split-list">
           <header><h2>Inbox</h2><small>{{ state().unread }} unread</small></header>

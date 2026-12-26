@@ -35,7 +35,7 @@
   })
 </script>
 
-<section data-slot="integrations-grid" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="integrations-grid" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
   <div data-slot="integrations-grid-toolbar">
     <div data-slot="integrations-grid-field">

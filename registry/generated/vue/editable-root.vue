@@ -32,7 +32,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="editable" ref="root" :data-editing="state.editing ? '' : undefined">
+  <div data-slot="editable" data-us="" ref="root" :data-editing="state.editing ? '' : undefined">
     <slot>
 
     </slot>

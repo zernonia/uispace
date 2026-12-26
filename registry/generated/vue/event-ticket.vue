@@ -39,7 +39,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="event-ticket" ref="root" :data-torn="state.torn ? '' : undefined" :style="{ '--hue': state.hue }">
+  <div data-slot="event-ticket" data-us="" ref="root" :data-torn="state.torn ? '' : undefined" :style="{ '--hue': state.hue }">
     <div data-slot="event-ticket-card">
       <div data-slot="event-ticket-main">
         <small data-slot="event-ticket-kicker">Admit one</small>

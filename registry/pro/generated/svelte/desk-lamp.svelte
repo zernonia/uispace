@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="desk-lamp" bind:this={root} class={className}>
+<div data-slot="desk-lamp" data-us="" bind:this={root} class={className}>
   <canvas data-slot="desk-lamp-canvas" aria-hidden="true"></canvas>
   <div data-slot="desk-lamp-content">{@render children?.()}</div>
 </div>

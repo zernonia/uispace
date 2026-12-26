@@ -8,7 +8,7 @@ import { createGlobe } from '@uispace/pro/globe'
   selector: 'us-globe',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="globe" role="img" aria-label="A spinning globe" [attr.class]="hostClass()">
+    <div data-slot="globe" role="img" aria-label="A spinning globe" data-us [attr.class]="hostClass()">
       <canvas data-slot="globe-canvas" aria-hidden="true"></canvas>
     </div>
   `,

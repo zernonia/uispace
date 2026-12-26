@@ -85,6 +85,7 @@ export class ToolCallElement extends HTMLElement {
     let root!: HTMLElement
     const n0 = document.createElement('section')
     n0.setAttribute('data-slot', "tool-call")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('button')
     n1.setAttribute('type', "button")

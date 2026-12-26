@@ -36,7 +36,7 @@
   })
 </script>
 
-<section data-slot="faq-search" data-block="" bind:this={root} class={className}>
+<section data-slot="faq-search" data-block="" data-us="" bind:this={root} class={className}>
   <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
   <div data-slot="faq-search-body">
     <div data-slot="faq-search-field">

@@ -8,7 +8,7 @@ import { createOrrery } from '@uispace/pro/orrery'
   selector: 'us-orrery',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="orrery" [attr.class]="hostClass()">
+    <div data-slot="orrery" data-us [attr.class]="hostClass()">
       <canvas data-slot="orrery-canvas" aria-hidden="true"></canvas>
       <div data-slot="orrery-content">
         <ng-content>

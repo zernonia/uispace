@@ -38,7 +38,7 @@ export function PyramidChart(props: PyramidChartProps) {
   })
 
   return (
-    <figure data-slot="pyramid-chart" ref={root} class={props.class}>
+    <figure data-slot="pyramid-chart" data-us="" ref={root} class={props.class}>
       <div data-slot="pyramid-chart-sides" role="group" aria-label="Sides">
         <For each={state().sides} keyed={(s: any) => s.id}>
           {(s$: () => any) => (

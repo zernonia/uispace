@@ -8,7 +8,7 @@ import { createBreathingSphere } from '@uispace/pro/breathing-sphere'
   selector: 'us-breathing-sphere',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="breathing-sphere" [attr.class]="hostClass()">
+    <div data-slot="breathing-sphere" data-us [attr.class]="hostClass()">
       <canvas data-slot="breathing-sphere-canvas" aria-hidden="true"></canvas>
       <div data-slot="breathing-sphere-content">
         <ng-content>

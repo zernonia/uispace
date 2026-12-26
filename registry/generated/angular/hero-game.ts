@@ -8,7 +8,7 @@ import { createHeroGame } from '@uispace/core/blocks/hero-game'
   selector: 'us-hero-game',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="hero-game" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="hero-game" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="hero-game-layout">
         <div data-slot="hero-game-copy">
           <h1>{{ state().heading }}</h1>

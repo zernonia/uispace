@@ -30,7 +30,7 @@
   })
 </script>
 
-<figure data-slot="pie-chart" bind:this={root} class={className}>
+<figure data-slot="pie-chart" data-us="" bind:this={root} class={className}>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div data-slot="pie-chart-plot" tabindex="0" role="application" aria-roledescription="chart" aria-label={view.summary}>
     <svg data-slot="pie-chart-svg" viewBox="0 0 200 200" aria-hidden="true">

@@ -10,7 +10,7 @@ import { createAlert, type AlertVariant } from '@uispace/core/alert'
   selector: 'us-alert',
   host: { style: 'display: contents' },
   template: `
-    <div role="alert" data-slot="alert" [attr.data-variant]="state().variant ?? 'default'" [attr.class]="hostClass()">
+    <div role="alert" data-slot="alert" data-us [attr.data-variant]="state().variant ?? 'default'" [attr.class]="hostClass()">
       <span data-slot="alert-icon" aria-hidden="true">
         <ng-content select="[slot=icon]">
 

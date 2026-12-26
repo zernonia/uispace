@@ -26,7 +26,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="tilt-card" ref="root">
+  <div data-slot="tilt-card" data-us="" ref="root">
     <div data-slot="tilt-card-inner">
       <slot>
 

@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="settings-list" bind:this={root} class={className}>
+<div data-slot="settings-list" data-us="" bind:this={root} class={className}>
   {#each view.groups as g (g.id)}
     <section data-slot="settings-list-group">
       <h4>{g.label}</h4>

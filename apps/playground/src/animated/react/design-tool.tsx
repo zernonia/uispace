@@ -18,7 +18,7 @@ import { footer, menus, plans, platforms, story, studios, tiles, voices, theme }
 export function Example() {
   return (
     <div data-slot="template-page">
-      <main data-template="design-tool" data-us-scheme="dark" style={theme as CSSProperties}>
+      <main data-template="design-tool" data-us="" data-us-scheme="dark" style={theme as CSSProperties}>
         <div data-slot="template-section"><NavbarMega brand={'Prismatic'} menus={menus} links={['Pricing', 'Enterprise']} cta={'Start designing'} /></div>
         <div data-slot="template-section" data-backdrop="iridescent-knot">
           <IridescentKnot speed={0.5} />

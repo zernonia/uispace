@@ -32,7 +32,7 @@ export function StatsCards(props: StatsCardsProps) {
   })
 
   return (
-    <section data-slot="stats-cards" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
+    <section data-slot="stats-cards" data-block="" data-us="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2></header>
       </Show>

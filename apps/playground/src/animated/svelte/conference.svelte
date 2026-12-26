@@ -16,7 +16,7 @@
 </script>
 
 <div data-slot="template-page">
-  <main data-template="conference" data-us-scheme="dark" style={themeStyle}>
+  <main data-template="conference" data-us="" data-us-scheme="dark" style={themeStyle}>
     <div data-slot="template-section"><NavbarMega brand={'ShaderConf'} menus={menus} links={['Sponsors', '2026']} cta={'Get a ticket'} /></div>
     <div data-slot="template-section" data-backdrop="neon-rings">
       <NeonRings />

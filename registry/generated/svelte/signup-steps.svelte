@@ -35,7 +35,7 @@
   })
 </script>
 
-<section data-slot="signup-steps" data-block="" bind:this={root} data-direction={view.direction} class={className}>
+<section data-slot="signup-steps" data-block="" data-us="" bind:this={root} data-direction={view.direction} class={className}>
   <div data-slot="signup-steps-card">
     <h2>{view.title}</h2>
     <ol data-slot="signup-steps-progress">

@@ -11,7 +11,7 @@ import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } fro
   imports: [SegmentedControl, SegmentedControlIndicator, SegmentedControlItem],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="cta-download" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="cta-download" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="cta-download-panel">
         <div data-slot="cta-download-icon" aria-hidden="true"><b>{{ state().mark }}</b></div>
         <div data-slot="cta-download-copy">

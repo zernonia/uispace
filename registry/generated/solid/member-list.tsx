@@ -33,7 +33,7 @@ export function MemberList(props: MemberListProps) {
   })
 
   return (
-    <section data-slot="member-list" ref={root} class={props.class}>
+    <section data-slot="member-list" data-us="" ref={root} class={props.class}>
       <header data-slot="member-list-head"><h3>Members</h3><small>{state().count}</small></header>
       <ul>
         <For each={state().members} keyed={(m: any) => m.id}>

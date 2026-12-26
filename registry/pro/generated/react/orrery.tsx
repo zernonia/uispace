@@ -26,7 +26,7 @@ export function Orrery(props: OrreryProps) {
   }, [controller])
 
   return (
-    <div data-slot="orrery" ref={root} className={props.className}>
+    <div data-slot="orrery" data-us="" ref={root} className={props.className}>
       <canvas data-slot="orrery-canvas" aria-hidden="true"></canvas>
       <div data-slot="orrery-content">{props.children}</div>
     </div>

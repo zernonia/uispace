@@ -8,7 +8,7 @@ import { createRainGlass } from '@uispace/pro/rain-glass'
   selector: 'us-rain-glass',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="rain-glass" [attr.class]="hostClass()">
+    <div data-slot="rain-glass" data-us [attr.class]="hostClass()">
       <canvas data-slot="rain-glass-canvas" aria-hidden="true"></canvas>
       <div data-slot="rain-glass-content">
         <ng-content>

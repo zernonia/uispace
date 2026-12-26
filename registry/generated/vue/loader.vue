@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <span role="status" data-slot="loader" ref="root" :data-size="state.size">
+  <span role="status" data-slot="loader" data-us="" ref="root" :data-size="state.size">
     <span data-slot="loader-art" aria-hidden="true" :data-loader="state.variant" :style="{ '--n': state.count }">
       <i v-for="p in state.parts" :key="p.i" :style="{ '--i': p.i }">{{ p.t }}</i>
     </span>

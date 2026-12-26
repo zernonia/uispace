@@ -43,4 +43,4 @@
   })
 </script>
 
-<aside data-slot="sidebar" bind:this={root} data-collapsed={view.collapsed ? '' : undefined} data-narrow={view.narrow} class={className}>{@render children?.()}</aside>
+<aside data-slot="sidebar" data-us="" bind:this={root} data-collapsed={view.collapsed ? '' : undefined} data-narrow={view.narrow} class={className}>{@render children?.()}</aside>

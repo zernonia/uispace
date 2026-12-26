@@ -11,7 +11,7 @@ import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } fro
   imports: [SegmentedControl, SegmentedControlIndicator, SegmentedControlItem],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="event-calendar" [attr.data-view]="state().view" [attr.data-dragging]="state().dragging ? '' : undefined" [attr.aria-label]="state().title" [attr.class]="hostClass()" [style.--cols]="state().cols" [style.--weeks]="state().weeks" [style.--span]="state().span">
+    <section data-slot="event-calendar" data-us [attr.data-view]="state().view" [attr.data-dragging]="state().dragging ? '' : undefined" [attr.aria-label]="state().title" [attr.class]="hostClass()" [style.--cols]="state().cols" [style.--weeks]="state().weeks" [style.--span]="state().span">
       <header data-slot="event-calendar-bar">
         <h3 data-slot="event-calendar-title" aria-live="polite">{{ state().title }}</h3>
         <div data-slot="event-calendar-nav">

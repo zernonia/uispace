@@ -13,7 +13,7 @@ import { JsonViewer } from './json-viewer'
   imports: [NativeSelect, Spinner, CodeBlock, JsonViewer],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="api-explorer" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="api-explorer" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>

@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="gel-button" ref="root">
+  <div data-slot="gel-button" data-us="" ref="root">
     <canvas data-slot="gel-button-canvas" aria-hidden="true"></canvas>
     <div data-slot="gel-button-content">
       <slot>

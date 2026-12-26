@@ -37,7 +37,7 @@ export function SettingsNotifications(props: SettingsNotificationsProps) {
   })
 
   return (
-    <section data-slot="settings-notifications" data-block="" ref={root} data-visible={state().visible ? '' : undefined} data-paused={state().paused ? '' : undefined} class={props.class}>
+    <section data-slot="settings-notifications" data-block="" data-us="" ref={root} data-visible={state().visible ? '' : undefined} data-paused={state().paused ? '' : undefined} class={props.class}>
       <div data-slot="settings-notifications-card">
         <header>
           <div>

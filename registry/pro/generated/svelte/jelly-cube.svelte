@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="jelly-cube" bind:this={root} class={className}>
+<div data-slot="jelly-cube" data-us="" bind:this={root} class={className}>
   <canvas data-slot="jelly-cube-canvas" aria-hidden="true"></canvas>
   <div data-slot="jelly-cube-content">{@render children?.()}</div>
 </div>

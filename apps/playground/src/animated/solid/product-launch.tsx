@@ -13,7 +13,7 @@ import { bento, faqs, footer, invites, nav, screens, testimonials, week, theme }
 export function Example() {
   return (
     <div data-slot="template-page">
-      <main data-template="product-launch" data-us-scheme="light" style={theme}>
+      <main data-template="product-launch" data-us="" data-us-scheme="light" style={theme}>
         <div data-slot="template-section"><Navbar brand={'Halo'} links={nav} value={'whats-new'} cta={'Get notified'} /></div>
         <div data-slot="template-section"><HeroCalendar heading={'A calendar that protects your time'} days={['Mon', 'Tue', 'Wed', 'Thu', 'Fri']} events={week} subheading={'Mark the hours you need to think. Halo 2.0 moves meetings around them, and tells everyone why.'} button={'Get notified'} note={'One email, the minute it’s live. Free for everyone on Halo 1.'} invites={invites} invite={'Send it a meeting'} hint={'Drag a meeting onto a focus block.'} moved={'{title} moved to {when}. {who} knows why.'} /></div>
         <div data-slot="template-section"><FeaturesShowcase title={'Three things your calendar never did'} items={screens} subtitle={'Pick one, or let it play.'} interval={5000} /></div>

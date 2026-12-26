@@ -34,7 +34,7 @@ export function Voronoi(props: VoronoiProps) {
   })
 
   return (
-    <div data-slot="voronoi" ref={root} class={props.class}>
+    <div data-slot="voronoi" data-us="" ref={root} class={props.class}>
       <canvas data-slot="voronoi-canvas" aria-hidden="true"></canvas>
       <div data-slot="voronoi-content">{props.children}</div>
     </div>

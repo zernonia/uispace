@@ -15,7 +15,7 @@
 </script>
 
 <div data-slot="template-page">
-  <main data-template="ev-charging" data-us-scheme="dark" style={themeStyle}>
+  <main data-template="ev-charging" data-us="" data-us-scheme="dark" style={themeStyle}>
     <div data-slot="template-section"><Navbar brand={'Volta'} links={[{ id: 'charge', label: 'Charge' }, { id: 'hubs', label: 'Hubs' }, { id: 'fleet', label: 'Fleet' }]} value={'charge'} cta={'Get the app'} /></div>
     <div data-slot="template-section" data-backdrop="plasma-ball">
       <PlasmaBall speed={0.6} />

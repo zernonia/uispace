@@ -8,7 +8,7 @@ import { createFileUpload } from '@uispace/core/file-upload'
   selector: 'us-file-upload-root',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="file-upload" [attr.class]="hostClass()">
+    <div data-slot="file-upload" data-us [attr.class]="hostClass()">
       <ng-content>
 
       </ng-content>

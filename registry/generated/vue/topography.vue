@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="topography" ref="root">
+  <div data-slot="topography" data-us="" ref="root">
     <canvas data-slot="topography-canvas" aria-hidden="true"></canvas>
     <div data-slot="topography-content">
       <slot>

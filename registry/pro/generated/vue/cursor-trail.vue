@@ -26,7 +26,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="cursor-trail" ref="root">
+  <div data-slot="cursor-trail" data-us="" ref="root">
     <canvas data-slot="cursor-trail-canvas" aria-hidden="true"></canvas>
     <div data-slot="cursor-trail-content">
       <slot>

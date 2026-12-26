@@ -35,7 +35,7 @@ export function MentionInput(props: MentionInputProps) {
   }, [controller])
 
   return (
-    <div data-slot="mention-input" ref={root} className={props.className}>
+    <div data-slot="mention-input" data-us="" ref={root} className={props.className}>
       {state.empty ? (
         <span data-slot="mention-input-hint" aria-hidden="true">{state.placeholder}</span>
       ) : null}

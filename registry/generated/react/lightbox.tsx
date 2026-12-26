@@ -30,7 +30,7 @@ export function Lightbox(props: LightboxProps) {
   }, [controller])
 
   return (
-    <div data-slot="lightbox" ref={root} className={props.className}>
+    <div data-slot="lightbox" data-us="" ref={root} className={props.className}>
       <div data-slot="lightbox-grid">
         {state.items.map((item) => (
           <div key={item.id} data-slot="lightbox-cell" data-id={item.id}>

@@ -30,7 +30,7 @@
   })
 </script>
 
-<section data-slot="log-viewer" bind:this={root} class={className}>
+<section data-slot="log-viewer" data-us="" bind:this={root} class={className}>
   <header data-slot="log-viewer-head">
     <b>{view.heading}</b>
     <div data-slot="log-viewer-levels" role="group" aria-label="Level">

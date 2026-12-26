@@ -13,7 +13,7 @@ import { cleanups, crew, footer, how, impact, nav, theme } from './content'
 // Ocean charity: Tidewater, saving reefs and beaches: a sea-blue page that opens on rolling ocean, impact numbers counting up, three steps, clean-ups to join, the team and a call to give over drifting jellyfish.
 export function OceanCharityPage() {
   return (
-    <main data-template="ocean-charity" data-us-scheme="light" style={theme}>
+    <main data-template="ocean-charity" data-us="" data-us-scheme="light" style={theme}>
       <div data-slot="template-section"><Navbar brand={'Tidewater'} links={nav} value={'work'} cta={'Donate'} /></div>
       <div data-slot="template-section" data-backdrop="ocean">
         <Ocean speed={0.6} />

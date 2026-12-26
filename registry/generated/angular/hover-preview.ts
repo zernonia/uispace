@@ -8,7 +8,7 @@ import { createHoverPreview, type PreviewItem } from '@uispace/core/hover-previe
   selector: 'us-hover-preview',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="hover-preview" [attr.class]="hostClass()">
+    <div data-slot="hover-preview" data-us [attr.class]="hostClass()">
       <ul data-slot="hover-preview-list">
         @for (item of state().items; track item.id) {
           <li data-slot="hover-preview-item" [attr.data-id]="item.id" [attr.data-active]="state().active?.id === item.id ? '' : undefined">

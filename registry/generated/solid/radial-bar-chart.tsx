@@ -38,7 +38,7 @@ export function RadialBarChart(props: RadialBarChartProps) {
   })
 
   return (
-    <figure data-slot="radial-bar-chart" ref={root} class={props.class}>
+    <figure data-slot="radial-bar-chart" data-us="" ref={root} class={props.class}>
       <div data-slot="radial-bar-chart-plot" role="img" aria-label={state().summary}>
         <svg data-slot="radial-bar-chart-svg" viewBox="0 0 200 200" aria-hidden="true">
           <For each={state().rings} keyed={(r: any) => r.id}>

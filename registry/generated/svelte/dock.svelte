@@ -29,7 +29,7 @@
   })
 </script>
 
-<nav data-slot="dock" bind:this={root} class={className}>
+<nav data-slot="dock" data-us="" bind:this={root} class={className}>
   {#each view.items as item (item.id)}
     <button type="button" data-slot="dock-item" data-id={item.id} aria-label={item.label} onclick={() => controller.select(item.id)} style:--dock-color={item.color}>
       <span data-slot="dock-icon" aria-hidden="true">{item.icon}</span>

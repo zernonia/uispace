@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="lava-lamp" ref="root">
+  <div data-slot="lava-lamp" data-us="" ref="root">
     <canvas data-slot="lava-lamp-canvas" aria-hidden="true"></canvas>
     <div data-slot="lava-lamp-content">
       <slot>

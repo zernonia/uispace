@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <span role="status" data-slot="spinner" ref="root" :data-size="state.size ?? 'md'">
+  <span role="status" data-slot="spinner" data-us="" ref="root" :data-size="state.size ?? 'md'">
     <span data-slot="spinner-ring" aria-hidden="true"></span>
     <span data-slot="spinner-label">{{ state.label ?? 'Loading…' }}</span>
   </span>

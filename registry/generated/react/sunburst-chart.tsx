@@ -28,7 +28,7 @@ export function SunburstChart(props: SunburstChartProps) {
   }, [controller])
 
   return (
-    <figure data-slot="sunburst-chart" ref={root} data-focused={state.focused ? '' : undefined} className={props.className}>
+    <figure data-slot="sunburst-chart" data-us="" ref={root} data-focused={state.focused ? '' : undefined} className={props.className}>
       <div data-slot="sunburst-chart-plot" role="group" aria-label={state.summary}>
         <svg data-slot="sunburst-chart-svg" viewBox="0 0 200 200" aria-hidden="true" onPointerLeave={() => controller.highlight('')}>
           {state.segments.map((g) => (

@@ -28,4 +28,4 @@
   })
 </script>
 
-<span data-slot="badge" bind:this={root} data-variant={view.variant ?? 'default'} class={className}>{@render children?.()}</span>
+<span data-slot="badge" data-us="" bind:this={root} data-variant={view.variant ?? 'default'} class={className}>{@render children?.()}</span>

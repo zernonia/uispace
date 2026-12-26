@@ -8,7 +8,7 @@ import { createNebula } from '@uispace/scenes/nebula'
   selector: 'us-nebula',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="nebula" [attr.class]="hostClass()">
+    <div data-slot="nebula" data-us [attr.class]="hostClass()">
       <canvas data-slot="nebula-canvas" aria-hidden="true"></canvas>
       <div data-slot="nebula-content">
         <ng-content>

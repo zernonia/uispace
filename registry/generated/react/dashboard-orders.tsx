@@ -35,7 +35,7 @@ export function DashboardOrders(props: DashboardOrdersProps) {
   }, [controller])
 
   return (
-    <section data-slot="dashboard-orders" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="dashboard-orders" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <div data-slot="dashboard-orders-card">
         <header data-slot="dashboard-orders-head">
           <h2>{state.heading}</h2>

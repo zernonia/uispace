@@ -30,7 +30,7 @@
   })
 </script>
 
-<div data-slot="avatar-stack" bind:this={root} class={className}>
+<div data-slot="avatar-stack" data-us="" bind:this={root} class={className}>
   {#each view.shown as person (person.id)}
     <span data-slot="avatar-stack-item" role="img" title={person.name} aria-label={person.name} style:--avatar-color={person.color}>
       {#if person.src}

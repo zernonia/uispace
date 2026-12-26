@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <span data-slot="number-ticker" role="img" ref="root" :aria-label="state.label">
+  <span data-slot="number-ticker" role="img" data-us="" ref="root" :aria-label="state.label">
     <span v-for="char in state.chars" :key="char.key" data-slot="number-ticker-char" aria-hidden="true" :data-digit="char.digit" :style="{ '--digit': char.digit ?? 0 }">
       <template v-if="char.digit !== null">
         <span data-slot="number-ticker-reel"><span v-for="n in state.reel" :key="n">{{ n }}</span></span>

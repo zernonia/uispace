@@ -26,6 +26,6 @@ export function ProgressRing(props: ProgressRingProps) {
   }, [controller])
 
   return (
-    <div data-slot="progress-ring" role="progressbar" aria-label="Progress" aria-valuemin={0} ref={root} aria-valuemax={state.max} aria-valuenow={state.value} className={props.className}><span data-slot="progress-ring-value">{state.label}</span></div>
+    <div data-slot="progress-ring" role="progressbar" aria-label="Progress" aria-valuemin={0} data-us="" ref={root} aria-valuemax={state.max} aria-valuenow={state.value} className={props.className}><span data-slot="progress-ring-value">{state.label}</span></div>
   )
 }

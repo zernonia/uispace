@@ -8,7 +8,7 @@ import { createSplitFlap } from '@uispace/core/split-flap'
   selector: 'us-split-flap',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="split-flap" role="group" [attr.aria-label]="state().label" [attr.class]="hostClass()" [style.--cols]="state().columns">
+    <div data-slot="split-flap" role="group" data-us [attr.aria-label]="state().label" [attr.class]="hostClass()" [style.--cols]="state().columns">
       <p data-slot="sr-only" aria-live="polite">{{ state().text }}</p>
       @for (r of state().rows; track r.id) {
         <div data-slot="split-flap-row" aria-hidden="true">

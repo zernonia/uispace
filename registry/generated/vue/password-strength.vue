@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="password-strength" ref="root" :data-score="state.score">
+  <div data-slot="password-strength" data-us="" ref="root" :data-score="state.score">
     <label data-slot="password-strength-label">
       {{ state.label }}
       <span data-slot="password-strength-field">

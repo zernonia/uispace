@@ -30,7 +30,7 @@
   })
 </script>
 
-<dl data-slot="data-list" bind:this={root} data-orientation={view.orientation} class={className}>
+<dl data-slot="data-list" data-us="" bind:this={root} data-orientation={view.orientation} class={className}>
   {#each view.rows as row (row.id)}
     <div data-slot="data-list-item">
       <dt data-slot="data-list-label">{row.label}</dt>

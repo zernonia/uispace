@@ -45,8 +45,8 @@
       "label": "Everything in the root",
       "pkg": "@uispace/core",
       "code": "import * as all from '@uispace/core'",
-      "bytes": 189304,
-      "gzip": 65375,
+      "bytes": 189333,
+      "gzip": 65378,
       "whole": true
     },
     {
@@ -101,16 +101,16 @@
       "label": "One scene",
       "pkg": "@uispace/scenes",
       "code": "import { createAurora } from '@uispace/scenes/aurora'",
-      "bytes": 8961,
-      "gzip": 4104,
+      "bytes": 8966,
+      "gzip": 4108,
       "whole": false
     },
     {
       "label": "The same, from the package root",
       "pkg": "@uispace/scenes",
       "code": "import { createAurora } from '@uispace/scenes'",
-      "bytes": 8961,
-      "gzip": 4105,
+      "bytes": 8966,
+      "gzip": 4109,
       "whole": false
     },
     {
@@ -139,8 +139,8 @@
     }
   ],
   "theme": {
-    "bytes": 830661,
-    "gzip": 139952,
+    "bytes": 830679,
+    "gzip": 139953,
     "files": [
       {
         "file": "blocks-4.css",
@@ -244,8 +244,8 @@
       },
       {
         "file": "blocks-7.css",
-        "bytes": 14245,
-        "gzip": 3409
+        "bytes": 14263,
+        "gzip": 3416
       },
       {
         "file": "extras.css",
@@ -309,13 +309,13 @@
       "name": "@uispace/core",
       "version": "0.3.6",
       "description": "Framework-free motion and gesture core for uispace.",
-      "packed": 659382,
-      "unpacked": 2928274,
+      "packed": 659554,
+      "unpacked": 2928972,
       "files": 700,
       "parts": {
-        "code": 1614122,
-        "docs": 1249103,
-        "skill": 17232,
+        "code": 1614196,
+        "docs": 1249268,
+        "skill": 17691,
         "other": 47817
       },
       "dependencies": [
@@ -336,14 +336,14 @@
       "name": "@uispace/theme",
       "version": "0.3.6",
       "description": "uispace's soft, tactile theme for UI SDK components in every framework, with spring motion built in.",
-      "packed": 175585,
-      "unpacked": 1059682,
-      "files": 36,
+      "packed": 336577,
+      "unpacked": 2241305,
+      "files": 37,
       "parts": {
-        "code": 1056908,
+        "code": 2237768,
         "docs": 0,
         "skill": 0,
-        "other": 2774
+        "other": 3537
       },
       "dependencies": [],
       "peers": [
@@ -355,11 +355,11 @@
       "name": "@uispace/scenes",
       "version": "0.3.6",
       "description": "uispace scenes: open WebGL and Three.js backgrounds and objects, and the engine they share (one WebGL context for any number of scenes).",
-      "packed": 32794,
-      "unpacked": 113681,
+      "packed": 32818,
+      "unpacked": 113689,
       "files": 58,
       "parts": {
-        "code": 107943,
+        "code": 107951,
         "docs": 0,
         "skill": 0,
         "other": 5738
@@ -377,7 +377,7 @@
       "name": "@uispace/maps",
       "version": "0.3.6",
       "description": "uispace maps: drawn world maps (d3-geo) and tile maps (MapLibre), and the blocks built on them.",
-      "packed": 33666,
+      "packed": 33664,
       "unpacked": 144486,
       "files": 49,
       "parts": {
@@ -548,32 +548,32 @@
     {
       "label": "Number ticker in React",
       "note": "A small one: the generated component and its controller (it counts without anime.js)",
-      "bytes": 1482,
-      "gzip": 772
+      "bytes": 1495,
+      "gzip": 777
     },
     {
       "label": "Dock in React",
       "note": "A springy one: the component, its controller and the parts of anime.js it animates with",
-      "bytes": 39070,
-      "gzip": 15815
+      "bytes": 39083,
+      "gzip": 15821
     },
     {
       "label": "Swipe deck in React",
       "note": "A gesture one: drag, fling and spring from UI SDK and anime.js",
-      "bytes": 49704,
-      "gzip": 19836
+      "bytes": 49717,
+      "gzip": 19840
     },
     {
       "label": "Dock and swipe deck together",
       "note": "Both at once: anime.js and UI SDK are paid for once, then shared",
-      "bytes": 52123,
-      "gzip": 20701
+      "bytes": 52149,
+      "gzip": 20709
     },
     {
       "label": "Dock as a Web Component",
       "note": "The springy one again, with no framework at all",
-      "bytes": 40355,
-      "gzip": 16260
+      "bytes": 40384,
+      "gzip": 16271
     },
     {
       "label": "anime.js, as uispace uses it",
@@ -590,8 +590,8 @@
     {
       "label": "One WebGL scene",
       "note": "Aurora: a shader on raw WebGL, no Three.js",
-      "bytes": 8961,
-      "gzip": 4104
+      "bytes": 8966,
+      "gzip": 4108
     }
   ]
 }

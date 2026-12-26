@@ -54,7 +54,7 @@
   })
 </script>
 
-<div data-slot="heatmap-map" role="group" bind:this={root} aria-label={view.summary} data-ready={view.ready ? '' : undefined} data-globe={view.globe ? '' : undefined} class={className}>
+<div data-slot="heatmap-map" role="group" data-us="" bind:this={root} aria-label={view.summary} data-ready={view.ready ? '' : undefined} data-globe={view.globe ? '' : undefined} class={className}>
   <div data-slot="heatmap-map-canvas"></div>
   <div data-slot="heatmap-map-legend">
     <p><b>{view.count}</b><small>{view.label}</small></p>

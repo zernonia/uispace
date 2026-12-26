@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="card-fan" ref="root">
+  <div data-slot="card-fan" data-us="" ref="root">
     <canvas data-slot="card-fan-canvas" aria-hidden="true"></canvas>
     <div data-slot="card-fan-content">
       <slot>

@@ -338,7 +338,8 @@ export function rgb(color: string, el?: Element): [number, number, number] {
   if (el) probe.style.colorScheme = schemeOf(el)
   probe.style.color = color
   probe.style.display = 'none'
-  document.body.append(probe)
+  // In the element itself, where its theme's variables are.
+  ;(el ?? document.body).append(probe)
   const computed = getComputedStyle(probe).color
   probe.remove()
   const c = document.createElement('canvas')

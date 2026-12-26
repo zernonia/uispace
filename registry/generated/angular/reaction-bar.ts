@@ -11,7 +11,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/angular/popover
   imports: [Popover, PopoverContent, PopoverTrigger],
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="reaction-bar" role="group" aria-label="Reactions" [attr.class]="hostClass()">
+    <div data-slot="reaction-bar" role="group" aria-label="Reactions" data-us [attr.class]="hostClass()">
       @for (r of state().pills; track r.emoji) {
         <button type="button" data-slot="reaction-bar-pill" [attr.aria-pressed]="r.on ? 'true' : 'false'" [attr.aria-label]="r.aria" [attr.data-bump]="r.bump ? '' : undefined" (click)="controller.toggle(r.emoji)">
           <span aria-hidden="true">{{ r.emoji }}</span>
@@ -21,7 +21,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/angular/popover
       <span data-slot="reaction-bar-add">
         <ng-container uiPopover [open]="state().open" (openChange)="controller.picker($any($event))">
           <button uiPopoverTrigger data-part="reaction-bar-more" aria-label="Add a reaction">+</button>
-          <div *uiPopoverContent="{ side: 'top', align: 'start' }" data-part="reaction-bar-picker" aria-label="Pick a reaction">
+          <div *uiPopoverContent="{ side: 'top', align: 'start' }" data-part="reaction-bar-picker" aria-label="Pick a reaction" data-us>
             @for (x of state().palette; track x.emoji) {
               <button type="button" [attr.aria-label]="x.label" (click)="controller.pick(x.emoji, x.label)" [style.--i]="x.i"><span aria-hidden="true">{{ x.emoji }}</span></button>
             }

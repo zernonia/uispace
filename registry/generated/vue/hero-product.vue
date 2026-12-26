@@ -41,7 +41,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="hero-product" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="hero-product" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <div data-slot="hero-product-copy">
       <span v-if="state.badge" data-slot="hero-product-badge">{{ state.badge }}</span>
       <h1 data-slot="hero-product-title">

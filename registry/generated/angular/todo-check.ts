@@ -8,7 +8,7 @@ import { createTodoCheck, type Todo } from '@uispace/core/todo-check'
   selector: 'us-todo-check',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="todo-check" [attr.class]="hostClass()">
+    <div data-slot="todo-check" data-us [attr.class]="hostClass()">
       <ul data-slot="todo-check-list">
         @for (item of state().items; track item.id) {
           <li data-slot="todo-check-item" [attr.data-done]="item.done ? '' : undefined">

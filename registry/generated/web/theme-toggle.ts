@@ -37,6 +37,7 @@ export class ThemeToggleElement extends HTMLElement {
     const n0 = document.createElement('button')
     n0.setAttribute('type', "button")
     n0.setAttribute('data-slot', "theme-toggle")
+    n0.setAttribute('data-us', "")
     root = n0
     n0.addEventListener('click', () => controller.toggle())
     const n1 = document.createElement('span')

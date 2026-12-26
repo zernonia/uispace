@@ -8,7 +8,7 @@ import { createNotFound, type PageLink } from '@uispace/core/blocks/not-found'
   selector: 'us-not-found',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="not-found" data-block [attr.class]="hostClass()">
+    <section data-slot="not-found" data-block data-us [attr.class]="hostClass()">
       <div data-slot="not-found-layout">
         <p data-slot="not-found-code">
           <span data-slot="sr-only">{{ 'Error ' + state().code }}</span>

@@ -8,7 +8,7 @@ import { createLightRibbons } from '@uispace/pro/light-ribbons'
   selector: 'us-light-ribbons',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="light-ribbons" [attr.class]="hostClass()">
+    <div data-slot="light-ribbons" data-us [attr.class]="hostClass()">
       <canvas data-slot="light-ribbons-canvas" aria-hidden="true"></canvas>
       <div data-slot="light-ribbons-content">
         <ng-content>

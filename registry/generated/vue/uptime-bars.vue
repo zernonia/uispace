@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="uptime-bars" ref="root" :data-visible="state.visible ? '' : undefined" :data-warm="state.warm ? '' : undefined">
+  <section data-slot="uptime-bars" data-us="" ref="root" :data-visible="state.visible ? '' : undefined" :data-warm="state.warm ? '' : undefined">
     <header data-slot="uptime-bars-head" :data-ok="state.ok ? '' : undefined"><span aria-hidden="true"></span><b>{{ state.all }}</b></header>
     <div v-for="s in state.services" :key="s.id" data-slot="uptime-bars-service">
       <p data-slot="uptime-bars-name">

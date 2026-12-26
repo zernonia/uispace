@@ -53,7 +53,7 @@
   })
 </script>
 
-<section data-slot="hero-typewriter" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="hero-typewriter" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <p data-slot="hero-typewriter-badge"><ScrambleText text={view.badge} /></p>
   <h1>{view.lead} <Typewriter words={view.words} /></h1>
   {#if view.subheading}

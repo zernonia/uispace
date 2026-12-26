@@ -33,7 +33,7 @@ export function StatusPage(props: StatusPageProps) {
   }, [controller])
 
   return (
-    <section data-slot="status-page" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="status-page" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <header data-slot="status-page-head">
         <b>{state.brand}{' status'}</b>
         <button type="button" data-slot="button" data-variant="outline" data-size="sm" disabled={state.subscribed} onClick={() => controller.follow()}>

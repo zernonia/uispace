@@ -30,7 +30,7 @@ export function SortableList(props: SortableListProps) {
   }, [controller])
 
   return (
-    <ul data-slot="sortable-list" ref={root} className={props.className}>
+    <ul data-slot="sortable-list" data-us="" ref={root} className={props.className}>
       {state.items.map((item) => (
         <li key={item.id} data-slot="sortable-item" data-id={item.id}>
           <button type="button" data-slot="sortable-handle" aria-label={'Move ' + item.label + ' (Alt+Arrow keys)'}></button>

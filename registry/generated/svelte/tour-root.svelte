@@ -32,4 +32,4 @@
   })
 </script>
 
-<div data-slot="tour" bind:this={root} data-open={view.open ? '' : undefined} class={className}><div data-slot="tour-stage">{@render children?.()}</div></div>
+<div data-slot="tour" data-us="" bind:this={root} data-open={view.open ? '' : undefined} class={className}><div data-slot="tour-stage">{@render children?.()}</div></div>

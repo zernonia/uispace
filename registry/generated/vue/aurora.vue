@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="aurora" ref="root">
+  <div data-slot="aurora" data-us="" ref="root">
     <canvas data-slot="aurora-canvas" aria-hidden="true"></canvas>
     <div data-slot="aurora-content">
       <slot>

@@ -43,6 +43,7 @@ export class StepsElement extends HTMLElement {
     let root!: HTMLElement
     const n0 = document.createElement('ol')
     n0.setAttribute('data-slot', "steps")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('span')
     n1.setAttribute('data-slot', "steps-line")

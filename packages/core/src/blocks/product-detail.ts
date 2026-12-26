@@ -55,6 +55,7 @@ export function createProductDetail(options: Options) {
         const b = to.getBoundingClientRect()
         const dot = document.createElement('span')
         dot.setAttribute('data-slot', 'product-detail-dot')
+        dot.setAttribute('data-us', '')
         dot.style.left = `${a.left + a.width / 2 - 8}px`
         dot.style.top = `${a.top + a.height / 2 - 8}px`
         document.body.append(dot)

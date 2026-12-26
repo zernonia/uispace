@@ -8,7 +8,7 @@ import { createCoverflow, type CoverflowItem } from '@uispace/core/coverflow'
   selector: 'us-coverflow',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="coverflow" tabindex="0" role="group" aria-roledescription="carousel" [attr.class]="hostClass()">
+    <div data-slot="coverflow" tabindex="0" role="group" aria-roledescription="carousel" data-us [attr.class]="hostClass()">
       <div data-slot="coverflow-stage">
         @for (item of state().items; track item.id) {
           <div data-slot="coverflow-item" role="group" aria-roledescription="slide" [attr.data-id]="item.id" [attr.aria-label]="item.title" [style.--coverflow-color]="item.color">

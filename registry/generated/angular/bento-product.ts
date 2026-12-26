@@ -8,7 +8,7 @@ import { createBentoProduct, type BentoCard } from '@uispace/core/blocks/bento-p
   selector: 'us-bento-product',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="bento-product" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="bento-product" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="bento-product-head">
         @if (state().eyebrow) {
           <p data-slot="block-eyebrow">{{ state().eyebrow }}</p>

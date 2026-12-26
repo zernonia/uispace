@@ -17,7 +17,7 @@ import { bento, footer, incidents, nav, plans, services, teams, versus, themeSty
   selector: 'app-security',
   imports: [Navbar, HeroTerminal, LogosMarquee, FeaturesCompare, BentoProduct, StatusPage, PricingToggle, CtaEmail, FooterColumns, CodeRain, HexGrid],
   template: `
-    <main data-template="security" data-us-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
+    <main data-template="security" data-us="" data-us-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-navbar [brand]="'bastion'" [links]="nav" [value]="'platform'" [cta]="'Protect an app'"></us-navbar></div>
       <div data-slot="template-section" data-backdrop="code-rain">
         <us-code-rain [speed]="0.6"></us-code-rain>

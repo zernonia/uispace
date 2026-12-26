@@ -34,7 +34,7 @@ export function OnboardingChecklist(props: OnboardingChecklistProps) {
   })
 
   return (
-    <section data-slot="onboarding-checklist" ref={root} data-finished={state().finished ? '' : undefined} class={props.class}>
+    <section data-slot="onboarding-checklist" data-us="" ref={root} data-finished={state().finished ? '' : undefined} class={props.class}>
       <header data-slot="onboarding-checklist-head">
         <span data-slot="onboarding-checklist-ring" aria-hidden="true" style={{ '--pct': state().pct }}></span>
         <div>

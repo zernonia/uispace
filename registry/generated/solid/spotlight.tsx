@@ -29,7 +29,7 @@ export function Spotlight(props: SpotlightProps) {
   })
 
   return (
-    <div data-slot="spotlight" ref={root} class={props.class}>
+    <div data-slot="spotlight" data-us="" ref={root} class={props.class}>
       <For each={state().items} keyed={(item: any) => item.id}>
         {(item$: () => any) => (
           <article data-slot="spotlight-card">

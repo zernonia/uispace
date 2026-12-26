@@ -37,7 +37,7 @@ export function NativeSelect(props: NativeSelectProps) {
   })
 
   return (
-    <div data-slot="native-select" ref={root} class={props.class}>
+    <div data-slot="native-select" data-us="" ref={root} class={props.class}>
       <select data-slot="native-select-field" aria-label={state().placeholder ?? 'Choose'}>
         <Show when={state().placeholder}>
           <option value="" disabled="">{state().placeholder}</option>

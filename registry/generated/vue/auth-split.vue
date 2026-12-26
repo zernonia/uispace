@@ -55,7 +55,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="auth-split" data-block="" ref="root">
+  <section data-slot="auth-split" data-block="" data-us="" ref="root">
     <div data-slot="auth-split-layout">
       <div data-slot="auth-split-main">
         <p data-slot="auth-split-brand"><i aria-hidden="true">{{ state.mark }}</i>{{ state.brand }}</p>

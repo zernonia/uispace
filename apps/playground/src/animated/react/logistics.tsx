@@ -18,7 +18,7 @@ import { carriers, footer, included, menus, numbers, results, steps, volume, the
 export function Example() {
   return (
     <div data-slot="template-page">
-      <main data-template="logistics" data-us-scheme="dark" data-template-look="guides" style={theme as CSSProperties}>
+      <main data-template="logistics" data-us="" data-us-scheme="dark" data-template-look="guides" style={theme as CSSProperties}>
         <div data-slot="template-section"><NavbarMega brand={'Meridian'} menus={menus} links={['Pricing', 'Track']} cta={'Get a quote'} /></div>
         <div data-slot="template-section" data-backdrop="globe">
           <Globe speed={0.5} />

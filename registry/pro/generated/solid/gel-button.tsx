@@ -34,7 +34,7 @@ export function GelButton(props: GelButtonProps) {
   })
 
   return (
-    <div data-slot="gel-button" ref={root} class={props.class}>
+    <div data-slot="gel-button" data-us="" ref={root} class={props.class}>
       <canvas data-slot="gel-button-canvas" aria-hidden="true"></canvas>
       <div data-slot="gel-button-content">{props.children}</div>
     </div>

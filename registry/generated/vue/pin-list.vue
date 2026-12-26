@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="pin-list" ref="root">
+  <div data-slot="pin-list" data-us="" ref="root">
     <p v-if="state.pinned.length" data-slot="pin-list-heading">Pinned</p>
     <ul data-slot="pin-list-group" data-group="pinned">
       <li v-for="item in state.pinned" :key="item.id" data-slot="pin-list-item" data-pinned="" :data-id="item.id">

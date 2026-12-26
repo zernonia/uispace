@@ -35,7 +35,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="image-lens" tabindex="0" role="group" ref="root" :aria-label="state.hint" :data-on="state.on ? '' : undefined">
+  <div data-slot="image-lens" tabindex="0" role="group" data-us="" ref="root" :aria-label="state.hint" :data-on="state.on ? '' : undefined">
     <img data-slot="image-lens-picture" draggable="false" decoding="async" :src="state.src" :alt="state.alt" />
     <span data-slot="image-lens-clip" aria-hidden="true">
       <span data-slot="image-lens-glass">

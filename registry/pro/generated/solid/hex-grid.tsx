@@ -34,7 +34,7 @@ export function HexGrid(props: HexGridProps) {
   })
 
   return (
-    <div data-slot="hex-grid" ref={root} class={props.class}>
+    <div data-slot="hex-grid" data-us="" ref={root} class={props.class}>
       <canvas data-slot="hex-grid-canvas" aria-hidden="true"></canvas>
       <div data-slot="hex-grid-content">{props.children}</div>
     </div>

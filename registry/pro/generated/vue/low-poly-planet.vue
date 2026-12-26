@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="low-poly-planet" ref="root">
+  <div data-slot="low-poly-planet" data-us="" ref="root">
     <canvas data-slot="low-poly-planet-canvas" aria-hidden="true"></canvas>
     <div data-slot="low-poly-planet-content">
       <slot>

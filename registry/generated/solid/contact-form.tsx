@@ -37,7 +37,7 @@ export function ContactForm(props: ContactFormProps) {
   })
 
   return (
-    <section data-slot="contact-form" data-block="" ref={root} class={props.class}>
+    <section data-slot="contact-form" data-block="" data-us="" ref={root} class={props.class}>
       <div data-slot="contact-form-layout">
         <div data-slot="contact-form-info">
           <h2>{state().title}</h2>

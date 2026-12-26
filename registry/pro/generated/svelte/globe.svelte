@@ -30,6 +30,6 @@
   })
 </script>
 
-<div data-slot="globe" role="img" aria-label="A spinning globe" bind:this={root} class={className}>
+<div data-slot="globe" role="img" aria-label="A spinning globe" data-us="" bind:this={root} class={className}>
   <canvas data-slot="globe-canvas" aria-hidden="true"></canvas>
 </div>

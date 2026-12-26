@@ -36,6 +36,7 @@ export class FlipClockElement extends HTMLElement {
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "flip-clock")
     n0.setAttribute('role', "timer")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createComment('each')
     const n1list = keyed(n1, (group: any) => group.key, (group: any) => {

@@ -34,7 +34,7 @@ export function LiveCursors(props: LiveCursorsProps) {
   })
 
   return (
-    <div data-slot="live-cursors" ref={root} class={props.class}>
+    <div data-slot="live-cursors" data-us="" ref={root} class={props.class}>
       <div data-slot="live-cursors-area" data-me={state().me ? '' : undefined}>
         {props.children}
         <For each={state().peers} keyed={(p: any) => p.id}>

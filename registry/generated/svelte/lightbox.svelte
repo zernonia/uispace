@@ -29,7 +29,7 @@
   })
 </script>
 
-<div data-slot="lightbox" bind:this={root} class={className}>
+<div data-slot="lightbox" data-us="" bind:this={root} class={className}>
   <div data-slot="lightbox-grid">
     {#each view.items as item (item.id)}
       <div data-slot="lightbox-cell" data-id={item.id}>

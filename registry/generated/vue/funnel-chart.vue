@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure data-slot="funnel-chart" ref="root">
+  <figure data-slot="funnel-chart" data-us="" ref="root">
     <ol data-slot="funnel-chart-stages">
       <li v-for="st in state.stages" :key="st.id" data-slot="funnel-chart-stage" :style="{ '--i': st.index, '--w': st.width }">
         <p v-if="st.step" data-slot="funnel-chart-step"><b>{{ st.step }}</b> continue · {{ st.drop }}</p>

@@ -42,7 +42,7 @@ export function SketchCanvas(props: SketchCanvasProps) {
   })
 
   return (
-    <figure data-slot="sketch-canvas" ref={root} data-tool={state().tool} class={props.class}>
+    <figure data-slot="sketch-canvas" data-us="" ref={root} data-tool={state().tool} class={props.class}>
       <div data-slot="sketch-canvas-toolbar" role="toolbar" aria-label="Drawing tools">
         <div data-slot="sketch-canvas-group" role="group" aria-label="Tool">
           <button type="button" data-slot="sketch-canvas-button" aria-label="Pen (P)" title="Pen (P)" aria-pressed={state().tool === 'pen' ? 'true' : 'false'} onClick={() => controller.setTool('pen')}>

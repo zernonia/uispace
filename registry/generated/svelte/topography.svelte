@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="topography" bind:this={root} class={className}>
+<div data-slot="topography" data-us="" bind:this={root} class={className}>
   <canvas data-slot="topography-canvas" aria-hidden="true"></canvas>
   <div data-slot="topography-content">{@render children?.()}</div>
 </div>

@@ -34,7 +34,7 @@ export function ShatterSphere(props: ShatterSphereProps) {
   })
 
   return (
-    <div data-slot="shatter-sphere" ref={root} class={props.class}>
+    <div data-slot="shatter-sphere" data-us="" ref={root} class={props.class}>
       <canvas data-slot="shatter-sphere-canvas" aria-hidden="true"></canvas>
       <div data-slot="shatter-sphere-content">{props.children}</div>
     </div>

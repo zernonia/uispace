@@ -32,7 +32,7 @@ export function FunnelChart(props: FunnelChartProps) {
   })
 
   return (
-    <figure data-slot="funnel-chart" ref={root} class={props.class}>
+    <figure data-slot="funnel-chart" data-us="" ref={root} class={props.class}>
       <ol data-slot="funnel-chart-stages">
         <For each={state().stages} keyed={(st: any) => st.id}>
           {(st$: () => any) => (

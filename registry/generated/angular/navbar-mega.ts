@@ -11,7 +11,7 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
   imports: [NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger, NavigationMenuViewport],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="navbar-mega" data-block [attr.data-open]="state().open ? '' : undefined" [attr.data-mobile]="state().mobile ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="navbar-mega" data-block data-us [attr.data-open]="state().open ? '' : undefined" [attr.data-mobile]="state().mobile ? '' : undefined" [attr.class]="hostClass()">
       <nav uiNavigationMenu [value]="state().openId" data-part="navbar-mega-bar" aria-label="Main" (valueChange)="controller.setOpen($any($event))">
         <button type="button" data-slot="navbar-mega-brand" (click)="controller.navigate('home')">
           <i aria-hidden="true">{{ state().mark }}</i>

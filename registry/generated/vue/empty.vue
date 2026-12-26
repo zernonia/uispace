@@ -24,7 +24,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="empty" ref="root">
+  <div data-slot="empty" data-us="" ref="root">
     <div data-slot="empty-media" aria-hidden="true">
       <slot name="icon">
 

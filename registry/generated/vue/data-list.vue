@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <dl data-slot="data-list" ref="root" :data-orientation="state.orientation">
+  <dl data-slot="data-list" data-us="" ref="root" :data-orientation="state.orientation">
     <div v-for="row in state.rows" :key="row.id" data-slot="data-list-item">
       <dt data-slot="data-list-label">{{ row.label }}</dt>
       <dd data-slot="data-list-value" :data-tone="row.tone">

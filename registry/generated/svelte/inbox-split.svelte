@@ -31,7 +31,7 @@
   })
 </script>
 
-<section data-slot="inbox-split" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="inbox-split" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="inbox-split-app" data-shown={view.shown ? '' : undefined}>
     <div data-slot="inbox-split-list">
       <header><h2>Inbox</h2><small>{view.unread} unread</small></header>

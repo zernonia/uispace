@@ -8,7 +8,7 @@ import { createCodeBlock } from '@uispace/core/code-block'
   selector: 'us-code-block',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="code-block" [attr.data-clipped]="state().clipped ? '' : undefined" [attr.class]="hostClass()">
+    <figure data-slot="code-block" data-us [attr.data-clipped]="state().clipped ? '' : undefined" [attr.class]="hostClass()">
       <figcaption data-slot="code-block-head">
         <span data-slot="code-block-name">{{ state().filename }}</span>
         <button type="button" data-slot="code-block-copy" [attr.aria-label]="state().copied ? 'Copied' : 'Copy code'" [attr.data-copied]="state().copied ? '' : undefined" (click)="controller.copy()"><span data-slot="clipboard-icon" aria-hidden="true"></span></button>

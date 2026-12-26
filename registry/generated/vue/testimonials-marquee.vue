@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="testimonials-marquee" data-block="" ref="root">
+  <section data-slot="testimonials-marquee" data-block="" data-us="" ref="root">
     <header data-slot="block-head"><h2>{{ state.title }}</h2></header>
     <div v-for="row in state.rows" :key="row.id" data-slot="testimonials-marquee-row" :data-row="row.id">
       <ul data-slot="testimonials-marquee-track">

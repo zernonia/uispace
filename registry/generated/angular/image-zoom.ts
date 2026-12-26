@@ -8,7 +8,7 @@ import { createImageZoom } from '@uispace/core/image-zoom'
   selector: 'us-image-zoom',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="image-zoom" [attr.data-active]="state().active ? '' : undefined" [attr.class]="hostClass()">
+    <div data-slot="image-zoom" data-us [attr.data-active]="state().active ? '' : undefined" [attr.class]="hostClass()">
       <img data-slot="image-zoom-image" draggable="false" [attr.src]="state().src" [attr.alt]="state().alt" />
       @if (state().active) {
         <div data-slot="image-zoom-lens" aria-hidden="true">

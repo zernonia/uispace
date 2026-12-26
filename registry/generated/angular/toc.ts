@@ -8,7 +8,7 @@ import { createToc, type TocEntry } from '@uispace/core/toc'
   selector: 'us-toc',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="toc" [attr.class]="hostClass()">
+    <div data-slot="toc" data-us [attr.class]="hostClass()">
       <div data-slot="toc-content" tabindex="0">
         <ng-content>
 

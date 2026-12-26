@@ -17,7 +17,7 @@ import { bento, footer, included, integrations, minutes, nav, steps, teams, test
 export function Example() {
   return (
     <div data-slot="template-page">
-      <main data-template="developer-tool" data-us-scheme="dark" data-template-look="guides" style={theme as CSSProperties}>
+      <main data-template="developer-tool" data-us="" data-us-scheme="dark" data-template-look="guides" style={theme as CSSProperties}>
         <div data-slot="template-section"><Navbar brand={'kiln'} links={nav} value={'docs'} cta={'Deploy a preview'} /></div>
         <div data-slot="template-section"><HeroTerminal title={'A preview for every pull request, in 400ms'} command={'npx kiln init'} output={'Ready in 412ms. pr-482.kiln.dev'} badge={'v2 · database branching is here'} subtitle={'Kiln boots your branch with its own URL, its own database and real seed data, then tears it down when you merge.'} primary={'Read the quickstart'} /></div>
         <div data-slot="template-section"><LogosMarquee logos={teams} heading={'Shipping previews at'} /></div>

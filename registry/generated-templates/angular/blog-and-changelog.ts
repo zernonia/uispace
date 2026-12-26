@@ -12,7 +12,7 @@ import { footer, lead, nav, posts, releases, themeStyle } from './content'
   selector: 'app-blog-and-changelog',
   imports: [Navbar, BlogFeatured, BlogGrid, ChangelogTimeline, CtaEmail, FooterColumns],
   template: `
-    <main data-template="blog-and-changelog" data-us-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
+    <main data-template="blog-and-changelog" data-us="" data-us-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-navbar [brand]="'Sidequest'" [links]="nav" [value]="'blog'" [cta]="'Open the editor'"></us-navbar></div>
       <div data-slot="template-section"><us-blog-featured [heading]="'Notes from the editor'" [posts]="lead" [subheading]="'How we build Sidequest, and what people build with it.'"></us-blog-featured></div>
       <div data-slot="template-section"><us-blog-grid [title]="'More to read'" [posts]="posts"></us-blog-grid></div>

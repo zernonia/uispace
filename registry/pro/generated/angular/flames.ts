@@ -8,7 +8,7 @@ import { createFlames } from '@uispace/pro/flames'
   selector: 'us-flames',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="flames" [attr.class]="hostClass()">
+    <div data-slot="flames" data-us [attr.class]="hostClass()">
       <canvas data-slot="flames-canvas" aria-hidden="true"></canvas>
       <div data-slot="flames-content">
         <ng-content>

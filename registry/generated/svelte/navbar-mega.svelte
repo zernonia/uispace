@@ -40,7 +40,7 @@
   })
 </script>
 
-<section data-slot="navbar-mega" data-block="" bind:this={root} data-open={view.open ? '' : undefined} data-mobile={view.mobile ? '' : undefined} class={className}>
+<section data-slot="navbar-mega" data-block="" data-us="" bind:this={root} data-open={view.open ? '' : undefined} data-mobile={view.mobile ? '' : undefined} class={className}>
   <NavigationMenu data-part="navbar-mega-bar" aria-label="Main" value={view.openId} onValueChange={($value: any) => controller.setOpen($value)}>
     <button type="button" data-slot="navbar-mega-brand" onclick={() => controller.navigate('home')}><i aria-hidden="true">{view.mark}</i>{view.brand}</button>
     <NavigationMenuList data-part="navbar-mega-menus">

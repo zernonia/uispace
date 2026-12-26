@@ -25,7 +25,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <span data-slot="kbd-group" ref="root" :data-pressed="state.pressed ? '' : undefined">
+  <span data-slot="kbd-group" data-us="" ref="root" :data-pressed="state.pressed ? '' : undefined">
     <kbd v-for="key in state.keys" :key="key.id" data-slot="kbd">{{ key.label }}</kbd>
   </span>
 </template>

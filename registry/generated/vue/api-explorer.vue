@@ -37,7 +37,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="api-explorer" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="api-explorer" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header v-if="state.heading" data-slot="block-head"><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></header>
     <div data-slot="api-explorer-bar">
       <NativeSelect :options="state.options" :value="state.id" @valueChange="controller.pick($event.value)" />

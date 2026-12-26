@@ -8,7 +8,7 @@ import { createFlowCanvas, type FlowNode, type FlowEdge } from '@uispace/core/fl
   selector: 'us-flow-canvas',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="flow-canvas" tabindex="0" role="application" aria-roledescription="flow editor" [attr.aria-label]="state().summary" [attr.data-dragging]="state().dragging || undefined" [attr.data-connecting]="state().connecting ? '' : undefined" [attr.data-locked]="state().locked ? '' : undefined" [attr.class]="hostClass()">
+    <div data-slot="flow-canvas" tabindex="0" role="application" aria-roledescription="flow editor" data-us [attr.aria-label]="state().summary" [attr.data-dragging]="state().dragging || undefined" [attr.data-connecting]="state().connecting ? '' : undefined" [attr.data-locked]="state().locked ? '' : undefined" [attr.class]="hostClass()">
       @if (state().background !== 'none') {
         <div data-slot="flow-canvas-background" aria-hidden="true" [attr.data-variant]="state().background" [style.--gap]="state().bg.size" [style.--bx]="state().bg.x" [style.--by]="state().bg.y" [style.--dot]="state().bg.dot"></div>
       }

@@ -2,6 +2,27 @@
 
 Release notes for the uispace packages. The day-by-day log is on the site: https://uispace.dev/changelog/
 
+## 0.4.0 (27 December 2026)
+
+32 new components, and a theme that sits beside shadcn/ui, Nuxt UI and other libraries.
+
+### Upgrading from 0.3.6
+
+1. **Update core and theme together.** The new components need both `@uispace/core` and `@uispace/theme` at 0.4.0.
+2. **With shadcn/ui, shadcn-vue, shadcn-svelte, Nuxt UI or another library that uses `data-slot`, move to the scoped theme.** Replace `@import "@uispace/theme"` with `@import "@uispace/theme/scoped"` in your CSS, and never load both. Then re-add the uispace components you have: the scoped theme finds them by a new `data-us` attribute, which older copies don’t carry. A UI SDK part you write yourself needs `data-us` on it or on an element around it.
+3. **Without another library, change nothing.** `@uispace/theme` works as before, and the copies you have keep working.
+4. **Rich text and the PDF viewer bring their own library.** The registry installs Tiptap for `rich-text` and pdf.js for `pdf-viewer`. Both are optional peers of `@uispace/core` and load only when the component is on the page.
+
+### Highlights
+
+- `@uispace/theme/scoped` styles uispace components and nothing else. The other library keeps its look, and the shadcn registries now install this theme.
+- Persona draws an avatar from a name: 13 styles, faces that follow the pointer, and states such as thinking or talking. Persona group puts several together.
+- For work apps: event calendar, data grid, Gantt chart, org chart, Sankey chart, rich text editor and PDF viewer.
+- For AI products: tool call, agent run, streaming message, inline citation and voice input.
+- For forms: wheel picker, masked, phone and mention inputs, filter builder, schedule editor and barcode.
+- Motion: stories, dynamic island, orbit, scroll stack, scroll beam, photo pile, split-flap and image lens.
+- Blocks: waveform trimmer, quote calculator and seat picker.
+
 ## 0.3.6 (25 December 2026)
 
 Fixes from pressing every component, in all six frameworks, with a real mouse.

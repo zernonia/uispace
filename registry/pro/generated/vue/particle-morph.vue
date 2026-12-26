@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="particle-morph" ref="root">
+  <div data-slot="particle-morph" data-us="" ref="root">
     <canvas data-slot="particle-morph-canvas" aria-hidden="true"></canvas>
     <div data-slot="particle-morph-content">
       <slot>

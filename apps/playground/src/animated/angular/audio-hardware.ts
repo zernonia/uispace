@@ -18,7 +18,7 @@ import { details, faqs, footer, menus, points, reviews, shades, tiles, themeStyl
   imports: [NavbarMega, HeroSplit, FeaturesBento, ProductDetail, ReviewsSummary, FaqSplit, CtaEmail, FooterColumns, Ferrofluid, Metaballs],
   template: `
     <div data-slot="template-page">
-      <main data-template="audio-hardware" data-us-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
+      <main data-template="audio-hardware" data-us="" data-us-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
         <div data-slot="template-section"><us-navbar-mega [brand]="'Ferro'" [menus]="menus" [links]="['Reviews', 'Support']" [cta]="'Buy Ferro One'"></us-navbar-mega></div>
         <div data-slot="template-section" data-backdrop="ferrofluid">
           <us-ferrofluid [speed]="0.6"></us-ferrofluid>

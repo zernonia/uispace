@@ -8,7 +8,7 @@ import { createDiffViewer } from '@uispace/core/diff-viewer'
   selector: 'us-diff-viewer',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="diff-viewer" [attr.data-mode]="state().split ? 'split' : 'unified'" [attr.class]="hostClass()">
+    <section data-slot="diff-viewer" data-us [attr.data-mode]="state().split ? 'split' : 'unified'" [attr.class]="hostClass()">
       <header data-slot="diff-viewer-head">
         <b>{{ state().file }}</b>
         <span data-slot="diff-viewer-stats">

@@ -8,7 +8,7 @@ import { createStatsCounters, type Stat } from '@uispace/core/blocks/stats-count
   selector: 'us-stats-counters',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="stats-counters" data-block [attr.class]="hostClass()">
+    <section data-slot="stats-counters" data-block data-us [attr.class]="hostClass()">
       <header data-slot="block-head"><h2>{{ state().heading }}</h2><p>{{ state().subtitle }}</p></header>
       <dl data-slot="stats-counters-list">
         @for (s of state().items; track s.id) {

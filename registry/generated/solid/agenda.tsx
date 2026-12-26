@@ -43,7 +43,7 @@ export function Agenda(props: AgendaProps) {
   })
 
   return (
-    <section data-slot="agenda" ref={root} class={props.class}>
+    <section data-slot="agenda" data-us="" ref={root} class={props.class}>
       <header data-slot="agenda-head"><h3>{state().day}</h3><small>{state().count}</small></header>
       <div data-slot="agenda-grid">
         <For each={state().hours} keyed={(h: any) => h.id}>

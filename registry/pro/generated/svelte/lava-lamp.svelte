@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="lava-lamp" bind:this={root} class={className}>
+<div data-slot="lava-lamp" data-us="" bind:this={root} class={className}>
   <canvas data-slot="lava-lamp-canvas" aria-hidden="true"></canvas>
   <div data-slot="lava-lamp-content">{@render children?.()}</div>
 </div>

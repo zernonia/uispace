@@ -33,7 +33,7 @@ export function WheelPicker(props: WheelPickerProps) {
   }, [controller])
 
   return (
-    <div data-slot="wheel-picker" role="group" ref={root} aria-label={state.label} className={props.className}>
+    <div data-slot="wheel-picker" role="group" data-us="" ref={root} aria-label={state.label} className={props.className}>
       {state.columns.map((c) => (
         <div key={c.id} data-slot="wheel-picker-column" role="spinbutton" tabIndex={0} aria-valuemin={0} data-id={c.id} aria-label={c.label} aria-valuenow={c.index} aria-valuemax={c.last} aria-valuetext={c.text}>
           <div data-slot="wheel-picker-drum" aria-hidden="true">

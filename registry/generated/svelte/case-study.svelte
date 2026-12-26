@@ -47,7 +47,7 @@
   })
 </script>
 
-<section data-slot="case-study" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className} style:--hue={view.hue}>
+<section data-slot="case-study" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className} style:--hue={view.hue}>
   <div data-slot="case-study-card">
     <div data-slot="case-study-quote">
       <p data-slot="case-study-company"><i aria-hidden="true">{view.mark}</i>{view.company}</p>

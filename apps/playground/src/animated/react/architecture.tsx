@@ -16,7 +16,7 @@ import { footer, nav, people, principles, projects, results, roles, visits, ways
 export function Example() {
   return (
     <div data-slot="template-page">
-      <main data-template="architecture" data-us-scheme="light" data-template-look="guides" style={theme as CSSProperties}>
+      <main data-template="architecture" data-us="" data-us-scheme="light" data-template-look="guides" style={theme as CSSProperties}>
         <div data-slot="template-section"><Navbar brand={'Form & Field'} links={nav} value={'projects'} cta={'Start a project'} /></div>
         <div data-slot="template-section"><HeroProjects heading={'Buildings that start with the ground'} projects={projects} subheading={'Homes, schools and shelters in timber, after a year of walking the site.'} primary={'Start a project'} note={'The first site walk is on us.'} /></div>
         <div data-slot="template-section"><FeaturesAlternating items={visits} /></div>

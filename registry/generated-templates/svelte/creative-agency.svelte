@@ -13,7 +13,7 @@
   import { footer, nav, people, results, services, voices, ways, words, themeStyle } from './content'
 </script>
 
-<main data-template="creative-agency" data-us-scheme="dark" data-template-look="guides" style={themeStyle}>
+<main data-template="creative-agency" data-us="" data-us-scheme="dark" data-template-look="guides" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Monograph'} links={nav} value={'work'} cta={'Start a project'} /></div>
   <div data-slot="template-section" data-backdrop="ink-smoke">
     <InkSmoke />

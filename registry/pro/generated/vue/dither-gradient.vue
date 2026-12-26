@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="dither-gradient" ref="root">
+  <div data-slot="dither-gradient" data-us="" ref="root">
     <canvas data-slot="dither-gradient-canvas" aria-hidden="true"></canvas>
     <div data-slot="dither-gradient-content">
       <slot>

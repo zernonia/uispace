@@ -8,7 +8,7 @@ import { createKeycaps } from '@uispace/pro/keycaps'
   selector: 'us-keycaps',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="keycaps" [attr.class]="hostClass()">
+    <div data-slot="keycaps" data-us [attr.class]="hostClass()">
       <canvas data-slot="keycaps-canvas" aria-hidden="true"></canvas>
       <div data-slot="keycaps-content">
         <ng-content>

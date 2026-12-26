@@ -11,7 +11,7 @@ import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } fro
   imports: [SegmentedControl, SegmentedControlIndicator, SegmentedControlItem],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="pricing-single" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="pricing-single" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="pricing-single-card">
         <div data-slot="pricing-single-main">
           <h2>{{ state().plan }}</h2>

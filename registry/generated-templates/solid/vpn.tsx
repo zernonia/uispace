@@ -13,7 +13,7 @@ import { cards, faqs, footer, menus, plans, platforms, versus, theme } from './c
 // VPN: Warpline, a fast private VPN: a warp tunnel behind the hero, a comparison, live numbers, plans, answers and a download over a neon grid.
 export function VpnPage() {
   return (
-    <main data-template="vpn" data-us-scheme="dark" data-template-look="guides" style={theme}>
+    <main data-template="vpn" data-us="" data-us-scheme="dark" data-template-look="guides" style={theme}>
       <div data-slot="template-section"><NavbarMega brand={'Warpline'} menus={menus} links={['Pricing', 'Servers']} cta={'Get Warpline'} /></div>
       <div data-slot="template-section" data-backdrop="warp-tunnel">
         <WarpTunnel speed={0.6} />

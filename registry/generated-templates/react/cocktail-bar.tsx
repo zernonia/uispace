@@ -13,7 +13,7 @@ import { footer, menu, nav, nights, reviews, ways, theme } from './content'
 // Cocktail bar: Lava Lounge, a 1970s cocktail bar: lava lamps glowing behind the hero, drinks and the room, nights to book, reviews and a contact half under a buzzing neon sign.
 export function CocktailBarPage() {
   return (
-    <main data-template="cocktail-bar" data-us-scheme="dark" style={theme as CSSProperties}>
+    <main data-template="cocktail-bar" data-us="" data-us-scheme="dark" style={theme as CSSProperties}>
       <div data-slot="template-section"><Navbar brand={'Lava Lounge'} links={nav} value={'drinks'} cta={'Book a booth'} /></div>
       <div data-slot="template-section" data-backdrop="lava-lamp">
         <LavaLamp speed={0.6} />

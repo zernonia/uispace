@@ -19,7 +19,7 @@ import { faqs, footer, menus, schedule, speakers, tickets, themeStyle } from '..
   imports: [NavbarMega, HeroCentered, CtaCountdown, EventsList, TeamMembers, PricingToggle, FaqSearch, CtaBanner, FooterColumns, NeonRings, LightRibbons],
   template: `
     <div data-slot="template-page">
-      <main data-template="conference" data-us-scheme="dark" [attr.style]="themeStyle">
+      <main data-template="conference" data-us="" data-us-scheme="dark" [attr.style]="themeStyle">
         <div data-slot="template-section"><us-navbar-mega [brand]="'ShaderConf'" [menus]="menus" [links]="['Sponsors', '2026']" [cta]="'Get a ticket'"></us-navbar-mega></div>
         <div data-slot="template-section" data-backdrop="neon-rings">
           <us-neon-rings></us-neon-rings>

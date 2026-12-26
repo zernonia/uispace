@@ -30,7 +30,7 @@
   })
 </script>
 
-<section data-slot="features-alternating" data-block="" bind:this={root} class={className}>
+<section data-slot="features-alternating" data-block="" data-us="" bind:this={root} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2></header>
   {/if}

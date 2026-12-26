@@ -40,7 +40,7 @@
   })
 </script>
 
-<section data-slot="checkout-summary" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="checkout-summary" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="checkout-summary-grid" data-done={view.done ? '' : undefined}>
     <div data-slot="checkout-summary-main">
       {#if !view.done}

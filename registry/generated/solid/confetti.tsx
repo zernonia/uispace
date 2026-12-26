@@ -31,7 +31,7 @@ export function Confetti(props: ConfettiProps) {
   })
 
   return (
-    <span data-slot="confetti" ref={root} class={props.class}>
+    <span data-slot="confetti" data-us="" ref={root} class={props.class}>
       <canvas data-slot="confetti-canvas" hidden="" aria-hidden="true"></canvas>
       {props.children}
     </span>

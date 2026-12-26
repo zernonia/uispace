@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="liquid-chrome" bind:this={root} class={className}>
+<div data-slot="liquid-chrome" data-us="" bind:this={root} class={className}>
   <canvas data-slot="liquid-chrome-canvas" aria-hidden="true"></canvas>
   <div data-slot="liquid-chrome-content">{@render children?.()}</div>
 </div>

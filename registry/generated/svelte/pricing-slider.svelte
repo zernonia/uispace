@@ -50,7 +50,7 @@
   })
 </script>
 
-<section data-slot="pricing-slider" data-block="" bind:this={root} class={className}>
+<section data-slot="pricing-slider" data-block="" data-us="" bind:this={root} class={className}>
   <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
   <div data-slot="pricing-slider-card">
     <div data-slot="pricing-slider-top">

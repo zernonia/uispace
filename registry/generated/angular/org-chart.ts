@@ -8,7 +8,7 @@ import { createOrgChart, type OrgPerson } from '@uispace/core/org-chart'
   selector: 'us-org-chart',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="org-chart" role="group" [attr.aria-label]="state().label" [attr.class]="hostClass()">
+    <section data-slot="org-chart" role="group" data-us [attr.aria-label]="state().label" [attr.class]="hostClass()">
       <div data-slot="org-chart-view" [attr.data-grabbing]="state().grabbing ? '' : undefined">
         <div data-slot="org-chart-sheet" [style.--w]="state().w" [style.--h]="state().h">
           <svg data-slot="org-chart-lines" aria-hidden="true">

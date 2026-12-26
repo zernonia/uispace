@@ -14,7 +14,7 @@ import { clients, contact, findings, footer, nav, notes, numbers, team, work, th
   selector: 'app-company',
   imports: [Navbar, HeroNotes, FeaturesAlternating, StatsCounters, TeamGrid, LogosCycle, ContactForm, FooterColumns],
   template: `
-    <main data-template="company" data-us-scheme="light" [attr.style]="themeStyle">
+    <main data-template="company" data-us="" data-us-scheme="light" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-navbar [brand]="'Fieldnote'" [links]="nav" [value]="'about'" [cta]="'Start a project'"></us-navbar></div>
       <div data-slot="template-section"><us-hero-notes [heading]="'We go and ask'" [notes]="notes" [findings]="findings" [subheading]="'Fieldnote sits with your users in their kitchens, clinics and depots, then turns four hundred notes into the three things you should build.'" [primary]="'Start a project'"></us-hero-notes></div>
       <div data-slot="template-section"><us-features-alternating [items]="work" [heading]="'What we found when we asked'"></us-features-alternating></div>

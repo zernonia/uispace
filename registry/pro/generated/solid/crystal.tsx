@@ -34,7 +34,7 @@ export function Crystal(props: CrystalProps) {
   })
 
   return (
-    <div data-slot="crystal" ref={root} class={props.class}>
+    <div data-slot="crystal" data-us="" ref={root} class={props.class}>
       <canvas data-slot="crystal-canvas" aria-hidden="true"></canvas>
       <div data-slot="crystal-content">{props.children}</div>
     </div>

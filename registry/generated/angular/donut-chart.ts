@@ -8,7 +8,7 @@ import { createDonutChart, type DonutDatum } from '@uispace/core/donut-chart'
   selector: 'us-donut-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="donut-chart" [attr.class]="hostClass()">
+    <figure data-slot="donut-chart" data-us [attr.class]="hostClass()">
       <div data-slot="donut-chart-ring">
         <svg viewBox="0 0 100 100" role="img" [attr.aria-label]="state().summary">
           <circle data-slot="donut-chart-track" cx="50" cy="50" r="40"></circle>

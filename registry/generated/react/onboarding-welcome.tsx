@@ -41,7 +41,7 @@ export function OnboardingWelcome(props: OnboardingWelcomeProps) {
   }, [controller])
 
   return (
-    <section data-slot="onboarding-welcome" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="onboarding-welcome" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <div data-slot="onboarding-welcome-card" data-last={state.last ? '' : undefined}>
         <div data-slot="onboarding-welcome-top">
           <span data-slot="onboarding-welcome-progress" role="progressbar" aria-valuemin={1} aria-valuemax={3} aria-label="Progress" aria-valuenow={state.step + 1} style={{ '--pct': state.pct } as CSSProperties}></span>

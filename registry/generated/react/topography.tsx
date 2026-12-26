@@ -26,7 +26,7 @@ export function Topography(props: TopographyProps) {
   }, [controller])
 
   return (
-    <div data-slot="topography" ref={root} className={props.className}>
+    <div data-slot="topography" data-us="" ref={root} className={props.className}>
       <canvas data-slot="topography-canvas" aria-hidden="true"></canvas>
       <div data-slot="topography-content">{props.children}</div>
     </div>

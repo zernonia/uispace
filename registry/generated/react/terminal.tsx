@@ -26,7 +26,7 @@ export function Terminal(props: TerminalProps) {
   }, [controller])
 
   return (
-    <div data-slot="terminal" ref={root} data-done={state.done ? '' : undefined} className={props.className}>
+    <div data-slot="terminal" data-us="" ref={root} data-done={state.done ? '' : undefined} className={props.className}>
       <div data-slot="terminal-bar">
         <span data-slot="terminal-dots" aria-hidden="true"></span>
         <span data-slot="terminal-title">{state.title}</span>

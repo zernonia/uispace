@@ -44,7 +44,7 @@
   })
 </script>
 
-<section data-slot="hero-waitlist" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} data-joined={view.joined ? '' : undefined} class={className}>
+<section data-slot="hero-waitlist" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} data-joined={view.joined ? '' : undefined} class={className}>
   <div data-slot="hero-waitlist-inner">
     {#if view.badge}
       <p data-slot="hero-waitlist-badge"><i aria-hidden="true"></i>{view.badge}</p>

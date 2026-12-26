@@ -32,4 +32,4 @@
   })
 </script>
 
-<div data-slot="context-menu" bind:this={root} class={className}>{@render children?.()}</div>
+<div data-slot="context-menu" data-us="" bind:this={root} class={className}>{@render children?.()}</div>

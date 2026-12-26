@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="warp-tunnel" bind:this={root} class={className}>
+<div data-slot="warp-tunnel" data-us="" bind:this={root} class={className}>
   <canvas data-slot="warp-tunnel-canvas" aria-hidden="true"></canvas>
   <div data-slot="warp-tunnel-content">{@render children?.()}</div>
 </div>

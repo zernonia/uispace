@@ -8,7 +8,7 @@ import { createNeonRings } from '@uispace/pro/neon-rings'
   selector: 'us-neon-rings',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="neon-rings" [attr.class]="hostClass()">
+    <div data-slot="neon-rings" data-us [attr.class]="hostClass()">
       <canvas data-slot="neon-rings-canvas" aria-hidden="true"></canvas>
       <div data-slot="neon-rings-content">
         <ng-content>

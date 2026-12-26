@@ -34,7 +34,7 @@ export function IsometricCity(props: IsometricCityProps) {
   })
 
   return (
-    <div data-slot="isometric-city" ref={root} class={props.class}>
+    <div data-slot="isometric-city" data-us="" ref={root} class={props.class}>
       <canvas data-slot="isometric-city-canvas" aria-hidden="true"></canvas>
       <div data-slot="isometric-city-content">{props.children}</div>
     </div>

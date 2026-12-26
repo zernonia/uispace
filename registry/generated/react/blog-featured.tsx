@@ -33,7 +33,7 @@ export function BlogFeatured(props: BlogFeaturedProps) {
   }, [controller])
 
   return (
-    <section data-slot="blog-featured" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="blog-featured" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       <div data-slot="blog-featured-grid">
         {state.lead.map((p) => (

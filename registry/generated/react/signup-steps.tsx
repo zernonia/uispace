@@ -33,7 +33,7 @@ export function SignupSteps(props: SignupStepsProps) {
   }, [controller])
 
   return (
-    <section data-slot="signup-steps" data-block="" ref={root} data-direction={state.direction} className={props.className}>
+    <section data-slot="signup-steps" data-block="" data-us="" ref={root} data-direction={state.direction} className={props.className}>
       <div data-slot="signup-steps-card">
         <h2>{state.title}</h2>
         <ol data-slot="signup-steps-progress">

@@ -36,7 +36,7 @@ export function PillTabs(props: PillTabsProps) {
   })
 
   return (
-    <div data-slot="pill-tabs" ref={root} class={props.class}>
+    <div data-slot="pill-tabs" data-us="" ref={root} class={props.class}>
       <span data-slot="pill-tabs-hover" aria-hidden="true"></span>
       <span data-slot="pill-tabs-pill" aria-hidden="true"></span>
       <Tabs data-part="pill-tabs-root" value={state().value} onValueChange={($value: any) => controller.select($value)}>

@@ -29,7 +29,7 @@
   })
 </script>
 
-<div data-slot="browser-tabs" bind:this={root} class={className}>
+<div data-slot="browser-tabs" data-us="" bind:this={root} class={className}>
   <div data-slot="browser-tabs-strip">
     <span data-slot="browser-tabs-lights" aria-hidden="true"><i></i><i></i><i></i></span>
     <div data-slot="browser-tabs-list" role="tablist" aria-label="Tabs">

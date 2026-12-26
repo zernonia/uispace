@@ -34,7 +34,7 @@ export function VinylPlayer(props: VinylPlayerProps) {
   })
 
   return (
-    <div data-slot="vinyl-player" ref={root} class={props.class}>
+    <div data-slot="vinyl-player" data-us="" ref={root} class={props.class}>
       <canvas data-slot="vinyl-player-canvas" aria-hidden="true"></canvas>
       <div data-slot="vinyl-player-content">{props.children}</div>
     </div>

@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="hourglass" bind:this={root} class={className}>
+<div data-slot="hourglass" data-us="" bind:this={root} class={className}>
   <canvas data-slot="hourglass-canvas" aria-hidden="true"></canvas>
   <div data-slot="hourglass-content">{@render children?.()}</div>
 </div>

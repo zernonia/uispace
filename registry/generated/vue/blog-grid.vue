@@ -33,7 +33,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="blog-grid" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="blog-grid" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header data-slot="block-head"><h2>{{ state.title }}</h2><p>{{ state.subtitle }}</p></header>
     <div data-slot="blog-grid-chips" role="group" aria-label="Categories">
       <button v-for="c in state.chips" :key="c.id" type="button" data-slot="blog-grid-chip" :aria-pressed="c.on ? 'true' : 'false'" @click="controller.filter(c.id)">{{ c.label }}</button>

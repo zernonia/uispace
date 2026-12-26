@@ -39,7 +39,7 @@
   })
 </script>
 
-<div data-slot="orbit" role="group" bind:this={root} aria-label={view.label} data-reading={view.on ? '' : undefined} class={className}>
+<div data-slot="orbit" role="group" data-us="" bind:this={root} aria-label={view.label} data-reading={view.on ? '' : undefined} class={className}>
   {#each view.rings as g (g.id)}
     <span data-slot="orbit-ring" aria-hidden="true" style:--r={g.r}></span>
   {/each}

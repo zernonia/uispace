@@ -18,7 +18,7 @@ import { footer, gigs, nav, records, sessions, voices, words, themeStyle } from 
   imports: [Navbar, HeroRotating, ProductGrid, PodcastEpisodes, EventsList, CtaBanner, TestimonialsMarquee, FooterNewsletter, DitherGradient, VinylPlayer],
   template: `
     <div data-slot="template-page">
-      <main data-template="record-store" data-us-scheme="dark" [attr.style]="themeStyle">
+      <main data-template="record-store" data-us="" data-us-scheme="dark" [attr.style]="themeStyle">
         <div data-slot="template-section"><us-navbar [brand]="'Groove'" [links]="nav" [value]="'records'" [cta]="'Sell us records'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="dither-gradient">
           <us-dither-gradient [speed]="0.5"></us-dither-gradient>

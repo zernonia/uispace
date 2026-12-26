@@ -36,7 +36,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="data-grid" ref="root" :style="{ '--height': state.height }">
+  <section data-slot="data-grid" data-us="" ref="root" :style="{ '--height': state.height }">
     <div data-slot="data-grid-view" role="grid" tabindex="0" aria-multiselectable="true" :aria-label="state.label" :aria-rowcount="state.rowCount" :aria-colcount="state.colCount" :aria-activedescendant="state.active">
       <div data-slot="data-grid-heads" role="row" :aria-rowindex="1" :style="{ '--wide': state.wide }">
         <span data-slot="data-grid-side" aria-hidden="true"></span>

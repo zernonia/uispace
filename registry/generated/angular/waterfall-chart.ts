@@ -8,7 +8,7 @@ import { createWaterfallChart, type WaterfallStep } from '@uispace/core/waterfal
   selector: 'us-waterfall-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="waterfall-chart" [attr.class]="hostClass()">
+    <figure data-slot="waterfall-chart" data-us [attr.class]="hostClass()">
       <div data-slot="waterfall-chart-key" aria-hidden="true">
         <span data-kind="up">{{ 'Increase' }}</span>
         <span data-kind="down">{{ 'Decrease' }}</span>

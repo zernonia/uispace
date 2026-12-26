@@ -8,7 +8,7 @@ import { createAurora } from '@uispace/scenes/aurora'
   selector: 'us-aurora',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="aurora" [attr.class]="hostClass()">
+    <div data-slot="aurora" data-us [attr.class]="hostClass()">
       <canvas data-slot="aurora-canvas" aria-hidden="true"></canvas>
       <div data-slot="aurora-content">
         <ng-content>

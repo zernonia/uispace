@@ -40,7 +40,7 @@ export function FileUploadRoot(props: FileUploadRootProps) {
 
   return (
     <FileUploadContext value={{ controller, state }}>
-      <div data-slot="file-upload" ref={root} class={props.class}>
+      <div data-slot="file-upload" data-us="" ref={root} class={props.class}>
         {props.children}
         <input type="file" multiple="" hidden="" data-slot="file-upload-input" tabindex="-1" accept={state().accept} />
       </div>

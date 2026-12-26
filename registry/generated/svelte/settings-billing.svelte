@@ -48,7 +48,7 @@
   })
 </script>
 
-<section data-slot="settings-billing" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="settings-billing" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="settings-billing-grid">
     <div data-slot="settings-billing-plan" data-changing={view.changing ? '' : undefined}>
       <div data-slot="settings-billing-current">

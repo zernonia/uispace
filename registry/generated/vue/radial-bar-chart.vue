@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure data-slot="radial-bar-chart" ref="root">
+  <figure data-slot="radial-bar-chart" data-us="" ref="root">
     <div data-slot="radial-bar-chart-plot" role="img" :aria-label="state.summary">
       <svg data-slot="radial-bar-chart-svg" viewBox="0 0 200 200" aria-hidden="true">
         <g v-for="r in state.rings" :key="r.id" data-slot="radial-bar-chart-ring" :data-active="r.active ? '' : undefined" :data-dim="r.dim ? '' : undefined" :style="{ '--c': r.color }">

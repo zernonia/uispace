@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="sources" ref="root" :data-open="state.open ? '' : undefined">
+  <div data-slot="sources" data-us="" ref="root" :data-open="state.open ? '' : undefined">
     <button type="button" data-slot="sources-trigger" :aria-expanded="state.open ? 'true' : 'false'" @click="controller.toggle()">
       <span data-slot="sources-stack" aria-hidden="true">
         <i v-for="row in state.rows.slice(0, 4)" :key="row.id" :style="{ '--hue': row.hue }">{{ row.initial }}</i>

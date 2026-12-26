@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="jellyfish" ref="root">
+  <div data-slot="jellyfish" data-us="" ref="root">
     <canvas data-slot="jellyfish-canvas" aria-hidden="true"></canvas>
     <div data-slot="jellyfish-content">
       <slot>

@@ -8,7 +8,7 @@ import { createDataList, type DataEntry } from '@uispace/core/data-list'
   selector: 'us-data-list',
   host: { style: 'display: contents' },
   template: `
-    <dl data-slot="data-list" [attr.data-orientation]="state().orientation" [attr.class]="hostClass()">
+    <dl data-slot="data-list" data-us [attr.data-orientation]="state().orientation" [attr.class]="hostClass()">
       @for (row of state().rows; track row.id) {
         <div data-slot="data-list-item">
           <dt data-slot="data-list-label">{{ row.label }}</dt>

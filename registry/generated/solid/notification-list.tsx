@@ -36,7 +36,7 @@ export function NotificationList(props: NotificationListProps) {
   })
 
   return (
-    <section data-slot="notification-list" aria-label="Notifications" ref={root} class={props.class}>
+    <section data-slot="notification-list" aria-label="Notifications" data-us="" ref={root} class={props.class}>
       <header data-slot="notification-list-head">
         <h3>{state().heading}</h3>
         <span data-slot="notification-list-count" data-unread={state().unread ? '' : undefined}>{state().count}</span>

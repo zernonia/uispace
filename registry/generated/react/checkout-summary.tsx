@@ -37,7 +37,7 @@ export function CheckoutSummary(props: CheckoutSummaryProps) {
   }, [controller])
 
   return (
-    <section data-slot="checkout-summary" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="checkout-summary" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <div data-slot="checkout-summary-grid" data-done={state.done ? '' : undefined}>
         <div data-slot="checkout-summary-main">
           {!state.done ? (

@@ -8,7 +8,7 @@ import { createEmojiPicker, type EmojiCategory } from '@uispace/core/emoji-picke
   selector: 'us-emoji-picker',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="emoji-picker" [attr.data-searching]="state().searching ? '' : undefined" [attr.class]="hostClass()" [style.--cols]="state().columns" [style.--tab]="state().tab" [style.--tabs]="state().tabs.length">
+    <div data-slot="emoji-picker" data-us [attr.data-searching]="state().searching ? '' : undefined" [attr.class]="hostClass()" [style.--cols]="state().columns" [style.--tab]="state().tab" [style.--tabs]="state().tabs.length">
       <input type="search" data-slot="emoji-picker-search" autocomplete="off" [attr.placeholder]="state().placeholder" [attr.aria-label]="state().placeholder" />
       <nav data-slot="emoji-picker-tabs" aria-label="Categories">
         @for (t of state().tabs; track t.id) {

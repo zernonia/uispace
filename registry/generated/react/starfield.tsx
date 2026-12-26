@@ -24,7 +24,7 @@ export function Starfield(props: StarfieldProps) {
   }, [controller])
 
   return (
-    <div data-slot="starfield" ref={root} className={props.className}>
+    <div data-slot="starfield" data-us="" ref={root} className={props.className}>
       <canvas data-slot="starfield-canvas" aria-hidden="true"></canvas>
       <div data-slot="starfield-content">{props.children}</div>
     </div>

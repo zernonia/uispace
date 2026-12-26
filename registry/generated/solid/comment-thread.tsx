@@ -31,7 +31,7 @@ export function CommentThread(props: CommentThreadProps) {
   })
 
   return (
-    <ul data-slot="comment-thread" ref={root} class={props.class}>
+    <ul data-slot="comment-thread" data-us="" ref={root} class={props.class}>
       <For each={state().comments} keyed={(c: any) => c.id}>
         {(c$: () => any) => (
           <li data-slot="comment-thread-item" style={{ '--i': c$().i }}>

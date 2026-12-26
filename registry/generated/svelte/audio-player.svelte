@@ -32,7 +32,7 @@
   })
 </script>
 
-<div data-slot="audio-player" bind:this={root} data-playing={view.playing ? '' : undefined} class={className}>
+<div data-slot="audio-player" data-us="" bind:this={root} data-playing={view.playing ? '' : undefined} class={className}>
   <button type="button" data-slot="audio-player-toggle" aria-label={view.playing ? 'Pause' : 'Play'} onclick={() => controller.toggle()}>
     <span data-slot="audio-player-icon" aria-hidden="true"></span>
   </button>

@@ -39,7 +39,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure data-slot="choropleth-map" ref="root" :data-shown="state.shown ? '' : undefined" :data-zoomed="state.zoomed ? '' : undefined">
+  <figure data-slot="choropleth-map" data-us="" ref="root" :data-shown="state.shown ? '' : undefined" :data-zoomed="state.zoomed ? '' : undefined">
     <div data-slot="choropleth-map-plot" tabindex="0" role="application" aria-roledescription="map" :aria-label="state.summary" :style="{ '--ratio': state.ratio }">
       <svg data-slot="choropleth-map-svg" aria-hidden="true" :viewBox="state.box">
         <g data-slot="choropleth-map-view" :style="{ '--x': state.view.x, '--y': state.view.y, '--k': state.view.k }">

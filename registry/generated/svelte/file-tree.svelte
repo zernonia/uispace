@@ -29,7 +29,7 @@
   })
 </script>
 
-<div role="tree" aria-label="Files" data-slot="file-tree" bind:this={root} class={className}>
+<div role="tree" aria-label="Files" data-slot="file-tree" data-us="" bind:this={root} class={className}>
   {#each view.rows as row (row.id)}
     <button type="button" role="treeitem" data-slot="file-tree-row" data-id={row.id} data-kind={row.folder ? 'folder' : 'file'} data-ext={row.ext} aria-expanded={row.folder ? (row.open ? 'true' : 'false') : undefined} aria-selected={row.selected ? 'true' : 'false'} tabindex={row.tabindex} onclick={() => controller.choose(row.id)} style:--depth={row.depth}>
       <span data-slot="file-tree-icon" aria-hidden="true"></span>

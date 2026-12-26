@@ -28,7 +28,7 @@ export function TestimonialsCarousel(props: TestimonialsCarouselProps) {
   }, [controller])
 
   return (
-    <section data-slot="testimonials-carousel" data-block="" aria-roledescription="carousel" aria-label="Testimonials" ref={root} data-direction={state.direction} className={props.className}>
+    <section data-slot="testimonials-carousel" data-block="" aria-roledescription="carousel" aria-label="Testimonials" data-us="" ref={root} data-direction={state.direction} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2></header>
       ) : null}

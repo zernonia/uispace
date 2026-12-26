@@ -8,7 +8,7 @@ import { createQrCode, type QrLevel } from '@uispace/core/qr-code'
   selector: 'us-qr-code',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="qr-code" role="img" [attr.aria-label]="state().label" [attr.class]="hostClass()">
+    <div data-slot="qr-code" role="img" data-us [attr.aria-label]="state().label" [attr.class]="hostClass()">
       <canvas data-slot="qr-code-canvas" aria-hidden="true"></canvas>
     </div>
   `,

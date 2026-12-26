@@ -8,7 +8,7 @@ import { createInkSmoke } from '@uispace/pro/ink-smoke'
   selector: 'us-ink-smoke',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="ink-smoke" [attr.class]="hostClass()">
+    <div data-slot="ink-smoke" data-us [attr.class]="hostClass()">
       <canvas data-slot="ink-smoke-canvas" aria-hidden="true"></canvas>
       <div data-slot="ink-smoke-content">
         <ng-content>

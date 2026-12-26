@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="pill-tabs" ref="root">
+  <div data-slot="pill-tabs" data-us="" ref="root">
     <span data-slot="pill-tabs-hover" aria-hidden="true"></span>
     <span data-slot="pill-tabs-pill" aria-hidden="true"></span>
     <Tabs data-part="pill-tabs-root" :value="state.value" @value-change="($value: any) => controller.select($value)">

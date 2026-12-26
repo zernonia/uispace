@@ -34,7 +34,7 @@ export function DynamicIsland(props: DynamicIslandProps) {
   }, [controller])
 
   return (
-    <div data-slot="dynamic-island" role="region" ref={root} aria-label={state.label} className={props.className}>
+    <div data-slot="dynamic-island" role="region" data-us="" ref={root} aria-label={state.label} className={props.className}>
       <div data-slot="dynamic-island-shell" data-open={state.open ? '' : undefined} data-kind={state.kind}>
         {state.faces.map((f) => (
           <div key={f.id} data-slot="dynamic-island-face" data-face={state.open ? 'full' : state.has ? 'small' : 'rest'}>

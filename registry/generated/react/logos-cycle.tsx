@@ -28,7 +28,7 @@ export function LogosCycle(props: LogosCycleProps) {
   }, [controller])
 
   return (
-    <section data-slot="logos-cycle" data-block="" ref={root} className={props.className}>
+    <section data-slot="logos-cycle" data-block="" data-us="" ref={root} className={props.className}>
       <p data-slot="logos-cycle-title">{state.heading}</p>
       <ul data-slot="logos-cycle-grid">
         {state.cells.map((c) => (

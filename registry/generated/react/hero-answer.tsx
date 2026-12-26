@@ -46,7 +46,7 @@ export function HeroAnswer(props: HeroAnswerProps) {
   }, [controller])
 
   return (
-    <section data-slot="hero-answer" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="hero-answer" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <div data-slot="hero-answer-copy">
         <h1>{state.heading}</h1>
         {state.subheading ? (

@@ -51,6 +51,7 @@ export class AnimatedBeamElement extends HTMLElement {
     let root!: HTMLElement
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "animated-beam")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
     n1.setAttribute('data-slot', "animated-beam-paths")

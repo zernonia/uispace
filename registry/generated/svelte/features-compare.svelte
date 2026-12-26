@@ -39,7 +39,7 @@
   })
 </script>
 
-<section data-slot="features-compare" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="features-compare" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   <div data-slot="features-compare-card">
     <div data-slot="features-compare-bar">

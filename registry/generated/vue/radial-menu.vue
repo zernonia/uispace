@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="radial-menu" ref="root" :data-open="state.open ? '' : undefined">
+  <div data-slot="radial-menu" data-us="" ref="root" :data-open="state.open ? '' : undefined">
     <button v-for="item in state.items" :key="item.id" type="button" data-slot="radial-menu-item" :aria-label="item.label" :title="item.label" :tabindex="state.open ? 0 : -1" @click="controller.select(item.id)" :style="{ '--angle': item.angle, '--i': item.i }">{{ item.icon }}</button>
     <button type="button" data-slot="radial-menu-trigger" aria-label="Actions" :aria-expanded="state.open ? 'true' : 'false'" @click="controller.toggle()"></button>
   </div>

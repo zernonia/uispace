@@ -34,7 +34,7 @@ export function RainGlass(props: RainGlassProps) {
   })
 
   return (
-    <div data-slot="rain-glass" ref={root} class={props.class}>
+    <div data-slot="rain-glass" data-us="" ref={root} class={props.class}>
       <canvas data-slot="rain-glass-canvas" aria-hidden="true"></canvas>
       <div data-slot="rain-glass-content">{props.children}</div>
     </div>

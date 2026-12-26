@@ -44,6 +44,7 @@ export class DeskLampElement extends HTMLElement {
     let root!: HTMLElement
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "desk-lamp")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('canvas')
     n1.setAttribute('data-slot', "desk-lamp-canvas")

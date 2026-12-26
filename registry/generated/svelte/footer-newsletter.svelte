@@ -49,7 +49,7 @@
   })
 </script>
 
-<footer data-slot="footer-newsletter" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<footer data-slot="footer-newsletter" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="footer-newsletter-signup">
     <div>
       <h2>{view.heading}</h2>

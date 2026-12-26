@@ -32,7 +32,7 @@
   })
 </script>
 
-<div data-slot="mini-calendar" bind:this={root} class={className}>
+<div data-slot="mini-calendar" data-us="" bind:this={root} class={className}>
   <div data-slot="mini-calendar-head">
     <span data-slot="mini-calendar-month" aria-live="polite">{view.month}</span>
     <div data-slot="mini-calendar-nav">

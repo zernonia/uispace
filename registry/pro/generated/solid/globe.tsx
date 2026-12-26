@@ -32,7 +32,7 @@ export function Globe(props: GlobeProps) {
   })
 
   return (
-    <div data-slot="globe" role="img" aria-label="A spinning globe" ref={root} class={props.class}>
+    <div data-slot="globe" role="img" aria-label="A spinning globe" data-us="" ref={root} class={props.class}>
       <canvas data-slot="globe-canvas" aria-hidden="true"></canvas>
     </div>
   )

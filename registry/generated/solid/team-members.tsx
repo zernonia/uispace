@@ -35,7 +35,7 @@ export function TeamMembers(props: TeamMembersProps) {
   })
 
   return (
-    <section data-slot="team-members" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
+    <section data-slot="team-members" data-block="" data-us="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       <ul data-slot="team-members-grid">
         <For each={state().people} keyed={(x: any) => x.id}>

@@ -26,7 +26,7 @@ export function Keycaps(props: KeycapsProps) {
   }, [controller])
 
   return (
-    <div data-slot="keycaps" ref={root} className={props.className}>
+    <div data-slot="keycaps" data-us="" ref={root} className={props.className}>
       <canvas data-slot="keycaps-canvas" aria-hidden="true"></canvas>
       <div data-slot="keycaps-content">{props.children}</div>
     </div>

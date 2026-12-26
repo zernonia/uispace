@@ -13,7 +13,7 @@ import { features, footer, platforms, reviews, screens, sessions, theme } from '
 // Music app: Wavelength, music that adapts to what you are doing: a hot-pink night page whose app hero sits on a pulsing sound sphere, with live sessions, reviews, one plan and a download over a rolling sea of points.
 export function MusicAppPage() {
   return (
-    <main data-template="music-app" data-us-scheme="dark" style={theme}>
+    <main data-template="music-app" data-us="" data-us-scheme="dark" style={theme}>
       <div data-slot="template-section"><Navbar brand={'Wavelength'} links={[{ id: 'listen', label: 'Listen' }, { id: 'sessions', label: 'Sessions' }, { id: 'pricing', label: 'Pricing' }]} value={'listen'} cta={'Get the app'} /></div>
       <div data-slot="template-section" data-backdrop="sound-sphere">
         <SoundSphere speed={0.8} />

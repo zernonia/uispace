@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="torii-dusk" bind:this={root} class={className}>
+<div data-slot="torii-dusk" data-us="" bind:this={root} class={className}>
   <canvas data-slot="torii-dusk-canvas" aria-hidden="true"></canvas>
   <div data-slot="torii-dusk-content">{@render children?.()}</div>
 </div>

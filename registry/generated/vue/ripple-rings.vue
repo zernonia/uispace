@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="ripple-rings" ref="root">
+  <div data-slot="ripple-rings" data-us="" ref="root">
     <canvas data-slot="ripple-rings-canvas" aria-hidden="true"></canvas>
     <div data-slot="ripple-rings-content">
       <slot>

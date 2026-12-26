@@ -8,7 +8,7 @@ import { days, devices, kpis, lists, menu, ranges, streams, theme } from './cont
 </script>
 
 <template>
-  <main data-template="analytics-dashboard" data-us-scheme="dark" data-template-layout="app" :style="theme">
+  <main data-template="analytics-dashboard" data-us="" data-us-scheme="dark" data-template-layout="app" :style="theme">
     <aside data-slot="template-aside"><Sidebar :groups="menu" :value="'overview'" :collapse-below="720" /></aside>
     <div data-slot="template-main">
       <div data-slot="template-section"><DashboardKpis :items="kpis" :heading="'Good morning, Ada. Here’s the last 30 days.'" /></div>

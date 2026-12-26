@@ -34,7 +34,7 @@ export function OrigamiCrane(props: OrigamiCraneProps) {
   })
 
   return (
-    <div data-slot="origami-crane" ref={root} class={props.class}>
+    <div data-slot="origami-crane" data-us="" ref={root} class={props.class}>
       <canvas data-slot="origami-crane-canvas" aria-hidden="true"></canvas>
       <div data-slot="origami-crane-content">{props.children}</div>
     </div>

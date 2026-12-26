@@ -13,7 +13,7 @@ import { footer, nav, people, results, services, voices, ways, words, theme } fr
 // Creative agency: Monograph, a four-person agency: black and red, ink smoke under a rotating headline, a case study whose numbers count up, services in a bento, flip-card people, voices and a contact half over a kaleidoscope.
 export function CreativeAgencyPage() {
   return (
-    <main data-template="creative-agency" data-us-scheme="dark" data-template-look="guides" style={theme}>
+    <main data-template="creative-agency" data-us="" data-us-scheme="dark" data-template-look="guides" style={theme}>
       <div data-slot="template-section"><Navbar brand={'Monograph'} links={nav} value={'work'} cta={'Start a project'} /></div>
       <div data-slot="template-section" data-backdrop="ink-smoke">
         <InkSmoke />

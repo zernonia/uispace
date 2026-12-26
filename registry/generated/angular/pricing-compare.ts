@@ -8,7 +8,7 @@ import { createPricingCompare, type CompareRow } from '@uispace/core/blocks/pric
   selector: 'us-pricing-compare',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="pricing-compare" data-block [attr.class]="hostClass()">
+    <section data-slot="pricing-compare" data-block data-us [attr.class]="hostClass()">
       <header data-slot="block-head"><h2>{{ state().title }}</h2></header>
       <div data-slot="pricing-compare-scroll" tabindex="0" role="region" [attr.aria-label]="state().title">
         <table data-slot="pricing-compare-table">

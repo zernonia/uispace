@@ -8,7 +8,7 @@ import { createGradientMesh } from '@uispace/scenes/gradient-mesh'
   selector: 'us-gradient-mesh',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="gradient-mesh" [attr.class]="hostClass()">
+    <div data-slot="gradient-mesh" data-us [attr.class]="hostClass()">
       <canvas data-slot="gradient-mesh-canvas" aria-hidden="true"></canvas>
       <div data-slot="gradient-mesh-content">
         <ng-content>

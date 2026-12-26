@@ -130,6 +130,7 @@ export class FlowCanvasElement extends HTMLElement {
     n0.setAttribute('tabindex', "0")
     n0.setAttribute('role', "application")
     n0.setAttribute('aria-roledescription', "flow editor")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createComment('if')
     const n1show = toggle(n1, () => {

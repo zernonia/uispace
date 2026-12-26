@@ -8,7 +8,7 @@ import { createScrollBeam, type BeamStop } from '@uispace/core/scroll-beam'
   selector: 'us-scroll-beam',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="scroll-beam" [attr.class]="hostClass()">
+    <div data-slot="scroll-beam" data-us [attr.class]="hostClass()">
       <svg data-slot="scroll-beam-line" aria-hidden="true" width="40" [attr.height]="state().height">
         <path data-slot="scroll-beam-track" [attr.d]="state().d"></path>
         <path data-slot="scroll-beam-light" [attr.d]="state().d"></path>

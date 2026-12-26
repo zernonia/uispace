@@ -33,7 +33,7 @@
   })
 </script>
 
-<figure data-slot="box-plot-chart" bind:this={root} class={className}>
+<figure data-slot="box-plot-chart" data-us="" bind:this={root} class={className}>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div data-slot="box-plot-chart-plot" tabindex="0" role="application" aria-roledescription="chart" aria-label={view.summary}>
     {#each view.ticks as tick (tick.id)}

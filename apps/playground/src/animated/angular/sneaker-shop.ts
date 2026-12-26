@@ -16,7 +16,7 @@ import { bag, details, footer, menus, points, reviews, shades, shipping, shoes, 
   imports: [NavbarMega, HeroSplit, ProductGrid, ProductDetail, ReviewsSummary, CheckoutSummary, FooterNewsletter, GlassCubes],
   template: `
     <div data-slot="template-page">
-      <main data-template="sneaker-shop" data-us-scheme="light" [attr.style]="themeStyle">
+      <main data-template="sneaker-shop" data-us="" data-us-scheme="light" [attr.style]="themeStyle">
         <div data-slot="template-section"><us-navbar-mega [brand]="'Stride'" [menus]="menus" [links]="['Run club', 'Stories']" [cta]="'Find your shoe'"></us-navbar-mega></div>
         <div data-slot="template-section" data-backdrop="glass-cubes">
           <us-glass-cubes [speed]="0.6"></us-glass-cubes>

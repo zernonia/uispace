@@ -55,7 +55,7 @@ export function HeroBooking(props: HeroBookingProps) {
   }, [controller])
 
   return (
-    <section data-slot="hero-booking" data-block="" ref={root} data-ink={state.ink} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="hero-booking" data-block="" data-us="" ref={root} data-ink={state.ink} data-visible={state.visible ? '' : undefined} className={props.className}>
       <img data-slot="hero-booking-image" draggable="false" decoding="async" src={state.image} alt={state.alt} />
       <div data-slot="hero-booking-layout">
         <div data-slot="hero-booking-copy">

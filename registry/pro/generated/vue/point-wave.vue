@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="point-wave" ref="root">
+  <div data-slot="point-wave" data-us="" ref="root">
     <canvas data-slot="point-wave-canvas" aria-hidden="true"></canvas>
     <div data-slot="point-wave-content">
       <slot>

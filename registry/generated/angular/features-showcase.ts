@@ -8,7 +8,7 @@ import { createFeaturesShowcase, type ShowcaseItem } from '@uispace/core/blocks/
   selector: 'us-features-showcase',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="features-showcase" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.data-paused]="state().paused ? '' : undefined" [attr.data-auto]="state().auto ? '' : undefined" [attr.class]="hostClass()" [style.--duration]="state().duration">
+    <section data-slot="features-showcase" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.data-paused]="state().paused ? '' : undefined" [attr.data-auto]="state().auto ? '' : undefined" [attr.class]="hostClass()" [style.--duration]="state().duration">
       <header data-slot="features-showcase-head">
         @if (state().eyebrow) {
           <p data-slot="block-eyebrow">{{ state().eyebrow }}</p>

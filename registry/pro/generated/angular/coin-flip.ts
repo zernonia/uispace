@@ -8,7 +8,7 @@ import { createCoinFlip } from '@uispace/pro/coin-flip'
   selector: 'us-coin-flip',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="coin-flip" [attr.class]="hostClass()">
+    <div data-slot="coin-flip" data-us [attr.class]="hostClass()">
       <canvas data-slot="coin-flip-canvas" aria-hidden="true"></canvas>
       <div data-slot="coin-flip-content">
         <ng-content>

@@ -29,7 +29,7 @@ export function AnimatedTooltip(props: AnimatedTooltipProps) {
   })
 
   return (
-    <div data-slot="animated-tooltip" ref={root} class={props.class}>
+    <div data-slot="animated-tooltip" data-us="" ref={root} class={props.class}>
       <For each={state().items} keyed={(person: any) => person.id}>
         {(person$: () => any) => (
           <button type="button" data-slot="animated-tooltip-item" data-id={person$().id} onFocus={() => controller.focusItem(person$().id)} onBlur={() => controller.focusItem(null)} style={{ '--person-color': person$().color }}>

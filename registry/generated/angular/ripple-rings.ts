@@ -8,7 +8,7 @@ import { createRippleRings } from '@uispace/scenes/ripple-rings'
   selector: 'us-ripple-rings',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="ripple-rings" [attr.class]="hostClass()">
+    <div data-slot="ripple-rings" data-us [attr.class]="hostClass()">
       <canvas data-slot="ripple-rings-canvas" aria-hidden="true"></canvas>
       <div data-slot="ripple-rings-content">
         <ng-content>

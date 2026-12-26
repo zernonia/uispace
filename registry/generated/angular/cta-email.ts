@@ -8,7 +8,7 @@ import { createCtaEmail } from '@uispace/core/blocks/cta-email'
   selector: 'us-cta-email',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="cta-email" data-block [attr.data-done]="state().done ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="cta-email" data-block data-us [attr.data-done]="state().done ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="cta-email-panel">
         <h2>{{ state().title }}</h2>
         <p>{{ state().subtitle }}</p>

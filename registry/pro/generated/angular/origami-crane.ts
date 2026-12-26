@@ -8,7 +8,7 @@ import { createOrigamiCrane } from '@uispace/pro/origami-crane'
   selector: 'us-origami-crane',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="origami-crane" [attr.class]="hostClass()">
+    <div data-slot="origami-crane" data-us [attr.class]="hostClass()">
       <canvas data-slot="origami-crane-canvas" aria-hidden="true"></canvas>
       <div data-slot="origami-crane-content">
         <ng-content>

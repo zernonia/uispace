@@ -36,7 +36,7 @@ export function Sidebar(props: SidebarProps) {
   }, [controller])
 
   return (
-    <aside data-slot="sidebar" ref={root} data-collapsed={state.collapsed ? '' : undefined} data-narrow={state.narrow} className={props.className}>
+    <aside data-slot="sidebar" data-us="" ref={root} data-collapsed={state.collapsed ? '' : undefined} data-narrow={state.narrow} className={props.className}>
       <div data-slot="sidebar-head">
         <span data-slot="sidebar-brand"><i aria-hidden="true"></i><b>Northwind</b></span>
         <button type="button" data-slot="sidebar-toggle" aria-label={state.toggleLabel} aria-expanded={state.expanded ? 'true' : 'false'} onClick={() => controller.toggle()}></button>

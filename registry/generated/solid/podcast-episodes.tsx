@@ -37,7 +37,7 @@ export function PodcastEpisodes(props: PodcastEpisodesProps) {
   })
 
   return (
-    <section data-slot="podcast-episodes" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
+    <section data-slot="podcast-episodes" data-block="" data-us="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <header data-slot="podcast-episodes-head">
         <p data-slot="block-eyebrow">{state().show}</p>
         <h2>{state().heading}</h2>

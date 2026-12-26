@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="aurora" bind:this={root} class={className}>
+<div data-slot="aurora" data-us="" bind:this={root} class={className}>
   <canvas data-slot="aurora-canvas" aria-hidden="true"></canvas>
   <div data-slot="aurora-content">{@render children?.()}</div>
 </div>

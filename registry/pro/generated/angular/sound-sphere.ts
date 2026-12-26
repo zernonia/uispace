@@ -8,7 +8,7 @@ import { createSoundSphere } from '@uispace/pro/sound-sphere'
   selector: 'us-sound-sphere',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="sound-sphere" [attr.class]="hostClass()">
+    <div data-slot="sound-sphere" data-us [attr.class]="hostClass()">
       <canvas data-slot="sound-sphere-canvas" aria-hidden="true"></canvas>
       <div data-slot="sound-sphere-content">
         <ng-content>

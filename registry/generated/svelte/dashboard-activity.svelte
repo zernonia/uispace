@@ -36,7 +36,7 @@
   })
 </script>
 
-<section data-slot="dashboard-activity" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} data-live={view.live ? '' : undefined} class={className}>
+<section data-slot="dashboard-activity" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} data-live={view.live ? '' : undefined} class={className}>
   <div data-slot="dashboard-activity-card">
     <header data-slot="dashboard-activity-head">
       <h2>{view.heading}</h2>

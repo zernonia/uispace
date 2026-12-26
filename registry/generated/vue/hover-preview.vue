@@ -25,7 +25,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="hover-preview" ref="root">
+  <div data-slot="hover-preview" data-us="" ref="root">
     <ul data-slot="hover-preview-list">
       <li v-for="item in state.items" :key="item.id" data-slot="hover-preview-item" :data-id="item.id" :data-active="state.active?.id === item.id ? '' : undefined">
         <span data-slot="hover-preview-title">{{ item.title }}</span>

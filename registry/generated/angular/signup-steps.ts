@@ -8,7 +8,7 @@ import { createSignupSteps, type SignupPlan, type SignupDone } from '@uispace/co
   selector: 'us-signup-steps',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="signup-steps" data-block [attr.data-direction]="state().direction" [attr.class]="hostClass()">
+    <section data-slot="signup-steps" data-block data-us [attr.data-direction]="state().direction" [attr.class]="hostClass()">
       <div data-slot="signup-steps-card">
         <h2>{{ state().title }}</h2>
         <ol data-slot="signup-steps-progress">

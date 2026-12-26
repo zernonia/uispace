@@ -17,7 +17,7 @@ import { footer, nav, offers, stories, ways, words, themeStyle } from '../templa
   imports: [Navbar, HeroCentered, BlogFeatured, FeaturesBento, TestimonialsCarousel, ContactSplit, FooterColumns, HorizonSun, PaperBoat],
   template: `
     <div data-slot="template-page">
-      <main data-template="photography" data-us-scheme="dark" [attr.style]="themeStyle">
+      <main data-template="photography" data-us="" data-us-scheme="dark" [attr.style]="themeStyle">
         <div data-slot="template-section"><us-navbar [brand]="'Afterlight'" [links]="nav" [value]="'stories'" [cta]="'Shop prints'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="horizon-sun">
           <us-horizon-sun [speed]="0.5"></us-horizon-sun>

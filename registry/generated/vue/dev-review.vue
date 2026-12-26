@@ -39,7 +39,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="dev-review" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="dev-review" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header v-if="state.heading" data-slot="block-head"><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></header>
     <div data-slot="dev-review-bar" :data-verdict="state.verdict">
       <p aria-live="polite">{{ state.verdictText }}</p>

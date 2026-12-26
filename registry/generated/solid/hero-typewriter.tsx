@@ -55,7 +55,7 @@ export function HeroTypewriter(props: HeroTypewriterProps) {
   })
 
   return (
-    <section data-slot="hero-typewriter" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
+    <section data-slot="hero-typewriter" data-block="" data-us="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <p data-slot="hero-typewriter-badge"><ScrambleText text={state().badge} /></p>
       <h1>{state().lead}{' '}<Typewriter words={state().words} /></h1>
       <Show when={state().subheading}>

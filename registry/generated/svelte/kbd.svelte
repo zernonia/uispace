@@ -27,7 +27,7 @@
   })
 </script>
 
-<span data-slot="kbd-group" bind:this={root} data-pressed={view.pressed ? '' : undefined} class={className}>
+<span data-slot="kbd-group" data-us="" bind:this={root} data-pressed={view.pressed ? '' : undefined} class={className}>
   {#each view.keys as key (key.id)}
     <kbd data-slot="kbd">{key.label}</kbd>
   {/each}

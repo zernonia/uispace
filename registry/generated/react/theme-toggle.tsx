@@ -29,7 +29,7 @@ export function ThemeToggle(props: ThemeToggleProps) {
   }, [controller])
 
   return (
-    <button type="button" data-slot="theme-toggle" ref={root} aria-label={state.label} aria-pressed={state.dark ? 'true' : 'false'} className={props.className} onClick={() => controller.toggle()}>
+    <button type="button" data-slot="theme-toggle" data-us="" ref={root} aria-label={state.label} aria-pressed={state.dark ? 'true' : 'false'} className={props.className} onClick={() => controller.toggle()}>
       <span data-slot="theme-toggle-icon" aria-hidden="true"></span>
     </button>
   )

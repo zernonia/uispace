@@ -35,7 +35,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="dashboard-funnel" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="dashboard-funnel" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header v-if="state.heading" data-slot="block-head"><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></header>
     <dl data-slot="block-figures" data-cards="">
       <div v-for="f in state.figures" :key="f.id">

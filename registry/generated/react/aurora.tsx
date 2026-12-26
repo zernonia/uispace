@@ -26,7 +26,7 @@ export function Aurora(props: AuroraProps) {
   }, [controller])
 
   return (
-    <div data-slot="aurora" ref={root} className={props.className}>
+    <div data-slot="aurora" data-us="" ref={root} className={props.className}>
       <canvas data-slot="aurora-canvas" aria-hidden="true"></canvas>
       <div data-slot="aurora-content">{props.children}</div>
     </div>

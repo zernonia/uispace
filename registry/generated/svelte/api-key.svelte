@@ -40,7 +40,7 @@
   })
 </script>
 
-<div data-slot="api-key" bind:this={root} data-rolling={view.rolling ? '' : undefined} class={className}>
+<div data-slot="api-key" data-us="" bind:this={root} data-rolling={view.rolling ? '' : undefined} class={className}>
   <div data-slot="api-key-head">
     <b>{view.name}</b>
     {#if view.created}

@@ -33,7 +33,7 @@ export function SettingsProfile(props: SettingsProfileProps) {
   }, [controller])
 
   return (
-    <section data-slot="settings-profile" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="settings-profile" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <form data-slot="settings-profile-card" data-dirty={state.dirty ? '' : undefined}>
         <header>
           <h2>Profile</h2>

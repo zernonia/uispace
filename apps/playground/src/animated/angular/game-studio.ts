@@ -17,7 +17,7 @@ import { crew, devlog, footer, games, roles, words, themeStyle } from '../templa
   imports: [Navbar, HeroRotating, FeaturesTabs, TeamMembers, CareersList, BlogFeatured, FooterNewsletter, SynthTerrain, VoxelWave],
   template: `
     <div data-slot="template-page">
-      <main data-template="game-studio" data-us-scheme="dark" [attr.style]="themeStyle">
+      <main data-template="game-studio" data-us="" data-us-scheme="dark" [attr.style]="themeStyle">
         <div data-slot="template-section"><us-navbar [brand]="'PIXEL FORGE'" [links]="[{ id: 'games', label: 'Games' }, { id: 'devlog', label: 'Devlog' }, { id: 'jobs', label: 'Jobs' }]" [value]="'games'" [cta]="'Wishlist Neon Drift'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="synth-terrain">
           <us-synth-terrain></us-synth-terrain>

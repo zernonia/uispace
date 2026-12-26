@@ -35,7 +35,7 @@ export function SankeyChart(props: SankeyChartProps) {
   }, [controller])
 
   return (
-    <figure data-slot="sankey-chart" role="group" ref={root} aria-label={state.summary} data-shown={state.shown ? '' : undefined} data-busy={state.busy ? '' : undefined} className={props.className} onPointerLeave={() => controller.highlight('')}>
+    <figure data-slot="sankey-chart" role="group" data-us="" ref={root} aria-label={state.summary} data-shown={state.shown ? '' : undefined} data-busy={state.busy ? '' : undefined} className={props.className} onPointerLeave={() => controller.highlight('')}>
       <svg data-slot="sankey-chart-flows" viewBox="0 0 1000 460" preserveAspectRatio="none" aria-hidden="true">
         {state.links.map((l) => (
           <g key={l.id} data-slot="sankey-chart-flow" data-lit={l.lit ? '' : undefined} data-dim={l.dim ? '' : undefined} onPointerEnter={() => controller.highlight(l.id)} style={{ '--c': l.color, '--late': l.late } as CSSProperties}>

@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="crystal" bind:this={root} class={className}>
+<div data-slot="crystal" data-us="" bind:this={root} class={className}>
   <canvas data-slot="crystal-canvas" aria-hidden="true"></canvas>
   <div data-slot="crystal-content">{@render children?.()}</div>
 </div>

@@ -57,7 +57,7 @@ export function ProductCard(props: ProductCardProps) {
   })
 
   return (
-    <article data-slot="product-card" ref={root} class={props.class} style={{ '--hue': state().hue }}>
+    <article data-slot="product-card" data-us="" ref={root} class={props.class} style={{ '--hue': state().hue }}>
       <div data-slot="product-card-media">
         <div data-slot="product-card-strip" aria-hidden="true" style={{ '--shift': state().shift }}>
           <For each={state().colors} keyed={(c: any) => c.id}>

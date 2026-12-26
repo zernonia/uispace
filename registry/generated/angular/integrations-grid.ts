@@ -8,7 +8,7 @@ import { createIntegrationsGrid, type Integration } from '@uispace/core/blocks/i
   selector: 'us-integrations-grid',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="integrations-grid" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="integrations-grid" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
       <div data-slot="integrations-grid-toolbar">
         <div data-slot="integrations-grid-field">

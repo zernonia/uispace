@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="browser-tabs" ref="root">
+  <div data-slot="browser-tabs" data-us="" ref="root">
     <div data-slot="browser-tabs-strip">
       <span data-slot="browser-tabs-lights" aria-hidden="true"><i></i><i></i><i></i></span>
       <div data-slot="browser-tabs-list" role="tablist" aria-label="Tabs">

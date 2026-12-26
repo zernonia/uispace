@@ -25,7 +25,7 @@
   })
 </script>
 
-<span data-slot="ripple" bind:this={root} class={className}>
+<span data-slot="ripple" data-us="" bind:this={root} class={className}>
   {@render children?.()}
   <span data-slot="ripple-layer" aria-hidden="true"></span>
 </span>

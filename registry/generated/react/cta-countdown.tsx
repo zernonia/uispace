@@ -37,7 +37,7 @@ export function CtaCountdown(props: CtaCountdownProps) {
   }, [controller])
 
   return (
-    <section data-slot="cta-countdown" data-block="" ref={root} data-done={state.done ? '' : undefined} className={props.className}>
+    <section data-slot="cta-countdown" data-block="" data-us="" ref={root} data-done={state.done ? '' : undefined} className={props.className}>
       <div data-slot="cta-countdown-panel">
         <h2>{state.title}</h2>
         <p>{state.subtitle}</p>

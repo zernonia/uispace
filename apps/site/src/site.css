@@ -10354,3 +10354,26 @@ html[data-fw="web"] [data-for-fw~="web"] .fw-yours) { display: inline-block; ani
   .snd-stage { gap: 1px; height: 96px; }
   .snd-cues { grid-template-columns: 1fr 1fr; }
 }
+
+/* CSS frameworks: a page of shadcn/ui parts with each of the two themes. */
+.hb-beside {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+
+.hb-beside-shot {
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid var(--ui-border);
+  border-radius: 14px;
+  background: var(--us-raised);
+
+  & img { display: block; width: 100%; height: auto; background: #fff; }
+  & figcaption { padding: 11px 14px 13px; border-top: 1px solid var(--ui-border); color: var(--ui-muted-foreground); font-size: 0.875rem; }
+  & b { display: block; color: var(--ui-foreground); font-weight: 600; }
+}
+
+/* A paragraph after a code block keeps its distance. */
+.snippet + .dp-p { margin-top: 16px; }

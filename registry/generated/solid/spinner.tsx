@@ -32,7 +32,7 @@ export function Spinner(props: SpinnerProps) {
   })
 
   return (
-    <span role="status" data-slot="spinner" ref={root} data-size={state().size ?? 'md'} class={props.class}>
+    <span role="status" data-slot="spinner" data-us="" ref={root} data-size={state().size ?? 'md'} class={props.class}>
       <span data-slot="spinner-ring" aria-hidden="true"></span>
       <span data-slot="spinner-label">{state().label ?? 'Loading…'}</span>
     </span>

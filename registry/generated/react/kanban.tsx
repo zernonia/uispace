@@ -30,7 +30,7 @@ export function Kanban(props: KanbanProps) {
   }, [controller])
 
   return (
-    <div data-slot="kanban" ref={root} className={props.className}>
+    <div data-slot="kanban" data-us="" ref={root} className={props.className}>
       {state.columns.map((col) => (
         <section key={col.id} data-slot="kanban-column" data-id={col.id} aria-label={col.title}>
           <header data-slot="kanban-column-head">

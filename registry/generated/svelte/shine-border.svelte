@@ -25,6 +25,6 @@
   })
 </script>
 
-<div data-slot="shine-border" bind:this={root} class={className}>
+<div data-slot="shine-border" data-us="" bind:this={root} class={className}>
   <div data-slot="shine-border-content">{@render children?.()}</div>
 </div>

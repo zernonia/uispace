@@ -41,7 +41,7 @@ export function FooterColumns(props: FooterColumnsProps) {
   })
 
   return (
-    <footer data-slot="footer-columns" data-block="" ref={root} class={props.class}>
+    <footer data-slot="footer-columns" data-block="" data-us="" ref={root} class={props.class}>
       <div data-slot="footer-columns-top">
         <div data-slot="footer-columns-brand">
           <b><i aria-hidden="true"></i>{state().brand}</b>

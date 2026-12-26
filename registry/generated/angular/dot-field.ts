@@ -8,7 +8,7 @@ import { createDotField } from '@uispace/scenes/dot-field'
   selector: 'us-dot-field',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="dot-field" [attr.class]="hostClass()">
+    <div data-slot="dot-field" data-us [attr.class]="hostClass()">
       <canvas data-slot="dot-field-canvas" aria-hidden="true"></canvas>
       <div data-slot="dot-field-content">
         <ng-content>

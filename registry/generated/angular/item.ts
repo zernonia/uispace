@@ -11,7 +11,7 @@ import { createItem } from '@uispace/core/item'
   selector: 'us-item',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="item" [attr.data-variant]="state().variant ?? 'outline'" [attr.class]="hostClass()">
+    <div data-slot="item" data-us [attr.data-variant]="state().variant ?? 'outline'" [attr.class]="hostClass()">
       <div data-slot="item-media">
         <ng-content select="[slot=media]">
 

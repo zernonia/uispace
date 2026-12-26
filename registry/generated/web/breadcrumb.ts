@@ -44,6 +44,7 @@ export class BreadcrumbElement extends HTMLElement {
     const n0 = document.createElement('nav')
     n0.setAttribute('aria-label', "Breadcrumb")
     n0.setAttribute('data-slot', "breadcrumb-nav")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('ol')
     n1.setAttribute('data-slot', "breadcrumb")

@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="settings-notifications" data-block="" ref="root" :data-visible="state.visible ? '' : undefined" :data-paused="state.paused ? '' : undefined">
+  <section data-slot="settings-notifications" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined" :data-paused="state.paused ? '' : undefined">
     <div data-slot="settings-notifications-card">
       <header>
         <div>

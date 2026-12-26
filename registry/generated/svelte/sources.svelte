@@ -30,7 +30,7 @@
   })
 </script>
 
-<div data-slot="sources" bind:this={root} data-open={view.open ? '' : undefined} class={className}>
+<div data-slot="sources" data-us="" bind:this={root} data-open={view.open ? '' : undefined} class={className}>
   <button type="button" data-slot="sources-trigger" aria-expanded={view.open ? 'true' : 'false'} onclick={() => controller.toggle()}>
     <span data-slot="sources-stack" aria-hidden="true">
       {#each view.rows.slice(0, 4) as row (row.id)}

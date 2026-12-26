@@ -40,7 +40,7 @@ export function VoiceInput(props: VoiceInputProps) {
   }, [controller])
 
   return (
-    <div data-slot="voice-input" role="group" aria-label="Voice input" ref={root} data-phase={state.phase} className={props.className}>
+    <div data-slot="voice-input" role="group" aria-label="Voice input" data-us="" ref={root} data-phase={state.phase} className={props.className}>
       <p data-slot="voice-input-words" aria-live="polite">
         {state.error ? (
           <span data-slot="voice-input-error">{state.error}</span>

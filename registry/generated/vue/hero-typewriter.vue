@@ -44,7 +44,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="hero-typewriter" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="hero-typewriter" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <p data-slot="hero-typewriter-badge"><ScrambleText :text="state.badge" /></p>
     <h1>{{ state.lead }} <Typewriter :words="state.words" /></h1>
     <p v-if="state.subheading" data-slot="hero-typewriter-sub">{{ state.subheading }}</p>

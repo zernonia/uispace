@@ -39,7 +39,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="stories" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Stories" ref="root" :data-paused="state.paused ? '' : undefined">
+  <section data-slot="stories" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Stories" data-us="" ref="root" :data-paused="state.paused ? '' : undefined">
     <div data-slot="stories-stage">
       <figure v-for="x in state.items" :key="x.id" data-slot="stories-item" :data-on="x.on ? '' : undefined" :aria-hidden="x.on ? undefined : 'true'">
         <img v-if="x.near" draggable="false" decoding="async" :src="x.image" :alt="x.alt" />

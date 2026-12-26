@@ -42,7 +42,7 @@ export function SalesLeaderboard(props: SalesLeaderboardProps) {
   }, [controller])
 
   return (
-    <section data-slot="sales-leaderboard" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="sales-leaderboard" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

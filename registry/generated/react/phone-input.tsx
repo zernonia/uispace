@@ -39,14 +39,14 @@ export function PhoneInput(props: PhoneInputProps) {
   }, [controller])
 
   return (
-    <div data-slot="phone-input" role="group" ref={root} aria-label={state.label} data-valid={state.valid ? '' : undefined} data-disabled={state.disabled ? '' : undefined} className={props.className}>
+    <div data-slot="phone-input" role="group" data-us="" ref={root} aria-label={state.label} data-valid={state.valid ? '' : undefined} data-disabled={state.disabled ? '' : undefined} className={props.className}>
       <Popover open={state.open} onOpenChange={($value: any) => controller.setOpen($value)}>
         <PopoverTrigger data-part="phone-input-country" aria-label={state.countryLabel} disabled={state.disabled}>
           <span data-slot="phone-input-flag" aria-hidden="true">{state.flag}</span>
           <span data-slot="phone-input-dial" aria-hidden="true">{state.dial}</span>
           <i data-slot="phone-input-arrow" aria-hidden="true"></i>
         </PopoverTrigger>
-        <PopoverContent data-part="phone-input-picker" aria-label="Country" side="bottom" align="start">
+        <PopoverContent data-part="phone-input-picker" aria-label="Country" data-us="" side="bottom" align="start">
           <input data-slot="phone-input-search" type="search" placeholder="Search a country or code" autoComplete="off" role="combobox" aria-label="Search a country or code" aria-expanded="true" aria-controls="phone-input-countries" aria-autocomplete="list" aria-activedescendant={state.activeId} />
           <div data-slot="phone-input-list" id="phone-input-countries" role="listbox" aria-label="Countries">
             {state.options.map((c) => (

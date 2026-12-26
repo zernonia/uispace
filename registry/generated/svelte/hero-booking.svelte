@@ -67,7 +67,7 @@
   })
 </script>
 
-<section data-slot="hero-booking" data-block="" bind:this={root} data-ink={view.ink} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="hero-booking" data-block="" data-us="" bind:this={root} data-ink={view.ink} data-visible={view.visible ? '' : undefined} class={className}>
   <img data-slot="hero-booking-image" draggable="false" decoding="async" src={view.image} alt={view.alt} />
   <div data-slot="hero-booking-layout">
     <div data-slot="hero-booking-copy">

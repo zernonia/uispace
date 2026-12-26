@@ -16,7 +16,7 @@ import { footer, nav, news, numbers, people, programmes, roles, themeStyle } fro
   selector: 'app-biotech',
   imports: [Navbar, HeroCentered, StatsCounters, FeaturesList, TeamMembers, CareersList, BlogFeatured, FooterColumns, DnaHelix, Voronoi],
   template: `
-    <main data-template="biotech" data-us-scheme="light" [attr.style]="themeStyle">
+    <main data-template="biotech" data-us="" data-us-scheme="light" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-navbar [brand]="'Helixa'" [links]="nav" [value]="'science'" [cta]="'For patients'"></us-navbar></div>
       <div data-slot="template-section" data-backdrop="dna-helix">
         <us-dna-helix [speed]="0.5"></us-dna-helix>

@@ -8,7 +8,7 @@ import { createVoronoi } from '@uispace/pro/voronoi'
   selector: 'us-voronoi',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="voronoi" [attr.class]="hostClass()">
+    <div data-slot="voronoi" data-us [attr.class]="hostClass()">
       <canvas data-slot="voronoi-canvas" aria-hidden="true"></canvas>
       <div data-slot="voronoi-content">
         <ng-content>

@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="light-ribbons" bind:this={root} class={className}>
+<div data-slot="light-ribbons" data-us="" bind:this={root} class={className}>
   <canvas data-slot="light-ribbons-canvas" aria-hidden="true"></canvas>
   <div data-slot="light-ribbons-content">{@render children?.()}</div>
 </div>

@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure data-slot="pyramid-chart" ref="root">
+  <figure data-slot="pyramid-chart" data-us="" ref="root">
     <div data-slot="pyramid-chart-sides" role="group" aria-label="Sides">
       <button v-for="s in state.sides" :key="s.id" type="button" data-slot="pyramid-chart-side" :data-side="s.id" :aria-pressed="s.on ? 'true' : 'false'" @click="controller.toggle(s.id)" :style="{ '--c': s.color }">
         <i aria-hidden="true"></i>

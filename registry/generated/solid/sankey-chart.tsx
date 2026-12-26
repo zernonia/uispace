@@ -40,7 +40,7 @@ export function SankeyChart(props: SankeyChartProps) {
   })
 
   return (
-    <figure data-slot="sankey-chart" role="group" ref={root} aria-label={state().summary} data-shown={state().shown ? '' : undefined} data-busy={state().busy ? '' : undefined} class={props.class} onPointerLeave={() => controller.highlight('')}>
+    <figure data-slot="sankey-chart" role="group" data-us="" ref={root} aria-label={state().summary} data-shown={state().shown ? '' : undefined} data-busy={state().busy ? '' : undefined} class={props.class} onPointerLeave={() => controller.highlight('')}>
       <svg data-slot="sankey-chart-flows" viewBox="0 0 1000 460" preserveAspectRatio="none" aria-hidden="true">
         <For each={state().links} keyed={(l: any) => l.id}>
           {(l$: () => any) => (

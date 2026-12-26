@@ -8,7 +8,7 @@ import { createSpinner } from '@uispace/core/spinner'
   selector: 'us-spinner',
   host: { style: 'display: contents' },
   template: `
-    <span role="status" data-slot="spinner" [attr.data-size]="state().size ?? 'md'" [attr.class]="hostClass()">
+    <span role="status" data-slot="spinner" data-us [attr.data-size]="state().size ?? 'md'" [attr.class]="hostClass()">
       <span data-slot="spinner-ring" aria-hidden="true"></span>
       <span data-slot="spinner-label">{{ state().label ?? 'Loading…' }}</span>
     </span>

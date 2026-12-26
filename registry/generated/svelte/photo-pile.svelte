@@ -32,7 +32,7 @@
   })
 </script>
 
-<section data-slot="photo-pile" role="group" bind:this={root} aria-label={view.label} class={className}>
+<section data-slot="photo-pile" role="group" data-us="" bind:this={root} aria-label={view.label} class={className}>
   <div data-slot="photo-pile-table">
     {#each view.photos as p (p.id)}
       <!-- svelte-ignore a11y_no_noninteractive_tabindex -->

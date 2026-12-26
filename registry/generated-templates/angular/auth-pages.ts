@@ -9,7 +9,7 @@ import { app, cookies, face, lost, providers, themeStyle } from './content'
   selector: 'app-auth-pages',
   imports: [AuthSplit, NotFound, CookieConsent],
   template: `
-    <main data-template="auth-pages" data-us-scheme="light" [attr.style]="themeStyle">
+    <main data-template="auth-pages" data-us="" data-us-scheme="light" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-auth-split [brand]="'Tally'" [app]="app" [signinTitle]="'Welcome back'" [signupTitle]="'Start your free month'" [signupText]="'No card needed. Your first invoice takes two minutes.'" [providers]="providers" [quote]="'I used to spend Friday afternoons chasing invoices. Now I spend them at the pottery wheel.'" [author]="'Nadia Okafor'" [byline]="'Founder, Juno Ceramics'" [avatar]="face"></us-auth-split></div>
       <div data-slot="template-section"><us-not-found [title]="'This invoice wandered off'" [subtitle]="'The link may be old, or it was deleted. These usually help.'" [links]="lost"></us-not-found></div>
       <div data-slot="template-section"><us-cookie-consent [title]="'Two kinds of cookie'" [text]="'One keeps you signed in. The other tells us which screens confuse people. You choose.'" [kinds]="cookies"></us-cookie-consent></div>

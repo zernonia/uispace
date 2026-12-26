@@ -8,7 +8,7 @@ import { createContextMenu, type MenuEntry } from '@uispace/core/context-menu'
   selector: 'us-context-menu',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="context-menu" [attr.class]="hostClass()">
+    <div data-slot="context-menu" data-us [attr.class]="hostClass()">
       <div data-slot="context-menu-target" tabindex="0" aria-haspopup="menu">
         <ng-content>
 

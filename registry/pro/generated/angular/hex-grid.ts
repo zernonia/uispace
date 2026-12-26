@@ -8,7 +8,7 @@ import { createHexGrid } from '@uispace/pro/hex-grid'
   selector: 'us-hex-grid',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="hex-grid" [attr.class]="hostClass()">
+    <div data-slot="hex-grid" data-us [attr.class]="hostClass()">
       <canvas data-slot="hex-grid-canvas" aria-hidden="true"></canvas>
       <div data-slot="hex-grid-content">
         <ng-content>

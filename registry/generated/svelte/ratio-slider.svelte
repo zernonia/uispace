@@ -44,7 +44,7 @@
   })
 </script>
 
-<div data-slot="ratio-slider" bind:this={root} data-disabled={view.disabled ? '' : undefined} data-compact-left={view.compactLeft ? '' : undefined} data-compact-right={view.compactRight ? '' : undefined} class={className}>
+<div data-slot="ratio-slider" data-us="" bind:this={root} data-disabled={view.disabled ? '' : undefined} data-compact-left={view.compactLeft ? '' : undefined} data-compact-right={view.compactRight ? '' : undefined} class={className}>
   <div data-slot="ratio-slider-bar">
     <div data-slot="ratio-slider-left">
       <span data-slot="ratio-slider-label"><b>{view.leftLabel}</b><small>{view.value}%</small></span>

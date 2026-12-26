@@ -31,7 +31,7 @@ export function DotField(props: DotFieldProps) {
   })
 
   return (
-    <div data-slot="dot-field" ref={root} class={props.class}>
+    <div data-slot="dot-field" data-us="" ref={root} class={props.class}>
       <canvas data-slot="dot-field-canvas" aria-hidden="true"></canvas>
       <div data-slot="dot-field-content">{props.children}</div>
     </div>

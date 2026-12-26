@@ -36,7 +36,7 @@
   })
 </script>
 
-<span role="status" data-slot="loader" bind:this={root} data-size={view.size} class={className}>
+<span role="status" data-slot="loader" data-us="" bind:this={root} data-size={view.size} class={className}>
   <span data-slot="loader-art" aria-hidden="true" data-loader={view.variant} style:--n={view.count}>
     {#each view.parts as p (p.i)}
       <i style:--i={p.i}>{p.t}</i>

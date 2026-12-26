@@ -30,7 +30,7 @@
   })
 </script>
 
-<span data-slot="text-reveal" bind:this={root} class={className}>
+<span data-slot="text-reveal" data-us="" bind:this={root} class={className}>
   <span data-slot="sr-only">{view.text}</span>
   {#each view.parts as part (part.key)}
     <span data-slot="text-reveal-part" aria-hidden="true" data-space={part.space ? '' : undefined} style:--i={part.index}>{part.text}</span>

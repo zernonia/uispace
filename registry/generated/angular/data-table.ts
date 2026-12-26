@@ -8,7 +8,7 @@ import { createDataTable, type TableColumn, type TableRow } from '@uispace/core/
   selector: 'us-data-table',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="data-table" [attr.class]="hostClass()">
+    <div data-slot="data-table" data-us [attr.class]="hostClass()">
       <table data-slot="table">
         <thead>
           <tr>

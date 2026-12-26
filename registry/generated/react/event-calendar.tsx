@@ -47,7 +47,7 @@ export function EventCalendar(props: EventCalendarProps) {
   }, [controller])
 
   return (
-    <section data-slot="event-calendar" ref={root} data-view={state.view} data-dragging={state.dragging ? '' : undefined} aria-label={state.title} className={props.className} style={{ '--cols': state.cols, '--weeks': state.weeks, '--span': state.span } as CSSProperties}>
+    <section data-slot="event-calendar" data-us="" ref={root} data-view={state.view} data-dragging={state.dragging ? '' : undefined} aria-label={state.title} className={props.className} style={{ '--cols': state.cols, '--weeks': state.weeks, '--span': state.span } as CSSProperties}>
       <header data-slot="event-calendar-bar">
         <h3 data-slot="event-calendar-title" aria-live="polite">{state.title}</h3>
         <div data-slot="event-calendar-nav">

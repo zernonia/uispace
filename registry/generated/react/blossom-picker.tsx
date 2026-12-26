@@ -38,7 +38,7 @@ export function BlossomPicker(props: BlossomPickerProps) {
   }, [controller])
 
   return (
-    <div data-slot="blossom-picker" ref={root} data-closed={state.open ? undefined : ''} className={props.className} style={{ '--blossom': state.color, '--blossom-base': state.base, '--blossom-light': state.light, '--blossom-dark': state.dark, '--blossom-thumb': state.thumb } as CSSProperties}>
+    <div data-slot="blossom-picker" data-us="" ref={root} data-closed={state.open ? undefined : ''} className={props.className} style={{ '--blossom': state.color, '--blossom-base': state.base, '--blossom-light': state.light, '--blossom-dark': state.dark, '--blossom-thumb': state.thumb } as CSSProperties}>
       <div data-slot="blossom-picker-flower" role="radiogroup" aria-label="Colour">
         {state.petals.map((x) => (
           <button key={x.id} type="button" data-slot="blossom-picker-petal" role="radio" aria-hidden={state.open ? undefined : 'true'} data-ring={x.ring} aria-checked={x.on ? 'true' : 'false'} aria-label={x.label} title={x.label} tabIndex={x.tab} onClick={() => controller.pick(x.i)} style={{ '--angle': x.angle, '--petal': x.color, '--din': x.din, '--dout': x.dout } as CSSProperties}></button>

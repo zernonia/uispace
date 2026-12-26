@@ -18,7 +18,7 @@ import { footer, how, kits, nav, tutorials, voices, themeStyle } from '../templa
   imports: [Navbar, HeroCentered, ProductGrid, FeaturesSteps, ResourceLibrary, TestimonialsMarquee, CtaEmail, FooterNewsletter, OrigamiCrane, ParticleMorph],
   template: `
     <div data-slot="template-page">
-      <main data-template="origami-studio" data-us-scheme="light" [attr.style]="themeStyle">
+      <main data-template="origami-studio" data-us="" data-us-scheme="light" [attr.style]="themeStyle">
         <div data-slot="template-section"><us-navbar [brand]="'Fold'" [links]="nav" [value]="'shop'" [cta]="'Shop kits'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="origami-crane">
           <us-origami-crane [speed]="0.5"></us-origami-crane>

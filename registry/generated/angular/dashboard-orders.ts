@@ -11,7 +11,7 @@ import { Tabs, TabsIndicator, TabsList, TabsTab } from '@ui-sdk/angular/tabs'
   imports: [Tabs, TabsIndicator, TabsList, TabsTab],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="dashboard-orders" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="dashboard-orders" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="dashboard-orders-card">
         <header data-slot="dashboard-orders-head">
           <h2>{{ state().heading }}</h2>

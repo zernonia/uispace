@@ -8,7 +8,7 @@ import { createTopography } from '@uispace/scenes/topography'
   selector: 'us-topography',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="topography" [attr.class]="hostClass()">
+    <div data-slot="topography" data-us [attr.class]="hostClass()">
       <canvas data-slot="topography-canvas" aria-hidden="true"></canvas>
       <div data-slot="topography-content">
         <ng-content>

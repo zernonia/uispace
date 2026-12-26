@@ -17,7 +17,7 @@ import { features, footer, platforms, reviews, screens, sessions, theme } from '
 export function Example() {
   return (
     <div data-slot="template-page">
-      <main data-template="music-app" data-us-scheme="dark" style={theme as CSSProperties}>
+      <main data-template="music-app" data-us="" data-us-scheme="dark" style={theme as CSSProperties}>
         <div data-slot="template-section"><Navbar brand={'Wavelength'} links={[{ id: 'listen', label: 'Listen' }, { id: 'sessions', label: 'Sessions' }, { id: 'pricing', label: 'Pricing' }]} value={'listen'} cta={'Get the app'} /></div>
         <div data-slot="template-section" data-backdrop="sound-sphere">
           <SoundSphere speed={0.8} />

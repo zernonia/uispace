@@ -40,7 +40,7 @@ export function MentionInput(props: MentionInputProps) {
   })
 
   return (
-    <div data-slot="mention-input" ref={root} class={props.class}>
+    <div data-slot="mention-input" data-us="" ref={root} class={props.class}>
       <Show when={state().empty}>
         <span data-slot="mention-input-hint" aria-hidden="true">{state().placeholder}</span>
       </Show>

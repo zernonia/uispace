@@ -30,7 +30,7 @@
   })
 </script>
 
-<span data-slot="status" bind:this={root} data-status={view.status} class={className}>
+<span data-slot="status" data-us="" bind:this={root} data-status={view.status} class={className}>
   <span data-slot="status-dot" aria-hidden="true"></span>
   <span data-slot="status-label">{view.text}</span>
 </span>

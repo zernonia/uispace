@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="testimonials-carousel" data-block="" aria-roledescription="carousel" aria-label="Testimonials" ref="root" :data-direction="state.direction">
+  <section data-slot="testimonials-carousel" data-block="" aria-roledescription="carousel" aria-label="Testimonials" data-us="" ref="root" :data-direction="state.direction">
     <header v-if="state.heading" data-slot="block-head"><h2>{{ state.heading }}</h2></header>
     <div data-slot="testimonials-carousel-stage" :aria-live="state.live">
       <div v-for="q in state.items" :key="q.id" data-slot="testimonials-carousel-slide" role="group" aria-roledescription="slide" :aria-label="q.label" :data-active="q.active ? '' : undefined">

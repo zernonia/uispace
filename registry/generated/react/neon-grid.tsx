@@ -26,7 +26,7 @@ export function NeonGrid(props: NeonGridProps) {
   }, [controller])
 
   return (
-    <div data-slot="neon-grid" ref={root} className={props.className}>
+    <div data-slot="neon-grid" data-us="" ref={root} className={props.className}>
       <canvas data-slot="neon-grid-canvas" aria-hidden="true"></canvas>
       <div data-slot="neon-grid-content">{props.children}</div>
     </div>

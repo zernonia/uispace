@@ -35,7 +35,7 @@ export function FeaturesGrid(props: FeaturesGridProps) {
   })
 
   return (
-    <section data-slot="features-grid" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
+    <section data-slot="features-grid" data-block="" data-us="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <header data-slot="block-head"><h2>{state().title}</h2><p>{state().subtitle}</p></header>
       <ul data-slot="features-grid-list">
         <For each={state().items} keyed={(f: any) => f.id}>

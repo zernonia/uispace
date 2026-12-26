@@ -15,7 +15,7 @@ import { footer, platforms, reviews, screens, story, themeStyle } from './conten
   selector: 'app-weather-app',
   imports: [Navbar, HeroApp, FeaturesScroll, ReviewsSummary, PricingSingle, CtaDownload, FooterNewsletter, RainGlass, BirdFlock],
   template: `
-    <main data-template="weather-app" data-us-scheme="dark" [attr.style]="themeStyle">
+    <main data-template="weather-app" data-us="" data-us-scheme="dark" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-navbar [brand]="'Nimbus'" [links]="[{ id: 'app', label: 'App' }, { id: 'plus', label: 'Nimbus+' }, { id: 'data', label: 'Our data' }]" [value]="'app'" [cta]="'Get Nimbus'"></us-navbar></div>
       <div data-slot="template-section" data-backdrop="rain-glass">
         <us-rain-glass></us-rain-glass>

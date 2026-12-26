@@ -35,7 +35,7 @@ export function StatsCounters(props: StatsCountersProps) {
   })
 
   return (
-    <section data-slot="stats-counters" data-block="" ref={root} class={props.class}>
+    <section data-slot="stats-counters" data-block="" data-us="" ref={root} class={props.class}>
       <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subtitle}</p></header>
       <dl data-slot="stats-counters-list">
         <For each={state().items} keyed={(s: any) => s.id}>

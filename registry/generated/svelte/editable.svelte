@@ -32,7 +32,7 @@
   })
 </script>
 
-<div data-slot="editable" bind:this={root} data-editing={view.editing ? '' : undefined} class={className}>
+<div data-slot="editable" data-us="" bind:this={root} data-editing={view.editing ? '' : undefined} class={className}>
   {#if view.editing}
     <input data-slot="editable-input" aria-label={view.placeholder} />
   {:else}

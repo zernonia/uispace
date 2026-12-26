@@ -35,7 +35,7 @@
   })
 </script>
 
-<section data-slot="contact-form" data-block="" bind:this={root} class={className}>
+<section data-slot="contact-form" data-block="" data-us="" bind:this={root} class={className}>
   <div data-slot="contact-form-layout">
     <div data-slot="contact-form-info">
       <h2>{view.title}</h2>

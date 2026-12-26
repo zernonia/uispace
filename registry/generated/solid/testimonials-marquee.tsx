@@ -32,7 +32,7 @@ export function TestimonialsMarquee(props: TestimonialsMarqueeProps) {
   })
 
   return (
-    <section data-slot="testimonials-marquee" data-block="" ref={root} class={props.class}>
+    <section data-slot="testimonials-marquee" data-block="" data-us="" ref={root} class={props.class}>
       <header data-slot="block-head"><h2>{state().title}</h2></header>
       <For each={state().rows} keyed={(row: any) => row.id}>
         {(row$: () => any) => (

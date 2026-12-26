@@ -30,6 +30,6 @@
   })
 </script>
 
-<div data-slot="particle-text" role="img" bind:this={root} aria-label={view.text} class={className}>
+<div data-slot="particle-text" role="img" data-us="" bind:this={root} aria-label={view.text} class={className}>
   <canvas data-slot="particle-text-canvas" aria-hidden="true"></canvas>
 </div>

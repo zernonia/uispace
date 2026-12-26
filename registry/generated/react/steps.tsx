@@ -26,7 +26,7 @@ export function Steps(props: StepsProps) {
   }, [controller])
 
   return (
-    <ol data-slot="steps" ref={root} className={props.className}>
+    <ol data-slot="steps" data-us="" ref={root} className={props.className}>
       <span data-slot="steps-line" aria-hidden="true"></span>
       {state.steps.map((step) => (
         <li key={step.id} data-slot="steps-item" data-status={step.status} aria-current={step.status === 'current' ? 'step' : undefined}>

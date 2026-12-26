@@ -48,7 +48,7 @@ export function HeroTerminal(props: HeroTerminalProps) {
   })
 
   return (
-    <section data-slot="hero-terminal" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
+    <section data-slot="hero-terminal" data-block="" data-us="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <div data-slot="hero-terminal-layout">
         <div data-slot="hero-terminal-copy">
           <Show when={state().badge}>

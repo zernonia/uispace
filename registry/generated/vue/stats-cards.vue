@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="stats-cards" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="stats-cards" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header v-if="state.heading" data-slot="block-head"><h2>{{ state.heading }}</h2></header>
     <ul data-slot="stats-cards-list">
       <li v-for="c in state.items" :key="c.id" data-slot="stats-cards-card" :style="{ '--i': c.index }">

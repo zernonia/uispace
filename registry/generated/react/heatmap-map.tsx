@@ -45,7 +45,7 @@ export function HeatmapMap(props: HeatmapMapProps) {
   }, [controller])
 
   return (
-    <div data-slot="heatmap-map" role="group" ref={root} aria-label={state.summary} data-ready={state.ready ? '' : undefined} data-globe={state.globe ? '' : undefined} className={props.className}>
+    <div data-slot="heatmap-map" role="group" data-us="" ref={root} aria-label={state.summary} data-ready={state.ready ? '' : undefined} data-globe={state.globe ? '' : undefined} className={props.className}>
       <div data-slot="heatmap-map-canvas"></div>
       <div data-slot="heatmap-map-legend">
         <p><b>{state.count}</b><small>{state.label}</small></p>

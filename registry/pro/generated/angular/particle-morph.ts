@@ -8,7 +8,7 @@ import { createParticleMorph } from '@uispace/pro/particle-morph'
   selector: 'us-particle-morph',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="particle-morph" [attr.class]="hostClass()">
+    <div data-slot="particle-morph" data-us [attr.class]="hostClass()">
       <canvas data-slot="particle-morph-canvas" aria-hidden="true"></canvas>
       <div data-slot="particle-morph-content">
         <ng-content>

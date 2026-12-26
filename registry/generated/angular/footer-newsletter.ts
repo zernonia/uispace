@@ -8,7 +8,7 @@ import { createFooterNewsletter, type FooterColumn } from '@uispace/core/blocks/
   selector: 'us-footer-newsletter',
   host: { style: 'display: contents' },
   template: `
-    <footer data-slot="footer-newsletter" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <footer data-slot="footer-newsletter" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="footer-newsletter-signup">
         <div>
           <h2>{{ state().heading }}</h2>

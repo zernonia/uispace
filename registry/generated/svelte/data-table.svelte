@@ -32,7 +32,7 @@
   })
 </script>
 
-<div data-slot="data-table" bind:this={root} class={className}>
+<div data-slot="data-table" data-us="" bind:this={root} class={className}>
   <table data-slot="table">
     <thead>
       <tr>

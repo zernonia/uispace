@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="julia-fractal" ref="root">
+  <div data-slot="julia-fractal" data-us="" ref="root">
     <canvas data-slot="julia-fractal-canvas" aria-hidden="true"></canvas>
     <div data-slot="julia-fractal-content">
       <slot>

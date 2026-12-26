@@ -47,7 +47,7 @@ export function ZoomPan(props: ZoomPanProps) {
   })
 
   return (
-    <div data-slot="zoom-pan" tabindex="0" role="group" aria-roledescription="zoomable view" aria-label="Drag to pan, wheel or pinch to zoom" ref={root} data-dragging={state().dragging ? '' : undefined} class={props.class}>
+    <div data-slot="zoom-pan" tabindex="0" role="group" aria-roledescription="zoomable view" aria-label="Drag to pan, wheel or pinch to zoom" data-us="" ref={root} data-dragging={state().dragging ? '' : undefined} class={props.class}>
       <div data-slot="zoom-pan-content" style={{ '--x': state().x, '--y': state().y, '--scale': state().scale }}>{props.children}</div>
       <Show when={state().controls}>
         <div data-slot="zoom-pan-controls" role="toolbar" aria-label="Zoom">

@@ -12,7 +12,7 @@ import { BarChart } from './bar-chart'
   imports: [NumberTicker, PillTabs, BarChart],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="sales-leaderboard" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="sales-leaderboard" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>

@@ -13,7 +13,7 @@ import { compare, exhibits, footer, nav, shows, team, tiers, theme } from './con
 // Planetarium: Orrery, a city planetarium: a brass orrery turning behind the hero, tonight’s shows, the exhibits, the people under the dome, memberships compared and a countdown beside a ringed planet.
 export function PlanetariumPage() {
   return (
-    <main data-template="planetarium" data-us-scheme="dark" style={theme}>
+    <main data-template="planetarium" data-us="" data-us-scheme="dark" style={theme}>
       <div data-slot="template-section"><Navbar brand={'Orrery'} links={nav} value={'shows'} cta={'Book tickets'} /></div>
       <div data-slot="template-section" data-backdrop="orrery">
         <Orrery speed={0.5} />

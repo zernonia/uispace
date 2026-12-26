@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="synth-terrain" ref="root">
+  <div data-slot="synth-terrain" data-us="" ref="root">
     <canvas data-slot="synth-terrain-canvas" aria-hidden="true"></canvas>
     <div data-slot="synth-terrain-content">
       <slot>

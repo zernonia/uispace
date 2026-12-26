@@ -10,7 +10,7 @@ import { AnimatedBeam } from './animated-beam'
   imports: [AnimatedBeam],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="integration-hub" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="integration-hub" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>

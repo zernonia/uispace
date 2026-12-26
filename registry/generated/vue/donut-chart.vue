@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure data-slot="donut-chart" ref="root">
+  <figure data-slot="donut-chart" data-us="" ref="root">
     <div data-slot="donut-chart-ring">
       <svg viewBox="0 0 100 100" role="img" :aria-label="state.summary">
         <circle data-slot="donut-chart-track" cx="50" cy="50" r="40"></circle>

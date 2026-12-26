@@ -8,7 +8,7 @@ import { createLogosMarquee, type Logo } from '@uispace/core/blocks/logos-marque
   selector: 'us-logos-marquee',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="logos-marquee" data-block [attr.class]="hostClass()" [style.--duration]="state().duration">
+    <section data-slot="logos-marquee" data-block data-us [attr.class]="hostClass()" [style.--duration]="state().duration">
       @if (state().heading) {
         <p data-slot="logos-marquee-heading">{{ state().heading }}</p>
       }

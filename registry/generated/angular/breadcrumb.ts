@@ -8,7 +8,7 @@ import { createBreadcrumb, type Crumb } from '@uispace/core/breadcrumb'
   selector: 'us-breadcrumb',
   host: { style: 'display: contents' },
   template: `
-    <nav aria-label="Breadcrumb" data-slot="breadcrumb-nav" [attr.class]="hostClass()">
+    <nav aria-label="Breadcrumb" data-slot="breadcrumb-nav" data-us [attr.class]="hostClass()">
       <ol data-slot="breadcrumb">
         @for (crumb of state().entries; track crumb.id) {
           <li data-slot="breadcrumb-item">

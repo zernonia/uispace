@@ -26,7 +26,7 @@ export function Crystal(props: CrystalProps) {
   }, [controller])
 
   return (
-    <div data-slot="crystal" ref={root} className={props.className}>
+    <div data-slot="crystal" data-us="" ref={root} className={props.className}>
       <canvas data-slot="crystal-canvas" aria-hidden="true"></canvas>
       <div data-slot="crystal-content">{props.children}</div>
     </div>

@@ -43,6 +43,7 @@ export class DataListElement extends HTMLElement {
     let root!: HTMLElement
     const n0 = document.createElement('dl')
     n0.setAttribute('data-slot', "data-list")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createComment('each')
     const n1list = keyed(n1, (row: any) => row.id, (row: any) => {

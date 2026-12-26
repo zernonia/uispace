@@ -8,7 +8,7 @@ import { createBadge, type BadgeVariant } from '@uispace/core/badge'
   selector: 'us-badge',
   host: { style: 'display: contents' },
   template: `
-    <span data-slot="badge" [attr.data-variant]="state().variant ?? 'default'" [attr.class]="hostClass()">
+    <span data-slot="badge" data-us [attr.data-variant]="state().variant ?? 'default'" [attr.class]="hostClass()">
       <ng-content>
 
       </ng-content>

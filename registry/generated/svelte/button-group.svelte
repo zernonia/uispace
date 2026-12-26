@@ -28,4 +28,4 @@
   })
 </script>
 
-<div role="group" data-slot="button-group" bind:this={root} data-orientation={view.orientation ?? 'horizontal'} class={className}>{@render children?.()}</div>
+<div role="group" data-slot="button-group" data-us="" bind:this={root} data-orientation={view.orientation ?? 'horizontal'} class={className}>{@render children?.()}</div>

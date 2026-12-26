@@ -29,7 +29,7 @@
   })
 </script>
 
-<div data-slot="timer" bind:this={root} data-running={view.running ? '' : undefined} data-done={view.done ? '' : undefined} class={className} style:--timer-progress={view.progress}>
+<div data-slot="timer" data-us="" bind:this={root} data-running={view.running ? '' : undefined} data-done={view.done ? '' : undefined} class={className} style:--timer-progress={view.progress}>
   <div data-slot="timer-face" role="timer" aria-label={view.label}>
     <span data-slot="timer-ring" aria-hidden="true"></span>
     <span data-slot="timer-text">{view.text}</span>

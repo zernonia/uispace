@@ -35,7 +35,7 @@ export function PricingCompare(props: PricingCompareProps) {
   })
 
   return (
-    <section data-slot="pricing-compare" data-block="" ref={root} class={props.class}>
+    <section data-slot="pricing-compare" data-block="" data-us="" ref={root} class={props.class}>
       <header data-slot="block-head"><h2>{state().title}</h2></header>
       <div data-slot="pricing-compare-scroll" tabindex="0" role="region" aria-label={state().title}>
         <table data-slot="pricing-compare-table">

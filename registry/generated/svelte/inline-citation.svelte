@@ -35,7 +35,7 @@
   })
 </script>
 
-<div data-slot="inline-citation" role="group" bind:this={root} aria-label={view.label} class={className}>
+<div data-slot="inline-citation" role="group" data-us="" bind:this={root} aria-label={view.label} class={className}>
   <p data-slot="inline-citation-text">
     {#each view.parts as x (x.id)}
       <span>

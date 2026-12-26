@@ -8,7 +8,7 @@ import { createHeroWaitlist } from '@uispace/core/blocks/hero-waitlist'
   selector: 'us-hero-waitlist',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="hero-waitlist" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.data-joined]="state().joined ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="hero-waitlist" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.data-joined]="state().joined ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="hero-waitlist-inner">
         @if (state().badge) {
           <p data-slot="hero-waitlist-badge"><i aria-hidden="true"></i>{{ state().badge }}</p>

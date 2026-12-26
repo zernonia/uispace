@@ -46,7 +46,7 @@ export function HeroWaitlist(props: HeroWaitlistProps) {
   })
 
   return (
-    <section data-slot="hero-waitlist" data-block="" ref={root} data-visible={state().visible ? '' : undefined} data-joined={state().joined ? '' : undefined} class={props.class}>
+    <section data-slot="hero-waitlist" data-block="" data-us="" ref={root} data-visible={state().visible ? '' : undefined} data-joined={state().joined ? '' : undefined} class={props.class}>
       <div data-slot="hero-waitlist-inner">
         <Show when={state().badge}>
           <p data-slot="hero-waitlist-badge"><i aria-hidden="true"></i>{state().badge}</p>

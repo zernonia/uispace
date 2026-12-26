@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure data-slot="heatmap-chart" ref="root" :data-shown="state.shown ? '' : undefined" :style="{ '--weeks': state.weeks }">
+  <figure data-slot="heatmap-chart" data-us="" ref="root" :data-shown="state.shown ? '' : undefined" :style="{ '--weeks': state.weeks }">
     <div data-slot="heatmap-chart-scroll">
       <div data-slot="heatmap-chart-months" aria-hidden="true">
         <span v-for="m in state.months" :key="m.id" :style="{ '--col': m.col }">{{ m.label }}</span>

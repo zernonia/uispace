@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="kanban" ref="root">
+  <div data-slot="kanban" data-us="" ref="root">
     <section v-for="col in state.columns" :key="col.id" data-slot="kanban-column" :data-id="col.id" :aria-label="col.title">
       <header data-slot="kanban-column-head">
         <slot name="header" :column="col">

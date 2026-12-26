@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="device-frame" ref="root" :data-device="state.device">
+  <div data-slot="device-frame" data-us="" ref="root" :data-device="state.device">
     <template v-if="state.device === 'browser'">
       <div data-slot="device-frame-bar">
         <span data-slot="device-frame-dots" aria-hidden="true"></span>

@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="bar-field" bind:this={root} class={className}>
+<div data-slot="bar-field" data-us="" bind:this={root} class={className}>
   <canvas data-slot="bar-field-canvas" aria-hidden="true"></canvas>
   <div data-slot="bar-field-content">{@render children?.()}</div>
 </div>

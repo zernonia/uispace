@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="ocean" bind:this={root} class={className}>
+<div data-slot="ocean" data-us="" bind:this={root} class={className}>
   <canvas data-slot="ocean-canvas" aria-hidden="true"></canvas>
   <div data-slot="ocean-content">{@render children?.()}</div>
 </div>

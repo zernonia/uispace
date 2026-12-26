@@ -31,7 +31,7 @@ export function Chat(props: ChatProps) {
   }, [controller])
 
   return (
-    <div data-slot="chat" ref={root} className={props.className}>
+    <div data-slot="chat" data-us="" ref={root} className={props.className}>
       <div data-slot="chat-list" role="log" aria-live="polite" aria-label="Messages" tabIndex={0}>
         {state.rows.map((row) => (
           <div key={row.id} data-slot="chat-message" data-from={row.from} data-first={row.first ? '' : undefined} data-last={row.last ? '' : undefined}>

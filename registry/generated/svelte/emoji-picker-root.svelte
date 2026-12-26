@@ -41,4 +41,4 @@
   })
 </script>
 
-<div data-slot="emoji-picker" bind:this={root} data-searching={view.searching ? '' : undefined} class={className} style:--cols={view.columns} style:--tab={view.tab} style:--tabs={view.tabs.length}>{@render children?.()}</div>
+<div data-slot="emoji-picker" data-us="" bind:this={root} data-searching={view.searching ? '' : undefined} class={className} style:--cols={view.columns} style:--tab={view.tab} style:--tabs={view.tabs.length}>{@render children?.()}</div>

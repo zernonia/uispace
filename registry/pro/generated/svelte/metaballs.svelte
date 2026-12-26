@@ -28,7 +28,7 @@
   })
 </script>
 
-<div data-slot="metaballs" bind:this={root} class={className}>
+<div data-slot="metaballs" data-us="" bind:this={root} class={className}>
   <canvas data-slot="metaballs-canvas" aria-hidden="true"></canvas>
   <div data-slot="metaballs-content">{@render children?.()}</div>
 </div>

@@ -8,7 +8,7 @@ import { createIsometricCity } from '@uispace/pro/isometric-city'
   selector: 'us-isometric-city',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="isometric-city" [attr.class]="hostClass()">
+    <div data-slot="isometric-city" data-us [attr.class]="hostClass()">
       <canvas data-slot="isometric-city-canvas" aria-hidden="true"></canvas>
       <div data-slot="isometric-city-content">
         <ng-content>

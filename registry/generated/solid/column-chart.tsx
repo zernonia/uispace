@@ -38,7 +38,7 @@ export function ColumnChart(props: ColumnChartProps) {
   })
 
   return (
-    <figure data-slot="column-chart" ref={root} data-stacked={state().stacked ? '' : undefined} class={props.class}>
+    <figure data-slot="column-chart" data-us="" ref={root} data-stacked={state().stacked ? '' : undefined} class={props.class}>
       <div data-slot="column-chart-legend" role="group" aria-label="Series">
         <For each={state().legend} keyed={(l: any) => l.id}>
           {(l$: () => any) => (

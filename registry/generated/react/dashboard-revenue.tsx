@@ -39,7 +39,7 @@ export function DashboardRevenue(props: DashboardRevenueProps) {
   }, [controller])
 
   return (
-    <section data-slot="dashboard-revenue" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="dashboard-revenue" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <div data-slot="dashboard-revenue-layout">
         <div data-slot="dashboard-card" data-wide="">
           <header data-slot="dashboard-card-head">

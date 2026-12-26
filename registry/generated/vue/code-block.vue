@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure data-slot="code-block" ref="root" :data-clipped="state.clipped ? '' : undefined">
+  <figure data-slot="code-block" data-us="" ref="root" :data-clipped="state.clipped ? '' : undefined">
     <figcaption data-slot="code-block-head">
       <span data-slot="code-block-name">{{ state.filename }}</span>
       <button type="button" data-slot="code-block-copy" :aria-label="state.copied ? 'Copied' : 'Copy code'" :data-copied="state.copied ? '' : undefined" @click="controller.copy()"><span data-slot="clipboard-icon" aria-hidden="true"></span></button>

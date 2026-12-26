@@ -31,7 +31,7 @@
   })
 </script>
 
-<section data-slot="dashboard-kpis" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="dashboard-kpis" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   {#if view.heading}
     <h2 data-slot="dashboard-heading">{view.heading}</h2>
   {/if}

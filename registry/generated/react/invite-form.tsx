@@ -31,7 +31,7 @@ export function InviteForm(props: InviteFormProps) {
   }, [controller])
 
   return (
-    <section data-slot="invite-form" ref={root} className={props.className}>
+    <section data-slot="invite-form" data-us="" ref={root} className={props.className}>
       <h3>Invite your team</h3>
       <div data-slot="invite-form-box" data-bad={state.bad ? '' : undefined}>
         {state.chips.map((c) => (

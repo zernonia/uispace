@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="team-grid" data-block="" ref="root">
+  <section data-slot="team-grid" data-block="" data-us="" ref="root">
     <header data-slot="block-head"><h2>{{ state.title }}</h2><p>{{ state.subtitle }}</p></header>
     <ul data-slot="team-grid-list">
       <li v-for="m in state.members" :key="m.id" data-slot="team-grid-card" :style="{ '--member-color': m.color }">

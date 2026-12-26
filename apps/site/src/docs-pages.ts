@@ -137,7 +137,8 @@ export function themes() {
     <p class="dp-p">These are the theme's own tokens, live: change them in <b>Customize theme</b> at the bottom of the sidebar and they change here too.</p>
     <div class="dp-swatches">${swatches.map(([v, l]) => `<div class="dp-swatch"><i style="background:var(${v})"></i><b>${l}</b><code>${v}</code></div>`).join('')}</div>
     <div class="dp-charts"><span>${charts}</span><small><code>--us-chart-1</code> to <code>--us-chart-6</code>: chart series, each at least 3:1 against the page in both schemes</small></div>
-    ${snippet(':root {\n  --ui-primary: oklch(0.62 0.19 150);   /* a green accent */\n  --ui-radius: 14px;                     /* rounder corners */\n}', 'styles.css')}
+    ${snippet(':root, [data-us] {\n  --ui-primary: oklch(0.62 0.19 150);   /* a green accent */\n  --ui-radius: 14px;                     /* rounder corners */\n}', 'styles.css')}
+    <p class="dp-p"><code>:root</code> is for <code>@uispace/theme</code>. With <code>@uispace/theme/scoped</code>, which the shadcn CLIs add, the variables live on <code>[data-us]</code>, the mark on every uispace component. Naming both works with either (<a href="/css-frameworks/#beside">why there are two</a>).</p>
     <h2 class="doc-h2">${icon('animated')}Motion</h2>
     <p class="dp-p">Three springs carry every animation. Each is a CSS <code>linear()</code> easing with its own duration, solved from real spring physics, so a CSS transition and an anime.js tween move alike. Point at a curve to play it.</p>
     <div class="dp-springs">${curves}</div>
@@ -240,6 +241,26 @@ const longDate = (d: string) => {
 // Releases, newest first: what to know when upgrading. CHANGELOG.md at the repo root says the same.
 type Release = { version: string; date: string; summary: string; upgrade: [string, string][]; highlights: string[] }
 export const RELEASES: Release[] = [
+  {
+    version: '0.4.0',
+    date: '2026-12-27',
+    summary: '32 new components, and a theme that sits beside shadcn/ui, Nuxt UI and other libraries.',
+    upgrade: [
+      ['Update core and theme together', 'The new components need both `@uispace/core` and `@uispace/theme` at 0.4.0.'],
+      ['With shadcn/ui, shadcn-vue, shadcn-svelte, Nuxt UI or another library that uses `data-slot`, move to the scoped theme', 'Replace `@import "@uispace/theme"` with `@import "@uispace/theme/scoped"` in your CSS, and never load both. Then re-add the uispace components you have: the scoped theme finds them by a new `data-us` attribute, which older copies don’t carry. A UI SDK part you write yourself needs `data-us` on it or on an element around it.'],
+      ['Without another library, change nothing', '`@uispace/theme` works as before, and the copies you have keep working.'],
+      ['Rich text and the PDF viewer bring their own library', 'The registry installs Tiptap for `rich-text` and pdf.js for `pdf-viewer`. Both are optional peers of `@uispace/core` and load only when the component is on the page.'],
+    ],
+    highlights: [
+      '`@uispace/theme/scoped` styles uispace components and nothing else. The other library keeps its look, and the shadcn registries now install this theme.',
+      'Persona draws an avatar from a name: 13 styles, faces that follow the pointer, and states such as thinking or talking. Persona group puts several together.',
+      'For work apps: event calendar, data grid, Gantt chart, org chart, Sankey chart, rich text editor and PDF viewer.',
+      'For AI products: tool call, agent run, streaming message, inline citation and voice input.',
+      'For forms: wheel picker, masked, phone and mention inputs, filter builder, schedule editor and barcode.',
+      'Motion: stories, dynamic island, orbit, scroll stack, scroll beam, photo pile, split-flap and image lens.',
+      'Blocks: waveform trimmer, quote calculator and seat picker.',
+    ],
+  },
   {
     version: '0.3.6',
     date: '2026-12-25',

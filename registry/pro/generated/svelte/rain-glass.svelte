@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="rain-glass" bind:this={root} class={className}>
+<div data-slot="rain-glass" data-us="" bind:this={root} class={className}>
   <canvas data-slot="rain-glass-canvas" aria-hidden="true"></canvas>
   <div data-slot="rain-glass-content">{@render children?.()}</div>
 </div>

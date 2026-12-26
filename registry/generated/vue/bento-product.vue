@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="bento-product" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="bento-product" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header data-slot="bento-product-head">
       <p v-if="state.eyebrow" data-slot="block-eyebrow">{{ state.eyebrow }}</p>
       <h2>{{ state.title }}</h2>

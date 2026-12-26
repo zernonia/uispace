@@ -31,7 +31,7 @@ export function AngleSlider(props: AngleSliderProps) {
   }, [controller])
 
   return (
-    <div data-slot="angle-slider" ref={root} data-dragging={state.dragging ? '' : undefined} className={props.className} style={{ '--angle': state.value + 'deg' } as CSSProperties}>
+    <div data-slot="angle-slider" data-us="" ref={root} data-dragging={state.dragging ? '' : undefined} className={props.className} style={{ '--angle': state.value + 'deg' } as CSSProperties}>
       <div data-slot="angle-slider-dial">
         <span data-slot="angle-slider-arc" aria-hidden="true"></span>
         <span data-slot="angle-slider-hand">

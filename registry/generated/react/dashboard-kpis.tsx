@@ -27,7 +27,7 @@ export function DashboardKpis(props: DashboardKpisProps) {
   }, [controller])
 
   return (
-    <section data-slot="dashboard-kpis" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="dashboard-kpis" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <h2 data-slot="dashboard-heading">{state.heading}</h2>
       ) : null}

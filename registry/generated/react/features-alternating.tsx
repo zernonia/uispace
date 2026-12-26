@@ -26,7 +26,7 @@ export function FeaturesAlternating(props: FeaturesAlternatingProps) {
   }, [controller])
 
   return (
-    <section data-slot="features-alternating" data-block="" ref={root} className={props.className}>
+    <section data-slot="features-alternating" data-block="" data-us="" ref={root} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2></header>
       ) : null}

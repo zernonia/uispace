@@ -35,7 +35,7 @@ export function Orbit(props: OrbitProps) {
   }, [controller])
 
   return (
-    <div data-slot="orbit" role="group" ref={root} aria-label={state.label} data-reading={state.on ? '' : undefined} className={props.className}>
+    <div data-slot="orbit" role="group" data-us="" ref={root} aria-label={state.label} data-reading={state.on ? '' : undefined} className={props.className}>
       {state.rings.map((g) => (
         <span key={g.id} data-slot="orbit-ring" aria-hidden="true" style={{ '--r': g.r } as CSSProperties}></span>
       ))}

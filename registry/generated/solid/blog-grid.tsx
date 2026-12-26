@@ -40,7 +40,7 @@ export function BlogGrid(props: BlogGridProps) {
   })
 
   return (
-    <section data-slot="blog-grid" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
+    <section data-slot="blog-grid" data-block="" data-us="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <header data-slot="block-head"><h2>{state().title}</h2><p>{state().subtitle}</p></header>
       <div data-slot="blog-grid-chips" role="group" aria-label="Categories">
         <For each={state().chips} keyed={(c: any) => c.id}>

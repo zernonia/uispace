@@ -31,7 +31,7 @@ export function PinList(props: PinListProps) {
   })
 
   return (
-    <div data-slot="pin-list" ref={root} class={props.class}>
+    <div data-slot="pin-list" data-us="" ref={root} class={props.class}>
       <Show when={state().pinned.length}>
         <p data-slot="pin-list-heading">Pinned</p>
       </Show>

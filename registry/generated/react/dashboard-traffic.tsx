@@ -34,7 +34,7 @@ export function DashboardTraffic(props: DashboardTrafficProps) {
   }, [controller])
 
   return (
-    <section data-slot="dashboard-traffic" data-block="" ref={root} className={props.className}>
+    <section data-slot="dashboard-traffic" data-block="" data-us="" ref={root} className={props.className}>
       <div data-slot="dashboard-traffic-layout">
         <div data-slot="dashboard-card">
           <header data-slot="dashboard-card-head">

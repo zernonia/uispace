@@ -34,7 +34,7 @@ export function Constellation(props: ConstellationProps) {
   })
 
   return (
-    <div data-slot="constellation" ref={root} class={props.class}>
+    <div data-slot="constellation" data-us="" ref={root} class={props.class}>
       <canvas data-slot="constellation-canvas" aria-hidden="true"></canvas>
       <div data-slot="constellation-content">{props.children}</div>
     </div>

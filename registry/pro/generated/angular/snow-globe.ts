@@ -8,7 +8,7 @@ import { createSnowGlobe } from '@uispace/pro/snow-globe'
   selector: 'us-snow-globe',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="snow-globe" [attr.class]="hostClass()">
+    <div data-slot="snow-globe" data-us [attr.class]="hostClass()">
       <canvas data-slot="snow-globe-canvas" aria-hidden="true"></canvas>
       <div data-slot="snow-globe-content">
         <ng-content>

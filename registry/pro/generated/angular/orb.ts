@@ -8,7 +8,7 @@ import { createOrb } from '@uispace/pro/orb'
   selector: 'us-orb',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="orb" [attr.class]="hostClass()">
+    <div data-slot="orb" data-us [attr.class]="hostClass()">
       <canvas data-slot="orb-canvas" aria-hidden="true"></canvas>
       <div data-slot="orb-content">
         <ng-content>

@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="keycaps" ref="root">
+  <div data-slot="keycaps" data-us="" ref="root">
     <canvas data-slot="keycaps-canvas" aria-hidden="true"></canvas>
     <div data-slot="keycaps-content">
       <slot>

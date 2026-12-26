@@ -60,6 +60,7 @@ export class LoaderElement extends HTMLElement {
     const n0 = document.createElement('span')
     n0.setAttribute('role', "status")
     n0.setAttribute('data-slot', "loader")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('span')
     n1.setAttribute('data-slot', "loader-art")

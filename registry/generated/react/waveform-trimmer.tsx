@@ -44,7 +44,7 @@ export function WaveformTrimmer(props: WaveformTrimmerProps) {
   }, [controller])
 
   return (
-    <section data-slot="waveform-trimmer" role="group" ref={root} aria-label={state.summary} data-status={state.status} data-cut={state.cut ? '' : undefined} data-playing={state.playing ? '' : undefined} data-holding={state.holding !== '' ? '' : undefined} className={props.className} style={{ '--a': state.a, '--b': state.b } as CSSProperties}>
+    <section data-slot="waveform-trimmer" role="group" data-us="" ref={root} aria-label={state.summary} data-status={state.status} data-cut={state.cut ? '' : undefined} data-playing={state.playing ? '' : undefined} data-holding={state.holding !== '' ? '' : undefined} className={props.className} style={{ '--a': state.a, '--b': state.b } as CSSProperties}>
       <header data-slot="waveform-trimmer-head">
         <span><b>{state.name}</b><small>{state.full}</small></span>
         <SegmentedControl data-part="waveform-trimmer-modes" aria-label="What to do with the piece" value={state.mode} onValueChange={($value: any) => controller.mode($value)}>

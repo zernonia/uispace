@@ -12,7 +12,7 @@
   import { faqs, footer, how, nav, numbers, reviews, tours, themeStyle } from './content'
 </script>
 
-<main data-template="storm-tours" data-us-scheme="dark" style={themeStyle}>
+<main data-template="storm-tours" data-us="" data-us-scheme="dark" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Stormfront'} links={nav} value={'tours'} cta={'Book a seat'} /></div>
   <div data-slot="template-section" data-backdrop="tornado">
     <Tornado speed={0.6} />

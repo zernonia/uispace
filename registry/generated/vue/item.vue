@@ -26,7 +26,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="item" ref="root" :data-variant="state.variant ?? 'outline'">
+  <div data-slot="item" data-us="" ref="root" :data-variant="state.variant ?? 'outline'">
     <div data-slot="item-media">
       <slot name="media">
 

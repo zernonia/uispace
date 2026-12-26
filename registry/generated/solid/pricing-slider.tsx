@@ -52,7 +52,7 @@ export function PricingSlider(props: PricingSliderProps) {
   })
 
   return (
-    <section data-slot="pricing-slider" data-block="" ref={root} class={props.class}>
+    <section data-slot="pricing-slider" data-block="" data-us="" ref={root} class={props.class}>
       <header data-slot="block-head"><h2>{state().title}</h2><p>{state().subtitle}</p></header>
       <div data-slot="pricing-slider-card">
         <div data-slot="pricing-slider-top">

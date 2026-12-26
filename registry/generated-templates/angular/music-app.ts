@@ -16,7 +16,7 @@ import { features, footer, platforms, reviews, screens, sessions, themeStyle } f
   selector: 'app-music-app',
   imports: [Navbar, HeroApp, FeaturesList, PodcastEpisodes, ReviewsSummary, PricingSingle, CtaDownload, FooterNewsletter, SoundSphere, PointWave],
   template: `
-    <main data-template="music-app" data-us-scheme="dark" [attr.style]="themeStyle">
+    <main data-template="music-app" data-us="" data-us-scheme="dark" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-navbar [brand]="'Wavelength'" [links]="[{ id: 'listen', label: 'Listen' }, { id: 'sessions', label: 'Sessions' }, { id: 'pricing', label: 'Pricing' }]" [value]="'listen'" [cta]="'Get the app'"></us-navbar></div>
       <div data-slot="template-section" data-backdrop="sound-sphere">
         <us-sound-sphere [speed]="0.8"></us-sound-sphere>

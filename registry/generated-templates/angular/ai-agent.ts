@@ -19,7 +19,7 @@ import { bento, faqs, footer, labs, menus, plans, questions, steps, versus, voic
   selector: 'app-ai-agent',
   imports: [NavbarMega, HeroAnswer, LogosMarquee, FeaturesScroll, FeaturesBento, FeaturesCompare, TestimonialsMarquee, PricingToggle, FaqSearch, CtaBanner, FooterNewsletter, Galaxy, Nebula],
   template: `
-    <main data-template="ai-agent" data-us-scheme="dark" [attr.style]="themeStyle">
+    <main data-template="ai-agent" data-us="" data-us-scheme="dark" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-navbar-mega [brand]="'Lumen'" [menus]="menus" [links]="['Pricing', 'Research']" [cta]="'Start free'"></us-navbar-mega></div>
       <div data-slot="template-section" data-backdrop="galaxy">
         <us-galaxy [speed]="0.5"></us-galaxy>

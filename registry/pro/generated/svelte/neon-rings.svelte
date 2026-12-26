@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="neon-rings" bind:this={root} class={className}>
+<div data-slot="neon-rings" data-us="" bind:this={root} class={className}>
   <canvas data-slot="neon-rings-canvas" aria-hidden="true"></canvas>
   <div data-slot="neon-rings-content">{@render children?.()}</div>
 </div>

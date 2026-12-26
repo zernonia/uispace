@@ -49,7 +49,7 @@
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-<section data-slot="stories" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Stories" bind:this={root} data-paused={view.paused ? '' : undefined} class={className}>
+<section data-slot="stories" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Stories" data-us="" bind:this={root} data-paused={view.paused ? '' : undefined} class={className}>
   <div data-slot="stories-stage">
     {#each view.items as x (x.id)}
       <figure data-slot="stories-item" data-on={x.on ? '' : undefined} aria-hidden={x.on ? undefined : 'true'}>

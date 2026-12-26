@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="lanterns" ref="root">
+  <div data-slot="lanterns" data-us="" ref="root">
     <canvas data-slot="lanterns-canvas" aria-hidden="true"></canvas>
     <div data-slot="lanterns-content">
       <slot>

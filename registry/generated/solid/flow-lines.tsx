@@ -34,7 +34,7 @@ export function FlowLines(props: FlowLinesProps) {
   })
 
   return (
-    <div data-slot="flow-lines" ref={root} class={props.class}>
+    <div data-slot="flow-lines" data-us="" ref={root} class={props.class}>
       <canvas data-slot="flow-lines-canvas" aria-hidden="true"></canvas>
       <div data-slot="flow-lines-content">{props.children}</div>
     </div>

@@ -8,7 +8,7 @@ import { createFeaturesAlternating, type FeatureRow } from '@uispace/core/blocks
   selector: 'us-features-alternating',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="features-alternating" data-block [attr.class]="hostClass()">
+    <section data-slot="features-alternating" data-block data-us [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head"><h2>{{ state().heading }}</h2></header>
       }

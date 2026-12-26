@@ -26,6 +26,6 @@ export function RelativeTime(props: RelativeTimeProps) {
   }, [controller])
 
   return (
-    <time data-slot="relative-time" ref={root} dateTime={state.iso} title={state.title} className={props.className}>{state.text}</time>
+    <time data-slot="relative-time" data-us="" ref={root} dateTime={state.iso} title={state.title} className={props.className}>{state.text}</time>
   )
 }

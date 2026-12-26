@@ -16,7 +16,7 @@ import { footer, numbers, plans, platforms, screens, story, versus, theme } from
 
 <template>
   <div data-slot="template-page">
-    <main data-template="ev-charging" data-us-scheme="dark" :style="theme">
+    <main data-template="ev-charging" data-us="" data-us-scheme="dark" :style="theme">
       <div data-slot="template-section"><Navbar :brand="'Volta'" :links="[{ id: 'charge', label: 'Charge' }, { id: 'hubs', label: 'Hubs' }, { id: 'fleet', label: 'Fleet' }]" :value="'charge'" :cta="'Get the app'" /></div>
       <div data-slot="template-section" data-backdrop="plasma-ball">
         <PlasmaBall :speed="0.6" />

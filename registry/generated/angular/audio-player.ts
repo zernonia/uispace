@@ -8,7 +8,7 @@ import { createAudioPlayer } from '@uispace/core/audio-player'
   selector: 'us-audio-player',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="audio-player" [attr.data-playing]="state().playing ? '' : undefined" [attr.class]="hostClass()">
+    <div data-slot="audio-player" data-us [attr.data-playing]="state().playing ? '' : undefined" [attr.class]="hostClass()">
       <button type="button" data-slot="audio-player-toggle" [attr.aria-label]="state().playing ? 'Pause' : 'Play'" (click)="controller.toggle()">
         <span data-slot="audio-player-icon" aria-hidden="true"></span>
       </button>

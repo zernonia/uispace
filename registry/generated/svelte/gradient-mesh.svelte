@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="gradient-mesh" bind:this={root} class={className}>
+<div data-slot="gradient-mesh" data-us="" bind:this={root} class={className}>
   <canvas data-slot="gradient-mesh-canvas" aria-hidden="true"></canvas>
   <div data-slot="gradient-mesh-content">{@render children?.()}</div>
 </div>

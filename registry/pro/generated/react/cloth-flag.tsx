@@ -26,7 +26,7 @@ export function ClothFlag(props: ClothFlagProps) {
   }, [controller])
 
   return (
-    <div data-slot="cloth-flag" ref={root} className={props.className}>
+    <div data-slot="cloth-flag" data-us="" ref={root} className={props.className}>
       <canvas data-slot="cloth-flag-canvas" aria-hidden="true"></canvas>
       <div data-slot="cloth-flag-content">{props.children}</div>
     </div>

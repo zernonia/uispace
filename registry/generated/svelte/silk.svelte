@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="silk" bind:this={root} class={className}>
+<div data-slot="silk" data-us="" bind:this={root} class={className}>
   <canvas data-slot="silk-canvas" aria-hidden="true"></canvas>
   <div data-slot="silk-content">{@render children?.()}</div>
 </div>

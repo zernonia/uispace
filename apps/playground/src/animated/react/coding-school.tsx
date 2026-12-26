@@ -18,7 +18,7 @@ import { courses, faqs, footer, library, nav, plans, voices, words, theme } from
 export function Example() {
   return (
     <div data-slot="template-page">
-      <main data-template="coding-school" data-us-scheme="dark" style={theme as CSSProperties}>
+      <main data-template="coding-school" data-us="" data-us-scheme="dark" style={theme as CSSProperties}>
         <div data-slot="template-section"><Navbar brand={'fractal.school'} links={nav} value={'courses'} cta={'Enrol'} /></div>
         <div data-slot="template-section" data-backdrop="julia-fractal">
           <JuliaFractal speed={0.5} />

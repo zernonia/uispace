@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="progress-ring" role="progressbar" aria-label="Progress" aria-valuemin="0" ref="root" :aria-valuemax="state.max" :aria-valuenow="state.value">
+  <div data-slot="progress-ring" role="progressbar" aria-label="Progress" aria-valuemin="0" data-us="" ref="root" :aria-valuemax="state.max" :aria-valuenow="state.value">
     <span data-slot="progress-ring-value">{{ state.label }}</span>
   </div>
 </template>

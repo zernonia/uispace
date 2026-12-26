@@ -29,7 +29,7 @@ export function Toc(props: TocProps) {
   }, [controller])
 
   return (
-    <div data-slot="toc" ref={root} className={props.className}>
+    <div data-slot="toc" data-us="" ref={root} className={props.className}>
       <div data-slot="toc-content" tabIndex={0}>{props.children}</div>
       <nav aria-label="On this page" data-slot="toc-nav">
         <p data-slot="toc-heading">On this page</p>

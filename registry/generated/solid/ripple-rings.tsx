@@ -34,7 +34,7 @@ export function RippleRings(props: RippleRingsProps) {
   })
 
   return (
-    <div data-slot="ripple-rings" ref={root} class={props.class}>
+    <div data-slot="ripple-rings" data-us="" ref={root} class={props.class}>
       <canvas data-slot="ripple-rings-canvas" aria-hidden="true"></canvas>
       <div data-slot="ripple-rings-content">{props.children}</div>
     </div>

@@ -41,7 +41,7 @@
   })
 </script>
 
-<section data-slot="agenda" bind:this={root} class={className}>
+<section data-slot="agenda" data-us="" bind:this={root} class={className}>
   <header data-slot="agenda-head"><h3>{view.day}</h3><small>{view.count}</small></header>
   <div data-slot="agenda-grid">
     {#each view.hours as h (h.id)}

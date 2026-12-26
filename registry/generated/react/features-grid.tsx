@@ -28,7 +28,7 @@ export function FeaturesGrid(props: FeaturesGridProps) {
   }, [controller])
 
   return (
-    <section data-slot="features-grid" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="features-grid" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <header data-slot="block-head"><h2>{state.title}</h2><p>{state.subtitle}</p></header>
       <ul data-slot="features-grid-list">
         {state.items.map((f) => (

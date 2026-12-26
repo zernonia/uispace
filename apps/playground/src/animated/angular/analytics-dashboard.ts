@@ -12,7 +12,7 @@ import { days, devices, kpis, lists, menu, ranges, streams, themeStyle } from '.
   imports: [Sidebar, DashboardKpis, DashboardRevenue, DashboardTraffic],
   template: `
     <div data-slot="template-page">
-      <main data-template="analytics-dashboard" data-us-scheme="dark" data-template-layout="app" [attr.style]="themeStyle">
+      <main data-template="analytics-dashboard" data-us="" data-us-scheme="dark" data-template-layout="app" [attr.style]="themeStyle">
         <aside data-slot="template-aside"><us-sidebar [groups]="menu" [value]="'overview'" [collapseBelow]="720"></us-sidebar></aside>
         <div data-slot="template-main">
           <div data-slot="template-section"><us-dashboard-kpis [items]="kpis" [heading]="'Good morning, Ada. Here’s the last 30 days.'"></us-dashboard-kpis></div>

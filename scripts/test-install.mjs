@@ -317,10 +317,17 @@ async function render(browser, url) {
   const found = await page.evaluate((want) => ({
     mounted: Object.fromEntries(want.map((s) => [s, !!document.querySelector(`[data-slot="${s}"]`)])),
     blocks: document.querySelectorAll('[data-template] [data-slot="template-section"]').length,
-    themed: !!getComputedStyle(document.documentElement).getPropertyValue('--us-spring-snappy-duration').trim(),
+    themed: (() => { const card = document.querySelector('[data-slot="stat-card"]'); return !!card && !!getComputedStyle(card).getPropertyValue('--us-spring-snappy-duration').trim() && getComputedStyle(card).borderTopWidth === '1px' })(),
+    // The shadcn CLIs add the scoped theme: nothing on the page itself, and a part of another
+    // library with one of our names (here a badge) looks as it would without us.
+    apart: (() => {
+      if (getComputedStyle(document.documentElement).getPropertyValue('--us-raised').trim()) return false
+      const [a, b] = ['badge', 'none'].map((slot) => { const e = document.createElement('span'); e.dataset.slot = slot; document.body.append(e); const s = getComputedStyle(e); const look = [s.padding, s.backgroundColor, s.borderRadius, s.fontSize].join(); e.remove(); return look })
+      return a === b
+    })(),
     // The page gives the stat card a class: it lands on the card's root, as on any element.
     classed: !!document.querySelector('[data-slot="stat-card"].install-class'),
-  }), MOUNTED).catch(() => ({ mounted: {}, blocks: 0, themed: false, classed: false }))
+  }), MOUNTED).catch(() => ({ mounted: {}, blocks: 0, themed: false, classed: false, apart: false }))
   await page.close()
   return { status, errors, ...found }
 }
@@ -376,7 +383,7 @@ for (const p of PROJECTS.filter((x) => !ONLY.length || ONLY.includes(x.id))) {
       try { process.kill(-child.pid) } catch {}
     }
     const missing = Object.entries(view.mounted).filter(([, m]) => !m).map(([s]) => s)
-    ok = view.status === 200 && !view.errors.length && !missing.length && view.blocks === 11 && view.themed && view.classed
+    ok = view.status === 200 && !view.errors.length && !missing.length && view.blocks === 11 && view.themed && view.classed && (view.apart || !/^shadcn/.test(p.via))
     log(`  ${ok ? '✓' : '✗'} Render: HTTP ${view.status}, ${MOUNTED.length - missing.length}/${MOUNTED.length} mounted, template ${view.blocks}/11 blocks, theme ${view.themed ? 'loaded' : 'missing'}, class on the root ${view.classed ? 'yes' : 'no'}${view.errors.length ? `, errors:\n      ${view.errors.join('\n      ')}` : ''}${missing.length ? `, missing: ${missing.join(', ')}` : ''}`)
   }
   results.push({

@@ -39,7 +39,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="voice-input" role="group" aria-label="Voice input" ref="root" :data-phase="state.phase">
+  <div data-slot="voice-input" role="group" aria-label="Voice input" data-us="" ref="root" :data-phase="state.phase">
     <p data-slot="voice-input-words" aria-live="polite">
       <template v-if="state.error">
         <span data-slot="voice-input-error">{{ state.error }}</span>

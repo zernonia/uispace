@@ -33,7 +33,7 @@
   })
 </script>
 
-<section data-slot="team-grid" data-block="" bind:this={root} class={className}>
+<section data-slot="team-grid" data-block="" data-us="" bind:this={root} class={className}>
   <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
   <ul data-slot="team-grid-list">
     {#each view.members as m (m.id)}

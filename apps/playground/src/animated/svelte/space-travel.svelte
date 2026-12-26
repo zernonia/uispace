@@ -16,7 +16,7 @@
 </script>
 
 <div data-slot="template-page">
-  <main data-template="space-travel" data-us-scheme="dark" style={themeStyle}>
+  <main data-template="space-travel" data-us="" data-us-scheme="dark" style={themeStyle}>
     <div data-slot="template-section"><NavbarMega brand={'ORBITAL'} menus={menus} links={['Safety', 'Crew']} cta={'Reserve a seat'} /></div>
     <div data-slot="template-section" data-backdrop="black-hole">
       <BlackHole speed={0.6} />

@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="sakura" ref="root">
+  <div data-slot="sakura" data-us="" ref="root">
     <canvas data-slot="sakura-canvas" aria-hidden="true"></canvas>
     <div data-slot="sakura-content">
       <slot>

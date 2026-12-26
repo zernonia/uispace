@@ -30,7 +30,7 @@ export function Loader(props: LoaderProps) {
   }, [controller])
 
   return (
-    <span role="status" data-slot="loader" ref={root} data-size={state.size} className={props.className}>
+    <span role="status" data-slot="loader" data-us="" ref={root} data-size={state.size} className={props.className}>
       <span data-slot="loader-art" aria-hidden="true" data-loader={state.variant} style={{ '--n': state.count } as CSSProperties}>
         {state.parts.map((p) => (
           <i key={p.i} style={{ '--i': p.i } as CSSProperties}>{p.t}</i>

@@ -29,7 +29,7 @@ export function TodoCheck(props: TodoCheckProps) {
   }, [controller])
 
   return (
-    <div data-slot="todo-check" ref={root} className={props.className}>
+    <div data-slot="todo-check" data-us="" ref={root} className={props.className}>
       <ul data-slot="todo-check-list">
         {state.items.map((item) => (
           <li key={item.id} data-slot="todo-check-item" data-done={item.done ? '' : undefined}>

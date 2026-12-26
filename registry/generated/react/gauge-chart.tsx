@@ -34,7 +34,7 @@ export function GaugeChart(props: GaugeChartProps) {
   }, [controller])
 
   return (
-    <figure data-slot="gauge-chart" role="meter" ref={root} aria-label={state.label || 'Gauge'} aria-valuenow={state.valueNow} aria-valuemin={state.valueMin} aria-valuemax={state.valueMax} aria-valuetext={state.valueText} data-tone={state.tone} className={props.className}>
+    <figure data-slot="gauge-chart" role="meter" data-us="" ref={root} aria-label={state.label || 'Gauge'} aria-valuenow={state.valueNow} aria-valuemin={state.valueMin} aria-valuemax={state.valueMax} aria-valuetext={state.valueText} data-tone={state.tone} className={props.className}>
       <svg data-slot="gauge-chart-svg" viewBox="0 0 200 112" aria-hidden="true">
         <path data-slot="gauge-chart-track" d="M20,100 A80,80 0 0 1 180,100"></path>
         {state.arcs.map((z) => (

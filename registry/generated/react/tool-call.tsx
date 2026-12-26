@@ -42,7 +42,7 @@ export function ToolCall(props: ToolCallProps) {
   }, [controller])
 
   return (
-    <section data-slot="tool-call" ref={root} data-status={state.status} data-open={state.open ? '' : undefined} className={props.className}>
+    <section data-slot="tool-call" data-us="" ref={root} data-status={state.status} data-open={state.open ? '' : undefined} className={props.className}>
       <button type="button" data-slot="tool-call-head" aria-expanded={state.open ? 'true' : 'false'} onClick={() => controller.toggle()}>
         <span data-slot="tool-call-mark" aria-hidden="true"></span>
         <code>{state.name}</code>

@@ -8,7 +8,7 @@ import { createAvatarStack, type Avatar } from '@uispace/core/avatar-stack'
   selector: 'us-avatar-stack',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="avatar-stack" [attr.class]="hostClass()">
+    <div data-slot="avatar-stack" data-us [attr.class]="hostClass()">
       @for (person of state().shown; track person.id) {
         <span data-slot="avatar-stack-item" role="img" [attr.title]="person.name" [attr.aria-label]="person.name" [style.--avatar-color]="person.color">
           @if (person.src) {

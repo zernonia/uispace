@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="constellation" bind:this={root} class={className}>
+<div data-slot="constellation" data-us="" bind:this={root} class={className}>
   <canvas data-slot="constellation-canvas" aria-hidden="true"></canvas>
   <div data-slot="constellation-content">{@render children?.()}</div>
 </div>

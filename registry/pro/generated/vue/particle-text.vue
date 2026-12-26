@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="particle-text" role="img" ref="root" :aria-label="state.text">
+  <div data-slot="particle-text" role="img" data-us="" ref="root" :aria-label="state.text">
     <canvas data-slot="particle-text-canvas" aria-hidden="true"></canvas>
   </div>
 </template>

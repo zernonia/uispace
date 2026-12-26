@@ -31,7 +31,7 @@ export function Metaballs(props: MetaballsProps) {
   })
 
   return (
-    <div data-slot="metaballs" ref={root} class={props.class}>
+    <div data-slot="metaballs" data-us="" ref={root} class={props.class}>
       <canvas data-slot="metaballs-canvas" aria-hidden="true"></canvas>
       <div data-slot="metaballs-content">{props.children}</div>
     </div>

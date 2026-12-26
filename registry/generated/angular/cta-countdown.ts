@@ -8,7 +8,7 @@ import { createCtaCountdown } from '@uispace/core/blocks/cta-countdown'
   selector: 'us-cta-countdown',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="cta-countdown" data-block [attr.data-done]="state().done ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="cta-countdown" data-block data-us [attr.data-done]="state().done ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="cta-countdown-panel">
         <h2>{{ state().title }}</h2>
         <p>{{ state().subtitle }}</p>

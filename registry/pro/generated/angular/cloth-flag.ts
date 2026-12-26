@@ -8,7 +8,7 @@ import { createClothFlag } from '@uispace/pro/cloth-flag'
   selector: 'us-cloth-flag',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="cloth-flag" [attr.class]="hostClass()">
+    <div data-slot="cloth-flag" data-us [attr.class]="hostClass()">
       <canvas data-slot="cloth-flag-canvas" aria-hidden="true"></canvas>
       <div data-slot="cloth-flag-content">
         <ng-content>

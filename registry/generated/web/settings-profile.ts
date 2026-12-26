@@ -46,6 +46,7 @@ export class SettingsProfileElement extends HTMLElement {
     const n0 = document.createElement('section')
     n0.setAttribute('data-slot', "settings-profile")
     n0.setAttribute('data-block', "")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('form')
     n1.setAttribute('data-slot', "settings-profile-card")

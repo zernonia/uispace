@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="gear-train" ref="root">
+  <div data-slot="gear-train" data-us="" ref="root">
     <canvas data-slot="gear-train-canvas" aria-hidden="true"></canvas>
     <div data-slot="gear-train-content">
       <slot>

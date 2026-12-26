@@ -8,7 +8,7 @@ import { createTeamGrid, type Member } from '@uispace/core/blocks/team-grid'
   selector: 'us-team-grid',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="team-grid" data-block [attr.class]="hostClass()">
+    <section data-slot="team-grid" data-block data-us [attr.class]="hostClass()">
       <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
       <ul data-slot="team-grid-list">
         @for (m of state().members; track m.id) {

@@ -8,7 +8,7 @@ import { createTimer } from '@uispace/core/timer'
   selector: 'us-timer',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="timer" [attr.data-running]="state().running ? '' : undefined" [attr.data-done]="state().done ? '' : undefined" [attr.class]="hostClass()" [style.--timer-progress]="state().progress">
+    <div data-slot="timer" data-us [attr.data-running]="state().running ? '' : undefined" [attr.data-done]="state().done ? '' : undefined" [attr.class]="hostClass()" [style.--timer-progress]="state().progress">
       <div data-slot="timer-face" role="timer" [attr.aria-label]="state().label">
         <span data-slot="timer-ring" aria-hidden="true"></span>
         <span data-slot="timer-text">{{ state().text }}</span>

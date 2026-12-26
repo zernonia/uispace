@@ -12,7 +12,7 @@ import { clients, contact, findings, footer, nav, notes, numbers, team, work, th
 // Company and team: Fieldnote, a research studio: a table of scattered notes that sorts itself into findings, three pieces of work told with photos, the numbers, the four people and one way to start a project.
 export function CompanyPage() {
   return (
-    <main data-template="company" data-us-scheme="light" style={theme as CSSProperties}>
+    <main data-template="company" data-us="" data-us-scheme="light" style={theme as CSSProperties}>
       <div data-slot="template-section"><Navbar brand={'Fieldnote'} links={nav} value={'about'} cta={'Start a project'} /></div>
       <div data-slot="template-section"><HeroNotes heading={'We go and ask'} notes={notes} findings={findings} subheading={'Fieldnote sits with your users in their kitchens, clinics and depots, then turns four hundred notes into the three things you should build.'} primary={'Start a project'} /></div>
       <div data-slot="template-section"><FeaturesAlternating items={work} heading={'What we found when we asked'} /></div>

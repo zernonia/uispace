@@ -8,7 +8,7 @@ import { createUptimeBars, type Service } from '@uispace/core/uptime-bars'
   selector: 'us-uptime-bars',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="uptime-bars" [attr.data-visible]="state().visible ? '' : undefined" [attr.data-warm]="state().warm ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="uptime-bars" data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.data-warm]="state().warm ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="uptime-bars-head" [attr.data-ok]="state().ok ? '' : undefined"><span aria-hidden="true"></span><b>{{ state().all }}</b></header>
       @for (s of state().services; track s.id) {
         <div data-slot="uptime-bars-service">

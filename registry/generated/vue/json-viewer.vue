@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="json-viewer" ref="root">
+  <div data-slot="json-viewer" data-us="" ref="root">
     <Tree data-part="json-viewer-tree" aria-label="JSON" mode="none" :items="state.items" :expanded="state.expanded" @expanded-change="($value: any) => controller.setExpanded($value)">
       <TreeItem v-for="r in state.rows" :key="r.id" data-part="json-viewer-row" :style="{ '--depth': r.depth, '--i': r.i }" :value="r.path">
         <TreeItemLabel data-part="json-viewer-label">

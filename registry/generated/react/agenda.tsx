@@ -37,7 +37,7 @@ export function Agenda(props: AgendaProps) {
   }, [controller])
 
   return (
-    <section data-slot="agenda" ref={root} className={props.className}>
+    <section data-slot="agenda" data-us="" ref={root} className={props.className}>
       <header data-slot="agenda-head"><h3>{state.day}</h3><small>{state.count}</small></header>
       <div data-slot="agenda-grid">
         {state.hours.map((h) => (

@@ -100,6 +100,7 @@ export class AnalyticsMapElement extends HTMLElement {
     const n0 = document.createElement('section')
     n0.setAttribute('data-slot', "analytics-map")
     n0.setAttribute('data-block', "")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createComment('if')
     const n1show = toggle(n1, () => {

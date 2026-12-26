@@ -8,7 +8,7 @@ import { createInlineCitation, type Citation } from '@uispace/core/inline-citati
   selector: 'us-inline-citation',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="inline-citation" role="group" [attr.aria-label]="state().label" [attr.class]="hostClass()">
+    <div data-slot="inline-citation" role="group" data-us [attr.aria-label]="state().label" [attr.class]="hostClass()">
       <p data-slot="inline-citation-text">
         @for (x of state().parts; track x.id) {
           <span>

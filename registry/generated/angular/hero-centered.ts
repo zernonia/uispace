@@ -8,7 +8,7 @@ import { createHeroCentered, type HeroAction } from '@uispace/core/blocks/hero-c
   selector: 'us-hero-centered',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="hero-centered" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="hero-centered" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="hero-centered-inner">
         @if (state().badge) {
           <span data-slot="hero-centered-badge"><i>New</i>{{ state().badge }}</span>

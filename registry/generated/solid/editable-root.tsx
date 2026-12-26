@@ -37,7 +37,7 @@ export function EditableRoot(props: EditableRootProps) {
 
   return (
     <EditableContext value={{ controller, state }}>
-      <div data-slot="editable" ref={root} data-editing={state().editing ? '' : undefined} class={props.class}>{props.children}</div>
+      <div data-slot="editable" data-us="" ref={root} data-editing={state().editing ? '' : undefined} class={props.class}>{props.children}</div>
     </EditableContext>
   )
 }

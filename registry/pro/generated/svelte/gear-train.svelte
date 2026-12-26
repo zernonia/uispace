@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="gear-train" bind:this={root} class={className}>
+<div data-slot="gear-train" data-us="" bind:this={root} class={className}>
   <canvas data-slot="gear-train-canvas" aria-hidden="true"></canvas>
   <div data-slot="gear-train-content">{@render children?.()}</div>
 </div>

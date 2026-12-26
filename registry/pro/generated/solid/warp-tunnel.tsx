@@ -34,7 +34,7 @@ export function WarpTunnel(props: WarpTunnelProps) {
   })
 
   return (
-    <div data-slot="warp-tunnel" ref={root} class={props.class}>
+    <div data-slot="warp-tunnel" data-us="" ref={root} class={props.class}>
       <canvas data-slot="warp-tunnel-canvas" aria-hidden="true"></canvas>
       <div data-slot="warp-tunnel-content">{props.children}</div>
     </div>

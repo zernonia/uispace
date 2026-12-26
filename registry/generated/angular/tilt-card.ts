@@ -8,7 +8,7 @@ import { createTiltCard } from '@uispace/core/tilt-card'
   selector: 'us-tilt-card',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="tilt-card" [attr.class]="hostClass()">
+    <div data-slot="tilt-card" data-us [attr.class]="hostClass()">
       <div data-slot="tilt-card-inner">
         <ng-content>
 

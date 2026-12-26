@@ -39,7 +39,7 @@
   })
 </script>
 
-<footer data-slot="footer-columns" data-block="" bind:this={root} class={className}>
+<footer data-slot="footer-columns" data-block="" data-us="" bind:this={root} class={className}>
   <div data-slot="footer-columns-top">
     <div data-slot="footer-columns-brand">
       <b><i aria-hidden="true"></i>{view.brand}</b>

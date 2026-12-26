@@ -30,7 +30,7 @@
   })
 </script>
 
-<div data-slot="shortcut-list" bind:this={root} class={className}>
+<div data-slot="shortcut-list" data-us="" bind:this={root} class={className}>
   <input type="search" data-slot="shortcut-list-search" placeholder={view.placeholder} aria-label={view.placeholder} />
   {#each view.groups as g (g.id)}
     <section data-slot="shortcut-list-group">

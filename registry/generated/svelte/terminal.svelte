@@ -30,7 +30,7 @@
   })
 </script>
 
-<div data-slot="terminal" bind:this={root} data-done={view.done ? '' : undefined} class={className}>
+<div data-slot="terminal" data-us="" bind:this={root} data-done={view.done ? '' : undefined} class={className}>
   <div data-slot="terminal-bar">
     <span data-slot="terminal-dots" aria-hidden="true"></span>
     <span data-slot="terminal-title">{view.title}</span>

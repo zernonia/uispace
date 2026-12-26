@@ -51,7 +51,7 @@
   })
 </script>
 
-<section data-slot="waveform-trimmer" role="group" bind:this={root} aria-label={view.summary} data-status={view.status} data-cut={view.cut ? '' : undefined} data-playing={view.playing ? '' : undefined} data-holding={view.holding !== '' ? '' : undefined} class={className} style:--a={view.a} style:--b={view.b}>
+<section data-slot="waveform-trimmer" role="group" data-us="" bind:this={root} aria-label={view.summary} data-status={view.status} data-cut={view.cut ? '' : undefined} data-playing={view.playing ? '' : undefined} data-holding={view.holding !== '' ? '' : undefined} class={className} style:--a={view.a} style:--b={view.b}>
   <header data-slot="waveform-trimmer-head">
     <span><b>{view.name}</b><small>{view.full}</small></span>
     <SegmentedControl data-part="waveform-trimmer-modes" aria-label="What to do with the piece" value={view.mode} onValueChange={($value: any) => controller.mode($value)}>

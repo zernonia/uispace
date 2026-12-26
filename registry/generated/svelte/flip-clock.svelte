@@ -27,7 +27,7 @@
   })
 </script>
 
-<div data-slot="flip-clock" role="timer" bind:this={root} aria-label={view.label} class={className}>
+<div data-slot="flip-clock" role="timer" data-us="" bind:this={root} aria-label={view.label} class={className}>
   {#each view.groups as group (group.key)}
     <span data-slot="flip-clock-group" aria-hidden="true">
       {#each group.digits as d (d.key)}

@@ -26,7 +26,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div role="alert" data-slot="alert" ref="root" :data-variant="state.variant ?? 'default'">
+  <div role="alert" data-slot="alert" data-us="" ref="root" :data-variant="state.variant ?? 'default'">
     <span data-slot="alert-icon" aria-hidden="true">
       <slot name="icon">
 

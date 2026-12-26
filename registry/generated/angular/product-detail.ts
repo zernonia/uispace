@@ -11,7 +11,7 @@ import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
   imports: [Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="product-detail" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()" [style.--hue]="state().hue">
+    <section data-slot="product-detail" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()" [style.--hue]="state().hue">
       <div data-slot="product-detail-gallery">
         <div data-slot="product-detail-stage" role="group" aria-roledescription="carousel" aria-label="Product photos">
           <div data-slot="product-detail-strip" [style.--shift]="state().shift">

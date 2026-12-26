@@ -55,7 +55,7 @@
   })
 </script>
 
-<article data-slot="product-card" bind:this={root} class={className} style:--hue={view.hue}>
+<article data-slot="product-card" data-us="" bind:this={root} class={className} style:--hue={view.hue}>
   <div data-slot="product-card-media">
     <div data-slot="product-card-strip" aria-hidden="true" style:--shift={view.shift}>
       {#each view.colors as c (c.id)}

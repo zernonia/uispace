@@ -15,7 +15,7 @@ import { faqs, footer, goals, moments, nav, plans, practices, reviews, theme } f
 // Meditation app: Still, three-minute meditations: a soft sage page that breathes, with a sphere that rises and settles behind the hero, practices that open as you hover, a welcome flow, reviews, two plans and aurora behind the sign-off.
 export function MeditationPage() {
   return (
-    <main data-template="meditation" data-us-scheme="light" style={theme as CSSProperties}>
+    <main data-template="meditation" data-us="" data-us-scheme="light" style={theme as CSSProperties}>
       <div data-slot="template-section"><Navbar brand={'Still'} links={nav} value={'practice'} cta={'Start breathing'} /></div>
       <div data-slot="template-section" data-backdrop="breathing-sphere">
         <BreathingSphere speed={0.6} colors={['oklch(0.5 0.12 150)', 'oklch(0.58 0.1 175)', 'oklch(0.56 0.11 125)']} />

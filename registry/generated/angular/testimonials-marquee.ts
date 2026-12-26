@@ -8,7 +8,7 @@ import { createTestimonialsMarquee, type Testimonial } from '@uispace/core/block
   selector: 'us-testimonials-marquee',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="testimonials-marquee" data-block [attr.class]="hostClass()">
+    <section data-slot="testimonials-marquee" data-block data-us [attr.class]="hostClass()">
       <header data-slot="block-head"><h2>{{ state().title }}</h2></header>
       @for (row of state().rows; track row.id) {
         <div data-slot="testimonials-marquee-row" [attr.data-row]="row.id">

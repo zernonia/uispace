@@ -70,7 +70,7 @@
   })
 </script>
 
-<section data-slot="hero-calendar" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="hero-calendar" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="hero-calendar-copy">
     <h1>{view.heading}</h1>
     <div data-slot="hero-calendar-side">

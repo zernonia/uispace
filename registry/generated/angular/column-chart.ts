@@ -8,7 +8,7 @@ import { createColumnChart, type ChartSeries, type ChartRow } from '@uispace/cor
   selector: 'us-column-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="column-chart" [attr.data-stacked]="state().stacked ? '' : undefined" [attr.class]="hostClass()">
+    <figure data-slot="column-chart" data-us [attr.data-stacked]="state().stacked ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="column-chart-legend" role="group" aria-label="Series">
         @for (l of state().legend; track l.id) {
           <button type="button" data-slot="column-chart-legend-item" [attr.aria-pressed]="l.on ? 'true' : 'false'" (click)="controller.toggle(l.id)" [style.--c]="l.color">

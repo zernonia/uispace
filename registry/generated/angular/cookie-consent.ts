@@ -8,7 +8,7 @@ import { createCookieConsent, type CookieKind } from '@uispace/core/blocks/cooki
   selector: 'us-cookie-consent',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="cookie-consent" data-block [attr.class]="hostClass()">
+    <section data-slot="cookie-consent" data-block data-us [attr.class]="hostClass()">
       @if (!state().decided) {
         <div data-slot="cookie-consent-card" role="region" [attr.aria-label]="state().title" [attr.data-leaving]="state().leaving ? '' : undefined" [attr.data-open]="state().open ? '' : undefined">
           <h2>{{ state().title }}</h2>

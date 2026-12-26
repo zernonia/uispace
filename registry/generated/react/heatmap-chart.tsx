@@ -30,7 +30,7 @@ export function HeatmapChart(props: HeatmapChartProps) {
   }, [controller])
 
   return (
-    <figure data-slot="heatmap-chart" ref={root} data-shown={state.shown ? '' : undefined} className={props.className} style={{ '--weeks': state.weeks } as CSSProperties}>
+    <figure data-slot="heatmap-chart" data-us="" ref={root} data-shown={state.shown ? '' : undefined} className={props.className} style={{ '--weeks': state.weeks } as CSSProperties}>
       <div data-slot="heatmap-chart-scroll">
         <div data-slot="heatmap-chart-months" aria-hidden="true">
           {state.months.map((m) => (

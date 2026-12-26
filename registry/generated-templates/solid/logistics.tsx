@@ -14,7 +14,7 @@ import { carriers, footer, included, menus, numbers, results, steps, volume, the
 // Freight forwarder: Meridian Freight, shipping with live tracking: a globe turning behind the hero, carriers, numbers that count up, the journey told as you scroll, a customer story, volume pricing and a field of dots.
 export function LogisticsPage() {
   return (
-    <main data-template="logistics" data-us-scheme="dark" data-template-look="guides" style={theme}>
+    <main data-template="logistics" data-us="" data-us-scheme="dark" data-template-look="guides" style={theme}>
       <div data-slot="template-section"><NavbarMega brand={'Meridian'} menus={menus} links={['Pricing', 'Track']} cta={'Get a quote'} /></div>
       <div data-slot="template-section" data-backdrop="globe">
         <Globe speed={0.5} />

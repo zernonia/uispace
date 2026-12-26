@@ -31,6 +31,6 @@ export function ButtonGroup(props: ButtonGroupProps) {
   })
 
   return (
-    <div role="group" data-slot="button-group" ref={root} data-orientation={state().orientation ?? 'horizontal'} class={props.class}>{props.children}</div>
+    <div role="group" data-slot="button-group" data-us="" ref={root} data-orientation={state().orientation ?? 'horizontal'} class={props.class}>{props.children}</div>
   )
 }

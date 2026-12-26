@@ -76,6 +76,7 @@ export class VideoPlayerElement extends HTMLElement {
     let root!: HTMLElement
     const n0 = document.createElement('figure')
     n0.setAttribute('data-slot', "video-player")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createComment('if')
     const n1show = toggle(n1, () => {

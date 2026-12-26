@@ -8,7 +8,7 @@ import { createComposedChart, type ComposedSeries, type ChartRow } from '@uispac
   selector: 'us-composed-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="composed-chart" [attr.class]="hostClass()">
+    <figure data-slot="composed-chart" data-us [attr.class]="hostClass()">
       <div data-slot="composed-chart-legend" role="group" aria-label="Series">
         @for (l of state().legend; track l.id) {
           <button type="button" data-slot="composed-chart-legend-item" [attr.data-kind]="l.kind" [attr.aria-pressed]="l.on ? 'true' : 'false'" (click)="controller.toggle(l.id)" [style.--c]="l.color">

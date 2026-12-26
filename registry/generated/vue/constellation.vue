@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="constellation" ref="root">
+  <div data-slot="constellation" data-us="" ref="root">
     <canvas data-slot="constellation-canvas" aria-hidden="true"></canvas>
     <div data-slot="constellation-content">
       <slot>

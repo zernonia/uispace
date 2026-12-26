@@ -26,7 +26,7 @@ export function LineChart(props: LineChartProps) {
   }, [controller])
 
   return (
-    <figure data-slot="line-chart" ref={root} className={props.className}>
+    <figure data-slot="line-chart" data-us="" ref={root} className={props.className}>
       <div data-slot="line-chart-plot" tabIndex={0} role="application" aria-roledescription="chart" aria-label={state.summary}>
         {state.ticks.map((tick) => (
           <span key={tick.id} data-slot="line-chart-tick" aria-hidden="true" style={{ '--y': tick.y + '%' } as CSSProperties}>{tick.label}</span>

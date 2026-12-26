@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="logos-cycle" data-block="" ref="root">
+  <section data-slot="logos-cycle" data-block="" data-us="" ref="root">
     <p data-slot="logos-cycle-title">{{ state.heading }}</p>
     <ul data-slot="logos-cycle-grid">
       <li v-for="c in state.cells" :key="c.key" data-slot="logos-cycle-cell">

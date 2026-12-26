@@ -43,7 +43,7 @@
   })
 </script>
 
-<article data-slot="analytics-card" bind:this={root} class={className}>
+<article data-slot="analytics-card" data-us="" bind:this={root} class={className}>
   <header data-slot="analytics-card-head">
     <small>{view.label}</small>
     <p>

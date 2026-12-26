@@ -13,7 +13,7 @@ import { footer, nav, pages, perks, stories, words, themeStyle } from './content
   selector: 'app-print-magazine',
   imports: [Navbar, HeroIssue, BlogFeatured, FeaturesBento, TestimonialsCarousel, PricingSingle, FooterNewsletter],
   template: `
-    <main data-template="print-magazine" data-us-scheme="light" data-template-look="guides" [attr.style]="themeStyle">
+    <main data-template="print-magazine" data-us="" data-us-scheme="light" data-template-look="guides" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-navbar [brand]="'Inkwell'" [links]="nav" [value]="'issues'" [cta]="'Subscribe'"></us-navbar></div>
       <div data-slot="template-section"><us-hero-issue [heading]="'Cities, told by the people awake in them'" [masthead]="'Inkwell'" [pages]="pages" [subheading]="'A printed quarterly of long stories and photographs. Pull a page and look inside.'" [primary]="'Subscribe'" [note]="'Four issues a year. No adverts.'" [issue]="'Issue 24: Night shifts'"></us-hero-issue></div>
       <div data-slot="template-section"><us-blog-featured [heading]="'From the latest issue'" [posts]="stories" [subheading]="'Three of the twelve stories.'"></us-blog-featured></div>

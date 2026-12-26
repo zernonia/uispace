@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="voronoi" ref="root">
+  <div data-slot="voronoi" data-us="" ref="root">
     <canvas data-slot="voronoi-canvas" aria-hidden="true"></canvas>
     <div data-slot="voronoi-content">
       <slot>

@@ -38,7 +38,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <aside data-slot="sidebar" ref="root" :data-collapsed="state.collapsed ? '' : undefined" :data-narrow="state.narrow">
+  <aside data-slot="sidebar" data-us="" ref="root" :data-collapsed="state.collapsed ? '' : undefined" :data-narrow="state.narrow">
     <slot>
 
     </slot>

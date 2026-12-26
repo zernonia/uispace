@@ -11,7 +11,7 @@ import { createKanban, type KanbanColumn, type KanbanCard } from '@uispace/core/
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="kanban" [attr.class]="hostClass()">
+    <div data-slot="kanban" data-us [attr.class]="hostClass()">
       @for (col of state().columns; track col.id) {
         <section data-slot="kanban-column" [attr.data-id]="col.id" [attr.aria-label]="col.title">
           <header data-slot="kanban-column-head">

@@ -17,7 +17,7 @@ import { boards, cart, footer, menus, points, reviews, shipping, versus, themeSt
   imports: [NavbarMega, HeroSplit, ProductGrid, FeaturesCompare, ReviewsSummary, CheckoutSummary, FooterNewsletter, Keycaps, NeonGrid],
   template: `
     <div data-slot="template-page">
-      <main data-template="keyboard-shop" data-us-scheme="dark" [attr.style]="themeStyle">
+      <main data-template="keyboard-shop" data-us="" data-us-scheme="dark" [attr.style]="themeStyle">
         <div data-slot="template-section"><us-navbar-mega [brand]="'keystroke'" [menus]="menus" [links]="['Sound tests', 'Build guide']" [cta]="'Shop boards'"></us-navbar-mega></div>
         <div data-slot="template-section" data-backdrop="keycaps">
           <us-keycaps [speed]="0.6"></us-keycaps>

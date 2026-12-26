@@ -29,7 +29,7 @@ export function RadialMenu(props: RadialMenuProps) {
   }, [controller])
 
   return (
-    <div data-slot="radial-menu" ref={root} data-open={state.open ? '' : undefined} className={props.className}>
+    <div data-slot="radial-menu" data-us="" ref={root} data-open={state.open ? '' : undefined} className={props.className}>
       {state.items.map((item) => (
         <button key={item.id} type="button" data-slot="radial-menu-item" aria-label={item.label} title={item.label} tabIndex={state.open ? 0 : -1} onClick={() => controller.select(item.id)} style={{ '--angle': item.angle, '--i': item.i } as CSSProperties}>{item.icon}</button>
       ))}

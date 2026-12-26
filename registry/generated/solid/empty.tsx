@@ -31,7 +31,7 @@ export function Empty(props: EmptyProps) {
   })
 
   return (
-    <div data-slot="empty" ref={root} class={props.class}>
+    <div data-slot="empty" data-us="" ref={root} class={props.class}>
       <div data-slot="empty-media" aria-hidden="true">{props.icon}</div>
       <div data-slot="empty-title">{props.title}</div>
       <div data-slot="empty-description">{props.children}</div>

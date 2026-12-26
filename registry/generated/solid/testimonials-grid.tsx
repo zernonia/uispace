@@ -38,7 +38,7 @@ export function TestimonialsGrid(props: TestimonialsGridProps) {
   })
 
   return (
-    <section data-slot="testimonials-grid" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
+    <section data-slot="testimonials-grid" data-block="" data-us="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <header data-slot="block-head"><h2>{state().title}</h2><p>{state().subtitle}</p></header>
       <div data-slot="testimonials-grid-wall">
         <For each={state().cards} keyed={(c: any) => c.id}>

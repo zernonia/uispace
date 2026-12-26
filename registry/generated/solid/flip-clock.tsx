@@ -29,7 +29,7 @@ export function FlipClock(props: FlipClockProps) {
   })
 
   return (
-    <div data-slot="flip-clock" role="timer" ref={root} aria-label={state().label} class={props.class}>
+    <div data-slot="flip-clock" role="timer" data-us="" ref={root} aria-label={state().label} class={props.class}>
       <For each={state().groups} keyed={(group: any) => group.key}>
         {(group$: () => any) => (
           <span data-slot="flip-clock-group" aria-hidden="true">

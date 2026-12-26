@@ -8,7 +8,7 @@ import { createTornado } from '@uispace/pro/tornado'
   selector: 'us-tornado',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="tornado" [attr.class]="hostClass()">
+    <div data-slot="tornado" data-us [attr.class]="hostClass()">
       <canvas data-slot="tornado-canvas" aria-hidden="true"></canvas>
       <div data-slot="tornado-content">
         <ng-content>

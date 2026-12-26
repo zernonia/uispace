@@ -24,6 +24,6 @@ export function Magnetic(props: MagneticProps) {
   }, [controller])
 
   return (
-    <span data-slot="magnetic" ref={root} className={props.className}><span data-slot="magnetic-content">{props.children}</span></span>
+    <span data-slot="magnetic" data-us="" ref={root} className={props.className}><span data-slot="magnetic-content">{props.children}</span></span>
   )
 }

@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="usage-meter" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="usage-meter" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header data-slot="usage-meter-head">
       <div>
         <h3>{{ state.plan }}</h3>

@@ -26,7 +26,7 @@ export function HorizonSun(props: HorizonSunProps) {
   }, [controller])
 
   return (
-    <div data-slot="horizon-sun" ref={root} className={props.className}>
+    <div data-slot="horizon-sun" data-us="" ref={root} className={props.className}>
       <canvas data-slot="horizon-sun-canvas" aria-hidden="true"></canvas>
       <div data-slot="horizon-sun-content">{props.children}</div>
     </div>

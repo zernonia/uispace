@@ -28,7 +28,7 @@ export function NeonSign(props: NeonSignProps) {
   }, [controller])
 
   return (
-    <div data-slot="neon-sign" ref={root} className={props.className}>
+    <div data-slot="neon-sign" data-us="" ref={root} className={props.className}>
       <canvas data-slot="neon-sign-canvas" aria-hidden="true"></canvas>
       <div data-slot="neon-sign-content">{props.children}</div>
     </div>

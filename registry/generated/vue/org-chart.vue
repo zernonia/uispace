@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="org-chart" role="group" ref="root" :aria-label="state.label">
+  <section data-slot="org-chart" role="group" data-us="" ref="root" :aria-label="state.label">
     <div data-slot="org-chart-view" :data-grabbing="state.grabbing ? '' : undefined">
       <div data-slot="org-chart-sheet" :style="{ '--w': state.w, '--h': state.h }">
         <svg data-slot="org-chart-lines" aria-hidden="true">

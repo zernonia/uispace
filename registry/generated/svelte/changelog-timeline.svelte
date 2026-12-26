@@ -36,7 +36,7 @@
   })
 </script>
 
-<section data-slot="changelog-timeline" data-block="" bind:this={root} class={className} style:--progress={view.progress}>
+<section data-slot="changelog-timeline" data-block="" data-us="" bind:this={root} class={className} style:--progress={view.progress}>
   <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
   <ol data-slot="changelog-timeline-list">
     {#each view.entries as e (e.id)}

@@ -29,6 +29,6 @@
   })
 </script>
 
-<button type="button" data-slot="theme-toggle" bind:this={root} aria-label={view.label} aria-pressed={view.dark ? 'true' : 'false'} class={className} onclick={() => controller.toggle()}>
+<button type="button" data-slot="theme-toggle" data-us="" bind:this={root} aria-label={view.label} aria-pressed={view.dark ? 'true' : 'false'} class={className} onclick={() => controller.toggle()}>
   <span data-slot="theme-toggle-icon" aria-hidden="true"></span>
 </button>

@@ -50,7 +50,7 @@ export function SettingsBilling(props: SettingsBillingProps) {
   })
 
   return (
-    <section data-slot="settings-billing" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
+    <section data-slot="settings-billing" data-block="" data-us="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <div data-slot="settings-billing-grid">
         <div data-slot="settings-billing-plan" data-changing={state().changing ? '' : undefined}>
           <div data-slot="settings-billing-current">

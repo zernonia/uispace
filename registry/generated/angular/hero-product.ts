@@ -8,7 +8,7 @@ import { createHeroProduct, type HeroAction, type AppScreen } from '@uispace/cor
   selector: 'us-hero-product',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="hero-product" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="hero-product" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="hero-product-copy">
         @if (state().badge) {
           <span data-slot="hero-product-badge">{{ state().badge }}</span>

@@ -34,7 +34,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="file-upload" ref="root">
+  <div data-slot="file-upload" data-us="" ref="root">
     <slot>
 
     </slot>

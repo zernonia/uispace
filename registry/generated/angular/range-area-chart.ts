@@ -8,7 +8,7 @@ import { createRangeAreaChart, type RangePoint } from '@uispace/core/range-area-
   selector: 'us-range-area-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="range-area-chart" [attr.class]="hostClass()">
+    <figure data-slot="range-area-chart" data-us [attr.class]="hostClass()">
       <div data-slot="range-area-chart-plot" tabindex="0" role="application" aria-roledescription="chart" [attr.aria-label]="state().summary">
         @for (tick of state().ticks; track tick.id) {
           <span data-slot="range-area-chart-tick" aria-hidden="true" [style.--y]="tick.y + '%'">{{ tick.label }}</span>

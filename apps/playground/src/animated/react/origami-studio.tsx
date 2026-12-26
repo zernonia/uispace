@@ -17,7 +17,7 @@ import { footer, how, kits, nav, tutorials, voices, theme } from '../template-co
 export function Example() {
   return (
     <div data-slot="template-page">
-      <main data-template="origami-studio" data-us-scheme="light" style={theme as CSSProperties}>
+      <main data-template="origami-studio" data-us="" data-us-scheme="light" style={theme as CSSProperties}>
         <div data-slot="template-section"><Navbar brand={'Fold'} links={nav} value={'shop'} cta={'Shop kits'} /></div>
         <div data-slot="template-section" data-backdrop="origami-crane">
           <OrigamiCrane speed={0.5} />

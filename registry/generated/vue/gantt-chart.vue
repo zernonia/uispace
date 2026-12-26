@@ -37,7 +37,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="gantt-chart" ref="root" :aria-label="state.label" :data-dragging="state.dragging" :data-scale="state.scale">
+  <section data-slot="gantt-chart" data-us="" ref="root" :aria-label="state.label" :data-dragging="state.dragging" :data-scale="state.scale">
     <header data-slot="gantt-chart-bar-top">
       <h3>{{ state.label }}</h3>
       <span>{{ state.range }}</span>

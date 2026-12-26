@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="horizon-sun" ref="root">
+  <div data-slot="horizon-sun" data-us="" ref="root">
     <canvas data-slot="horizon-sun-canvas" aria-hidden="true"></canvas>
     <div data-slot="horizon-sun-content">
       <slot>

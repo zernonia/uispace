@@ -8,7 +8,7 @@ import { createBlogGrid, type Post } from '@uispace/core/blocks/blog-grid'
   selector: 'us-blog-grid',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="blog-grid" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="blog-grid" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
       <div data-slot="blog-grid-chips" role="group" aria-label="Categories">
         @for (c of state().chips; track c.id) {

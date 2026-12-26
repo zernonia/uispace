@@ -31,7 +31,7 @@ export function CursorTrail(props: CursorTrailProps) {
   })
 
   return (
-    <div data-slot="cursor-trail" ref={root} class={props.class}>
+    <div data-slot="cursor-trail" data-us="" ref={root} class={props.class}>
       <canvas data-slot="cursor-trail-canvas" aria-hidden="true"></canvas>
       <div data-slot="cursor-trail-content">{props.children}</div>
     </div>

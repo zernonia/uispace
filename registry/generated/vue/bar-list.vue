@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure data-slot="bar-list" ref="root">
+  <figure data-slot="bar-list" data-us="" ref="root">
     <ol data-slot="bar-list-rows" :aria-label="'Ranked by ' + state.valueLabel">
       <li v-for="r in state.rows" :key="r.id" data-slot="bar-list-row" :style="{ '--w': r.width, '--i': r.index }">
         <span data-slot="bar-list-bar" aria-hidden="true"></span>

@@ -61,6 +61,7 @@ export class SankeyChartElement extends HTMLElement {
     const n0 = document.createElement('figure')
     n0.setAttribute('data-slot', "sankey-chart")
     n0.setAttribute('role', "group")
+    n0.setAttribute('data-us', "")
     root = n0
     n0.addEventListener('pointerleave', () => controller.highlight(''))
     const n1 = document.createElementNS('http://www.w3.org/2000/svg', 'svg')

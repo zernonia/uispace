@@ -155,6 +155,7 @@ export function createKanban(options: { columns: KanbanColumn[]; onMove?: (e: { 
     const ghost = card.cloneNode(true) as HTMLElement
     ghost.removeAttribute('data-id')
     ghost.setAttribute('data-slot', 'kanban-ghost')
+    ghost.setAttribute('data-us', '')
     Object.assign(ghost.style, { position: 'fixed', left: '0', top: '0', width: `${r.width}px`, margin: '0', pointerEvents: 'none', zIndex: '60', display: 'none', transform: `translate(${r.left}px, ${r.top}px)` })
     document.body.append(ghost)
     drag = { id: card.dataset.id!, ghost, dx: e.clientX - r.left, dy: e.clientY - r.top, from: where(card.dataset.id!)!.col.id, moved: false, x0: e.clientX, y0: e.clientY }

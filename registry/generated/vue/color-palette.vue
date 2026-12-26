@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="color-palette" ref="root">
+  <div data-slot="color-palette" data-us="" ref="root">
     <p v-if="state.heading" data-slot="color-palette-title">{{ state.heading }}</p>
     <div data-slot="color-palette-swatches">
       <button v-for="c in state.swatches" :key="c.id" type="button" data-slot="color-palette-swatch" :aria-label="c.label" :data-copied="c.copied ? '' : undefined" @click="controller.copy(c.value)" :style="{ '--swatch': c.value, '--i': c.i }">

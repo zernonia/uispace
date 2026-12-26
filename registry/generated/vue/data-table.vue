@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="data-table" ref="root">
+  <div data-slot="data-table" data-us="" ref="root">
     <table data-slot="table">
       <thead>
         <tr>

@@ -26,7 +26,7 @@ export function SynthTerrain(props: SynthTerrainProps) {
   }, [controller])
 
   return (
-    <div data-slot="synth-terrain" ref={root} className={props.className}>
+    <div data-slot="synth-terrain" data-us="" ref={root} className={props.className}>
       <canvas data-slot="synth-terrain-canvas" aria-hidden="true"></canvas>
       <div data-slot="synth-terrain-content">{props.children}</div>
     </div>

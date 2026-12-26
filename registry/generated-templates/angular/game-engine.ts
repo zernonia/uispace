@@ -16,7 +16,7 @@ import { footer, integrations, menus, plans, reasons, showcase, themeStyle } fro
   selector: 'app-game-engine',
   imports: [NavbarMega, HeroTerminal, FeaturesList, IntegrationsGrid, BlogFeatured, PricingToggle, CtaBanner, FooterColumns, LowPolyPlanet, VoxelText],
   template: `
-    <main data-template="game-engine" data-us-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
+    <main data-template="game-engine" data-us="" data-us-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-navbar-mega [brand]="'facet'" [menus]="menus" [links]="['Showcase', 'Pricing']" [cta]="'Get started'"></us-navbar-mega></div>
       <div data-slot="template-section" data-backdrop="low-poly-planet">
         <us-low-poly-planet [speed]="0.5"></us-low-poly-planet>

@@ -13,7 +13,7 @@
   import { faqs, footer, nav, nights, stalls, traders, themeStyle } from './content'
 </script>
 
-<main data-template="night-market" data-us-scheme="dark" style={themeStyle}>
+<main data-template="night-market" data-us="" data-us-scheme="dark" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Lantern Row'} links={nav} value={'nights'} cta={'Next night'} /></div>
   <div data-slot="template-section" data-backdrop="lanterns">
     <Lanterns speed={0.6} />

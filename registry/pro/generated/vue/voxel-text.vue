@@ -30,7 +30,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="voxel-text" ref="root">
+  <div data-slot="voxel-text" data-us="" ref="root">
     <canvas data-slot="voxel-text-canvas" aria-hidden="true"></canvas>
     <div data-slot="voxel-text-content">
       <slot>

@@ -34,7 +34,7 @@ export function AngleSlider(props: AngleSliderProps) {
   })
 
   return (
-    <div data-slot="angle-slider" ref={root} data-dragging={state().dragging ? '' : undefined} class={props.class} style={{ '--angle': state().value + 'deg' }}>
+    <div data-slot="angle-slider" data-us="" ref={root} data-dragging={state().dragging ? '' : undefined} class={props.class} style={{ '--angle': state().value + 'deg' }}>
       <div data-slot="angle-slider-dial">
         <span data-slot="angle-slider-arc" aria-hidden="true"></span>
         <span data-slot="angle-slider-hand">

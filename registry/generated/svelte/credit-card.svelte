@@ -39,7 +39,7 @@
   })
 </script>
 
-<div data-slot="credit-card" bind:this={root} data-flipped={view.flipped ? '' : undefined} data-brand={view.brand} class={className}>
+<div data-slot="credit-card" data-us="" bind:this={root} data-flipped={view.flipped ? '' : undefined} data-brand={view.brand} class={className}>
   <div data-slot="credit-card-inner">
     <div data-slot="credit-card-front" aria-hidden={view.flipped ? 'true' : 'false'}>
       <span data-slot="credit-card-chip" aria-hidden="true"></span>

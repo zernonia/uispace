@@ -35,7 +35,7 @@
   })
 </script>
 
-<section data-slot="org-chart" role="group" bind:this={root} aria-label={view.label} class={className}>
+<section data-slot="org-chart" role="group" data-us="" bind:this={root} aria-label={view.label} class={className}>
   <div data-slot="org-chart-view" data-grabbing={view.grabbing ? '' : undefined}>
     <div data-slot="org-chart-sheet" style:--w={view.w} style:--h={view.h}>
       <svg data-slot="org-chart-lines" aria-hidden="true">

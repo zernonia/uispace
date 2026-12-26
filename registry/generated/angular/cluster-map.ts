@@ -8,7 +8,7 @@ import { createClusterMap, type MapPoint, type LngLat, type MapInstance } from '
   selector: 'us-cluster-map',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="cluster-map" role="group" [attr.aria-label]="state().summary" [attr.data-ready]="state().ready ? '' : undefined" [attr.class]="hostClass()">
+    <div data-slot="cluster-map" role="group" data-us [attr.aria-label]="state().summary" [attr.data-ready]="state().ready ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="cluster-map-canvas"></div>
       <div data-slot="cluster-map-legend">
         <p>

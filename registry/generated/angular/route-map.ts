@@ -8,7 +8,7 @@ import { createRouteMap, type MapRoute, type MapMarker, type LngLat, type MapIns
   selector: 'us-route-map',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="route-map" role="group" [attr.aria-label]="state().summary" [attr.data-ready]="state().ready ? '' : undefined" [attr.data-playing]="state().playing ? '' : undefined" [attr.class]="hostClass()">
+    <div data-slot="route-map" role="group" data-us [attr.aria-label]="state().summary" [attr.data-ready]="state().ready ? '' : undefined" [attr.data-playing]="state().playing ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="route-map-canvas"></div>
       <div data-slot="route-map-panel">
         <div data-slot="route-map-trip">

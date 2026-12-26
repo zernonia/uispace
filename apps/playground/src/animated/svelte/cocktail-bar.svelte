@@ -14,7 +14,7 @@
 </script>
 
 <div data-slot="template-page">
-  <main data-template="cocktail-bar" data-us-scheme="dark" style={themeStyle}>
+  <main data-template="cocktail-bar" data-us="" data-us-scheme="dark" style={themeStyle}>
     <div data-slot="template-section"><Navbar brand={'Lava Lounge'} links={nav} value={'drinks'} cta={'Book a booth'} /></div>
     <div data-slot="template-section" data-backdrop="lava-lamp">
       <LavaLamp speed={0.6} />

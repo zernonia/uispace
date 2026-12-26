@@ -8,7 +8,7 @@ import { createExpandingSearch } from '@uispace/core/expanding-search'
   selector: 'us-expanding-search',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="expanding-search" role="search" [attr.data-open]="state().open ? '' : undefined" [attr.class]="hostClass()">
+    <div data-slot="expanding-search" role="search" data-us [attr.data-open]="state().open ? '' : undefined" [attr.class]="hostClass()">
       <button type="button" data-slot="expanding-search-button" [attr.aria-label]="state().open ? 'Close search' : 'Search'" [attr.aria-expanded]="state().open ? 'true' : 'false'" (click)="controller.toggle()"></button>
       <input type="search" data-slot="expanding-search-input" placeholder="Search…" aria-label="Search" [attr.tabindex]="state().open ? 0 : -1" />
     </div>

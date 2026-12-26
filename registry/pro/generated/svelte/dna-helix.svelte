@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="dna-helix" bind:this={root} class={className}>
+<div data-slot="dna-helix" data-us="" bind:this={root} class={className}>
   <canvas data-slot="dna-helix-canvas" aria-hidden="true"></canvas>
   <div data-slot="dna-helix-content">{@render children?.()}</div>
 </div>

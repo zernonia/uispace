@@ -37,7 +37,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <article data-slot="weather-card" ref="root" :data-sky="state.sky">
+  <article data-slot="weather-card" data-us="" ref="root" :data-sky="state.sky">
     <div data-slot="weather-card-sky" aria-hidden="true">
       <span data-slot="weather-card-sun"></span>
       <span data-slot="weather-card-cloud"></span>

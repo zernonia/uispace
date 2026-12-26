@@ -33,7 +33,7 @@ export function Kanban(props: KanbanProps) {
   })
 
   return (
-    <div data-slot="kanban" ref={root} class={props.class}>
+    <div data-slot="kanban" data-us="" ref={root} class={props.class}>
       <For each={state().columns} keyed={(col: any) => col.id}>
         {(col$: () => any) => (
           <section data-slot="kanban-column" data-id={col$().id} aria-label={col$().title}>

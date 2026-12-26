@@ -26,7 +26,7 @@ export function Card(props: CardProps) {
   }, [controller])
 
   return (
-    <div data-slot="card" ref={root} className={props.className}>
+    <div data-slot="card" data-us="" ref={root} className={props.className}>
       <div data-slot="card-header">
         <div data-slot="card-title">{props.title}</div>
         <div data-slot="card-description">{props.description}</div>

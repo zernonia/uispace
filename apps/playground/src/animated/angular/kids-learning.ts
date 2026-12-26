@@ -19,7 +19,7 @@ import { ages, cheers, footer, how, library, loves, nav, parents, plans, rounds,
   imports: [Navbar, HeroGame, FeaturesSteps, OnboardingWelcome, ResourceLibrary, TestimonialsMarquee, PricingToggle, CtaBanner, FooterNewsletter, Bubbles, VoxelWave],
   template: `
     <div data-slot="template-page">
-      <main data-template="kids-learning" data-us-scheme="light" [attr.style]="themeStyle">
+      <main data-template="kids-learning" data-us="" data-us-scheme="light" [attr.style]="themeStyle">
         <div data-slot="template-section"><us-navbar [brand]="'Pebble'" [links]="nav" [value]="'games'" [cta]="'Play free'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="bubbles">
           <us-bubbles></us-bubbles>

@@ -26,7 +26,7 @@ export function AvatarStack(props: AvatarStackProps) {
   }, [controller])
 
   return (
-    <div data-slot="avatar-stack" ref={root} className={props.className}>
+    <div data-slot="avatar-stack" data-us="" ref={root} className={props.className}>
       {state.shown.map((person) => (
         <span key={person.id} data-slot="avatar-stack-item" role="img" title={person.name} aria-label={person.name} style={{ '--avatar-color': person.color } as CSSProperties}>
           {person.src ? (

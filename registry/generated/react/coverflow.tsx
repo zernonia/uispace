@@ -29,7 +29,7 @@ export function Coverflow(props: CoverflowProps) {
   }, [controller])
 
   return (
-    <div data-slot="coverflow" tabIndex={0} role="group" aria-roledescription="carousel" ref={root} className={props.className}>
+    <div data-slot="coverflow" tabIndex={0} role="group" aria-roledescription="carousel" data-us="" ref={root} className={props.className}>
       <div data-slot="coverflow-stage">
         {state.items.map((item) => (
           <div key={item.id} data-slot="coverflow-item" role="group" aria-roledescription="slide" data-id={item.id} aria-label={item.title} style={{ '--coverflow-color': item.color } as CSSProperties}>

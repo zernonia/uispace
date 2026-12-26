@@ -29,7 +29,7 @@ export function Toaster(props: ToasterProps) {
   })
 
   return (
-    <section data-slot="toaster" aria-label="Notifications" aria-live="polite" ref={root} data-expanded={state().expanded ? '' : undefined} class={props.class}>
+    <section data-slot="toaster" aria-label="Notifications" aria-live="polite" data-us="" ref={root} data-expanded={state().expanded ? '' : undefined} class={props.class}>
       <For each={state().toasts} keyed={(item: any) => item.id}>
         {(item$: () => any) => (
           <div data-slot="toaster-toast" role="status" data-toast-id={item$().id} data-leaving={item$().leaving ? '' : undefined}>

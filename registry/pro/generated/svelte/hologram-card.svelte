@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="hologram-card" bind:this={root} class={className}>
+<div data-slot="hologram-card" data-us="" bind:this={root} class={className}>
   <canvas data-slot="hologram-card-canvas" aria-hidden="true"></canvas>
   <div data-slot="hologram-card-content">{@render children?.()}</div>
 </div>

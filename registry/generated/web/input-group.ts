@@ -54,6 +54,7 @@ export class InputGroupElement extends HTMLElement {
     let root!: HTMLElement
     const n0 = document.createElement('label')
     n0.setAttribute('data-slot', "input-group")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('span')
     n1.setAttribute('data-slot', "input-group-addon")

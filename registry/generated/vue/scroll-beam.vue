@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="scroll-beam" ref="root">
+  <div data-slot="scroll-beam" data-us="" ref="root">
     <svg data-slot="scroll-beam-line" aria-hidden="true" width="40" :height="state.height">
       <path data-slot="scroll-beam-track" :d="state.d"></path>
       <path data-slot="scroll-beam-light" :d="state.d"></path>

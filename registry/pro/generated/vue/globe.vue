@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="globe" role="img" aria-label="A spinning globe" ref="root">
+  <div data-slot="globe" role="img" aria-label="A spinning globe" data-us="" ref="root">
     <canvas data-slot="globe-canvas" aria-hidden="true"></canvas>
   </div>
 </template>

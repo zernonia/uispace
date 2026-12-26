@@ -8,7 +8,7 @@ import { createSandDunes } from '@uispace/scenes/sand-dunes'
   selector: 'us-sand-dunes',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="sand-dunes" [attr.class]="hostClass()">
+    <div data-slot="sand-dunes" data-us [attr.class]="hostClass()">
       <canvas data-slot="sand-dunes-canvas" aria-hidden="true"></canvas>
       <div data-slot="sand-dunes-content">
         <ng-content>

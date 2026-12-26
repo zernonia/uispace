@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="hex-grid" ref="root">
+  <div data-slot="hex-grid" data-us="" ref="root">
     <canvas data-slot="hex-grid-canvas" aria-hidden="true"></canvas>
     <div data-slot="hex-grid-content">
       <slot>

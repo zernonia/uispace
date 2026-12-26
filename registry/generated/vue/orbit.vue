@@ -34,7 +34,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="orbit" role="group" ref="root" :aria-label="state.label" :data-reading="state.on ? '' : undefined">
+  <div data-slot="orbit" role="group" data-us="" ref="root" :aria-label="state.label" :data-reading="state.on ? '' : undefined">
     <span v-for="g in state.rings" :key="g.id" data-slot="orbit-ring" aria-hidden="true" :style="{ '--r': g.r }"></span>
     <div data-slot="orbit-centre">
       <slot>

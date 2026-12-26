@@ -8,7 +8,7 @@ import { createStarfield } from '@uispace/scenes/starfield'
   selector: 'us-starfield',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="starfield" [attr.class]="hostClass()">
+    <div data-slot="starfield" data-us [attr.class]="hostClass()">
       <canvas data-slot="starfield-canvas" aria-hidden="true"></canvas>
       <div data-slot="starfield-content">
         <ng-content>

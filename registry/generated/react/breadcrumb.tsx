@@ -26,7 +26,7 @@ export function Breadcrumb(props: BreadcrumbProps) {
   }, [controller])
 
   return (
-    <nav aria-label="Breadcrumb" data-slot="breadcrumb-nav" ref={root} className={props.className}>
+    <nav aria-label="Breadcrumb" data-slot="breadcrumb-nav" data-us="" ref={root} className={props.className}>
       <ol data-slot="breadcrumb">
         {state.entries.map((crumb) => (
           <li key={crumb.id} data-slot="breadcrumb-item">

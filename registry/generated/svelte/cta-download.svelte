@@ -43,7 +43,7 @@
   })
 </script>
 
-<section data-slot="cta-download" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="cta-download" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="cta-download-panel">
     <div data-slot="cta-download-icon" aria-hidden="true"><b>{view.mark}</b></div>
     <div data-slot="cta-download-copy">

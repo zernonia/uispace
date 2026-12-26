@@ -26,7 +26,7 @@ export function Sources(props: SourcesProps) {
   }, [controller])
 
   return (
-    <div data-slot="sources" ref={root} data-open={state.open ? '' : undefined} className={props.className}>
+    <div data-slot="sources" data-us="" ref={root} data-open={state.open ? '' : undefined} className={props.className}>
       <button type="button" data-slot="sources-trigger" aria-expanded={state.open ? 'true' : 'false'} onClick={() => controller.toggle()}>
         <span data-slot="sources-stack" aria-hidden="true">
           {state.rows.slice(0, 4).map((row) => (

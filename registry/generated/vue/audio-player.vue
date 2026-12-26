@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="audio-player" ref="root" :data-playing="state.playing ? '' : undefined">
+  <div data-slot="audio-player" data-us="" ref="root" :data-playing="state.playing ? '' : undefined">
     <button type="button" data-slot="audio-player-toggle" :aria-label="state.playing ? 'Pause' : 'Play'" @click="controller.toggle()">
       <span data-slot="audio-player-icon" aria-hidden="true"></span>
     </button>

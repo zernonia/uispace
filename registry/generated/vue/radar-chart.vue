@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure data-slot="radar-chart" ref="root">
+  <figure data-slot="radar-chart" data-us="" ref="root">
     <div data-slot="radar-chart-legend" role="group" aria-label="Series">
       <button v-for="l in state.legend" :key="l.id" type="button" data-slot="radar-chart-legend-item" :aria-pressed="l.on ? 'true' : 'false'" @click="controller.toggle(l.id)" :style="{ '--c': l.color }">
         <span data-slot="radar-chart-swatch" aria-hidden="true"></span>

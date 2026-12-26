@@ -30,7 +30,7 @@
   })
 </script>
 
-<nav aria-label="Breadcrumb" data-slot="breadcrumb-nav" bind:this={root} class={className}>
+<nav aria-label="Breadcrumb" data-slot="breadcrumb-nav" data-us="" bind:this={root} class={className}>
   <ol data-slot="breadcrumb">
     {#each view.entries as crumb (crumb.id)}
       <li data-slot="breadcrumb-item">

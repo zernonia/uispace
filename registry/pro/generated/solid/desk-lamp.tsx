@@ -34,7 +34,7 @@ export function DeskLamp(props: DeskLampProps) {
   })
 
   return (
-    <div data-slot="desk-lamp" ref={root} class={props.class}>
+    <div data-slot="desk-lamp" data-us="" ref={root} class={props.class}>
       <canvas data-slot="desk-lamp-canvas" aria-hidden="true"></canvas>
       <div data-slot="desk-lamp-content">{props.children}</div>
     </div>

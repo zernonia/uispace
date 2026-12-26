@@ -35,7 +35,7 @@ export function MusicDiscover(props: MusicDiscoverProps) {
   }, [controller])
 
   return (
-    <section data-slot="music-discover" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="music-discover" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

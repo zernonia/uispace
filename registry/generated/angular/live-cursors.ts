@@ -8,7 +8,7 @@ import { createLiveCursors, type Peer } from '@uispace/core/live-cursors'
   selector: 'us-live-cursors',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="live-cursors" [attr.class]="hostClass()">
+    <div data-slot="live-cursors" data-us [attr.class]="hostClass()">
       <div data-slot="live-cursors-area" [attr.data-me]="state().me ? '' : undefined">
         <ng-content>
 

@@ -37,7 +37,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="tile-map" role="group" ref="root" :aria-label="state.summary" :data-ready="state.ready ? '' : undefined">
+  <div data-slot="tile-map" role="group" data-us="" ref="root" :aria-label="state.summary" :data-ready="state.ready ? '' : undefined">
     <div data-slot="tile-map-canvas"></div>
     <div data-slot="tile-map-controls">
       <button type="button" aria-label="Zoom in" :disabled="state.zoomedIn" @click="controller.zoomIn()">

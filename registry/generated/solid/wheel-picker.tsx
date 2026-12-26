@@ -37,7 +37,7 @@ export function WheelPicker(props: WheelPickerProps) {
   })
 
   return (
-    <div data-slot="wheel-picker" role="group" ref={root} aria-label={state().label} class={props.class}>
+    <div data-slot="wheel-picker" role="group" data-us="" ref={root} aria-label={state().label} class={props.class}>
       <For each={state().columns} keyed={(c: any) => c.id}>
         {(c$: () => any) => (
           <div data-slot="wheel-picker-column" role="spinbutton" tabindex="0" aria-valuemin="0" data-id={c$().id} aria-label={c$().label} aria-valuenow={c$().index} aria-valuemax={c$().last} aria-valuetext={c$().text}>

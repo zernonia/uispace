@@ -35,7 +35,7 @@ export function FeaturesScroll(props: FeaturesScrollProps) {
   })
 
   return (
-    <section data-slot="features-scroll" data-block="" ref={root} class={props.class}>
+    <section data-slot="features-scroll" data-block="" data-us="" ref={root} class={props.class}>
       <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       <div data-slot="features-scroll-body">
         <ol data-slot="features-scroll-steps">

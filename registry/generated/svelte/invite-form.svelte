@@ -32,7 +32,7 @@
   })
 </script>
 
-<section data-slot="invite-form" bind:this={root} class={className}>
+<section data-slot="invite-form" data-us="" bind:this={root} class={className}>
   <h3>Invite your team</h3>
   <div data-slot="invite-form-box" data-bad={view.bad ? '' : undefined}>
     {#each view.chips as c (c.id)}

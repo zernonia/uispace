@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <ul data-slot="comment-thread" ref="root">
+  <ul data-slot="comment-thread" data-us="" ref="root">
     <li v-for="c in state.comments" :key="c.id" data-slot="comment-thread-item" :style="{ '--i': c.i }">
       <article data-slot="comment-thread-comment">
         <span data-slot="comment-thread-avatar" aria-hidden="true" :style="{ '--hue': c.hue }">

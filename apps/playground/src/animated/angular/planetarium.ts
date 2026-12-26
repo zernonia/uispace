@@ -18,7 +18,7 @@ import { compare, exhibits, footer, nav, shows, team, tiers, themeStyle } from '
   imports: [Navbar, HeroCentered, EventsList, FeaturesAlternating, TeamGrid, PricingCompare, CtaCountdown, FooterColumns, Orrery, RingedPlanet],
   template: `
     <div data-slot="template-page">
-      <main data-template="planetarium" data-us-scheme="dark" [attr.style]="themeStyle">
+      <main data-template="planetarium" data-us="" data-us-scheme="dark" [attr.style]="themeStyle">
         <div data-slot="template-section"><us-navbar [brand]="'Orrery'" [links]="nav" [value]="'shows'" [cta]="'Book tickets'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="orrery">
           <us-orrery [speed]="0.5"></us-orrery>

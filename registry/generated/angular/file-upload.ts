@@ -8,7 +8,7 @@ import { createFileUpload } from '@uispace/core/file-upload'
   selector: 'us-file-upload',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="file-upload" [attr.class]="hostClass()">
+    <div data-slot="file-upload" data-us [attr.class]="hostClass()">
       <div data-slot="file-upload-zone" [attr.data-over]="state().over ? '' : undefined">
         <span data-slot="file-upload-icon" aria-hidden="true"></span>
         <p data-slot="file-upload-prompt">

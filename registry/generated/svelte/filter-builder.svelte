@@ -35,7 +35,7 @@
   })
 </script>
 
-<section data-slot="filter-builder" role="group" aria-label="Filters" bind:this={root} class={className}>
+<section data-slot="filter-builder" role="group" aria-label="Filters" data-us="" bind:this={root} class={className}>
   <ul data-slot="filter-builder-rows">
     {#each view.rows as r (r.id)}
       <li data-slot="filter-builder-row" data-level={r.level} data-start={r.start} data-end={r.end}>

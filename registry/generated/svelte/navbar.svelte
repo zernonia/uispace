@@ -40,7 +40,7 @@
   })
 </script>
 
-<header data-slot="navbar" data-block="" bind:this={root} data-open={view.open ? '' : undefined} class={className}>
+<header data-slot="navbar" data-block="" data-us="" bind:this={root} data-open={view.open ? '' : undefined} class={className}>
   <div data-slot="navbar-bar">
     <span data-slot="navbar-brand"><i aria-hidden="true"></i>{view.brand}</span>
     <NavigationMenu data-part="navbar-nav" aria-label="Main">

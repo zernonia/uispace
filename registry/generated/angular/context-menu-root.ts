@@ -8,7 +8,7 @@ import { createContextMenu, type MenuEntry } from '@uispace/core/context-menu'
   selector: 'us-context-menu-root',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="context-menu" [attr.class]="hostClass()">
+    <div data-slot="context-menu" data-us [attr.class]="hostClass()">
       <ng-content>
 
       </ng-content>

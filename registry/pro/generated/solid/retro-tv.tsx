@@ -34,7 +34,7 @@ export function RetroTv(props: RetroTvProps) {
   })
 
   return (
-    <div data-slot="retro-tv" ref={root} class={props.class}>
+    <div data-slot="retro-tv" data-us="" ref={root} class={props.class}>
       <canvas data-slot="retro-tv-canvas" aria-hidden="true"></canvas>
       <div data-slot="retro-tv-content">{props.children}</div>
     </div>

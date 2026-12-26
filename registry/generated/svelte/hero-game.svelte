@@ -58,7 +58,7 @@
   })
 </script>
 
-<section data-slot="hero-game" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="hero-game" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="hero-game-layout">
     <div data-slot="hero-game-copy">
       <h1>{view.heading}</h1>

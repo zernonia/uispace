@@ -37,7 +37,7 @@ export function HeroCentered(props: HeroCenteredProps) {
   }, [controller])
 
   return (
-    <section data-slot="hero-centered" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="hero-centered" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <div data-slot="hero-centered-inner">
         {state.badge ? (
           <span data-slot="hero-centered-badge"><i>New</i>{state.badge}</span>

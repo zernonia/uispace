@@ -26,7 +26,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div role="group" data-slot="button-group" ref="root" :data-orientation="state.orientation ?? 'horizontal'">
+  <div role="group" data-slot="button-group" data-us="" ref="root" :data-orientation="state.orientation ?? 'horizontal'">
     <slot>
 
     </slot>

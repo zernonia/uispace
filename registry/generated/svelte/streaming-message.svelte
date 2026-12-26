@@ -45,7 +45,7 @@
   })
 </script>
 
-<article data-slot="streaming-message" bind:this={root} data-busy={view.busy ? '' : undefined} aria-busy={view.busy ? 'true' : 'false'} class={className}>
+<article data-slot="streaming-message" data-us="" bind:this={root} data-busy={view.busy ? '' : undefined} aria-busy={view.busy ? 'true' : 'false'} class={className}>
   <div data-slot="streaming-message-text"></div>
   <footer data-slot="streaming-message-actions" inert={view.busy ? true : undefined}>
     {#if view.many}

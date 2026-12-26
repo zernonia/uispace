@@ -44,6 +44,7 @@ export class SpinnerElement extends HTMLElement {
     const n0 = document.createElement('span')
     n0.setAttribute('role', "status")
     n0.setAttribute('data-slot', "spinner")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('span')
     n1.setAttribute('data-slot', "spinner-ring")

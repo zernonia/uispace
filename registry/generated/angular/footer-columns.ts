@@ -8,7 +8,7 @@ import { createFooterColumns, type FooterColumn } from '@uispace/core/blocks/foo
   selector: 'us-footer-columns',
   host: { style: 'display: contents' },
   template: `
-    <footer data-slot="footer-columns" data-block [attr.class]="hostClass()">
+    <footer data-slot="footer-columns" data-block data-us [attr.class]="hostClass()">
       <div data-slot="footer-columns-top">
         <div data-slot="footer-columns-brand">
           <b><i aria-hidden="true"></i>{{ state().brand }}</b>

@@ -8,7 +8,7 @@ import { createShineBorder } from '@uispace/core/shine-border'
   selector: 'us-shine-border',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="shine-border" [attr.class]="hostClass()">
+    <div data-slot="shine-border" data-us [attr.class]="hostClass()">
       <div data-slot="shine-border-content">
         <ng-content>
 

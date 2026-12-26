@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="kaleidoscope" bind:this={root} class={className}>
+<div data-slot="kaleidoscope" data-us="" bind:this={root} class={className}>
   <canvas data-slot="kaleidoscope-canvas" aria-hidden="true"></canvas>
   <div data-slot="kaleidoscope-content">{@render children?.()}</div>
 </div>

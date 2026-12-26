@@ -32,7 +32,7 @@ export function Tour(props: TourProps) {
   })
 
   return (
-    <div data-slot="tour" ref={root} data-open={state().open ? '' : undefined} class={props.class}>
+    <div data-slot="tour" data-us="" ref={root} data-open={state().open ? '' : undefined} class={props.class}>
       <div data-slot="tour-stage">
         {props.children}
         <Show when={state().open} fallback={<button type="button" data-slot="tour-start" onClick={() => controller.start()}>Take the tour</button>}>

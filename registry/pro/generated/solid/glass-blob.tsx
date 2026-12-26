@@ -34,7 +34,7 @@ export function GlassBlob(props: GlassBlobProps) {
   })
 
   return (
-    <div data-slot="glass-blob" ref={root} class={props.class}>
+    <div data-slot="glass-blob" data-us="" ref={root} class={props.class}>
       <canvas data-slot="glass-blob-canvas" aria-hidden="true"></canvas>
       <div data-slot="glass-blob-content">{props.children}</div>
     </div>

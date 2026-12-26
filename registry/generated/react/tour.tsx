@@ -29,7 +29,7 @@ export function Tour(props: TourProps) {
   }, [controller])
 
   return (
-    <div data-slot="tour" ref={root} data-open={state.open ? '' : undefined} className={props.className}>
+    <div data-slot="tour" data-us="" ref={root} data-open={state.open ? '' : undefined} className={props.className}>
       <div data-slot="tour-stage">
         {props.children}
         {state.open ? (

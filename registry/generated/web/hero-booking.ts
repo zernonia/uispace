@@ -134,6 +134,7 @@ export class HeroBookingElement extends HTMLElement {
     const n0 = document.createElement('section')
     n0.setAttribute('data-slot', "hero-booking")
     n0.setAttribute('data-block', "")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('img')
     n1.setAttribute('data-slot', "hero-booking-image")

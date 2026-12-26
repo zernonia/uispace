@@ -37,7 +37,7 @@
   })
 </script>
 
-<label data-slot="input-group" bind:this={root} class={className}>
+<label data-slot="input-group" data-us="" bind:this={root} class={className}>
   <span data-slot="input-group-addon" data-side="start">{@render prefix?.()}</span>
   <input data-slot="input" type={view.type} placeholder={view.placeholder} />
   <span data-slot="input-group-addon" data-side="end">{@render suffix?.()}</span>

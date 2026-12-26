@@ -8,7 +8,7 @@ import { createJellyfish } from '@uispace/pro/jellyfish'
   selector: 'us-jellyfish',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="jellyfish" [attr.class]="hostClass()">
+    <div data-slot="jellyfish" data-us [attr.class]="hostClass()">
       <canvas data-slot="jellyfish-canvas" aria-hidden="true"></canvas>
       <div data-slot="jellyfish-content">
         <ng-content>

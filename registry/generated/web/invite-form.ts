@@ -44,6 +44,7 @@ export class InviteFormElement extends HTMLElement {
     let root!: HTMLElement
     const n0 = document.createElement('section')
     n0.setAttribute('data-slot', "invite-form")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('h3')
     const n2 = document.createTextNode("Invite your team")

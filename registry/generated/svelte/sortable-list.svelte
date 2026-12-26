@@ -29,7 +29,7 @@
   })
 </script>
 
-<ul data-slot="sortable-list" bind:this={root} class={className}>
+<ul data-slot="sortable-list" data-us="" bind:this={root} class={className}>
   {#each view.items as item (item.id)}
     <li data-slot="sortable-item" data-id={item.id}>
       <button type="button" data-slot="sortable-handle" aria-label={'Move ' + item.label + ' (Alt+Arrow keys)'}></button>

@@ -28,7 +28,7 @@ export function Item(props: ItemProps) {
   }, [controller])
 
   return (
-    <div data-slot="item" ref={root} data-variant={state.variant ?? 'outline'} className={props.className}>
+    <div data-slot="item" data-us="" ref={root} data-variant={state.variant ?? 'outline'} className={props.className}>
       <div data-slot="item-media">{props.media}</div>
       <div data-slot="item-content">
         <div data-slot="item-title">{props.title}</div>

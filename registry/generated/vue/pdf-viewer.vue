@@ -39,7 +39,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="pdf-viewer" role="group" ref="root" :aria-label="state.label" :data-status="state.status" :style="{ '--height': state.height }">
+  <section data-slot="pdf-viewer" role="group" data-us="" ref="root" :aria-label="state.label" :data-status="state.status" :style="{ '--height': state.height }">
     <div data-slot="pdf-viewer-bar">
       <button type="button" data-slot="pdf-viewer-tool" aria-label="Thumbnails" :aria-pressed="state.side ? 'true' : 'false'" @click="controller.toggleThumbnails()">
         <svg viewBox="0 0 16 16" aria-hidden="true">

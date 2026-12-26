@@ -10,7 +10,7 @@ import { RatingSummary } from './rating-summary'
   imports: [RatingSummary],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="product-reviews" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="product-reviews" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>

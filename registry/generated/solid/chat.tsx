@@ -34,7 +34,7 @@ export function Chat(props: ChatProps) {
   })
 
   return (
-    <div data-slot="chat" ref={root} class={props.class}>
+    <div data-slot="chat" data-us="" ref={root} class={props.class}>
       <div data-slot="chat-list" role="log" aria-live="polite" aria-label="Messages" tabindex="0">
         <For each={state().rows} keyed={(row: any) => row.id}>
           {(row$: () => any) => (

@@ -14,7 +14,7 @@ import { footer, gigs, nav, records, sessions, voices, words, theme } from './co
 </script>
 
 <template>
-  <main data-template="record-store" data-us-scheme="dark" :style="theme">
+  <main data-template="record-store" data-us="" data-us-scheme="dark" :style="theme">
     <div data-slot="template-section"><Navbar :brand="'Groove'" :links="nav" :value="'records'" :cta="'Sell us records'" /></div>
     <div data-slot="template-section" data-backdrop="dither-gradient">
       <DitherGradient :speed="0.5" />

@@ -31,7 +31,7 @@ export function SwipeDeck(props: SwipeDeckProps) {
   }, [controller])
 
   return (
-    <div data-slot="swipe-deck" className={props.className}>
+    <div data-slot="swipe-deck" data-us="" className={props.className}>
       <div data-slot="swipe-deck-stack" ref={stack}>
         {state.cards.map((item) => (
           <article key={item.id} data-slot="swipe-deck-card" data-card="" data-id={item.id} style={{ '--swipe-deck-card-color': item.color } as CSSProperties}>

@@ -9,7 +9,7 @@ import { createInputGroup } from '@uispace/core/input-group'
   selector: 'us-input-group',
   host: { style: 'display: contents' },
   template: `
-    <label data-slot="input-group" [attr.class]="hostClass()">
+    <label data-slot="input-group" data-us [attr.class]="hostClass()">
       <span data-slot="input-group-addon" data-side="start">
         <ng-content select="[slot=prefix]">
 

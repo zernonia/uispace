@@ -8,7 +8,7 @@ import { createFlowLines } from '@uispace/scenes/flow-lines'
   selector: 'us-flow-lines',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="flow-lines" [attr.class]="hostClass()">
+    <div data-slot="flow-lines" data-us [attr.class]="hostClass()">
       <canvas data-slot="flow-lines-canvas" aria-hidden="true"></canvas>
       <div data-slot="flow-lines-content">
         <ng-content>

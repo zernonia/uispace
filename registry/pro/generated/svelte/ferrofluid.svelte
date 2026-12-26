@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="ferrofluid" bind:this={root} class={className}>
+<div data-slot="ferrofluid" data-us="" bind:this={root} class={className}>
   <canvas data-slot="ferrofluid-canvas" aria-hidden="true"></canvas>
   <div data-slot="ferrofluid-content">{@render children?.()}</div>
 </div>

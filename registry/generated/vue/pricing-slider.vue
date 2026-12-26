@@ -41,7 +41,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="pricing-slider" data-block="" ref="root">
+  <section data-slot="pricing-slider" data-block="" data-us="" ref="root">
     <header data-slot="block-head"><h2>{{ state.title }}</h2><p>{{ state.subtitle }}</p></header>
     <div data-slot="pricing-slider-card">
       <div data-slot="pricing-slider-top">

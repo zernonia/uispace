@@ -26,7 +26,7 @@ export function Sakura(props: SakuraProps) {
   }, [controller])
 
   return (
-    <div data-slot="sakura" ref={root} className={props.className}>
+    <div data-slot="sakura" data-us="" ref={root} className={props.className}>
       <canvas data-slot="sakura-canvas" aria-hidden="true"></canvas>
       <div data-slot="sakura-content">{props.children}</div>
     </div>

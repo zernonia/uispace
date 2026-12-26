@@ -35,7 +35,7 @@
   })
 </script>
 
-<section data-slot="status-page" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="status-page" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="status-page-head">
     <b>{view.brand} status</b>
     <button type="button" data-slot="button" data-variant="outline" data-size="sm" disabled={view.subscribed} onclick={() => controller.follow()}>

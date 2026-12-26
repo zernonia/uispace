@@ -38,7 +38,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="ratio-slider" ref="root" :data-disabled="state.disabled ? '' : undefined" :data-compact-left="state.compactLeft ? '' : undefined" :data-compact-right="state.compactRight ? '' : undefined">
+  <div data-slot="ratio-slider" data-us="" ref="root" :data-disabled="state.disabled ? '' : undefined" :data-compact-left="state.compactLeft ? '' : undefined" :data-compact-right="state.compactRight ? '' : undefined">
     <div data-slot="ratio-slider-bar">
       <div data-slot="ratio-slider-left">
         <span data-slot="ratio-slider-label">

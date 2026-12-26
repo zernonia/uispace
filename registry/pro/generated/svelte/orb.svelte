@@ -28,7 +28,7 @@
   })
 </script>
 
-<div data-slot="orb" bind:this={root} class={className}>
+<div data-slot="orb" data-us="" bind:this={root} class={className}>
   <canvas data-slot="orb-canvas" aria-hidden="true"></canvas>
   <div data-slot="orb-content">{@render children?.()}</div>
 </div>

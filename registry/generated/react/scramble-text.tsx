@@ -24,7 +24,7 @@ export function ScrambleText(props: ScrambleTextProps) {
   }, [controller])
 
   return (
-    <span data-slot="scramble-text" ref={root} className={props.className}>
+    <span data-slot="scramble-text" data-us="" ref={root} className={props.className}>
       <span data-slot="sr-only">{state.text}</span>
       {state.chars.map((char) => (
         <span key={char.key} data-slot="scramble-text-char" aria-hidden="true" data-settled={char.settled ? '' : undefined}>{char.char}</span>

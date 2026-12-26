@@ -67,7 +67,7 @@ export function Persona(props: PersonaProps) {
   }, [controller])
 
   return (
-    <span data-slot="persona" ref={root} data-status={state.status} className={props.className} style={{ '--persona-size': state.size } as CSSProperties}>
+    <span data-slot="persona" data-us="" ref={root} data-status={state.status} className={props.className} style={{ '--persona-size': state.size } as CSSProperties}>
       <img data-slot="persona-picture" draggable="false" src={state.src} alt={state.alt} />
     </span>
   )

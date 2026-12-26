@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="bird-flock" bind:this={root} class={className}>
+<div data-slot="bird-flock" data-us="" bind:this={root} class={className}>
   <canvas data-slot="bird-flock-canvas" aria-hidden="true"></canvas>
   <div data-slot="bird-flock-content">{@render children?.()}</div>
 </div>

@@ -44,7 +44,7 @@
   })
 </script>
 
-<section data-slot="hero-rotating" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="hero-rotating" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="hero-rotating-layout">
     <h1>
       <span aria-hidden="true">

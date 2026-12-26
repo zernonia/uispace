@@ -16,7 +16,7 @@ import { faqs, footer, nav, nights, stalls, traders, themeStyle } from './conten
   selector: 'app-night-market',
   imports: [Navbar, HeroCentered, CtaCountdown, EventsList, FeaturesGrid, TeamMembers, FaqSplit, FooterNewsletter, Lanterns, Fireflies],
   template: `
-    <main data-template="night-market" data-us-scheme="dark" [attr.style]="themeStyle">
+    <main data-template="night-market" data-us="" data-us-scheme="dark" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-navbar [brand]="'Lantern Row'" [links]="nav" [value]="'nights'" [cta]="'Next night'"></us-navbar></div>
       <div data-slot="template-section" data-backdrop="lanterns">
         <us-lanterns [speed]="0.6"></us-lanterns>

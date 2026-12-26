@@ -34,7 +34,7 @@ export function SynthTerrain(props: SynthTerrainProps) {
   })
 
   return (
-    <div data-slot="synth-terrain" ref={root} class={props.class}>
+    <div data-slot="synth-terrain" data-us="" ref={root} class={props.class}>
       <canvas data-slot="synth-terrain-canvas" aria-hidden="true"></canvas>
       <div data-slot="synth-terrain-content">{props.children}</div>
     </div>

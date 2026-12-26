@@ -34,7 +34,7 @@
   })
 </script>
 
-<section data-slot="settings-profile" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="settings-profile" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <form data-slot="settings-profile-card" data-dirty={view.dirty ? '' : undefined}>
     <header>
       <h2>Profile</h2>

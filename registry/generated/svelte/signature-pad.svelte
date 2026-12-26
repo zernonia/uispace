@@ -27,7 +27,7 @@
   })
 </script>
 
-<div data-slot="signature-pad" bind:this={root} data-empty-pad={view.empty ? '' : undefined} class={className}>
+<div data-slot="signature-pad" data-us="" bind:this={root} data-empty-pad={view.empty ? '' : undefined} class={className}>
   <div data-slot="signature-pad-surface" role="img" aria-label={view.empty ? 'Signature, empty' : 'Signature'}>
     <canvas data-slot="signature-pad-canvas" aria-hidden="true"></canvas>
   </div>

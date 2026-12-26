@@ -37,6 +37,7 @@ export class MemberListElement extends HTMLElement {
     let root!: HTMLElement
     const n0 = document.createElement('section')
     n0.setAttribute('data-slot', "member-list")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('header')
     n1.setAttribute('data-slot', "member-list-head")

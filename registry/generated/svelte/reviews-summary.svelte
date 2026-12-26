@@ -32,7 +32,7 @@
   })
 </script>
 
-<section data-slot="reviews-summary" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="reviews-summary" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <aside data-slot="reviews-summary-side">
     <h2>{view.heading}</h2>
     <p data-slot="reviews-summary-avg">

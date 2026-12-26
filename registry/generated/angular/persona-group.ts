@@ -8,7 +8,7 @@ import { createPersonaGroup, type PersonaPerson } from '@uispace/core/persona-gr
   selector: 'us-persona-group',
   host: { style: 'display: contents' },
   template: `
-    <ul data-slot="persona-group" [attr.aria-label]="state().label" [attr.class]="hostClass()">
+    <ul data-slot="persona-group" data-us [attr.aria-label]="state().label" [attr.class]="hostClass()">
       @for (one of state().items; track one.id) {
         <li>
           <button type="button" data-slot="persona-group-item" [attr.data-id]="one.id" [attr.data-speaking]="one.speaking ? '' : undefined" [attr.aria-label]="one.says">

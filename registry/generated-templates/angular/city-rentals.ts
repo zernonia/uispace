@@ -14,7 +14,7 @@ import { examples, footer, nav, perks, popular, reviews, versus, ways, themeStyl
   selector: 'app-city-rentals',
   imports: [Navbar, HeroSearch, FeaturesCompare, FeaturesGrid, TestimonialsGrid, ContactSplit, FooterColumns, IsometricCity],
   template: `
-    <main data-template="city-rentals" data-us-scheme="dark" [attr.style]="themeStyle">
+    <main data-template="city-rentals" data-us="" data-us-scheme="dark" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-navbar [brand]="'Skyline'" [links]="nav" [value]="'rent'" [cta]="'List a home'"></us-navbar></div>
       <div data-slot="template-section" data-backdrop="isometric-city">
         <us-isometric-city [speed]="0.6"></us-isometric-city>

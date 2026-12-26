@@ -8,7 +8,7 @@ import { createFlipClock } from '@uispace/core/flip-clock'
   selector: 'us-flip-clock',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="flip-clock" role="timer" [attr.aria-label]="state().label" [attr.class]="hostClass()">
+    <div data-slot="flip-clock" role="timer" data-us [attr.aria-label]="state().label" [attr.class]="hostClass()">
       @for (group of state().groups; track group.key) {
         <span data-slot="flip-clock-group" aria-hidden="true">
           @for (d of group.digits; track d.key) {

@@ -17,7 +17,7 @@ import { app, bento, faqs, footer, nav, plans, reviews, showcase, studios, theme
   selector: 'app-saas-landing',
   imports: [BannerAnnouncement, Navbar, HeroProduct, LogosMarquee, FeaturesShowcase, BentoProduct, TestimonialsGrid, PricingToggle, FaqSplit, CtaBanner, FooterColumns],
   template: `
-    <main data-template="saas-landing" data-us-scheme="light" data-template-look="guides" [attr.style]="themeStyle">
+    <main data-template="saas-landing" data-us="" data-us-scheme="light" data-template-look="guides" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-banner-announcement [text]="'Bank matching now handles split payments.'" [tag]="'New'" [link]="'Read how'"></us-banner-announcement></div>
       <div data-slot="template-section"><us-navbar [brand]="'Tally'" [links]="nav" [value]="'product'" [cta]="'Start free'"></us-navbar></div>
       <div data-slot="template-section"><us-hero-product [title]="'Get paid before the coffee gets cold'" [app]="app" [badge]="'Invoices now chase themselves'" [highlight]="'coffee gets cold'" [subtitle]="'Tally sends the invoice, nudges the client on day three and matches the payment when it lands, so the studio can get back to the work.'" [primary]="'Start a free month'" [secondary]="'See it in 90 seconds'" [note]="'No card needed. Leave by deleting your account.'"></us-hero-product></div>

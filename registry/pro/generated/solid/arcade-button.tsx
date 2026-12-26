@@ -34,7 +34,7 @@ export function ArcadeButton(props: ArcadeButtonProps) {
   })
 
   return (
-    <div data-slot="arcade-button" ref={root} class={props.class}>
+    <div data-slot="arcade-button" data-us="" ref={root} class={props.class}>
       <canvas data-slot="arcade-button-canvas" aria-hidden="true"></canvas>
       <div data-slot="arcade-button-content">{props.children}</div>
     </div>

@@ -41,7 +41,7 @@ export function AreaChart(props: AreaChartProps) {
   })
 
   return (
-    <figure data-slot="area-chart" ref={root} class={props.class}>
+    <figure data-slot="area-chart" data-us="" ref={root} class={props.class}>
       <div data-slot="area-chart-legend" role="group" aria-label="Series">
         <For each={state().legend} keyed={(l: any) => l.id}>
           {(l$: () => any) => (

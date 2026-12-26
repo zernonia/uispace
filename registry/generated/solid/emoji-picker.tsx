@@ -40,7 +40,7 @@ export function EmojiPicker(props: EmojiPickerProps) {
   })
 
   return (
-    <div data-slot="emoji-picker" ref={root} data-searching={state().searching ? '' : undefined} class={props.class} style={{ '--cols': state().columns, '--tab': state().tab, '--tabs': state().tabs.length }}>
+    <div data-slot="emoji-picker" data-us="" ref={root} data-searching={state().searching ? '' : undefined} class={props.class} style={{ '--cols': state().columns, '--tab': state().tab, '--tabs': state().tabs.length }}>
       <input type="search" data-slot="emoji-picker-search" autocomplete="off" placeholder={state().placeholder} aria-label={state().placeholder} />
       <nav data-slot="emoji-picker-tabs" aria-label="Categories">
         <For each={state().tabs} keyed={(t: any) => t.id}>

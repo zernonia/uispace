@@ -34,7 +34,7 @@ export function Ocean(props: OceanProps) {
   })
 
   return (
-    <div data-slot="ocean" ref={root} class={props.class}>
+    <div data-slot="ocean" data-us="" ref={root} class={props.class}>
       <canvas data-slot="ocean-canvas" aria-hidden="true"></canvas>
       <div data-slot="ocean-content">{props.children}</div>
     </div>

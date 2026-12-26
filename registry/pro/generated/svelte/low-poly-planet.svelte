@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="low-poly-planet" bind:this={root} class={className}>
+<div data-slot="low-poly-planet" data-us="" bind:this={root} class={className}>
   <canvas data-slot="low-poly-planet-canvas" aria-hidden="true"></canvas>
   <div data-slot="low-poly-planet-content">{@render children?.()}</div>
 </div>

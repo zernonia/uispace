@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="skeleton-block" ref="root" :aria-busy="state.loading ? 'true' : 'false'">
+  <div data-slot="skeleton-block" data-us="" ref="root" :aria-busy="state.loading ? 'true' : 'false'">
     <template v-if="state.loading">
       <div data-slot="skeleton-placeholder" aria-hidden="true">
         <span v-if="state.avatar" data-slot="skeleton" data-shape="circle"></span>

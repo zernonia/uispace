@@ -8,7 +8,7 @@ import { createLightbox, type LightboxItem } from '@uispace/core/lightbox'
   selector: 'us-lightbox',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="lightbox" [attr.class]="hostClass()">
+    <div data-slot="lightbox" data-us [attr.class]="hostClass()">
       <div data-slot="lightbox-grid">
         @for (item of state().items; track item.id) {
           <div data-slot="lightbox-cell" [attr.data-id]="item.id">

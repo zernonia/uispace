@@ -52,7 +52,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="shop-cart" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="shop-cart" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header v-if="state.heading" data-slot="block-head"><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></header>
     <div data-slot="shop-cart-grid">
       <ProductCard :name="state.name" :price="state.price" :compare-at="state.compareAt" :colors="state.colors" :sizes="state.sizes" :rating="state.rating" :reviews="state.reviews" :badge="state.badge" @add="controller.add($event.color, $event.size)" />

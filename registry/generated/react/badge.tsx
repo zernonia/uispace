@@ -25,6 +25,6 @@ export function Badge(props: BadgeProps) {
   }, [controller])
 
   return (
-    <span data-slot="badge" ref={root} data-variant={state.variant ?? 'default'} className={props.className}>{props.children}</span>
+    <span data-slot="badge" data-us="" ref={root} data-variant={state.variant ?? 'default'} className={props.className}>{props.children}</span>
   )
 }

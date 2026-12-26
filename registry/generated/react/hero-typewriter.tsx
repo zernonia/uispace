@@ -46,7 +46,7 @@ export function HeroTypewriter(props: HeroTypewriterProps) {
   }, [controller])
 
   return (
-    <section data-slot="hero-typewriter" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="hero-typewriter" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <p data-slot="hero-typewriter-badge"><ScrambleText text={state.badge} /></p>
       <h1>{state.lead}{' '}<Typewriter words={state.words} /></h1>
       {state.subheading ? (

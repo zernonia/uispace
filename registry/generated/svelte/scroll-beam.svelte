@@ -35,7 +35,7 @@
   })
 </script>
 
-<div data-slot="scroll-beam" bind:this={root} class={className}>
+<div data-slot="scroll-beam" data-us="" bind:this={root} class={className}>
   <svg data-slot="scroll-beam-line" aria-hidden="true" width="40" height={view.height}>
     <path data-slot="scroll-beam-track" d={view.d}></path>
     <path data-slot="scroll-beam-light" d={view.d}></path>

@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="snow-globe" ref="root">
+  <div data-slot="snow-globe" data-us="" ref="root">
     <canvas data-slot="snow-globe-canvas" aria-hidden="true"></canvas>
     <div data-slot="snow-globe-content">
       <slot>

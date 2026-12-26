@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="glass-cubes" bind:this={root} class={className}>
+<div data-slot="glass-cubes" data-us="" bind:this={root} class={className}>
   <canvas data-slot="glass-cubes-canvas" aria-hidden="true"></canvas>
   <div data-slot="glass-cubes-content">{@render children?.()}</div>
 </div>

@@ -11,7 +11,7 @@
   import { bag, details, footer, menus, points, reviews, shades, shipping, shoes, themeStyle } from './content'
 </script>
 
-<main data-template="sneaker-shop" data-us-scheme="light" style={themeStyle}>
+<main data-template="sneaker-shop" data-us="" data-us-scheme="light" style={themeStyle}>
   <div data-slot="template-section"><NavbarMega brand={'Stride'} menus={menus} links={['Run club', 'Stories']} cta={'Find your shoe'} /></div>
   <div data-slot="template-section" data-backdrop="glass-cubes">
     <GlassCubes speed={0.6} />

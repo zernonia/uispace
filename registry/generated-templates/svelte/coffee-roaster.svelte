@@ -12,7 +12,7 @@
   import { coffees, cuppings, footer, nav, reviews, story, themeStyle } from './content'
 </script>
 
-<main data-template="coffee-roaster" data-us-scheme="light" style={themeStyle}>
+<main data-template="coffee-roaster" data-us="" data-us-scheme="light" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Ember & Bean'} links={nav} value={'shop'} cta={'Subscribe'} /></div>
   <div data-slot="template-section" data-backdrop="god-rays">
     <GodRays speed={0.6} />

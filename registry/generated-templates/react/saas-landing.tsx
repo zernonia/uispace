@@ -15,7 +15,7 @@ import { app, bento, faqs, footer, nav, plans, reviews, showcase, studios, theme
 // SaaS landing page: Tally, invoicing for small studios: a hero with the real app in it, features whose screens slide in, a bento of live product moments, reviews, pricing and FAQ, framed by hairline layout guides.
 export function SaasLandingPage() {
   return (
-    <main data-template="saas-landing" data-us-scheme="light" data-template-look="guides" style={theme as CSSProperties}>
+    <main data-template="saas-landing" data-us="" data-us-scheme="light" data-template-look="guides" style={theme as CSSProperties}>
       <div data-slot="template-section"><BannerAnnouncement text={'Bank matching now handles split payments.'} tag={'New'} link={'Read how'} /></div>
       <div data-slot="template-section"><Navbar brand={'Tally'} links={nav} value={'product'} cta={'Start free'} /></div>
       <div data-slot="template-section"><HeroProduct title={'Get paid before the coffee gets cold'} app={app} badge={'Invoices now chase themselves'} highlight={'coffee gets cold'} subtitle={'Tally sends the invoice, nudges the client on day three and matches the payment when it lands, so the studio can get back to the work.'} primary={'Start a free month'} secondary={'See it in 90 seconds'} note={'No card needed. Leave by deleting your account.'} /></div>

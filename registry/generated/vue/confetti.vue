@@ -26,7 +26,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <span data-slot="confetti" ref="root">
+  <span data-slot="confetti" data-us="" ref="root">
     <canvas data-slot="confetti-canvas" hidden aria-hidden="true"></canvas>
     <slot>
 

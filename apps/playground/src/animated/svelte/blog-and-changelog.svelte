@@ -11,7 +11,7 @@
 </script>
 
 <div data-slot="template-page">
-  <main data-template="blog-and-changelog" data-us-scheme="dark" data-template-look="guides" style={themeStyle}>
+  <main data-template="blog-and-changelog" data-us="" data-us-scheme="dark" data-template-look="guides" style={themeStyle}>
     <div data-slot="template-section"><Navbar brand={'Sidequest'} links={nav} value={'blog'} cta={'Open the editor'} /></div>
     <div data-slot="template-section"><BlogFeatured heading={'Notes from the editor'} posts={lead} subheading={'How we build Sidequest, and what people build with it.'} /></div>
     <div data-slot="template-section"><BlogGrid title={'More to read'} posts={posts} /></div>

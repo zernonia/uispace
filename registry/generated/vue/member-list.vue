@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="member-list" ref="root">
+  <section data-slot="member-list" data-us="" ref="root">
     <header data-slot="member-list-head"><h3>Members</h3><small>{{ state.count }}</small></header>
     <ul>
       <li v-for="m in state.members" :key="m.id" data-slot="member-list-member" :data-removing="m.removing ? '' : undefined" :style="{ '--i': m.i }">

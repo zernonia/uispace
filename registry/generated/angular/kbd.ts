@@ -8,7 +8,7 @@ import { createKbd } from '@uispace/core/kbd'
   selector: 'us-kbd',
   host: { style: 'display: contents' },
   template: `
-    <span data-slot="kbd-group" [attr.data-pressed]="state().pressed ? '' : undefined" [attr.class]="hostClass()">
+    <span data-slot="kbd-group" data-us [attr.data-pressed]="state().pressed ? '' : undefined" [attr.class]="hostClass()">
       @for (key of state().keys; track key.id) {
         <kbd data-slot="kbd">{{ key.label }}</kbd>
       }

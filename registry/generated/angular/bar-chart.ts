@@ -8,7 +8,7 @@ import { createBarChart, type ChartDatum } from '@uispace/core/bar-chart'
   selector: 'us-bar-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="bar-chart" [attr.class]="hostClass()">
+    <figure data-slot="bar-chart" data-us [attr.class]="hostClass()">
       <div data-slot="bar-chart-grid" aria-hidden="true">
         @for (tick of state().ticks; track tick.id) {
           <span data-slot="bar-chart-tick">{{ tick.label }}</span>

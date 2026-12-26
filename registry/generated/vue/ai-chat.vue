@@ -37,7 +37,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="ai-chat" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="ai-chat" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header v-if="state.heading" data-slot="block-head"><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></header>
     <div data-slot="ai-chat-grid">
       <Chat :messages="state.messages" :typing="state.typing" @send="controller.send($event.text)" />

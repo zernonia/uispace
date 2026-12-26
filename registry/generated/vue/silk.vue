@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="silk" ref="root">
+  <div data-slot="silk" data-us="" ref="root">
     <canvas data-slot="silk-canvas" aria-hidden="true"></canvas>
     <div data-slot="silk-content">
       <slot>

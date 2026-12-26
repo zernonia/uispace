@@ -18,7 +18,7 @@ import { cards, faqs, footer, menus, plans, platforms, versus, themeStyle } from
   imports: [NavbarMega, HeroCentered, FeaturesCompare, StatsCards, PricingToggle, FaqSplit, CtaDownload, FooterColumns, WarpTunnel, NeonGrid],
   template: `
     <div data-slot="template-page">
-      <main data-template="vpn" data-us-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
+      <main data-template="vpn" data-us="" data-us-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
         <div data-slot="template-section"><us-navbar-mega [brand]="'Warpline'" [menus]="menus" [links]="['Pricing', 'Servers']" [cta]="'Get Warpline'"></us-navbar-mega></div>
         <div data-slot="template-section" data-backdrop="warp-tunnel">
           <us-warp-tunnel [speed]="0.6"></us-warp-tunnel>

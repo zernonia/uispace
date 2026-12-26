@@ -8,7 +8,7 @@ import { createHeroSearch } from '@uispace/core/blocks/hero-search'
   selector: 'us-hero-search',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="hero-search" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="hero-search" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <h1>{{ state().heading }}</h1>
       <p data-slot="hero-search-sub">{{ state().subheading }}</p>
       <form data-slot="hero-search-form" role="search">

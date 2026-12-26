@@ -38,7 +38,7 @@ export function NotificationCenter(props: NotificationCenterProps) {
   }, [controller])
 
   return (
-    <section data-slot="notification-center" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="notification-center" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

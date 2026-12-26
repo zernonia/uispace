@@ -8,7 +8,7 @@ import { createGeojsonMap, type MapFeatureCollection, type MapKind, type LngLat,
   selector: 'us-geojson-map',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="geojson-map" role="group" [attr.aria-label]="state().summary" [attr.data-ready]="state().ready ? '' : undefined" [attr.class]="hostClass()">
+    <div data-slot="geojson-map" role="group" data-us [attr.aria-label]="state().summary" [attr.data-ready]="state().ready ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="geojson-map-canvas"></div>
       <div data-slot="geojson-map-legend" role="group" aria-label="Show or hide">
         @for (k of state().legend; track k.id) {

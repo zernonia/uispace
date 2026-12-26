@@ -26,7 +26,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="aspect-ratio" ref="root" :style="{ '--aspect-ratio': state.ratio ?? 16 / 9 }">
+  <div data-slot="aspect-ratio" data-us="" ref="root" :style="{ '--aspect-ratio': state.ratio ?? 16 / 9 }">
     <slot>
 
     </slot>

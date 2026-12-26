@@ -46,7 +46,7 @@
   })
 </script>
 
-<section data-slot="hero-terminal" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="hero-terminal" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="hero-terminal-layout">
     <div data-slot="hero-terminal-copy">
       {#if view.badge}

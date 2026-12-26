@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="keycaps" bind:this={root} class={className}>
+<div data-slot="keycaps" data-us="" bind:this={root} class={className}>
   <canvas data-slot="keycaps-canvas" aria-hidden="true"></canvas>
   <div data-slot="keycaps-content">{@render children?.()}</div>
 </div>

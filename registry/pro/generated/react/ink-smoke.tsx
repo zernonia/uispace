@@ -26,7 +26,7 @@ export function InkSmoke(props: InkSmokeProps) {
   }, [controller])
 
   return (
-    <div data-slot="ink-smoke" ref={root} className={props.className}>
+    <div data-slot="ink-smoke" data-us="" ref={root} className={props.className}>
       <canvas data-slot="ink-smoke-canvas" aria-hidden="true"></canvas>
       <div data-slot="ink-smoke-content">{props.children}</div>
     </div>

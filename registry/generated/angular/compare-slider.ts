@@ -9,7 +9,7 @@ import { createCompareSlider } from '@uispace/core/compare-slider'
   selector: 'us-compare-slider',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="compare-slider" tabindex="0" role="slider" aria-label="Before and after" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="state().rounded" [attr.aria-valuetext]="state().label" [attr.class]="hostClass()">
+    <div data-slot="compare-slider" tabindex="0" role="slider" aria-label="Before and after" aria-valuemin="0" aria-valuemax="100" data-us [attr.aria-valuenow]="state().rounded" [attr.aria-valuetext]="state().label" [attr.class]="hostClass()">
       <div data-slot="compare-slider-after">
         <ng-content select="[slot=after]">
 

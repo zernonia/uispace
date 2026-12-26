@@ -31,7 +31,7 @@ export function SortableList(props: SortableListProps) {
   })
 
   return (
-    <ul data-slot="sortable-list" ref={root} class={props.class}>
+    <ul data-slot="sortable-list" data-us="" ref={root} class={props.class}>
       <For each={state().items} keyed={(item: any) => item.id}>
         {(item$: () => any) => (
           <li data-slot="sortable-item" data-id={item$().id}>

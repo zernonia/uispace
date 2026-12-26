@@ -27,7 +27,7 @@
   })
 </script>
 
-<div data-slot="hover-preview" bind:this={root} class={className}>
+<div data-slot="hover-preview" data-us="" bind:this={root} class={className}>
   <ul data-slot="hover-preview-list">
     {#each view.items as item (item.id)}
       <li data-slot="hover-preview-item" data-id={item.id} data-active={view.active?.id === item.id ? '' : undefined}>

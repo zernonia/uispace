@@ -35,7 +35,7 @@
   })
 </script>
 
-<div data-slot="wheel-picker" role="group" bind:this={root} aria-label={view.label} class={className}>
+<div data-slot="wheel-picker" role="group" data-us="" bind:this={root} aria-label={view.label} class={className}>
   {#each view.columns as c (c.id)}
     <div data-slot="wheel-picker-column" role="spinbutton" tabindex="0" aria-valuemin="0" data-id={c.id} aria-label={c.label} aria-valuenow={c.index} aria-valuemax={c.last} aria-valuetext={c.text}>
       <div data-slot="wheel-picker-drum" aria-hidden="true">

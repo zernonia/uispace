@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="mini-calendar" ref="root">
+  <div data-slot="mini-calendar" data-us="" ref="root">
     <div data-slot="mini-calendar-head">
       <span data-slot="mini-calendar-month" aria-live="polite">{{ state.month }}</span>
       <div data-slot="mini-calendar-nav">

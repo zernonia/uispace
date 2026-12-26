@@ -26,7 +26,7 @@ export function PaperBoat(props: PaperBoatProps) {
   }, [controller])
 
   return (
-    <div data-slot="paper-boat" ref={root} className={props.className}>
+    <div data-slot="paper-boat" data-us="" ref={root} className={props.className}>
       <canvas data-slot="paper-boat-canvas" aria-hidden="true"></canvas>
       <div data-slot="paper-boat-content">{props.children}</div>
     </div>

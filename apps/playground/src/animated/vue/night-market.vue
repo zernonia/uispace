@@ -16,7 +16,7 @@ import { faqs, footer, nav, nights, stalls, traders, theme } from '../template-c
 
 <template>
   <div data-slot="template-page">
-    <main data-template="night-market" data-us-scheme="dark" :style="theme">
+    <main data-template="night-market" data-us="" data-us-scheme="dark" :style="theme">
       <div data-slot="template-section"><Navbar :brand="'Lantern Row'" :links="nav" :value="'nights'" :cta="'Next night'" /></div>
       <div data-slot="template-section" data-backdrop="lanterns">
         <Lanterns :speed="0.6" />

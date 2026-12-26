@@ -8,7 +8,7 @@ import { createToolCall, type ToolCallStatus } from '@uispace/core/tool-call'
   selector: 'us-tool-call',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="tool-call" [attr.data-status]="state().status" [attr.data-open]="state().open ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="tool-call" data-us [attr.data-status]="state().status" [attr.data-open]="state().open ? '' : undefined" [attr.class]="hostClass()">
       <button type="button" data-slot="tool-call-head" [attr.aria-expanded]="state().open ? 'true' : 'false'" (click)="controller.toggle()">
         <span data-slot="tool-call-mark" aria-hidden="true"></span>
         <code>{{ state().name }}</code>

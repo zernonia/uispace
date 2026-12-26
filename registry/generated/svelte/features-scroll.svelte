@@ -33,7 +33,7 @@
   })
 </script>
 
-<section data-slot="features-scroll" data-block="" bind:this={root} class={className}>
+<section data-slot="features-scroll" data-block="" data-us="" bind:this={root} class={className}>
   <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   <div data-slot="features-scroll-body">
     <ol data-slot="features-scroll-steps">

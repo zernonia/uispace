@@ -8,7 +8,7 @@ import { createShortcutList, type ShortcutGroup } from '@uispace/core/shortcut-l
   selector: 'us-shortcut-list',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="shortcut-list" [attr.class]="hostClass()">
+    <div data-slot="shortcut-list" data-us [attr.class]="hostClass()">
       <input type="search" data-slot="shortcut-list-search" [attr.placeholder]="state().placeholder" [attr.aria-label]="state().placeholder" />
       @for (g of state().groups; track g.id) {
         <section data-slot="shortcut-list-group">

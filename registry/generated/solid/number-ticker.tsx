@@ -32,7 +32,7 @@ export function NumberTicker(props: NumberTickerProps) {
   })
 
   return (
-    <span data-slot="number-ticker" role="img" ref={root} aria-label={state().label} class={props.class}>
+    <span data-slot="number-ticker" role="img" data-us="" ref={root} aria-label={state().label} class={props.class}>
       <For each={state().chars} keyed={(char: any) => char.key}>
         {(char$: () => any) => (
           <span data-slot="number-ticker-char" aria-hidden="true" data-digit={char$().digit} style={{ '--digit': char$().digit ?? 0 }}>

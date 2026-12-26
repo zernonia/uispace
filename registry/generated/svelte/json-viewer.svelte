@@ -35,7 +35,7 @@
   })
 </script>
 
-<div data-slot="json-viewer" bind:this={root} class={className}>
+<div data-slot="json-viewer" data-us="" bind:this={root} class={className}>
   <Tree data-part="json-viewer-tree" aria-label="JSON" mode="none" items={view.items} expanded={view.expanded} onExpandedChange={($value: any) => controller.setExpanded($value)}>
     {#each view.rows as r (r.id)}
       <TreeItem data-part="json-viewer-row" style={`--depth: ${r.depth}; --i: ${r.i}`} value={r.path}>

@@ -11,7 +11,7 @@ import { createEmpty } from '@uispace/core/empty'
   selector: 'us-empty',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="empty" [attr.class]="hostClass()">
+    <div data-slot="empty" data-us [attr.class]="hostClass()">
       <div data-slot="empty-media" aria-hidden="true">
         <ng-content select="[slot=icon]">
 

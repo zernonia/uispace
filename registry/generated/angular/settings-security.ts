@@ -12,7 +12,7 @@ import { SettingsList } from './settings-list'
   imports: [PasswordStrength, QrCode, SettingsList],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="settings-security" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="settings-security" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>

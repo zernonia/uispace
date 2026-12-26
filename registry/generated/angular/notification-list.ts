@@ -8,7 +8,7 @@ import { createNotificationList, type Notice } from '@uispace/core/notification-
   selector: 'us-notification-list',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="notification-list" aria-label="Notifications" [attr.class]="hostClass()">
+    <section data-slot="notification-list" aria-label="Notifications" data-us [attr.class]="hostClass()">
       <header data-slot="notification-list-head">
         <h3>{{ state().heading }}</h3>
         <span data-slot="notification-list-count" [attr.data-unread]="state().unread ? '' : undefined">{{ state().count }}</span>

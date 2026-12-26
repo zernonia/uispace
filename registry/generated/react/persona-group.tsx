@@ -33,7 +33,7 @@ export function PersonaGroup(props: PersonaGroupProps) {
   }, [controller])
 
   return (
-    <ul data-slot="persona-group" ref={root} aria-label={state.label} className={props.className}>
+    <ul data-slot="persona-group" data-us="" ref={root} aria-label={state.label} className={props.className}>
       {state.items.map((one) => (
         <li key={one.id}>
           <button type="button" data-slot="persona-group-item" data-id={one.id} data-speaking={one.speaking ? '' : undefined} aria-label={one.says}>

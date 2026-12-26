@@ -15,7 +15,7 @@ import { cards, faqs, footer, menus, plans, platforms, versus, theme } from '../
 export function Example() {
   return (
     <div data-slot="template-page">
-      <main data-template="vpn" data-us-scheme="dark" data-template-look="guides" style={theme}>
+      <main data-template="vpn" data-us="" data-us-scheme="dark" data-template-look="guides" style={theme}>
         <div data-slot="template-section"><NavbarMega brand={'Warpline'} menus={menus} links={['Pricing', 'Servers']} cta={'Get Warpline'} /></div>
         <div data-slot="template-section" data-backdrop="warp-tunnel">
           <WarpTunnel speed={0.6} />

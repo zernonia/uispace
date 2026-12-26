@@ -34,7 +34,7 @@ export function LimelightNav(props: LimelightNavProps) {
   })
 
   return (
-    <nav data-slot="limelight-nav" ref={root} class={props.class}>
+    <nav data-slot="limelight-nav" data-us="" ref={root} class={props.class}>
       <span data-slot="limelight-nav-light" aria-hidden="true"></span>
       <For each={state().tabs} keyed={(tab: any) => tab.id}>
         {(tab$: () => any) => (

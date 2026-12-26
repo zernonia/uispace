@@ -46,7 +46,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="analytics-map" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="analytics-map" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header v-if="state.heading" data-slot="block-head"><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></header>
     <ul data-slot="analytics-map-figures">
       <li v-for="f in state.figures" :key="f.id">

@@ -31,7 +31,7 @@ export function DataTable(props: DataTableProps) {
   }, [controller])
 
   return (
-    <div data-slot="data-table" ref={root} className={props.className}>
+    <div data-slot="data-table" data-us="" ref={root} className={props.className}>
       <table data-slot="table">
         <thead>
           <tr>

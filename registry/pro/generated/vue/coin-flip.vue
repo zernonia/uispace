@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="coin-flip" ref="root">
+  <div data-slot="coin-flip" data-us="" ref="root">
     <canvas data-slot="coin-flip-canvas" aria-hidden="true"></canvas>
     <div data-slot="coin-flip-content">
       <slot>

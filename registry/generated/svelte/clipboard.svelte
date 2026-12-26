@@ -29,7 +29,7 @@
   })
 </script>
 
-<div data-slot="clipboard" bind:this={root} data-copied={view.copied ? '' : undefined} class={className}>
+<div data-slot="clipboard" data-us="" bind:this={root} data-copied={view.copied ? '' : undefined} class={className}>
   <code data-slot="clipboard-value">{view.value}</code>
   <button type="button" data-slot="clipboard-button" aria-label={view.label} onclick={() => controller.copy()}><span data-slot="clipboard-icon" aria-hidden="true"></span></button>
   <span data-slot="clipboard-status" aria-live="polite">{view.copied ? 'Copied' : ''}</span>

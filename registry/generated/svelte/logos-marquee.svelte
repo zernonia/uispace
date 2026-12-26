@@ -33,7 +33,7 @@
   })
 </script>
 
-<section data-slot="logos-marquee" data-block="" bind:this={root} class={className} style:--duration={view.duration}>
+<section data-slot="logos-marquee" data-block="" data-us="" bind:this={root} class={className} style:--duration={view.duration}>
   {#if view.heading}
     <p data-slot="logos-marquee-heading">{view.heading}</p>
   {/if}

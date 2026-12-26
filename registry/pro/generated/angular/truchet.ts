@@ -8,7 +8,7 @@ import { createTruchet } from '@uispace/pro/truchet'
   selector: 'us-truchet',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="truchet" [attr.class]="hostClass()">
+    <div data-slot="truchet" data-us [attr.class]="hostClass()">
       <canvas data-slot="truchet-canvas" aria-hidden="true"></canvas>
       <div data-slot="truchet-content">
         <ng-content>

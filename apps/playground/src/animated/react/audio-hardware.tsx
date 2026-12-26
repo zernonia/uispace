@@ -17,7 +17,7 @@ import { details, faqs, footer, menus, points, reviews, shades, tiles, theme } f
 export function Example() {
   return (
     <div data-slot="template-page">
-      <main data-template="audio-hardware" data-us-scheme="dark" data-template-look="guides" style={theme as CSSProperties}>
+      <main data-template="audio-hardware" data-us="" data-us-scheme="dark" data-template-look="guides" style={theme as CSSProperties}>
         <div data-slot="template-section"><NavbarMega brand={'Ferro'} menus={menus} links={['Reviews', 'Support']} cta={'Buy Ferro One'} /></div>
         <div data-slot="template-section" data-backdrop="ferrofluid">
           <Ferrofluid speed={0.6} />

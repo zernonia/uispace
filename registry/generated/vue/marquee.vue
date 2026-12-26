@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="marquee" ref="root">
+  <div data-slot="marquee" data-us="" ref="root">
     <div data-slot="marquee-track">
       <span v-for="entry in state.loop" :key="entry.key" data-slot="marquee-item" :aria-hidden="entry.copy ? 'true' : undefined">{{ entry.item }}</span>
     </div>

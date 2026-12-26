@@ -44,7 +44,7 @@
   })
 </script>
 
-<section data-slot="hero-split" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="hero-split" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="hero-split-layout">
     <div data-slot="hero-split-copy">
       <h1 data-slot="hero-split-title">{view.title}</h1>

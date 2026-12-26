@@ -37,7 +37,7 @@ export function InlineCitation(props: InlineCitationProps) {
   })
 
   return (
-    <div data-slot="inline-citation" role="group" ref={root} aria-label={state().label} class={props.class}>
+    <div data-slot="inline-citation" role="group" data-us="" ref={root} aria-label={state().label} class={props.class}>
       <p data-slot="inline-citation-text">
         <For each={state().parts} keyed={(x: any) => x.id}>
           {(x$: () => any) => (

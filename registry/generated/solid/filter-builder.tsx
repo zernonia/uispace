@@ -37,7 +37,7 @@ export function FilterBuilder(props: FilterBuilderProps) {
   })
 
   return (
-    <section data-slot="filter-builder" role="group" aria-label="Filters" ref={root} class={props.class}>
+    <section data-slot="filter-builder" role="group" aria-label="Filters" data-us="" ref={root} class={props.class}>
       <ul data-slot="filter-builder-rows">
         <For each={state().rows} keyed={(r: any) => r.id}>
           {(r$: () => any) => (

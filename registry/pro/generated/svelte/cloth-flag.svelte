@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="cloth-flag" bind:this={root} class={className}>
+<div data-slot="cloth-flag" data-us="" bind:this={root} class={className}>
   <canvas data-slot="cloth-flag-canvas" aria-hidden="true"></canvas>
   <div data-slot="cloth-flag-content">{@render children?.()}</div>
 </div>

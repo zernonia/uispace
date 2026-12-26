@@ -11,7 +11,7 @@ import { TileMap } from './tile-map'
   imports: [InputGroup, TileMap],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="store-locator" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="store-locator" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>

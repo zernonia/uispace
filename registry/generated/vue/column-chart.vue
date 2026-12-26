@@ -32,7 +32,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure data-slot="column-chart" ref="root" :data-stacked="state.stacked ? '' : undefined">
+  <figure data-slot="column-chart" data-us="" ref="root" :data-stacked="state.stacked ? '' : undefined">
     <div data-slot="column-chart-legend" role="group" aria-label="Series">
       <button v-for="l in state.legend" :key="l.id" type="button" data-slot="column-chart-legend-item" :aria-pressed="l.on ? 'true' : 'false'" @click="controller.toggle(l.id)" :style="{ '--c': l.color }">
         <span data-slot="column-chart-swatch" aria-hidden="true"></span>

@@ -8,7 +8,7 @@ import { createCardFan } from '@uispace/pro/card-fan'
   selector: 'us-card-fan',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="card-fan" [attr.class]="hostClass()">
+    <div data-slot="card-fan" data-us [attr.class]="hostClass()">
       <canvas data-slot="card-fan-canvas" aria-hidden="true"></canvas>
       <div data-slot="card-fan-content">
         <ng-content>

@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="lighthouse" bind:this={root} class={className}>
+<div data-slot="lighthouse" data-us="" bind:this={root} class={className}>
   <canvas data-slot="lighthouse-canvas" aria-hidden="true"></canvas>
   <div data-slot="lighthouse-content">{@render children?.()}</div>
 </div>

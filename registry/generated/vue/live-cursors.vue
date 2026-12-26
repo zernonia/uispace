@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="live-cursors" ref="root">
+  <div data-slot="live-cursors" data-us="" ref="root">
     <div data-slot="live-cursors-area" :data-me="state.me ? '' : undefined">
       <slot>
 

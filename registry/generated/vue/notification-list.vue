@@ -30,7 +30,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="notification-list" aria-label="Notifications" ref="root">
+  <section data-slot="notification-list" aria-label="Notifications" data-us="" ref="root">
     <header data-slot="notification-list-head">
       <h3>{{ state.heading }}</h3>
       <span data-slot="notification-list-count" :data-unread="state.unread ? '' : undefined">{{ state.count }}</span>

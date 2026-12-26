@@ -53,6 +53,7 @@ export class InlineCitationElement extends HTMLElement {
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "inline-citation")
     n0.setAttribute('role', "group")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('p')
     n1.setAttribute('data-slot', "inline-citation-text")

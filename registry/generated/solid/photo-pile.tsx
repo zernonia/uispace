@@ -34,7 +34,7 @@ export function PhotoPile(props: PhotoPileProps) {
   })
 
   return (
-    <section data-slot="photo-pile" role="group" ref={root} aria-label={state().label} class={props.class}>
+    <section data-slot="photo-pile" role="group" data-us="" ref={root} aria-label={state().label} class={props.class}>
       <div data-slot="photo-pile-table">
         <For each={state().photos} keyed={(p: any) => p.id}>
           {(p$: () => any) => (

@@ -29,7 +29,7 @@ export function HoverPreview(props: HoverPreviewProps) {
   })
 
   return (
-    <div data-slot="hover-preview" ref={root} class={props.class}>
+    <div data-slot="hover-preview" data-us="" ref={root} class={props.class}>
       <ul data-slot="hover-preview-list">
         <For each={state().items} keyed={(item: any) => item.id}>
           {(item$: () => any) => (

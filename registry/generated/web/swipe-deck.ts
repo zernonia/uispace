@@ -39,6 +39,7 @@ export class SwipeDeckElement extends HTMLElement {
     let stack!: HTMLElement
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "swipe-deck")
+    n0.setAttribute('data-us', "")
     const n1 = document.createElement('div')
     n1.setAttribute('data-slot', "swipe-deck-stack")
     stack = n1

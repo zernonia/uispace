@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="iridescent-knot" ref="root">
+  <div data-slot="iridescent-knot" data-us="" ref="root">
     <canvas data-slot="iridescent-knot-canvas" aria-hidden="true"></canvas>
     <div data-slot="iridescent-knot-content">
       <slot>

@@ -26,7 +26,7 @@ export function DiceRoll(props: DiceRollProps) {
   }, [controller])
 
   return (
-    <div data-slot="dice-roll" ref={root} className={props.className}>
+    <div data-slot="dice-roll" data-us="" ref={root} className={props.className}>
       <canvas data-slot="dice-roll-canvas" aria-hidden="true"></canvas>
       <div data-slot="dice-roll-content">{props.children}</div>
     </div>

@@ -43,7 +43,7 @@
   })
 </script>
 
-<section data-slot="dashboard-revenue" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="dashboard-revenue" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="dashboard-revenue-layout">
     <div data-slot="dashboard-card" data-wide="">
       <header data-slot="dashboard-card-head">

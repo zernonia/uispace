@@ -34,7 +34,7 @@ export function BreathingSphere(props: BreathingSphereProps) {
   })
 
   return (
-    <div data-slot="breathing-sphere" ref={root} class={props.class}>
+    <div data-slot="breathing-sphere" data-us="" ref={root} class={props.class}>
       <canvas data-slot="breathing-sphere-canvas" aria-hidden="true"></canvas>
       <div data-slot="breathing-sphere-content">{props.children}</div>
     </div>

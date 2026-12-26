@@ -48,7 +48,7 @@
   })
 </script>
 
-<article data-slot="stat-card" bind:this={root} data-visible={view.visible ? '' : undefined} data-tone={view.tone} class={className}>
+<article data-slot="stat-card" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} data-tone={view.tone} class={className}>
   <p data-slot="stat-card-label">{view.label}</p>
   <p data-slot="stat-card-value">{view.display}</p>
   <p data-slot="stat-card-delta" data-dir={view.dir}>

@@ -30,7 +30,7 @@ export function ExpandingSearch(props: ExpandingSearchProps) {
   })
 
   return (
-    <div data-slot="expanding-search" role="search" ref={root} data-open={state().open ? '' : undefined} class={props.class}>
+    <div data-slot="expanding-search" role="search" data-us="" ref={root} data-open={state().open ? '' : undefined} class={props.class}>
       <button type="button" data-slot="expanding-search-button" aria-label={state().open ? 'Close search' : 'Search'} aria-expanded={state().open ? 'true' : 'false'} onClick={() => controller.toggle()}></button>
       <input type="search" data-slot="expanding-search-input" placeholder="Search…" aria-label="Search" tabindex={state().open ? 0 : -1} />
     </div>

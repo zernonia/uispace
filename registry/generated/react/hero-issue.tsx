@@ -44,7 +44,7 @@ export function HeroIssue(props: HeroIssueProps) {
   }, [controller])
 
   return (
-    <section data-slot="hero-issue" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="hero-issue" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <div data-slot="hero-issue-layout">
         <div data-slot="hero-issue-copy">
           <h1>{state.heading}</h1>

@@ -35,7 +35,7 @@ export function BrushAreaChart(props: BrushAreaChartProps) {
   }, [controller])
 
   return (
-    <figure data-slot="brush-area-chart" ref={root} data-dragging={state.dragging || undefined} className={props.className}>
+    <figure data-slot="brush-area-chart" data-us="" ref={root} data-dragging={state.dragging || undefined} className={props.className}>
       <div data-slot="brush-area-chart-legend" role="group" aria-label="Series">
         {state.legend.map((l) => (
           <button key={l.id} type="button" data-slot="brush-area-chart-legend-item" aria-pressed={l.on ? 'true' : 'false'} onClick={() => controller.toggle(l.id)} style={{ '--c': l.color } as CSSProperties}>

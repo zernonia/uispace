@@ -26,7 +26,7 @@ export function FunnelChart(props: FunnelChartProps) {
   }, [controller])
 
   return (
-    <figure data-slot="funnel-chart" ref={root} className={props.className}>
+    <figure data-slot="funnel-chart" data-us="" ref={root} className={props.className}>
       <ol data-slot="funnel-chart-stages">
         {state.stages.map((st) => (
           <li key={st.id} data-slot="funnel-chart-stage" style={{ '--i': st.index, '--w': st.width } as CSSProperties}>

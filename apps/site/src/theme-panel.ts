@@ -39,7 +39,7 @@ export function themeVars(t: UserTheme = theme): [string, string][] {
 /** CSS to paste after `@uispace/theme`. */
 export function themeCss(t: UserTheme = theme) {
   const vars = themeVars(t)
-  return vars.length ? `/* After import '@uispace/theme' */\n:root,\n[data-us-scheme] {\n${vars.map(([k, v]) => `  ${k}: ${v};`).join('\n')}\n}\n` : ''
+  return vars.length ? `/* After import '@uispace/theme' */\n:root,\n[data-us],\n[data-us-scheme] {\n${vars.map(([k, v]) => `  ${k}: ${v};`).join('\n')}\n}\n` : ''
 }
 
 /** Apply the saved theme to the page; call once at start-up. */

@@ -34,7 +34,7 @@ export function PointWave(props: PointWaveProps) {
   })
 
   return (
-    <div data-slot="point-wave" ref={root} class={props.class}>
+    <div data-slot="point-wave" data-us="" ref={root} class={props.class}>
       <canvas data-slot="point-wave-canvas" aria-hidden="true"></canvas>
       <div data-slot="point-wave-content">{props.children}</div>
     </div>

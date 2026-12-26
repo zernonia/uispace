@@ -44,6 +44,7 @@ export class LimelightNavElement extends HTMLElement {
     let root!: HTMLElement
     const n0 = document.createElement('nav')
     n0.setAttribute('data-slot', "limelight-nav")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('span')
     n1.setAttribute('data-slot', "limelight-nav-light")

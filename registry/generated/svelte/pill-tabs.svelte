@@ -34,7 +34,7 @@
   })
 </script>
 
-<div data-slot="pill-tabs" bind:this={root} class={className}>
+<div data-slot="pill-tabs" data-us="" bind:this={root} class={className}>
   <span data-slot="pill-tabs-hover" aria-hidden="true"></span>
   <span data-slot="pill-tabs-pill" aria-hidden="true"></span>
   <Tabs data-part="pill-tabs-root" value={view.value} onValueChange={($value: any) => controller.select($value)}>

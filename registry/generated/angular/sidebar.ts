@@ -8,7 +8,7 @@ import { createSidebar, type SidebarGroup } from '@uispace/core/sidebar'
   selector: 'us-sidebar',
   host: { style: 'display: contents' },
   template: `
-    <aside data-slot="sidebar" [attr.data-collapsed]="state().collapsed ? '' : undefined" [attr.data-narrow]="state().narrow" [attr.class]="hostClass()">
+    <aside data-slot="sidebar" data-us [attr.data-collapsed]="state().collapsed ? '' : undefined" [attr.data-narrow]="state().narrow" [attr.class]="hostClass()">
       <div data-slot="sidebar-head">
         <span data-slot="sidebar-brand"><i aria-hidden="true"></i><b>Northwind</b></span>
         <button type="button" data-slot="sidebar-toggle" [attr.aria-label]="state().toggleLabel" [attr.aria-expanded]="state().expanded ? 'true' : 'false'" (click)="controller.toggle()"></button>

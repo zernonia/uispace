@@ -14,7 +14,7 @@ import { compare, footer, journey, launches, menus, numbers, tiers, voices, them
 // Space travel: Orbital, seats to space: a black-hole hero with lensed light, launch numbers that count up, the journey in three acts, launch dates with seats running out, tickets compared and a countdown under the stars.
 export function SpaceTravelPage() {
   return (
-    <main data-template="space-travel" data-us-scheme="dark" style={theme}>
+    <main data-template="space-travel" data-us="" data-us-scheme="dark" style={theme}>
       <div data-slot="template-section"><NavbarMega brand={'ORBITAL'} menus={menus} links={['Safety', 'Crew']} cta={'Reserve a seat'} /></div>
       <div data-slot="template-section" data-backdrop="black-hole">
         <BlackHole speed={0.6} />

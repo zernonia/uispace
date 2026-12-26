@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="flow-lines" ref="root">
+  <div data-slot="flow-lines" data-us="" ref="root">
     <canvas data-slot="flow-lines-canvas" aria-hidden="true"></canvas>
     <div data-slot="flow-lines-content">
       <slot>

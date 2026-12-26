@@ -39,7 +39,7 @@ export function DynamicIsland(props: DynamicIslandProps) {
   })
 
   return (
-    <div data-slot="dynamic-island" role="region" ref={root} aria-label={state().label} class={props.class}>
+    <div data-slot="dynamic-island" role="region" data-us="" ref={root} aria-label={state().label} class={props.class}>
       <div data-slot="dynamic-island-shell" data-open={state().open ? '' : undefined} data-kind={state().kind}>
         <For each={state().faces} keyed={(f: any) => f.id}>
           {(f$: () => any) => (

@@ -8,7 +8,7 @@ import { createPaperBoat } from '@uispace/pro/paper-boat'
   selector: 'us-paper-boat',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="paper-boat" [attr.class]="hostClass()">
+    <div data-slot="paper-boat" data-us [attr.class]="hostClass()">
       <canvas data-slot="paper-boat-canvas" aria-hidden="true"></canvas>
       <div data-slot="paper-boat-content">
         <ng-content>

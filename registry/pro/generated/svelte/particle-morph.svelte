@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="particle-morph" bind:this={root} class={className}>
+<div data-slot="particle-morph" data-us="" bind:this={root} class={className}>
   <canvas data-slot="particle-morph-canvas" aria-hidden="true"></canvas>
   <div data-slot="particle-morph-content">{@render children?.()}</div>
 </div>

@@ -8,7 +8,7 @@ import { createStatCard } from '@uispace/core/stat-card'
   selector: 'us-stat-card',
   host: { style: 'display: contents' },
   template: `
-    <article data-slot="stat-card" [attr.data-visible]="state().visible ? '' : undefined" [attr.data-tone]="state().tone" [attr.class]="hostClass()">
+    <article data-slot="stat-card" data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.data-tone]="state().tone" [attr.class]="hostClass()">
       <p data-slot="stat-card-label">{{ state().label }}</p>
       <p data-slot="stat-card-value">{{ state().display }}</p>
       <p data-slot="stat-card-delta" [attr.data-dir]="state().dir">

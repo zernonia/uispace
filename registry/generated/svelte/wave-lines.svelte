@@ -28,7 +28,7 @@
   })
 </script>
 
-<div data-slot="wave-lines" bind:this={root} class={className}>
+<div data-slot="wave-lines" data-us="" bind:this={root} class={className}>
   <canvas data-slot="wave-lines-canvas" aria-hidden="true"></canvas>
   <div data-slot="wave-lines-content">{@render children?.()}</div>
 </div>

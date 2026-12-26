@@ -41,7 +41,7 @@ export function ScatterChart(props: ScatterChartProps) {
   })
 
   return (
-    <figure data-slot="scatter-chart" ref={root} class={props.class}>
+    <figure data-slot="scatter-chart" data-us="" ref={root} class={props.class}>
       <div data-slot="scatter-chart-legend" role="group" aria-label="Series">
         <For each={state().legend} keyed={(l: any) => l.id}>
           {(l$: () => any) => (

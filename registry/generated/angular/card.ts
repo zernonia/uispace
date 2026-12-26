@@ -12,7 +12,7 @@ import { createCard } from '@uispace/core/card'
   selector: 'us-card',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="card" [attr.class]="hostClass()">
+    <div data-slot="card" data-us [attr.class]="hostClass()">
       <div data-slot="card-header">
         <div data-slot="card-title">
           <ng-content select="[slot=title]">

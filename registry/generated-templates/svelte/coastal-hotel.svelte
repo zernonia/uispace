@@ -12,7 +12,7 @@
   import { footer, nav, reviews, rooms, stays, ways, themeStyle } from './content'
 </script>
 
-<main data-template="coastal-hotel" data-us-scheme="dark" style={themeStyle}>
+<main data-template="coastal-hotel" data-us="" data-us-scheme="dark" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Beacon House'} links={nav} value={'rooms'} cta={'Book a stay'} /></div>
   <div data-slot="template-section" data-backdrop="lighthouse">
     <Lighthouse speed={0.5} />

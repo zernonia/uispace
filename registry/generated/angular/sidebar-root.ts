@@ -8,7 +8,7 @@ import { createSidebar, type SidebarGroup } from '@uispace/core/sidebar'
   selector: 'us-sidebar-root',
   host: { style: 'display: contents' },
   template: `
-    <aside data-slot="sidebar" [attr.data-collapsed]="state().collapsed ? '' : undefined" [attr.data-narrow]="state().narrow" [attr.class]="hostClass()">
+    <aside data-slot="sidebar" data-us [attr.data-collapsed]="state().collapsed ? '' : undefined" [attr.data-narrow]="state().narrow" [attr.class]="hostClass()">
       <ng-content>
 
       </ng-content>

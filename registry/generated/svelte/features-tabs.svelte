@@ -36,7 +36,7 @@
   })
 </script>
 
-<section data-slot="features-tabs" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} data-paused={view.paused ? '' : undefined} data-auto={view.auto ? '' : undefined} class={className} style:--duration={view.duration}>
+<section data-slot="features-tabs" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} data-paused={view.paused ? '' : undefined} data-auto={view.auto ? '' : undefined} class={className} style:--duration={view.duration}>
   <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
   <div data-slot="features-tabs-layout">
     <div data-slot="features-tabs-list" role="tablist" aria-label="Features" aria-orientation="vertical">

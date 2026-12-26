@@ -8,7 +8,7 @@ import { createHeroRotating } from '@uispace/core/blocks/hero-rotating'
   selector: 'us-hero-rotating',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="hero-rotating" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="hero-rotating" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="hero-rotating-layout">
         <h1>
           <span aria-hidden="true">

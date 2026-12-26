@@ -49,7 +49,7 @@ export function PromptInput(props: PromptInputProps) {
   })
 
   return (
-    <form data-slot="prompt-input" ref={root} data-loading={state().loading ? '' : undefined} class={props.class}>
+    <form data-slot="prompt-input" data-us="" ref={root} data-loading={state().loading ? '' : undefined} class={props.class}>
       <Show when={state().files.length > 0}>
         <ul data-slot="prompt-input-files">
           <For each={state().files} keyed={(file: any) => file.id}>

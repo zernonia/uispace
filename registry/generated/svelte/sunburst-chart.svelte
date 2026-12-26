@@ -33,7 +33,7 @@
   })
 </script>
 
-<figure data-slot="sunburst-chart" bind:this={root} data-focused={view.focused ? '' : undefined} class={className}>
+<figure data-slot="sunburst-chart" data-us="" bind:this={root} data-focused={view.focused ? '' : undefined} class={className}>
   <div data-slot="sunburst-chart-plot" role="group" aria-label={view.summary}>
     <svg data-slot="sunburst-chart-svg" viewBox="0 0 200 200" aria-hidden="true" onpointerleave={() => controller.highlight('')}>
       {#each view.segments as g (g.id)}

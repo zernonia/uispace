@@ -8,7 +8,7 @@ import { createLogosCycle, type Logo } from '@uispace/core/blocks/logos-cycle'
   selector: 'us-logos-cycle',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="logos-cycle" data-block [attr.class]="hostClass()">
+    <section data-slot="logos-cycle" data-block data-us [attr.class]="hostClass()">
       <p data-slot="logos-cycle-title">{{ state().heading }}</p>
       <ul data-slot="logos-cycle-grid">
         @for (c of state().cells; track c.key) {

@@ -38,7 +38,7 @@
   })
 </script>
 
-<section data-slot="cta-banner" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="cta-banner" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="cta-banner-panel">
     <h2>{view.title}</h2>
     <p>{view.subtitle}</p>

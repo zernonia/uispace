@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="gel-button" bind:this={root} class={className}>
+<div data-slot="gel-button" data-us="" bind:this={root} class={className}>
   <canvas data-slot="gel-button-canvas" aria-hidden="true"></canvas>
   <div data-slot="gel-button-content">{@render children?.()}</div>
 </div>

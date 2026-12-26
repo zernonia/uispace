@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="editable" ref="root" :data-editing="state.editing ? '' : undefined">
+  <div data-slot="editable" data-us="" ref="root" :data-editing="state.editing ? '' : undefined">
     <template v-if="state.editing">
       <input data-slot="editable-input" :aria-label="state.placeholder" />
     </template>

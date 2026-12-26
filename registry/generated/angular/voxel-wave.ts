@@ -8,7 +8,7 @@ import { createVoxelWave } from '@uispace/scenes/voxel-wave'
   selector: 'us-voxel-wave',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="voxel-wave" [attr.class]="hostClass()">
+    <div data-slot="voxel-wave" data-us [attr.class]="hostClass()">
       <canvas data-slot="voxel-wave-canvas" aria-hidden="true"></canvas>
       <div data-slot="voxel-wave-content">
         <ng-content>

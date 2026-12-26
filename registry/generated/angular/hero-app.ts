@@ -8,7 +8,7 @@ import { createHeroApp, type PhoneScreen } from '@uispace/core/blocks/hero-app'
   selector: 'us-hero-app',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="hero-app" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="hero-app" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="hero-app-copy">
         <h1>{{ state().heading }}</h1>
         <p>{{ state().subheading }}</p>

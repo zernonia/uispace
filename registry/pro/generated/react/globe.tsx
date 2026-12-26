@@ -25,7 +25,7 @@ export function Globe(props: GlobeProps) {
   }, [controller])
 
   return (
-    <div data-slot="globe" role="img" aria-label="A spinning globe" ref={root} className={props.className}>
+    <div data-slot="globe" role="img" aria-label="A spinning globe" data-us="" ref={root} className={props.className}>
       <canvas data-slot="globe-canvas" aria-hidden="true"></canvas>
     </div>
   )

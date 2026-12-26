@@ -29,7 +29,7 @@ export function CommentThread(props: CommentThreadProps) {
   }, [controller])
 
   return (
-    <ul data-slot="comment-thread" ref={root} className={props.className}>
+    <ul data-slot="comment-thread" data-us="" ref={root} className={props.className}>
       {state.comments.map((c) => (
         <li key={c.id} data-slot="comment-thread-item" style={{ '--i': c.i } as CSSProperties}>
           <article data-slot="comment-thread-comment">

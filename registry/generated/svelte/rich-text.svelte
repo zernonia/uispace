@@ -41,7 +41,7 @@
   })
 </script>
 
-<section data-slot="rich-text" bind:this={root} data-ready={view.ready ? '' : undefined} class={className}>
+<section data-slot="rich-text" data-us="" bind:this={root} data-ready={view.ready ? '' : undefined} class={className}>
   {#if view.tools}
     <div data-slot="rich-text-bar" role="toolbar" aria-label="Formatting">
       <span data-slot="rich-text-kinds">

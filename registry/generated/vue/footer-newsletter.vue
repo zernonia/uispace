@@ -40,7 +40,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <footer data-slot="footer-newsletter" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <footer data-slot="footer-newsletter" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <div data-slot="footer-newsletter-signup">
       <div>
         <h2>{{ state.heading }}</h2>

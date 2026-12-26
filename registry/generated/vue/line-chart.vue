@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure data-slot="line-chart" ref="root">
+  <figure data-slot="line-chart" data-us="" ref="root">
     <div data-slot="line-chart-plot" tabindex="0" role="application" aria-roledescription="chart" :aria-label="state.summary">
       <span v-for="tick in state.ticks" :key="tick.id" data-slot="line-chart-tick" aria-hidden="true" :style="{ '--y': tick.y + '%' }">{{ tick.label }}</span>
       <svg data-slot="line-chart-svg" viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true">

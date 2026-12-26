@@ -50,7 +50,7 @@ export function buildRegistry(catalog, docs, out, site) {
         ]
         note = `Also add these blocks to components/uispace/: ${c.blocks.join(', ')} (each is its own registry item).`
       } else if (c.kind === 'primitive') {
-        note = 'A UI SDK primitive: install the packages and use the parts as in usage; @uispace/theme styles them.'
+        note = 'A UI SDK primitive: install the packages and use the parts as in usage; @uispace/theme styles them (with @uispace/theme/scoped, put data-us on an element around them, and on their popups).'
       } else if (c.pro) {
         note = 'A uispace Pro component: the source comes with a licence (see /pricing/). Usage is shown here.'
       } else {
@@ -70,7 +70,7 @@ export function buildRegistry(catalog, docs, out, site) {
         dependencies: d.install?.[f] ?? [],
         // In the CSS, as the CLIs do: a TypeScript entry file can't import a stylesheet without
         // a declaration for it (TypeScript 6 checks side-effect imports).
-        setup: c.kind === 'primitive' ? [] : ['Add @import "@uispace/theme"; to your global stylesheet, once (or import \'@uispace/theme\' from a bundled entry file that allows CSS imports)'],
+        setup: c.kind === 'primitive' ? [] : ['Add @import "@uispace/theme"; to your global stylesheet, once (or import \'@uispace/theme\' from a bundled entry file that allows CSS imports). If the project has another component library (shadcn/ui, Nuxt UI…), use "@uispace/theme/scoped" instead: it styles only uispace components'],
         files,
         usage: d.usage?.[f] ?? '',
         ...(note ? { note } : {}),

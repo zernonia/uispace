@@ -11,7 +11,7 @@ import { BarList } from './bar-list'
   imports: [ColumnChart, BarList],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="dashboard-traffic" data-block [attr.class]="hostClass()">
+    <section data-slot="dashboard-traffic" data-block data-us [attr.class]="hostClass()">
       <div data-slot="dashboard-traffic-layout">
         <div data-slot="dashboard-card">
           <header data-slot="dashboard-card-head">

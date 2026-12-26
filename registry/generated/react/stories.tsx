@@ -41,7 +41,7 @@ export function Stories(props: StoriesProps) {
   }, [controller])
 
   return (
-    <section data-slot="stories" tabIndex={0} role="group" aria-roledescription="carousel" aria-label="Stories" ref={root} data-paused={state.paused ? '' : undefined} className={props.className}>
+    <section data-slot="stories" tabIndex={0} role="group" aria-roledescription="carousel" aria-label="Stories" data-us="" ref={root} data-paused={state.paused ? '' : undefined} className={props.className}>
       <div data-slot="stories-stage">
         {state.items.map((x) => (
           <figure key={x.id} data-slot="stories-item" data-on={x.on ? '' : undefined} aria-hidden={x.on ? undefined : 'true'}>

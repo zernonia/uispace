@@ -34,7 +34,7 @@ export function Fireflies(props: FirefliesProps) {
   })
 
   return (
-    <div data-slot="fireflies" ref={root} class={props.class}>
+    <div data-slot="fireflies" data-us="" ref={root} class={props.class}>
       <canvas data-slot="fireflies-canvas" aria-hidden="true"></canvas>
       <div data-slot="fireflies-content">{props.children}</div>
     </div>

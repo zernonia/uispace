@@ -34,7 +34,7 @@ export function Silk(props: SilkProps) {
   })
 
   return (
-    <div data-slot="silk" ref={root} class={props.class}>
+    <div data-slot="silk" data-us="" ref={root} class={props.class}>
       <canvas data-slot="silk-canvas" aria-hidden="true"></canvas>
       <div data-slot="silk-content">{props.children}</div>
     </div>

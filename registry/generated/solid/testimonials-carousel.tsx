@@ -35,7 +35,7 @@ export function TestimonialsCarousel(props: TestimonialsCarouselProps) {
   })
 
   return (
-    <section data-slot="testimonials-carousel" data-block="" aria-roledescription="carousel" aria-label="Testimonials" ref={root} data-direction={state().direction} class={props.class}>
+    <section data-slot="testimonials-carousel" data-block="" aria-roledescription="carousel" aria-label="Testimonials" data-us="" ref={root} data-direction={state().direction} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2></header>
       </Show>

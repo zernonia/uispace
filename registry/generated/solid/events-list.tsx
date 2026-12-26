@@ -45,7 +45,7 @@ export function EventsList(props: EventsListProps) {
   })
 
   return (
-    <section data-slot="events-list" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
+    <section data-slot="events-list" data-block="" data-us="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       <Show when={state().filters}>
         <RadioGroup data-part="events-list-chips" data-variant="chips" aria-label="Where" value={state().filterPick} onValueChange={($value: any) => controller.filter($value)}>

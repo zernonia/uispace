@@ -37,7 +37,7 @@ export function CookieConsent(props: CookieConsentProps) {
   })
 
   return (
-    <section data-slot="cookie-consent" data-block="" ref={root} class={props.class}>
+    <section data-slot="cookie-consent" data-block="" data-us="" ref={root} class={props.class}>
       <Show when={!state().decided} fallback={<p data-slot="cookie-consent-saved" role="status">
         {'Your cookie choices are saved. '}
         <button type="button" onClick={() => controller.reopen()}>Change them</button>

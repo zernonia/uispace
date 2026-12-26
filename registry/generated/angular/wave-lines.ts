@@ -8,7 +8,7 @@ import { createWaveLines } from '@uispace/scenes/wave-lines'
   selector: 'us-wave-lines',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="wave-lines" [attr.class]="hostClass()">
+    <div data-slot="wave-lines" data-us [attr.class]="hostClass()">
       <canvas data-slot="wave-lines-canvas" aria-hidden="true"></canvas>
       <div data-slot="wave-lines-content">
         <ng-content>

@@ -11,7 +11,7 @@ import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
   imports: [Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
-    <article data-slot="product-card" [attr.class]="hostClass()" [style.--hue]="state().hue">
+    <article data-slot="product-card" data-us [attr.class]="hostClass()" [style.--hue]="state().hue">
       <div data-slot="product-card-media">
         <div data-slot="product-card-strip" aria-hidden="true" [style.--shift]="state().shift">
           @for (c of state().colors; track c.id) {

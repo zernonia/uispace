@@ -8,7 +8,7 @@ import { createRipple } from '@uispace/core/ripple'
   selector: 'us-ripple',
   host: { style: 'display: contents' },
   template: `
-    <span data-slot="ripple" [attr.class]="hostClass()">
+    <span data-slot="ripple" data-us [attr.class]="hostClass()">
       <ng-content>
 
       </ng-content>

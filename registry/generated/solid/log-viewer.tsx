@@ -32,7 +32,7 @@ export function LogViewer(props: LogViewerProps) {
   })
 
   return (
-    <section data-slot="log-viewer" ref={root} class={props.class}>
+    <section data-slot="log-viewer" data-us="" ref={root} class={props.class}>
       <header data-slot="log-viewer-head">
         <b>{state().heading}</b>
         <div data-slot="log-viewer-levels" role="group" aria-label="Level">

@@ -28,7 +28,7 @@
   })
 </script>
 
-<div data-slot="cursor-trail" bind:this={root} class={className}>
+<div data-slot="cursor-trail" data-us="" bind:this={root} class={className}>
   <canvas data-slot="cursor-trail-canvas" aria-hidden="true"></canvas>
   <div data-slot="cursor-trail-content">{@render children?.()}</div>
 </div>

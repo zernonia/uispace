@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="card-fan" bind:this={root} class={className}>
+<div data-slot="card-fan" data-us="" bind:this={root} class={className}>
   <canvas data-slot="card-fan-canvas" aria-hidden="true"></canvas>
   <div data-slot="card-fan-content">{@render children?.()}</div>
 </div>

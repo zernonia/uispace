@@ -8,7 +8,7 @@ import { createSakura } from '@uispace/scenes/sakura'
   selector: 'us-sakura',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="sakura" [attr.class]="hostClass()">
+    <div data-slot="sakura" data-us [attr.class]="hostClass()">
       <canvas data-slot="sakura-canvas" aria-hidden="true"></canvas>
       <div data-slot="sakura-content">
         <ng-content>

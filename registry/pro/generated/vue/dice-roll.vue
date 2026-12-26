@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="dice-roll" ref="root">
+  <div data-slot="dice-roll" data-us="" ref="root">
     <canvas data-slot="dice-roll-canvas" aria-hidden="true"></canvas>
     <div data-slot="dice-roll-content">
       <slot>

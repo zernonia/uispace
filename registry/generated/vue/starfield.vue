@@ -26,7 +26,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="starfield" ref="root">
+  <div data-slot="starfield" data-us="" ref="root">
     <canvas data-slot="starfield-canvas" aria-hidden="true"></canvas>
     <div data-slot="starfield-content">
       <slot>

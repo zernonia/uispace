@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="clipboard" ref="root" :data-copied="state.copied ? '' : undefined">
+  <div data-slot="clipboard" data-us="" ref="root" :data-copied="state.copied ? '' : undefined">
     <code data-slot="clipboard-value">{{ state.value }}</code>
     <button type="button" data-slot="clipboard-button" :aria-label="state.label" @click="controller.copy()"><span data-slot="clipboard-icon" aria-hidden="true"></span></button>
     <span data-slot="clipboard-status" aria-live="polite">{{ state.copied ? 'Copied' : '' }}</span>

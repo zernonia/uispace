@@ -33,7 +33,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure data-slot="sankey-chart" role="group" ref="root" :aria-label="state.summary" :data-shown="state.shown ? '' : undefined" :data-busy="state.busy ? '' : undefined" @pointerleave="controller.highlight('')">
+  <figure data-slot="sankey-chart" role="group" data-us="" ref="root" :aria-label="state.summary" :data-shown="state.shown ? '' : undefined" :data-busy="state.busy ? '' : undefined" @pointerleave="controller.highlight('')">
     <svg data-slot="sankey-chart-flows" viewBox="0 0 1000 460" preserveAspectRatio="none" aria-hidden="true">
       <g v-for="l in state.links" :key="l.id" data-slot="sankey-chart-flow" :data-lit="l.lit ? '' : undefined" :data-dim="l.dim ? '' : undefined" @pointerenter="controller.highlight(l.id)" :style="{ '--c': l.color, '--late': l.late }">
         <path :d="l.d" :stroke-width="l.w"></path>

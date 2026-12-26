@@ -8,7 +8,7 @@ import { createLimelightNav, type LimelightItem } from '@uispace/core/limelight-
   selector: 'us-limelight-nav',
   host: { style: 'display: contents' },
   template: `
-    <nav data-slot="limelight-nav" [attr.class]="hostClass()">
+    <nav data-slot="limelight-nav" data-us [attr.class]="hostClass()">
       <span data-slot="limelight-nav-light" aria-hidden="true"></span>
       @for (tab of state().tabs; track tab.id) {
         <button type="button" data-slot="limelight-nav-tab" [attr.data-id]="tab.id" [attr.aria-label]="tab.label" [attr.aria-current]="tab.active ? 'page' : undefined" (click)="controller.select(tab.id)">

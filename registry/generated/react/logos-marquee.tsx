@@ -28,7 +28,7 @@ export function LogosMarquee(props: LogosMarqueeProps) {
   }, [controller])
 
   return (
-    <section data-slot="logos-marquee" data-block="" ref={root} className={props.className} style={{ '--duration': state.duration } as CSSProperties}>
+    <section data-slot="logos-marquee" data-block="" data-us="" ref={root} className={props.className} style={{ '--duration': state.duration } as CSSProperties}>
       {state.heading ? (
         <p data-slot="logos-marquee-heading">{state.heading}</p>
       ) : null}

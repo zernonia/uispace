@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="torii-dusk" ref="root">
+  <div data-slot="torii-dusk" data-us="" ref="root">
     <canvas data-slot="torii-dusk-canvas" aria-hidden="true"></canvas>
     <div data-slot="torii-dusk-content">
       <slot>

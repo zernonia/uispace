@@ -35,7 +35,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="checkout-summary" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="checkout-summary" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <div data-slot="checkout-summary-grid" :data-done="state.done ? '' : undefined">
       <div data-slot="checkout-summary-main">
         <template v-if="!state.done">

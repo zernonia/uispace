@@ -42,7 +42,7 @@ export function PromptInputRoot(props: PromptInputRootProps) {
 
   return (
     <PromptInputContext.Provider value={{ controller, state }}>
-      <form data-slot="prompt-input" ref={root} data-loading={state.loading ? '' : undefined} className={props.className}>
+      <form data-slot="prompt-input" data-us="" ref={root} data-loading={state.loading ? '' : undefined} className={props.className}>
         {props.children}
         <input type="file" multiple data-slot="prompt-input-file" tabIndex={-1} />
       </form>

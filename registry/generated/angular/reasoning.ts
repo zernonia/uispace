@@ -8,7 +8,7 @@ import { createReasoning } from '@uispace/core/reasoning'
   selector: 'us-reasoning',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="reasoning" [attr.data-open]="state().open ? '' : undefined" [attr.data-streaming]="state().streaming ? '' : undefined" [attr.class]="hostClass()">
+    <div data-slot="reasoning" data-us [attr.data-open]="state().open ? '' : undefined" [attr.data-streaming]="state().streaming ? '' : undefined" [attr.class]="hostClass()">
       <button type="button" data-slot="reasoning-trigger" [attr.aria-expanded]="state().open ? 'true' : 'false'" (click)="controller.toggle()">
         <span data-slot="reasoning-icon" aria-hidden="true"></span>
         <span data-slot="reasoning-label">{{ state().label }}</span>

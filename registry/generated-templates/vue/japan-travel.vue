@@ -13,7 +13,7 @@ import { days, departures, footer, nav, reviews, ways, theme } from './content'
 </script>
 
 <template>
-  <main data-template="japan-travel" data-us-scheme="light" :style="theme">
+  <main data-template="japan-travel" data-us="" data-us-scheme="light" :style="theme">
     <div data-slot="template-section"><Navbar :brand="'Kumo'" :links="nav" :value="'journeys'" :cta="'Plan a journey'" /></div>
     <div data-slot="template-section" data-backdrop="torii-dusk">
       <ToriiDusk :speed="0.6" />

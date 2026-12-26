@@ -36,7 +36,7 @@
   })
 </script>
 
-<figure data-slot="radial-bar-chart" bind:this={root} class={className}>
+<figure data-slot="radial-bar-chart" data-us="" bind:this={root} class={className}>
   <div data-slot="radial-bar-chart-plot" role="img" aria-label={view.summary}>
     <svg data-slot="radial-bar-chart-svg" viewBox="0 0 200 200" aria-hidden="true">
       {#each view.rings as r (r.id)}

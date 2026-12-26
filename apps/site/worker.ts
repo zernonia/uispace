@@ -116,7 +116,7 @@ async function callTool(env: Env, origin: string, name: string, args: Json) {
     const lines = [
       `# uispace in ${fw}`,
       `1. Install: npm install @uispace/core @uispace/theme animejs${fw === 'web' ? ' @uispace/web' : ''}`,
-      "2. Import the theme once, in your app's entry file: import '@uispace/theme'",
+      "2. Import the theme once, in your app's entry file: import '@uispace/theme'. If the project already has another component library (shadcn/ui, Nuxt UI…), import '@uispace/theme/scoped' instead: it styles only uispace components, and its variables are set on [data-us], not :root.",
       '3. Add components with get_component: write each file it returns (they go in components/uispace/). The files are yours to edit; behaviour lives in @uispace/core.',
       '4. Theme with CSS variables: --ui-primary, --ui-radius, --ui-background and friends. Add data-us-scheme="dark" to any element to force dark mode inside it.',
       `Docs: ${origin}/installation/`,

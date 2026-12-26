@@ -29,7 +29,7 @@
   })
 </script>
 
-<div data-slot="card" bind:this={root} class={className}>
+<div data-slot="card" data-us="" bind:this={root} class={className}>
   <div data-slot="card-header">
     <div data-slot="card-title">{@render title?.()}</div>
     <div data-slot="card-description">{@render description?.()}</div>

@@ -8,7 +8,7 @@ import { createHeroCalendar, type CalendarEvent, type CalendarInvite } from '@ui
   selector: 'us-hero-calendar',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="hero-calendar" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="hero-calendar" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="hero-calendar-copy">
         <h1>{{ state().heading }}</h1>
         <div data-slot="hero-calendar-side">

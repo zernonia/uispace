@@ -47,7 +47,7 @@
   })
 </script>
 
-<form data-slot="prompt-input" bind:this={root} data-loading={view.loading ? '' : undefined} class={className}>
+<form data-slot="prompt-input" data-us="" bind:this={root} data-loading={view.loading ? '' : undefined} class={className}>
   {#if view.files.length > 0}
     <ul data-slot="prompt-input-files">
       {#each view.files as file (file.id)}

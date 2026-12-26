@@ -47,7 +47,7 @@ export function StreamingMessage(props: StreamingMessageProps) {
   })
 
   return (
-    <article data-slot="streaming-message" ref={root} data-busy={state().busy ? '' : undefined} aria-busy={state().busy ? 'true' : 'false'} class={props.class}>
+    <article data-slot="streaming-message" data-us="" ref={root} data-busy={state().busy ? '' : undefined} aria-busy={state().busy ? 'true' : 'false'} class={props.class}>
       <div data-slot="streaming-message-text"></div>
       <footer data-slot="streaming-message-actions" inert={state().busy ? true : undefined}>
         <Show when={state().many}>

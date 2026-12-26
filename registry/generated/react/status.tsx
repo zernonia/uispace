@@ -26,7 +26,7 @@ export function Status(props: StatusProps) {
   }, [controller])
 
   return (
-    <span data-slot="status" ref={root} data-status={state.status} className={props.className}>
+    <span data-slot="status" data-us="" ref={root} data-status={state.status} className={props.className}>
       <span data-slot="status-dot" aria-hidden="true"></span>
       <span data-slot="status-label">{state.text}</span>
     </span>

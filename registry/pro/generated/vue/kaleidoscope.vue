@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="kaleidoscope" ref="root">
+  <div data-slot="kaleidoscope" data-us="" ref="root">
     <canvas data-slot="kaleidoscope-canvas" aria-hidden="true"></canvas>
     <div data-slot="kaleidoscope-content">
       <slot>

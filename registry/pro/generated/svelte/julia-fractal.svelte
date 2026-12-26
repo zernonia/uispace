@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="julia-fractal" bind:this={root} class={className}>
+<div data-slot="julia-fractal" data-us="" bind:this={root} class={className}>
   <canvas data-slot="julia-fractal-canvas" aria-hidden="true"></canvas>
   <div data-slot="julia-fractal-content">{@render children?.()}</div>
 </div>

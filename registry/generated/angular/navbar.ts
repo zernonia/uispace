@@ -11,7 +11,7 @@ import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuL
   imports: [NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList],
   host: { style: 'display: contents' },
   template: `
-    <header data-slot="navbar" data-block [attr.data-open]="state().open ? '' : undefined" [attr.class]="hostClass()">
+    <header data-slot="navbar" data-block data-us [attr.data-open]="state().open ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="navbar-bar">
         <span data-slot="navbar-brand"><i aria-hidden="true"></i>{{ state().brand }}</span>
         <nav uiNavigationMenu data-part="navbar-nav" aria-label="Main">

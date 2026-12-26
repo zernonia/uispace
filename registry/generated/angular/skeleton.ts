@@ -8,7 +8,7 @@ import { createSkeleton } from '@uispace/core/skeleton'
   selector: 'us-skeleton',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="skeleton-block" [attr.aria-busy]="state().loading ? 'true' : 'false'" [attr.class]="hostClass()">
+    <div data-slot="skeleton-block" data-us [attr.aria-busy]="state().loading ? 'true' : 'false'" [attr.class]="hostClass()">
       @if (state().loading) {
         <div data-slot="skeleton-placeholder" aria-hidden="true">
           @if (state().avatar) {

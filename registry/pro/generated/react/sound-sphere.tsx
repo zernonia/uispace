@@ -26,7 +26,7 @@ export function SoundSphere(props: SoundSphereProps) {
   }, [controller])
 
   return (
-    <div data-slot="sound-sphere" ref={root} className={props.className}>
+    <div data-slot="sound-sphere" data-us="" ref={root} className={props.className}>
       <canvas data-slot="sound-sphere-canvas" aria-hidden="true"></canvas>
       <div data-slot="sound-sphere-content">{props.children}</div>
     </div>

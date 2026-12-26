@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="jellyfish" bind:this={root} class={className}>
+<div data-slot="jellyfish" data-us="" bind:this={root} class={className}>
   <canvas data-slot="jellyfish-canvas" aria-hidden="true"></canvas>
   <div data-slot="jellyfish-content">{@render children?.()}</div>
 </div>

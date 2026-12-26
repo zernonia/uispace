@@ -33,7 +33,7 @@ export function ReactionBar(props: ReactionBarProps) {
   }, [controller])
 
   return (
-    <div data-slot="reaction-bar" role="group" aria-label="Reactions" ref={root} className={props.className}>
+    <div data-slot="reaction-bar" role="group" aria-label="Reactions" data-us="" ref={root} className={props.className}>
       {state.pills.map((r) => (
         <button key={r.emoji} type="button" data-slot="reaction-bar-pill" aria-pressed={r.on ? 'true' : 'false'} aria-label={r.aria} data-bump={r.bump ? '' : undefined} onClick={() => controller.toggle(r.emoji)}>
           <span aria-hidden="true">{r.emoji}</span>
@@ -43,7 +43,7 @@ export function ReactionBar(props: ReactionBarProps) {
       <span data-slot="reaction-bar-add">
         <Popover open={state.open} onOpenChange={($value: any) => controller.picker($value)}>
           <PopoverTrigger data-part="reaction-bar-more" aria-label="Add a reaction">+</PopoverTrigger>
-          <PopoverContent data-part="reaction-bar-picker" aria-label="Pick a reaction" side="top" align="start">
+          <PopoverContent data-part="reaction-bar-picker" aria-label="Pick a reaction" data-us="" side="top" align="start">
             {state.palette.map((x) => (
               <button key={x.emoji} type="button" aria-label={x.label} onClick={() => controller.pick(x.emoji, x.label)} style={{ '--i': x.i } as CSSProperties}><span aria-hidden="true">{x.emoji}</span></button>
             ))}

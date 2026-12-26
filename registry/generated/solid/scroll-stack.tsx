@@ -35,7 +35,7 @@ export function ScrollStack(props: ScrollStackProps) {
   })
 
   return (
-    <div data-slot="scroll-stack" role="list" ref={root} aria-label={state().label} class={props.class}>
+    <div data-slot="scroll-stack" role="list" data-us="" ref={root} aria-label={state().label} class={props.class}>
       <For each={state().items} keyed={(x: any) => x.id}>
         {(x$: () => any) => (
           <div data-slot="scroll-stack-item" role="listitem" style={{ '--i': x$().i }}>

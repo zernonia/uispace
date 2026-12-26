@@ -36,7 +36,7 @@ export function WeatherCard(props: WeatherCardProps) {
   }, [controller])
 
   return (
-    <article data-slot="weather-card" ref={root} data-sky={state.sky} className={props.className}>
+    <article data-slot="weather-card" data-us="" ref={root} data-sky={state.sky} className={props.className}>
       <div data-slot="weather-card-sky" aria-hidden="true">
         <span data-slot="weather-card-sun"></span>
         <span data-slot="weather-card-cloud"></span>

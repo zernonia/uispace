@@ -35,7 +35,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="agenda" ref="root">
+  <section data-slot="agenda" data-us="" ref="root">
     <header data-slot="agenda-head"><h3>{{ state.day }}</h3><small>{{ state.count }}</small></header>
     <div data-slot="agenda-grid">
       <span v-for="h in state.hours" :key="h.id" data-slot="agenda-hour" :style="{ '--top': h.top }">{{ h.label }}</span>

@@ -48,7 +48,7 @@
   })
 </script>
 
-<div data-slot="geojson-map" role="group" bind:this={root} aria-label={view.summary} data-ready={view.ready ? '' : undefined} class={className}>
+<div data-slot="geojson-map" role="group" data-us="" bind:this={root} aria-label={view.summary} data-ready={view.ready ? '' : undefined} class={className}>
   <div data-slot="geojson-map-canvas"></div>
   <div data-slot="geojson-map-legend" role="group" aria-label="Show or hide">
     {#each view.legend as k (k.id)}

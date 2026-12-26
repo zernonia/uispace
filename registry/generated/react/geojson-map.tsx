@@ -41,7 +41,7 @@ export function GeojsonMap(props: GeojsonMapProps) {
   }, [controller])
 
   return (
-    <div data-slot="geojson-map" role="group" ref={root} aria-label={state.summary} data-ready={state.ready ? '' : undefined} className={props.className}>
+    <div data-slot="geojson-map" role="group" data-us="" ref={root} aria-label={state.summary} data-ready={state.ready ? '' : undefined} className={props.className}>
       <div data-slot="geojson-map-canvas"></div>
       <div data-slot="geojson-map-legend" role="group" aria-label="Show or hide">
         {state.legend.map((k) => (

@@ -47,7 +47,7 @@ export function ProductCard(props: ProductCardProps) {
   }, [controller])
 
   return (
-    <article data-slot="product-card" ref={root} className={props.className} style={{ '--hue': state.hue } as CSSProperties}>
+    <article data-slot="product-card" data-us="" ref={root} className={props.className} style={{ '--hue': state.hue } as CSSProperties}>
       <div data-slot="product-card-media">
         <div data-slot="product-card-strip" aria-hidden="true" style={{ '--shift': state.shift } as CSSProperties}>
           {state.colors.map((c) => (

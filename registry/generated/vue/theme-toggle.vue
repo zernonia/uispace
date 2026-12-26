@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <button type="button" data-slot="theme-toggle" ref="root" :aria-label="state.label" :aria-pressed="state.dark ? 'true' : 'false'" @click="controller.toggle()">
+  <button type="button" data-slot="theme-toggle" data-us="" ref="root" :aria-label="state.label" :aria-pressed="state.dark ? 'true' : 'false'" @click="controller.toggle()">
     <span data-slot="theme-toggle-icon" aria-hidden="true"></span>
   </button>
 </template>

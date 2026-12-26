@@ -30,7 +30,7 @@ export function MemberList(props: MemberListProps) {
   }, [controller])
 
   return (
-    <section data-slot="member-list" ref={root} className={props.className}>
+    <section data-slot="member-list" data-us="" ref={root} className={props.className}>
       <header data-slot="member-list-head"><h3>Members</h3><small>{state.count}</small></header>
       <ul>
         {state.members.map((m) => (

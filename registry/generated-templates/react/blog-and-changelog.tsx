@@ -10,7 +10,7 @@ import { footer, lead, nav, posts, releases, theme } from './content'
 // Blog and changelog: Sidequest, a level editor for indie games: a dark violet content hub with a lead story, a filtered grid whose covers are little pixel levels, a changelog that fills as you scroll and one email per release.
 export function BlogAndChangelogPage() {
   return (
-    <main data-template="blog-and-changelog" data-us-scheme="dark" data-template-look="guides" style={theme as CSSProperties}>
+    <main data-template="blog-and-changelog" data-us="" data-us-scheme="dark" data-template-look="guides" style={theme as CSSProperties}>
       <div data-slot="template-section"><Navbar brand={'Sidequest'} links={nav} value={'blog'} cta={'Open the editor'} /></div>
       <div data-slot="template-section"><BlogFeatured heading={'Notes from the editor'} posts={lead} subheading={'How we build Sidequest, and what people build with it.'} /></div>
       <div data-slot="template-section"><BlogGrid title={'More to read'} posts={posts} /></div>

@@ -44,6 +44,7 @@ export class NumberTickerElement extends HTMLElement {
     const n0 = document.createElement('span')
     n0.setAttribute('data-slot', "number-ticker")
     n0.setAttribute('role', "img")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createComment('each')
     const n1list = keyed(n1, (char: any) => char.key, (char: any) => {

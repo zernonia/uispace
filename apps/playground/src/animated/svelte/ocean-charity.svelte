@@ -15,7 +15,7 @@
 </script>
 
 <div data-slot="template-page">
-  <main data-template="ocean-charity" data-us-scheme="light" style={themeStyle}>
+  <main data-template="ocean-charity" data-us="" data-us-scheme="light" style={themeStyle}>
     <div data-slot="template-section"><Navbar brand={'Tidewater'} links={nav} value={'work'} cta={'Donate'} /></div>
     <div data-slot="template-section" data-backdrop="ocean">
       <Ocean speed={0.6} />

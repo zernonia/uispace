@@ -11,7 +11,7 @@ import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } fro
   imports: [SegmentedControl, SegmentedControlIndicator, SegmentedControlItem],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="schedule-editor" role="group" [attr.aria-label]="state().label" [attr.class]="hostClass()">
+    <section data-slot="schedule-editor" role="group" data-us [attr.aria-label]="state().label" [attr.class]="hostClass()">
       <div data-slot="schedule-editor-row">
         <span data-slot="schedule-editor-label">Every</span>
         <div uiSegmentedControl [value]="state().every" data-part="schedule-editor-every" aria-label="Repeat every" (valueChange)="controller.repeat($any($event))">

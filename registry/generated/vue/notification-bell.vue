@@ -29,13 +29,13 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="notification-bell" ref="root" :data-open="state.open ? '' : undefined">
+  <div data-slot="notification-bell" data-us="" ref="root" :data-open="state.open ? '' : undefined">
     <Popover :open="state.open" @open-change="($value: any) => controller.setOpen($value)">
       <PopoverTrigger data-part="notification-bell-button" :aria-label="state.label" :data-ringing="state.ringing ? '' : undefined">
         <span data-slot="notification-bell-icon" aria-hidden="true"></span>
         <span v-if="state.any" data-slot="notification-bell-badge" aria-hidden="true" :data-bump="state.bump">{{ state.count }}</span>
       </PopoverTrigger>
-      <PopoverContent data-part="notification-bell-panel" aria-label="Notifications" align="end">
+      <PopoverContent data-part="notification-bell-panel" aria-label="Notifications" data-us="" align="end">
         <p data-slot="notification-bell-title">Notifications</p>
         <ul>
           <li v-for="n in state.items" :key="n.id" :data-unread="n.unread ? '' : undefined" :style="{ '--i': n.i }">

@@ -33,7 +33,7 @@
   })
 </script>
 
-<div data-slot="animated-beam" bind:this={root} class={className}>
+<div data-slot="animated-beam" data-us="" bind:this={root} class={className}>
   <svg data-slot="animated-beam-paths" aria-hidden="true" viewBox={'0 0 ' + view.width + ' ' + view.height}>
     {#each view.paths as p (p.id)}
       <g>

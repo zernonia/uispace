@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <nav data-slot="dock" ref="root">
+  <nav data-slot="dock" data-us="" ref="root">
     <button v-for="item in state.items" :key="item.id" type="button" data-slot="dock-item" :data-id="item.id" :aria-label="item.label" @click="controller.select(item.id)" :style="{ '--dock-color': item.color }">
       <span data-slot="dock-icon" aria-hidden="true">{{ item.icon }}</span>
       <span data-slot="dock-label" aria-hidden="true">{{ item.label }}</span>

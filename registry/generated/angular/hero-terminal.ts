@@ -8,7 +8,7 @@ import { createHeroTerminal } from '@uispace/core/blocks/hero-terminal'
   selector: 'us-hero-terminal',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="hero-terminal" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="hero-terminal" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="hero-terminal-layout">
         <div data-slot="hero-terminal-copy">
           @if (state().badge) {

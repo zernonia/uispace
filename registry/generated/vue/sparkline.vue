@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <span data-slot="sparkline" role="img" ref="root" :aria-label="state.aria" :data-tone="state.tone">
+  <span data-slot="sparkline" role="img" data-us="" ref="root" :aria-label="state.aria" :data-tone="state.tone">
     <svg data-slot="sparkline-svg" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
       <path data-slot="sparkline-area" :d="state.area"></path>
       <path data-slot="sparkline-line" :d="state.line"></path>

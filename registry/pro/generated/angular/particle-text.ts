@@ -8,7 +8,7 @@ import { createParticleText } from '@uispace/pro/particle-text'
   selector: 'us-particle-text',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="particle-text" role="img" [attr.aria-label]="state().text" [attr.class]="hostClass()">
+    <div data-slot="particle-text" role="img" data-us [attr.aria-label]="state().text" [attr.class]="hostClass()">
       <canvas data-slot="particle-text-canvas" aria-hidden="true"></canvas>
     </div>
   `,

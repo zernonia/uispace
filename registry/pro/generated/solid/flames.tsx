@@ -34,7 +34,7 @@ export function Flames(props: FlamesProps) {
   })
 
   return (
-    <div data-slot="flames" ref={root} class={props.class}>
+    <div data-slot="flames" data-us="" ref={root} class={props.class}>
       <canvas data-slot="flames-canvas" aria-hidden="true"></canvas>
       <div data-slot="flames-content">{props.children}</div>
     </div>

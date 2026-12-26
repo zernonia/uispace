@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="blog-featured" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="blog-featured" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header data-slot="block-head"><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></header>
     <div data-slot="blog-featured-grid">
       <article v-for="p in state.lead" :key="p.id" data-slot="blog-featured-lead" :style="{ '--hue': p.hue }">

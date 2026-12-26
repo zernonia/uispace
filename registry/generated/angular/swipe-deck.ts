@@ -11,7 +11,7 @@ import { createSwipeDeck, type SwipeDeckItem, type SwipeDeckSwipe } from '@uispa
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="swipe-deck" [attr.class]="hostClass()">
+    <div data-slot="swipe-deck" data-us [attr.class]="hostClass()">
       <div data-slot="swipe-deck-stack">
         @for (item of state().cards; track item.id) {
           <article data-slot="swipe-deck-card" data-card [attr.data-id]="item.id" [style.--swipe-deck-card-color]="item.color">

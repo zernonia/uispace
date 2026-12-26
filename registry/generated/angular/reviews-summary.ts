@@ -8,7 +8,7 @@ import { createReviewsSummary, type Review } from '@uispace/core/blocks/reviews-
   selector: 'us-reviews-summary',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="reviews-summary" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="reviews-summary" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <aside data-slot="reviews-summary-side">
         <h2>{{ state().heading }}</h2>
         <p data-slot="reviews-summary-avg">

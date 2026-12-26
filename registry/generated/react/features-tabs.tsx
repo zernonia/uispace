@@ -30,7 +30,7 @@ export function FeaturesTabs(props: FeaturesTabsProps) {
   }, [controller])
 
   return (
-    <section data-slot="features-tabs" data-block="" ref={root} data-visible={state.visible ? '' : undefined} data-paused={state.paused ? '' : undefined} data-auto={state.auto ? '' : undefined} className={props.className} style={{ '--duration': state.duration } as CSSProperties}>
+    <section data-slot="features-tabs" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} data-paused={state.paused ? '' : undefined} data-auto={state.auto ? '' : undefined} className={props.className} style={{ '--duration': state.duration } as CSSProperties}>
       <header data-slot="block-head"><h2>{state.title}</h2><p>{state.subtitle}</p></header>
       <div data-slot="features-tabs-layout">
         <div data-slot="features-tabs-list" role="tablist" aria-label="Features" aria-orientation="vertical">

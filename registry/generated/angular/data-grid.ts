@@ -8,7 +8,7 @@ import { createDataGrid, type GridColumn, type GridRow, type GridChange } from '
   selector: 'us-data-grid',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="data-grid" [attr.class]="hostClass()" [style.--height]="state().height">
+    <section data-slot="data-grid" data-us [attr.class]="hostClass()" [style.--height]="state().height">
       <div data-slot="data-grid-view" role="grid" tabindex="0" aria-multiselectable="true" [attr.aria-label]="state().label" [attr.aria-rowcount]="state().rowCount" [attr.aria-colcount]="state().colCount" [attr.aria-activedescendant]="state().active">
         <div data-slot="data-grid-heads" role="row" [attr.aria-rowindex]="1" [style.--wide]="state().wide">
           <span data-slot="data-grid-side" aria-hidden="true"></span>

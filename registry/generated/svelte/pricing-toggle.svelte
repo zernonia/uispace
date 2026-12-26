@@ -43,7 +43,7 @@
   })
 </script>
 
-<section data-slot="pricing-toggle" data-block="" bind:this={root} class={className}>
+<section data-slot="pricing-toggle" data-block="" data-us="" bind:this={root} class={className}>
   <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
   {#if view.periods}
     <SegmentedControl data-part="pricing-toggle-switch" aria-label="Billing period" data-yearly={view.yearly ? '' : undefined} value={view.yearly ? 'yearly' : 'monthly'} onValueChange={($value: any) => controller.toggle($value === 'yearly')}>

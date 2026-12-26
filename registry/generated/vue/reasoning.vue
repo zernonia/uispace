@@ -30,7 +30,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="reasoning" ref="root" :data-open="state.open ? '' : undefined" :data-streaming="state.streaming ? '' : undefined">
+  <div data-slot="reasoning" data-us="" ref="root" :data-open="state.open ? '' : undefined" :data-streaming="state.streaming ? '' : undefined">
     <button type="button" data-slot="reasoning-trigger" :aria-expanded="state.open ? 'true' : 'false'" @click="controller.toggle()">
       <span data-slot="reasoning-icon" aria-hidden="true"></span>
       <span data-slot="reasoning-label">{{ state.label }}</span>

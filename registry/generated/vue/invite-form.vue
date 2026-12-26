@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="invite-form" ref="root">
+  <section data-slot="invite-form" data-us="" ref="root">
     <h3>Invite your team</h3>
     <div data-slot="invite-form-box" :data-bad="state.bad ? '' : undefined">
       <span v-for="c in state.chips" :key="c.id" data-slot="invite-form-chip" :data-bad="c.bad ? '' : undefined">

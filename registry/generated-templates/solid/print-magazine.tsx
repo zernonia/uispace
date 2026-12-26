@@ -10,7 +10,7 @@ import { footer, nav, pages, perks, stories, words, theme } from './content'
 // Print magazine: Inkwell, a printed quarterly about cities at night: the issue itself lies in the hero and its pages turn by hand, then the stories, why print, readers’ words and one plan.
 export function PrintMagazinePage() {
   return (
-    <main data-template="print-magazine" data-us-scheme="light" data-template-look="guides" style={theme}>
+    <main data-template="print-magazine" data-us="" data-us-scheme="light" data-template-look="guides" style={theme}>
       <div data-slot="template-section"><Navbar brand={'Inkwell'} links={nav} value={'issues'} cta={'Subscribe'} /></div>
       <div data-slot="template-section"><HeroIssue heading={'Cities, told by the people awake in them'} masthead={'Inkwell'} pages={pages} subheading={'A printed quarterly of long stories and photographs. Pull a page and look inside.'} primary={'Subscribe'} note={'Four issues a year. No adverts.'} issue={'Issue 24: Night shifts'} /></div>
       <div data-slot="template-section"><BlogFeatured heading={'From the latest issue'} posts={stories} subheading={'Three of the twelve stories.'} /></div>

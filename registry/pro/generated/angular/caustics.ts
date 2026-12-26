@@ -8,7 +8,7 @@ import { createCaustics } from '@uispace/pro/caustics'
   selector: 'us-caustics',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="caustics" [attr.class]="hostClass()">
+    <div data-slot="caustics" data-us [attr.class]="hostClass()">
       <canvas data-slot="caustics-canvas" aria-hidden="true"></canvas>
       <div data-slot="caustics-content">
         <ng-content>

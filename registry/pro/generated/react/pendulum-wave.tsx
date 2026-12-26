@@ -26,7 +26,7 @@ export function PendulumWave(props: PendulumWaveProps) {
   }, [controller])
 
   return (
-    <div data-slot="pendulum-wave" ref={root} className={props.className}>
+    <div data-slot="pendulum-wave" data-us="" ref={root} className={props.className}>
       <canvas data-slot="pendulum-wave-canvas" aria-hidden="true"></canvas>
       <div data-slot="pendulum-wave-content">{props.children}</div>
     </div>

@@ -30,7 +30,7 @@
   })
 </script>
 
-<figure data-slot="bar-chart" bind:this={root} class={className}>
+<figure data-slot="bar-chart" data-us="" bind:this={root} class={className}>
   <div data-slot="bar-chart-grid" aria-hidden="true">
     {#each view.ticks as tick (tick.id)}
       <span data-slot="bar-chart-tick">{tick.label}</span>

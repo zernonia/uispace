@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="voxel-wave" bind:this={root} class={className}>
+<div data-slot="voxel-wave" data-us="" bind:this={root} class={className}>
   <canvas data-slot="voxel-wave-canvas" aria-hidden="true"></canvas>
   <div data-slot="voxel-wave-content">{@render children?.()}</div>
 </div>

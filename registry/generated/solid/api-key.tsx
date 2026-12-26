@@ -42,7 +42,7 @@ export function ApiKey(props: ApiKeyProps) {
   })
 
   return (
-    <div data-slot="api-key" ref={root} data-rolling={state().rolling ? '' : undefined} class={props.class}>
+    <div data-slot="api-key" data-us="" ref={root} data-rolling={state().rolling ? '' : undefined} class={props.class}>
       <div data-slot="api-key-head">
         <b>{state().name}</b>
         <Show when={state().created}>

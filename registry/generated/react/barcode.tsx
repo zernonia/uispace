@@ -30,7 +30,7 @@ export function Barcode(props: BarcodeProps) {
   }, [controller])
 
   return (
-    <figure data-slot="barcode" ref={root} data-invalid={state.ok ? undefined : ''} className={props.className}>
+    <figure data-slot="barcode" data-us="" ref={root} data-invalid={state.ok ? undefined : ''} className={props.className}>
       {state.ok ? (
         <svg data-slot="barcode-bars" preserveAspectRatio="none" role="img" viewBox={state.box} aria-label={state.label} style={{ '--w': state.width } as CSSProperties}>
           {state.bars.map((b) => (

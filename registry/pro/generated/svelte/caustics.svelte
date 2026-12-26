@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="caustics" bind:this={root} class={className}>
+<div data-slot="caustics" data-us="" bind:this={root} class={className}>
   <canvas data-slot="caustics-canvas" aria-hidden="true"></canvas>
   <div data-slot="caustics-content">{@render children?.()}</div>
 </div>

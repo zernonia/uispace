@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div role="tree" aria-label="Files" data-slot="file-tree" ref="root">
+  <div role="tree" aria-label="Files" data-slot="file-tree" data-us="" ref="root">
     <button v-for="row in state.rows" :key="row.id" type="button" role="treeitem" data-slot="file-tree-row" :data-id="row.id" :data-kind="row.folder ? 'folder' : 'file'" :data-ext="row.ext" :aria-expanded="row.folder ? (row.open ? 'true' : 'false') : undefined" :aria-selected="row.selected ? 'true' : 'false'" :tabindex="row.tabindex" @click="controller.choose(row.id)" :style="{ '--depth': row.depth }">
       <span data-slot="file-tree-icon" aria-hidden="true"></span>
       <span data-slot="file-tree-name">{{ row.name }}</span>

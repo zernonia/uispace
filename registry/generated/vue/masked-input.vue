@@ -39,7 +39,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="masked-input" ref="root" :data-complete="state.complete ? '' : undefined">
+  <div data-slot="masked-input" data-us="" ref="root" :data-complete="state.complete ? '' : undefined">
     <span v-if="state.before" data-slot="masked-input-unit" aria-hidden="true">{{ state.before }}</span>
     <div data-slot="masked-input-box">
       <span data-slot="masked-input-ghost" aria-hidden="true"><i>{{ state.value }}</i>{{ state.rest }}</span>

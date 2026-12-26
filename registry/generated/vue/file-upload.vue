@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="file-upload" ref="root">
+  <div data-slot="file-upload" data-us="" ref="root">
     <div data-slot="file-upload-zone" :data-over="state.over ? '' : undefined">
       <span data-slot="file-upload-icon" aria-hidden="true"></span>
       <p data-slot="file-upload-prompt">

@@ -8,7 +8,7 @@ import { createCtaBanner } from '@uispace/core/blocks/cta-banner'
   selector: 'us-cta-banner',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="cta-banner" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="cta-banner" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="cta-banner-panel">
         <h2>{{ state().title }}</h2>
         <p>{{ state().subtitle }}</p>

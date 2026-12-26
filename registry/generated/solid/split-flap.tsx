@@ -40,7 +40,7 @@ export function SplitFlap(props: SplitFlapProps) {
   })
 
   return (
-    <div data-slot="split-flap" role="group" ref={root} aria-label={state().label} class={props.class} style={{ '--cols': state().columns }}>
+    <div data-slot="split-flap" role="group" data-us="" ref={root} aria-label={state().label} class={props.class} style={{ '--cols': state().columns }}>
       <p data-slot="sr-only" aria-live="polite">{state().text}</p>
       <For each={state().rows} keyed={(r: any) => r.id}>
         {(r$: () => any) => (

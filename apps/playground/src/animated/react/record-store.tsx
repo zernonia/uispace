@@ -17,7 +17,7 @@ import { footer, gigs, nav, records, sessions, voices, words, theme } from '../t
 export function Example() {
   return (
     <div data-slot="template-page">
-      <main data-template="record-store" data-us-scheme="dark" style={theme as CSSProperties}>
+      <main data-template="record-store" data-us="" data-us-scheme="dark" style={theme as CSSProperties}>
         <div data-slot="template-section"><Navbar brand={'Groove'} links={nav} value={'records'} cta={'Sell us records'} /></div>
         <div data-slot="template-section" data-backdrop="dither-gradient">
           <DitherGradient speed={0.5} />

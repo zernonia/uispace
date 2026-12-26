@@ -28,7 +28,7 @@
   })
 </script>
 
-<div data-slot="tilt-card" bind:this={root} class={className}>
+<div data-slot="tilt-card" data-us="" bind:this={root} class={className}>
   <div data-slot="tilt-card-inner">
     {@render children?.()}
     <span data-slot="tilt-card-glare" aria-hidden="true"></span>

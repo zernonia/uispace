@@ -8,7 +8,7 @@ import { createPodcastEpisodes, type Episode } from '@uispace/core/blocks/podcas
   selector: 'us-podcast-episodes',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="podcast-episodes" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="podcast-episodes" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="podcast-episodes-head">
         <p data-slot="block-eyebrow">{{ state().show }}</p>
         <h2>{{ state().heading }}</h2>

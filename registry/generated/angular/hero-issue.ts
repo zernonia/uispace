@@ -8,7 +8,7 @@ import { createHeroIssue, type IssuePage } from '@uispace/core/blocks/hero-issue
   selector: 'us-hero-issue',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="hero-issue" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="hero-issue" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="hero-issue-layout">
         <div data-slot="hero-issue-copy">
           <h1>{{ state().heading }}</h1>

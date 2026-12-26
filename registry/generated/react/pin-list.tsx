@@ -29,7 +29,7 @@ export function PinList(props: PinListProps) {
   }, [controller])
 
   return (
-    <div data-slot="pin-list" ref={root} className={props.className}>
+    <div data-slot="pin-list" data-us="" ref={root} className={props.className}>
       {state.pinned.length ? (
         <p data-slot="pin-list-heading">Pinned</p>
       ) : null}

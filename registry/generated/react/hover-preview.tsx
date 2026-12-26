@@ -24,7 +24,7 @@ export function HoverPreview(props: HoverPreviewProps) {
   }, [controller])
 
   return (
-    <div data-slot="hover-preview" ref={root} className={props.className}>
+    <div data-slot="hover-preview" data-us="" ref={root} className={props.className}>
       <ul data-slot="hover-preview-list">
         {state.items.map((item) => (
           <li key={item.id} data-slot="hover-preview-item" data-id={item.id} data-active={state.active?.id === item.id ? '' : undefined}>

@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="retro-tv" ref="root">
+  <div data-slot="retro-tv" data-us="" ref="root">
     <canvas data-slot="retro-tv-canvas" aria-hidden="true"></canvas>
     <div data-slot="retro-tv-content">
       <slot>

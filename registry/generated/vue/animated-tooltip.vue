@@ -25,7 +25,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="animated-tooltip" ref="root">
+  <div data-slot="animated-tooltip" data-us="" ref="root">
     <button v-for="person in state.items" :key="person.id" type="button" data-slot="animated-tooltip-item" :data-id="person.id" @focus="controller.focusItem(person.id)" @blur="controller.focusItem(null)" :style="{ '--person-color': person.color }">
       <img v-if="person.image" data-slot="animated-tooltip-image" alt="" draggable="false" decoding="async" :src="person.image" />
       <span aria-hidden="true">{{ person.initials }}</span>

@@ -33,7 +33,7 @@
   })
 </script>
 
-<figure data-slot="donut-chart" bind:this={root} class={className}>
+<figure data-slot="donut-chart" data-us="" bind:this={root} class={className}>
   <div data-slot="donut-chart-ring">
     <svg viewBox="0 0 100 100" role="img" aria-label={view.summary}>
       <circle data-slot="donut-chart-track" cx="50" cy="50" r="40"></circle>

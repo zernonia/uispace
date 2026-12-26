@@ -30,7 +30,7 @@
   })
 </script>
 
-<div data-slot="marquee" bind:this={root} class={className}>
+<div data-slot="marquee" data-us="" bind:this={root} class={className}>
   <div data-slot="marquee-track">
     {#each view.loop as entry (entry.key)}
       <span data-slot="marquee-item" aria-hidden={entry.copy ? 'true' : undefined}>{entry.item}</span>

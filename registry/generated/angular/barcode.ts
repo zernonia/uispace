@@ -8,7 +8,7 @@ import { createBarcode, type BarcodeFormat } from '@uispace/core/barcode'
   selector: 'us-barcode',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="barcode" [attr.data-invalid]="state().ok ? undefined : ''" [attr.class]="hostClass()">
+    <figure data-slot="barcode" data-us [attr.data-invalid]="state().ok ? undefined : ''" [attr.class]="hostClass()">
       @if (state().ok) {
         <svg data-slot="barcode-bars" preserveAspectRatio="none" role="img" [attr.viewBox]="state().box" [attr.aria-label]="state().label" [style.--w]="state().width">
           @for (b of state().bars; track b.id) {

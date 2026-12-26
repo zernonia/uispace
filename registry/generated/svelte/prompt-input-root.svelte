@@ -50,7 +50,7 @@
   })
 </script>
 
-<form data-slot="prompt-input" bind:this={root} data-loading={view.loading ? '' : undefined} class={className}>
+<form data-slot="prompt-input" data-us="" bind:this={root} data-loading={view.loading ? '' : undefined} class={className}>
   {@render children?.()}
   <input type="file" multiple data-slot="prompt-input-file" tabindex="-1" />
 </form>

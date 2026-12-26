@@ -27,7 +27,7 @@
   })
 </script>
 
-<div data-slot="expanding-search" role="search" bind:this={root} data-open={view.open ? '' : undefined} class={className}>
+<div data-slot="expanding-search" role="search" data-us="" bind:this={root} data-open={view.open ? '' : undefined} class={className}>
   <button type="button" data-slot="expanding-search-button" aria-label={view.open ? 'Close search' : 'Search'} aria-expanded={view.open ? 'true' : 'false'} onclick={() => controller.toggle()}></button>
   <input type="search" data-slot="expanding-search-input" placeholder="Search…" aria-label="Search" tabindex={view.open ? 0 : -1} />
 </div>

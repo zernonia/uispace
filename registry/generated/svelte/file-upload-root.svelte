@@ -38,7 +38,7 @@
   })
 </script>
 
-<div data-slot="file-upload" bind:this={root} class={className}>
+<div data-slot="file-upload" data-us="" bind:this={root} class={className}>
   {@render children?.()}
   <input type="file" multiple hidden data-slot="file-upload-input" tabindex="-1" accept={view.accept} />
 </div>

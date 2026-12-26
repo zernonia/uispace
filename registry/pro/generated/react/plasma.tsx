@@ -26,7 +26,7 @@ export function Plasma(props: PlasmaProps) {
   }, [controller])
 
   return (
-    <div data-slot="plasma" ref={root} className={props.className}>
+    <div data-slot="plasma" data-us="" ref={root} className={props.className}>
       <canvas data-slot="plasma-canvas" aria-hidden="true"></canvas>
       <div data-slot="plasma-content">{props.children}</div>
     </div>

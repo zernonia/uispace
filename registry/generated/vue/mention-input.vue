@@ -33,7 +33,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="mention-input" ref="root">
+  <div data-slot="mention-input" data-us="" ref="root">
     <span v-if="state.empty" data-slot="mention-input-hint" aria-hidden="true">{{ state.placeholder }}</span>
     <div data-slot="mention-input-field" role="textbox" tabindex="0" aria-multiline="true" aria-autocomplete="list" aria-haspopup="listbox" :aria-label="state.label" :aria-placeholder="state.placeholder" :aria-controls="state.open ? 'mention-input-options' : undefined" :aria-activedescendant="state.activeId"></div>
     <div v-if="state.open" data-slot="mention-input-list" popover="manual" id="mention-input-options" role="listbox" :aria-label="state.listLabel" :data-up="state.up ? '' : undefined" :style="{ '--x': state.x, '--y': state.y }">

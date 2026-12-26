@@ -12,7 +12,7 @@
   import { footer, platforms, reviews, screens, story, themeStyle } from './content'
 </script>
 
-<main data-template="weather-app" data-us-scheme="dark" style={themeStyle}>
+<main data-template="weather-app" data-us="" data-us-scheme="dark" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Nimbus'} links={[{ id: 'app', label: 'App' }, { id: 'plus', label: 'Nimbus+' }, { id: 'data', label: 'Our data' }]} value={'app'} cta={'Get Nimbus'} /></div>
   <div data-slot="template-section" data-backdrop="rain-glass">
     <RainGlass />

@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="point-wave" bind:this={root} class={className}>
+<div data-slot="point-wave" data-us="" bind:this={root} class={className}>
   <canvas data-slot="point-wave-canvas" aria-hidden="true"></canvas>
   <div data-slot="point-wave-content">{@render children?.()}</div>
 </div>

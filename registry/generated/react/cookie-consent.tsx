@@ -33,7 +33,7 @@ export function CookieConsent(props: CookieConsentProps) {
   }, [controller])
 
   return (
-    <section data-slot="cookie-consent" data-block="" ref={root} className={props.className}>
+    <section data-slot="cookie-consent" data-block="" data-us="" ref={root} className={props.className}>
       {!state.decided ? (
         <div data-slot="cookie-consent-card" role="region" aria-label={state.title} data-leaving={state.leaving ? '' : undefined} data-open={state.open ? '' : undefined}>
           <h2>{state.title}</h2>

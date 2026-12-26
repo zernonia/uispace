@@ -8,7 +8,7 @@ import { createVoiceInput } from '@uispace/core/voice-input'
   selector: 'us-voice-input',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="voice-input" role="group" aria-label="Voice input" [attr.data-phase]="state().phase" [attr.class]="hostClass()">
+    <div data-slot="voice-input" role="group" aria-label="Voice input" data-us [attr.data-phase]="state().phase" [attr.class]="hostClass()">
       <p data-slot="voice-input-words" aria-live="polite">
         @if (state().error) {
           <span data-slot="voice-input-error">{{ state().error }}</span>

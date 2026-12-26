@@ -8,7 +8,7 @@ import { createFeaturesTabs, type FeatureTab } from '@uispace/core/blocks/featur
   selector: 'us-features-tabs',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="features-tabs" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.data-paused]="state().paused ? '' : undefined" [attr.data-auto]="state().auto ? '' : undefined" [attr.class]="hostClass()" [style.--duration]="state().duration">
+    <section data-slot="features-tabs" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.data-paused]="state().paused ? '' : undefined" [attr.data-auto]="state().auto ? '' : undefined" [attr.class]="hostClass()" [style.--duration]="state().duration">
       <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
       <div data-slot="features-tabs-layout">
         <div data-slot="features-tabs-list" role="tablist" aria-label="Features" aria-orientation="vertical">

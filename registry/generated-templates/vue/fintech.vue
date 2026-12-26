@@ -16,7 +16,7 @@ import { cards, clients, faqs, footer, included, nav, points, results, tiles, vo
 </script>
 
 <template>
-  <main data-template="fintech" data-us-scheme="dark" data-template-look="guides" :style="theme">
+  <main data-template="fintech" data-us="" data-us-scheme="dark" data-template-look="guides" :style="theme">
     <div data-slot="template-section"><Navbar :brand="'Ledgerline'" :links="nav" :value="'product'" :cta="'Get API keys'" /></div>
     <div data-slot="template-section" data-backdrop="silk">
       <Silk :speed="0.5" />

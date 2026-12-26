@@ -32,7 +32,7 @@ export function FeaturesAlternating(props: FeaturesAlternatingProps) {
   })
 
   return (
-    <section data-slot="features-alternating" data-block="" ref={root} class={props.class}>
+    <section data-slot="features-alternating" data-block="" data-us="" ref={root} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2></header>
       </Show>

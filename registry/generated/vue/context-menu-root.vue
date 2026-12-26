@@ -30,7 +30,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="context-menu" ref="root">
+  <div data-slot="context-menu" data-us="" ref="root">
     <slot>
 
     </slot>

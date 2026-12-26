@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="plasma" bind:this={root} class={className}>
+<div data-slot="plasma" data-us="" bind:this={root} class={className}>
   <canvas data-slot="plasma-canvas" aria-hidden="true"></canvas>
   <div data-slot="plasma-content">{@render children?.()}</div>
 </div>

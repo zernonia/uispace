@@ -8,7 +8,7 @@ import { createHeroSplit } from '@uispace/core/blocks/hero-split'
   selector: 'us-hero-split',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="hero-split" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="hero-split" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="hero-split-layout">
         <div data-slot="hero-split-copy">
           <h1 data-slot="hero-split-title">{{ state().title }}</h1>

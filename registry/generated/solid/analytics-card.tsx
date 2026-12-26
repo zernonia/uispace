@@ -45,7 +45,7 @@ export function AnalyticsCard(props: AnalyticsCardProps) {
   })
 
   return (
-    <article data-slot="analytics-card" ref={root} class={props.class}>
+    <article data-slot="analytics-card" data-us="" ref={root} class={props.class}>
       <header data-slot="analytics-card-head">
         <small>{state().label}</small>
         <p>

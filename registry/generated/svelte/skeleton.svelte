@@ -34,7 +34,7 @@
   })
 </script>
 
-<div data-slot="skeleton-block" bind:this={root} aria-busy={view.loading ? 'true' : 'false'} class={className}>
+<div data-slot="skeleton-block" data-us="" bind:this={root} aria-busy={view.loading ? 'true' : 'false'} class={className}>
   {#if view.loading}
     <div data-slot="skeleton-placeholder" aria-hidden="true">
       {#if view.avatar}

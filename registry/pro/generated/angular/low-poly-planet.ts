@@ -8,7 +8,7 @@ import { createLowPolyPlanet } from '@uispace/pro/low-poly-planet'
   selector: 'us-low-poly-planet',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="low-poly-planet" [attr.class]="hostClass()">
+    <div data-slot="low-poly-planet" data-us [attr.class]="hostClass()">
       <canvas data-slot="low-poly-planet-canvas" aria-hidden="true"></canvas>
       <div data-slot="low-poly-planet-content">
         <ng-content>

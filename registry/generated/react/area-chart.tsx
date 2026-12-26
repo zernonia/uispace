@@ -32,7 +32,7 @@ export function AreaChart(props: AreaChartProps) {
   }, [controller])
 
   return (
-    <figure data-slot="area-chart" ref={root} className={props.className}>
+    <figure data-slot="area-chart" data-us="" ref={root} className={props.className}>
       <div data-slot="area-chart-legend" role="group" aria-label="Series">
         {state.legend.map((l) => (
           <button key={l.id} type="button" data-slot="area-chart-legend-item" aria-pressed={l.on ? 'true' : 'false'} onClick={() => controller.toggle(l.id)} style={{ '--c': l.color } as CSSProperties}>

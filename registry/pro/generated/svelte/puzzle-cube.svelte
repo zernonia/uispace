@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="puzzle-cube" bind:this={root} class={className}>
+<div data-slot="puzzle-cube" data-us="" bind:this={root} class={className}>
   <canvas data-slot="puzzle-cube-canvas" aria-hidden="true"></canvas>
   <div data-slot="puzzle-cube-content">{@render children?.()}</div>
 </div>

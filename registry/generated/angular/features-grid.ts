@@ -8,7 +8,7 @@ import { createFeaturesGrid, type Feature } from '@uispace/core/blocks/features-
   selector: 'us-features-grid',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="features-grid" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="features-grid" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
       <ul data-slot="features-grid-list">
         @for (f of state().items; track f.id) {

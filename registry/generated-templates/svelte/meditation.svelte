@@ -14,7 +14,7 @@
   import { faqs, footer, goals, moments, nav, plans, practices, reviews, themeStyle } from './content'
 </script>
 
-<main data-template="meditation" data-us-scheme="light" style={themeStyle}>
+<main data-template="meditation" data-us="" data-us-scheme="light" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Still'} links={nav} value={'practice'} cta={'Start breathing'} /></div>
   <div data-slot="template-section" data-backdrop="breathing-sphere">
     <BreathingSphere speed={0.6} colors={['oklch(0.5 0.12 150)', 'oklch(0.58 0.1 175)', 'oklch(0.56 0.11 125)']} />

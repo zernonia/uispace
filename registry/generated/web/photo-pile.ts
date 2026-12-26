@@ -45,6 +45,7 @@ export class PhotoPileElement extends HTMLElement {
     const n0 = document.createElement('section')
     n0.setAttribute('data-slot', "photo-pile")
     n0.setAttribute('role', "group")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('div')
     n1.setAttribute('data-slot', "photo-pile-table")

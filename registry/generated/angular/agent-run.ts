@@ -8,7 +8,7 @@ import { createAgentRun, type AgentStep, type AgentQueued } from '@uispace/core/
   selector: 'us-agent-run',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="agent-run" [attr.data-running]="state().running ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="agent-run" data-us [attr.data-running]="state().running ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="agent-run-head">
         <svg data-slot="agent-run-ring" viewBox="0 0 20 20" aria-hidden="true" [style.--part]="state().part">
           <circle cx="10" cy="10" r="7.5"></circle>

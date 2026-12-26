@@ -60,7 +60,7 @@ export function HeroGame(props: HeroGameProps) {
   })
 
   return (
-    <section data-slot="hero-game" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
+    <section data-slot="hero-game" data-block="" data-us="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <div data-slot="hero-game-layout">
         <div data-slot="hero-game-copy">
           <h1>{state().heading}</h1>

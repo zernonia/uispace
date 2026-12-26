@@ -32,7 +32,7 @@ export function Marquee(props: MarqueeProps) {
   })
 
   return (
-    <div data-slot="marquee" ref={root} class={props.class}>
+    <div data-slot="marquee" data-us="" ref={root} class={props.class}>
       <div data-slot="marquee-track">
         <For each={state().loop} keyed={(entry: any) => entry.key}>
           {(entry$: () => any) => (

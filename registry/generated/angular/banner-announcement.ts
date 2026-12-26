@@ -8,7 +8,7 @@ import { createBannerAnnouncement } from '@uispace/core/blocks/banner-announceme
   selector: 'us-banner-announcement',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="banner-announcement" data-block aria-label="Announcement" [attr.data-closing]="state().closing ? '' : undefined" [attr.data-closed]="state().closed ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="banner-announcement" data-block aria-label="Announcement" data-us [attr.data-closing]="state().closing ? '' : undefined" [attr.data-closed]="state().closed ? '' : undefined" [attr.class]="hostClass()">
       @if (!state().closed) {
         <div data-slot="banner-announcement-fold">
           <div data-slot="banner-announcement-bar">

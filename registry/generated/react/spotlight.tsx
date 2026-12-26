@@ -24,7 +24,7 @@ export function Spotlight(props: SpotlightProps) {
   }, [controller])
 
   return (
-    <div data-slot="spotlight" ref={root} className={props.className}>
+    <div data-slot="spotlight" data-us="" ref={root} className={props.className}>
       {state.items.map((item) => (
         <article key={item.id} data-slot="spotlight-card">
           {item.icon ? (

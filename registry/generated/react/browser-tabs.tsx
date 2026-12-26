@@ -29,7 +29,7 @@ export function BrowserTabs(props: BrowserTabsProps) {
   }, [controller])
 
   return (
-    <div data-slot="browser-tabs" ref={root} className={props.className}>
+    <div data-slot="browser-tabs" data-us="" ref={root} className={props.className}>
       <div data-slot="browser-tabs-strip">
         <span data-slot="browser-tabs-lights" aria-hidden="true"><i></i><i></i><i></i></span>
         <div data-slot="browser-tabs-list" role="tablist" aria-label="Tabs">

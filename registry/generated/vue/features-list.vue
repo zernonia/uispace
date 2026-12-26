@@ -35,7 +35,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="features-list" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="features-list" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <div data-slot="features-list-copy">
       <p v-if="state.eyebrow" data-slot="block-eyebrow">{{ state.eyebrow }}</p>
       <h2>{{ state.heading }}</h2>

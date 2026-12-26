@@ -8,7 +8,7 @@ import { createFeaturesSteps, type Step } from '@uispace/core/blocks/features-st
   selector: 'us-features-steps',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="features-steps" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()" [style.--count]="state().count">
+    <section data-slot="features-steps" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()" [style.--count]="state().count">
       <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
       <ol data-slot="features-steps-list">
         @for (s of state().items; track s.id) {

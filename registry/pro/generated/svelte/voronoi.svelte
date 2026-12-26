@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="voronoi" bind:this={root} class={className}>
+<div data-slot="voronoi" data-us="" bind:this={root} class={className}>
   <canvas data-slot="voronoi-canvas" aria-hidden="true"></canvas>
   <div data-slot="voronoi-content">{@render children?.()}</div>
 </div>

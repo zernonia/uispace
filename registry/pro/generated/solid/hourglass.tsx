@@ -34,7 +34,7 @@ export function Hourglass(props: HourglassProps) {
   })
 
   return (
-    <div data-slot="hourglass" ref={root} class={props.class}>
+    <div data-slot="hourglass" data-us="" ref={root} class={props.class}>
       <canvas data-slot="hourglass-canvas" aria-hidden="true"></canvas>
       <div data-slot="hourglass-content">{props.children}</div>
     </div>

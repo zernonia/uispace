@@ -8,7 +8,7 @@ import { createPuzzleCube } from '@uispace/pro/puzzle-cube'
   selector: 'us-puzzle-cube',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="puzzle-cube" [attr.class]="hostClass()">
+    <div data-slot="puzzle-cube" data-us [attr.class]="hostClass()">
       <canvas data-slot="puzzle-cube-canvas" aria-hidden="true"></canvas>
       <div data-slot="puzzle-cube-content">
         <ng-content>

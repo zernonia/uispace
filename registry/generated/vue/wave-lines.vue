@@ -26,7 +26,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="wave-lines" ref="root">
+  <div data-slot="wave-lines" data-us="" ref="root">
     <canvas data-slot="wave-lines-canvas" aria-hidden="true"></canvas>
     <div data-slot="wave-lines-content">
       <slot>

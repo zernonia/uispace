@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="horizon-sun" bind:this={root} class={className}>
+<div data-slot="horizon-sun" data-us="" bind:this={root} class={className}>
   <canvas data-slot="horizon-sun-canvas" aria-hidden="true"></canvas>
   <div data-slot="horizon-sun-content">{@render children?.()}</div>
 </div>

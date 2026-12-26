@@ -11,7 +11,7 @@ import { PieChart } from './pie-chart'
   imports: [AreaChart, PieChart],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="dashboard-revenue" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="dashboard-revenue" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="dashboard-revenue-layout">
         <div data-slot="dashboard-card" data-wide>
           <header data-slot="dashboard-card-head">

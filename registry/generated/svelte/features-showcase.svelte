@@ -39,7 +39,7 @@
   })
 </script>
 
-<section data-slot="features-showcase" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} data-paused={view.paused ? '' : undefined} data-auto={view.auto ? '' : undefined} class={className} style:--duration={view.duration}>
+<section data-slot="features-showcase" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} data-paused={view.paused ? '' : undefined} data-auto={view.auto ? '' : undefined} class={className} style:--duration={view.duration}>
   <header data-slot="features-showcase-head">
     {#if view.eyebrow}
       <p data-slot="block-eyebrow">{view.eyebrow}</p>

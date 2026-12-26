@@ -19,7 +19,7 @@ import { compare, footer, journey, launches, menus, numbers, tiers, voices, them
   imports: [NavbarMega, HeroCentered, StatsCounters, FeaturesAlternating, EventsList, TestimonialsCarousel, PricingCompare, CtaCountdown, FooterColumns, BlackHole, Starfield],
   template: `
     <div data-slot="template-page">
-      <main data-template="space-travel" data-us-scheme="dark" [attr.style]="themeStyle">
+      <main data-template="space-travel" data-us="" data-us-scheme="dark" [attr.style]="themeStyle">
         <div data-slot="template-section"><us-navbar-mega [brand]="'ORBITAL'" [menus]="menus" [links]="['Safety', 'Crew']" [cta]="'Reserve a seat'"></us-navbar-mega></div>
         <div data-slot="template-section" data-backdrop="black-hole">
           <us-black-hole [speed]="0.6"></us-black-hole>

@@ -31,7 +31,7 @@ export function PhotoPile(props: PhotoPileProps) {
   }, [controller])
 
   return (
-    <section data-slot="photo-pile" role="group" ref={root} aria-label={state.label} className={props.className}>
+    <section data-slot="photo-pile" role="group" data-us="" ref={root} aria-label={state.label} className={props.className}>
       <div data-slot="photo-pile-table">
         {state.photos.map((p) => (
           <figure key={p.id} data-slot="photo-pile-print" tabIndex={0} role="group" data-id={p.id} aria-label={p.label} style={{ '--i': p.i } as CSSProperties}>

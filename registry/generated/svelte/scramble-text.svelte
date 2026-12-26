@@ -27,7 +27,7 @@
   })
 </script>
 
-<span data-slot="scramble-text" bind:this={root} class={className}>
+<span data-slot="scramble-text" data-us="" bind:this={root} class={className}>
   <span data-slot="sr-only">{view.text}</span>
   {#each view.chars as char (char.key)}
     <span data-slot="scramble-text-char" aria-hidden="true" data-settled={char.settled ? '' : undefined}>{char.char}</span>

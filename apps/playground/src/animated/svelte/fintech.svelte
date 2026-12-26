@@ -17,7 +17,7 @@
 </script>
 
 <div data-slot="template-page">
-  <main data-template="fintech" data-us-scheme="dark" data-template-look="guides" style={themeStyle}>
+  <main data-template="fintech" data-us="" data-us-scheme="dark" data-template-look="guides" style={themeStyle}>
     <div data-slot="template-section"><Navbar brand={'Ledgerline'} links={nav} value={'product'} cta={'Get API keys'} /></div>
     <div data-slot="template-section" data-backdrop="silk">
       <Silk speed={0.5} />

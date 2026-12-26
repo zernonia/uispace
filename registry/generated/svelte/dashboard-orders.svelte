@@ -37,7 +37,7 @@
   })
 </script>
 
-<section data-slot="dashboard-orders" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="dashboard-orders" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="dashboard-orders-card">
     <header data-slot="dashboard-orders-head">
       <h2>{view.heading}</h2>

@@ -8,7 +8,7 @@ import { createFileTree, type FileNode } from '@uispace/core/file-tree'
   selector: 'us-file-tree',
   host: { style: 'display: contents' },
   template: `
-    <div role="tree" aria-label="Files" data-slot="file-tree" [attr.class]="hostClass()">
+    <div role="tree" aria-label="Files" data-slot="file-tree" data-us [attr.class]="hostClass()">
       @for (row of state().rows; track row.id) {
         <button type="button" role="treeitem" data-slot="file-tree-row" [attr.data-id]="row.id" [attr.data-kind]="row.folder ? 'folder' : 'file'" [attr.data-ext]="row.ext" [attr.aria-expanded]="row.folder ? (row.open ? 'true' : 'false') : undefined" [attr.aria-selected]="row.selected ? 'true' : 'false'" [attr.tabindex]="row.tabindex" (click)="controller.choose(row.id)" [style.--depth]="row.depth">
           <span data-slot="file-tree-icon" aria-hidden="true"></span>

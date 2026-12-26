@@ -54,6 +54,7 @@ export class FilterBuilderElement extends HTMLElement {
     n0.setAttribute('data-slot', "filter-builder")
     n0.setAttribute('role', "group")
     n0.setAttribute('aria-label', "Filters")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('ul')
     n1.setAttribute('data-slot', "filter-builder-rows")

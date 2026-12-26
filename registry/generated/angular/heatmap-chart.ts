@@ -8,7 +8,7 @@ import { createHeatmapChart, type HeatDatum } from '@uispace/core/heatmap-chart'
   selector: 'us-heatmap-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="heatmap-chart" [attr.data-shown]="state().shown ? '' : undefined" [attr.class]="hostClass()" [style.--weeks]="state().weeks">
+    <figure data-slot="heatmap-chart" data-us [attr.data-shown]="state().shown ? '' : undefined" [attr.class]="hostClass()" [style.--weeks]="state().weeks">
       <div data-slot="heatmap-chart-scroll">
         <div data-slot="heatmap-chart-months" aria-hidden="true">
           @for (m of state().months; track m.id) {

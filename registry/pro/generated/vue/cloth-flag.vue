@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="cloth-flag" ref="root">
+  <div data-slot="cloth-flag" data-us="" ref="root">
     <canvas data-slot="cloth-flag-canvas" aria-hidden="true"></canvas>
     <div data-slot="cloth-flag-content">
       <slot>

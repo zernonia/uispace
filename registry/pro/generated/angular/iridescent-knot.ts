@@ -8,7 +8,7 @@ import { createIridescentKnot } from '@uispace/pro/iridescent-knot'
   selector: 'us-iridescent-knot',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="iridescent-knot" [attr.class]="hostClass()">
+    <div data-slot="iridescent-knot" data-us [attr.class]="hostClass()">
       <canvas data-slot="iridescent-knot-canvas" aria-hidden="true"></canvas>
       <div data-slot="iridescent-knot-content">
         <ng-content>

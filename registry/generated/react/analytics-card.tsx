@@ -35,7 +35,7 @@ export function AnalyticsCard(props: AnalyticsCardProps) {
   }, [controller])
 
   return (
-    <article data-slot="analytics-card" ref={root} className={props.className}>
+    <article data-slot="analytics-card" data-us="" ref={root} className={props.className}>
       <header data-slot="analytics-card-head">
         <small>{state.label}</small>
         <p>

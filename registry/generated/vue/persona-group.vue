@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <ul data-slot="persona-group" ref="root" :aria-label="state.label">
+  <ul data-slot="persona-group" data-us="" ref="root" :aria-label="state.label">
     <li v-for="one in state.items" :key="one.id">
       <button type="button" data-slot="persona-group-item" :data-id="one.id" :data-speaking="one.speaking ? '' : undefined" :aria-label="one.says">
         <span data-slot="persona-group-face">

@@ -8,7 +8,7 @@ import { createSynthTerrain } from '@uispace/pro/synth-terrain'
   selector: 'us-synth-terrain',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="synth-terrain" [attr.class]="hostClass()">
+    <div data-slot="synth-terrain" data-us [attr.class]="hostClass()">
       <canvas data-slot="synth-terrain-canvas" aria-hidden="true"></canvas>
       <div data-slot="synth-terrain-content">
         <ng-content>

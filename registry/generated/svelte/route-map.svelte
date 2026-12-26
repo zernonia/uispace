@@ -47,7 +47,7 @@
   })
 </script>
 
-<div data-slot="route-map" role="group" bind:this={root} aria-label={view.summary} data-ready={view.ready ? '' : undefined} data-playing={view.playing ? '' : undefined} class={className}>
+<div data-slot="route-map" role="group" data-us="" bind:this={root} aria-label={view.summary} data-ready={view.ready ? '' : undefined} data-playing={view.playing ? '' : undefined} class={className}>
   <div data-slot="route-map-canvas"></div>
   <div data-slot="route-map-panel">
     <div data-slot="route-map-trip">

@@ -8,7 +8,7 @@ import { createLavaLamp } from '@uispace/pro/lava-lamp'
   selector: 'us-lava-lamp',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="lava-lamp" [attr.class]="hostClass()">
+    <div data-slot="lava-lamp" data-us [attr.class]="hostClass()">
       <canvas data-slot="lava-lamp-canvas" aria-hidden="true"></canvas>
       <div data-slot="lava-lamp-content">
         <ng-content>

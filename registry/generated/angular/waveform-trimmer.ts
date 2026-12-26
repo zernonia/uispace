@@ -11,7 +11,7 @@ import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } fro
   imports: [SegmentedControl, SegmentedControlIndicator, SegmentedControlItem],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="waveform-trimmer" role="group" [attr.aria-label]="state().summary" [attr.data-status]="state().status" [attr.data-cut]="state().cut ? '' : undefined" [attr.data-playing]="state().playing ? '' : undefined" [attr.data-holding]="state().holding !== '' ? '' : undefined" [attr.class]="hostClass()" [style.--a]="state().a" [style.--b]="state().b">
+    <section data-slot="waveform-trimmer" role="group" data-us [attr.aria-label]="state().summary" [attr.data-status]="state().status" [attr.data-cut]="state().cut ? '' : undefined" [attr.data-playing]="state().playing ? '' : undefined" [attr.data-holding]="state().holding !== '' ? '' : undefined" [attr.class]="hostClass()" [style.--a]="state().a" [style.--b]="state().b">
       <header data-slot="waveform-trimmer-head">
         <span><b>{{ state().name }}</b><small>{{ state().full }}</small></span>
         <div uiSegmentedControl [value]="state().mode" data-part="waveform-trimmer-modes" aria-label="What to do with the piece" (valueChange)="controller.mode($any($event))">

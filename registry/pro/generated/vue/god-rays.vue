@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="god-rays" ref="root">
+  <div data-slot="god-rays" data-us="" ref="root">
     <canvas data-slot="god-rays-canvas" aria-hidden="true"></canvas>
     <div data-slot="god-rays-content">
       <slot>

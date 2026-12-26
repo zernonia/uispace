@@ -35,7 +35,7 @@ export function LogosMarquee(props: LogosMarqueeProps) {
   })
 
   return (
-    <section data-slot="logos-marquee" data-block="" ref={root} class={props.class} style={{ '--duration': state().duration }}>
+    <section data-slot="logos-marquee" data-block="" data-us="" ref={root} class={props.class} style={{ '--duration': state().duration }}>
       <Show when={state().heading}>
         <p data-slot="logos-marquee-heading">{state().heading}</p>
       </Show>

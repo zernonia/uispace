@@ -26,7 +26,7 @@ export function Truchet(props: TruchetProps) {
   }, [controller])
 
   return (
-    <div data-slot="truchet" ref={root} className={props.className}>
+    <div data-slot="truchet" data-us="" ref={root} className={props.className}>
       <canvas data-slot="truchet-canvas" aria-hidden="true"></canvas>
       <div data-slot="truchet-content">{props.children}</div>
     </div>

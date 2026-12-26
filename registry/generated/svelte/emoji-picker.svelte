@@ -38,7 +38,7 @@
   })
 </script>
 
-<div data-slot="emoji-picker" bind:this={root} data-searching={view.searching ? '' : undefined} class={className} style:--cols={view.columns} style:--tab={view.tab} style:--tabs={view.tabs.length}>
+<div data-slot="emoji-picker" data-us="" bind:this={root} data-searching={view.searching ? '' : undefined} class={className} style:--cols={view.columns} style:--tab={view.tab} style:--tabs={view.tabs.length}>
   <input type="search" data-slot="emoji-picker-search" autocomplete="off" placeholder={view.placeholder} aria-label={view.placeholder} />
   <nav data-slot="emoji-picker-tabs" aria-label="Categories">
     {#each view.tabs as t (t.id)}

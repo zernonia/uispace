@@ -35,7 +35,7 @@ export function BoxPlotChart(props: BoxPlotChartProps) {
   })
 
   return (
-    <figure data-slot="box-plot-chart" ref={root} class={props.class}>
+    <figure data-slot="box-plot-chart" data-us="" ref={root} class={props.class}>
       <div data-slot="box-plot-chart-plot" tabindex="0" role="application" aria-roledescription="chart" aria-label={state().summary}>
         <For each={state().ticks} keyed={(tick: any) => tick.id}>
           {(tick$: () => any) => (

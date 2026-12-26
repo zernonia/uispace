@@ -8,7 +8,7 @@ import { createProse } from '@uispace/core/prose'
   selector: 'us-prose',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="prose" [attr.class]="hostClass()">
+    <div data-slot="prose" data-us [attr.class]="hostClass()">
       <ng-content>
 
       </ng-content>

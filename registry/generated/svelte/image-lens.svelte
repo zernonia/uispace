@@ -42,7 +42,7 @@
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-<div data-slot="image-lens" tabindex="0" role="group" bind:this={root} aria-label={view.hint} data-on={view.on ? '' : undefined} class={className}>
+<div data-slot="image-lens" tabindex="0" role="group" data-us="" bind:this={root} aria-label={view.hint} data-on={view.on ? '' : undefined} class={className}>
   <img data-slot="image-lens-picture" draggable="false" decoding="async" src={view.src} alt={view.alt} />
   <span data-slot="image-lens-clip" aria-hidden="true">
     <span data-slot="image-lens-glass">

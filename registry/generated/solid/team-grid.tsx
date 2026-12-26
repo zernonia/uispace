@@ -35,7 +35,7 @@ export function TeamGrid(props: TeamGridProps) {
   })
 
   return (
-    <section data-slot="team-grid" data-block="" ref={root} class={props.class}>
+    <section data-slot="team-grid" data-block="" data-us="" ref={root} class={props.class}>
       <header data-slot="block-head"><h2>{state().title}</h2><p>{state().subtitle}</p></header>
       <ul data-slot="team-grid-list">
         <For each={state().members} keyed={(m: any) => m.id}>

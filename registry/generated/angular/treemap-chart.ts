@@ -8,7 +8,7 @@ import { createTreemapChart, type TreemapNode } from '@uispace/core/treemap-char
   selector: 'us-treemap-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="treemap-chart" [attr.data-shown]="state().shown ? '' : undefined" [attr.class]="hostClass()">
+    <figure data-slot="treemap-chart" data-us [attr.data-shown]="state().shown ? '' : undefined" [attr.class]="hostClass()">
       <nav data-slot="treemap-chart-crumbs" aria-label="Level">
         @for (c of state().crumbs; track c.id) {
           <button type="button" data-slot="treemap-chart-crumb" [attr.aria-current]="c.last ? 'true' : undefined" [disabled]="c.last" (click)="controller.up(c.depth)">{{ c.label }}</button>

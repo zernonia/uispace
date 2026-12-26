@@ -49,7 +49,7 @@ export function DashboardDeploys(props: DashboardDeploysProps) {
   })
 
   return (
-    <section data-slot="dashboard-deploys" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
+    <section data-slot="dashboard-deploys" data-block="" data-us="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <Show when={state().heading}>
         <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       </Show>

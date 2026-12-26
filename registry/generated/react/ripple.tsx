@@ -22,7 +22,7 @@ export function Ripple(props: RippleProps) {
   }, [controller])
 
   return (
-    <span data-slot="ripple" ref={root} className={props.className}>
+    <span data-slot="ripple" data-us="" ref={root} className={props.className}>
       {props.children}
       <span data-slot="ripple-layer" aria-hidden="true"></span>
     </span>

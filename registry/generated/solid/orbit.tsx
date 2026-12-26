@@ -41,7 +41,7 @@ export function Orbit(props: OrbitProps) {
   })
 
   return (
-    <div data-slot="orbit" role="group" ref={root} aria-label={state().label} data-reading={state().on ? '' : undefined} class={props.class}>
+    <div data-slot="orbit" role="group" data-us="" ref={root} aria-label={state().label} data-reading={state().on ? '' : undefined} class={props.class}>
       <For each={state().rings} keyed={(g: any) => g.id}>
         {(g$: () => any) => (
           <span data-slot="orbit-ring" aria-hidden="true" style={{ '--r': g$().r }}></span>

@@ -8,7 +8,7 @@ import { createClipboard } from '@uispace/core/clipboard'
   selector: 'us-clipboard',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="clipboard" [attr.data-copied]="state().copied ? '' : undefined" [attr.class]="hostClass()">
+    <div data-slot="clipboard" data-us [attr.data-copied]="state().copied ? '' : undefined" [attr.class]="hostClass()">
       <code data-slot="clipboard-value">{{ state().value }}</code>
       <button type="button" data-slot="clipboard-button" [attr.aria-label]="state().label" (click)="controller.copy()"><span data-slot="clipboard-icon" aria-hidden="true"></span></button>
       <span data-slot="clipboard-status" aria-live="polite">{{ state().copied ? 'Copied' : '' }}</span>

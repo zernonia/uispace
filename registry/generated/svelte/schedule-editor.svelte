@@ -40,7 +40,7 @@
   })
 </script>
 
-<section data-slot="schedule-editor" role="group" bind:this={root} aria-label={view.label} class={className}>
+<section data-slot="schedule-editor" role="group" data-us="" bind:this={root} aria-label={view.label} class={className}>
   <div data-slot="schedule-editor-row">
     <span data-slot="schedule-editor-label">Every</span>
     <SegmentedControl data-part="schedule-editor-every" aria-label="Repeat every" value={view.every} onValueChange={($value: any) => controller.repeat($value)}>

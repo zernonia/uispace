@@ -14,7 +14,7 @@
   import { footer, menus, plans, platforms, story, studios, tiles, voices, themeStyle } from './content'
 </script>
 
-<main data-template="design-tool" data-us-scheme="dark" style={themeStyle}>
+<main data-template="design-tool" data-us="" data-us-scheme="dark" style={themeStyle}>
   <div data-slot="template-section"><NavbarMega brand={'Prismatic'} menus={menus} links={['Pricing', 'Enterprise']} cta={'Start designing'} /></div>
   <div data-slot="template-section" data-backdrop="iridescent-knot">
     <IridescentKnot speed={0.5} />

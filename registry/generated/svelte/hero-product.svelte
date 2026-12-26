@@ -50,7 +50,7 @@
   })
 </script>
 
-<section data-slot="hero-product" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="hero-product" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="hero-product-copy">
     {#if view.badge}
       <span data-slot="hero-product-badge">{view.badge}</span>

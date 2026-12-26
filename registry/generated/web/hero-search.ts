@@ -69,6 +69,7 @@ export class HeroSearchElement extends HTMLElement {
     const n0 = document.createElement('section')
     n0.setAttribute('data-slot', "hero-search")
     n0.setAttribute('data-block', "")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('h1')
     const n2 = document.createTextNode('')

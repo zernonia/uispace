@@ -11,7 +11,7 @@ import { DonutChart } from './donut-chart'
   imports: [FunnelChart, DonutChart],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="dashboard-funnel" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="dashboard-funnel" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>

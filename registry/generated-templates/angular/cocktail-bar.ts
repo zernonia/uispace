@@ -15,7 +15,7 @@ import { footer, menu, nav, nights, reviews, ways, themeStyle } from './content'
   selector: 'app-cocktail-bar',
   imports: [Navbar, HeroCentered, FeaturesAlternating, EventsList, ReviewsSummary, ContactSplit, FooterColumns, LavaLamp, NeonSign],
   template: `
-    <main data-template="cocktail-bar" data-us-scheme="dark" [attr.style]="themeStyle">
+    <main data-template="cocktail-bar" data-us="" data-us-scheme="dark" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-navbar [brand]="'Lava Lounge'" [links]="nav" [value]="'drinks'" [cta]="'Book a booth'"></us-navbar></div>
       <div data-slot="template-section" data-backdrop="lava-lamp">
         <us-lava-lamp [speed]="0.6"></us-lava-lamp>

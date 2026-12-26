@@ -32,7 +32,7 @@
   })
 </script>
 
-<div data-slot="chat" bind:this={root} class={className}>
+<div data-slot="chat" data-us="" bind:this={root} class={className}>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div data-slot="chat-list" role="log" aria-live="polite" aria-label="Messages" tabindex="0">
     {#each view.rows as row (row.id)}

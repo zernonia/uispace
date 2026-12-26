@@ -8,7 +8,7 @@ import { createSteps, type Step } from '@uispace/core/steps'
   selector: 'us-steps',
   host: { style: 'display: contents' },
   template: `
-    <ol data-slot="steps" [attr.class]="hostClass()">
+    <ol data-slot="steps" data-us [attr.class]="hostClass()">
       <span data-slot="steps-line" aria-hidden="true"></span>
       @for (step of state().steps; track step.id) {
         <li data-slot="steps-item" [attr.data-status]="step.status" [attr.aria-current]="step.status === 'current' ? 'step' : undefined">

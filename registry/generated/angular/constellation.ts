@@ -8,7 +8,7 @@ import { createConstellation } from '@uispace/scenes/constellation'
   selector: 'us-constellation',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="constellation" [attr.class]="hostClass()">
+    <div data-slot="constellation" data-us [attr.class]="hostClass()">
       <canvas data-slot="constellation-canvas" aria-hidden="true"></canvas>
       <div data-slot="constellation-content">
         <ng-content>

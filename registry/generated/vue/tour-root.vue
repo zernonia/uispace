@@ -30,7 +30,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="tour" ref="root" :data-open="state.open ? '' : undefined">
+  <div data-slot="tour" data-us="" ref="root" :data-open="state.open ? '' : undefined">
     <div data-slot="tour-stage">
       <slot>
 

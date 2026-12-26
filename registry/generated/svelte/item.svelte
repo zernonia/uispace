@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="item" bind:this={root} data-variant={view.variant ?? 'outline'} class={className}>
+<div data-slot="item" data-us="" bind:this={root} data-variant={view.variant ?? 'outline'} class={className}>
   <div data-slot="item-media">{@render media?.()}</div>
   <div data-slot="item-content">
     <div data-slot="item-title">{@render title?.()}</div>

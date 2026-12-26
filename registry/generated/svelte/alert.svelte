@@ -30,7 +30,7 @@
   })
 </script>
 
-<div role="alert" data-slot="alert" bind:this={root} data-variant={view.variant ?? 'default'} class={className}>
+<div role="alert" data-slot="alert" data-us="" bind:this={root} data-variant={view.variant ?? 'default'} class={className}>
   <span data-slot="alert-icon" aria-hidden="true">{@render icon?.()}</span>
   <div data-slot="alert-title">{@render title?.()}</div>
   <div data-slot="alert-description">{@render children?.()}</div>

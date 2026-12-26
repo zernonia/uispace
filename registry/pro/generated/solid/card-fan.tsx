@@ -34,7 +34,7 @@ export function CardFan(props: CardFanProps) {
   })
 
   return (
-    <div data-slot="card-fan" ref={root} class={props.class}>
+    <div data-slot="card-fan" data-us="" ref={root} class={props.class}>
       <canvas data-slot="card-fan-canvas" aria-hidden="true"></canvas>
       <div data-slot="card-fan-content">{props.children}</div>
     </div>

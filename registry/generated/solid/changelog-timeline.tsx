@@ -38,7 +38,7 @@ export function ChangelogTimeline(props: ChangelogTimelineProps) {
   })
 
   return (
-    <section data-slot="changelog-timeline" data-block="" ref={root} class={props.class} style={{ '--progress': state().progress }}>
+    <section data-slot="changelog-timeline" data-block="" data-us="" ref={root} class={props.class} style={{ '--progress': state().progress }}>
       <header data-slot="block-head"><h2>{state().title}</h2><p>{state().subtitle}</p></header>
       <ol data-slot="changelog-timeline-list">
         <For each={state().entries} keyed={(e: any) => e.id}>

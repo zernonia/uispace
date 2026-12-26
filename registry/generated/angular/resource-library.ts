@@ -11,7 +11,7 @@ import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from '@ui-sdk/angul
   imports: [Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="resource-library" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="resource-library" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="block-head">
         <h2>{{ state().heading }}</h2>
         <p>{{ state().subheading }}</p>

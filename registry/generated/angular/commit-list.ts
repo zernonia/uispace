@@ -8,7 +8,7 @@ import { createCommitList, type Commit } from '@uispace/core/commit-list'
   selector: 'us-commit-list',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="commit-list" [attr.class]="hostClass()">
+    <section data-slot="commit-list" data-us [attr.class]="hostClass()">
       <header data-slot="commit-list-head">
         <span data-slot="commit-list-branch">{{ state().branch }}</span>
         <small>{{ state().count }}</small>

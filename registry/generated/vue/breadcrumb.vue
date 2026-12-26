@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <nav aria-label="Breadcrumb" data-slot="breadcrumb-nav" ref="root">
+  <nav aria-label="Breadcrumb" data-slot="breadcrumb-nav" data-us="" ref="root">
     <ol data-slot="breadcrumb">
       <li v-for="crumb in state.entries" :key="crumb.id" data-slot="breadcrumb-item">
         <template v-if="crumb.ellipsis">

@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="shatter-sphere" ref="root">
+  <div data-slot="shatter-sphere" data-us="" ref="root">
     <canvas data-slot="shatter-sphere-canvas" aria-hidden="true"></canvas>
     <div data-slot="shatter-sphere-content">
       <slot>

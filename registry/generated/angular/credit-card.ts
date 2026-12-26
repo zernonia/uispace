@@ -8,7 +8,7 @@ import { createCreditCard } from '@uispace/core/credit-card'
   selector: 'us-credit-card',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="credit-card" [attr.data-flipped]="state().flipped ? '' : undefined" [attr.data-brand]="state().brand" [attr.class]="hostClass()">
+    <div data-slot="credit-card" data-us [attr.data-flipped]="state().flipped ? '' : undefined" [attr.data-brand]="state().brand" [attr.class]="hostClass()">
       <div data-slot="credit-card-inner">
         <div data-slot="credit-card-front" [attr.aria-hidden]="state().flipped ? 'true' : 'false'">
           <span data-slot="credit-card-chip" aria-hidden="true"></span>

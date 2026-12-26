@@ -38,7 +38,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="settings-security" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="settings-security" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header v-if="state.heading" data-slot="block-head"><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></header>
     <div data-slot="settings-security-grid">
       <div data-slot="settings-security-password">

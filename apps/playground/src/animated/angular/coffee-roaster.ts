@@ -17,7 +17,7 @@ import { coffees, cuppings, footer, nav, reviews, story, themeStyle } from '../t
   imports: [Navbar, HeroCentered, FeaturesAlternating, ProductGrid, ReviewsSummary, EventsList, FooterNewsletter, GodRays, Caustics],
   template: `
     <div data-slot="template-page">
-      <main data-template="coffee-roaster" data-us-scheme="light" [attr.style]="themeStyle">
+      <main data-template="coffee-roaster" data-us="" data-us-scheme="light" [attr.style]="themeStyle">
         <div data-slot="template-section"><us-navbar [brand]="'Ember & Bean'" [links]="nav" [value]="'shop'" [cta]="'Subscribe'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="god-rays">
           <us-god-rays [speed]="0.6"></us-god-rays>

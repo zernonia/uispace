@@ -8,7 +8,7 @@ import { createLogViewer, type LogLine } from '@uispace/core/log-viewer'
   selector: 'us-log-viewer',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="log-viewer" [attr.class]="hostClass()">
+    <section data-slot="log-viewer" data-us [attr.class]="hostClass()">
       <header data-slot="log-viewer-head">
         <b>{{ state().heading }}</b>
         <div data-slot="log-viewer-levels" role="group" aria-label="Level">

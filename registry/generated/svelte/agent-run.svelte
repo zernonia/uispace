@@ -37,7 +37,7 @@
   })
 </script>
 
-<section data-slot="agent-run" bind:this={root} data-running={view.running ? '' : undefined} class={className}>
+<section data-slot="agent-run" data-us="" bind:this={root} data-running={view.running ? '' : undefined} class={className}>
   <header data-slot="agent-run-head">
     <svg data-slot="agent-run-ring" viewBox="0 0 20 20" aria-hidden="true" style:--part={view.part}>
       <circle cx="10" cy="10" r="7.5"></circle>

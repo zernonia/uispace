@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="neon-grid" bind:this={root} class={className}>
+<div data-slot="neon-grid" data-us="" bind:this={root} class={className}>
   <canvas data-slot="neon-grid-canvas" aria-hidden="true"></canvas>
   <div data-slot="neon-grid-content">{@render children?.()}</div>
 </div>

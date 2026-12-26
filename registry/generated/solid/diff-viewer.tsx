@@ -41,7 +41,7 @@ export function DiffViewer(props: DiffViewerProps) {
   })
 
   return (
-    <section data-slot="diff-viewer" ref={root} data-mode={state().split ? 'split' : 'unified'} class={props.class}>
+    <section data-slot="diff-viewer" data-us="" ref={root} data-mode={state().split ? 'split' : 'unified'} class={props.class}>
       <header data-slot="diff-viewer-head">
         <b>{state().file}</b>
         <span data-slot="diff-viewer-stats"><ins>{state().added}</ins><del>{state().removed}</del></span>

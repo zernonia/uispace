@@ -34,7 +34,7 @@ export function Tornado(props: TornadoProps) {
   })
 
   return (
-    <div data-slot="tornado" ref={root} class={props.class}>
+    <div data-slot="tornado" data-us="" ref={root} class={props.class}>
       <canvas data-slot="tornado-canvas" aria-hidden="true"></canvas>
       <div data-slot="tornado-content">{props.children}</div>
     </div>

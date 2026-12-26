@@ -34,7 +34,7 @@ export function RatingSummary(props: RatingSummaryProps) {
   })
 
   return (
-    <section data-slot="rating-summary" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
+    <section data-slot="rating-summary" data-us="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <div data-slot="rating-summary-score">
         <b>{state().average}</b>
         <span data-slot="rating-summary-stars" role="img" aria-label={state().aria}>

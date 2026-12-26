@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="plasma" ref="root">
+  <div data-slot="plasma" data-us="" ref="root">
     <canvas data-slot="plasma-canvas" aria-hidden="true"></canvas>
     <div data-slot="plasma-content">
       <slot>

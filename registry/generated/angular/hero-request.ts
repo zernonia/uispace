@@ -12,7 +12,7 @@ import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
   imports: [SegmentedControl, SegmentedControlIndicator, SegmentedControlItem, Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="hero-request" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="hero-request" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="hero-request-layout">
         <div data-slot="hero-request-copy">
           <h1>{{ state().heading }}</h1>

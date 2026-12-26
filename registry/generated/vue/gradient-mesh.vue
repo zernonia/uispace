@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="gradient-mesh" ref="root">
+  <div data-slot="gradient-mesh" data-us="" ref="root">
     <canvas data-slot="gradient-mesh-canvas" aria-hidden="true"></canvas>
     <div data-slot="gradient-mesh-content">
       <slot>

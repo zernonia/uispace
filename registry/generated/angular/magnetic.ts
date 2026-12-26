@@ -8,7 +8,7 @@ import { createMagnetic } from '@uispace/core/magnetic'
   selector: 'us-magnetic',
   host: { style: 'display: contents' },
   template: `
-    <span data-slot="magnetic" [attr.class]="hostClass()">
+    <span data-slot="magnetic" data-us [attr.class]="hostClass()">
       <span data-slot="magnetic-content">
         <ng-content>
 

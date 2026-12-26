@@ -26,7 +26,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <a data-slot="announcement" ref="root" :href="state.href ?? '#'">
+  <a data-slot="announcement" data-us="" ref="root" :href="state.href ?? '#'">
     <span data-slot="announcement-tag">
       <slot name="tag">
 

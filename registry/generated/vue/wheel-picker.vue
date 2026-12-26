@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="wheel-picker" role="group" ref="root" :aria-label="state.label">
+  <div data-slot="wheel-picker" role="group" data-us="" ref="root" :aria-label="state.label">
     <div v-for="c in state.columns" :key="c.id" data-slot="wheel-picker-column" role="spinbutton" tabindex="0" aria-valuemin="0" :data-id="c.id" :aria-label="c.label" :aria-valuenow="c.index" :aria-valuemax="c.last" :aria-valuetext="c.text">
       <div data-slot="wheel-picker-drum" aria-hidden="true">
         <span v-for="o in c.options" :key="o.id" data-slot="wheel-picker-option" :data-active="o.on ? '' : undefined" :style="{ '--i': o.i }">{{ o.label }}</span>

@@ -28,7 +28,7 @@
   })
 </script>
 
-<div data-slot="halftone" bind:this={root} class={className}>
+<div data-slot="halftone" data-us="" bind:this={root} class={className}>
   <canvas data-slot="halftone-canvas" aria-hidden="true"></canvas>
   <div data-slot="halftone-content">{@render children?.()}</div>
 </div>

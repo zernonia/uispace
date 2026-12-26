@@ -35,7 +35,7 @@
   })
 </script>
 
-<section data-slot="podcast-episodes" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="podcast-episodes" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="podcast-episodes-head">
     <p data-slot="block-eyebrow">{view.show}</p>
     <h2>{view.heading}</h2>

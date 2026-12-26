@@ -37,7 +37,7 @@ export function ScrollBeam(props: ScrollBeamProps) {
   })
 
   return (
-    <div data-slot="scroll-beam" ref={root} class={props.class}>
+    <div data-slot="scroll-beam" data-us="" ref={root} class={props.class}>
       <svg data-slot="scroll-beam-line" aria-hidden="true" width="40" height={state().height}>
         <path data-slot="scroll-beam-track" d={state().d}></path>
         <path data-slot="scroll-beam-light" d={state().d}></path>

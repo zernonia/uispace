@@ -40,7 +40,7 @@
   })
 </script>
 
-<section data-slot="product-grid" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="product-grid" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="product-grid-head">
     <div><h2>{view.heading}</h2><p>{view.subheading}</p></div>
     <RadioGroup data-part="product-grid-sort" data-variant="chips" aria-label="Sort" value={view.sortPick} onValueChange={($value: any) => controller.sort($value)}>

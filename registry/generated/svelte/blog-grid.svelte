@@ -38,7 +38,7 @@
   })
 </script>
 
-<section data-slot="blog-grid" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="blog-grid" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
   <div data-slot="blog-grid-chips" role="group" aria-label="Categories">
     {#each view.chips as c (c.id)}

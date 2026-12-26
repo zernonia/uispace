@@ -12,7 +12,7 @@ import { CommentThread } from './comment-thread'
   imports: [ReactionBar, Clipboard, CommentThread],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="social-post" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="social-post" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>

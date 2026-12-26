@@ -33,7 +33,7 @@
   })
 </script>
 
-<section data-slot="features-bento" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="features-bento" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
   <div data-slot="features-bento-grid">
     {#each view.items as t (t.id)}

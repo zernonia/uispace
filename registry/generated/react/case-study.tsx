@@ -41,7 +41,7 @@ export function CaseStudy(props: CaseStudyProps) {
   }, [controller])
 
   return (
-    <section data-slot="case-study" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className} style={{ '--hue': state.hue } as CSSProperties}>
+    <section data-slot="case-study" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className} style={{ '--hue': state.hue } as CSSProperties}>
       <div data-slot="case-study-card">
         <div data-slot="case-study-quote">
           <p data-slot="case-study-company"><i aria-hidden="true">{state.mark}</i>{state.company}</p>

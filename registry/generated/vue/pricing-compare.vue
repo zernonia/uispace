@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="pricing-compare" data-block="" ref="root">
+  <section data-slot="pricing-compare" data-block="" data-us="" ref="root">
     <header data-slot="block-head"><h2>{{ state.title }}</h2></header>
     <div data-slot="pricing-compare-scroll" tabindex="0" role="region" :aria-label="state.title">
       <table data-slot="pricing-compare-table">

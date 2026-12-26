@@ -26,7 +26,7 @@ export function HexGrid(props: HexGridProps) {
   }, [controller])
 
   return (
-    <div data-slot="hex-grid" ref={root} className={props.className}>
+    <div data-slot="hex-grid" data-us="" ref={root} className={props.className}>
       <canvas data-slot="hex-grid-canvas" aria-hidden="true"></canvas>
       <div data-slot="hex-grid-content">{props.children}</div>
     </div>

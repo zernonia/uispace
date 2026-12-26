@@ -25,7 +25,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="spotlight" ref="root">
+  <div data-slot="spotlight" data-us="" ref="root">
     <article v-for="item in state.items" :key="item.id" data-slot="spotlight-card">
       <span v-if="item.icon" data-slot="spotlight-icon" aria-hidden="true" :data-hue="item.hue === undefined ? undefined : ''" :style="{ '--hue': item.hue ?? 0 }">{{ item.icon ?? '' }}</span>
       <h3 data-slot="spotlight-title">{{ item.title }}</h3>

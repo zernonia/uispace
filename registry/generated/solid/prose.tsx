@@ -28,6 +28,6 @@ export function Prose(props: ProseProps) {
   })
 
   return (
-    <div data-slot="prose" ref={root} class={props.class}>{props.children}</div>
+    <div data-slot="prose" data-us="" ref={root} class={props.class}>{props.children}</div>
   )
 }

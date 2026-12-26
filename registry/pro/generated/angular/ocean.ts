@@ -8,7 +8,7 @@ import { createOcean } from '@uispace/pro/ocean'
   selector: 'us-ocean',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="ocean" [attr.class]="hostClass()">
+    <div data-slot="ocean" data-us [attr.class]="hostClass()">
       <canvas data-slot="ocean-canvas" aria-hidden="true"></canvas>
       <div data-slot="ocean-content">
         <ng-content>

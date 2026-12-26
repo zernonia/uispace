@@ -38,7 +38,7 @@
   })
 </script>
 
-<div data-slot="split-flap" role="group" bind:this={root} aria-label={view.label} class={className} style:--cols={view.columns}>
+<div data-slot="split-flap" role="group" data-us="" bind:this={root} aria-label={view.label} class={className} style:--cols={view.columns}>
   <p data-slot="sr-only" aria-live="polite">{view.text}</p>
   {#each view.rows as r (r.id)}
     <div data-slot="split-flap-row" aria-hidden="true">

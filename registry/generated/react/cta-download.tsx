@@ -39,7 +39,7 @@ export function CtaDownload(props: CtaDownloadProps) {
   }, [controller])
 
   return (
-    <section data-slot="cta-download" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="cta-download" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <div data-slot="cta-download-panel">
         <div data-slot="cta-download-icon" aria-hidden="true"><b>{state.mark}</b></div>
         <div data-slot="cta-download-copy">

@@ -27,5 +27,5 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <time data-slot="relative-time" ref="root" :datetime="state.iso" :title="state.title">{{ state.text }}</time>
+  <time data-slot="relative-time" data-us="" ref="root" :datetime="state.iso" :title="state.title">{{ state.text }}</time>
 </template>

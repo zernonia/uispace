@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="log-viewer" ref="root">
+  <section data-slot="log-viewer" data-us="" ref="root">
     <header data-slot="log-viewer-head">
       <b>{{ state.heading }}</b>
       <div data-slot="log-viewer-levels" role="group" aria-label="Level">

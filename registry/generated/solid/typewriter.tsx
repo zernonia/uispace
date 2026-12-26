@@ -29,7 +29,7 @@ export function Typewriter(props: TypewriterProps) {
   })
 
   return (
-    <span data-slot="typewriter" ref={root} data-typing={state().typing ? '' : undefined} class={props.class}>
+    <span data-slot="typewriter" data-us="" ref={root} data-typing={state().typing ? '' : undefined} class={props.class}>
       <span data-slot="typewriter-text">{state().text}</span>
       <span data-slot="typewriter-caret" aria-hidden="true"></span>
     </span>

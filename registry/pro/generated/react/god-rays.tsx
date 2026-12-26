@@ -26,7 +26,7 @@ export function GodRays(props: GodRaysProps) {
   }, [controller])
 
   return (
-    <div data-slot="god-rays" ref={root} className={props.className}>
+    <div data-slot="god-rays" data-us="" ref={root} className={props.className}>
       <canvas data-slot="god-rays-canvas" aria-hidden="true"></canvas>
       <div data-slot="god-rays-content">{props.children}</div>
     </div>

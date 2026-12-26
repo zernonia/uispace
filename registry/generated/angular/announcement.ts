@@ -9,7 +9,7 @@ import { createAnnouncement } from '@uispace/core/announcement'
   selector: 'us-announcement',
   host: { style: 'display: contents' },
   template: `
-    <a data-slot="announcement" [attr.href]="state().href ?? '#'" [attr.class]="hostClass()">
+    <a data-slot="announcement" data-us [attr.href]="state().href ?? '#'" [attr.class]="hostClass()">
       <span data-slot="announcement-tag">
         <ng-content select="[slot=tag]">
 

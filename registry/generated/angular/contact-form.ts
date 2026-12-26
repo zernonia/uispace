@@ -8,7 +8,7 @@ import { createContactForm, type ContactDetail } from '@uispace/core/blocks/cont
   selector: 'us-contact-form',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="contact-form" data-block [attr.class]="hostClass()">
+    <section data-slot="contact-form" data-block data-us [attr.class]="hostClass()">
       <div data-slot="contact-form-layout">
         <div data-slot="contact-form-info">
           <h2>{{ state().title }}</h2>

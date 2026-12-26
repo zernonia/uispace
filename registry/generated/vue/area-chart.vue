@@ -34,7 +34,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure data-slot="area-chart" ref="root">
+  <figure data-slot="area-chart" data-us="" ref="root">
     <div data-slot="area-chart-legend" role="group" aria-label="Series">
       <button v-for="l in state.legend" :key="l.id" type="button" data-slot="area-chart-legend-item" :aria-pressed="l.on ? 'true' : 'false'" @click="controller.toggle(l.id)" :style="{ '--c': l.color }">
         <span data-slot="area-chart-swatch" aria-hidden="true"></span>

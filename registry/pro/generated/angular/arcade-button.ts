@@ -8,7 +8,7 @@ import { createArcadeButton } from '@uispace/pro/arcade-button'
   selector: 'us-arcade-button',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="arcade-button" [attr.class]="hostClass()">
+    <div data-slot="arcade-button" data-us [attr.class]="hostClass()">
       <canvas data-slot="arcade-button-canvas" aria-hidden="true"></canvas>
       <div data-slot="arcade-button-content">
         <ng-content>

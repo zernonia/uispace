@@ -8,7 +8,7 @@ import { createDitherGradient } from '@uispace/pro/dither-gradient'
   selector: 'us-dither-gradient',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="dither-gradient" [attr.class]="hostClass()">
+    <div data-slot="dither-gradient" data-us [attr.class]="hostClass()">
       <canvas data-slot="dither-gradient-canvas" aria-hidden="true"></canvas>
       <div data-slot="dither-gradient-content">
         <ng-content>

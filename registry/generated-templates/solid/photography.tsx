@@ -12,7 +12,7 @@ import { footer, nav, offers, stories, ways, words, theme } from './content'
 // Photographer portfolio: Afterlight, a landscape photographer: a dusky serif page opening on a low sun over water, stories with a featured cover, prints and workshops in a bento, kind words and a contact half beside a paper boat in the rain.
 export function PhotographyPage() {
   return (
-    <main data-template="photography" data-us-scheme="dark" style={theme}>
+    <main data-template="photography" data-us="" data-us-scheme="dark" style={theme}>
       <div data-slot="template-section"><Navbar brand={'Afterlight'} links={nav} value={'stories'} cta={'Shop prints'} /></div>
       <div data-slot="template-section" data-backdrop="horizon-sun">
         <HorizonSun speed={0.5} />

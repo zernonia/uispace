@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure data-slot="candlestick-chart" ref="root">
+  <figure data-slot="candlestick-chart" data-us="" ref="root">
     <div data-slot="candlestick-chart-plot" tabindex="0" role="application" aria-roledescription="chart" :aria-label="state.summary">
       <span v-for="tick in state.ticks" :key="tick.id" data-slot="candlestick-chart-tick" aria-hidden="true" :style="{ '--y': tick.y + '%' }">{{ tick.label }}</span>
       <div data-slot="candlestick-chart-candles" aria-hidden="true">

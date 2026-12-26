@@ -8,7 +8,7 @@ import { createBrowserTabs, type BrowserTab } from '@uispace/core/browser-tabs'
   selector: 'us-browser-tabs',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="browser-tabs" [attr.class]="hostClass()">
+    <div data-slot="browser-tabs" data-us [attr.class]="hostClass()">
       <div data-slot="browser-tabs-strip">
         <span data-slot="browser-tabs-lights" aria-hidden="true"><i></i><i></i><i></i></span>
         <div data-slot="browser-tabs-list" role="tablist" aria-label="Tabs">

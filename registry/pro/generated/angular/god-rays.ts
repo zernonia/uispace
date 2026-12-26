@@ -8,7 +8,7 @@ import { createGodRays } from '@uispace/pro/god-rays'
   selector: 'us-god-rays',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="god-rays" [attr.class]="hostClass()">
+    <div data-slot="god-rays" data-us [attr.class]="hostClass()">
       <canvas data-slot="god-rays-canvas" aria-hidden="true"></canvas>
       <div data-slot="god-rays-content">
         <ng-content>

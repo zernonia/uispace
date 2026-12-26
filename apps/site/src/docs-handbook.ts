@@ -666,6 +666,21 @@ export const card = style({ borderRadius: 0, marginTop: 24 })
 @layer bootstrap, uispace-helpers, ui-sdk, uispace;
 @import "bootstrap/dist/css/bootstrap.css" layer(bootstrap);
 @import "@uispace/theme";`
+  const scoped = `@layer theme, base, uispace-helpers, ui-sdk, uispace, components, utilities;
+@import "tailwindcss";
+@import "@nuxt/ui";               /* or your shadcn setup */
+@import "@uispace/theme/scoped";`
+  const accent = `/* shadcn/ui */
+[data-us] {
+  --ui-primary: var(--primary);
+  --ui-primary-foreground: var(--primary-foreground);
+  --ui-radius: var(--radius);
+}
+
+/* Nuxt UI */
+[data-us] { --ui-primary: var(--ui-color-primary-500); }`
+  const shot = (src: string, title: string, note: string) => `<figure class="hb-beside-shot"><img src="/beside/${src}.webp" width="640" height="470" alt="${title}: ${note}" decoding="async"><figcaption><b>${title}</b> ${note}</figcaption></figure>`
+  const beside = `<div class="hb-beside">${shot('shadcn-theme', '@uispace/theme', 'restyles the shadcn/ui components on the page')}${shot('shadcn-scoped', '@uispace/theme/scoped', 'leaves them exactly as they were')}</div>`
   return page('hb-css-frameworks', `
     ${head('CSS frameworks', 'uispace works beside Tailwind CSS, UnoCSS, Panda CSS, StyleX, vanilla-extract, CSS Modules and Bootstrap. One rule covers them all: a framework\'s reset goes below the theme, its utilities above it.')}
     ${stacks}
@@ -679,6 +694,14 @@ export const card = style({ borderRadius: 0, marginTop: 24 })
     ${h2('wind', 'Tailwind CSS', 'tailwind')}
     ${p('Tailwind v4 declares <code>theme</code>, <code>base</code>, <code>components</code> and <code>utilities</code>, with Preflight, its reset, in <code>base</code> (<a href="https://tailwindcss.com/docs/preflight">Tailwind docs</a>). Declare the order once, then utilities in a component\'s <code>className</code> win:')}
     ${snippet(tw, 'app.css')}
+    ${h2('blocks', 'Beside shadcn/ui, Nuxt UI and other libraries', 'beside')}
+    ${p('Component libraries name their parts with <code>data-slot</code> as well, and Nuxt UI shares some <code>--ui-*</code> variables. <code>@uispace/theme</code> dresses every part it knows by name, so there it would restyle theirs too. Import the scoped theme instead: the same look, inside uispace components only.')}
+    ${beside}
+    ${snippet(scoped, 'app.css')}
+    ${p('The shadcn CLIs add this line for you. Import one of the two, never both: if an earlier version added <code>@uispace/theme</code>, take that line out and add your uispace components again, since the scoped theme finds them by the <code>data-us</code> on their root.')}
+    ${p('Its variables live on <code>[data-us]</code> rather than <code>:root</code>, which leaves the page\'s own alone. That is also where uispace can take your app\'s colours:')}
+    ${snippet(accent, 'app.css')}
+    ${p('It turns dark with the page, by <code>color-scheme</code>, a <code>dark</code> class or <code>data-theme="dark"</code>. UI SDK parts you write yourself are styled inside any element with <code>data-us</code>; for a popup, which opens at the end of the page, put <code>data-us</code> on the popup.')}
     ${h2('layers', 'UnoCSS', 'unocss')}
     ${p('UnoCSS writes plain, unlayered CSS by default, so its reset beats the theme. Turn on <code>outputToCssLayers</code> and its layers become CSS layers you can order (<a href="https://unocss.dev/config/layers">UnoCSS docs</a>); with <code>presetWind4</code> they are <code>properties</code>, <code>theme</code> and <code>base</code> under the theme, <code>shortcuts</code> and <code>default</code> (the utilities) over it.')}
     ${snippet(unoCfg, 'uno.config.ts')}

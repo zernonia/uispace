@@ -33,7 +33,7 @@ export function FilterBuilder(props: FilterBuilderProps) {
   }, [controller])
 
   return (
-    <section data-slot="filter-builder" role="group" aria-label="Filters" ref={root} className={props.className}>
+    <section data-slot="filter-builder" role="group" aria-label="Filters" data-us="" ref={root} className={props.className}>
       <ul data-slot="filter-builder-rows">
         {state.rows.map((r) => (
           <li key={r.id} data-slot="filter-builder-row" data-level={r.level} data-start={r.start} data-end={r.end}>

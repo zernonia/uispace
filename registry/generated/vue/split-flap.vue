@@ -33,7 +33,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="split-flap" role="group" ref="root" :aria-label="state.label" :style="{ '--cols': state.columns }">
+  <div data-slot="split-flap" role="group" data-us="" ref="root" :aria-label="state.label" :style="{ '--cols': state.columns }">
     <p data-slot="sr-only" aria-live="polite">{{ state.text }}</p>
     <div v-for="r in state.rows" :key="r.id" data-slot="split-flap-row" aria-hidden="true">
       <span v-for="c in r.cells" :key="c.id" data-slot="split-flap-cell" :data-cell="c.id">

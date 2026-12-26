@@ -33,7 +33,7 @@ export function IntegrationsGrid(props: IntegrationsGridProps) {
   }, [controller])
 
   return (
-    <section data-slot="integrations-grid" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="integrations-grid" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <header data-slot="block-head"><h2>{state.title}</h2><p>{state.subtitle}</p></header>
       <div data-slot="integrations-grid-toolbar">
         <div data-slot="integrations-grid-field">

@@ -8,7 +8,7 @@ import { createRatioSlider } from '@uispace/core/ratio-slider'
   selector: 'us-ratio-slider',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="ratio-slider" [attr.data-disabled]="state().disabled ? '' : undefined" [attr.data-compact-left]="state().compactLeft ? '' : undefined" [attr.data-compact-right]="state().compactRight ? '' : undefined" [attr.class]="hostClass()">
+    <div data-slot="ratio-slider" data-us [attr.data-disabled]="state().disabled ? '' : undefined" [attr.data-compact-left]="state().compactLeft ? '' : undefined" [attr.data-compact-right]="state().compactRight ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="ratio-slider-bar">
         <div data-slot="ratio-slider-left">
           <span data-slot="ratio-slider-label">

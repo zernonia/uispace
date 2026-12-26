@@ -8,7 +8,7 @@ import { createTileMap, type MapMarker, type LngLat, type MapInstance } from '@u
   selector: 'us-tile-map',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="tile-map" role="group" [attr.aria-label]="state().summary" [attr.data-ready]="state().ready ? '' : undefined" [attr.class]="hostClass()">
+    <div data-slot="tile-map" role="group" data-us [attr.aria-label]="state().summary" [attr.data-ready]="state().ready ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="tile-map-canvas"></div>
       <div data-slot="tile-map-controls">
         <button type="button" aria-label="Zoom in" [disabled]="state().zoomedIn" (click)="controller.zoomIn()">

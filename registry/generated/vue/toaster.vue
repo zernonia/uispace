@@ -25,7 +25,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="toaster" aria-label="Notifications" aria-live="polite" ref="root" :data-expanded="state.expanded ? '' : undefined">
+  <section data-slot="toaster" aria-label="Notifications" aria-live="polite" data-us="" ref="root" :data-expanded="state.expanded ? '' : undefined">
     <div v-for="item in state.toasts" :key="item.id" data-slot="toaster-toast" role="status" :data-toast-id="item.id" :data-leaving="item.leaving ? '' : undefined">
       <div data-slot="toaster-toast-title">{{ item.title }}</div>
       <div v-if="item.description" data-slot="toaster-toast-description">{{ item.description }}</div>

@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="galaxy" bind:this={root} class={className}>
+<div data-slot="galaxy" data-us="" bind:this={root} class={className}>
   <canvas data-slot="galaxy-canvas" aria-hidden="true"></canvas>
   <div data-slot="galaxy-content">{@render children?.()}</div>
 </div>

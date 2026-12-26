@@ -8,7 +8,7 @@ import { createLighthouse } from '@uispace/pro/lighthouse'
   selector: 'us-lighthouse',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="lighthouse" [attr.class]="hostClass()">
+    <div data-slot="lighthouse" data-us [attr.class]="hostClass()">
       <canvas data-slot="lighthouse-canvas" aria-hidden="true"></canvas>
       <div data-slot="lighthouse-content">
         <ng-content>

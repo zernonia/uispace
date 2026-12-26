@@ -31,7 +31,7 @@ export function MiniCalendar(props: MiniCalendarProps) {
   }, [controller])
 
   return (
-    <div data-slot="mini-calendar" ref={root} className={props.className}>
+    <div data-slot="mini-calendar" data-us="" ref={root} className={props.className}>
       <div data-slot="mini-calendar-head">
         <span data-slot="mini-calendar-month" aria-live="polite">{state.month}</span>
         <div data-slot="mini-calendar-nav">

@@ -37,7 +37,7 @@ export function PersonaGroup(props: PersonaGroupProps) {
   })
 
   return (
-    <ul data-slot="persona-group" ref={root} aria-label={state().label} class={props.class}>
+    <ul data-slot="persona-group" data-us="" ref={root} aria-label={state().label} class={props.class}>
       <For each={state().items} keyed={(one: any) => one.id}>
         {(one$: () => any) => (
           <li>

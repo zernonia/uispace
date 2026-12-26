@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="toc" ref="root">
+  <div data-slot="toc" data-us="" ref="root">
     <div data-slot="toc-content" tabindex="0">
       <slot>
 

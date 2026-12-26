@@ -30,7 +30,7 @@
   })
 </script>
 
-<figure data-slot="waterfall-chart" bind:this={root} class={className}>
+<figure data-slot="waterfall-chart" data-us="" bind:this={root} class={className}>
   <div data-slot="waterfall-chart-key" aria-hidden="true">
     <span data-kind="up">{'Increase'}</span>
     <span data-kind="down">{'Decrease'}</span>

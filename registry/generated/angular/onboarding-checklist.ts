@@ -8,7 +8,7 @@ import { createOnboardingChecklist, type OnboardingTask } from '@uispace/core/on
   selector: 'us-onboarding-checklist',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="onboarding-checklist" [attr.data-finished]="state().finished ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="onboarding-checklist" data-us [attr.data-finished]="state().finished ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="onboarding-checklist-head">
         <span data-slot="onboarding-checklist-ring" aria-hidden="true" [style.--pct]="state().pct"></span>
         <div>

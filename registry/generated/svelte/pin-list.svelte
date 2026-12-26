@@ -29,7 +29,7 @@
   })
 </script>
 
-<div data-slot="pin-list" bind:this={root} class={className}>
+<div data-slot="pin-list" data-us="" bind:this={root} class={className}>
   {#if view.pinned.length}
     <p data-slot="pin-list-heading">Pinned</p>
   {/if}

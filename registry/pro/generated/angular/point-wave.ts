@@ -8,7 +8,7 @@ import { createPointWave } from '@uispace/pro/point-wave'
   selector: 'us-point-wave',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="point-wave" [attr.class]="hostClass()">
+    <div data-slot="point-wave" data-us [attr.class]="hostClass()">
       <canvas data-slot="point-wave-canvas" aria-hidden="true"></canvas>
       <div data-slot="point-wave-content">
         <ng-content>

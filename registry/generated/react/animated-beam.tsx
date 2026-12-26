@@ -28,7 +28,7 @@ export function AnimatedBeam(props: AnimatedBeamProps) {
   }, [controller])
 
   return (
-    <div data-slot="animated-beam" ref={root} className={props.className}>
+    <div data-slot="animated-beam" data-us="" ref={root} className={props.className}>
       <svg data-slot="animated-beam-paths" aria-hidden="true" viewBox={'0 0 ' + state.width + ' ' + state.height}>
         {state.paths.map((p) => (
           <g key={p.id}>

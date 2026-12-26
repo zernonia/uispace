@@ -8,7 +8,7 @@ import { createUsageMeter, type Usage } from '@uispace/core/usage-meter'
   selector: 'us-usage-meter',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="usage-meter" [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="usage-meter" data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="usage-meter-head">
         <div>
           <h3>{{ state().plan }}</h3>

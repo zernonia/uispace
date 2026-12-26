@@ -26,7 +26,7 @@ export function VoxelWave(props: VoxelWaveProps) {
   }, [controller])
 
   return (
-    <div data-slot="voxel-wave" ref={root} className={props.className}>
+    <div data-slot="voxel-wave" data-us="" ref={root} className={props.className}>
       <canvas data-slot="voxel-wave-canvas" aria-hidden="true"></canvas>
       <div data-slot="voxel-wave-content">{props.children}</div>
     </div>

@@ -13,7 +13,7 @@ import { crew, devlog, footer, games, roles, words, theme } from './content'
 // Indie game studio: Pixel Forge, a four-person game studio: a synthwave terrain hero with a rotating word, games in tabs, flip-card team, open roles, the devlog and a newsletter over a wave of voxels.
 export function GameStudioPage() {
   return (
-    <main data-template="game-studio" data-us-scheme="dark" style={theme as CSSProperties}>
+    <main data-template="game-studio" data-us="" data-us-scheme="dark" style={theme as CSSProperties}>
       <div data-slot="template-section"><Navbar brand={'PIXEL FORGE'} links={[{ id: 'games', label: 'Games' }, { id: 'devlog', label: 'Devlog' }, { id: 'jobs', label: 'Jobs' }]} value={'games'} cta={'Wishlist Neon Drift'} /></div>
       <div data-slot="template-section" data-backdrop="synth-terrain">
         <SynthTerrain />

@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="isometric-city" bind:this={root} class={className}>
+<div data-slot="isometric-city" data-us="" bind:this={root} class={className}>
   <canvas data-slot="isometric-city-canvas" aria-hidden="true"></canvas>
   <div data-slot="isometric-city-content">{@render children?.()}</div>
 </div>

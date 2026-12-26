@@ -8,7 +8,7 @@ import { createPlasma } from '@uispace/pro/plasma'
   selector: 'us-plasma',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="plasma" [attr.class]="hostClass()">
+    <div data-slot="plasma" data-us [attr.class]="hostClass()">
       <canvas data-slot="plasma-canvas" aria-hidden="true"></canvas>
       <div data-slot="plasma-content">
         <ng-content>

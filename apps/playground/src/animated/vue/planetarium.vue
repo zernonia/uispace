@@ -16,7 +16,7 @@ import { compare, exhibits, footer, nav, shows, team, tiers, theme } from '../te
 
 <template>
   <div data-slot="template-page">
-    <main data-template="planetarium" data-us-scheme="dark" :style="theme">
+    <main data-template="planetarium" data-us="" data-us-scheme="dark" :style="theme">
       <div data-slot="template-section"><Navbar :brand="'Orrery'" :links="nav" :value="'shows'" :cta="'Book tickets'" /></div>
       <div data-slot="template-section" data-backdrop="orrery">
         <Orrery :speed="0.5" />

@@ -8,7 +8,7 @@ import { createDnaHelix } from '@uispace/pro/dna-helix'
   selector: 'us-dna-helix',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="dna-helix" [attr.class]="hostClass()">
+    <div data-slot="dna-helix" data-us [attr.class]="hostClass()">
       <canvas data-slot="dna-helix-canvas" aria-hidden="true"></canvas>
       <div data-slot="dna-helix-content">
         <ng-content>

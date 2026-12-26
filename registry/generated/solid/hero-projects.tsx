@@ -50,7 +50,7 @@ export function HeroProjects(props: HeroProjectsProps) {
   })
 
   return (
-    <section data-slot="hero-projects" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
+    <section data-slot="hero-projects" data-block="" data-us="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <div data-slot="hero-projects-side">
         <h1>{state().heading}</h1>
         <Show when={state().subheading}>

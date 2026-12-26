@@ -57,7 +57,7 @@ export function PricingSingle(props: PricingSingleProps) {
   })
 
   return (
-    <section data-slot="pricing-single" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
+    <section data-slot="pricing-single" data-block="" data-us="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <div data-slot="pricing-single-card">
         <div data-slot="pricing-single-main">
           <h2>{state().plan}</h2>

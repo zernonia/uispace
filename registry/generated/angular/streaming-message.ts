@@ -8,7 +8,7 @@ import { createStreamingMessage } from '@uispace/core/streaming-message'
   selector: 'us-streaming-message',
   host: { style: 'display: contents' },
   template: `
-    <article data-slot="streaming-message" [attr.data-busy]="state().busy ? '' : undefined" [attr.aria-busy]="state().busy ? 'true' : 'false'" [attr.class]="hostClass()">
+    <article data-slot="streaming-message" data-us [attr.data-busy]="state().busy ? '' : undefined" [attr.aria-busy]="state().busy ? 'true' : 'false'" [attr.class]="hostClass()">
       <div data-slot="streaming-message-text"></div>
       <footer data-slot="streaming-message-actions" [inert]="state().busy ? true : undefined">
         @if (state().many) {

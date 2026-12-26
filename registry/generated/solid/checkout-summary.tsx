@@ -42,7 +42,7 @@ export function CheckoutSummary(props: CheckoutSummaryProps) {
   })
 
   return (
-    <section data-slot="checkout-summary" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
+    <section data-slot="checkout-summary" data-block="" data-us="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <div data-slot="checkout-summary-grid" data-done={state().done ? '' : undefined}>
         <div data-slot="checkout-summary-main">
           <Show when={!state().done} fallback={<div data-slot="checkout-summary-done" role="status">

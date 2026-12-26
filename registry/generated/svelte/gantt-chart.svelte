@@ -44,7 +44,7 @@
   })
 </script>
 
-<section data-slot="gantt-chart" bind:this={root} aria-label={view.label} data-dragging={view.dragging} data-scale={view.scale} class={className}>
+<section data-slot="gantt-chart" data-us="" bind:this={root} aria-label={view.label} data-dragging={view.dragging} data-scale={view.scale} class={className}>
   <header data-slot="gantt-chart-bar-top">
     <h3>{view.label}</h3>
     <span>{view.range}</span>

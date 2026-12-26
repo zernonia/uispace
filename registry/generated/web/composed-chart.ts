@@ -59,6 +59,7 @@ export class ComposedChartElement extends HTMLElement {
     let root!: HTMLElement
     const n0 = document.createElement('figure')
     n0.setAttribute('data-slot', "composed-chart")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('div')
     n1.setAttribute('data-slot', "composed-chart-legend")

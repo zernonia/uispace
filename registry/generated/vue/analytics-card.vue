@@ -36,7 +36,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <article data-slot="analytics-card" ref="root">
+  <article data-slot="analytics-card" data-us="" ref="root">
     <header data-slot="analytics-card-head">
       <small>{{ state.label }}</small>
       <p>

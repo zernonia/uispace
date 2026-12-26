@@ -31,7 +31,7 @@ export function CommitList(props: CommitListProps) {
   }, [controller])
 
   return (
-    <section data-slot="commit-list" ref={root} className={props.className}>
+    <section data-slot="commit-list" data-us="" ref={root} className={props.className}>
       <header data-slot="commit-list-head">
         <span data-slot="commit-list-branch">{state.branch}</span>
         <small>{state.count}</small>

@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="shatter-sphere" bind:this={root} class={className}>
+<div data-slot="shatter-sphere" data-us="" bind:this={root} class={className}>
   <canvas data-slot="shatter-sphere-canvas" aria-hidden="true"></canvas>
   <div data-slot="shatter-sphere-content">{@render children?.()}</div>
 </div>

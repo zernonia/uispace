@@ -14,7 +14,7 @@ import { bento, faqs, footer, invites, nav, screens, testimonials, week, themeSt
   selector: 'app-product-launch',
   imports: [Navbar, HeroCalendar, FeaturesShowcase, BentoProduct, TestimonialsGrid, FaqSplit, CtaCountdown, FooterColumns],
   template: `
-    <main data-template="product-launch" data-us-scheme="light" [attr.style]="themeStyle">
+    <main data-template="product-launch" data-us="" data-us-scheme="light" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-navbar [brand]="'Halo'" [links]="nav" [value]="'whats-new'" [cta]="'Get notified'"></us-navbar></div>
       <div data-slot="template-section"><us-hero-calendar [heading]="'A calendar that protects your time'" [days]="['Mon', 'Tue', 'Wed', 'Thu', 'Fri']" [events]="week" [subheading]="'Mark the hours you need to think. Halo 2.0 moves meetings around them, and tells everyone why.'" [button]="'Get notified'" [note]="'One email, the minute it’s live. Free for everyone on Halo 1.'" [invites]="invites" [invite]="'Send it a meeting'" [hint]="'Drag a meeting onto a focus block.'" [moved]="'{title} moved to {when}. {who} knows why.'"></us-hero-calendar></div>
       <div data-slot="template-section"><us-features-showcase [title]="'Three things your calendar never did'" [items]="screens" [subtitle]="'Pick one, or let it play.'" [interval]="5000"></us-features-showcase></div>

@@ -45,7 +45,7 @@ export function PricingToggle(props: PricingToggleProps) {
   })
 
   return (
-    <section data-slot="pricing-toggle" data-block="" ref={root} class={props.class}>
+    <section data-slot="pricing-toggle" data-block="" data-us="" ref={root} class={props.class}>
       <header data-slot="block-head"><h2>{state().title}</h2><p>{state().subtitle}</p></header>
       <Show when={state().periods}>
         <SegmentedControl data-part="pricing-toggle-switch" aria-label="Billing period" data-yearly={state().yearly ? '' : undefined} value={state().yearly ? 'yearly' : 'monthly'} onValueChange={($value: any) => controller.toggle($value === 'yearly')}>

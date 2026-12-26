@@ -35,7 +35,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="banner-announcement" data-block="" aria-label="Announcement" ref="root" :data-closing="state.closing ? '' : undefined" :data-closed="state.closed ? '' : undefined">
+  <section data-slot="banner-announcement" data-block="" aria-label="Announcement" data-us="" ref="root" :data-closing="state.closing ? '' : undefined" :data-closed="state.closed ? '' : undefined">
     <div v-if="!state.closed" data-slot="banner-announcement-fold">
       <div data-slot="banner-announcement-bar">
         <span v-if="state.tag" data-slot="banner-announcement-tag">{{ state.tag }}</span>

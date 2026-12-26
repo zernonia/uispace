@@ -32,7 +32,7 @@
   })
 </script>
 
-<section data-slot="onboarding-checklist" bind:this={root} data-finished={view.finished ? '' : undefined} class={className}>
+<section data-slot="onboarding-checklist" data-us="" bind:this={root} data-finished={view.finished ? '' : undefined} class={className}>
   <header data-slot="onboarding-checklist-head">
     <span data-slot="onboarding-checklist-ring" aria-hidden="true" style:--pct={view.pct}></span>
     <div><h3>{view.heading}</h3><small>{view.count} done</small></div>

@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="snow-globe" bind:this={root} class={className}>
+<div data-slot="snow-globe" data-us="" bind:this={root} class={className}>
   <canvas data-slot="snow-globe-canvas" aria-hidden="true"></canvas>
   <div data-slot="snow-globe-content">{@render children?.()}</div>
 </div>

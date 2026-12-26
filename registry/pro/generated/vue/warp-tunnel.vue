@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="warp-tunnel" ref="root">
+  <div data-slot="warp-tunnel" data-us="" ref="root">
     <canvas data-slot="warp-tunnel-canvas" aria-hidden="true"></canvas>
     <div data-slot="warp-tunnel-content">
       <slot>

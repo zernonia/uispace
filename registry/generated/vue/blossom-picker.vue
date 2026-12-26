@@ -37,7 +37,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="blossom-picker" ref="root" :data-closed="state.open ? undefined : ''" :style="{ '--blossom': state.color, '--blossom-base': state.base, '--blossom-light': state.light, '--blossom-dark': state.dark, '--blossom-thumb': state.thumb }">
+  <div data-slot="blossom-picker" data-us="" ref="root" :data-closed="state.open ? undefined : ''" :style="{ '--blossom': state.color, '--blossom-base': state.base, '--blossom-light': state.light, '--blossom-dark': state.dark, '--blossom-thumb': state.thumb }">
     <div data-slot="blossom-picker-flower" role="radiogroup" aria-label="Colour">
       <button v-for="x in state.petals" :key="x.id" type="button" data-slot="blossom-picker-petal" role="radio" :aria-hidden="state.open ? undefined : 'true'" :data-ring="x.ring" :aria-checked="x.on ? 'true' : 'false'" :aria-label="x.label" :title="x.label" :tabindex="x.tab" @click="controller.pick(x.i)" :style="{ '--angle': x.angle, '--petal': x.color, '--din': x.din, '--dout': x.dout }"></button>
     </div>

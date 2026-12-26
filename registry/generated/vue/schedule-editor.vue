@@ -35,7 +35,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="schedule-editor" role="group" ref="root" :aria-label="state.label">
+  <section data-slot="schedule-editor" role="group" data-us="" ref="root" :aria-label="state.label">
     <div data-slot="schedule-editor-row">
       <span data-slot="schedule-editor-label">Every</span>
       <SegmentedControl data-part="schedule-editor-every" aria-label="Repeat every" :value="state.every" @value-change="($value: any) => controller.repeat($value)">

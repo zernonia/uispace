@@ -26,7 +26,7 @@ export function UptimeBars(props: UptimeBarsProps) {
   }, [controller])
 
   return (
-    <section data-slot="uptime-bars" ref={root} data-visible={state.visible ? '' : undefined} data-warm={state.warm ? '' : undefined} className={props.className}>
+    <section data-slot="uptime-bars" data-us="" ref={root} data-visible={state.visible ? '' : undefined} data-warm={state.warm ? '' : undefined} className={props.className}>
       <header data-slot="uptime-bars-head" data-ok={state.ok ? '' : undefined}><span aria-hidden="true"></span><b>{state.all}</b></header>
       {state.services.map((s) => (
         <div key={s.id} data-slot="uptime-bars-service">

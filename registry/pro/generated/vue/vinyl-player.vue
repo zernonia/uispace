@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="vinyl-player" ref="root">
+  <div data-slot="vinyl-player" data-us="" ref="root">
     <canvas data-slot="vinyl-player-canvas" aria-hidden="true"></canvas>
     <div data-slot="vinyl-player-content">
       <slot>

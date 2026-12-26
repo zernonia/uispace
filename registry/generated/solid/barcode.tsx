@@ -38,7 +38,7 @@ export function Barcode(props: BarcodeProps) {
   })
 
   return (
-    <figure data-slot="barcode" ref={root} data-invalid={state().ok ? undefined : ''} class={props.class}>
+    <figure data-slot="barcode" data-us="" ref={root} data-invalid={state().ok ? undefined : ''} class={props.class}>
       <Show when={state().ok} fallback={<p data-slot="barcode-error" role="alert">{state().label}</p>}>
         <svg data-slot="barcode-bars" preserveAspectRatio="none" role="img" viewBox={state().box} aria-label={state().label} style={{ '--w': state().width }}>
           <For each={state().bars} keyed={(b: any) => b.id}>

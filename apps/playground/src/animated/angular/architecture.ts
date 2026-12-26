@@ -17,7 +17,7 @@ import { footer, nav, people, principles, projects, results, roles, visits, ways
   imports: [Navbar, HeroProjects, FeaturesAlternating, CaseStudy, FeaturesList, TeamMembers, CareersList, ContactSplit, FooterColumns],
   template: `
     <div data-slot="template-page">
-      <main data-template="architecture" data-us-scheme="light" data-template-look="guides" [attr.style]="themeStyle">
+      <main data-template="architecture" data-us="" data-us-scheme="light" data-template-look="guides" [attr.style]="themeStyle">
         <div data-slot="template-section"><us-navbar [brand]="'Form & Field'" [links]="nav" [value]="'projects'" [cta]="'Start a project'"></us-navbar></div>
         <div data-slot="template-section"><us-hero-projects [heading]="'Buildings that start with the ground'" [projects]="projects" [subheading]="'Homes, schools and shelters in timber, after a year of walking the site.'" [primary]="'Start a project'" [note]="'The first site walk is on us.'"></us-hero-projects></div>
         <div data-slot="template-section"><us-features-alternating [items]="visits"></us-features-alternating></div>

@@ -14,7 +14,7 @@ import { footer, nav, news, numbers, people, programmes, roles, theme } from './
 // Biotech company: Helixa, one-time gene therapies: a clean light page with a turning double helix behind the hero, numbers, the pipeline, the people, open roles and news, over a cell pattern at the foot.
 export function BiotechPage() {
   return (
-    <main data-template="biotech" data-us-scheme="light" style={theme as CSSProperties}>
+    <main data-template="biotech" data-us="" data-us-scheme="light" style={theme as CSSProperties}>
       <div data-slot="template-section"><Navbar brand={'Helixa'} links={nav} value={'science'} cta={'For patients'} /></div>
       <div data-slot="template-section" data-backdrop="dna-helix">
         <DnaHelix speed={0.5} />

@@ -26,7 +26,7 @@ export function Marquee(props: MarqueeProps) {
   }, [controller])
 
   return (
-    <div data-slot="marquee" ref={root} className={props.className}>
+    <div data-slot="marquee" data-us="" ref={root} className={props.className}>
       <div data-slot="marquee-track">
         {state.loop.map((entry) => (
           <span key={entry.key} data-slot="marquee-item" aria-hidden={entry.copy ? 'true' : undefined}>{entry.item}</span>

@@ -14,7 +14,7 @@ import { cases, footer, incidents, included, integrations, menus, reasons, resul
 // API platform: Relay, one API for WhatsApp, SMS, email and push: a hero where you send a request and watch it fall back from one channel to the next, a customer’s numbers, the public status page, prices on the page and one call to action over flowing lines.
 export function ApiPlatformPage() {
   return (
-    <main data-template="api-platform" data-us-scheme="dark" data-template-look="guides" style={theme as CSSProperties}>
+    <main data-template="api-platform" data-us="" data-us-scheme="dark" data-template-look="guides" style={theme as CSSProperties}>
       <div data-slot="template-section"><NavbarMega brand={'relay'} menus={menus} links={['Pricing', 'Status']} cta={'Get API keys'} /></div>
       <div data-slot="template-section"><HeroRequest heading={'Send it once. It arrives.'} samples={samples} cases={cases} subheading={'One endpoint for WhatsApp, SMS, email and push. If one channel can’t reach someone, the next one does.'} primary={'Get API keys'} secondary={'Read the docs'} note={'1,000 messages free every month. No card.'} sender={'Corner Bakery'} message={'Your order is ready. Show 4829 at the counter.'} /></div>
       <div data-slot="template-section"><FeaturesList heading={'The parts you’d rather not build'} items={reasons} subheading={'Every messaging system ends up needing these. Yours starts with them.'} button={'Read the quickstart'} /></div>

@@ -43,6 +43,7 @@ export class RelativeTimeElement extends HTMLElement {
     let root!: HTMLElement
     const n0 = document.createElement('time')
     n0.setAttribute('data-slot', "relative-time")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createTextNode('')
     n0.append(n1)

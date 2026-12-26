@@ -33,7 +33,7 @@ export function InlineCitation(props: InlineCitationProps) {
   }, [controller])
 
   return (
-    <div data-slot="inline-citation" role="group" ref={root} aria-label={state.label} className={props.className}>
+    <div data-slot="inline-citation" role="group" data-us="" ref={root} aria-label={state.label} className={props.className}>
       <p data-slot="inline-citation-text">
         {state.parts.map((x) => (
           <span key={x.id}>

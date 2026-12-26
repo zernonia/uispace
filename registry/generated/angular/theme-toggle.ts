@@ -8,7 +8,7 @@ import { createThemeToggle } from '@uispace/core/theme-toggle'
   selector: 'us-theme-toggle',
   host: { style: 'display: contents' },
   template: `
-    <button type="button" data-slot="theme-toggle" [attr.aria-label]="state().label" [attr.aria-pressed]="state().dark ? 'true' : 'false'" [attr.class]="hostClass()" (click)="controller.toggle()">
+    <button type="button" data-slot="theme-toggle" data-us [attr.aria-label]="state().label" [attr.aria-pressed]="state().dark ? 'true' : 'false'" [attr.class]="hostClass()" (click)="controller.toggle()">
       <span data-slot="theme-toggle-icon" aria-hidden="true"></span>
     </button>
   `,

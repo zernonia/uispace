@@ -55,7 +55,7 @@
   })
 </script>
 
-<section data-slot="pricing-single" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="pricing-single" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="pricing-single-card">
     <div data-slot="pricing-single-main">
       <h2>{view.plan}</h2>

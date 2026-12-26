@@ -8,7 +8,7 @@ import { createAspectRatio } from '@uispace/core/aspect-ratio'
   selector: 'us-aspect-ratio',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="aspect-ratio" [attr.class]="hostClass()" [style.--aspect-ratio]="state().ratio ?? 16 / 9">
+    <div data-slot="aspect-ratio" data-us [attr.class]="hostClass()" [style.--aspect-ratio]="state().ratio ?? 16 / 9">
       <ng-content>
 
       </ng-content>

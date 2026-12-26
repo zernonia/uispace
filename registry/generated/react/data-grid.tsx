@@ -38,7 +38,7 @@ export function DataGrid(props: DataGridProps) {
   }, [controller])
 
   return (
-    <section data-slot="data-grid" ref={root} className={props.className} style={{ '--height': state.height } as CSSProperties}>
+    <section data-slot="data-grid" data-us="" ref={root} className={props.className} style={{ '--height': state.height } as CSSProperties}>
       <div data-slot="data-grid-view" role="grid" tabIndex={0} aria-multiselectable="true" aria-label={state.label} aria-rowcount={state.rowCount} aria-colcount={state.colCount} aria-activedescendant={state.active}>
         <div data-slot="data-grid-heads" role="row" aria-rowindex={1} style={{ '--wide': state.wide } as CSSProperties}>
           <span data-slot="data-grid-side" aria-hidden="true"></span>

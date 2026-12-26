@@ -32,7 +32,7 @@ export function DiffViewer(props: DiffViewerProps) {
   }, [controller])
 
   return (
-    <section data-slot="diff-viewer" ref={root} data-mode={state.split ? 'split' : 'unified'} className={props.className}>
+    <section data-slot="diff-viewer" data-us="" ref={root} data-mode={state.split ? 'split' : 'unified'} className={props.className}>
       <header data-slot="diff-viewer-head">
         <b>{state.file}</b>
         <span data-slot="diff-viewer-stats"><ins>{state.added}</ins><del>{state.removed}</del></span>

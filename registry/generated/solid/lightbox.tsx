@@ -31,7 +31,7 @@ export function Lightbox(props: LightboxProps) {
   })
 
   return (
-    <div data-slot="lightbox" ref={root} class={props.class}>
+    <div data-slot="lightbox" data-us="" ref={root} class={props.class}>
       <div data-slot="lightbox-grid">
         <For each={state().items} keyed={(item: any) => item.id}>
           {(item$: () => any) => (

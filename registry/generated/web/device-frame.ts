@@ -45,6 +45,7 @@ export class DeviceFrameElement extends HTMLElement {
     let root!: HTMLElement
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "device-frame")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createComment('if')
     const n1show = toggle(n1, () => {

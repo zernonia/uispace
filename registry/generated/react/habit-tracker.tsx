@@ -37,7 +37,7 @@ export function HabitTracker(props: HabitTrackerProps) {
   }, [controller])
 
   return (
-    <section data-slot="habit-tracker" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="habit-tracker" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="hologram-card" ref="root">
+  <div data-slot="hologram-card" data-us="" ref="root">
     <canvas data-slot="hologram-card-canvas" aria-hidden="true"></canvas>
     <div data-slot="hologram-card-content">
       <slot>

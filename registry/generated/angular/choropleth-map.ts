@@ -8,7 +8,7 @@ import { createChoroplethMap, type MapValue, type GeoInput, type MapProjection }
   selector: 'us-choropleth-map',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="choropleth-map" [attr.data-shown]="state().shown ? '' : undefined" [attr.data-zoomed]="state().zoomed ? '' : undefined" [attr.class]="hostClass()">
+    <figure data-slot="choropleth-map" data-us [attr.data-shown]="state().shown ? '' : undefined" [attr.data-zoomed]="state().zoomed ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="choropleth-map-plot" tabindex="0" role="application" aria-roledescription="map" [attr.aria-label]="state().summary" [style.--ratio]="state().ratio">
         <svg data-slot="choropleth-map-svg" aria-hidden="true" [attr.viewBox]="state().box">
           <g data-slot="choropleth-map-view" [style.--x]="state().view.x" [style.--y]="state().view.y" [style.--k]="state().view.k">

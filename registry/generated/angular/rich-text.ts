@@ -8,7 +8,7 @@ import { createRichText } from '@uispace/core/rich-text'
   selector: 'us-rich-text',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="rich-text" [attr.data-ready]="state().ready ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="rich-text" data-us [attr.data-ready]="state().ready ? '' : undefined" [attr.class]="hostClass()">
       @if (state().tools) {
         <div data-slot="rich-text-bar" role="toolbar" aria-label="Formatting">
           <span data-slot="rich-text-kinds">

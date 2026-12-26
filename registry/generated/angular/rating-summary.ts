@@ -8,7 +8,7 @@ import { createRatingSummary } from '@uispace/core/rating-summary'
   selector: 'us-rating-summary',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="rating-summary" [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="rating-summary" data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="rating-summary-score">
         <b>{{ state().average }}</b>
         <span data-slot="rating-summary-stars" role="img" [attr.aria-label]="state().aria">

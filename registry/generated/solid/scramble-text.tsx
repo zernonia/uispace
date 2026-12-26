@@ -29,7 +29,7 @@ export function ScrambleText(props: ScrambleTextProps) {
   })
 
   return (
-    <span data-slot="scramble-text" ref={root} class={props.class}>
+    <span data-slot="scramble-text" data-us="" ref={root} class={props.class}>
       <span data-slot="sr-only">{state().text}</span>
       <For each={state().chars} keyed={(char: any) => char.key}>
         {(char$: () => any) => (

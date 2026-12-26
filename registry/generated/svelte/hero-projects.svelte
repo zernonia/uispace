@@ -48,7 +48,7 @@
   })
 </script>
 
-<section data-slot="hero-projects" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="hero-projects" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="hero-projects-side">
     <h1>{view.heading}</h1>
     {#if view.subheading}

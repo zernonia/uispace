@@ -26,7 +26,7 @@ export function FlowLines(props: FlowLinesProps) {
   }, [controller])
 
   return (
-    <div data-slot="flow-lines" ref={root} className={props.className}>
+    <div data-slot="flow-lines" data-us="" ref={root} className={props.className}>
       <canvas data-slot="flow-lines-canvas" aria-hidden="true"></canvas>
       <div data-slot="flow-lines-content">{props.children}</div>
     </div>

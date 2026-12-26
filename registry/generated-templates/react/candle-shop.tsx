@@ -12,7 +12,7 @@ import { candles, footer, nav, reviews, story, theme } from './content'
 // Candle shop: Hearth, hand-poured candles: a warm dark page that opens on real flames, a shop grid, the story of the wax and the refills, reviews and a footer under drifting lanterns.
 export function CandleShopPage() {
   return (
-    <main data-template="candle-shop" data-us-scheme="dark" style={theme as CSSProperties}>
+    <main data-template="candle-shop" data-us="" data-us-scheme="dark" style={theme as CSSProperties}>
       <div data-slot="template-section"><Navbar brand={'Hearth'} links={nav} value={'shop'} cta={'Shop candles'} /></div>
       <div data-slot="template-section" data-backdrop="flames">
         <Flames speed={0.7} />

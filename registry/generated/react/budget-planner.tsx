@@ -41,7 +41,7 @@ export function BudgetPlanner(props: BudgetPlannerProps) {
   }, [controller])
 
   return (
-    <section data-slot="budget-planner" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="budget-planner" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

@@ -31,7 +31,7 @@ export function PasswordStrength(props: PasswordStrengthProps) {
   }, [controller])
 
   return (
-    <div data-slot="password-strength" ref={root} data-score={state.score} className={props.className}>
+    <div data-slot="password-strength" data-us="" ref={root} data-score={state.score} className={props.className}>
       <label data-slot="password-strength-label">
         {state.label}
         <span data-slot="password-strength-field">

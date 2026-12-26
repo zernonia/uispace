@@ -26,7 +26,7 @@ export function BarField(props: BarFieldProps) {
   }, [controller])
 
   return (
-    <div data-slot="bar-field" ref={root} className={props.className}>
+    <div data-slot="bar-field" data-us="" ref={root} className={props.className}>
       <canvas data-slot="bar-field-canvas" aria-hidden="true"></canvas>
       <div data-slot="bar-field-content">{props.children}</div>
     </div>

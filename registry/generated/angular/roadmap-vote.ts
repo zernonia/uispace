@@ -11,7 +11,7 @@ import { Steps } from './steps'
   imports: [SortableList, Steps],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="roadmap-vote" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="roadmap-vote" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>

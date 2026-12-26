@@ -24,7 +24,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="card" ref="root">
+  <div data-slot="card" data-us="" ref="root">
     <div data-slot="card-header">
       <div data-slot="card-title">
         <slot name="title">

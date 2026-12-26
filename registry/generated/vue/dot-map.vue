@@ -39,7 +39,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure data-slot="dot-map" ref="root" :data-shown="state.shown ? '' : undefined">
+  <figure data-slot="dot-map" data-us="" ref="root" :data-shown="state.shown ? '' : undefined">
     <div data-slot="dot-map-plot" tabindex="0" role="application" aria-roledescription="map" :aria-label="state.summary" :style="{ '--ratio': state.ratio }">
       <svg data-slot="dot-map-svg" aria-hidden="true" :viewBox="state.box">
         <path data-slot="dot-map-dots" :d="state.dots"></path>

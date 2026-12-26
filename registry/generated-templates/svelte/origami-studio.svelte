@@ -13,7 +13,7 @@
   import { footer, how, kits, nav, tutorials, voices, themeStyle } from './content'
 </script>
 
-<main data-template="origami-studio" data-us-scheme="light" style={themeStyle}>
+<main data-template="origami-studio" data-us="" data-us-scheme="light" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Fold'} links={nav} value={'shop'} cta={'Shop kits'} /></div>
   <div data-slot="template-section" data-backdrop="origami-crane">
     <OrigamiCrane speed={0.5} />

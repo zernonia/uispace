@@ -37,7 +37,7 @@ export function NavbarMega(props: NavbarMegaProps) {
   }, [controller])
 
   return (
-    <section data-slot="navbar-mega" data-block="" ref={root} data-open={state.open ? '' : undefined} data-mobile={state.mobile ? '' : undefined} className={props.className}>
+    <section data-slot="navbar-mega" data-block="" data-us="" ref={root} data-open={state.open ? '' : undefined} data-mobile={state.mobile ? '' : undefined} className={props.className}>
       <NavigationMenu data-part="navbar-mega-bar" aria-label="Main" value={state.openId} onValueChange={($value: any) => controller.setOpen($value)}>
         <button type="button" data-slot="navbar-mega-brand" onClick={() => controller.navigate('home')}><i aria-hidden="true">{state.mark}</i>{state.brand}</button>
         <NavigationMenuList data-part="navbar-mega-menus">

@@ -34,7 +34,7 @@ export function BlackHole(props: BlackHoleProps) {
   })
 
   return (
-    <div data-slot="black-hole" ref={root} class={props.class}>
+    <div data-slot="black-hole" data-us="" ref={root} class={props.class}>
       <canvas data-slot="black-hole-canvas" aria-hidden="true"></canvas>
       <div data-slot="black-hole-content">{props.children}</div>
     </div>

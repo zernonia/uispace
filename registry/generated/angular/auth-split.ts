@@ -8,7 +8,7 @@ import { createAuthSplit, type AppScreen } from '@uispace/core/blocks/auth-split
   selector: 'us-auth-split',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="auth-split" data-block [attr.class]="hostClass()">
+    <section data-slot="auth-split" data-block data-us [attr.class]="hostClass()">
       <div data-slot="auth-split-layout">
         <div data-slot="auth-split-main">
           <p data-slot="auth-split-brand">

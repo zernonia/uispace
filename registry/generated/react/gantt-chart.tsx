@@ -39,7 +39,7 @@ export function GanttChart(props: GanttChartProps) {
   }, [controller])
 
   return (
-    <section data-slot="gantt-chart" ref={root} aria-label={state.label} data-dragging={state.dragging} data-scale={state.scale} className={props.className}>
+    <section data-slot="gantt-chart" data-us="" ref={root} aria-label={state.label} data-dragging={state.dragging} data-scale={state.scale} className={props.className}>
       <header data-slot="gantt-chart-bar-top">
         <h3>{state.label}</h3>
         <span>{state.range}</span>

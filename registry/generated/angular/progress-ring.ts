@@ -8,7 +8,7 @@ import { createProgressRing } from '@uispace/core/progress-ring'
   selector: 'us-progress-ring',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="progress-ring" role="progressbar" aria-label="Progress" aria-valuemin="0" [attr.aria-valuemax]="state().max" [attr.aria-valuenow]="state().value" [attr.class]="hostClass()">
+    <div data-slot="progress-ring" role="progressbar" aria-label="Progress" aria-valuemin="0" data-us [attr.aria-valuemax]="state().max" [attr.aria-valuenow]="state().value" [attr.class]="hostClass()">
       <span data-slot="progress-ring-value">{{ state().label }}</span>
     </div>
   `,

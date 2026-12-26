@@ -35,7 +35,7 @@
   })
 </script>
 
-<section data-slot="settings-notifications" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} data-paused={view.paused ? '' : undefined} class={className}>
+<section data-slot="settings-notifications" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} data-paused={view.paused ? '' : undefined} class={className}>
   <div data-slot="settings-notifications-card">
     <header>
       <div>

@@ -25,7 +25,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="flip-clock" role="timer" ref="root" :aria-label="state.label">
+  <div data-slot="flip-clock" role="timer" data-us="" ref="root" :aria-label="state.label">
     <span v-for="group in state.groups" :key="group.key" data-slot="flip-clock-group" aria-hidden="true">
       <span v-for="d in group.digits" :key="d.key" data-slot="flip-clock-digit">
         <span data-slot="flip-clock-top">{{ d.digit }}</span>

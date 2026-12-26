@@ -33,7 +33,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="cta-banner" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="cta-banner" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <div data-slot="cta-banner-panel">
       <h2>{{ state.title }}</h2>
       <p>{{ state.subtitle }}</p>

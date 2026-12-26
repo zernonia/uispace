@@ -34,7 +34,7 @@
   })
 </script>
 
-<div data-slot="neon-sign" bind:this={root} class={className}>
+<div data-slot="neon-sign" data-us="" bind:this={root} class={className}>
   <canvas data-slot="neon-sign-canvas" aria-hidden="true"></canvas>
   <div data-slot="neon-sign-content">{@render children?.()}</div>
 </div>

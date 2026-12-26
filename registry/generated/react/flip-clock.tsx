@@ -24,7 +24,7 @@ export function FlipClock(props: FlipClockProps) {
   }, [controller])
 
   return (
-    <div data-slot="flip-clock" role="timer" ref={root} aria-label={state.label} className={props.className}>
+    <div data-slot="flip-clock" role="timer" data-us="" ref={root} aria-label={state.label} className={props.className}>
       {state.groups.map((group) => (
         <span key={group.key} data-slot="flip-clock-group" aria-hidden="true">
           {group.digits.map((d) => (

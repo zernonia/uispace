@@ -26,7 +26,7 @@ export function JellyCube(props: JellyCubeProps) {
   }, [controller])
 
   return (
-    <div data-slot="jelly-cube" ref={root} className={props.className}>
+    <div data-slot="jelly-cube" data-us="" ref={root} className={props.className}>
       <canvas data-slot="jelly-cube-canvas" aria-hidden="true"></canvas>
       <div data-slot="jelly-cube-content">{props.children}</div>
     </div>

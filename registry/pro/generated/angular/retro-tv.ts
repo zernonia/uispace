@@ -8,7 +8,7 @@ import { createRetroTv } from '@uispace/pro/retro-tv'
   selector: 'us-retro-tv',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="retro-tv" [attr.class]="hostClass()">
+    <div data-slot="retro-tv" data-us [attr.class]="hostClass()">
       <canvas data-slot="retro-tv-canvas" aria-hidden="true"></canvas>
       <div data-slot="retro-tv-content">
         <ng-content>

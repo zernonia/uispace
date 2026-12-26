@@ -15,7 +15,7 @@ import { footer, integrations, menus, plans, reasons, showcase, theme } from '..
 export function Example() {
   return (
     <div data-slot="template-page">
-      <main data-template="game-engine" data-us-scheme="dark" data-template-look="guides" style={theme}>
+      <main data-template="game-engine" data-us="" data-us-scheme="dark" data-template-look="guides" style={theme}>
         <div data-slot="template-section"><NavbarMega brand={'facet'} menus={menus} links={['Showcase', 'Pricing']} cta={'Get started'} /></div>
         <div data-slot="template-section" data-backdrop="low-poly-planet">
           <LowPolyPlanet speed={0.5} />

@@ -14,7 +14,7 @@
   import { bento, footer, incidents, nav, plans, services, teams, versus, themeStyle } from './content'
 </script>
 
-<main data-template="security" data-us-scheme="dark" data-template-look="guides" style={themeStyle}>
+<main data-template="security" data-us="" data-us-scheme="dark" data-template-look="guides" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'bastion'} links={nav} value={'platform'} cta={'Protect an app'} /></div>
   <div data-slot="template-section" data-backdrop="code-rain">
     <CodeRain speed={0.6} />

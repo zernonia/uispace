@@ -31,7 +31,7 @@ export function WaveLines(props: WaveLinesProps) {
   })
 
   return (
-    <div data-slot="wave-lines" ref={root} class={props.class}>
+    <div data-slot="wave-lines" data-us="" ref={root} class={props.class}>
       <canvas data-slot="wave-lines-canvas" aria-hidden="true"></canvas>
       <div data-slot="wave-lines-content">{props.children}</div>
     </div>

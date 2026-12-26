@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="ink-smoke" bind:this={root} class={className}>
+<div data-slot="ink-smoke" data-us="" bind:this={root} class={className}>
   <canvas data-slot="ink-smoke-canvas" aria-hidden="true"></canvas>
   <div data-slot="ink-smoke-content">{@render children?.()}</div>
 </div>

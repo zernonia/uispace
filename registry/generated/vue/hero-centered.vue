@@ -35,7 +35,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="hero-centered" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="hero-centered" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <div data-slot="hero-centered-inner">
       <span v-if="state.badge" data-slot="hero-centered-badge"><i>New</i>{{ state.badge }}</span>
       <h1 data-slot="hero-centered-title" :aria-label="state.title">

@@ -34,7 +34,7 @@ export function Truchet(props: TruchetProps) {
   })
 
   return (
-    <div data-slot="truchet" ref={root} class={props.class}>
+    <div data-slot="truchet" data-us="" ref={root} class={props.class}>
       <canvas data-slot="truchet-canvas" aria-hidden="true"></canvas>
       <div data-slot="truchet-content">{props.children}</div>
     </div>

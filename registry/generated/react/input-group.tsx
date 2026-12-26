@@ -34,7 +34,7 @@ export function InputGroup(props: InputGroupProps) {
   }, [controller])
 
   return (
-    <label data-slot="input-group" ref={root} className={props.className}>
+    <label data-slot="input-group" data-us="" ref={root} className={props.className}>
       <span data-slot="input-group-addon" data-side="start">{props.prefix}</span>
       <input data-slot="input" type={state.type} placeholder={state.placeholder} />
       <span data-slot="input-group-addon" data-side="end">{props.suffix}</span>

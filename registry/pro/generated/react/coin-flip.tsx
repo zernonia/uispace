@@ -26,7 +26,7 @@ export function CoinFlip(props: CoinFlipProps) {
   }, [controller])
 
   return (
-    <div data-slot="coin-flip" ref={root} className={props.className}>
+    <div data-slot="coin-flip" data-us="" ref={root} className={props.className}>
       <canvas data-slot="coin-flip-canvas" aria-hidden="true"></canvas>
       <div data-slot="coin-flip-content">{props.children}</div>
     </div>

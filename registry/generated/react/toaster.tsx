@@ -24,7 +24,7 @@ export function Toaster(props: ToasterProps) {
   }, [controller])
 
   return (
-    <section data-slot="toaster" aria-label="Notifications" aria-live="polite" ref={root} data-expanded={state.expanded ? '' : undefined} className={props.className}>
+    <section data-slot="toaster" aria-label="Notifications" aria-live="polite" data-us="" ref={root} data-expanded={state.expanded ? '' : undefined} className={props.className}>
       {state.toasts.map((item) => (
         <div key={item.id} data-slot="toaster-toast" role="status" data-toast-id={item.id} data-leaving={item.leaving ? '' : undefined}>
           <div data-slot="toaster-toast-title">{item.title}</div>

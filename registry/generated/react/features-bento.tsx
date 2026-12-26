@@ -28,7 +28,7 @@ export function FeaturesBento(props: FeaturesBentoProps) {
   }, [controller])
 
   return (
-    <section data-slot="features-bento" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="features-bento" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <header data-slot="block-head"><h2>{state.title}</h2><p>{state.subtitle}</p></header>
       <div data-slot="features-bento-grid">
         {state.items.map((t) => (

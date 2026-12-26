@@ -8,7 +8,7 @@ import { createBlogFeatured, type FeaturedPost } from '@uispace/core/blocks/blog
   selector: 'us-blog-featured',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="blog-featured" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="blog-featured" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <header data-slot="block-head">
         <h2>{{ state().heading }}</h2>
         <p>{{ state().subheading }}</p>

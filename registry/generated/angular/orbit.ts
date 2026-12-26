@@ -8,7 +8,7 @@ import { createOrbit, type OrbitItem } from '@uispace/core/orbit'
   selector: 'us-orbit',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="orbit" role="group" [attr.aria-label]="state().label" [attr.data-reading]="state().on ? '' : undefined" [attr.class]="hostClass()">
+    <div data-slot="orbit" role="group" data-us [attr.aria-label]="state().label" [attr.data-reading]="state().on ? '' : undefined" [attr.class]="hostClass()">
       @for (g of state().rings; track g.id) {
         <span data-slot="orbit-ring" aria-hidden="true" [style.--r]="g.r"></span>
       }

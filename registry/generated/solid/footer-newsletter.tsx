@@ -51,7 +51,7 @@ export function FooterNewsletter(props: FooterNewsletterProps) {
   })
 
   return (
-    <footer data-slot="footer-newsletter" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
+    <footer data-slot="footer-newsletter" data-block="" data-us="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <div data-slot="footer-newsletter-signup">
         <div>
           <h2>{state().heading}</h2>

@@ -35,7 +35,7 @@
   })
 </script>
 
-<div data-slot="file-upload" bind:this={root} class={className}>
+<div data-slot="file-upload" data-us="" bind:this={root} class={className}>
   <div data-slot="file-upload-zone" data-over={view.over ? '' : undefined}>
     <span data-slot="file-upload-icon" aria-hidden="true"></span>
     <p data-slot="file-upload-prompt">

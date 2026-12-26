@@ -8,7 +8,7 @@ import { createChangelogTimeline, type Release } from '@uispace/core/blocks/chan
   selector: 'us-changelog-timeline',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="changelog-timeline" data-block [attr.class]="hostClass()" [style.--progress]="state().progress">
+    <section data-slot="changelog-timeline" data-block data-us [attr.class]="hostClass()" [style.--progress]="state().progress">
       <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
       <ol data-slot="changelog-timeline-list">
         @for (e of state().entries; track e.id) {

@@ -33,7 +33,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure data-slot="brush-area-chart" ref="root" :data-dragging="state.dragging || undefined">
+  <figure data-slot="brush-area-chart" data-us="" ref="root" :data-dragging="state.dragging || undefined">
     <div data-slot="brush-area-chart-legend" role="group" aria-label="Series">
       <button v-for="l in state.legend" :key="l.id" type="button" data-slot="brush-area-chart-legend-item" :aria-pressed="l.on ? 'true' : 'false'" @click="controller.toggle(l.id)" :style="{ '--c': l.color }">
         <span data-slot="brush-area-chart-swatch" aria-hidden="true"></span>

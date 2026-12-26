@@ -26,7 +26,7 @@ export function BarChart(props: BarChartProps) {
   }, [controller])
 
   return (
-    <figure data-slot="bar-chart" ref={root} className={props.className}>
+    <figure data-slot="bar-chart" data-us="" ref={root} className={props.className}>
       <div data-slot="bar-chart-grid" aria-hidden="true">
         {state.ticks.map((tick) => (
           <span key={tick.id} data-slot="bar-chart-tick">{tick.label}</span>

@@ -43,7 +43,7 @@
   })
 </script>
 
-<section data-slot="contact-split" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="contact-split" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="contact-split-card">
     <div data-slot="contact-split-info">
       <h2>{view.heading}</h2>

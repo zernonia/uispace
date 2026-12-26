@@ -26,7 +26,7 @@ export function ShatterSphere(props: ShatterSphereProps) {
   }, [controller])
 
   return (
-    <div data-slot="shatter-sphere" ref={root} className={props.className}>
+    <div data-slot="shatter-sphere" data-us="" ref={root} className={props.className}>
       <canvas data-slot="shatter-sphere-canvas" aria-hidden="true"></canvas>
       <div data-slot="shatter-sphere-content">{props.children}</div>
     </div>

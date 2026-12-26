@@ -26,7 +26,7 @@ export function NumberTicker(props: NumberTickerProps) {
   }, [controller])
 
   return (
-    <span data-slot="number-ticker" role="img" ref={root} aria-label={state.label} className={props.className}>
+    <span data-slot="number-ticker" role="img" data-us="" ref={root} aria-label={state.label} className={props.className}>
       {state.chars.map((char) => (
         <span key={char.key} data-slot="number-ticker-char" aria-hidden="true" data-digit={char.digit} style={{ '--digit': char.digit ?? 0 } as CSSProperties}>
           {char.digit !== null ? (

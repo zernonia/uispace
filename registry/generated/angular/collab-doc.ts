@@ -14,7 +14,7 @@ import { CommentThread } from './comment-thread'
   imports: [Editable, Status, AvatarStack, ReactionBar, CommentThread],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="collab-doc" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="collab-doc" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>

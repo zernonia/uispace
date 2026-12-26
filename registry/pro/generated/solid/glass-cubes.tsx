@@ -34,7 +34,7 @@ export function GlassCubes(props: GlassCubesProps) {
   })
 
   return (
-    <div data-slot="glass-cubes" ref={root} class={props.class}>
+    <div data-slot="glass-cubes" data-us="" ref={root} class={props.class}>
       <canvas data-slot="glass-cubes-canvas" aria-hidden="true"></canvas>
       <div data-slot="glass-cubes-content">{props.children}</div>
     </div>

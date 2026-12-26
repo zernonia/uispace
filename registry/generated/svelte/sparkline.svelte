@@ -36,7 +36,7 @@
   })
 </script>
 
-<span data-slot="sparkline" role="img" bind:this={root} aria-label={view.aria} data-tone={view.tone} class={className}>
+<span data-slot="sparkline" role="img" data-us="" bind:this={root} aria-label={view.aria} data-tone={view.tone} class={className}>
   <svg data-slot="sparkline-svg" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
     <path data-slot="sparkline-area" d={view.area}></path>
     <path data-slot="sparkline-line" d={view.line}></path>

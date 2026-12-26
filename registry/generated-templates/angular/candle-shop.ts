@@ -14,7 +14,7 @@ import { candles, footer, nav, reviews, story, themeStyle } from './content'
   selector: 'app-candle-shop',
   imports: [Navbar, HeroCentered, ProductGrid, FeaturesAlternating, ReviewsSummary, FooterNewsletter, Flames, Lanterns],
   template: `
-    <main data-template="candle-shop" data-us-scheme="dark" [attr.style]="themeStyle">
+    <main data-template="candle-shop" data-us="" data-us-scheme="dark" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-navbar [brand]="'Hearth'" [links]="nav" [value]="'shop'" [cta]="'Shop candles'"></us-navbar></div>
       <div data-slot="template-section" data-backdrop="flames">
         <us-flames [speed]="0.7"></us-flames>

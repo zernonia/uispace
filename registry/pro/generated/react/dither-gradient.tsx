@@ -26,7 +26,7 @@ export function DitherGradient(props: DitherGradientProps) {
   }, [controller])
 
   return (
-    <div data-slot="dither-gradient" ref={root} className={props.className}>
+    <div data-slot="dither-gradient" data-us="" ref={root} className={props.className}>
       <canvas data-slot="dither-gradient-canvas" aria-hidden="true"></canvas>
       <div data-slot="dither-gradient-content">{props.children}</div>
     </div>

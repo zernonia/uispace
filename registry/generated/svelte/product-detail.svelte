@@ -58,7 +58,7 @@
   })
 </script>
 
-<section data-slot="product-detail" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className} style:--hue={view.hue}>
+<section data-slot="product-detail" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className} style:--hue={view.hue}>
   <div data-slot="product-detail-gallery">
     <div data-slot="product-detail-stage" role="group" aria-roledescription="carousel" aria-label="Product photos">
       <div data-slot="product-detail-strip" style:--shift={view.shift}>

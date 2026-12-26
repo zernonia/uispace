@@ -8,7 +8,7 @@ import { createDock, type DockItem } from '@uispace/core/dock'
   selector: 'us-dock',
   host: { style: 'display: contents' },
   template: `
-    <nav data-slot="dock" [attr.class]="hostClass()">
+    <nav data-slot="dock" data-us [attr.class]="hostClass()">
       @for (item of state().items; track item.id) {
         <button type="button" data-slot="dock-item" [attr.data-id]="item.id" [attr.aria-label]="item.label" (click)="controller.select(item.id)" [style.--dock-color]="item.color">
           <span data-slot="dock-icon" aria-hidden="true">{{ item.icon }}</span>

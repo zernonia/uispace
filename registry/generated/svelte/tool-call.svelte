@@ -49,7 +49,7 @@
   })
 </script>
 
-<section data-slot="tool-call" bind:this={root} data-status={view.status} data-open={view.open ? '' : undefined} class={className}>
+<section data-slot="tool-call" data-us="" bind:this={root} data-status={view.status} data-open={view.open ? '' : undefined} class={className}>
   <button type="button" data-slot="tool-call-head" aria-expanded={view.open ? 'true' : 'false'} onclick={() => controller.toggle()}>
     <span data-slot="tool-call-mark" aria-hidden="true"></span>
     <code>{view.name}</code>

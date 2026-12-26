@@ -11,7 +11,7 @@ import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } fro
   imports: [SegmentedControl, SegmentedControlIndicator, SegmentedControlItem],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="pricing-toggle" data-block [attr.class]="hostClass()">
+    <section data-slot="pricing-toggle" data-block data-us [attr.class]="hostClass()">
       <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
       @if (state().periods) {
         <div uiSegmentedControl [value]="state().yearly ? 'yearly' : 'monthly'" data-part="pricing-toggle-switch" aria-label="Billing period" [attr.data-yearly]="state().yearly ? '' : undefined" (valueChange)="controller.toggle($any($event) === 'yearly')">

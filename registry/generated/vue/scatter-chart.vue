@@ -33,7 +33,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure data-slot="scatter-chart" ref="root">
+  <figure data-slot="scatter-chart" data-us="" ref="root">
     <div data-slot="scatter-chart-legend" role="group" aria-label="Series">
       <button v-for="l in state.legend" :key="l.id" type="button" data-slot="scatter-chart-legend-item" :aria-pressed="l.on ? 'true' : 'false'" @click="controller.toggle(l.id)" :style="{ '--c': l.color }">
         <span data-slot="scatter-chart-swatch" aria-hidden="true"></span>

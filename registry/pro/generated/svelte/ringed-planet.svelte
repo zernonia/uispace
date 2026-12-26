@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="ringed-planet" bind:this={root} class={className}>
+<div data-slot="ringed-planet" data-us="" bind:this={root} class={className}>
   <canvas data-slot="ringed-planet-canvas" aria-hidden="true"></canvas>
   <div data-slot="ringed-planet-content">{@render children?.()}</div>
 </div>

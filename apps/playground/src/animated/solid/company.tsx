@@ -13,7 +13,7 @@ import { clients, contact, findings, footer, nav, notes, numbers, team, work, th
 export function Example() {
   return (
     <div data-slot="template-page">
-      <main data-template="company" data-us-scheme="light" style={theme}>
+      <main data-template="company" data-us="" data-us-scheme="light" style={theme}>
         <div data-slot="template-section"><Navbar brand={'Fieldnote'} links={nav} value={'about'} cta={'Start a project'} /></div>
         <div data-slot="template-section"><HeroNotes heading={'We go and ask'} notes={notes} findings={findings} subheading={'Fieldnote sits with your users in their kitchens, clinics and depots, then turns four hundred notes into the three things you should build.'} primary={'Start a project'} /></div>
         <div data-slot="template-section"><FeaturesAlternating items={work} heading={'What we found when we asked'} /></div>

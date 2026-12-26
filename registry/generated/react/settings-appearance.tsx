@@ -37,7 +37,7 @@ export function SettingsAppearance(props: SettingsAppearanceProps) {
   }, [controller])
 
   return (
-    <section data-slot="settings-appearance" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="settings-appearance" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       {state.heading ? (
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}

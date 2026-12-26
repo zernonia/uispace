@@ -25,6 +25,6 @@ export function AspectRatio(props: AspectRatioProps) {
   }, [controller])
 
   return (
-    <div data-slot="aspect-ratio" ref={root} className={props.className} style={{ '--aspect-ratio': state.ratio ?? 16 / 9 } as CSSProperties}>{props.children}</div>
+    <div data-slot="aspect-ratio" data-us="" ref={root} className={props.className} style={{ '--aspect-ratio': state.ratio ?? 16 / 9 } as CSSProperties}>{props.children}</div>
   )
 }

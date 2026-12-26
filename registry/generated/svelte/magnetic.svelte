@@ -28,6 +28,6 @@
   })
 </script>
 
-<span data-slot="magnetic" bind:this={root} class={className}>
+<span data-slot="magnetic" data-us="" bind:this={root} class={className}>
   <span data-slot="magnetic-content">{@render children?.()}</span>
 </span>

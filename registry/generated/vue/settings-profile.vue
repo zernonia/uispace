@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="settings-profile" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="settings-profile" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <form data-slot="settings-profile-card" :data-dirty="state.dirty ? '' : undefined">
       <header>
         <h2>Profile</h2>

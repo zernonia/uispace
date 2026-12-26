@@ -8,7 +8,7 @@ import { createPdfViewer } from '@uispace/core/pdf-viewer'
   selector: 'us-pdf-viewer',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="pdf-viewer" role="group" [attr.aria-label]="state().label" [attr.data-status]="state().status" [attr.class]="hostClass()" [style.--height]="state().height">
+    <section data-slot="pdf-viewer" role="group" data-us [attr.aria-label]="state().label" [attr.data-status]="state().status" [attr.class]="hostClass()" [style.--height]="state().height">
       <div data-slot="pdf-viewer-bar">
         <button type="button" data-slot="pdf-viewer-tool" aria-label="Thumbnails" [attr.aria-pressed]="state().side ? 'true' : 'false'" (click)="controller.toggleThumbnails()">
           <svg viewBox="0 0 16 16" aria-hidden="true">

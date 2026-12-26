@@ -8,7 +8,7 @@ import { createAreaChart, type ChartSeries, type ChartRow } from '@uispace/core/
   selector: 'us-area-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="area-chart" [attr.class]="hostClass()">
+    <figure data-slot="area-chart" data-us [attr.class]="hostClass()">
       <div data-slot="area-chart-legend" role="group" aria-label="Series">
         @for (l of state().legend; track l.id) {
           <button type="button" data-slot="area-chart-legend-item" [attr.aria-pressed]="l.on ? 'true' : 'false'" (click)="controller.toggle(l.id)" [style.--c]="l.color">

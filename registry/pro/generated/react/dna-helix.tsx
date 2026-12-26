@@ -26,7 +26,7 @@ export function DnaHelix(props: DnaHelixProps) {
   }, [controller])
 
   return (
-    <div data-slot="dna-helix" ref={root} className={props.className}>
+    <div data-slot="dna-helix" data-us="" ref={root} className={props.className}>
       <canvas data-slot="dna-helix-canvas" aria-hidden="true"></canvas>
       <div data-slot="dna-helix-content">{props.children}</div>
     </div>

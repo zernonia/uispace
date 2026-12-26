@@ -43,14 +43,14 @@
   })
 </script>
 
-<div data-slot="phone-input" role="group" bind:this={root} aria-label={view.label} data-valid={view.valid ? '' : undefined} data-disabled={view.disabled ? '' : undefined} class={className}>
+<div data-slot="phone-input" role="group" data-us="" bind:this={root} aria-label={view.label} data-valid={view.valid ? '' : undefined} data-disabled={view.disabled ? '' : undefined} class={className}>
   <Popover open={view.open} onOpenChange={($value: any) => controller.setOpen($value)}>
     <PopoverTrigger data-part="phone-input-country" aria-label={view.countryLabel} disabled={view.disabled}>
       <span data-slot="phone-input-flag" aria-hidden="true">{view.flag}</span>
       <span data-slot="phone-input-dial" aria-hidden="true">{view.dial}</span>
       <i data-slot="phone-input-arrow" aria-hidden="true"></i>
     </PopoverTrigger>
-    <PopoverContent data-part="phone-input-picker" aria-label="Country" side="bottom" align="start">
+    <PopoverContent data-part="phone-input-picker" aria-label="Country" data-us="" side="bottom" align="start">
       <input data-slot="phone-input-search" type="search" placeholder="Search a country or code" autocomplete="off" role="combobox" aria-label="Search a country or code" aria-expanded="true" aria-controls="phone-input-countries" aria-autocomplete="list" aria-activedescendant={view.activeId} />
       <div data-slot="phone-input-list" id="phone-input-countries" role="listbox" aria-label="Countries">
         {#each view.options as c (c.id)}

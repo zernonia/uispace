@@ -32,7 +32,7 @@
   })
 </script>
 
-<div data-slot="angle-slider" bind:this={root} data-dragging={view.dragging ? '' : undefined} class={className} style:--angle={view.value + 'deg'}>
+<div data-slot="angle-slider" data-us="" bind:this={root} data-dragging={view.dragging ? '' : undefined} class={className} style:--angle={view.value + 'deg'}>
   <div data-slot="angle-slider-dial">
     <span data-slot="angle-slider-arc" aria-hidden="true"></span>
     <span data-slot="angle-slider-hand">

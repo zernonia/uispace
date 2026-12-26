@@ -54,6 +54,7 @@ export class TestimonialsCarouselElement extends HTMLElement {
     n0.setAttribute('data-block', "")
     n0.setAttribute('aria-roledescription', "carousel")
     n0.setAttribute('aria-label', "Testimonials")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createComment('if')
     const n1show = toggle(n1, () => {

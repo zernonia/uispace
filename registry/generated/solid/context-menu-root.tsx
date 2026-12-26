@@ -34,7 +34,7 @@ export function ContextMenuRoot(props: ContextMenuRootProps) {
 
   return (
     <ContextMenuContext value={{ controller, state }}>
-      <div data-slot="context-menu" ref={root} class={props.class}>{props.children}</div>
+      <div data-slot="context-menu" data-us="" ref={root} class={props.class}>{props.children}</div>
     </ContextMenuContext>
   )
 }

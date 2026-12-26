@@ -14,7 +14,7 @@ import { footer, menus, plans, platforms, story, studios, tiles, voices, theme }
 // Design tool: Prismatic, design for motion and 3D: an iridescent knot turning behind the hero, studios, a bento, the workflow told as you scroll, designers’ words, plans and a download over a gradient mesh.
 export function DesignToolPage() {
   return (
-    <main data-template="design-tool" data-us-scheme="dark" style={theme}>
+    <main data-template="design-tool" data-us="" data-us-scheme="dark" style={theme}>
       <div data-slot="template-section"><NavbarMega brand={'Prismatic'} menus={menus} links={['Pricing', 'Enterprise']} cta={'Start designing'} /></div>
       <div data-slot="template-section" data-backdrop="iridescent-knot">
         <IridescentKnot speed={0.5} />

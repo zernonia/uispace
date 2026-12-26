@@ -32,7 +32,7 @@ export function Breadcrumb(props: BreadcrumbProps) {
   })
 
   return (
-    <nav aria-label="Breadcrumb" data-slot="breadcrumb-nav" ref={root} class={props.class}>
+    <nav aria-label="Breadcrumb" data-slot="breadcrumb-nav" data-us="" ref={root} class={props.class}>
       <ol data-slot="breadcrumb">
         <For each={state().entries} keyed={(crumb: any) => crumb.id}>
           {(crumb$: () => any) => (

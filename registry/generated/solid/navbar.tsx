@@ -42,7 +42,7 @@ export function Navbar(props: NavbarProps) {
   })
 
   return (
-    <header data-slot="navbar" data-block="" ref={root} data-open={state().open ? '' : undefined} class={props.class}>
+    <header data-slot="navbar" data-block="" data-us="" ref={root} data-open={state().open ? '' : undefined} class={props.class}>
       <div data-slot="navbar-bar">
         <span data-slot="navbar-brand"><i aria-hidden="true"></i>{state().brand}</span>
         <NavigationMenu data-part="navbar-nav" aria-label="Main">

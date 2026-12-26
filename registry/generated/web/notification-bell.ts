@@ -37,6 +37,7 @@ export class NotificationBellElement extends HTMLElement {
     let root!: HTMLElement
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "notification-bell")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('ui-popover')
     n1.addEventListener('openchange', (ev: Event) => { const $value = (ev as CustomEvent).detail?.value; controller.setOpen($value) })
@@ -65,6 +66,7 @@ export class NotificationBellElement extends HTMLElement {
     const n7 = document.createElement('ui-popover-content')
     n7.setAttribute('data-part', "notification-bell-panel")
     n7.setAttribute('aria-label', "Notifications")
+    n7.setAttribute('data-us', "")
     n7.setAttribute('align', "end")
     const n8 = document.createElement('p')
     n8.setAttribute('data-slot', "notification-bell-title")

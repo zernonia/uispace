@@ -11,7 +11,7 @@
   import { candles, footer, nav, reviews, story, themeStyle } from './content'
 </script>
 
-<main data-template="candle-shop" data-us-scheme="dark" style={themeStyle}>
+<main data-template="candle-shop" data-us="" data-us-scheme="dark" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Hearth'} links={nav} value={'shop'} cta={'Shop candles'} /></div>
   <div data-slot="template-section" data-backdrop="flames">
     <Flames speed={0.7} />

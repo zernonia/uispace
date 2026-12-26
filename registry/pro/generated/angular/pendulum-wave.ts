@@ -8,7 +8,7 @@ import { createPendulumWave } from '@uispace/pro/pendulum-wave'
   selector: 'us-pendulum-wave',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="pendulum-wave" [attr.class]="hostClass()">
+    <div data-slot="pendulum-wave" data-us [attr.class]="hostClass()">
       <canvas data-slot="pendulum-wave-canvas" aria-hidden="true"></canvas>
       <div data-slot="pendulum-wave-content">
         <ng-content>

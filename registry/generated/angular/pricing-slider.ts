@@ -8,7 +8,7 @@ import { createPricingSlider, type PriceStop } from '@uispace/core/blocks/pricin
   selector: 'us-pricing-slider',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="pricing-slider" data-block [attr.class]="hostClass()">
+    <section data-slot="pricing-slider" data-block data-us [attr.class]="hostClass()">
       <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
       <div data-slot="pricing-slider-card">
         <div data-slot="pricing-slider-top">

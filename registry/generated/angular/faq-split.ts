@@ -8,7 +8,7 @@ import { createFaqSplit, type Faq } from '@uispace/core/blocks/faq-split'
   selector: 'us-faq-split',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="faq-split" data-block [attr.class]="hostClass()">
+    <section data-slot="faq-split" data-block data-us [attr.class]="hostClass()">
       <div data-slot="faq-split-layout">
         <header data-slot="faq-split-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
         <div data-slot="faq-split-list">

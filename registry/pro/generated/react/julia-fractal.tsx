@@ -26,7 +26,7 @@ export function JuliaFractal(props: JuliaFractalProps) {
   }, [controller])
 
   return (
-    <div data-slot="julia-fractal" ref={root} className={props.className}>
+    <div data-slot="julia-fractal" data-us="" ref={root} className={props.className}>
       <canvas data-slot="julia-fractal-canvas" aria-hidden="true"></canvas>
       <div data-slot="julia-fractal-content">{props.children}</div>
     </div>

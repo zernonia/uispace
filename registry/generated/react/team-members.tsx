@@ -28,7 +28,7 @@ export function TeamMembers(props: TeamMembersProps) {
   }, [controller])
 
   return (
-    <section data-slot="team-members" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="team-members" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       <ul data-slot="team-members-grid">
         {state.people.map((x) => (

@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="truchet" bind:this={root} class={className}>
+<div data-slot="truchet" data-us="" bind:this={root} class={className}>
   <canvas data-slot="truchet-canvas" aria-hidden="true"></canvas>
   <div data-slot="truchet-content">{@render children?.()}</div>
 </div>

@@ -39,7 +39,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
   }, [controller])
 
   return (
-    <figure data-slot="video-player" ref={root} data-playing={state.playing ? '' : undefined} data-started={state.started ? '' : undefined} className={props.className}>
+    <figure data-slot="video-player" data-us="" ref={root} data-playing={state.playing ? '' : undefined} data-started={state.started ? '' : undefined} className={props.className}>
       {state.hasSrc ? (
         <video data-slot="video-player-video" preload="metadata" src={state.src} poster={state.poster}>
           {state.captions ? (

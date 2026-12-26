@@ -38,7 +38,7 @@ export function Loader(props: LoaderProps) {
   })
 
   return (
-    <span role="status" data-slot="loader" ref={root} data-size={state().size} class={props.class}>
+    <span role="status" data-slot="loader" data-us="" ref={root} data-size={state().size} class={props.class}>
       <span data-slot="loader-art" aria-hidden="true" data-loader={state().variant} style={{ '--n': state().count }}>
         <For each={state().parts} keyed={(p: any) => p.i}>
           {(p$: () => any) => (

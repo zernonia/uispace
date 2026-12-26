@@ -26,7 +26,7 @@ export function WarpTunnel(props: WarpTunnelProps) {
   }, [controller])
 
   return (
-    <div data-slot="warp-tunnel" ref={root} className={props.className}>
+    <div data-slot="warp-tunnel" data-us="" ref={root} className={props.className}>
       <canvas data-slot="warp-tunnel-canvas" aria-hidden="true"></canvas>
       <div data-slot="warp-tunnel-content">{props.children}</div>
     </div>

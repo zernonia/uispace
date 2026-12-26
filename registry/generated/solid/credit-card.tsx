@@ -41,7 +41,7 @@ export function CreditCard(props: CreditCardProps) {
   })
 
   return (
-    <div data-slot="credit-card" ref={root} data-flipped={state().flipped ? '' : undefined} data-brand={state().brand} class={props.class}>
+    <div data-slot="credit-card" data-us="" ref={root} data-flipped={state().flipped ? '' : undefined} data-brand={state().brand} class={props.class}>
       <div data-slot="credit-card-inner">
         <div data-slot="credit-card-front" aria-hidden={state().flipped ? 'true' : 'false'}>
           <span data-slot="credit-card-chip" aria-hidden="true"></span>

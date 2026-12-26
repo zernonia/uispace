@@ -8,7 +8,7 @@ import { createDeviceFrame, type Device } from '@uispace/core/device-frame'
   selector: 'us-device-frame',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="device-frame" [attr.data-device]="state().device" [attr.class]="hostClass()">
+    <div data-slot="device-frame" data-us [attr.data-device]="state().device" [attr.class]="hostClass()">
       @if (state().device === 'browser') {
         <div data-slot="device-frame-bar">
           <span data-slot="device-frame-dots" aria-hidden="true"></span>

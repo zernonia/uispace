@@ -11,7 +11,7 @@ import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
   imports: [Radio, RadioGroup],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="hero-booking" data-block [attr.data-ink]="state().ink" [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="hero-booking" data-block data-us [attr.data-ink]="state().ink" [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <img data-slot="hero-booking-image" draggable="false" decoding="async" [attr.src]="state().image" [attr.alt]="state().alt" />
       <div data-slot="hero-booking-layout">
         <div data-slot="hero-booking-copy">

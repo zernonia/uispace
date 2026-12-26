@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="settings-list" ref="root">
+  <div data-slot="settings-list" data-us="" ref="root">
     <section v-for="g in state.groups" :key="g.id" data-slot="settings-list-group">
       <h4>{{ g.label }}</h4>
       <div v-for="s in g.items" :key="s.id" data-slot="settings-list-row" :style="{ '--i': s.i }">

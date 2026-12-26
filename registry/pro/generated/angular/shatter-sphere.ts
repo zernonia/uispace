@@ -8,7 +8,7 @@ import { createShatterSphere } from '@uispace/pro/shatter-sphere'
   selector: 'us-shatter-sphere',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="shatter-sphere" [attr.class]="hostClass()">
+    <div data-slot="shatter-sphere" data-us [attr.class]="hostClass()">
       <canvas data-slot="shatter-sphere-canvas" aria-hidden="true"></canvas>
       <div data-slot="shatter-sphere-content">
         <ng-content>

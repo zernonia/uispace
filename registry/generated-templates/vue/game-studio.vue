@@ -13,7 +13,7 @@ import { crew, devlog, footer, games, roles, words, theme } from './content'
 </script>
 
 <template>
-  <main data-template="game-studio" data-us-scheme="dark" :style="theme">
+  <main data-template="game-studio" data-us="" data-us-scheme="dark" :style="theme">
     <div data-slot="template-section"><Navbar :brand="'PIXEL FORGE'" :links="[{ id: 'games', label: 'Games' }, { id: 'devlog', label: 'Devlog' }, { id: 'jobs', label: 'Jobs' }]" :value="'games'" :cta="'Wishlist Neon Drift'" /></div>
     <div data-slot="template-section" data-backdrop="synth-terrain">
       <SynthTerrain />

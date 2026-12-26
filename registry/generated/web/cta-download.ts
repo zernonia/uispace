@@ -70,6 +70,7 @@ export class CtaDownloadElement extends HTMLElement {
     const n0 = document.createElement('section')
     n0.setAttribute('data-slot', "cta-download")
     n0.setAttribute('data-block', "")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('div')
     n1.setAttribute('data-slot', "cta-download-panel")

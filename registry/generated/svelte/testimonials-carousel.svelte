@@ -33,7 +33,7 @@
   })
 </script>
 
-<section data-slot="testimonials-carousel" data-block="" aria-roledescription="carousel" aria-label="Testimonials" bind:this={root} data-direction={view.direction} class={className}>
+<section data-slot="testimonials-carousel" data-block="" aria-roledescription="carousel" aria-label="Testimonials" data-us="" bind:this={root} data-direction={view.direction} class={className}>
   {#if view.heading}
     <header data-slot="block-head"><h2>{view.heading}</h2></header>
   {/if}

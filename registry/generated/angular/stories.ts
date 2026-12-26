@@ -8,7 +8,7 @@ import { createStories, type Story } from '@uispace/core/stories'
   selector: 'us-stories',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="stories" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Stories" [attr.data-paused]="state().paused ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="stories" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Stories" data-us [attr.data-paused]="state().paused ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="stories-stage">
         @for (x of state().items; track x.id) {
           <figure data-slot="stories-item" [attr.data-on]="x.on ? '' : undefined" [attr.aria-hidden]="x.on ? undefined : 'true'">

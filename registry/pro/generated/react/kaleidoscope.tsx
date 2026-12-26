@@ -26,7 +26,7 @@ export function Kaleidoscope(props: KaleidoscopeProps) {
   }, [controller])
 
   return (
-    <div data-slot="kaleidoscope" ref={root} className={props.className}>
+    <div data-slot="kaleidoscope" data-us="" ref={root} className={props.className}>
       <canvas data-slot="kaleidoscope-canvas" aria-hidden="true"></canvas>
       <div data-slot="kaleidoscope-content">{props.children}</div>
     </div>

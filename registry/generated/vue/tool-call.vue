@@ -41,7 +41,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="tool-call" ref="root" :data-status="state.status" :data-open="state.open ? '' : undefined">
+  <section data-slot="tool-call" data-us="" ref="root" :data-status="state.status" :data-open="state.open ? '' : undefined">
     <button type="button" data-slot="tool-call-head" :aria-expanded="state.open ? 'true' : 'false'" @click="controller.toggle()">
       <span data-slot="tool-call-mark" aria-hidden="true"></span>
       <code>{{ state.name }}</code>

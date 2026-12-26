@@ -31,7 +31,7 @@ export function Editable(props: EditableProps) {
   }, [controller])
 
   return (
-    <div data-slot="editable" ref={root} data-editing={state.editing ? '' : undefined} className={props.className}>
+    <div data-slot="editable" data-us="" ref={root} data-editing={state.editing ? '' : undefined} className={props.className}>
       {state.editing ? (
         <input data-slot="editable-input" aria-label={state.placeholder} />
       ) : (

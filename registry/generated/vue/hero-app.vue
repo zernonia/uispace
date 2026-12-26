@@ -35,7 +35,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="hero-app" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="hero-app" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <div data-slot="hero-app-copy">
       <h1>{{ state.heading }}</h1>
       <p>{{ state.subheading }}</p>

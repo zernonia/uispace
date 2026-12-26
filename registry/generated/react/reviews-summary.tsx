@@ -31,7 +31,7 @@ export function ReviewsSummary(props: ReviewsSummaryProps) {
   }, [controller])
 
   return (
-    <section data-slot="reviews-summary" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="reviews-summary" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <aside data-slot="reviews-summary-side">
         <h2>{state.heading}</h2>
         <p data-slot="reviews-summary-avg">

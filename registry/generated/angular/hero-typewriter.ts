@@ -12,7 +12,7 @@ import { Marquee } from './marquee'
   imports: [ScrambleText, Typewriter, Marquee],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="hero-typewriter" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="hero-typewriter" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       <p data-slot="hero-typewriter-badge">
         <us-scramble-text [text]="state().badge"></us-scramble-text>
       </p>

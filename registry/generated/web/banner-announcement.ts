@@ -63,6 +63,7 @@ export class BannerAnnouncementElement extends HTMLElement {
     n0.setAttribute('data-slot', "banner-announcement")
     n0.setAttribute('data-block', "")
     n0.setAttribute('aria-label', "Announcement")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createComment('if')
     const n1show = toggle(n1, () => {

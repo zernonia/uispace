@@ -43,7 +43,7 @@ export function HeroProduct(props: HeroProductProps) {
   }, [controller])
 
   return (
-    <section data-slot="hero-product" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="hero-product" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <div data-slot="hero-product-copy">
         {state.badge ? (
           <span data-slot="hero-product-badge">{state.badge}</span>

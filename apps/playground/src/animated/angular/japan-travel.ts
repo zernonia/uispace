@@ -17,7 +17,7 @@ import { days, departures, footer, nav, reviews, ways, themeStyle } from '../tem
   imports: [Navbar, HeroCentered, FeaturesAlternating, EventsList, ReviewsSummary, ContactSplit, FooterNewsletter, ToriiDusk, Sakura],
   template: `
     <div data-slot="template-page">
-      <main data-template="japan-travel" data-us-scheme="light" [attr.style]="themeStyle">
+      <main data-template="japan-travel" data-us="" data-us-scheme="light" [attr.style]="themeStyle">
         <div data-slot="template-section"><us-navbar [brand]="'Kumo'" [links]="nav" [value]="'journeys'" [cta]="'Plan a journey'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="torii-dusk">
           <us-torii-dusk [speed]="0.6"></us-torii-dusk>

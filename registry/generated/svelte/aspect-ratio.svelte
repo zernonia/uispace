@@ -28,4 +28,4 @@
   })
 </script>
 
-<div data-slot="aspect-ratio" bind:this={root} class={className} style:--aspect-ratio={view.ratio ?? 16 / 9}>{@render children?.()}</div>
+<div data-slot="aspect-ratio" data-us="" bind:this={root} class={className} style:--aspect-ratio={view.ratio ?? 16 / 9}>{@render children?.()}</div>

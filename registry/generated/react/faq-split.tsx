@@ -30,7 +30,7 @@ export function FaqSplit(props: FaqSplitProps) {
   }, [controller])
 
   return (
-    <section data-slot="faq-split" data-block="" ref={root} className={props.className}>
+    <section data-slot="faq-split" data-block="" data-us="" ref={root} className={props.className}>
       <div data-slot="faq-split-layout">
         <header data-slot="faq-split-head"><h2>{state.title}</h2><p>{state.subtitle}</p></header>
         <div data-slot="faq-split-list">

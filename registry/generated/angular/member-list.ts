@@ -8,7 +8,7 @@ import { createMemberList, type Member } from '@uispace/core/member-list'
   selector: 'us-member-list',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="member-list" [attr.class]="hostClass()">
+    <section data-slot="member-list" data-us [attr.class]="hostClass()">
       <header data-slot="member-list-head"><h3>Members</h3><small>{{ state().count }}</small></header>
       <ul>
         @for (m of state().members; track m.id) {

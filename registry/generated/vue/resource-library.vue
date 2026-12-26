@@ -33,7 +33,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="resource-library" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="resource-library" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header data-slot="block-head"><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></header>
     <Tabs data-part="resource-library-root" :value="state.tabPick" @value-change="($value: any) => controller.tab($value)">
       <TabsList data-part="resource-library-tabs" aria-label="Kind" :style="{ '--n': state.count }">

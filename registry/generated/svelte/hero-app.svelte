@@ -41,7 +41,7 @@
   })
 </script>
 
-<section data-slot="hero-app" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="hero-app" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="hero-app-copy">
     <h1>{view.heading}</h1>
     <p>{view.subheading}</p>

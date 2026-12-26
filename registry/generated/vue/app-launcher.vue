@@ -35,7 +35,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="app-launcher" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="app-launcher" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header v-if="state.heading" data-slot="block-head"><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></header>
     <div data-slot="app-launcher-desk">
       <div v-if="state.open" data-slot="app-launcher-window" role="dialog" :aria-label="state.title" :style="{ '--app': state.color }">

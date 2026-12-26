@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="kanban" bind:this={root} class={className}>
+<div data-slot="kanban" data-us="" bind:this={root} class={className}>
   {#each view.columns as col (col.id)}
     <section data-slot="kanban-column" data-id={col.id} aria-label={col.title}>
       <header data-slot="kanban-column-head">

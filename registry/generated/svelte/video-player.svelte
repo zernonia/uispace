@@ -44,7 +44,7 @@
   })
 </script>
 
-<figure data-slot="video-player" bind:this={root} data-playing={view.playing ? '' : undefined} data-started={view.started ? '' : undefined} class={className}>
+<figure data-slot="video-player" data-us="" bind:this={root} data-playing={view.playing ? '' : undefined} data-started={view.started ? '' : undefined} class={className}>
   {#if view.hasSrc}
     <!-- svelte-ignore a11y_media_has_caption -->
     <video data-slot="video-player-video" preload="metadata" src={view.src} poster={view.poster}>

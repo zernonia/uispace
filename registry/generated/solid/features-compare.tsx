@@ -41,7 +41,7 @@ export function FeaturesCompare(props: FeaturesCompareProps) {
   })
 
   return (
-    <section data-slot="features-compare" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
+    <section data-slot="features-compare" data-block="" data-us="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       <div data-slot="features-compare-card">
         <div data-slot="features-compare-bar">

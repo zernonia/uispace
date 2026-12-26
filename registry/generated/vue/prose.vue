@@ -24,7 +24,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="prose" ref="root">
+  <div data-slot="prose" data-us="" ref="root">
     <slot>
 
     </slot>

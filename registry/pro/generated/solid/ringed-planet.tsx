@@ -34,7 +34,7 @@ export function RingedPlanet(props: RingedPlanetProps) {
   })
 
   return (
-    <div data-slot="ringed-planet" ref={root} class={props.class}>
+    <div data-slot="ringed-planet" data-us="" ref={root} class={props.class}>
       <canvas data-slot="ringed-planet-canvas" aria-hidden="true"></canvas>
       <div data-slot="ringed-planet-content">{props.children}</div>
     </div>

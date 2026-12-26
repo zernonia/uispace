@@ -33,7 +33,7 @@
   })
 </script>
 
-<div data-slot="swipe-deck" class={className}>
+<div data-slot="swipe-deck" data-us="" class={className}>
   <div data-slot="swipe-deck-stack" bind:this={stack}>
     {#each view.cards as item (item.id)}
       <article data-slot="swipe-deck-card" data-card="" data-id={item.id} style:--swipe-deck-card-color={item.color}>

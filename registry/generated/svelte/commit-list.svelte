@@ -32,7 +32,7 @@
   })
 </script>
 
-<section data-slot="commit-list" bind:this={root} class={className}>
+<section data-slot="commit-list" data-us="" bind:this={root} class={className}>
   <header data-slot="commit-list-head">
     <span data-slot="commit-list-branch">{view.branch}</span>
     <small>{view.count}</small>

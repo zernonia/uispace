@@ -8,7 +8,7 @@ import { createAgenda, type AgendaEvent } from '@uispace/core/agenda'
   selector: 'us-agenda',
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="agenda" [attr.class]="hostClass()">
+    <section data-slot="agenda" data-us [attr.class]="hostClass()">
       <header data-slot="agenda-head">
         <h3>{{ state().day }}</h3>
         <small>{{ state().count }}</small>

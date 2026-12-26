@@ -38,7 +38,7 @@
   })
 </script>
 
-<div data-slot="grid-layout" bind:this={root} data-dragging={view.dragging || undefined} class={className}>
+<div data-slot="grid-layout" data-us="" bind:this={root} data-dragging={view.dragging || undefined} class={className}>
   <div data-slot="grid-layout-board" style:--cols={view.cols} style:--col={view.col} style:--row={view.row} style:--gap={view.gap} style:--height={view.height}>
     {#if view.placeholder}
       <div data-slot="grid-layout-placeholder" aria-hidden="true" style:--x={view.placeholder?.x ?? '0'} style:--y={view.placeholder?.y ?? '0'} style:--w={view.placeholder?.w ?? '1'} style:--h={view.placeholder?.h ?? '1'}></div>

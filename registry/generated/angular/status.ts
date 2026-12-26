@@ -8,7 +8,7 @@ import { createStatus, type StatusKind } from '@uispace/core/status'
   selector: 'us-status',
   host: { style: 'display: contents' },
   template: `
-    <span data-slot="status" [attr.data-status]="state().status" [attr.class]="hostClass()">
+    <span data-slot="status" data-us [attr.data-status]="state().status" [attr.class]="hostClass()">
       <span data-slot="status-dot" aria-hidden="true"></span>
       <span data-slot="status-label">{{ state().text }}</span>
     </span>

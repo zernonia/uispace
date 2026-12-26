@@ -30,7 +30,7 @@ export function FaqSearch(props: FaqSearchProps) {
   }, [controller])
 
   return (
-    <section data-slot="faq-search" data-block="" ref={root} className={props.className}>
+    <section data-slot="faq-search" data-block="" data-us="" ref={root} className={props.className}>
       <header data-slot="block-head"><h2>{state.title}</h2><p>{state.subtitle}</p></header>
       <div data-slot="faq-search-body">
         <div data-slot="faq-search-field">

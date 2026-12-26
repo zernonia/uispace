@@ -30,7 +30,7 @@ export function PyramidChart(props: PyramidChartProps) {
   }, [controller])
 
   return (
-    <figure data-slot="pyramid-chart" ref={root} className={props.className}>
+    <figure data-slot="pyramid-chart" data-us="" ref={root} className={props.className}>
       <div data-slot="pyramid-chart-sides" role="group" aria-label="Sides">
         {state.sides.map((s) => (
           <button key={s.id} type="button" data-slot="pyramid-chart-side" data-side={s.id} aria-pressed={s.on ? 'true' : 'false'} onClick={() => controller.toggle(s.id)} style={{ '--c': s.color } as CSSProperties}>

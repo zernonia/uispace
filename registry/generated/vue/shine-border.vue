@@ -24,7 +24,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="shine-border" ref="root">
+  <div data-slot="shine-border" data-us="" ref="root">
     <div data-slot="shine-border-content">
       <slot>
 

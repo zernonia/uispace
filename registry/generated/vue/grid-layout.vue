@@ -33,7 +33,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="grid-layout" ref="root" :data-dragging="state.dragging || undefined">
+  <div data-slot="grid-layout" data-us="" ref="root" :data-dragging="state.dragging || undefined">
     <div data-slot="grid-layout-board" :style="{ '--cols': state.cols, '--col': state.col, '--row': state.row, '--gap': state.gap, '--height': state.height }">
       <div v-if="state.placeholder" data-slot="grid-layout-placeholder" aria-hidden="true" :style="{ '--x': state.placeholder?.x ?? '0', '--y': state.placeholder?.y ?? '0', '--w': state.placeholder?.w ?? '1', '--h': state.placeholder?.h ?? '1' }"></div>
       <article v-for="t in state.tiles" :key="t.id" data-slot="grid-layout-item" tabindex="0" aria-roledescription="movable tile" :data-id="t.id" :aria-label="t.aria" :data-moving="t.moving ? '' : undefined" :data-mode="t.mode || undefined" :data-settling="t.settling ? '' : undefined" :data-static="t.locked ? '' : undefined" :style="{ '--x': t.x, '--y': t.y, '--w': t.w, '--h': t.h, '--dx': t.dx, '--dy': t.dy, '--pw': t.pw, '--ph': t.ph, '--c': t.color, '--i': t.index }">

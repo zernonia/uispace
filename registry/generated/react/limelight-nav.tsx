@@ -31,7 +31,7 @@ export function LimelightNav(props: LimelightNavProps) {
   }, [controller])
 
   return (
-    <nav data-slot="limelight-nav" ref={root} className={props.className}>
+    <nav data-slot="limelight-nav" data-us="" ref={root} className={props.className}>
       <span data-slot="limelight-nav-light" aria-hidden="true"></span>
       {state.tabs.map((tab) => (
         <button key={tab.id} type="button" data-slot="limelight-nav-tab" data-id={tab.id} aria-label={tab.label} aria-current={tab.active ? 'page' : undefined} onClick={() => controller.select(tab.id)}>

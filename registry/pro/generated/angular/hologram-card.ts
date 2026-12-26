@@ -8,7 +8,7 @@ import { createHologramCard } from '@uispace/pro/hologram-card'
   selector: 'us-hologram-card',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="hologram-card" [attr.class]="hostClass()">
+    <div data-slot="hologram-card" data-us [attr.class]="hostClass()">
       <canvas data-slot="hologram-card-canvas" aria-hidden="true"></canvas>
       <div data-slot="hologram-card-content">
         <ng-content>

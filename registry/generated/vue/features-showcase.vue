@@ -33,7 +33,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="features-showcase" data-block="" ref="root" :data-visible="state.visible ? '' : undefined" :data-paused="state.paused ? '' : undefined" :data-auto="state.auto ? '' : undefined" :style="{ '--duration': state.duration }">
+  <section data-slot="features-showcase" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined" :data-paused="state.paused ? '' : undefined" :data-auto="state.auto ? '' : undefined" :style="{ '--duration': state.duration }">
     <header data-slot="features-showcase-head">
       <p v-if="state.eyebrow" data-slot="block-eyebrow">{{ state.eyebrow }}</p>
       <h2>{{ state.title }}</h2>

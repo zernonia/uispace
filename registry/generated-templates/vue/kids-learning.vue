@@ -15,7 +15,7 @@ import { ages, cheers, footer, how, library, loves, nav, parents, plans, rounds,
 </script>
 
 <template>
-  <main data-template="kids-learning" data-us-scheme="light" :style="theme">
+  <main data-template="kids-learning" data-us="" data-us-scheme="light" :style="theme">
     <div data-slot="template-section"><Navbar :brand="'Pebble'" :links="nav" :value="'games'" :cta="'Play free'" /></div>
     <div data-slot="template-section" data-backdrop="bubbles">
       <Bubbles />

@@ -45,7 +45,7 @@
   })
 </script>
 
-<article data-slot="weather-card" bind:this={root} data-sky={view.sky} class={className}>
+<article data-slot="weather-card" data-us="" bind:this={root} data-sky={view.sky} class={className}>
   <div data-slot="weather-card-sky" aria-hidden="true">
     <span data-slot="weather-card-sun"></span>
     <span data-slot="weather-card-cloud"></span>

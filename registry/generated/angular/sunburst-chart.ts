@@ -8,7 +8,7 @@ import { createSunburstChart, type SunburstNode } from '@uispace/core/sunburst-c
   selector: 'us-sunburst-chart',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="sunburst-chart" [attr.data-focused]="state().focused ? '' : undefined" [attr.class]="hostClass()">
+    <figure data-slot="sunburst-chart" data-us [attr.data-focused]="state().focused ? '' : undefined" [attr.class]="hostClass()">
       <div data-slot="sunburst-chart-plot" role="group" [attr.aria-label]="state().summary">
         <svg data-slot="sunburst-chart-svg" viewBox="0 0 200 200" aria-hidden="true" (pointerleave)="controller.highlight('')">
           @for (g of state().segments; track g.id) {

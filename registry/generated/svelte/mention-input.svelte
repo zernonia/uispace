@@ -38,7 +38,7 @@
   })
 </script>
 
-<div data-slot="mention-input" bind:this={root} class={className}>
+<div data-slot="mention-input" data-us="" bind:this={root} class={className}>
   {#if view.empty}
     <span data-slot="mention-input-hint" aria-hidden="true">{view.placeholder}</span>
   {/if}

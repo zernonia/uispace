@@ -47,7 +47,7 @@ export function LoginCard(props: LoginCardProps) {
   })
 
   return (
-    <form data-slot="login-card" data-block="" novalidate="" ref={root} class={props.class}>
+    <form data-slot="login-card" data-block="" novalidate="" data-us="" ref={root} class={props.class}>
       <span data-slot="login-card-logo" aria-hidden="true"></span>
       <h2>{state().heading}</h2>
       <p data-slot="login-card-subtitle">{state().subtitle}</p>

@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="dice-roll" bind:this={root} class={className}>
+<div data-slot="dice-roll" data-us="" bind:this={root} class={className}>
   <canvas data-slot="dice-roll-canvas" aria-hidden="true"></canvas>
   <div data-slot="dice-roll-content">{@render children?.()}</div>
 </div>

@@ -11,7 +11,7 @@ import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } fro
   imports: [SegmentedControl, SegmentedControlIndicator, SegmentedControlItem],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="gantt-chart" [attr.aria-label]="state().label" [attr.data-dragging]="state().dragging" [attr.data-scale]="state().scale" [attr.class]="hostClass()">
+    <section data-slot="gantt-chart" data-us [attr.aria-label]="state().label" [attr.data-dragging]="state().dragging" [attr.data-scale]="state().scale" [attr.class]="hostClass()">
       <header data-slot="gantt-chart-bar-top">
         <h3>{{ state().label }}</h3>
         <span>{{ state().range }}</span>

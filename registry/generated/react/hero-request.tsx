@@ -51,7 +51,7 @@ export function HeroRequest(props: HeroRequestProps) {
   }, [controller])
 
   return (
-    <section data-slot="hero-request" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="hero-request" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <div data-slot="hero-request-layout">
         <div data-slot="hero-request-copy">
           <h1>{state.heading}</h1>

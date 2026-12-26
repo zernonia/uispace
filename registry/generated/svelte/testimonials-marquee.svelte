@@ -30,7 +30,7 @@
   })
 </script>
 
-<section data-slot="testimonials-marquee" data-block="" bind:this={root} class={className}>
+<section data-slot="testimonials-marquee" data-block="" data-us="" bind:this={root} class={className}>
   <header data-slot="block-head"><h2>{view.title}</h2></header>
   {#each view.rows as row (row.id)}
     <div data-slot="testimonials-marquee-row" data-row={row.id}>

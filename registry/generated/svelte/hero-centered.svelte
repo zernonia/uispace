@@ -41,7 +41,7 @@
   })
 </script>
 
-<section data-slot="hero-centered" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="hero-centered" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="hero-centered-inner">
     {#if view.badge}
       <span data-slot="hero-centered-badge"><i>New</i>{view.badge}</span>

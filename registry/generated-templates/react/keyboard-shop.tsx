@@ -13,7 +13,7 @@ import { boards, cart, footer, menus, points, reviews, shipping, versus, theme }
 // Keyboard shop: Keystroke, mechanical keyboards: keycaps tumbling behind a split hero, a mega menu, the shop grid, a comparison, reviews and a one-screen checkout, on a neon grid at the end.
 export function KeyboardShopPage() {
   return (
-    <main data-template="keyboard-shop" data-us-scheme="dark" style={theme as CSSProperties}>
+    <main data-template="keyboard-shop" data-us="" data-us-scheme="dark" style={theme as CSSProperties}>
       <div data-slot="template-section"><NavbarMega brand={'keystroke'} menus={menus} links={['Sound tests', 'Build guide']} cta={'Shop boards'} /></div>
       <div data-slot="template-section" data-backdrop="keycaps">
         <Keycaps speed={0.6} />

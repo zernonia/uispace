@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="tornado" ref="root">
+  <div data-slot="tornado" data-us="" ref="root">
     <canvas data-slot="tornado-canvas" aria-hidden="true"></canvas>
     <div data-slot="tornado-content">
       <slot>

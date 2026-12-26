@@ -8,7 +8,7 @@ import { createGlassBlob } from '@uispace/pro/glass-blob'
   selector: 'us-glass-blob',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="glass-blob" [attr.class]="hostClass()">
+    <div data-slot="glass-blob" data-us [attr.class]="hostClass()">
       <canvas data-slot="glass-blob-canvas" aria-hidden="true"></canvas>
       <div data-slot="glass-blob-content">
         <ng-content>

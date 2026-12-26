@@ -26,7 +26,7 @@ export function Ocean(props: OceanProps) {
   }, [controller])
 
   return (
-    <div data-slot="ocean" ref={root} className={props.className}>
+    <div data-slot="ocean" data-us="" ref={root} className={props.className}>
       <canvas data-slot="ocean-canvas" aria-hidden="true"></canvas>
       <div data-slot="ocean-content">{props.children}</div>
     </div>

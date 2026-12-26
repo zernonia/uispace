@@ -70,7 +70,7 @@
   })
 </script>
 
-<section data-slot="auth-split" data-block="" bind:this={root} class={className}>
+<section data-slot="auth-split" data-block="" data-us="" bind:this={root} class={className}>
   <div data-slot="auth-split-layout">
     <div data-slot="auth-split-main">
       <p data-slot="auth-split-brand"><i aria-hidden="true">{view.mark}</i>{view.brand}</p>

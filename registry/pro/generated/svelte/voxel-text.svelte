@@ -34,7 +34,7 @@
   })
 </script>
 
-<div data-slot="voxel-text" bind:this={root} class={className}>
+<div data-slot="voxel-text" data-us="" bind:this={root} class={className}>
   <canvas data-slot="voxel-text-canvas" aria-hidden="true"></canvas>
   <div data-slot="voxel-text-content">{@render children?.()}</div>
 </div>

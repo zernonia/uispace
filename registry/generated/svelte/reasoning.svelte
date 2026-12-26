@@ -33,7 +33,7 @@
   })
 </script>
 
-<div data-slot="reasoning" bind:this={root} data-open={view.open ? '' : undefined} data-streaming={view.streaming ? '' : undefined} class={className}>
+<div data-slot="reasoning" data-us="" bind:this={root} data-open={view.open ? '' : undefined} data-streaming={view.streaming ? '' : undefined} class={className}>
   <button type="button" data-slot="reasoning-trigger" aria-expanded={view.open ? 'true' : 'false'} onclick={() => controller.toggle()}>
     <span data-slot="reasoning-icon" aria-hidden="true"></span>
     <span data-slot="reasoning-label">{view.label}</span>

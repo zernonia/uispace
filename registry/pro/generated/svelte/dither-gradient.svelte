@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="dither-gradient" bind:this={root} class={className}>
+<div data-slot="dither-gradient" data-us="" bind:this={root} class={className}>
   <canvas data-slot="dither-gradient-canvas" aria-hidden="true"></canvas>
   <div data-slot="dither-gradient-content">{@render children?.()}</div>
 </div>

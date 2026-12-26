@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="paper-boat" bind:this={root} class={className}>
+<div data-slot="paper-boat" data-us="" bind:this={root} class={className}>
   <canvas data-slot="paper-boat-canvas" aria-hidden="true"></canvas>
   <div data-slot="paper-boat-content">{@render children?.()}</div>
 </div>

@@ -34,7 +34,7 @@ export function LiquidChrome(props: LiquidChromeProps) {
   })
 
   return (
-    <div data-slot="liquid-chrome" ref={root} class={props.class}>
+    <div data-slot="liquid-chrome" data-us="" ref={root} class={props.class}>
       <canvas data-slot="liquid-chrome-canvas" aria-hidden="true"></canvas>
       <div data-slot="liquid-chrome-content">{props.children}</div>
     </div>

@@ -41,7 +41,7 @@
   })
 </script>
 
-<section data-slot="hero-search" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="hero-search" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <h1>{view.heading}</h1>
   <p data-slot="hero-search-sub">{view.subheading}</p>
   <form data-slot="hero-search-form" role="search">

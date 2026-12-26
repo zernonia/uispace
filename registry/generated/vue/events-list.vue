@@ -37,7 +37,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="events-list" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="events-list" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header data-slot="block-head"><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></header>
     <template v-if="state.filters">
       <RadioGroup data-part="events-list-chips" data-variant="chips" aria-label="Where" :value="state.filterPick" @value-change="($value: any) => controller.filter($value)">

@@ -32,7 +32,7 @@ export function ShortcutList(props: ShortcutListProps) {
   })
 
   return (
-    <div data-slot="shortcut-list" ref={root} class={props.class}>
+    <div data-slot="shortcut-list" data-us="" ref={root} class={props.class}>
       <input type="search" data-slot="shortcut-list-search" placeholder={state().placeholder} aria-label={state().placeholder} />
       <For each={state().groups} keyed={(g: any) => g.id}>
         {(g$: () => any) => (

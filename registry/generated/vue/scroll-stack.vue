@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="scroll-stack" role="list" ref="root" :aria-label="state.label">
+  <div data-slot="scroll-stack" role="list" data-us="" ref="root" :aria-label="state.label">
     <div v-for="x in state.items" :key="x.id" data-slot="scroll-stack-item" role="listitem" :style="{ '--i': x.i }">
       <article data-slot="scroll-stack-card" :style="{ '--tint': x.color }">
         <div data-slot="scroll-stack-words">

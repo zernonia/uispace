@@ -44,7 +44,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="heatmap-map" role="group" ref="root" :aria-label="state.summary" :data-ready="state.ready ? '' : undefined" :data-globe="state.globe ? '' : undefined">
+  <div data-slot="heatmap-map" role="group" data-us="" ref="root" :aria-label="state.summary" :data-ready="state.ready ? '' : undefined" :data-globe="state.globe ? '' : undefined">
     <div data-slot="heatmap-map-canvas"></div>
     <div data-slot="heatmap-map-legend">
       <p><b>{{ state.count }}</b><small>{{ state.label }}</small></p>

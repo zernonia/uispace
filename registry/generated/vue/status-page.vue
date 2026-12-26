@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="status-page" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="status-page" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header data-slot="status-page-head">
       <b>{{ state.brand }} status</b>
       <button type="button" data-slot="button" data-variant="outline" data-size="sm" :disabled="state.subscribed" @click="controller.follow()">

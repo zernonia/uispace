@@ -24,7 +24,7 @@ export function Kbd(props: KbdProps) {
   }, [controller])
 
   return (
-    <span data-slot="kbd-group" ref={root} data-pressed={state.pressed ? '' : undefined} className={props.className}>
+    <span data-slot="kbd-group" data-us="" ref={root} data-pressed={state.pressed ? '' : undefined} className={props.className}>
       {state.keys.map((key) => (
         <kbd key={key.id} data-slot="kbd">{key.label}</kbd>
       ))}

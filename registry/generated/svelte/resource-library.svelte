@@ -37,7 +37,7 @@
   })
 </script>
 
-<section data-slot="resource-library" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="resource-library" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   <Tabs data-part="resource-library-root" value={view.tabPick} onValueChange={($value: any) => controller.tab($value)}>
     <TabsList data-part="resource-library-tabs" aria-label="Kind" style={`--n: ${view.count}`}>

@@ -18,7 +18,7 @@ import { cleanups, crew, footer, how, impact, nav, themeStyle } from '../templat
   imports: [Navbar, HeroCentered, StatsCounters, FeaturesSteps, EventsList, TeamGrid, CtaBanner, FooterNewsletter, Ocean, Jellyfish],
   template: `
     <div data-slot="template-page">
-      <main data-template="ocean-charity" data-us-scheme="light" [attr.style]="themeStyle">
+      <main data-template="ocean-charity" data-us="" data-us-scheme="light" [attr.style]="themeStyle">
         <div data-slot="template-section"><us-navbar [brand]="'Tidewater'" [links]="nav" [value]="'work'" [cta]="'Donate'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="ocean">
           <us-ocean [speed]="0.6"></us-ocean>

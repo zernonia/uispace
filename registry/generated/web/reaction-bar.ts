@@ -47,6 +47,7 @@ export class ReactionBarElement extends HTMLElement {
     n0.setAttribute('data-slot', "reaction-bar")
     n0.setAttribute('role', "group")
     n0.setAttribute('aria-label', "Reactions")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createComment('each')
     const n1list = keyed(n1, (r: any) => r.emoji, (r: any) => {
@@ -91,6 +92,7 @@ export class ReactionBarElement extends HTMLElement {
     const n11 = document.createElement('ui-popover-content')
     n11.setAttribute('data-part', "reaction-bar-picker")
     n11.setAttribute('aria-label', "Pick a reaction")
+    n11.setAttribute('data-us', "")
     n11.setAttribute('side', "top")
     n11.setAttribute('align', "start")
     const n12 = document.createComment('each')

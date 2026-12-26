@@ -24,7 +24,7 @@ export function Halftone(props: HalftoneProps) {
   }, [controller])
 
   return (
-    <div data-slot="halftone" ref={root} className={props.className}>
+    <div data-slot="halftone" data-us="" ref={root} className={props.className}>
       <canvas data-slot="halftone-canvas" aria-hidden="true"></canvas>
       <div data-slot="halftone-content">{props.children}</div>
     </div>

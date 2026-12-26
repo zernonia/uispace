@@ -26,7 +26,7 @@ export function Voronoi(props: VoronoiProps) {
   }, [controller])
 
   return (
-    <div data-slot="voronoi" ref={root} className={props.className}>
+    <div data-slot="voronoi" data-us="" ref={root} className={props.className}>
       <canvas data-slot="voronoi-canvas" aria-hidden="true"></canvas>
       <div data-slot="voronoi-content">{props.children}</div>
     </div>

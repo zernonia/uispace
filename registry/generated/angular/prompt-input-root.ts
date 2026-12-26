@@ -8,7 +8,7 @@ import { createPromptInput, type PromptModel } from '@uispace/core/prompt-input'
   selector: 'us-prompt-input-root',
   host: { style: 'display: contents' },
   template: `
-    <form data-slot="prompt-input" [attr.data-loading]="state().loading ? '' : undefined" [attr.class]="hostClass()">
+    <form data-slot="prompt-input" data-us [attr.data-loading]="state().loading ? '' : undefined" [attr.class]="hostClass()">
       <ng-content>
 
       </ng-content>

@@ -26,7 +26,7 @@ export function DataList(props: DataListProps) {
   }, [controller])
 
   return (
-    <dl data-slot="data-list" ref={root} data-orientation={state.orientation} className={props.className}>
+    <dl data-slot="data-list" data-us="" ref={root} data-orientation={state.orientation} className={props.className}>
       {state.rows.map((row) => (
         <div key={row.id} data-slot="data-list-item">
           <dt data-slot="data-list-label">{row.label}</dt>

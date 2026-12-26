@@ -52,6 +52,7 @@ export class PersonaGroupElement extends HTMLElement {
     let root!: HTMLElement
     const n0 = document.createElement('ul')
     n0.setAttribute('data-slot', "persona-group")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createComment('each')
     const n1list = keyed(n1, (one: any) => one.id, (one: any) => {

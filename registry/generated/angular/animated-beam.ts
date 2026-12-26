@@ -8,7 +8,7 @@ import { createAnimatedBeam, type BeamNode } from '@uispace/core/animated-beam'
   selector: 'us-animated-beam',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="animated-beam" [attr.class]="hostClass()">
+    <div data-slot="animated-beam" data-us [attr.class]="hostClass()">
       <svg data-slot="animated-beam-paths" aria-hidden="true" [attr.viewBox]="'0 0 ' + state().width + ' ' + state().height">
         @for (p of state().paths; track p.id) {
           <g>

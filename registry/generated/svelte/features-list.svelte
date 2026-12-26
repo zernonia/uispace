@@ -41,7 +41,7 @@
   })
 </script>
 
-<section data-slot="features-list" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
+<section data-slot="features-list" data-block="" data-us="" bind:this={root} data-visible={view.visible ? '' : undefined} class={className}>
   <div data-slot="features-list-copy">
     {#if view.eyebrow}
       <p data-slot="block-eyebrow">{view.eyebrow}</p>

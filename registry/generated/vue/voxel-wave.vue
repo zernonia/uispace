@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="voxel-wave" ref="root">
+  <div data-slot="voxel-wave" data-us="" ref="root">
     <canvas data-slot="voxel-wave-canvas" aria-hidden="true"></canvas>
     <div data-slot="voxel-wave-content">
       <slot>

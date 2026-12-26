@@ -37,7 +37,7 @@ export function HeroSearch(props: HeroSearchProps) {
   }, [controller])
 
   return (
-    <section data-slot="hero-search" data-block="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
+    <section data-slot="hero-search" data-block="" data-us="" ref={root} data-visible={state.visible ? '' : undefined} className={props.className}>
       <h1>{state.heading}</h1>
       <p data-slot="hero-search-sub">{state.subheading}</p>
       <form data-slot="hero-search-form" role="search">

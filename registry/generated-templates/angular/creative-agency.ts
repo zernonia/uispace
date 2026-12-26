@@ -16,7 +16,7 @@ import { footer, nav, people, results, services, voices, ways, words, themeStyle
   selector: 'app-creative-agency',
   imports: [Navbar, HeroRotating, CaseStudy, FeaturesBento, TeamMembers, TestimonialsMarquee, ContactSplit, FooterColumns, InkSmoke, Kaleidoscope],
   template: `
-    <main data-template="creative-agency" data-us-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
+    <main data-template="creative-agency" data-us="" data-us-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
       <div data-slot="template-section"><us-navbar [brand]="'Monograph'" [links]="nav" [value]="'work'" [cta]="'Start a project'"></us-navbar></div>
       <div data-slot="template-section" data-backdrop="ink-smoke">
         <us-ink-smoke></us-ink-smoke>

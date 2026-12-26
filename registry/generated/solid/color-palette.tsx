@@ -34,7 +34,7 @@ export function ColorPalette(props: ColorPaletteProps) {
   })
 
   return (
-    <div data-slot="color-palette" ref={root} class={props.class}>
+    <div data-slot="color-palette" data-us="" ref={root} class={props.class}>
       <Show when={state().heading}>
         <p data-slot="color-palette-title">{state().heading}</p>
       </Show>

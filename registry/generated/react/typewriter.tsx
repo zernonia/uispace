@@ -24,7 +24,7 @@ export function Typewriter(props: TypewriterProps) {
   }, [controller])
 
   return (
-    <span data-slot="typewriter" ref={root} data-typing={state.typing ? '' : undefined} className={props.className}>
+    <span data-slot="typewriter" data-us="" ref={root} data-typing={state.typing ? '' : undefined} className={props.className}>
       <span data-slot="typewriter-text">{state.text}</span>
       <span data-slot="typewriter-caret" aria-hidden="true"></span>
     </span>

@@ -8,7 +8,7 @@ import { createConfetti } from '@uispace/core/confetti'
   selector: 'us-confetti',
   host: { style: 'display: contents' },
   template: `
-    <span data-slot="confetti" [attr.class]="hostClass()">
+    <span data-slot="confetti" data-us [attr.class]="hostClass()">
       <canvas data-slot="confetti-canvas" hidden aria-hidden="true"></canvas>
       <ng-content>
 

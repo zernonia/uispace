@@ -32,7 +32,7 @@ export function Steps(props: StepsProps) {
   })
 
   return (
-    <ol data-slot="steps" ref={root} class={props.class}>
+    <ol data-slot="steps" data-us="" ref={root} class={props.class}>
       <span data-slot="steps-line" aria-hidden="true"></span>
       <For each={state().steps} keyed={(step: any) => step.id}>
         {(step$: () => any) => (

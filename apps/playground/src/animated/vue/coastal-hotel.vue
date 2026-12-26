@@ -15,7 +15,7 @@ import { footer, nav, reviews, rooms, stays, ways, theme } from '../template-con
 
 <template>
   <div data-slot="template-page">
-    <main data-template="coastal-hotel" data-us-scheme="dark" :style="theme">
+    <main data-template="coastal-hotel" data-us="" data-us-scheme="dark" :style="theme">
       <div data-slot="template-section"><Navbar :brand="'Beacon House'" :links="nav" :value="'rooms'" :cta="'Book a stay'" /></div>
       <div data-slot="template-section" data-backdrop="lighthouse">
         <Lighthouse :speed="0.5" />

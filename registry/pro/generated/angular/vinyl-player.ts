@@ -8,7 +8,7 @@ import { createVinylPlayer } from '@uispace/pro/vinyl-player'
   selector: 'us-vinyl-player',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="vinyl-player" [attr.class]="hostClass()">
+    <div data-slot="vinyl-player" data-us [attr.class]="hostClass()">
       <canvas data-slot="vinyl-player-canvas" aria-hidden="true"></canvas>
       <div data-slot="vinyl-player-content">
         <ng-content>

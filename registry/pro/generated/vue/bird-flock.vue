@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="bird-flock" ref="root">
+  <div data-slot="bird-flock" data-us="" ref="root">
     <canvas data-slot="bird-flock-canvas" aria-hidden="true"></canvas>
     <div data-slot="bird-flock-content">
       <slot>

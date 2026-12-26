@@ -43,7 +43,7 @@
   })
 </script>
 
-<section data-slot="not-found" data-block="" bind:this={root} class={className}>
+<section data-slot="not-found" data-block="" data-us="" bind:this={root} class={className}>
   <div data-slot="not-found-layout">
     <p data-slot="not-found-code">
       <span data-slot="sr-only">{'Error ' + view.code}</span>

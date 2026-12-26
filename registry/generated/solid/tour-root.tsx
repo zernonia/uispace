@@ -34,7 +34,7 @@ export function TourRoot(props: TourRootProps) {
 
   return (
     <TourContext value={{ controller, state }}>
-      <div data-slot="tour" ref={root} data-open={state().open ? '' : undefined} class={props.class}><div data-slot="tour-stage">{props.children}</div></div>
+      <div data-slot="tour" data-us="" ref={root} data-open={state().open ? '' : undefined} class={props.class}><div data-slot="tour-stage">{props.children}</div></div>
     </TourContext>
   )
 }

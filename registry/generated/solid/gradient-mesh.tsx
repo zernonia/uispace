@@ -34,7 +34,7 @@ export function GradientMesh(props: GradientMeshProps) {
   })
 
   return (
-    <div data-slot="gradient-mesh" ref={root} class={props.class}>
+    <div data-slot="gradient-mesh" data-us="" ref={root} class={props.class}>
       <canvas data-slot="gradient-mesh-canvas" aria-hidden="true"></canvas>
       <div data-slot="gradient-mesh-content">{props.children}</div>
     </div>

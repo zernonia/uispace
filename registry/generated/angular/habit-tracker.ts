@@ -11,7 +11,7 @@ import { Sparkline } from './sparkline'
   imports: [ProgressRing, Sparkline],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="habit-tracker" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="habit-tracker" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>

@@ -43,7 +43,7 @@ export function ClusterMap(props: ClusterMapProps) {
   }, [controller])
 
   return (
-    <div data-slot="cluster-map" role="group" ref={root} aria-label={state.summary} data-ready={state.ready ? '' : undefined} className={props.className}>
+    <div data-slot="cluster-map" role="group" data-us="" ref={root} aria-label={state.summary} data-ready={state.ready ? '' : undefined} className={props.className}>
       <div data-slot="cluster-map-canvas"></div>
       <div data-slot="cluster-map-legend">
         <p><b>{state.count}</b><small>{state.label}</small></p>

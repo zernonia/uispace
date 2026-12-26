@@ -39,7 +39,7 @@ export function ResourceLibrary(props: ResourceLibraryProps) {
   })
 
   return (
-    <section data-slot="resource-library" data-block="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
+    <section data-slot="resource-library" data-block="" data-us="" ref={root} data-visible={state().visible ? '' : undefined} class={props.class}>
       <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       <Tabs data-part="resource-library-root" value={state().tabPick} onValueChange={($value: any) => controller.tab($value)}>
         <TabsList data-part="resource-library-tabs" aria-label="Kind" style={{ '--n': state().count }}>

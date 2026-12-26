@@ -73,6 +73,7 @@ export class VoiceInputElement extends HTMLElement {
     n0.setAttribute('data-slot', "voice-input")
     n0.setAttribute('role', "group")
     n0.setAttribute('aria-label', "Voice input")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('p')
     n1.setAttribute('data-slot', "voice-input-words")

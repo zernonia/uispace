@@ -45,7 +45,7 @@ export function SidebarRoot(props: SidebarRootProps) {
 
   return (
     <SidebarContext value={{ controller, state }}>
-      <aside data-slot="sidebar" ref={root} data-collapsed={state().collapsed ? '' : undefined} data-narrow={state().narrow} class={props.class}>{props.children}</aside>
+      <aside data-slot="sidebar" data-us="" ref={root} data-collapsed={state().collapsed ? '' : undefined} data-narrow={state().narrow} class={props.class}>{props.children}</aside>
     </SidebarContext>
   )
 }

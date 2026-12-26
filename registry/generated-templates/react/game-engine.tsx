@@ -14,7 +14,7 @@ import { footer, integrations, menus, plans, reasons, showcase, theme } from './
 // Game engine: Facet, a small fast 3D engine for the web: a low-poly planet turning behind a terminal hero, why it is different, integrations, the showcase, plans and a banner in spinning voxel letters.
 export function GameEnginePage() {
   return (
-    <main data-template="game-engine" data-us-scheme="dark" data-template-look="guides" style={theme as CSSProperties}>
+    <main data-template="game-engine" data-us="" data-us-scheme="dark" data-template-look="guides" style={theme as CSSProperties}>
       <div data-slot="template-section"><NavbarMega brand={'facet'} menus={menus} links={['Showcase', 'Pricing']} cta={'Get started'} /></div>
       <div data-slot="template-section" data-backdrop="low-poly-planet">
         <LowPolyPlanet speed={0.5} />

@@ -8,7 +8,7 @@ import { createLoginCard } from '@uispace/core/blocks/login-card'
   selector: 'us-login-card',
   host: { style: 'display: contents' },
   template: `
-    <form data-slot="login-card" data-block novalidate [attr.class]="hostClass()">
+    <form data-slot="login-card" data-block novalidate data-us [attr.class]="hostClass()">
       <span data-slot="login-card-logo" aria-hidden="true"></span>
       <h2>{{ state().heading }}</h2>
       <p data-slot="login-card-subtitle">{{ state().subtitle }}</p>

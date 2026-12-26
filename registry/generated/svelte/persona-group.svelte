@@ -35,7 +35,7 @@
   })
 </script>
 
-<ul data-slot="persona-group" bind:this={root} aria-label={view.label} class={className}>
+<ul data-slot="persona-group" data-us="" bind:this={root} aria-label={view.label} class={className}>
   {#each view.items as one (one.id)}
     <li>
       <button type="button" data-slot="persona-group-item" data-id={one.id} data-speaking={one.speaking ? '' : undefined} aria-label={one.says}>

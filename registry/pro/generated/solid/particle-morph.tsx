@@ -34,7 +34,7 @@ export function ParticleMorph(props: ParticleMorphProps) {
   })
 
   return (
-    <div data-slot="particle-morph" ref={root} class={props.class}>
+    <div data-slot="particle-morph" data-us="" ref={root} class={props.class}>
       <canvas data-slot="particle-morph-canvas" aria-hidden="true"></canvas>
       <div data-slot="particle-morph-content">{props.children}</div>
     </div>

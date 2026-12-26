@@ -56,7 +56,7 @@
   })
 </script>
 
-<section data-slot="event-calendar" bind:this={root} data-view={view.view} data-dragging={view.dragging ? '' : undefined} aria-label={view.title} class={className} style:--cols={view.cols} style:--weeks={view.weeks} style:--span={view.span}>
+<section data-slot="event-calendar" data-us="" bind:this={root} data-view={view.view} data-dragging={view.dragging ? '' : undefined} aria-label={view.title} class={className} style:--cols={view.cols} style:--weeks={view.weeks} style:--span={view.span}>
   <header data-slot="event-calendar-bar">
     <h3 data-slot="event-calendar-title" aria-live="polite">{view.title}</h3>
     <div data-slot="event-calendar-nav">

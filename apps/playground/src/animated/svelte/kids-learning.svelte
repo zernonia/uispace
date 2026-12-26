@@ -16,7 +16,7 @@
 </script>
 
 <div data-slot="template-page">
-  <main data-template="kids-learning" data-us-scheme="light" style={themeStyle}>
+  <main data-template="kids-learning" data-us="" data-us-scheme="light" style={themeStyle}>
     <div data-slot="template-section"><Navbar brand={'Pebble'} links={nav} value={'games'} cta={'Play free'} /></div>
     <div data-slot="template-section" data-backdrop="bubbles">
       <Bubbles />

@@ -28,7 +28,7 @@
   })
 </script>
 
-<span data-slot="confetti" bind:this={root} class={className}>
+<span data-slot="confetti" data-us="" bind:this={root} class={className}>
   <canvas data-slot="confetti-canvas" hidden aria-hidden="true"></canvas>
   {@render children?.()}
 </span>

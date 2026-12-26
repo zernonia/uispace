@@ -8,7 +8,7 @@ import { createKaleidoscope } from '@uispace/pro/kaleidoscope'
   selector: 'us-kaleidoscope',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="kaleidoscope" [attr.class]="hostClass()">
+    <div data-slot="kaleidoscope" data-us [attr.class]="hostClass()">
       <canvas data-slot="kaleidoscope-canvas" aria-hidden="true"></canvas>
       <div data-slot="kaleidoscope-content">
         <ng-content>

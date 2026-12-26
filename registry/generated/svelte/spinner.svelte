@@ -30,7 +30,7 @@
   })
 </script>
 
-<span role="status" data-slot="spinner" bind:this={root} data-size={view.size ?? 'md'} class={className}>
+<span role="status" data-slot="spinner" data-us="" bind:this={root} data-size={view.size ?? 'md'} class={className}>
   <span data-slot="spinner-ring" aria-hidden="true"></span>
   <span data-slot="spinner-label">{view.label ?? 'Loading…'}</span>
 </span>

@@ -26,7 +26,7 @@ export function Galaxy(props: GalaxyProps) {
   }, [controller])
 
   return (
-    <div data-slot="galaxy" ref={root} className={props.className}>
+    <div data-slot="galaxy" data-us="" ref={root} className={props.className}>
       <canvas data-slot="galaxy-canvas" aria-hidden="true"></canvas>
       <div data-slot="galaxy-content">{props.children}</div>
     </div>

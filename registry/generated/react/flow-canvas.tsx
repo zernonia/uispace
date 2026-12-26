@@ -54,7 +54,7 @@ export function FlowCanvas(props: FlowCanvasProps) {
   }, [controller])
 
   return (
-    <div data-slot="flow-canvas" tabIndex={0} role="application" aria-roledescription="flow editor" ref={root} aria-label={state.summary} data-dragging={state.dragging || undefined} data-connecting={state.connecting ? '' : undefined} data-locked={state.locked ? '' : undefined} className={props.className}>
+    <div data-slot="flow-canvas" tabIndex={0} role="application" aria-roledescription="flow editor" data-us="" ref={root} aria-label={state.summary} data-dragging={state.dragging || undefined} data-connecting={state.connecting ? '' : undefined} data-locked={state.locked ? '' : undefined} className={props.className}>
       {state.background !== 'none' ? (
         <div data-slot="flow-canvas-background" aria-hidden="true" data-variant={state.background} style={{ '--gap': state.bg.size, '--bx': state.bg.x, '--by': state.bg.y, '--dot': state.bg.dot } as CSSProperties}></div>
       ) : null}

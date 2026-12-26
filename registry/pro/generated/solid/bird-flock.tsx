@@ -34,7 +34,7 @@ export function BirdFlock(props: BirdFlockProps) {
   })
 
   return (
-    <div data-slot="bird-flock" ref={root} class={props.class}>
+    <div data-slot="bird-flock" data-us="" ref={root} class={props.class}>
       <canvas data-slot="bird-flock-canvas" aria-hidden="true"></canvas>
       <div data-slot="bird-flock-content">{props.children}</div>
     </div>

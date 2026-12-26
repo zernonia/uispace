@@ -34,7 +34,7 @@ export function GearTrain(props: GearTrainProps) {
   })
 
   return (
-    <div data-slot="gear-train" ref={root} class={props.class}>
+    <div data-slot="gear-train" data-us="" ref={root} class={props.class}>
       <canvas data-slot="gear-train-canvas" aria-hidden="true"></canvas>
       <div data-slot="gear-train-content">{props.children}</div>
     </div>

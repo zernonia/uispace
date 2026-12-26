@@ -8,7 +8,7 @@ import { createBarList, type BarListItem } from '@uispace/core/bar-list'
   selector: 'us-bar-list',
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="bar-list" [attr.class]="hostClass()">
+    <figure data-slot="bar-list" data-us [attr.class]="hostClass()">
       <ol data-slot="bar-list-rows" [attr.aria-label]="'Ranked by ' + state().valueLabel">
         @for (r of state().rows; track r.id) {
           <li data-slot="bar-list-row" [style.--w]="r.width" [style.--i]="r.index">

@@ -13,7 +13,7 @@ import { footer, nav, reviews, rooms, stays, ways, theme } from './content'
 // Boutique hotel: Beacon House, six rooms by a working lighthouse: the beam sweeping behind the hero, the rooms and the kitchen, stays to book, guest reviews, a contact half and waves drawn under the footer.
 export function CoastalHotelPage() {
   return (
-    <main data-template="coastal-hotel" data-us-scheme="dark" style={theme as CSSProperties}>
+    <main data-template="coastal-hotel" data-us="" data-us-scheme="dark" style={theme as CSSProperties}>
       <div data-slot="template-section"><Navbar brand={'Beacon House'} links={nav} value={'rooms'} cta={'Book a stay'} /></div>
       <div data-slot="template-section" data-backdrop="lighthouse">
         <Lighthouse speed={0.5} />

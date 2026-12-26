@@ -29,15 +29,19 @@
   ],
   "files": [
     "src",
+    "dist",
     "README.md"
   ],
   "style": "./src/index.css",
   "exports": {
     ".": "./src/index.css",
+    "./scoped": "./dist/scoped.css",
+    "./scoped.css": "./dist/scoped.css",
     "./*.css": "./src/*.css",
     "./package.json": "./package.json"
   },
   "scripts": {
+    "build": "node ../../scripts/scope-theme.mjs",
     "springs": "node scripts/springs.mjs"
   },
   "peerDependencies": {

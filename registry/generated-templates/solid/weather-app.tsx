@@ -12,7 +12,7 @@ import { footer, platforms, reviews, screens, story, theme } from './content'
 // Weather app: Nimbus, weather that tells you what to wear: a rain-on-glass hero with the app sliding through screens, the features told as you scroll, reviews, one plan and a download with birds wheeling behind it.
 export function WeatherAppPage() {
   return (
-    <main data-template="weather-app" data-us-scheme="dark" style={theme}>
+    <main data-template="weather-app" data-us="" data-us-scheme="dark" style={theme}>
       <div data-slot="template-section"><Navbar brand={'Nimbus'} links={[{ id: 'app', label: 'App' }, { id: 'plus', label: 'Nimbus+' }, { id: 'data', label: 'Our data' }]} value={'app'} cta={'Get Nimbus'} /></div>
       <div data-slot="template-section" data-backdrop="rain-glass">
         <RainGlass />

@@ -100,7 +100,7 @@ function code(fw, t, sections, names, mode) {
   // Every component the page uses once: blocks, then the Pro scenes behind them.
   const used_ = [...sections.map(({ spec }) => spec), ...sections.filter((x) => x.backdrop).map((x) => x.backdrop.spec)].filter((s, i, l) => l.findIndex((o) => o.slug === s.slug) === i)
   const contentPath = demo ? `../template-content/${t.slug}` : './content'
-  const attrs = (styleAttr) => [`data-template="${t.slug}"`, b.scheme ? `data-us-scheme="${b.scheme}"` : '', b.look ? `data-template-look="${b.look}"` : '', b.layout === 'app' ? 'data-template-layout="app"' : '', styleAttr].filter(Boolean).join(' ')
+  const attrs = (styleAttr) => [`data-template="${t.slug}"`, 'data-us=""', b.scheme ? `data-us-scheme="${b.scheme}"` : '', b.look ? `data-template-look="${b.look}"` : '', b.layout === 'app' ? 'data-template-layout="app"' : '', styleAttr].filter(Boolean).join(' ')
   const app = b.layout === 'app'
   // Each section in a wrapper; in an app layout the first one is the sidebar.
   const wrap = (tags, indent) => {

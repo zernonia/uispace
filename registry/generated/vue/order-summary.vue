@@ -35,7 +35,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="order-summary" ref="root">
+  <section data-slot="order-summary" data-us="" ref="root">
     <header data-slot="order-summary-head"><h3>Your order</h3><small>{{ state.count }}</small></header>
     <ul data-slot="order-summary-lines">
       <li v-for="x in state.lines" :key="x.id" data-slot="order-summary-line" :style="{ '--hue': x.hue, '--i': x.i }">

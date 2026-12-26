@@ -8,7 +8,7 @@ import { createRadialMenu, type RadialItem } from '@uispace/core/radial-menu'
   selector: 'us-radial-menu',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="radial-menu" [attr.data-open]="state().open ? '' : undefined" [attr.class]="hostClass()">
+    <div data-slot="radial-menu" data-us [attr.data-open]="state().open ? '' : undefined" [attr.class]="hostClass()">
       @for (item of state().items; track item.id) {
         <button type="button" data-slot="radial-menu-item" [attr.aria-label]="item.label" [attr.title]="item.label" [attr.tabindex]="state().open ? 0 : -1" (click)="controller.select(item.id)" [style.--angle]="item.angle" [style.--i]="item.i">{{ item.icon }}</button>
       }

@@ -86,6 +86,6 @@
   })
 </script>
 
-<span data-slot="persona" bind:this={root} data-status={view.status} class={className} style:--persona-size={view.size}>
+<span data-slot="persona" data-us="" bind:this={root} data-status={view.status} class={className} style:--persona-size={view.size}>
   <img data-slot="persona-picture" draggable="false" src={view.src} alt={view.alt} />
 </span>

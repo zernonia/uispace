@@ -8,7 +8,7 @@ import { createEditable } from '@uispace/core/editable'
   selector: 'us-editable-root',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="editable" [attr.data-editing]="state().editing ? '' : undefined" [attr.class]="hostClass()">
+    <div data-slot="editable" data-us [attr.data-editing]="state().editing ? '' : undefined" [attr.class]="hostClass()">
       <ng-content>
 
       </ng-content>

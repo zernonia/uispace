@@ -33,7 +33,7 @@
   })
 </script>
 
-<figure data-slot="treemap-chart" bind:this={root} data-shown={view.shown ? '' : undefined} class={className}>
+<figure data-slot="treemap-chart" data-us="" bind:this={root} data-shown={view.shown ? '' : undefined} class={className}>
   <nav data-slot="treemap-chart-crumbs" aria-label="Level">
     {#each view.crumbs as c (c.id)}
       <button type="button" data-slot="treemap-chart-crumb" aria-current={c.last ? 'true' : undefined} disabled={c.last} onclick={() => controller.up(c.depth)}>{c.label}</button>

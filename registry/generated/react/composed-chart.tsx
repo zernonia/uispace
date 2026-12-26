@@ -30,7 +30,7 @@ export function ComposedChart(props: ComposedChartProps) {
   }, [controller])
 
   return (
-    <figure data-slot="composed-chart" ref={root} className={props.className}>
+    <figure data-slot="composed-chart" data-us="" ref={root} className={props.className}>
       <div data-slot="composed-chart-legend" role="group" aria-label="Series">
         {state.legend.map((l) => (
           <button key={l.id} type="button" data-slot="composed-chart-legend-item" data-kind={l.kind} aria-pressed={l.on ? 'true' : 'false'} onClick={() => controller.toggle(l.id)} style={{ '--c': l.color } as CSSProperties}>

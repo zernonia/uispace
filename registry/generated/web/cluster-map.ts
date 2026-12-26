@@ -87,6 +87,7 @@ export class ClusterMapElement extends HTMLElement {
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "cluster-map")
     n0.setAttribute('role', "group")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createElement('div')
     n1.setAttribute('data-slot', "cluster-map-canvas")

@@ -32,7 +32,7 @@ export function DataList(props: DataListProps) {
   })
 
   return (
-    <dl data-slot="data-list" ref={root} data-orientation={state().orientation} class={props.class}>
+    <dl data-slot="data-list" data-us="" ref={root} data-orientation={state().orientation} class={props.class}>
       <For each={state().rows} keyed={(row: any) => row.id}>
         {(row$: () => any) => (
           <div data-slot="data-list-item">

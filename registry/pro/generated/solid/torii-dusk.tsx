@@ -34,7 +34,7 @@ export function ToriiDusk(props: ToriiDuskProps) {
   })
 
   return (
-    <div data-slot="torii-dusk" ref={root} class={props.class}>
+    <div data-slot="torii-dusk" data-us="" ref={root} class={props.class}>
       <canvas data-slot="torii-dusk-canvas" aria-hidden="true"></canvas>
       <div data-slot="torii-dusk-content">{props.children}</div>
     </div>

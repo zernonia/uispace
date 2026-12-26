@@ -11,7 +11,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/angular/popover
   imports: [Popover, PopoverContent, PopoverTrigger],
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="notification-bell" [attr.data-open]="state().open ? '' : undefined" [attr.class]="hostClass()">
+    <div data-slot="notification-bell" data-us [attr.data-open]="state().open ? '' : undefined" [attr.class]="hostClass()">
       <ng-container uiPopover [open]="state().open" (openChange)="controller.setOpen($any($event))">
         <button uiPopoverTrigger data-part="notification-bell-button" [attr.aria-label]="state().label" [attr.data-ringing]="state().ringing ? '' : undefined">
           <span data-slot="notification-bell-icon" aria-hidden="true"></span>
@@ -19,7 +19,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/angular/popover
             <span data-slot="notification-bell-badge" aria-hidden="true" [attr.data-bump]="state().bump">{{ state().count }}</span>
           }
         </button>
-        <div *uiPopoverContent="{ align: 'end' }" data-part="notification-bell-panel" aria-label="Notifications">
+        <div *uiPopoverContent="{ align: 'end' }" data-part="notification-bell-panel" aria-label="Notifications" data-us>
           <p data-slot="notification-bell-title">Notifications</p>
           <ul>
             @for (n of state().items; track n.id) {

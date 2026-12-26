@@ -13,7 +13,7 @@ import { coffees, cuppings, footer, nav, reviews, story, theme } from './content
 // Coffee roaster: Ember & Bean, a small roaster: warm cream and espresso brown, light pouring through the hero, the story in two rows, a coffee shop grid, reviews, cuppings to book and a footer with caustics like light through a glass.
 export function CoffeeRoasterPage() {
   return (
-    <main data-template="coffee-roaster" data-us-scheme="light" style={theme as CSSProperties}>
+    <main data-template="coffee-roaster" data-us="" data-us-scheme="light" style={theme as CSSProperties}>
       <div data-slot="template-section"><Navbar brand={'Ember & Bean'} links={nav} value={'shop'} cta={'Subscribe'} /></div>
       <div data-slot="template-section" data-backdrop="god-rays">
         <GodRays speed={0.6} />

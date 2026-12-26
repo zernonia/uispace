@@ -29,7 +29,7 @@ export function Skeleton(props: SkeletonProps) {
   }, [controller])
 
   return (
-    <div data-slot="skeleton-block" ref={root} aria-busy={state.loading ? 'true' : 'false'} className={props.className}>
+    <div data-slot="skeleton-block" data-us="" ref={root} aria-busy={state.loading ? 'true' : 'false'} className={props.className}>
       {state.loading ? (
         <div data-slot="skeleton-placeholder" aria-hidden="true">
           {state.avatar ? (

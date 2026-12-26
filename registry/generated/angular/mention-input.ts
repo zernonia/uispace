@@ -8,7 +8,7 @@ import { createMentionInput, type MentionTrigger, type Mention } from '@uispace/
   selector: 'us-mention-input',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="mention-input" [attr.class]="hostClass()">
+    <div data-slot="mention-input" data-us [attr.class]="hostClass()">
       @if (state().empty) {
         <span data-slot="mention-input-hint" aria-hidden="true">{{ state().placeholder }}</span>
       }

@@ -36,7 +36,7 @@
   })
 </script>
 
-<figure data-slot="barcode" bind:this={root} data-invalid={view.ok ? undefined : ''} class={className}>
+<figure data-slot="barcode" data-us="" bind:this={root} data-invalid={view.ok ? undefined : ''} class={className}>
   {#if view.ok}
     <svg data-slot="barcode-bars" preserveAspectRatio="none" role="img" viewBox={view.box} aria-label={view.label} style:--w={view.width}>
       {#each view.bars as b (b.id)}

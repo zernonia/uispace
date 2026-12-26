@@ -8,7 +8,7 @@ import { createSilk } from '@uispace/scenes/silk'
   selector: 'us-silk',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="silk" [attr.class]="hostClass()">
+    <div data-slot="silk" data-us [attr.class]="hostClass()">
       <canvas data-slot="silk-canvas" aria-hidden="true"></canvas>
       <div data-slot="silk-content">
         <ng-content>

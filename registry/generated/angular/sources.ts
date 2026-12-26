@@ -8,7 +8,7 @@ import { createSources, type Source } from '@uispace/core/sources'
   selector: 'us-sources',
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="sources" [attr.data-open]="state().open ? '' : undefined" [attr.class]="hostClass()">
+    <div data-slot="sources" data-us [attr.data-open]="state().open ? '' : undefined" [attr.class]="hostClass()">
       <button type="button" data-slot="sources-trigger" [attr.aria-expanded]="state().open ? 'true' : 'false'" (click)="controller.toggle()">
         <span data-slot="sources-stack" aria-hidden="true">
           @for (row of state().rows.slice(0, 4); track row.id) {

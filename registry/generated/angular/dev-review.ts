@@ -11,7 +11,7 @@ import { CommitList } from './commit-list'
   imports: [DiffViewer, CommitList],
   host: { style: 'display: contents' },
   template: `
-    <section data-slot="dev-review" data-block [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
+    <section data-slot="dev-review" data-block data-us [attr.data-visible]="state().visible ? '' : undefined" [attr.class]="hostClass()">
       @if (state().heading) {
         <header data-slot="block-head">
           <h2>{{ state().heading }}</h2>

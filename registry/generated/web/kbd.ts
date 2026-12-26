@@ -35,6 +35,7 @@ export class KbdElement extends HTMLElement {
     let root!: HTMLElement
     const n0 = document.createElement('span')
     n0.setAttribute('data-slot', "kbd-group")
+    n0.setAttribute('data-us', "")
     root = n0
     const n1 = document.createComment('each')
     const n1list = keyed(n1, (key: any) => key.id, (key: any) => {

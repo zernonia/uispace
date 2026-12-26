@@ -31,7 +31,7 @@
   })
 </script>
 
-<div data-slot="hex-grid" bind:this={root} class={className}>
+<div data-slot="hex-grid" data-us="" bind:this={root} class={className}>
   <canvas data-slot="hex-grid-canvas" aria-hidden="true"></canvas>
   <div data-slot="hex-grid-content">{@render children?.()}</div>
 </div>

@@ -37,7 +37,7 @@ export function VoxelText(props: VoxelTextProps) {
   })
 
   return (
-    <div data-slot="voxel-text" ref={root} class={props.class}>
+    <div data-slot="voxel-text" data-us="" ref={root} class={props.class}>
       <canvas data-slot="voxel-text-canvas" aria-hidden="true"></canvas>
       <div data-slot="voxel-text-content">{props.children}</div>
     </div>

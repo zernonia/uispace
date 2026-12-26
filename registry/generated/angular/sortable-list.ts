@@ -8,7 +8,7 @@ import { createSortableList, type SortableItem } from '@uispace/core/sortable-li
   selector: 'us-sortable-list',
   host: { style: 'display: contents' },
   template: `
-    <ul data-slot="sortable-list" [attr.class]="hostClass()">
+    <ul data-slot="sortable-list" data-us [attr.class]="hostClass()">
       @for (item of state().items; track item.id) {
         <li data-slot="sortable-item" [attr.data-id]="item.id">
           <button type="button" data-slot="sortable-handle" [attr.aria-label]="'Move ' + item.label + ' (Alt+Arrow keys)'"></button>

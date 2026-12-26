@@ -8,7 +8,7 @@ import { createButtonGroup } from '@uispace/core/button-group'
   selector: 'us-button-group',
   host: { style: 'display: contents' },
   template: `
-    <div role="group" data-slot="button-group" [attr.data-orientation]="state().orientation ?? 'horizontal'" [attr.class]="hostClass()">
+    <div role="group" data-slot="button-group" data-us [attr.data-orientation]="state().orientation ?? 'horizontal'" [attr.class]="hostClass()">
       <ng-content>
 
       </ng-content>
