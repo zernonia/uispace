@@ -1,0 +1,77 @@
+/* Persona: a name's own picture. The art brings its own colours; the theme only sizes it. */
+@layer uispace {
+  [data-slot='persona'],
+  [data-slot='persona-group-face'] {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: var(--persona-size, 3rem);
+    aspect-ratio: 1;
+    vertical-align: middle;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  [data-slot='persona-picture'],
+  [data-slot='persona-canvas'] {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    -webkit-user-drag: none;
+  }
+  /* While it moves the canvas shows, and the picture waits under it. */
+  [data-awake] > [data-slot='persona-picture'] {
+    opacity: 0;
+  }
+
+  [data-slot='persona-group'] {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--persona-cell, 6rem)), 1fr));
+    gap: 0.375rem;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  [data-slot='persona-group-item'] {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 0.5rem;
+    width: 100%;
+    margin: 0;
+    padding: 0.75rem 0.375rem 0.625rem;
+    border: 0;
+    border-radius: 1rem;
+    background: transparent;
+    color: var(--ui-muted-foreground);
+    font: inherit;
+    font-size: 0.875rem;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  [data-slot='persona-group-face'] {
+    width: var(--persona-size, min(100%, 4.5rem));
+  }
+  [data-slot='persona-group-name'] {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  @media (hover: hover) {
+    [data-slot='persona-group-item']:hover {
+      background: var(--us-well);
+      color: var(--ui-foreground);
+    }
+  }
+  [data-slot='persona-group-item'][data-speaking] {
+    background: var(--us-selected-bg);
+    color: var(--us-primary-ink);
+    font-weight: 550;
+  }
+}

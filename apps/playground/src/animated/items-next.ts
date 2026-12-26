@@ -1,4 +1,6 @@
 // Demo data for the 0.4 components.
+import { aura, bloom, bubble, clay, halo, maze, orb, orbit, pals, pixels, silk, tiles, waves } from '@uispace/core/persona-styles'
+import type { PersonaPerson } from '@uispace/core/persona-group'
 import { timeColumns } from '@uispace/core/wheel-picker'
 import type { FilterField, FilterGroup } from '@uispace/core/filter-builder'
 import type { MentionTrigger } from '@uispace/core/mention-input'
@@ -128,3 +130,20 @@ export const lensPhoto = photo(P.sneakerRed, 720, 480)
 export const lensLarge = photo(P.sneakerRed, 2160, 1440)
 export const lensMap = photo(P.night, 720, 480)
 export const lensMapLarge = photo(P.night, 2160, 1440)
+
+const personaNames = ['Kenji Mori', 'Maya Lindqvist', 'Tom Okafor', 'Rosa Vidal', 'Hugo Petit', 'Ava Lim', 'Omar Haddad', 'Mei Tanaka', 'Lars Holm', 'Nadia Rahman']
+export const nextPersona = (name: string) => personaNames[(personaNames.indexOf(name) + 1) % personaNames.length]
+export const personaOrb = orb
+export const personaHalo = halo
+export const personaPals = pals
+export const personaSilk = silk
+export const personaGlasses = { glasses: 'round', top: 'bear', eyes: 'big' }
+export const roomPeople: PersonaPerson[] = [['kenji', 'Kenji'], ['ines', 'Ines'], ['tom', 'Tom'], ['ava', 'Ava'], ['hugo', 'Hugo'], ['mei', 'Mei'], ['noah', 'Noah'], ['lucia', 'Lucia']].map(([id, label]) => ({ id, label, name: `${label} on the call`, ...(id === 'noah' ? { status: 'asleep' as const } : {}) }))
+export const nextSpeaker = (id: string) => roomPeople[(roomPeople.findIndex((p) => p.id === id) + 3) % roomPeople.length].id
+export const personaAgents: PersonaPerson[] = [
+  { id: 'lead', label: 'Planner', name: 'Planner', variant: orb, status: 'thinking' },
+  { id: 'read', label: 'Research', name: 'Researcher', variant: halo, status: 'thinking' },
+  { id: 'write', label: 'Writer', name: 'Writer', variant: bubble },
+  { id: 'check', label: 'Reviewer', name: 'Reviewer', variant: silk, status: 'asleep' },
+]
+export const personaStyles: PersonaPerson[] = [clay, pals, pixels, aura, orb, silk, bubble, halo, tiles, maze, bloom, orbit, waves].map((variant) => ({ id: variant.name, label: variant.name[0].toUpperCase() + variant.name.slice(1), name: `Kenji ${variant.name}`, variant }))

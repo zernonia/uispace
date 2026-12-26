@@ -1,0 +1,57 @@
+import { defineComponent, el } from '../spec.mjs'
+
+export default defineComponent({
+  name: 'Persona',
+  slug: 'persona',
+  description: 'Turns any name into an avatar of its own that looks at your pointer, reacts to hover and press, and shows what a person or an agent is doing. 13 styles.',
+  controller: { create: 'createPersona', from: '@uispace/core/persona', types: ['PersonaStyle', 'PersonaStatus', 'PersonaTraits', 'PersonaFrame', 'PersonaFinish', 'PersonaMotion'] },
+  props: [
+    { name: 'name', type: 'string', sync: 'setName' },
+    // Clay is built in. The others are imported and passed, or named once with addPersonaStyles().
+    { name: 'variant', type: 'string | PersonaStyle', sync: 'setVariant', optional: true },
+    { name: 'status', type: 'PersonaStatus', sync: 'setStatus', optional: true },
+    { name: 'level', type: 'number', sync: 'setLevel', optional: true },
+    { name: 'size', type: 'number', sync: 'setSize', optional: true },
+    { name: 'traits', type: 'PersonaTraits', sync: 'setTraits', optional: true },
+    { name: 'brand', type: 'string', sync: 'setBrand', optional: true },
+    { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },
+    { name: 'frame', type: 'PersonaFrame', sync: 'setFrame', optional: true },
+    { name: 'finish', type: 'PersonaFinish', sync: 'setFinish', optional: true },
+    { name: 'ring', type: 'number', sync: 'setRing', optional: true },
+    { name: 'popOut', type: 'boolean', sync: 'setPopOut', optional: true },
+    { name: 'transparent', type: 'boolean', sync: 'setTransparent', optional: true },
+    { name: 'move', type: 'string', sync: 'setMove', optional: true },
+    { name: 'motion', type: 'PersonaMotion', sync: 'setMotion', optional: true },
+    { name: 'gaze', type: 'number', sync: 'setGaze', optional: true },
+    { name: 'hover', type: 'number', sync: 'setHover', optional: true },
+    { name: 'bounce', type: 'number', sync: 'setBounce', optional: true },
+    { name: 'speed', type: 'number', sync: 'setSpeed', optional: true },
+    // Beside a visible name the picture says nothing new.
+    { name: 'decorative', type: 'boolean', sync: 'setDecorative', optional: true },
+  ],
+  events: [{ name: 'moveEnd', type: '{ move: string }', option: 'onMoveEnd' }],
+  slots: [],
+  mount: 'root',
+  agent: { actions: { play: 'Play a move: wink, nod, shake, hop, flip, twirl, squish, melt, burst, heart, star or dash (clay only)' } },
+  template: el('span', { 'data-slot': 'persona', ref: 'root', ':data-status': 'state.status', '--persona-size': 'state.size' }, [
+    el('img', { 'data-slot': 'persona-picture', ':src': 'state.src', ':alt': 'state.alt', draggable: 'false' }),
+  ]),
+  demo: {
+    scene: { class: 'scene-persona' },
+    imports: ['nextPersona'],
+    state: { who: "'Kenji Mori'", act: "''", mode: "'idle'" },
+    props: { name: 'who', size: '208', move: 'act', status: 'mode' },
+    sets: { moveEnd: ['act', "''"] },
+    events: { moveEnd: '`That was a ${e.move}`' },
+    controls: [
+      { label: 'Someone else', set: ['who', 'nextPersona(who)'] },
+      { label: 'Hop', set: ['act', "'hop'"] },
+      { label: 'Flip', set: ['act', "'flip'"] },
+      { label: 'Burst', set: ['act', "'burst'"] },
+      { label: 'Heart', set: ['act', "'heart'"] },
+      { label: 'Melt', set: ['act', "'melt'"] },
+      { label: 'Think', set: ['mode', "mode === 'thinking' ? 'idle' : 'thinking'"] },
+      { label: 'Sleep', set: ['mode', "mode === 'asleep' ? 'idle' : 'asleep'"] },
+    ],
+  },
+})

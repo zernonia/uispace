@@ -1296,6 +1296,18 @@
     "./image-lens": {
       "types": "./dist/components/image-lens.d.ts",
       "import": "./dist/components/image-lens.js"
+    },
+    "./persona": {
+      "types": "./dist/components/persona.d.ts",
+      "import": "./dist/components/persona.js"
+    },
+    "./persona-group": {
+      "types": "./dist/components/persona-group.d.ts",
+      "import": "./dist/components/persona-group.js"
+    },
+    "./persona-styles": {
+      "types": "./dist/persona/styles.d.ts",
+      "import": "./dist/persona/styles.js"
     }
   },
   "scripts": {

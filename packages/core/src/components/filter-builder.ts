@@ -14,7 +14,7 @@ const OPS: Record<FilterField['type'], [string, string][]> = {
   choice: [['is', 'is'], ['is-not', 'is not'], ['empty', 'is empty']],
   yesno: [['yes', 'is on'], ['no', 'is off']],
 }
-const BARE = new Set(['empty', 'yes', 'no'])
+const BARE = /* @__PURE__ */ new Set(['empty', 'yes', 'no'])
 const isGroup = (r: FilterRule | FilterGroup): r is FilterGroup => 'rules' in r
 
 /** Whether a row passes a filter. A rule still waiting for its value lets every row through. */

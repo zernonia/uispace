@@ -211,6 +211,8 @@
     "order-summary",
     "orders-table",
     "password-strength",
+    "persona",
+    "persona-group",
     "phone-input",
     "photo-cropper",
     "photo-grid",

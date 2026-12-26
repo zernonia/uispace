@@ -139,8 +139,8 @@
     }
   ],
   "theme": {
-    "bytes": 723470,
-    "gzip": 121130,
+    "bytes": 774158,
+    "gzip": 130120,
     "files": [
       {
         "file": "blocks-4.css",
@@ -203,9 +203,19 @@
         "gzip": 4549
       },
       {
+        "file": "motion-2.css",
+        "bytes": 16035,
+        "gzip": 4380
+      },
+      {
         "file": "maps.css",
         "bytes": 20834,
         "gzip": 4354
+      },
+      {
+        "file": "ai-2.css",
+        "bytes": 17091,
+        "gzip": 3918
       },
       {
         "file": "controls.css",
@@ -220,6 +230,11 @@
       {
         "file": "blocks-3.css",
         "bytes": 14235,
+        "gzip": 3464
+      },
+      {
+        "file": "ui-5.css",
+        "bytes": 15943,
         "gzip": 3464
       },
       {
@@ -264,8 +279,13 @@
       },
       {
         "file": "focus.css",
-        "bytes": 3747,
-        "gzip": 1017
+        "bytes": 3975,
+        "gzip": 1069
+      },
+      {
+        "file": "persona.css",
+        "bytes": 1395,
+        "gzip": 623
       },
       {
         "file": "helpers.css",
@@ -279,14 +299,14 @@
       "name": "@uispace/core",
       "version": "0.3.6",
       "description": "Framework-free motion and gesture core for uispace.",
-      "packed": 510671,
-      "unpacked": 2399803,
-      "files": 618,
+      "packed": 600868,
+      "unpacked": 2708099,
+      "files": 680,
       "parts": {
-        "code": 1193082,
-        "docs": 1146600,
+        "code": 1434178,
+        "docs": 1210725,
         "skill": 17232,
-        "other": 42889
+        "other": 45964
       },
       "dependencies": [
         "qrcode-generator"
@@ -301,11 +321,11 @@
       "name": "@uispace/theme",
       "version": "0.3.6",
       "description": "uispace's soft, tactile theme for UI SDK components in every framework, with spring motion built in.",
-      "packed": 152484,
-      "unpacked": 910895,
-      "files": 30,
+      "packed": 163797,
+      "unpacked": 982376,
+      "files": 34,
       "parts": {
-        "code": 908121,
+        "code": 979602,
         "docs": 0,
         "skill": 0,
         "other": 2774
@@ -342,7 +362,7 @@
       "name": "@uispace/maps",
       "version": "0.3.6",
       "description": "uispace maps: drawn world maps (d3-geo) and tile maps (MapLibre), and the blocks built on them.",
-      "packed": 33663,
+      "packed": 33667,
       "unpacked": 144486,
       "files": 49,
       "parts": {
