@@ -19,7 +19,7 @@ const MAPS = new Set(['choropleth-map', 'flow-map', 'globe-map', 'dot-map', 'til
 const RANK = { template: -1, block: 0, chart: 0.5, map: 0.6, ui: 1, three: 2, webgl: 3, animated: 4, primitive: 5 }
 
 // Acronyms keep their capitals wherever they sit in the name (JSON viewer, API key, AI chat).
-const ACRONYMS = /\b(json|api|ai|qr|dna|cta|faq|svg|csv|url|kpi|otp)\b/gi
+const ACRONYMS = /\b(json|api|ai|qr|dna|cta|faq|svg|csv|url|kpi|otp|pdf)\b/gi
 const title = (slug) => slug.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()).replace(ACRONYMS, (w) => w.toUpperCase()).replace(/\bjulia\b/i, 'Julia').replace(/^Toc$/, 'Table of contents')
 
 let dates

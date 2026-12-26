@@ -1126,6 +1126,19 @@ h1.with-icon {
   }
 }
 
+/* Apps in themselves take the width there is, up to what they are drawn for. */
+.stage-preview:has([data-slot="event-calendar"], [data-slot="data-grid"], [data-slot="gantt-chart"], [data-slot="org-chart"], [data-slot="rich-text"], [data-slot="pdf-viewer"], [data-slot="sankey-chart"], [data-slot="waveform-trimmer"]) {
+  padding-inline: 20px;
+
+  & > .frame {
+    width: min(100%, 60rem);
+  }
+
+  & > .frame:has([data-slot="waveform-trimmer"]) {
+    width: min(100%, 42rem);
+  }
+}
+
 /* Workspaces and maps fill the stage, edge to edge, without a card round them: the flow canvas,
    the canvas components (scene-board), the drawn maps (scene-map) and the tile maps (scene-tiles). */
 .stage-preview:has(> .frame > :is(.scene-flow, .scene-board, .scene-map, .scene-tiles)) {

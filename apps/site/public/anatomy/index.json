@@ -257,7 +257,7 @@
  "data-grid": {
   "w": 752,
   "h": 452,
-  "hash": "dd87d38939566234"
+  "hash": "b8fc037e593eae09"
  },
  "data-list": {
   "w": 843,
@@ -342,7 +342,7 @@
  "event-calendar": {
   "w": 826,
   "h": 452,
-  "hash": "fec3ec8a5d169214"
+  "hash": "cbc401543a699386"
  },
  "event-ticket": {
   "w": 775,
@@ -402,7 +402,7 @@
  "gantt-chart": {
   "w": 766,
   "h": 452,
-  "hash": "94204798b6d6c0fd"
+  "hash": "a526467f05ba8468"
  },
  "gauge-chart": {
   "w": 798,
@@ -622,7 +622,7 @@
  "orbit": {
   "w": 758,
   "h": 452,
-  "hash": "69efdfb72b1d842c"
+  "hash": "c9b234a7f65de0fe"
  },
  "order-summary": {
   "w": 775,
@@ -632,7 +632,7 @@
  "org-chart": {
   "w": 771,
   "h": 452,
-  "hash": "f4f017f58f7c1362"
+  "hash": "8c595f269bc7b7a2"
  },
  "otp-input": {
   "w": 768,
@@ -657,7 +657,7 @@
  "pdf-viewer": {
   "w": 747,
   "h": 452,
-  "hash": "c6bf19b4963d5505"
+  "hash": "33ea76aca914a62b"
  },
  "persona": {
   "w": 772,
@@ -802,7 +802,7 @@
  "rich-text": {
   "w": 750,
   "h": 452,
-  "hash": "1c00c77b71013aa5"
+  "hash": "344724ec1cbf78d0"
  },
  "ripple": {
   "w": 544,
@@ -817,7 +817,7 @@
  "sankey-chart": {
   "w": 768,
   "h": 450,
-  "hash": "3e283c143e4f1370"
+  "hash": "81e7070637f0a81a"
  },
  "scatter-chart": {
   "w": 825,
@@ -1142,7 +1142,7 @@
  "waveform-trimmer": {
   "w": 790,
   "h": 433,
-  "hash": "07f67dac07018b92"
+  "hash": "0dd00707bc9c4690"
  },
  "weather-card": {
   "w": 775,
