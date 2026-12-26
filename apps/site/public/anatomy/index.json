@@ -9,6 +9,11 @@
   "h": 452,
   "hash": "69a13ad23036c36c"
  },
+ "agent-run": {
+  "w": 768,
+  "h": 452,
+  "hash": "51425179bfbb0253"
+ },
  "alert": {
   "w": 820,
   "h": 417,
@@ -88,6 +93,11 @@
   "w": 775,
   "h": 429,
   "hash": "ab1c49624266ccd8"
+ },
+ "barcode": {
+  "w": 760,
+  "h": 412,
+  "hash": "9b530323a225c5cf"
  },
  "blossom-picker": {
   "w": 717,
@@ -244,6 +254,11 @@
   "h": 452,
   "hash": "6f72d30beb177759"
  },
+ "data-grid": {
+  "w": 752,
+  "h": 452,
+  "hash": "dd87d38939566234"
+ },
  "data-list": {
   "w": 843,
   "h": 417,
@@ -304,6 +319,11 @@
   "h": 419,
   "hash": "83826055ce4bcc10"
  },
+ "dynamic-island": {
+  "w": 607,
+  "h": 300,
+  "hash": "fc8302a08505cdd2"
+ },
  "editable": {
   "w": 768,
   "h": 375,
@@ -318,6 +338,11 @@
   "w": 820,
   "h": 422,
   "hash": "4ab11b4367115e15"
+ },
+ "event-calendar": {
+  "w": 826,
+  "h": 452,
+  "hash": "fec3ec8a5d169214"
  },
  "event-ticket": {
   "w": 775,
@@ -349,6 +374,11 @@
   "h": 406,
   "hash": "410b72bcbb977781"
  },
+ "filter-builder": {
+  "w": 783,
+  "h": 442,
+  "hash": "30489b7670ca939f"
+ },
  "flip-clock": {
   "w": 820,
   "h": 423,
@@ -368,6 +398,11 @@
   "w": 788,
   "h": 452,
   "hash": "9a910ce32c1cc7df"
+ },
+ "gantt-chart": {
+  "w": 766,
+  "h": 452,
+  "hash": "94204798b6d6c0fd"
  },
  "gauge-chart": {
   "w": 798,
@@ -414,10 +449,20 @@
   "h": 452,
   "hash": "83826055ce4bcc10"
  },
+ "image-lens": {
+  "w": 783,
+  "h": 429,
+  "hash": "9fa9d03d8693bcb6"
+ },
  "image-zoom": {
   "w": 775,
   "h": 432,
   "hash": "05a85704d5c6861f"
+ },
+ "inline-citation": {
+  "w": 760,
+  "h": 419,
+  "hash": "d3f273543078bf9c"
  },
  "input": {
   "w": 820,
@@ -504,10 +549,20 @@
   "h": 365,
   "hash": "67934c5796f6ca8a"
  },
+ "masked-input": {
+  "w": 752,
+  "h": 377,
+  "hash": "15c408626f9ae7a9"
+ },
  "member-list": {
   "w": 790,
   "h": 427,
   "hash": "cb7029fa57e32400"
+ },
+ "mention-input": {
+  "w": 768,
+  "h": 394,
+  "hash": "f4ee6165db53cd93"
  },
  "menu": {
   "w": 790,
@@ -564,10 +619,20 @@
   "h": 452,
   "hash": "db621565d975cb94"
  },
+ "orbit": {
+  "w": 758,
+  "h": 452,
+  "hash": "69efdfb72b1d842c"
+ },
  "order-summary": {
   "w": 775,
   "h": 452,
   "hash": "2782310d1129ee5a"
+ },
+ "org-chart": {
+  "w": 771,
+  "h": 452,
+  "hash": "f4f017f58f7c1362"
  },
  "otp-input": {
   "w": 768,
@@ -589,10 +654,35 @@
   "h": 445,
   "hash": "94c6c922c5d5e22f"
  },
+ "pdf-viewer": {
+  "w": 747,
+  "h": 452,
+  "hash": "c6bf19b4963d5505"
+ },
+ "persona": {
+  "w": 772,
+  "h": 452,
+  "hash": "beda3ea36bc235e5"
+ },
+ "persona-group": {
+  "w": 843,
+  "h": 426,
+  "hash": "5f54360175c45256"
+ },
+ "phone-input": {
+  "w": 767,
+  "h": 377,
+  "hash": "241fb7f133bd31cf"
+ },
  "photo-cropper": {
   "w": 828,
   "h": 450,
   "hash": "ededb358182065f1"
+ },
+ "photo-pile": {
+  "w": 737,
+  "h": 452,
+  "hash": "a0e1ebeae7e08533"
  },
  "pie-chart": {
   "w": 775,
@@ -709,6 +799,11 @@
   "h": 403,
   "hash": "83826055ce4bcc10"
  },
+ "rich-text": {
+  "w": 750,
+  "h": 452,
+  "hash": "1c00c77b71013aa5"
+ },
  "ripple": {
   "w": 544,
   "h": 276,
@@ -719,10 +814,20 @@
   "h": 452,
   "hash": "5fe884f0e6a5e19e"
  },
+ "sankey-chart": {
+  "w": 768,
+  "h": 450,
+  "hash": "3e283c143e4f1370"
+ },
  "scatter-chart": {
   "w": 825,
   "h": 452,
   "hash": "9c674e83bd5afd6f"
+ },
+ "schedule-editor": {
+  "w": 775,
+  "h": 436,
+  "hash": "b76842201c1f0d4f"
  },
  "scramble-text": {
   "w": 711,
@@ -733,6 +838,16 @@
   "w": 813,
   "h": 441,
   "hash": "83826055ce4bcc10"
+ },
+ "scroll-beam": {
+  "w": 759,
+  "h": 452,
+  "hash": "6af2b3e4b0c245ba"
+ },
+ "scroll-stack": {
+  "w": 768,
+  "h": 448,
+  "hash": "0086e891df9477e9"
  },
  "segmented-control": {
   "w": 895,
@@ -814,6 +929,11 @@
   "h": 175,
   "hash": "8f21300b6ce06310"
  },
+ "split-flap": {
+  "w": 760,
+  "h": 405,
+  "hash": "0439b3dd383143db"
+ },
  "spotlight": {
   "w": 768,
   "h": 434,
@@ -833,6 +953,16 @@
   "w": 758,
   "h": 404,
   "hash": "a39bd8c39f1f8864"
+ },
+ "stories": {
+  "w": 702,
+  "h": 452,
+  "hash": "cf781b74a8228e6c"
+ },
+ "streaming-message": {
+  "w": 783,
+  "h": 432,
+  "hash": "6a7cb1fefe41bb30"
  },
  "sunburst-chart": {
   "w": 798,
@@ -934,6 +1064,11 @@
   "h": 414,
   "hash": "83826055ce4bcc10"
  },
+ "tool-call": {
+  "w": 783,
+  "h": 437,
+  "hash": "f52684df22e55636"
+ },
  "toolbar": {
   "w": 665,
   "h": 304,
@@ -989,6 +1124,11 @@
   "h": 426,
   "hash": "ac9f8cdc6bb5ace3"
  },
+ "voice-input": {
+  "w": 783,
+  "h": 396,
+  "hash": "409c8dc42f52d96e"
+ },
  "waterfall": {
   "w": 873,
   "h": 417,
@@ -999,10 +1139,20 @@
   "h": 443,
   "hash": "ff49c2cad89adc73"
  },
+ "waveform-trimmer": {
+  "w": 790,
+  "h": 433,
+  "hash": "07f67dac07018b92"
+ },
  "weather-card": {
   "w": 775,
   "h": 444,
   "hash": "96ce9908804d1d11"
+ },
+ "wheel-picker": {
+  "w": 759,
+  "h": 452,
+  "hash": "1d6d886dc51d1b23"
  },
  "zoom-pan": {
   "w": 813,
