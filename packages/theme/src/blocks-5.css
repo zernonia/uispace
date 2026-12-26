@@ -30,8 +30,8 @@
   }
 
   /* The second and third panels come in a beat later. */
-  :is([data-slot$="-grid"]:not([data-block]), [data-slot="file-manager-side"]) > [data-slot="block-panel"]:nth-child(2) { transition-delay: 90ms; }
-  :is([data-slot$="-grid"]:not([data-block]), [data-slot="file-manager-side"]) > [data-slot="block-panel"]:nth-child(3) { transition-delay: 180ms; }
+  :is([data-slot$="-grid"]:not([data-block], [data-slot="data-grid"]), [data-slot="file-manager-side"]) > [data-slot="block-panel"]:nth-child(2) { transition-delay: 90ms; }
+  :is([data-slot$="-grid"]:not([data-block], [data-slot="data-grid"]), [data-slot="file-manager-side"]) > [data-slot="block-panel"]:nth-child(3) { transition-delay: 180ms; }
 
   [data-slot="block-panel-head"] {
     display: flex;
@@ -119,7 +119,7 @@
   }
 
   /* Components placed straight in a grid fill their cell. */
-  :is([data-slot$="-grid"]:not([data-block]), [data-slot="settings-developer-key"], [data-slot="settings-security-password"], [data-slot="notification-center-inbox"], [data-slot="file-manager-side"]) > [data-slot]:not([data-slot="block-panel"], [data-slot="block-actions"], [data-slot="block-note"], [data-slot="settings-developer-key"], [data-slot="settings-security-password"], [data-slot="notification-center-inbox"], [data-slot="file-manager-side"], [data-slot^="podcast-player-"], [data-slot="onboarding-setup-progress"], [data-slot="ticket-checkout-stage"], [data-slot="product-reviews-list"], [data-slot="collab-doc-page"], [data-slot^="agenda-"]) {
+  :is([data-slot$="-grid"]:not([data-block], [data-slot="data-grid"]), [data-slot="settings-developer-key"], [data-slot="settings-security-password"], [data-slot="notification-center-inbox"], [data-slot="file-manager-side"]) > [data-slot]:not([data-slot="block-panel"], [data-slot="block-actions"], [data-slot="block-note"], [data-slot="settings-developer-key"], [data-slot="settings-security-password"], [data-slot="notification-center-inbox"], [data-slot="file-manager-side"], [data-slot^="podcast-player-"], [data-slot="onboarding-setup-progress"], [data-slot="ticket-checkout-stage"], [data-slot="product-reviews-list"], [data-slot="collab-doc-page"], [data-slot^="agenda-"]) {
     width: 100%;
     max-width: none;
     min-width: 0;

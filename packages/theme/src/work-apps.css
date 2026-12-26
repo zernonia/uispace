@@ -1,0 +1,1424 @@
+/* Work apps: event calendar, data grid, Gantt chart, org chart, rich text editor, PDF viewer. */
+@layer uispace {
+  /* ---------------------------------------------------------------- Shared shell */
+  :where([data-slot="event-calendar"], [data-slot="data-grid"], [data-slot="gantt-chart"], [data-slot="org-chart"], [data-slot="rich-text"], [data-slot="pdf-viewer"]) {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--ui-border);
+    border-radius: calc(var(--ui-radius) * 1.6);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
+    color: var(--ui-foreground);
+    font-size: 0.875rem;
+    text-align: start;
+
+    & *,
+    & *::before,
+    & *::after {
+      box-sizing: border-box;
+    }
+  }
+
+  /* Small square buttons and quiet text buttons in their bars. */
+  :where([data-slot="event-calendar-step"], [data-slot="gantt-chart-step"], [data-slot="org-chart-tool"], [data-slot="rich-text-tool"], [data-slot="pdf-viewer-tool"]) {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--ui-radius) - 1px);
+    background: none;
+    color: var(--ui-muted-foreground);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease, scale var(--us-spring-snappy-duration) var(--us-spring-snappy);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    &:hover {
+      background: var(--ui-muted);
+      color: var(--ui-foreground);
+    }
+
+    &:active {
+      scale: 0.92;
+    }
+
+    &:is([aria-pressed="true"], [data-on]) {
+      background: var(--us-selected-bg);
+      color: var(--us-primary-ink);
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+      background: none;
+    }
+  }
+
+  /* ---------------------------------------------------------------- Event calendar */
+  [data-slot="event-calendar"] {
+    --event-calendar-hour: 3.25rem;
+    --event-calendar-gutter: 3.25rem;
+    --event-calendar-line: color-mix(in oklab, var(--ui-border) 75%, transparent);
+    height: var(--event-calendar-height, 38rem);
+    container: calendar / inline-size;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  [data-slot="event-calendar-bar"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 12px 14px;
+  }
+
+  [data-slot="event-calendar-title"] {
+    flex: 1 1 auto;
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+  }
+
+  [data-slot="event-calendar-nav"] {
+    display: flex;
+    align-items: center;
+  }
+
+  [data-slot="event-calendar-today"] {
+    height: 32px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: calc(var(--ui-radius) - 1px);
+    background: none;
+    color: var(--ui-foreground);
+    font: inherit;
+    font-weight: 550;
+    cursor: pointer;
+    transition: background-color 120ms ease;
+
+    &:hover {
+      background: var(--ui-muted);
+    }
+  }
+
+  [data-slot="event-calendar-heads"] {
+    display: grid;
+    flex: none;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    margin-inline-start: var(--event-calendar-gutter);
+    border-block-end: 1px solid var(--ui-border);
+
+    [data-view="month"] > & {
+      margin-inline-start: 0;
+    }
+  }
+
+  [data-slot="event-calendar-head"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 36px;
+    padding-block-end: 6px;
+    color: var(--ui-muted-foreground);
+    font-size: 0.8125rem;
+  }
+
+  [data-slot="event-calendar-num"] {
+    display: inline-grid;
+    place-items: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 4px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--ui-foreground);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background-color 120ms ease;
+
+    &:hover {
+      background: var(--ui-muted);
+    }
+
+    [data-today] > & {
+      background: var(--ui-primary);
+      color: var(--ui-primary-foreground);
+    }
+
+    [data-off] > & {
+      color: var(--ui-muted-foreground);
+      font-weight: 450;
+    }
+  }
+
+  [data-slot="event-calendar-strip"] {
+    display: grid;
+    flex: none;
+    grid-template-columns: var(--event-calendar-gutter) minmax(0, 1fr);
+    padding-block: 4px;
+    border-block-end: 1px solid var(--ui-border);
+  }
+
+  [data-slot="event-calendar-strip-label"] {
+    padding: 4px 8px 0 0;
+    color: var(--ui-muted-foreground);
+    font-size: 0.75rem;
+    text-align: end;
+  }
+
+  [data-slot="event-calendar-strip-lane"] {
+    position: relative;
+    height: calc(var(--rows) * 26px);
+  }
+
+  [data-slot="event-calendar-body"] {
+    display: flex;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+
+    [data-view="month"] > & {
+      overflow: hidden;
+    }
+  }
+
+  [data-slot="event-calendar-hours"] {
+    display: grid;
+    flex: none;
+    grid-auto-rows: var(--event-calendar-hour);
+    width: var(--event-calendar-gutter);
+    height: calc(var(--span) * var(--event-calendar-hour));
+    color: var(--ui-muted-foreground);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+
+    & span {
+      padding-inline-end: 8px;
+      translate: 0 -0.55em;
+    }
+  }
+
+  [data-slot="event-calendar-sheet"] {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: calc(var(--span) * var(--event-calendar-hour));
+
+    [data-view="month"] & {
+      height: 100%;
+    }
+  }
+
+  [data-slot="event-calendar-cells"] {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+  }
+
+  [data-slot="event-calendar-cell"] {
+    min-width: 0;
+    padding: 2px;
+    border-inline-start: 1px solid var(--event-calendar-line);
+    /* An hour line at each hour: hard stops, not a fade. */
+    background-image: repeating-linear-gradient(to bottom, var(--event-calendar-line) 0 1px, transparent 1px var(--event-calendar-hour));
+
+    &[data-rest] {
+      background-color: color-mix(in oklab, var(--ui-muted) 45%, transparent);
+    }
+
+    [data-view="month"] & {
+      border-block-start: 1px solid var(--event-calendar-line);
+      background-image: none;
+
+      &:nth-child(7n + 1) {
+        border-inline-start: 0;
+      }
+
+      &:nth-child(-n + 7) {
+        border-block-start: 0;
+      }
+    }
+
+    &[data-off] {
+      background-color: color-mix(in oklab, var(--ui-muted) 70%, transparent);
+    }
+  }
+
+  [data-slot="event-calendar-event"] {
+    position: absolute;
+    z-index: var(--z, 1);
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    height: var(--h);
+    padding: 1px 5px 1px 2px;
+    container: event / size;
+    transition: left var(--us-spring-snappy-duration) var(--us-spring-snappy), top var(--us-spring-snappy-duration) var(--us-spring-snappy), width var(--us-spring-snappy-duration) var(--us-spring-snappy), height var(--us-spring-snappy-duration) var(--us-spring-snappy);
+    animation: us-event-in 260ms var(--us-spring-snappy) backwards;
+
+    &:is([data-dragging], :focus-within, [data-picked]) {
+      z-index: 20;
+    }
+
+    &[data-dragging] {
+      transition-duration: 110ms;
+      transition-timing-function: ease-out;
+    }
+  }
+
+  @keyframes us-event-in {
+    from {
+      opacity: 0;
+      scale: 0.94;
+    }
+  }
+
+  :where([data-slot="event-calendar-press"], [data-slot="event-calendar-whole"]) {
+    --ink: light-dark(color-mix(in oklab, var(--c, var(--ui-primary)) 62%, black), color-mix(in oklab, var(--c, var(--ui-primary)) 55%, white));
+    overflow: hidden;
+    border: 0;
+    border-radius: 7px;
+    background: color-mix(in oklab, var(--c, var(--ui-primary)) 17%, var(--us-raised));
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.8125rem;
+    text-align: start;
+    cursor: pointer;
+    transition: background-color 140ms ease, box-shadow 180ms ease, scale var(--us-spring-snappy-duration) var(--us-spring-snappy);
+  }
+
+  [data-slot="event-calendar-press"] {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: 100%;
+    height: 100%;
+    padding: 4px 7px;
+    line-height: 1.3;
+    touch-action: pan-y;
+
+    & > * {
+      flex: none;
+    }
+
+    & b {
+      overflow: hidden;
+      font-weight: 600;
+      text-overflow: ellipsis;
+      /* Whole words over two lines where there is room, one line where there isn't. */
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+
+    & small {
+      overflow: hidden;
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    [data-small] > & {
+      flex-direction: row;
+      align-items: center;
+      gap: 6px;
+      padding: 0 7px;
+
+      & b {
+        display: block;
+        flex: 0 1 auto;
+        white-space: nowrap;
+      }
+
+      & small {
+        flex: none;
+      }
+    }
+
+    [data-event-calendar] &,
+    :not([data-fixed]) > & {
+      cursor: grab;
+    }
+
+    &:hover {
+      background: color-mix(in oklab, var(--c, var(--ui-primary)) 25%, var(--us-raised));
+    }
+
+    [data-picked] > & {
+      background: color-mix(in oklab, var(--c, var(--ui-primary)) 32%, var(--us-raised));
+      touch-action: none;
+    }
+
+    [data-dragging] > & {
+      scale: 1.02;
+      background: color-mix(in oklab, var(--c, var(--ui-primary)) 36%, var(--us-raised));
+      box-shadow: var(--us-shadow-lg);
+      cursor: grabbing;
+    }
+  }
+
+  [data-slot="event-calendar"][data-dragging] {
+    cursor: grabbing;
+  }
+
+  [data-slot="event-calendar-whole"] {
+    position: absolute;
+    left: var(--x);
+    top: calc(var(--row) * 26px);
+    width: calc(var(--w) - 5px);
+    height: 23px;
+    margin-inline-start: 2px;
+    padding: 0 8px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &:is(:hover, [data-picked]) {
+      background: color-mix(in oklab, var(--c, var(--ui-primary)) 28%, var(--us-raised));
+    }
+  }
+
+  [data-slot="event-calendar-name"] {
+    position: absolute;
+    inset: 1px 5px auto 2px;
+    height: 26px;
+    max-height: calc(100% - 2px);
+    padding: 0 6px;
+    border: 1px solid var(--ui-border);
+    border-radius: 7px;
+    background: var(--us-raised);
+    color: var(--ui-foreground);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  [data-slot="event-calendar-edge"] {
+    position: absolute;
+    inset-inline: 8px;
+    height: 8px;
+    cursor: ns-resize;
+
+    &[data-edge="start"] {
+      top: -2px;
+    }
+
+    &[data-edge="end"] {
+      bottom: -2px;
+    }
+
+    &[data-edge="end"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 3px;
+      width: 18px;
+      height: 3px;
+      margin: auto;
+      border-radius: 9px;
+      background: var(--c, var(--ui-primary));
+      opacity: 0;
+      transition: opacity 140ms ease;
+    }
+
+    [data-slot="event-calendar-event"]:is(:hover, [data-picked]) > &::after {
+      opacity: 0.7;
+    }
+
+    [data-small] > &[data-edge="start"] {
+      display: none;
+    }
+  }
+
+  [data-slot="event-calendar-more"] {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    height: 21px;
+    margin-inline-start: 2px;
+    padding: 0 7px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--ui-muted-foreground);
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 550;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--ui-muted);
+      color: var(--ui-foreground);
+    }
+  }
+
+  [data-slot="event-calendar-now"] {
+    position: absolute;
+    z-index: 15;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    height: 2px;
+    margin-top: -1px;
+    border-radius: 9px;
+    background: var(--us-danger-fill);
+    pointer-events: none;
+    transition: top 1s linear;
+
+    & span {
+      position: absolute;
+      right: 0;
+      bottom: 2px;
+      padding: 0 5px;
+      border-radius: 5px 5px 0 5px;
+      background: var(--us-danger-fill);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+    }
+  }
+
+  /* What fits in a short event: never half a line. */
+  @container event (max-height: 72px) {
+    [data-slot="event-calendar-press"] b { -webkit-line-clamp: 1; }
+  }
+
+  @container event (max-height: 58px) {
+    [data-slot="event-calendar-press"] small:nth-of-type(2) { display: none; }
+  }
+
+  @container event (max-width: 64px) {
+    [data-slot="event-calendar-press"] small { display: none; }
+  }
+
+  @container calendar (max-width: 34rem) {
+    [data-slot="event-calendar-press"] {
+      padding-inline: 4px;
+
+      & b {
+        overflow-wrap: anywhere;
+        -webkit-line-clamp: 4;
+      }
+    }
+
+    [data-slot="event-calendar-press"] small,
+    [data-slot="event-calendar"] [data-small] small {
+      display: none;
+    }
+
+    [data-slot="event-calendar-head"] {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    [data-slot="event-calendar-event"] {
+      padding: 1px;
+    }
+  }
+}
+
+@layer uispace {
+  /* ---------------------------------------------------------------- Data grid */
+  [data-slot="data-grid-view"] {
+    position: relative;
+    max-height: var(--height, 27.5rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    border-radius: inherit;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    cursor: cell;
+    user-select: none;
+    -webkit-user-select: none;
+
+    &:focus-visible {
+      outline: none;
+      animation: none;
+    }
+  }
+
+  [data-slot="data-grid-heads"] {
+    position: sticky;
+    z-index: 6;
+    top: 0;
+    display: flex;
+    width: max(100%, var(--wide));
+    height: 38px;
+    border-block-end: 1px solid var(--ui-border);
+    background: color-mix(in oklab, var(--ui-muted) 70%, var(--us-raised));
+  }
+
+  [data-slot="data-grid-side"] {
+    position: sticky;
+    z-index: 3;
+    left: 0;
+    flex: none;
+    width: 46px;
+    padding-inline-end: 10px;
+    background: color-mix(in oklab, var(--ui-muted) 70%, var(--us-raised));
+    color: var(--ui-muted-foreground);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 36px;
+    text-align: end;
+    cursor: default;
+    transition: background-color 120ms ease, color 120ms ease;
+
+    [data-lit] > & {
+      background: color-mix(in oklab, var(--ui-primary) 14%, var(--us-raised));
+      color: var(--us-primary-ink);
+      font-weight: 600;
+    }
+  }
+
+  [data-slot="data-grid-head"] {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    width: var(--w);
+    background: color-mix(in oklab, var(--ui-muted) 70%, var(--us-raised));
+    color: var(--ui-muted-foreground);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    transition: background-color 120ms ease, color 120ms ease;
+
+    &[data-lit] {
+      background: color-mix(in oklab, var(--ui-primary) 14%, var(--us-raised));
+      color: var(--us-primary-ink);
+    }
+  }
+
+  [data-slot="data-grid-sort"] {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    height: 100%;
+    padding: 0 10px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+
+    & span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    & svg {
+      flex: none;
+      width: 13px;
+      height: 13px;
+      opacity: 0;
+      scale: 0.6;
+      transition: opacity 140ms ease, scale var(--us-spring-snappy-duration) var(--us-spring-snappy), rotate var(--us-spring-snappy-duration) var(--us-spring-snappy);
+    }
+
+    &:hover {
+      color: var(--ui-foreground);
+    }
+
+    &:hover svg {
+      opacity: 0.45;
+      scale: 1;
+    }
+
+    [aria-sort="ascending"] > & svg,
+    [aria-sort="descending"] > & svg {
+      opacity: 1;
+      scale: 1;
+    }
+
+    [aria-sort="ascending"] > & svg {
+      rotate: 180deg;
+    }
+
+    [data-type="number"] > & {
+      flex-direction: row-reverse;
+    }
+  }
+
+  :where([data-slot="data-grid-sort"], [data-slot="data-grid-pin"], [data-slot="data-grid-check"]) svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  [data-slot="data-grid-pin"] {
+    position: absolute;
+    right: 8px;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: inherit;
+    color: var(--ui-muted-foreground);
+    opacity: 0;
+    cursor: pointer;
+    transition: opacity 120ms ease;
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    [data-slot="data-grid-head"]:hover > &,
+    &:focus-visible {
+      opacity: 1;
+    }
+
+    &[aria-pressed="true"] {
+      color: var(--us-primary-ink);
+      opacity: 1;
+    }
+
+    &:hover {
+      background: color-mix(in oklab, var(--ui-foreground) 9%, var(--us-raised));
+    }
+
+    [data-type="number"] > & {
+      right: auto;
+      left: 6px;
+    }
+  }
+
+  [data-slot="data-grid-resize"] {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    right: -4px;
+    width: 9px;
+    height: 100%;
+    cursor: col-resize;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 9px 4px;
+      border-radius: 9px;
+      background: var(--ui-border);
+      transition: background-color 120ms ease, inset 160ms ease;
+    }
+
+    &:is(:hover, [data-on])::after {
+      inset: 4px 3px;
+      background: var(--ui-primary);
+    }
+  }
+
+  [data-slot="data-grid-rows"] {
+    position: relative;
+    width: max(100%, var(--wide));
+    height: var(--tall);
+  }
+
+  [data-slot="data-grid-row"] {
+    position: absolute;
+    display: flex;
+    width: 100%;
+    height: 36px;
+    border-block-end: 1px solid color-mix(in oklab, var(--ui-border) 70%, transparent);
+    transform: translateY(var(--y));
+  }
+
+  [data-slot="data-grid-cell"] {
+    display: flex;
+    flex: none;
+    align-items: center;
+    width: var(--w);
+    padding-inline: 10px;
+    overflow: hidden;
+    background: var(--us-raised);
+    line-height: 1.3;
+    white-space: nowrap;
+
+    &[data-type="number"] {
+      justify-content: flex-end;
+      font-variant-numeric: tabular-nums;
+    }
+
+    &[data-type="check"] {
+      justify-content: center;
+    }
+
+    &[data-inside] {
+      background: color-mix(in oklab, var(--ui-primary) 10%, var(--us-raised));
+    }
+
+    &[data-active] {
+      position: relative;
+      z-index: 1;
+      border-radius: 3px;
+      background: color-mix(in oklab, var(--ui-primary) 7%, var(--us-raised));
+      box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--ui-primary) 45%, var(--us-raised));
+    }
+
+    [data-slot="data-grid-view"]:focus &[data-active] {
+      box-shadow: inset 0 0 0 2px var(--us-focus);
+    }
+
+    [data-refused] &[data-active] {
+      animation: us-grid-refuse 380ms ease;
+      box-shadow: inset 0 0 0 2px var(--ui-destructive);
+    }
+
+    &[data-flash] {
+      animation: us-grid-flash 900ms ease-out;
+    }
+  }
+
+  :where([data-slot="data-grid-cell"], [data-slot="data-grid-head"])[data-pinned] {
+    position: sticky;
+    z-index: 2;
+    left: var(--x);
+  }
+
+  /* The last pinned column casts a little shade once the others slide under it. */
+  [data-slot="data-grid-view"][data-scrolled] [data-pinned][data-last]:not([data-active]) {
+    box-shadow: 1px 0 0 var(--ui-border), 6px 0 10px -4px var(--us-shade);
+    clip-path: inset(0 -12px 0 0);
+  }
+
+  @keyframes us-grid-flash {
+    from {
+      background-color: color-mix(in oklab, var(--ui-primary) 38%, var(--us-raised));
+    }
+  }
+
+  @keyframes us-grid-refuse {
+    25% { translate: -4px 0; }
+    50% { translate: 4px 0; }
+    75% { translate: -2px 0; }
+  }
+
+  [data-slot="data-grid-text"] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    [data-tint] > & {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: color-mix(in oklab, var(--c) 17%, var(--us-raised));
+      color: light-dark(color-mix(in oklab, var(--c) 62%, black), color-mix(in oklab, var(--c) 55%, white));
+      font-size: 0.8125rem;
+      font-weight: 550;
+    }
+  }
+
+  [data-slot="data-grid-check"] {
+    display: grid;
+    place-items: center;
+    width: 17px;
+    height: 17px;
+    border: 1px solid color-mix(in oklab, var(--us-control-edge) 55%, var(--ui-border));
+    border-radius: 5px;
+    background: var(--ui-background);
+    color: transparent;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease;
+
+    & svg {
+      width: 13px;
+      height: 13px;
+      stroke-width: 2.25;
+      stroke-dasharray: 16;
+      stroke-dashoffset: 16;
+      transition: stroke-dashoffset 220ms ease;
+    }
+
+    &[data-on] {
+      border-color: transparent;
+      background: var(--ui-primary);
+      color: var(--ui-primary-foreground);
+
+      & svg {
+        stroke-dashoffset: 0;
+      }
+    }
+  }
+
+  [data-slot="data-grid-editor"] {
+    position: absolute;
+    z-index: 4;
+    top: var(--y);
+    left: var(--x);
+    width: max(var(--w), 7rem);
+    height: 36px;
+    padding: 0 9px;
+    border: 2px solid var(--us-focus);
+    border-radius: 6px;
+    background: var(--us-raised);
+    box-shadow: var(--us-shadow-md);
+    color: var(--ui-foreground);
+    font: inherit;
+    user-select: text;
+    -webkit-user-select: text;
+
+    &:focus-visible {
+      outline: 3px solid var(--us-focus-soft);
+      outline-offset: 0;
+      animation: none;
+    }
+  }
+
+  [data-slot="data-grid-foot"] {
+    display: flex;
+    align-items: center;
+    gap: 6px 16px;
+    min-height: 38px;
+    padding: 6px 14px;
+    border-block-start: 1px solid var(--ui-border);
+    color: var(--ui-muted-foreground);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+
+    & > span {
+      flex: none;
+    }
+  }
+
+  [data-slot="data-grid-said"] {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  [data-slot="data-grid-stats"] {
+    display: flex;
+    gap: 14px;
+    margin: 0;
+
+    & > div {
+      display: flex;
+      gap: 6px;
+      animation: us-event-in 200ms ease backwards;
+    }
+
+    & dd {
+      margin: 0;
+      color: var(--ui-foreground);
+      font-weight: 600;
+    }
+  }
+}
+
+@layer uispace {
+  /* ---------------------------------------------------------------- Gantt chart */
+  [data-slot="gantt-chart"] {
+    --names: clamp(8.5rem, 24cqi, 13.5rem);
+    container: gantt / inline-size;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  [data-slot="gantt-chart-bar-top"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    padding: 12px 14px;
+
+    & h3 {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    & > span {
+      flex: 1;
+      color: var(--ui-muted-foreground);
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  [data-slot="gantt-chart-view"] {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--names) var(--wide);
+    max-height: var(--gantt-chart-height, 34rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    border-block-start: 1px solid var(--ui-border);
+  }
+
+  [data-slot="gantt-chart-corner"] {
+    position: sticky;
+    z-index: 8;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: flex-end;
+    height: 52px;
+    padding: 0 14px 8px;
+    border-block-end: 1px solid var(--ui-border);
+    border-inline-end: 1px solid var(--ui-border);
+    background: var(--us-raised);
+    color: var(--ui-muted-foreground);
+    font-size: 0.8125rem;
+  }
+
+  [data-slot="gantt-chart-dates"] {
+    position: sticky;
+    z-index: 7;
+    top: 0;
+    height: 52px;
+    border-block-end: 1px solid var(--ui-border);
+    background: var(--us-raised);
+
+    & > b {
+      position: absolute;
+      left: var(--x);
+      width: var(--w);
+      height: 25px;
+      padding-block-start: 6px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+
+      & span {
+        position: sticky;
+        left: calc(var(--names) + 8px);
+        padding-inline: 8px;
+        white-space: nowrap;
+      }
+    }
+  }
+
+  [data-slot="gantt-chart-date"] {
+    position: absolute;
+    left: var(--x);
+    bottom: 3px;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 3px;
+    width: var(--w);
+    color: var(--ui-muted-foreground);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 21px;
+
+    & small {
+      display: none;
+    }
+
+    & i {
+      flex: none;
+      width: 22px;
+      border-radius: 99px;
+      font-style: normal;
+      text-align: center;
+    }
+
+    &[data-rest] {
+      opacity: 0.75;
+    }
+
+    &[data-today] i {
+      background: var(--ui-primary);
+      color: var(--ui-primary-foreground);
+      font-weight: 650;
+    }
+
+    [data-scale="week"] & {
+      justify-content: flex-start;
+      padding-inline-start: 4px;
+    }
+  }
+
+  [data-slot="gantt-chart-names"] {
+    position: sticky;
+    z-index: 6;
+    left: 0;
+    height: var(--tall);
+    border-inline-end: 1px solid var(--ui-border);
+    background: var(--us-raised);
+  }
+
+  [data-slot="gantt-chart-name"] {
+    position: absolute;
+    top: 0;
+    display: flex;
+    width: 100%;
+    height: var(--h);
+    transform: translateY(var(--y));
+    transition: transform var(--us-spring-snappy-duration) var(--us-spring-snappy);
+    animation: us-event-in 200ms ease backwards;
+
+    &[data-group] {
+      background: color-mix(in oklab, var(--ui-muted) 60%, var(--us-raised));
+    }
+  }
+
+  :where([data-slot="gantt-chart-fold"], [data-slot="gantt-chart-open"]) {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 0 12px;
+    border: 0;
+    background: none;
+    color: var(--ui-foreground);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition: background-color 120ms ease;
+
+    & span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    & img {
+      flex: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    &:hover {
+      background: var(--ui-muted);
+    }
+
+    [data-picked] > & {
+      background: var(--us-selected-bg);
+      color: var(--us-primary-ink);
+    }
+  }
+
+  [data-slot="gantt-chart-fold"] {
+    gap: 5px;
+    padding-inline: 8px 12px;
+    font-size: 0.8125rem;
+    font-weight: 650;
+
+    & svg {
+      flex: none;
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: var(--ui-muted-foreground);
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: rotate var(--us-spring-snappy-duration) var(--us-spring-snappy);
+    }
+
+    &[aria-expanded="true"] svg {
+      rotate: 90deg;
+    }
+
+    & small {
+      margin-inline-start: auto;
+      color: var(--ui-muted-foreground);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+  }
+
+  [data-slot="gantt-chart-plot"] {
+    position: relative;
+    height: var(--tall);
+    overflow: hidden;
+    /* Day or week lines, and the weekends, as hard stops. The first day shown is a Monday. */
+    background-image:
+      repeating-linear-gradient(to right, color-mix(in oklab, var(--ui-border) 60%, transparent) 0 1px, transparent 1px var(--unit)),
+      repeating-linear-gradient(to right, transparent 0 calc(var(--rest) * 5), color-mix(in oklab, var(--ui-muted) 75%, transparent) calc(var(--rest) * 5) max(1px, calc(var(--rest) * 7)));
+
+    [data-scale="month"] &,
+    [data-scale="week"] & {
+      background-image: repeating-linear-gradient(to right, color-mix(in oklab, var(--ui-border) 60%, transparent) 0 1px, transparent 1px var(--unit));
+    }
+
+    [data-scale="month"] & {
+      background-size: 0 0;
+    }
+  }
+
+  [data-slot="gantt-chart-today"] {
+    position: absolute;
+    left: var(--x);
+    width: 2px;
+    height: 100%;
+    margin-left: -1px;
+    background: color-mix(in oklab, var(--ui-primary) 55%, transparent);
+  }
+
+  [data-slot="gantt-chart-links"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+
+    & path {
+      fill: none;
+      stroke: light-dark(oklch(0.72 0.012 70), oklch(0.5 0.014 275));
+      stroke-width: 1.5;
+      transition: stroke 160ms ease;
+    }
+
+    & g {
+      transition: opacity 160ms ease;
+    }
+
+    & [data-tip] {
+      stroke: none;
+      fill: light-dark(oklch(0.72 0.012 70), oklch(0.5 0.014 275));
+    }
+
+    & [data-dim] {
+      opacity: 0.35;
+    }
+
+    & [data-lit] path {
+      stroke: var(--ui-primary);
+      stroke-width: 2;
+    }
+
+    & [data-lit] [data-tip] {
+      stroke: none;
+      fill: var(--ui-primary);
+    }
+
+    & [data-wire] {
+      stroke: var(--ui-primary);
+      stroke-width: 2;
+      stroke-dasharray: 5 5;
+      stroke-linecap: round;
+    }
+  }
+
+  [data-slot="gantt-chart-bar"] {
+    --bar: var(--c, var(--ui-primary));
+    position: absolute;
+    top: 7px;
+    left: 0;
+    z-index: 1;
+    width: var(--w);
+    height: 28px;
+    transform: translate(var(--x), var(--y));
+
+    &:is([data-picked], [data-dragging], :hover, :focus-within) {
+      z-index: 3;
+    }
+  }
+
+  [data-slot="gantt-chart-press"] {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: color-mix(in oklab, var(--bar) 24%, var(--us-raised));
+    color: light-dark(color-mix(in oklab, var(--bar) 58%, black), color-mix(in oklab, var(--bar) 48%, white));
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-align: start;
+    cursor: grab;
+    touch-action: pan-x pan-y;
+    transition: background-color 140ms ease, box-shadow 180ms ease, scale var(--us-spring-snappy-duration) var(--us-spring-snappy);
+
+    [data-slot="gantt-chart-bar"]:is(:hover, [data-picked]) > & {
+      background: color-mix(in oklab, var(--bar) 34%, var(--us-raised));
+    }
+
+    [data-picked] > & {
+      touch-action: none;
+    }
+
+    [data-dragging] > & {
+      box-shadow: var(--us-shadow-lg);
+      scale: 1 1.06;
+      cursor: grabbing;
+    }
+
+    [data-aim] > & {
+      background: color-mix(in oklab, var(--ui-primary) 30%, var(--us-raised));
+      scale: 1.03 1.1;
+    }
+  }
+
+  [data-slot="gantt-chart-done"] {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--done);
+    max-width: 100%;
+    border-radius: inherit;
+    background: color-mix(in oklab, var(--bar) 30%, transparent);
+  }
+
+  [data-slot="gantt-chart-label"] {
+    position: absolute;
+    top: 0;
+    left: calc(100% + 16px);
+    color: var(--ui-foreground);
+    font-weight: 500;
+    line-height: 28px;
+    white-space: nowrap;
+    pointer-events: none;
+
+    [data-inside] & {
+      left: 10px;
+      max-width: calc(100% - 20px);
+      overflow: hidden;
+      color: inherit;
+      font-weight: 600;
+      text-overflow: ellipsis;
+    }
+  }
+
+  [data-slot="gantt-chart-bar"][data-milestone] {
+    width: 0;
+
+    & [data-slot="gantt-chart-press"] {
+      position: absolute;
+      top: 5px;
+      left: -9px;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      background: var(--bar);
+      rotate: 45deg;
+    }
+
+    & [data-slot="gantt-chart-done"] {
+      display: none;
+    }
+
+    & [data-slot="gantt-chart-label"] {
+      left: 50%;
+      top: 50%;
+      line-height: 18px;
+      rotate: -45deg;
+      transform-origin: 0 50%;
+      translate: 13px -20px;
+    }
+
+    & [data-grab]:is([data-grab="start"], [data-grab="end"]) {
+      display: none;
+    }
+  }
+
+  [data-slot="gantt-chart-bar"] > [data-grab] {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 9px;
+    cursor: ew-resize;
+
+    &[data-grab="start"] { left: -2px; }
+    &[data-grab="end"] { right: -2px; }
+
+    &:not([data-grab="link"])::after {
+      content: "";
+      position: absolute;
+      inset: 8px 3px;
+      border-radius: 9px;
+      background: var(--bar);
+      opacity: 0;
+      transition: opacity 140ms ease;
+    }
+
+    &[data-grab="link"] {
+      top: 50%;
+      right: -18px;
+      bottom: auto;
+      width: 17px;
+      height: 17px;
+      margin-top: -8.5px;
+      cursor: crosshair;
+      opacity: 0;
+      scale: 0.5;
+      transition: opacity 140ms ease, scale var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        border: 2px solid var(--us-raised);
+        border-radius: 50%;
+        background: var(--ui-primary);
+        box-shadow: 0 0 0 1px var(--ui-primary);
+      }
+    }
+  }
+
+  [data-slot="gantt-chart-bar"]:is(:hover, [data-picked], :focus-within) > [data-grab]::after {
+    opacity: 0.75;
+  }
+
+  [data-slot="gantt-chart-bar"]:is(:hover, [data-picked], :focus-within) > [data-grab="link"] {
+    opacity: 1;
+    scale: 1;
+
+    &::after {
+      opacity: 1;
+    }
+  }
+
+  /* The label steps aside for the dot. */
+  [data-slot="gantt-chart-bar"]:not([data-inside], [data-milestone]):is(:hover, [data-picked], :focus-within) [data-slot="gantt-chart-label"] {
+    translate: 6px 0;
+  }
+}

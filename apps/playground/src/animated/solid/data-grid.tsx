@@ -1,0 +1,11 @@
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { DataGrid } from '@registry/solid/data-grid'
+import { useLog } from '../../components/solid/log'
+import { orderColumns, manyOrders } from '../items'
+
+export function Example() {
+  const log = useLog()
+  return (
+    <DataGrid columns={orderColumns} rows={manyOrders} label={'Orders'} height={430} onRowsChange={(e) => log(`${e.changes.length} changed: ${e.changes[0].column} is now ${e.changes[0].to}`)} onSort={(e) => log(e.column ? `Sorted by ${e.column}, ${e.direction}` : 'Back to the first order')} />
+  )
+}

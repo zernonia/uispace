@@ -1308,6 +1308,18 @@
     "./persona-styles": {
       "types": "./dist/persona/styles.d.ts",
       "import": "./dist/persona/styles.js"
+    },
+    "./event-calendar": {
+      "types": "./dist/components/event-calendar.d.ts",
+      "import": "./dist/components/event-calendar.js"
+    },
+    "./data-grid": {
+      "types": "./dist/components/data-grid.d.ts",
+      "import": "./dist/components/data-grid.js"
+    },
+    "./gantt-chart": {
+      "types": "./dist/components/gantt-chart.d.ts",
+      "import": "./dist/components/gantt-chart.js"
     }
   },
   "scripts": {
