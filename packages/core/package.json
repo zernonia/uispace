@@ -1216,6 +1216,34 @@
     "./transform-box": {
       "types": "./dist/components/transform-box.d.ts",
       "import": "./dist/components/transform-box.js"
+    },
+    "./wheel-picker": {
+      "types": "./dist/components/wheel-picker.d.ts",
+      "import": "./dist/components/wheel-picker.js"
+    },
+    "./masked-input": {
+      "types": "./dist/components/masked-input.d.ts",
+      "import": "./dist/components/masked-input.js"
+    },
+    "./barcode": {
+      "types": "./dist/components/barcode.d.ts",
+      "import": "./dist/components/barcode.js"
+    },
+    "./schedule-editor": {
+      "types": "./dist/components/schedule-editor.d.ts",
+      "import": "./dist/components/schedule-editor.js"
+    },
+    "./phone-input": {
+      "types": "./dist/components/phone-input.d.ts",
+      "import": "./dist/components/phone-input.js"
+    },
+    "./mention-input": {
+      "types": "./dist/components/mention-input.d.ts",
+      "import": "./dist/components/mention-input.js"
+    },
+    "./filter-builder": {
+      "types": "./dist/components/filter-builder.d.ts",
+      "import": "./dist/components/filter-builder.js"
     }
   },
   "scripts": {

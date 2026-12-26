@@ -1,0 +1,41 @@
+<script setup lang="ts">
+// Generated from registry/wheel-picker/wheel-picker.spec.mjs: edit the spec, then run `pnpm generate`.
+// Values on a drum, like a phone’s time picker: flick a column and it lands where the throw carries it. For times, dates, sizes or anything in columns.
+import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { createWheelPicker, type WheelColumn } from '@uispace/core/wheel-picker'
+
+const props = defineProps<{ columns: WheelColumn[]; value?: string[]; label?: string }>()
+const emit = defineEmits<{ valueChange: [event: { value: string[] }] }>()
+
+const controller = createWheelPicker({
+  columns: props.columns,
+  value: props.value,
+  label: props.label,
+  onValueChange: (event) => emit('valueChange', event),
+})
+const state = shallowRef(controller.getState())
+const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))
+const root = useTemplateRef<HTMLElement>('root')
+
+watch(() => props.columns, (value) => controller.setColumns(value))
+watch(() => props.value, (value) => controller.setValue(value))
+watch(() => props.label, (value) => controller.setLabel(value))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'wheel-picker', controller: controller, agent: {'actions':{'pick':'Turn a column to a value: pass the column id and the value.'}} })
+  controller.mount(root.value!)
+})
+onBeforeUnmount(() => {
+  unsubscribe()
+  controller.destroy()
+})
+</script>
+
+<template>
+  <div data-slot="wheel-picker" role="group" ref="root" :aria-label="state.label">
+    <div v-for="c in state.columns" :key="c.id" data-slot="wheel-picker-column" role="spinbutton" tabindex="0" aria-valuemin="0" :data-id="c.id" :aria-label="c.label" :aria-valuenow="c.index" :aria-valuemax="c.last" :aria-valuetext="c.text">
+      <div data-slot="wheel-picker-drum" aria-hidden="true">
+        <span v-for="o in c.options" :key="o.id" data-slot="wheel-picker-option" :data-active="o.on ? '' : undefined" :style="{ '--i': o.i }">{{ o.label }}</span>
+      </div>
+    </div>
+  </div>
+</template>

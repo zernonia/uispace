@@ -56,10 +56,10 @@
   ):focus-visible,
   :where(
     [data-slot="input-group"], [data-slot="password-input"], [data-slot="number-input-group"], [data-slot="token-input-host"], [data-slot="date-input"],
-    [data-slot="time-input"], [data-slot="prompt-input"], [data-slot="chat-form"], [data-slot="editable-input"],
+    [data-slot="time-input"], [data-slot="prompt-input"], [data-slot="chat-form"], [data-slot="editable-input"], [data-slot="masked-input"], [data-slot="phone-input"]:not(:has([data-part="phone-input-country"]:focus-visible)),
     [data-slot="faq-search-field"], [data-slot="integrations-grid-field"], [data-slot="combobox-chips"]
   ):has(:focus-visible),
-  :where([data-slot="editable-input"]):focus-visible {
+  :where([data-slot="editable-input"], [data-slot="mention-input-field"], [data-slot="filter-builder-select"] select):focus-visible {
     border-color: var(--us-focus);
     outline: 3px solid var(--us-focus-soft);
     outline-offset: 0;
@@ -74,7 +74,7 @@
   }
 
   /* Inside a field wrapper, the wrapper carries the focus. */
-  :where([data-slot="input-group"], [data-slot="password-input"], [data-slot="number-input-group"], [data-slot="token-input-host"], [data-slot="date-input"], [data-slot="time-input"], [data-slot="prompt-input"], [data-slot="chat-form"], [data-slot="faq-search-field"], [data-slot="integrations-grid-field"])
+  :where([data-slot="input-group"], [data-slot="password-input"], [data-slot="number-input-group"], [data-slot="token-input-host"], [data-slot="date-input"], [data-slot="time-input"], [data-slot="prompt-input"], [data-slot="chat-form"], [data-slot="faq-search-field"], [data-slot="integrations-grid-field"], [data-slot="masked-input"], [data-slot="phone-input"])
     :is(input, textarea):focus-visible {
     outline: none;
     animation: none;
