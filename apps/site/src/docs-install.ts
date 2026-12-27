@@ -10,7 +10,7 @@ import { CLI_FWS, SITE, codeBlock, esc, fwMarks, registriesJson, registryUrl, ta
 // Solid, Angular, plain Vite) with the CLIs and by hand.
 const TROUBLE: [string, string][] = [
   ["TypeScript: “Cannot find module or type declarations for side-effect import of '@uispace/theme'”", 'TypeScript 6 checks side-effect imports, and a stylesheet has no types. Load the theme from your global CSS instead, as the CLIs do: `@import "@uispace/theme";`. (Or declare `*.css` modules in a `.d.ts` file if you prefer the JavaScript import.)'],
-  ['A component has no styles in the build, with `@uispace/theme/postcss` on', 'The plugin found no mention of it. If your components live outside the app (a shared package), add that folder to `content`. If only data or a database names the component, add it to `safelist`.'],
+  ['A component has no styles in the build, with `@uispace/theme/postcss` on', 'The plugin found no mention of it. If the component lives in a folder that isn’t part of the app or of a workspace package it depends on, add that folder to `content`. If only data or a database names the component, add it to `safelist`.'],
   ['npm: “ERESOLVE could not resolve” with maplibre-gl', 'The tile maps need MapLibre 5 (`@uispace/core` lists it as an optional peer), and MapLibre 6 is out. Install `maplibre-gl@5`. The registry pins it, so a fresh `add` does this for you.'],
   ['shadcn-svelte: “$lib/components does not use an existing path alias defined in your tsconfig.json”', 'New SvelteKit projects extend `$app/tsconfig`, which shadcn-svelte can’t read yet. Add the paths yourself under `compilerOptions`: `"paths": { "$lib": ["./src/lib"], "$lib/*": ["./src/lib/*"] }`, then run `init` again.'],
   ['SvelteKit 3: “$lib has been removed. Use #lib instead”', 'shadcn-svelte’s own components still import `$lib`. Keep it working with `alias: { $lib: \'src/lib\' }` in the `sveltekit()` options (vite.config.ts). uispace’s files import each other relatively, so they work either way.'],
@@ -45,7 +45,7 @@ const smaller = () => {
       <div data-fw-code="vue">${snippet(NUXT, 'nuxt.config.ts')}</div>
       ${snippet(POSTCSS, '.postcssrc.json')}
       <p class="install-note" data-fw-code="react">Next.js turns off its own PostCSS defaults (prefixes and fallbacks for old browsers) once a project has a config. If you need them, <a href="https://nextjs.org/docs/pages/guides/post-css" rel="noopener">list them beside it</a>.</p>
-      <p class="install-note">Add or remove a component and the stylesheet follows, in development too. The plugin is optional: without it everything works, with the whole theme. Two options, for unusual projects: <code>content</code> lists folders outside your app that hold components (<code>["../ui/src"]</code>), and <code>safelist</code> names components to keep when nothing in your code mentions them (<code>["kanban"]</code>).</p>
+      <p class="install-note">Add or remove a component and the stylesheet follows, in development too. In a monorepo it also reads the workspace packages your app depends on. The plugin is optional: without it everything works, with the whole theme. Two options, for unusual projects: <code>content</code> lists folders the plugin can’t find by itself (<code>["../shared/src"]</code>), and <code>safelist</code> names components to keep when nothing in your code mentions them (<code>["kanban"]</code>).</p>
     </section>`
 }
 

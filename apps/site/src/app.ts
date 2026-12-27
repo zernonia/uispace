@@ -1,15 +1,10 @@
 // The site in the browser: routes between pre-rendered pages without reloading, mounts live
 // previews in any framework, and wires search, code views and the theme switch.
 import '@uispace/theme'
-import '@ui-sdk/web/segmented-control'
-import '@ui-sdk/web/collapsible'
-import '@ui-sdk/web/accordion'
-import '@ui-sdk/web/select'
 import '@uispace/scenes/styles.css'
 import '@uispace/pro/styles.css'
 import '../../playground/src/components/demos.css'
 import './site.css'
-import { highlight } from 'sugar-high'
 import names from 'virtual:names'
 import type { setupCustomize } from './customize'
 import { fitDesktop } from './fit'
@@ -26,6 +21,9 @@ import { parse, page, meta, warm, card, sheetName, FW_COLORS, type Route } from 
 import { FRAMEWORK_LABELS, type Doc } from './catalog'
 import { icon, fwMark } from './icons'
 
+void import('./controls')
+/** Code in colour. The highlighter comes when there is some to show. */
+const highlight = async (code: string) => (await import('sugar-high')).highlight(code)
 const CHECK = icon('check')
 const later = (fn: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 5000 }) : setTimeout(fn, 2000))
 
@@ -96,6 +94,7 @@ const setFw = (next: Framework) => {
   trackFw(next)
   sendPick(next, (FRAMEWORKS as readonly string[]).includes(before ?? '') ? (before as Framework) : null)
   for (const n of document.querySelectorAll('.fw-nudge')) n.dispatchEvent(new Event('fw-chosen'))
+  if (!document.querySelector('.fw-nudge')) delete document.documentElement.dataset.fwNew
 }
 if (document.documentElement.dataset.fw !== fw) document.documentElement.dataset.fw = fw
 // Reading the accent makes the browser lay out the whole page: at the start that waits until it is idle.
@@ -143,8 +142,7 @@ function changeFw(next: Framework) {
 
 // Every preview mounts again (in the chosen framework, with the current colours).
 function remountPreviews() {
-  observer?.disconnect()
-  observer = undefined
+  waiting.clear()
   stopAll(cards)
   for (const el of document.querySelectorAll<HTMLElement>('[data-preview]')) {
     delete el.dataset.mounted
@@ -212,11 +210,12 @@ const cards: (() => void)[] = []
   return frame
 }
 const stageMounts: (() => void)[] = []
-let observer: IntersectionObserver | undefined
 let onStageFw: ((f: Framework) => void) | undefined
 
 async function mountInto(el: HTMLElement, slug: string, f: Framework, bucket: (() => void)[]) {
+  el.dataset.loading = ''
   const load = await loaderFor(f, slug)
+  delete el.dataset.loading
   el.replaceChildren()
   const frame = document.createElement('div')
   frame.className = 'frame'
@@ -366,27 +365,36 @@ function teardown() {
   stopGettingStarted = undefined
   stopNotFound?.()
   stopNotFound = undefined
-  observer?.disconnect()
-  observer = undefined
+  waiting.clear()
   onStageFw = undefined
   stopAll(cards)
   stopAll(stageMounts)
 }
 
-// Cards mount their previews, in the chosen framework, once they come near the screen.
+// Cards mount their previews, in the chosen framework, once they come near the screen. Watched by
+// scrolling, not with an IntersectionObserver: while a page has one, any animation on it (a spinner,
+// the hero's tiles) wakes the main thread for every frame.
+const waiting = new Set<HTMLElement>()
+let looking = 0
+const look = () => {
+  if (waiting.size) looking ||= requestAnimationFrame(() => {
+    looking = 0
+    for (const el of waiting) {
+      if (!el.isConnected) { waiting.delete(el); continue }
+      const r = el.getBoundingClientRect()
+      if (!r.width || r.bottom < -300 || r.top > innerHeight + 300) continue
+      waiting.delete(el)
+      void mountInto(el, el.dataset.preview!, fw, cards)
+    }
+  })
+}
+addEventListener('scroll', look, { passive: true, capture: true })
+addEventListener('resize', look, { passive: true })
+// What was hidden or further down can come near without scrolling.
+new ResizeObserver(look).observe(view)
 function lazyPreviews(root: ParentNode) {
-  observer ??= new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue
-        const el = entry.target as HTMLElement
-        observer!.unobserve(el)
-        void mountInto(el, el.dataset.preview!, fw, cards)
-      }
-    },
-    { rootMargin: '300px' },
-  )
-  for (const el of $$('[data-preview]:not([data-mounted])', root)) observer.observe(el)
+  for (const el of $$('[data-preview]:not([data-mounted])', root)) waiting.add(el)
+  look()
 }
 
 // ---------------------------------------------------------------- code
@@ -447,18 +455,10 @@ async function copyText(text: string) {
  *  framework it shows, with the six to pick from. Gone for good once they pick (here or anywhere)
  *  or close it. */
 function fwNudge(root: HTMLElement) {
-  if (/(?:^|; )us-fw=/.test(document.cookie)) return
-  try { if (localStorage.getItem('us-fw-nudge')) return } catch {}
-  const stage = root.querySelector('section.stage')?.closest('.drafted') ?? root.querySelector('section.stage')
-  if (!stage) return
-  const bar = document.createElement('div')
-  bar.className = 'fw-nudge'
-  bar.setAttribute('role', 'region')
-  bar.setAttribute('aria-label', 'Choose your framework')
-  const picks = (Object.keys(FRAMEWORK_LABELS) as Framework[]).map((f) =>
-    `<button type="button" class="fw-nudge-pick" data-fw-pick="${f}" aria-pressed="${f === fw}" title="${FRAMEWORK_LABELS[f]}"><span class="fw-logo" data-lit style="--fw:${FW_COLORS[f]}">${fwMark(f)}</span><span data-slot="sr-only">${FRAMEWORK_LABELS[f]}</span></button>`).join('')
-  bar.innerHTML = `<div class="fw-nudge-in"><p class="fw-nudge-text">Showing <b>${FRAMEWORK_LABELS[fw]}</b>. Using another framework?</p><span class="fw-nudge-picks">${picks}</span><button type="button" class="fw-nudge-close" aria-label="Dismiss">${icon('close')}</button></div>`
-  stage.before(bar)
+  // In the page from the start (render.ts), shown by index.html's script on a first visit.
+  const bar = root.querySelector<HTMLElement>('.fw-nudge')
+  if (!bar || document.documentElement.dataset.fwNew === undefined) return
+  bar.querySelector('b')!.textContent = FRAMEWORK_LABELS[fw]
   let gone = false
   const close = (how: string) => {
     if (gone) return
@@ -466,7 +466,7 @@ function fwNudge(root: HTMLElement) {
     try { localStorage.setItem('us-fw-nudge', '1') } catch {}
     track(`fw_nudge_${how}`)
     bar.dataset.leaving = ''
-    setTimeout(() => bar.remove(), 450)
+    setTimeout(() => { bar.remove(); delete document.documentElement.dataset.fwNew }, 450)
   }
   bar.addEventListener('fw-chosen', () => close('pick'))
   bar.querySelector('.fw-nudge-close')!.addEventListener('click', () => close('close'))
@@ -491,7 +491,7 @@ function enhanceDetail(root: HTMLElement) {
     if (file === 'usage' && cz?.active()) {
       current = cz.code()
       codeName.textContent = `example.${EXT[fw]}`
-      code.innerHTML = highlight(current)
+      code.innerHTML = await highlight(current)
       return
     }
     const spec = await codeFor(slug, fw, file)
@@ -508,7 +508,8 @@ function enhanceDetail(root: HTMLElement) {
     }
     const text = await spec.load()
     current = text.trim()
-    code.innerHTML = highlight(current)
+    const shown = await highlight(current)
+    if (current === text.trim()) code.innerHTML = shown
   }
   const select = (next: Framework) => {
     if (openPreview) openPreview.href = `/preview/${slug}/?fw=${next}`
@@ -518,11 +519,11 @@ function enhanceDetail(root: HTMLElement) {
     void showCode()
   }
   onStageFw = select
-  void (async () => {
-    const doc = await docOf(slug)
-    // The Customize panel (its controls, sample data and map shapes) arrives after the page.
-    await new Promise<void>((go) => later(go))
-    const { setupCustomize } = await import('./customize')
+  // The Edit props panel (its controls, every component's sample data and map shapes) is fetched
+  // when the pointer or the focus reaches its button, so it is usually here by the press.
+  let fetching: Promise<void> | undefined
+  const customizer = () => (fetching ??= (async () => {
+    const [doc, { setupCustomize }] = await Promise.all([docOf(slug), import('./customize')])
     if (!doc || !root.isConnected) return
     cz = setupCustomize({
       root,
@@ -541,7 +542,10 @@ function enhanceDetail(root: HTMLElement) {
       onChange: () => void showCode(),
       toast,
     })
-  })()
+  })().catch(() => { fetching = undefined }))
+  const props = $<HTMLButtonElement>('[data-customize]', root)
+  for (const type of ['pointerenter', 'pointerdown', 'focus'] as const) props?.addEventListener(type, () => void customizer())
+  props?.addEventListener('click', () => { if (!cz) void customizer().then(() => cz && props.click()) })
   // Blocks: preview at desktop, tablet or phone width.
   onSeg(root, 'viewport', (v) => (stage.dataset.viewport = v))
   onSeg(root, 'view', (v) => {
@@ -651,7 +655,7 @@ function enhanceDocs(root: HTMLElement, slug: string) {
       codeBox.hidden = v !== 'code'
       if (v === 'code') {
         const spec = await codeFor(id, fw, 'usage')
-        code.innerHTML = spec?.load ? highlight((await spec.load()).trim()) : `No ${FRAMEWORK_LABELS[fw]} file yet.`
+        code.innerHTML = spec?.load ? await highlight((await spec.load()).trim()) : `No ${FRAMEWORK_LABELS[fw]} file yet.`
       }
     })
     const open = $<HTMLAnchorElement>('[data-demo-open]', demo)
@@ -758,8 +762,7 @@ function enhanceBrowse(root: HTMLElement) {
     let list = catalog.filter((c) => (!route.kind || c.kind === route.kind) && (!q || `${c.title} ${c.slug} ${c.description} ${c.kind}`.toLowerCase().includes(q)))
     if (sort === 'az') list = [...list].sort((a, b) => a.title.localeCompare(b.title))
     stopAll(cards)
-    observer?.disconnect()
-    observer = undefined
+    waiting.clear()
     for (const el of $$('[data-preview][data-mounted]', body)) delete el.dataset.mounted
     results.innerHTML = list.length ? `<p class="result-count">${list.length} component${list.length === 1 ? '' : 's'}</p><div class="grid">${list.map(card).join('')}</div>` : `<p class="result-count">No components match “${input.value}”.</p>`
     lazyPreviews(results)
@@ -800,7 +803,8 @@ function enhanceSnippets(root: HTMLElement) {
   }
   // Shell commands stay plain: the highlighter reads them as JavaScript (`//` in a URL would
   // start a comment).
-  for (const c of $$('.snippet:not(.install, [data-plain]) code', root)) c.innerHTML = highlight(c.textContent ?? '')
+  const plain = $$('.snippet:not(.install, [data-plain]) code', root)
+  if (plain.length) void import('sugar-high').then(({ highlight }) => { for (const c of plain) c.innerHTML = highlight(c.textContent ?? '') })
 }
 
 /** The 404 page: the address that missed, up to three pages whose names it looks like, the

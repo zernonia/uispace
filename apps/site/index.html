@@ -30,6 +30,8 @@
     const fws = ['react', 'vue', 'svelte', 'solid', 'angular', 'web']
     const fw = pick(new URLSearchParams(location.search).get('fw') || read('us-fw'), fws, 'react')
     html.dataset.fw = fw
+    // Never chosen one, nor closed the question: component pages ask.
+    if (!read('us-fw') && !localStorage.getItem('us-fw-nudge')) html.dataset.fwNew = ''
     const pm = pick(read('us-pm'), ['pnpm', 'npm', 'yarn', 'bun'], 'pnpm')
     html.dataset.pm = pm
     // A page opened at a section is laid out in full first, so it lands on it (site.css).

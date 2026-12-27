@@ -1,6 +1,7 @@
 // The public site: a docs-style shell (sidebar, browse shelves, a page per component) that
 // reuses the playground's plugins and examples. The catalogue comes from the registry specs
 // at build time, and every route is pre-rendered to its own HTML file for search engines.
+import { execFileSync } from 'node:child_process'
 import { defineConfig, type Plugin } from 'vite'
 import { fileURLToPath } from 'node:url'
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs'
@@ -212,6 +213,8 @@ function site(): Plugin {
         const js = readFileSync(join(out, 'assets', f), 'utf8')
         if (js.includes(link[1].slice(1))) writeFileSync(join(out, 'assets', f), js.replaceAll(link[1].slice(1), entry))
       }
+      const uiSdk = (JSON.parse(execFileSync(process.execPath, [here('ui-sdk-style.mjs')], { encoding: 'utf8' })) as { id: string; css: string }[]).map((x) => `<style id="${x.id}">${x.css}</style>`).join('')
+      if (!uiSdk.includes('ui-sdk-web-1') || !uiSdk.includes('ui-sdk-hidden')) throw new Error('ui-sdk-style.mjs: UI SDK writes its styles some other way now')
       const write = async (path: string, file: string) => {
         const route = parse(path)
         const m = await meta(catalog as never, route)
@@ -225,6 +228,7 @@ function site(): Plugin {
         const body = await bodyOf(route)
         indexPage(path, m.description, body)
         const html = shell
+          .replace('<meta charset="utf-8">', () => `<meta charset="utf-8">\n${uiSdk}`)
           .replace(link[0], () => `<link rel="stylesheet" href="${cssDir}${sheetName(path)}.css" data-page-css="${link[1]}">`)
           .replace('<meta name="twitter:card" content="summary_large_image">', () => `<meta name="twitter:card" content="summary_large_image">\n${head}`)
           .replace('<title>uispace</title>', () => `<title>${esc(m.title)}</title>`)

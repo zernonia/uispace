@@ -45,6 +45,8 @@ export function themeCss(t: UserTheme = theme) {
 /** Apply the saved theme to the page; call once at start-up. */
 export function applyUserTheme(t: UserTheme = theme) {
   let style = document.getElementById('us-user-theme') as HTMLStyleElement | null
+  // Nothing to put in it: even an empty stylesheet makes the browser work the page out again.
+  if (!style && !themeVars(t).length) return setCookie(`${KEY}-css`, null)
   if (!style) {
     style = document.createElement('style')
     style.id = 'us-user-theme'

@@ -969,6 +969,10 @@ h1.with-icon {
   border: 2px solid var(--line-2);
   border-top-color: var(--dim);
   border-radius: 50%;
+}
+
+/* Turning only while something loads, not for every card further down the page. */
+[data-loading] > .card-loading {
   animation: site-spin 0.8s linear infinite;
 }
 
@@ -2641,10 +2645,9 @@ kbd:not([data-slot]) {
 .block-cats {
   margin-bottom: 18px;
 
-
-
   & small {
-    opacity: 0.6;
+    color: var(--dim);
+    opacity: 1;
   }
 }
 
@@ -4018,7 +4021,8 @@ kbd:not([data-slot]) {
   100% { opacity: 1; border-color: transparent; background-size: 10px 10px; }
 }
 
-/* The built tile, springing up from the grid. */
+/* The built tile, springing up from the grid. It floats for up to half a minute and then rests: while
+   anything moves, a page with lazy pictures wakes the main thread for every frame. */
 .ht-tile {
   position: absolute;
   inset: 11%;
@@ -4031,7 +4035,7 @@ kbd:not([data-slot]) {
   opacity: 0;
   animation:
     ht-build 0.9s calc(var(--at) + 1s) var(--spring) both,
-    ht-float var(--float) calc(var(--at) + 2.2s) ease-in-out infinite;
+    ht-float var(--float) calc(var(--at) + 2.2s) ease-in-out 3;
 }
 
 @keyframes ht-build {
@@ -4045,7 +4049,10 @@ kbd:not([data-slot]) {
   50% { translate: 0 -5px; }
 }
 
-/* The logo comes into focus a beat after its tile. React's keeps turning, slowly. */
+/* The logo comes into focus a beat after its tile. React's turns once, slowly: its wrapper
+   turns, since an svg's own animation runs on the main thread. */
+.ht-turn { display: grid; }
+
 .ht-logo {
   display: grid;
   width: 46%;
@@ -4064,8 +4071,8 @@ kbd:not([data-slot]) {
   100% { opacity: 1; scale: 1; filter: blur(0) drop-shadow(0 4px 14px color-mix(in oklab, var(--fw) 45%, transparent)); }
 }
 
-.ht:first-child .ht-logo svg {
-  animation: l-react-turn 24s calc(var(--at) + 2.2s) linear infinite;
+.ht:first-child .ht-turn {
+  animation: l-react-turn 24s calc(var(--at) + 2.2s) ease-in-out;
 }
 
 @keyframes l-react-turn {
@@ -4079,7 +4086,7 @@ kbd:not([data-slot]) {
   .ht-frame,
   .ht-tile,
   .ht-logo,
-  .ht:first-child .ht-logo svg {
+  .ht:first-child .ht-turn {
     animation: none;
   }
 
@@ -9598,8 +9605,9 @@ details > summary .i:last-child {
   .brand:is(:hover, :focus-visible) .brand-mark { & .bm-core { scale: 1; opacity: 1; } & .bm-tile { opacity: 0; } & .bm-ring { scale: 1; } }
 }
 
-/* The first-visit framework nudge over a component's preview (fwNudge in app.ts). It opens and
-   closes by its row height, so nothing below jumps. */
+/* The first-visit framework nudge over a component's preview (fwNudge in render.ts). It is there
+   from the first paint, and closes by its row height, so nothing below jumps. */
+:root:not([data-fw-new]) .fw-nudge { display: none; }
 .fw-nudge {
   display: grid;
   grid-template-rows: 1fr;
@@ -9607,7 +9615,6 @@ details > summary .i:last-child {
   transition: grid-template-rows 360ms cubic-bezier(.22, 1, .36, 1), opacity 240ms ease, margin 360ms cubic-bezier(.22, 1, .36, 1);
   margin: 0 0 12px;
 
-  @starting-style { grid-template-rows: 0fr; opacity: 0; margin-bottom: 0; }
   &[data-leaving] { grid-template-rows: 0fr; opacity: 0; margin-bottom: 0; }
 }
 .fw-nudge-in {
