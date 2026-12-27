@@ -3,6 +3,12 @@
   "date": "2026-12-27",
   "notes": [
    {
+    "text": "Document every function: controllers, core, maps, scenes and sound",
+    "kind": "improved",
+    "pro": false,
+    "commit": "681a40b"
+   },
+   {
     "text": "Refresh site data",
     "kind": "improved",
     "pro": false,
