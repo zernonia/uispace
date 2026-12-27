@@ -1,7 +1,31 @@
 [
  {
+  "date": "2026-12-28",
+  "notes": [
+   {
+    "text": "Smaller copies of the card pictures for phones and ordinary screens",
+    "kind": "improved",
+    "pro": false,
+    "commit": "3118040"
+   },
+   {
+    "text": "Each page loads only what it shows: its own stylesheet, examples and data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "c2d4e4a"
+   }
+  ],
+  "added": []
+ },
+ {
   "date": "2026-12-27",
   "notes": [
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "e1a464f"
+   },
    {
     "text": "Document every function: controllers, core, maps, scenes and sound",
     "kind": "improved",
