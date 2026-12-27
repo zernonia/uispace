@@ -3,6 +3,18 @@
   "date": "2026-12-28",
   "notes": [
    {
+    "text": "A PostCSS plugin for the theme: ship only the CSS a project uses",
+    "kind": "improved",
+    "pro": false,
+    "commit": "a6878aa"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "3eb7450"
+   },
+   {
     "text": "Smaller copies of the card pictures for phones and ordinary screens",
     "kind": "improved",
     "pro": false,

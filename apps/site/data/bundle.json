@@ -336,14 +336,14 @@
       "name": "@uispace/theme",
       "version": "0.4.0",
       "description": "uispace's soft, tactile theme for UI SDK components in every framework, with spring motion built in.",
-      "packed": 336659,
-      "unpacked": 2243320,
-      "files": 37,
+      "packed": 344138,
+      "unpacked": 2262820,
+      "files": 41,
       "parts": {
         "code": 2240089,
         "docs": 0,
         "skill": 0,
-        "other": 3231
+        "other": 22731
       },
       "dependencies": [],
       "peers": [
