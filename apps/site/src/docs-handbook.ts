@@ -2,11 +2,12 @@
 // Dates and times, and Server rendering. Like the other docs, every page leads with a picture of
 // what it explains, drawn in HTML and SVG so it pre-renders and follows the theme; code that
 // differs by framework is one snippet per framework, switched by the sidebar's framework picker.
-import { icon, type IconName } from './icons'
-import { snippet, head, next, faqList } from './docs-pages'
+import { icon, fwMark, type IconName } from './icons'
+import { snippet, head, next, faqList, FW } from './docs-pages'
 import { PAGE_FAQ } from './seo'
 import springs from '../data/springs.json'
 import cssChecks from '../data/css-frameworks.json'
+import besideChecks from '../data/beside.json'
 
 type Fw = 'react' | 'vue' | 'svelte' | 'solid' | 'angular' | 'web'
 const FWS: Fw[] = ['react', 'vue', 'svelte', 'solid', 'angular', 'web']
@@ -41,17 +42,17 @@ export function styling() {
   // Where a class lands: the theme's layers at the bottom, then Tailwind's, then your own CSS.
   const layers = `<figure class="doc-figure hb-layers" aria-label="The order in which styles win">
     <div class="hb-layer-stack">
-      <div class="hb-layer you"><b>Your CSS, outside any layer</b><span>always wins</span></div>
+      <div class="hb-layer you"><b>Your CSS, outside any layer</b><span>a class or attribute always wins</span></div>
       <div class="hb-layer tw"><b><code>utilities</code></b><span>Tailwind, if you use it</span></div>
       <div class="hb-layer"><b><code>uispace</code></b><span>the theme: every component’s look</span></div>
-      <div class="hb-layer"><b><code>ui-sdk</code></b><span>the primitives’ base styles</span></div>
+      <div class="hb-layer"><b><code>uispace.base</code></b><span>the primitives’ base styles</span></div>
       <div class="hb-layer"><b><code>uispace-helpers</code></b><span>resets and helpers</span></div>
     </div>
     <div class="hb-layer-why">
       <div><b>shadcn/ui</b><code>cn(&quot;px-4 py-2 …&quot;, className)</code><span>The look is Tailwind classes in the component, so a class you pass has to be merged over them (<code>tailwind-merge</code>).</span></div>
       <div><b>uispace</b><code>className</code><span>The look is in the theme’s layers, so a class you pass is simply added, and wins.</span></div>
     </div>
-    <figcaption>Later layers win, and CSS outside any layer beats them all, whatever the specificity. That is why a uispace component needs no <code>cn()</code>.</figcaption>
+    <figcaption>Later layers win, and a class of yours outside any layer beats them all. That is why a uispace component needs no <code>cn()</code>.</figcaption>
   </figure>`
   const classUse: Partial<Record<Fw, string>> = {
     react: `<StatCard className="mt-6 max-w-sm" label="Revenue" value={48210} />`,
@@ -598,11 +599,11 @@ document.querySelector('us-context-menu-root')!
 /** Each framework's layers around uispace's, bottom (loses) to top (wins), as the page sets them up. */
 const STACKS: { name: string; below: string[]; above: string[]; note: string }[] = [
   { name: 'Tailwind CSS', below: ['theme', 'base'], above: ['components', 'utilities'], note: 'one @layer line' },
-  { name: 'UnoCSS', below: ['properties', 'theme', 'base'], above: ['shortcuts', 'default'], note: 'outputToCssLayers + one @layer line' },
+  { name: 'UnoCSS', below: ['properties', 'theme', 'base'], above: ['shortcuts', 'default'], note: 'nothing to set up' },
   { name: 'Panda CSS', below: ['reset', 'base'], above: ['tokens', 'recipes', 'utilities'], note: 'one @layer line' },
   { name: 'StyleX', below: [], above: ['StyleX (no layer)'], note: 'nothing to set up' },
   { name: 'vanilla-extract, CSS Modules, Sass', below: [], above: ['your CSS (no layer)'], note: 'nothing to set up' },
-  { name: 'Bootstrap', below: ['bootstrap'], above: ['your CSS (no layer)'], note: 'import it into a layer' },
+  { name: 'Bootstrap', below: ['its reset'], above: ['its classes', 'your CSS (no layer)'], note: 'nothing to set up' },
 ]
 
 export function cssFrameworks() {
@@ -622,7 +623,7 @@ export function cssFrameworks() {
   const yes = (v: boolean) => (v ? '<span class="hb-yes">yes</span>' : '<span class="hb-no">no</span>')
   const results = table(['Set up as below', 'Tested with', 'Theme kept', 'Your class wins'], rows.filter((r) => !r.without).map((r) => [r.label, `<code>${r.pkg} ${r.version ?? ''}</code>`, yes(r.themed), yes(r.wins)]))
   const without = table(['Left out', 'Theme kept', 'Your class wins', 'Why'], rows.filter((r) => r.without).map((r) => [r.label, yes(r.themed), yes(r.wins),
-    r.label.startsWith('Tailwind') ? 'uispace\'s layer comes after <code>utilities</code>, so the theme beats a utility' : r.label.startsWith('UnoCSS') ? 'the reset is outside any layer, so it beats the theme: buttons lose their fill and padding' : 'Bootstrap\'s reset is outside any layer, so it squares off the theme\'s buttons']))
+    'uispace\'s layer comes after <code>utilities</code>, so the theme beats a utility']))
   const tw = `/* app.css */
 @layer theme, base, uispace-helpers, ui-sdk, uispace, components, utilities;
 @import "tailwindcss";
@@ -663,13 +664,10 @@ export const card = style({ borderRadius: 0, marginTop: 24 })
 /* Page.tsx */
 <StatCard className={styles.card} … />`
   const bs = `/* app.css */
-@layer bootstrap, uispace-helpers, ui-sdk, uispace;
-@import "bootstrap/dist/css/bootstrap.css" layer(bootstrap);
+@import "bootstrap/dist/css/bootstrap.css";
 @import "@uispace/theme";`
-  const scoped = `@layer theme, base, uispace-helpers, ui-sdk, uispace, components, utilities;
-@import "tailwindcss";
-@import "@nuxt/ui";               /* or your shadcn setup */
-@import "@uispace/theme/scoped";`
+  const whole = `<!-- index.html, app.html, nuxt.config, your root layout… -->
+<html lang="en" data-us>`
   const accent = `/* shadcn/ui */
 [data-us] {
   --ui-primary: var(--primary);
@@ -679,31 +677,45 @@ export const card = style({ borderRadius: 0, marginTop: 24 })
 
 /* Nuxt UI */
 [data-us] { --ui-primary: var(--ui-color-primary-500); }`
-  const shot = (src: string, title: string, note: string) => `<figure class="hb-beside-shot"><img src="/beside/${src}.webp" width="640" height="470" alt="${title}: ${note}" decoding="async"><figcaption><b>${title}</b> ${note}</figcaption></figure>`
-  const beside = `<div class="hb-beside">${shot('shadcn-theme', '@uispace/theme', 'restyles the shadcn/ui components on the page')}${shot('shadcn-scoped', '@uispace/theme/scoped', 'leaves them exactly as they were')}</div>`
+  const scheme = `/* where your app turns dark */
+html.dark-mode { color-scheme: dark; }`
+  const needs: Record<string, string> = { webawesome: 'load a theme file (<code>styles/themes/default.css</code>), not <code>webawesome.css</code>, which styles every bare button' }
+  const accents: Record<string, string> = {
+    mui: '--mui-palette-primary-main', mantine: '--mantine-primary-color-filled', heroui: '--accent', vuetify: 'rgb(var(--v-theme-primary))', elementplus: '--el-color-primary', primevue: '--p-primary-color', primeng: '--p-primary-color',
+    quasar: '--q-primary', bootstrap: '--bs-primary', daisyui: '--color-primary', bulma: '--bulma-primary', webawesome: '--wa-color-brand-fill-loud', ngmaterial: '--mat-sys-primary', flowbitesvelte: '--color-primary-700',
+  }
+  const lit = (id: string) => { const [x, name, c] = FW.find(([y]) => y === id)!; return `<span class="fw-logo" data-lit style="--fw:${c}" title="${name}">${fwMark(x)}</span>` }
+  const beside29 = table(['Library', 'For', 'To set up', 'Its colour, for <code>--ui-primary</code>'], besideChecks.libs.map((l) => [`${l.name} <small class="hb-version">${l.version}</small>`, `<span class="hb-fws">${l.frameworks.map(lit).join('')}</span>`, needs[l.id] ?? '<span class="hb-yes">nothing</span>', accents[l.id] ? `<code>${accents[l.id]}</code>` : '']))
+  const shot = (src: string, title: string, note: string) => `<figure class="hb-beside-shot"><img src="/beside/${src}.webp" width="640" height="511" alt="${title}: ${note}" decoding="async"><figcaption><b>${title}</b> ${note}</figcaption></figure>`
+  const beside = `<div class="hb-beside">${shot('reset-over', 'Before 0.4', 'Chakra UI\'s reset took the padding and borders off')}${shot('reset-under', 'Now', 'the same page, nothing to set up')}</div>`
   return page('hb-css-frameworks', `
     ${head('CSS frameworks', 'uispace works beside Tailwind CSS, UnoCSS, Panda CSS, StyleX, vanilla-extract, CSS Modules and Bootstrap. One rule covers them all: a framework\'s reset goes below the theme, its utilities above it.')}
     ${stacks}
     ${h2('check', 'Checked in fresh projects', 'checked')}
     ${p(`Each setup on this page was installed into a new Vite project with uispace ${checks.uispace} and built, then two things were measured in a browser: a uispace button still has the theme's fill, padding and radius (the framework's reset didn't flatten it), and a class from the framework on a uispace component beats the theme. Checked on ${checks.checked}; <code>pnpm test:css</code> runs it again.`)}
     ${results}
-    ${p('And the same projects with the one line this page asks for left out, which is what that line is for:')}
+    ${p('And Tailwind with its one line left out, which is what that line is for:')}
     ${without}
     ${h2('layers', 'The rule', 'rule')}
-    ${p('The theme keeps its styles in three cascade layers, <code>uispace-helpers</code>, <code>ui-sdk</code> and <code>uispace</code>. Between layers, the later one wins whatever the specificity, and CSS in no layer wins over every layer (<a href="/styling/#cascade">Styling</a> draws it). So a framework that uses layers needs one <code>@layer</code> line, before any import, naming its reset layers, then uispace\'s, then its utility layers. A framework whose CSS is in no layer needs nothing, unless it ships a reset: then import it into a layer of its own, below uispace.')}
+    ${p('The theme keeps its styles in two cascade layers, <code>uispace-helpers</code> and <code>uispace</code>. <code>ui-sdk</code> holds the few rules UI SDK adds by itself. Between layers, the later one wins whatever the specificity, and CSS in no layer wins over every layer (<a href="/styling/#cascade">Styling</a> draws it). So a framework that uses layers needs one <code>@layer</code> line, before any import, naming its reset layers, then uispace\'s, then its utility layers. A framework whose CSS is in no layer needs nothing: its classes win, and the theme puts itself back over its reset.')}
     ${h2('wind', 'Tailwind CSS', 'tailwind')}
     ${p('Tailwind v4 declares <code>theme</code>, <code>base</code>, <code>components</code> and <code>utilities</code>, with Preflight, its reset, in <code>base</code> (<a href="https://tailwindcss.com/docs/preflight">Tailwind docs</a>). Declare the order once, then utilities in a component\'s <code>className</code> win:')}
     ${snippet(tw, 'app.css')}
     ${h2('blocks', 'Beside shadcn/ui, Nuxt UI and other libraries', 'beside')}
-    ${p('Component libraries name their parts with <code>data-slot</code> as well, and Nuxt UI shares some <code>--ui-*</code> variables. <code>@uispace/theme</code> dresses every part it knows by name, so there it would restyle theirs too. Import the scoped theme instead: the same look, inside uispace components only.')}
+    ${p('Import <code>@uispace/theme</code> and use both. The theme styles uispace components and nothing else: each has <code>data-us</code> on its root, and every rule asks for it. It also puts itself back over the other library\'s page-wide reset, whichever loads first.')}
     ${beside}
-    ${snippet(scoped, 'app.css')}
-    ${p('The shadcn CLIs add this line for you. Import one of the two, never both: if an earlier version added <code>@uispace/theme</code>, take that line out and add your uispace components again, since the scoped theme finds them by the <code>data-us</code> on their root.')}
-    ${p('Its variables live on <code>[data-us]</code> rather than <code>:root</code>, which leaves the page\'s own alone. That is also where uispace can take your app\'s colours:')}
+    ${p('Building with uispace alone, or writing UI SDK primitives by hand? Put <code>data-us</code> on <code>&lt;html&gt;</code>, and the theme dresses the whole page: bare primitives too, with its variables on <code>:root</code> and light and dark following the system. On any other element it does that for what is inside.')}
+    ${snippet(whole, 'index.html')}
+    ${p('uispace can take the other library\'s colours. Set its variables on <code>[data-us]</code>:')}
     ${snippet(accent, 'app.css')}
-    ${p('It turns dark with the page, by <code>color-scheme</code>, a <code>dark</code> class or <code>data-theme="dark"</code>. UI SDK parts you write yourself are styled inside any element with <code>data-us</code>; for a popup, which opens at the end of the page, put <code>data-us</code> on the popup.')}
+    ${p('It turns dark with the page, by <code>color-scheme</code>, a <code>dark</code> class, <code>data-theme="dark"</code>, or Quasar\'s and Carbon\'s own classes. Ant Design, Fluent UI, Naive UI and NG-ZORRO change their own colours without telling the page, so say it where you switch:')}
+    ${snippet(scheme, 'app.css')}
+    ${h2('check', 'Library by library', 'libraries')}
+    ${p(`${besideChecks.libs.length} popular libraries, each on one page with uispace ${besideChecks.uispace}, set up its own usual way, its CSS before ours and after. In every one the library kept every computed style and uispace looked as it does alone. A uispace popup inside the library's dialog opened on top, took typing and a choice, and Escape closed the popup and not the dialog. Checked on ${besideChecks.checked} with <code>pnpm test:beside</code>; shadcn/ui, shadcn-vue, shadcn-svelte and Nuxt UI are checked in projects of their own.`)}
+    ${beside29}
+    ${p('A colour in the table goes on <code>[data-us]</code> as above. Radix Themes (<code>--accent-9</code>), Fluent UI and Carbon keep theirs on their provider, so use it inside one; for the rest, write the colour itself.')}
     ${h2('layers', 'UnoCSS', 'unocss')}
-    ${p('UnoCSS writes plain, unlayered CSS by default, so its reset beats the theme. Turn on <code>outputToCssLayers</code> and its layers become CSS layers you can order (<a href="https://unocss.dev/config/layers">UnoCSS docs</a>); with <code>presetWind4</code> they are <code>properties</code>, <code>theme</code> and <code>base</code> under the theme, <code>shortcuts</code> and <code>default</code> (the utilities) over it.')}
+    ${p('UnoCSS works as it comes: it writes plain, unlayered CSS, so its utilities win and the theme stays over its reset. If you turn on <code>outputToCssLayers</code> its layers become CSS layers, which you order (<a href="https://unocss.dev/config/layers">UnoCSS docs</a>); with <code>presetWind4</code> they are <code>properties</code>, <code>theme</code> and <code>base</code> under the theme, <code>shortcuts</code> and <code>default</code> (the utilities) over it.')}
     ${snippet(unoCfg, 'uno.config.ts')}
     ${snippet(unoCss, 'app.css')}
     ${h2('layers', 'Panda CSS', 'panda')}
@@ -719,8 +731,8 @@ export const card = style({ borderRadius: 0, marginTop: 24 })
     ${p('All of these write CSS in no layer, so a class from them beats the theme as it is. vanilla-extract can put styles in layers too (<a href="https://vanilla-extract.style/documentation/api/layer/">vanilla-extract docs</a>); if you do, order them after uispace\'s.')}
     ${snippet(ve, 'card.css.ts')}
     ${snippet(mod, 'Card.module.css')}
-    ${h2('package', 'Bootstrap, and frameworks with an unlayered reset', 'bootstrap')}
-    ${p('Bootstrap\'s CSS is in no layer, so its reset would beat the theme. Import it into a layer of its own, declared before uispace\'s; your own classes, in no layer, still win over both. The same works for any framework that ships plain CSS with a reset.')}
+    ${h2('package', 'Bootstrap, and other CSS with a reset', 'bootstrap')}
+    ${p('Nothing to set up. A reset in no layer (<code>button { … }</code>, <code>p { … }</code>, Vite\'s starter CSS) would beat a theme in layers, so the theme ends with one unlayered rule that gives uispace\'s parts back their layered look. It weighs less than any class or attribute, so a class of yours still wins; a bare <code>p</code> or <code>h2</code> rule of yours doesn\'t reach inside a component unless the element has a class.')}
     ${snippet(bs, 'app.css')}
     ${h2('faq', 'Questions', 'faq')}
     ${faqList(PAGE_FAQ['css-frameworks'])}

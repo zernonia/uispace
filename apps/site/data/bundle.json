@@ -133,14 +133,14 @@
       "label": "Sound for every component",
       "pkg": "@uispace/sound",
       "code": "import { createSound } from '@uispace/sound'",
-      "bytes": 8613,
-      "gzip": 3820,
+      "bytes": 8629,
+      "gzip": 3831,
       "whole": false
     }
   ],
   "theme": {
-    "bytes": 830679,
-    "gzip": 139953,
+    "bytes": 830724,
+    "gzip": 139971,
     "files": [
       {
         "file": "blocks-4.css",
@@ -149,8 +149,8 @@
       },
       {
         "file": "ui-4.css",
-        "bytes": 83520,
-        "gzip": 15698
+        "bytes": 83544,
+        "gzip": 15706
       },
       {
         "file": "ui.css",
@@ -307,15 +307,15 @@
   "packages": [
     {
       "name": "@uispace/core",
-      "version": "0.3.6",
+      "version": "0.4.0",
       "description": "Framework-free motion and gesture core for uispace.",
-      "packed": 659554,
-      "unpacked": 2928972,
-      "files": 700,
+      "packed": 660113,
+      "unpacked": 2930502,
+      "files": 701,
       "parts": {
-        "code": 1614196,
+        "code": 1615670,
         "docs": 1249268,
-        "skill": 17691,
+        "skill": 17747,
         "other": 47817
       },
       "dependencies": [
@@ -334,16 +334,16 @@
     },
     {
       "name": "@uispace/theme",
-      "version": "0.3.6",
+      "version": "0.4.0",
       "description": "uispace's soft, tactile theme for UI SDK components in every framework, with spring motion built in.",
-      "packed": 336577,
-      "unpacked": 2241305,
+      "packed": 336659,
+      "unpacked": 2243320,
       "files": 37,
       "parts": {
-        "code": 2237768,
+        "code": 2240089,
         "docs": 0,
         "skill": 0,
-        "other": 3537
+        "other": 3231
       },
       "dependencies": [],
       "peers": [
@@ -353,7 +353,7 @@
     },
     {
       "name": "@uispace/scenes",
-      "version": "0.3.6",
+      "version": "0.4.0",
       "description": "uispace scenes: open WebGL and Three.js backgrounds and objects, and the engine they share (one WebGL context for any number of scenes).",
       "packed": 32818,
       "unpacked": 113689,
@@ -375,9 +375,9 @@
     },
     {
       "name": "@uispace/maps",
-      "version": "0.3.6",
+      "version": "0.4.0",
       "description": "uispace maps: drawn world maps (d3-geo) and tile maps (MapLibre), and the blocks built on them.",
-      "packed": 33664,
+      "packed": 33663,
       "unpacked": 144486,
       "files": 49,
       "parts": {
@@ -401,13 +401,13 @@
     },
     {
       "name": "@uispace/sound",
-      "version": "0.3.6",
+      "version": "0.4.0",
       "description": "Sound for uispace components: one call, every framework, no audio files.",
-      "packed": 8226,
-      "unpacked": 21787,
+      "packed": 8235,
+      "unpacked": 21803,
       "files": 5,
       "parts": {
-        "code": 18289,
+        "code": 18305,
         "docs": 0,
         "skill": 0,
         "other": 3498
@@ -418,7 +418,7 @@
     },
     {
       "name": "@uispace/web",
-      "version": "0.3.6",
+      "version": "0.4.0",
       "description": "uispace adapter for Web Components (no framework).",
       "packed": 3621,
       "unpacked": 8529,
@@ -437,9 +437,9 @@
     },
     {
       "name": "@uispace/react",
-      "version": "0.3.6",
+      "version": "0.4.0",
       "description": "uispace for React: Motion helpers and reactive utilities (useDark, useMagicKeys, useSpring…).",
-      "packed": 4049,
+      "packed": 4048,
       "unpacked": 13208,
       "files": 7,
       "parts": {
@@ -458,7 +458,7 @@
     },
     {
       "name": "@uispace/vue",
-      "version": "0.3.6",
+      "version": "0.4.0",
       "description": "uispace for Vue: Motion helpers and reactive utilities (useDark, useMagicKeys, useSpring…).",
       "packed": 4389,
       "unpacked": 15789,
@@ -479,9 +479,9 @@
     },
     {
       "name": "@uispace/svelte",
-      "version": "0.3.6",
+      "version": "0.4.0",
       "description": "uispace for Svelte: Motion helpers and reactive utilities (useDark, useMagicKeys, useSpring…).",
-      "packed": 3770,
+      "packed": 3771,
       "unpacked": 12357,
       "files": 11,
       "parts": {
@@ -500,7 +500,7 @@
     },
     {
       "name": "@uispace/solid",
-      "version": "0.3.6",
+      "version": "0.4.0",
       "description": "uispace for Solid: Motion helpers and reactive utilities (useDark, useMagicKeys, useSpring…).",
       "packed": 3860,
       "unpacked": 12688,
@@ -523,9 +523,9 @@
     },
     {
       "name": "@uispace/angular",
-      "version": "0.3.6",
+      "version": "0.4.0",
       "description": "uispace for Angular: Motion helpers and reactive utilities (injectDark, injectMagicKeys, injectSpring…).",
-      "packed": 6804,
+      "packed": 6803,
       "unpacked": 27218,
       "files": 8,
       "parts": {

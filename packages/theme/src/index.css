@@ -1,6 +1,8 @@
 /* uispace theme: UI SDK's structural stylesheet underneath, the uispace look on top. */
 @layer uispace-helpers, ui-sdk, uispace;
-@import "@ui-sdk/core/web.css";
+/* Kept inside our own layer, where our rules always win over it. In its own `ui-sdk` layer it would
+   lose to any reset: UI SDK puts a small <style> first in the page, which makes that layer the lowest. */
+@import "@ui-sdk/core/web.css" layer(uispace.base);
 @import "./tokens.css";
 @import "./controls.css";
 @import "./surfaces.css";

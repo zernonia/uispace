@@ -97,11 +97,11 @@ const motion = () => `<figure class="doc-figure ph-motion" aria-label="From a dr
 const layers = () => `<figure class="doc-figure ph-cascade" aria-label="The theme's cascade layers">
   <div class="ph-sheets">
     <div class="ph-sheet" style="--n:0"><code>@layer uispace-helpers</code><small>layout helpers (row, stack, controls) that a component's own rules override</small></div>
-    <div class="ph-sheet" style="--n:1"><code>@layer ui-sdk</code><small>UI SDK's structural stylesheet: layout that makes primitives work</small></div>
+    <div class="ph-sheet" style="--n:1"><code>@layer uispace.base</code><small>UI SDK's structural stylesheet: layout that makes primitives work</small></div>
     <div class="ph-sheet" style="--n:2"><code>@layer uispace</code><small>tokens and the look of every <code>data-slot</code></small></div>
     <div class="ph-sheet yours" style="--n:3"><code>your CSS</code><small>unlayered, so it wins: no <code>!important</code>, no specificity fights</small></div>
   </div>
-  <figcaption>Later layers win over earlier ones, and styles outside any layer win over all of them. That is the whole override story.</figcaption>
+  <figcaption>Later layers win over earlier ones, and your classes, outside any layer, win over all of them. That is the whole override story.</figcaption>
 </figure>`
 
 /** Three ways to ship components, compared. */
@@ -327,7 +327,7 @@ export function philosophy(catalog: Entry[]) {
     ${snippet(CSS, 'how the number ticker rolls, in the theme')}
 
     ${h2('palette', 'Styling: one stylesheet, layered', 'styling')}
-    ${p('Parts are styled by <code>data-slot</code>, the same attribute in every framework, so one stylesheet serves all six. Colours are tokens with <code>light-dark()</code> values: the page follows the system with no script, and <code>data-us-scheme</code> pins a scheme on any element.')}
+    ${p('Parts are styled by <code>data-slot</code>, the same attribute in every framework, so one stylesheet serves all six. It reaches only elements with <code>data-us</code>, which every uispace component has, so it never restyles the rest of your page. Colours are tokens with <code>light-dark()</code> values that follow the page, and <code>data-us-scheme</code> pins a scheme on any element.')}
     ${layers()}
 
     ${h2('package', 'The packages', 'packages')}

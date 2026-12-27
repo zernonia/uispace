@@ -1,0 +1,2 @@
+import react from '@vitejs/plugin-react'; import vue from '@vitejs/plugin-vue'; import { svelte } from '@sveltejs/vite-plugin-svelte'; import solid from '@solidjs/vite-plugin'; import tw from '@tailwindcss/vite'
+export default { plugins: [tw(), solid({ include: [/\.solid\.tsx$/, /@kobalte\/.*\.jsx$/, /solid-(prevent|presence|transition).*\.jsx$/] }), react({ exclude: /\.solid\.tsx$/ }), vue(), svelte()], build: { minify: false, target: 'esnext', cssCodeSplit: true, chunkSizeWarningLimit: 1e6 }, resolve: { dedupe: ['react', 'react-dom', 'vue', 'svelte'] } }

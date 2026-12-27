@@ -1,0 +1,388 @@
+{
+  "checked": "27 December 2026",
+  "uispace": "0.4.0",
+  "of": 84,
+  "libs": [
+    {
+      "id": "mui",
+      "name": "MUI",
+      "frameworks": [
+        "react"
+      ],
+      "package": "@mui/material",
+      "version": "9.6.0",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "antd",
+      "name": "Ant Design",
+      "frameworks": [
+        "react"
+      ],
+      "package": "antd",
+      "version": "6.7.5",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "mantine",
+      "name": "Mantine",
+      "frameworks": [
+        "react"
+      ],
+      "package": "@mantine/core",
+      "version": "9.9.2",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "chakra",
+      "name": "Chakra UI",
+      "frameworks": [
+        "react"
+      ],
+      "package": "@chakra-ui/react",
+      "version": "3.38.0",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "heroui",
+      "name": "HeroUI",
+      "frameworks": [
+        "react"
+      ],
+      "package": "@heroui/react",
+      "version": "3.2.9",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "radixthemes",
+      "name": "Radix Themes",
+      "frameworks": [
+        "react"
+      ],
+      "package": "@radix-ui/themes",
+      "version": "3.3.0",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "fluent",
+      "name": "Fluent UI",
+      "frameworks": [
+        "react"
+      ],
+      "package": "@fluentui/react-components",
+      "version": "9.75.3",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "carbon",
+      "name": "Carbon",
+      "frameworks": [
+        "react"
+      ],
+      "package": "@carbon/react",
+      "version": "1.123.0",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "baseui",
+      "name": "Base UI",
+      "frameworks": [
+        "react"
+      ],
+      "package": "@base-ui/react",
+      "version": "1.10.0",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "reactaria",
+      "name": "React Aria",
+      "frameworks": [
+        "react"
+      ],
+      "package": "react-aria-components",
+      "version": "1.23.0",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "ark",
+      "name": "Ark UI",
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid"
+      ],
+      "package": "@ark-ui/react",
+      "version": "5.40.3",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "vuetify",
+      "name": "Vuetify",
+      "frameworks": [
+        "vue"
+      ],
+      "package": "vuetify",
+      "version": "4.4.2",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "elementplus",
+      "name": "Element Plus",
+      "frameworks": [
+        "vue"
+      ],
+      "package": "element-plus",
+      "version": "2.14.10",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "primevue",
+      "name": "PrimeVue",
+      "frameworks": [
+        "vue"
+      ],
+      "package": "primevue",
+      "version": "5.0.6",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "naive",
+      "name": "Naive UI",
+      "frameworks": [
+        "vue"
+      ],
+      "package": "naive-ui",
+      "version": "2.45.3",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "quasar",
+      "name": "Quasar",
+      "frameworks": [
+        "vue"
+      ],
+      "package": "quasar",
+      "version": "2.37.0",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "antdvue",
+      "name": "Ant Design Vue",
+      "frameworks": [
+        "vue"
+      ],
+      "package": "ant-design-vue",
+      "version": "4.2.6",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "reka",
+      "name": "Reka UI",
+      "frameworks": [
+        "vue"
+      ],
+      "package": "reka-ui",
+      "version": "2.13.1",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "bits",
+      "name": "Bits UI",
+      "frameworks": [
+        "svelte"
+      ],
+      "package": "bits-ui",
+      "version": "2.24.3",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "flowbitesvelte",
+      "name": "Flowbite Svelte",
+      "frameworks": [
+        "svelte"
+      ],
+      "package": "flowbite-svelte",
+      "version": "1.33.1",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "frameworks": [
+        "svelte"
+      ],
+      "package": "@skeletonlabs/skeleton-svelte",
+      "version": "5.0.7",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "kobalte",
+      "name": "Kobalte",
+      "frameworks": [
+        "solid"
+      ],
+      "package": "@kobalte/core",
+      "version": "2.1.2",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "ngmaterial",
+      "name": "Angular Material",
+      "frameworks": [
+        "angular"
+      ],
+      "package": "@angular/material",
+      "version": "22.3.5",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "primeng",
+      "name": "PrimeNG",
+      "frameworks": [
+        "angular"
+      ],
+      "package": "primeng",
+      "version": "22.1.6",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "ngzorro",
+      "name": "NG-ZORRO",
+      "frameworks": [
+        "angular"
+      ],
+      "package": "ng-zorro-antd",
+      "version": "22.2.1",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "webawesome",
+      "name": "Web Awesome",
+      "frameworks": [
+        "web"
+      ],
+      "package": "@awesome.me/webawesome",
+      "version": "3.16.0",
+      "theirs": 0,
+      "ours": 38,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "bootstrap",
+      "name": "Bootstrap",
+      "frameworks": [
+        "react",
+        "web"
+      ],
+      "package": "bootstrap",
+      "version": "5.3.9",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "daisyui",
+      "name": "daisyUI",
+      "frameworks": [
+        "web"
+      ],
+      "package": "daisyui",
+      "version": "5.8.3",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    },
+    {
+      "id": "bulma",
+      "name": "Bulma",
+      "frameworks": [
+        "web"
+      ],
+      "package": "bulma",
+      "version": "1.0.4",
+      "theirs": 0,
+      "ours": 0,
+      "popup": true,
+      "escape": true
+    }
+  ]
+}

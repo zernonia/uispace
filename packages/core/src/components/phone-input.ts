@@ -1,6 +1,7 @@
 // Phone input: a country picker and a number that takes that country's spacing as you type. Paste
 // or type a number with its + code and the country follows. The value is E.164 (+60123456789).
 import { store } from '../store'
+import { ownEscape } from '../escape'
 import { applyMask } from './masked-input'
 
 type Options = { value?: string; country?: string; preferred?: string[]; label?: string; disabled?: boolean; onValueChange?: (e: { value: string; country: string; valid: boolean }) => void }
@@ -211,10 +212,13 @@ export function createPhoneInput(options: Options) {
     // Straight on to the number, after the popover has handed focus back.
     setTimeout(() => { const f = field(); f?.focus(); f?.setSelectionRange(f.value.length, f.value.length) }, 60)
   }
+  let offEscape: (() => void) | undefined
   return {
     ...s,
     mount(el?: HTMLElement) {
       root = el
+      offEscape?.()
+      offEscape = ownEscape()
       el?.addEventListener('input', onInput)
       write()
     },
@@ -239,6 +243,6 @@ export function createPhoneInput(options: Options) {
     setOpen,
     /** Choose a country by its two-letter code. */
     pick,
-    destroy() { root?.removeEventListener('input', onInput) },
+    destroy() { offEscape?.(); offEscape = undefined; root?.removeEventListener('input', onInput) },
   }
 }

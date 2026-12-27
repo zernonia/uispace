@@ -58,8 +58,7 @@ export function buildShadcn(catalog, docs, out, site, read) {
       title: 'uispace theme',
       description: 'The soft, tactile uispace theme with spring motion, kept inside uispace components so your own shadcn components stay as they are. Adds @uispace/theme and imports it in your CSS.',
       dependencies: ['@uispace/theme', '@ui-sdk/core'],
-      // The scoped theme: a shadcn project's own components use the same data-slot names.
-      css: { '@import "@uispace/theme/scoped"': {} },
+      css: { '@import "@uispace/theme"': {} },
       docs: `uispace components go in components/uispace/. Usage and props for each: ${site}`,
     }
     const items = [theme]
@@ -86,7 +85,7 @@ export function buildShadcn(catalog, docs, out, site, read) {
         })),
         categories: [c.kind, ...(c.category ? [c.category.toLowerCase()] : [])],
         meta: { docs: `${site}/c/${c.slug}/` },
-        ...(c.kind === 'primitive' ? { docs: `This installs the packages: use the parts as on ${site}/c/${c.slug}/. The scoped theme styles them inside any element with data-us; give a popup its own.` } : {}),
+        ...(c.kind === 'primitive' ? { docs: `This installs the packages: use the parts as on ${site}/c/${c.slug}/. The theme styles them inside any element with data-us; put it on <html> for the whole page.` } : {}),
       })
     }
     for (const item of items) writeFileSync(join(dir, `${item.name}.json`), JSON.stringify(item, null, 2))

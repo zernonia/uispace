@@ -4,9 +4,8 @@ Restyle with CSS. Never edit a component's behaviour or copy its logic into app 
 
 ## Tokens
 
-Colours, radius, spacing and motion are CSS variables. Set them on `:root, [data-us]` (the
-second is for `@uispace/theme/scoped`, whose variables live on each uispace component), or on any
-element to restyle only what is inside it (with the scoped theme, give it `data-us`).
+Colours, radius, spacing and motion are CSS variables. Set them on `[data-us]`, the mark on
+every uispace component, or on an element with `data-us` to restyle only what is inside it.
 
 | Token | What it sets |
 | --- | --- |
@@ -33,11 +32,13 @@ Name the framework's reset layers, then uispace's, then its utility layers, once
 (https://uispace.dev/css-frameworks/):
 
 - Tailwind CSS v4: `@layer theme, base, uispace-helpers, ui-sdk, uispace, components, utilities;`
-- UnoCSS: `outputToCssLayers: true`, then `@layer properties, theme, base, uispace-helpers, ui-sdk, uispace, shortcuts, default;`
+- UnoCSS: nothing. With `outputToCssLayers: true`: `@layer properties, theme, base, uispace-helpers, ui-sdk, uispace, shortcuts, default;`
 - Panda CSS: `@layer reset, base, uispace-helpers, ui-sdk, uispace, tokens, recipes, utilities;`
 - StyleX, vanilla-extract, CSS Modules, Sass, plain CSS: nothing (unlayered CSS beats layers).
-- Bootstrap or another unlayered reset: `@layer bootstrap, uispace-helpers, ui-sdk, uispace;` and
-  `@import "bootstrap/dist/css/bootstrap.css" layer(bootstrap);`
+- Bootstrap, or any CSS with a page-wide reset: nothing. The theme puts itself back over it.
+- Another component library (MUI, Ant Design, Mantine, Chakra UI, HeroUI, Vuetify, PrimeVue, Quasar,
+  Angular Material…): nothing. Give uispace its colour with `[data-us] { --ui-primary: … }`:
+  https://uispace.dev/css-frameworks/#libraries
 
 ## Parts
 

@@ -318,7 +318,7 @@ async function render(browser, url) {
     mounted: Object.fromEntries(want.map((s) => [s, !!document.querySelector(`[data-slot="${s}"]`)])),
     blocks: document.querySelectorAll('[data-template] [data-slot="template-section"]').length,
     themed: (() => { const card = document.querySelector('[data-slot="stat-card"]'); return !!card && !!getComputedStyle(card).getPropertyValue('--us-spring-snappy-duration').trim() && getComputedStyle(card).borderTopWidth === '1px' })(),
-    // The shadcn CLIs add the scoped theme: nothing on the page itself, and a part of another
+    // The theme leaves the page alone: nothing on the page itself, and a part of another
     // library with one of our names (here a badge) looks as it would without us.
     apart: (() => {
       if (getComputedStyle(document.documentElement).getPropertyValue('--us-raised').trim()) return false

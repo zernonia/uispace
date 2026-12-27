@@ -1,8 +1,9 @@
 // Gallery: every UI SDK component example in one framework at a time (?fw=react),
 // all styled by the single @uispace/theme stylesheet.
-// ?scoped: the theme for a project with another UI library (tests/e2e/scoped.test.mjs).
-if (new URLSearchParams(location.search).has('scoped')) await import('@uispace/theme/scoped')
-else await import('@uispace/theme')
+// The page is dressed whole (data-us on <html>), since the UI SDK examples are primitives written by
+// hand. ?scoped takes that off: uispace components only, as in a project with another UI library.
+import '@uispace/theme'
+if (new URLSearchParams(location.search).has('scoped')) document.documentElement.removeAttribute('data-us')
 import '@uispace/scenes/styles.css'
 import '@uispace/pro/styles.css'
 import './demos.css'

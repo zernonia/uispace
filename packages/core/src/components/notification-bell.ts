@@ -1,6 +1,7 @@
 // A notification bell: it swings and the badge bumps when something new arrives; opening it
 // shows the latest, and the count clears once they are seen.
 import { define } from '../define'
+import { ownEscape } from '../escape'
 import type { Notice } from './notification-list'
 export type { Notice } from './notification-list'
 
@@ -53,7 +54,8 @@ export function createNotificationBell(options: Options) {
         known = n
       }, 150)
       // Escape and a click away are the popover's (UI SDK), which calls setOpen(false).
-      return () => { clearInterval(check); clearTimeout(ring) }
+      const offEscape = ownEscape()
+      return () => { offEscape(); clearInterval(check); clearTimeout(ring) }
     },
   })
 }

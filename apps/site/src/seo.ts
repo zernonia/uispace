@@ -143,10 +143,11 @@ export const PAGE_FAQ: Record<string, [string, string][]> = {
     ['Will I still get fixes after I change a component?', 'Yes. Behaviour lives in @uispace/core and updates with the package; your CSS and a controller wrapper sit outside it. Markup changes arrive when you add the component again with --overwrite and review the diff.'],
   ],
   'css-frameworks': [
-    ['Can I use uispace in a project that already has Nuxt UI or shadcn/ui?', 'Yes. Import `@uispace/theme/scoped` instead of `@uispace/theme`. It styles only uispace components, so the other library keeps its look. The shadcn CLIs add that line for you. Set uispace’s variables on `[data-us]` to give it your app’s colours.'],
+    ['Can I use uispace in a project that already has Nuxt UI or shadcn/ui?', 'Yes. The theme styles only uispace components, so the other library keeps its look. Set uispace’s variables on `[data-us]` to give it your app’s colours.'],
+    ['Can I use uispace with MUI, Ant Design, Mantine, Chakra UI, Vuetify, PrimeVue or Angular Material?', 'Yes, with nothing to set up. The theme changes nothing in the other library and puts itself back over its page-wide reset. The table on this page lists the 29 libraries it is checked with.'],
     ['Does uispace work with Tailwind CSS?', 'Yes. Declare the layer order once before the imports, @layer theme, base, uispace-helpers, ui-sdk, uispace, components, utilities, and Tailwind utilities in a component’s className win over the theme while Preflight stays under it.'],
-    ['Does uispace work with UnoCSS, Panda CSS or StyleX?', 'Yes. UnoCSS needs outputToCssLayers and one @layer line, Panda CSS one @layer line; StyleX writes unlayered CSS, so its classes win with nothing to set up. Each setup is checked in a fresh project.'],
-    ['Why do uispace buttons lose their style with Bootstrap?', 'Bootstrap’s reset is in no cascade layer, so it beats the theme’s layers. Import Bootstrap into a layer declared before uispace’s: @import "bootstrap/dist/css/bootstrap.css" layer(bootstrap).'],
+    ['Does uispace work with UnoCSS, Panda CSS or StyleX?', 'Yes. UnoCSS and StyleX need nothing set up, Panda CSS one @layer line. Each setup is checked in a fresh project.'],
+    ['Does uispace work with Bootstrap?', 'Yes, with nothing to set up. Bootstrap’s reset is in no cascade layer, and the theme puts itself back over it on uispace’s own parts. A class of yours still wins.'],
   ],
   animation: [
     ['How do I change a uispace component’s animation?', 'Its transitions and entry animations are CSS in the theme. Change the spring tokens on :root to retune every component, or set transition or animation on one part, selected by its name.'],

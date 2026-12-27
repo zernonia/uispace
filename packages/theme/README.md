@@ -16,18 +16,17 @@ Import it once, in your app's entry file or global stylesheet:
 @import "@uispace/theme";
 ```
 
-## Beside another component library
+It styles uispace components and nothing else (every one has `data-us` on its root), so it is safe beside shadcn/ui, Nuxt UI, MUI, Vuetify and others. To dress the whole page, UI SDK primitives written by hand included, put `data-us` on `<html>`:
 
-shadcn/ui, Nuxt UI and others name their parts with `data-slot` too, and Nuxt UI shares some `--ui-*` variables. In a project that has one of them, import the scoped theme instead. It styles only uispace components (every one has `data-us` on its root) and leaves the rest of the page alone:
-
-```css
-@import "@uispace/theme/scoped";
-
-/* Its variables live on [data-us], not :root. Here uispace takes the app's own accent: */
-[data-us] { --ui-primary: var(--primary); }
+```html
+<html lang="en" data-us>
 ```
 
-The shadcn registry item `theme` adds the scoped import for you. Bare UI SDK parts are styled inside any element with `data-us`; for a popup, put it on the popup itself.
+Its variables live on `[data-us]`:
+
+```css
+[data-us] { --ui-primary: var(--primary); }
+```
 
 ## Docs
 

@@ -10377,3 +10377,7 @@ html[data-fw="web"] [data-for-fw~="web"] .fw-yours) { display: inline-block; ani
 
 /* A paragraph after a code block keeps its distance. */
 .snippet + .dp-p { margin-top: 16px; }
+
+.hb-version { color: var(--ui-muted-foreground); font-size: 0.8125rem; }
+.hb-fws { display: inline-flex; gap: 6px; }
+:not(.dp-2) > .snippet + .snippet { margin-top: 12px; }

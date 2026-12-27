@@ -3,8 +3,8 @@
 // flatten it), and a class from the framework on a uispace component wins over the theme. Each
 // setup is the one the CSS frameworks page shows; the "without" rows are the same project with
 // the one line the page asks for left out, to show what it is for.
-// Usage: pnpm test:css [name…]   Writes apps/site/data/css-frameworks.json (all of them only).
-import { mkdirSync, writeFileSync, rmSync, copyFileSync, readFileSync } from 'node:fs'
+// Usage: pnpm test:css [name…] [--local]   Writes apps/site/data/css-frameworks.json (all of them only).
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, copyFileSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { execSync, spawn } from 'node:child_process'
 import { tmpdir } from 'node:os'
@@ -15,10 +15,17 @@ const repo = fileURLToPath(new URL('..', import.meta.url))
 const ROOT = join(tmpdir(), 'uispace-css')
 const STAT = join(repo, 'registry/generated/web/stat-card.ts')
 const V = JSON.parse(readFileSync(join(repo, 'packages/core/package.json'), 'utf8')).version
-const base = { vite: '^7', typescript: '^5', '@uispace/core': V, '@uispace/theme': V, '@uispace/web': V }
+// --local: the packages of this checkout, packed (before a release, when npm doesn't have them yet).
+const own = Object.fromEntries(['core', 'theme', 'web'].map((name) => {
+  if (!process.argv.includes('--local')) return [`@uispace/${name}`, V]
+  const out = mkdtempSync(join(tmpdir(), 'uispace-pack-'))
+  execSync(`pnpm pack --pack-destination ${out}`, { cwd: join(repo, 'packages', name), stdio: 'pipe' })
+  return [`@uispace/${name}`, `file:${join(out, `uispace-${name}-${V}.tgz`)}`]
+}))
+const base = { vite: '^7', typescript: '^5', ...own }
 
 const page = (cls) => `<!doctype html><html><head><meta charset="utf-8"><title>t</title></head><body>
-<button type="button" data-slot="button" data-variant="solid" id="btn">Button</button>
+<div data-us><button type="button" data-slot="button" data-variant="solid" id="btn">Button</button></div>
 <div id="cards"></div>
 <script type="module" src="/src/main.ts"></script></body></html>`
 const cards = (cls) => `import { defineStatCard } from './stat-card'
@@ -42,6 +49,14 @@ const FW = {
   },
   unocss: {
     label: 'UnoCSS', pkg: 'unocss', without: false,
+    deps: { unocss: '^66', '@unocss/preset-wind4': '^66' },
+    vite: `import UnoCSS from 'unocss/vite'\nexport default { plugins: [UnoCSS()] }`,
+    files: { 'uno.config.ts': `import { defineConfig } from 'unocss'\nimport presetWind4 from '@unocss/preset-wind4'\nexport default defineConfig({ presets: [presetWind4()], content: { pipeline: { include: [/\\.(ts|html)($|\\?)/] } } })` },
+    css: `@import "@uispace/theme";`,
+    main: `import './app.css'\nimport 'virtual:uno.css'\n` + cards(`'rounded-none'`),
+  },
+  'unocss-layers': {
+    label: 'UnoCSS, with outputToCssLayers', pkg: 'unocss', without: false,
     deps: { unocss: '^66', '@unocss/preset-wind4': '^66' },
     vite: `import UnoCSS from 'unocss/vite'\nexport default { plugins: [UnoCSS()] }`,
     files: { 'uno.config.ts': `import { defineConfig } from 'unocss'\nimport presetWind4 from '@unocss/preset-wind4'\nexport default defineConfig({ presets: [presetWind4()], outputToCssLayers: true, content: { pipeline: { include: [/\\.(ts|html)($|\\?)/] } } })` },
@@ -94,7 +109,7 @@ const FW = {
     label: 'Bootstrap', pkg: 'bootstrap', without: false,
     deps: { bootstrap: '^5' },
     vite: `export default {}`,
-    css: `@layer bootstrap, uispace-helpers, ui-sdk, uispace;\n@import "bootstrap/dist/css/bootstrap.css" layer(bootstrap);\n@import "@uispace/theme";\n.flat { border-radius: 0; }`,
+    css: `@import "bootstrap/dist/css/bootstrap.css";\n@import "@uispace/theme";\n.flat { border-radius: 0; }`,
     main: `import './app.css'\n` + cards(`'flat'`),
   },
   'tailwind-no-order': {
@@ -104,24 +119,9 @@ const FW = {
     css: `@import "tailwindcss";\n@import "@uispace/theme";\n@source "./";`,
     main: `import './app.css'\n` + cards(`'rounded-none'`),
   },
-  'unocss-unlayered': {
-    label: 'UnoCSS, without outputToCssLayers', pkg: 'unocss', without: true,
-    deps: { unocss: '^66', '@unocss/preset-wind4': '^66' },
-    vite: `import UnoCSS from 'unocss/vite'\nexport default { plugins: [UnoCSS()] }`,
-    files: { 'uno.config.ts': `import { defineConfig } from 'unocss'\nimport presetWind4 from '@unocss/preset-wind4'\nexport default defineConfig({ presets: [presetWind4()], content: { pipeline: { include: [/\\.(ts|html)($|\\?)/] } } })` },
-    css: `@import "@uispace/theme";`,
-    main: `import './app.css'\nimport 'virtual:uno.css'\n` + cards(`'rounded-none'`),
-  },
-  'bootstrap-unlayered': {
-    label: 'Bootstrap, without layer()', pkg: 'bootstrap', without: true,
-    deps: { bootstrap: '^5' },
-    vite: `export default {}`,
-    css: `@import "bootstrap/dist/css/bootstrap.css";\n@import "@uispace/theme";\n.flat { border-radius: 0; }`,
-    main: `import './app.css'\n` + cards(`'flat'`),
-  },
 }
 
-const only = process.argv.slice(2)
+const only = process.argv.slice(2).filter((a) => a !== '--local')
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome', args: ['--no-sandbox'] })
 const results = {}
 let port = 5300

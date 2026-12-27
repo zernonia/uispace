@@ -1171,6 +1171,8 @@
     width: 28px;
     height: 28px;
     border: 0;
+    padding: 0;
+    color: inherit;
     border-radius: 6px;
     translate: 0 -50%;
     background: var(--ui-muted-foreground);

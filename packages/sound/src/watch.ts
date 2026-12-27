@@ -13,7 +13,8 @@ const TOAST_CUE: Record<string, Cue> = { success: 'success', warning: 'warning',
  *  primitives are UI SDK parts dressed by the uispace theme: a part's name, and our tokens
  *  reaching it. (`data-state` on a part is Radix, so a shadcn/ui control.) */
 export function isUispace(el: Element): boolean {
-  if (el.closest('[data-us]')) return true
+  // On <html> or <body>, data-us dresses the page: there only the parts below are uispace's.
+  if (el.closest('[data-us]:not(html, body)')) return true
   // The bare buttons the theme dresses as Button (controls.css).
   if (el.matches(':is([data-slot="controls"], [data-slot="row"], [data-us-plain]) > button:not([data-slot])')) return true
   const part = el.closest('[data-slot]')

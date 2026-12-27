@@ -21,6 +21,7 @@
     "sweep": "node scripts/sweep.mjs",
     "test:install": "node scripts/test-install.mjs",
     "test:css": "node scripts/test-css.mjs",
+    "test:beside": "node scripts/test-beside.mjs",
     "site-data": "node scripts/site-data.mjs",
     "release:check": "pnpm build && node scripts/check-shake.mjs && node scripts/publish.mjs --dry-run",
     "publish:first": "pnpm build && node scripts/publish.mjs",

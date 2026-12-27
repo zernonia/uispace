@@ -1,0 +1,6 @@
+import { createRoot } from 'react-dom/client'
+import { ChakraProvider, defaultSystem, Button, Input, Card, Badge, Checkbox, Alert, Dialog, Portal, Table, Switch, Kbd, Heading } from '@chakra-ui/react'
+export default (el: any, dark: boolean, dialog: boolean) => { document.documentElement.classList.toggle('dark', dark); createRoot(el).render(<ChakraProvider value={defaultSystem}>
+  <Button>Save</Button> <Button variant="outline">Cancel</Button> <Badge>New</Badge><Kbd>K</Kbd><Checkbox.Root defaultChecked><Checkbox.HiddenInput /><Checkbox.Control /><Checkbox.Label>Agree</Checkbox.Label></Checkbox.Root><Switch.Root defaultChecked><Switch.HiddenInput /><Switch.Control /></Switch.Root><Input placeholder="Email" /><Alert.Root status="success"><Alert.Indicator /><Alert.Title>Saved</Alert.Title></Alert.Root>
+  <Card.Root><Card.Body><Heading>Title</Heading></Card.Body></Card.Root><Table.Root><Table.Body><Table.Row><Table.Cell>A</Table.Cell></Table.Row></Table.Body></Table.Root>
+  {dialog && <Dialog.Root open onOpenChange={() => ((window as any).usClosed = true)}><Portal><Dialog.Backdrop /><Dialog.Positioner><Dialog.Content><Dialog.Header><Dialog.Title>Edit</Dialog.Title></Dialog.Header><Dialog.Body><div className="in-dialog" /></Dialog.Body></Dialog.Content></Dialog.Positioner></Portal></Dialog.Root>}</ChakraProvider>) }

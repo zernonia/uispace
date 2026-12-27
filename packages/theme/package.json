@@ -34,9 +34,9 @@
   ],
   "style": "./src/index.css",
   "exports": {
-    ".": "./src/index.css",
-    "./scoped": "./dist/scoped.css",
-    "./scoped.css": "./dist/scoped.css",
+    ".": "./dist/index.css",
+    "./index.css": "./dist/index.css",
+    "./scoped": "./dist/index.css",
     "./*.css": "./src/*.css",
     "./package.json": "./package.json"
   },

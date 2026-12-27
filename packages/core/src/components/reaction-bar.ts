@@ -1,6 +1,7 @@
 // Emoji reactions: pills with counts that pop when you add yours, and a picker that springs open
 // to add a new one.
 import { define } from '../define'
+import { ownEscape } from '../escape'
 
 export interface Reaction { emoji: string; label: string; count: number; mine?: boolean }
 type Options = { reactions: Reaction[]; palette?: { emoji: string; label: string }[]; onReact?: (e: { emoji: string; on: boolean }) => void }
@@ -41,5 +42,6 @@ export function createReactionBar(options: Options) {
         },
       }
     },
+    mount: () => ownEscape(),
   })
 }

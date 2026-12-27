@@ -4,18 +4,21 @@ Release notes for the uispace packages. The day-by-day log is on the site: https
 
 ## 0.4.0 (27 December 2026)
 
-32 new components, and a theme that sits beside shadcn/ui, Nuxt UI and other libraries.
+32 new components, and one theme that sits beside MUI, Vuetify, shadcn/ui and any other library.
 
 ### Upgrading from 0.3.6
 
 1. **Update core and theme together.** The new components need both `@uispace/core` and `@uispace/theme` at 0.4.0.
-2. **With shadcn/ui, shadcn-vue, shadcn-svelte, Nuxt UI or another library that uses `data-slot`, move to the scoped theme.** Replace `@import "@uispace/theme"` with `@import "@uispace/theme/scoped"` in your CSS, and never load both. Then re-add the uispace components you have: the scoped theme finds them by a new `data-us` attribute, which older copies don’t carry. A UI SDK part you write yourself needs `data-us` on it or on an element around it.
-3. **Without another library, change nothing.** `@uispace/theme` works as before, and the copies you have keep working.
+2. **Add `data-us` to your `<html>`.** The theme now styles only what is inside an element with `data-us`. New uispace components carry it; the copies you already have, UI SDK primitives you wrote by hand, and variables you set on `:root` don’t. `<html data-us>` keeps all of them exactly as they were.
+3. **Beside another library, re-add your components instead.** In a project with shadcn/ui, Nuxt UI or another library, leave `<html>` alone, add the uispace components you have again, and set uispace’s variables on `[data-us]`. The other library keeps its own look from then on.
 4. **Rich text and the PDF viewer bring their own library.** The registry installs Tiptap for `rich-text` and pdf.js for `pdf-viewer`. Both are optional peers of `@uispace/core` and load only when the component is on the page.
 
 ### Highlights
 
-- `@uispace/theme/scoped` styles uispace components and nothing else. The other library keeps its look, and the shadcn registries now install this theme.
+- The theme styles uispace components and nothing else, so another library keeps its look. Checked beside 29, from MUI and Chakra UI to Vuetify and Angular Material, with nothing to set up in 28 of them.
+- A page-wide reset (Bootstrap’s, Tailwind’s, Vite’s starter CSS) no longer takes the padding or colours off a component, whichever loads first.
+- Escape in a phone input, notification bell or reaction picker closes its popup and not the dialog of another library around it.
+- Loading `@uispace/scenes` before the theme no longer turns components grey.
 - Persona draws an avatar from a name: 13 styles, faces that follow the pointer, and states such as thinking or talking. Persona group puts several together.
 - For work apps: event calendar, data grid, Gantt chart, org chart, Sankey chart, rich text editor and PDF viewer.
 - For AI products: tool call, agent run, streaming message, inline citation and voice input.

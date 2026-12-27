@@ -131,14 +131,14 @@ export function themes() {
     ${head('Themes and modes', 'One stylesheet styles every component in every framework. It follows light and dark on its own, and its colours, corners and motion are CSS variables you can change anywhere.')}
     <figure class="doc-figure dp-schemes" aria-label="The same card in the light and the dark scheme">${sample('light')}${sample('dark')}</figure>
     <h2 class="doc-h2">${icon('sun')}Light and dark</h2>
-    <p class="dp-p">The theme declares every colour with <code>light-dark()</code> and sets <code>color-scheme: light dark</code>, so it follows the visitor's system setting with no script. To choose for them, set <code>color-scheme</code> on the page; to pin one part of a page, use <code>data-us-scheme</code>.</p>
+    <p class="dp-p">The theme declares every colour with <code>light-dark()</code>, so it follows the page's <code>color-scheme</code>, or a <code>dark</code> class, with no script. With <code>data-us</code> on <code>&lt;html&gt;</code> the page follows the visitor's system setting. To choose for them, set <code>color-scheme</code> on the page; to pin one part of a page, use <code>data-us-scheme</code>.</p>
     <div class="dp-2">${snippet(':root { color-scheme: dark; }       /* always dark */\n.light { color-scheme: light; }     /* or by class */', 'styles.css')}${snippet('<aside data-us-scheme="dark">\n  <!-- this part stays dark in a light page -->\n</aside>', 'index.html')}</div>
     <h2 class="doc-h2">${icon('palette')}Colours</h2>
     <p class="dp-p">These are the theme's own tokens, live: change them in <b>Customize theme</b> at the bottom of the sidebar and they change here too.</p>
     <div class="dp-swatches">${swatches.map(([v, l]) => `<div class="dp-swatch"><i style="background:var(${v})"></i><b>${l}</b><code>${v}</code></div>`).join('')}</div>
     <div class="dp-charts"><span>${charts}</span><small><code>--us-chart-1</code> to <code>--us-chart-6</code>: chart series, each at least 3:1 against the page in both schemes</small></div>
-    ${snippet(':root, [data-us] {\n  --ui-primary: oklch(0.62 0.19 150);   /* a green accent */\n  --ui-radius: 14px;                     /* rounder corners */\n}', 'styles.css')}
-    <p class="dp-p"><code>:root</code> is for <code>@uispace/theme</code>. With <code>@uispace/theme/scoped</code>, which the shadcn CLIs add, the variables live on <code>[data-us]</code>, the mark on every uispace component. Naming both works with either (<a href="/css-frameworks/#beside">why there are two</a>).</p>
+    ${snippet('[data-us] {\n  --ui-primary: oklch(0.62 0.19 150);   /* a green accent */\n  --ui-radius: 14px;                     /* rounder corners */\n}', 'styles.css')}
+    <p class="dp-p">The variables live on <code>[data-us]</code>, the mark on every uispace component, so they never touch the rest of your page. With <code>data-us</code> on <code>&lt;html&gt;</code> they cover the whole page, and <code>:root</code> works too (<a href="/css-frameworks/#beside">beside other libraries</a>).</p>
     <h2 class="doc-h2">${icon('animated')}Motion</h2>
     <p class="dp-p">Three springs carry every animation. Each is a CSS <code>linear()</code> easing with its own duration, solved from real spring physics, so a CSS transition and an anime.js tween move alike. Point at a curve to play it.</p>
     <div class="dp-springs">${curves}</div>
@@ -244,15 +244,18 @@ export const RELEASES: Release[] = [
   {
     version: '0.4.0',
     date: '2026-12-27',
-    summary: '32 new components, and a theme that sits beside shadcn/ui, Nuxt UI and other libraries.',
+    summary: '32 new components, and one theme that sits beside MUI, Vuetify, shadcn/ui and any other library.',
     upgrade: [
       ['Update core and theme together', 'The new components need both `@uispace/core` and `@uispace/theme` at 0.4.0.'],
-      ['With shadcn/ui, shadcn-vue, shadcn-svelte, Nuxt UI or another library that uses `data-slot`, move to the scoped theme', 'Replace `@import "@uispace/theme"` with `@import "@uispace/theme/scoped"` in your CSS, and never load both. Then re-add the uispace components you have: the scoped theme finds them by a new `data-us` attribute, which older copies don’t carry. A UI SDK part you write yourself needs `data-us` on it or on an element around it.'],
-      ['Without another library, change nothing', '`@uispace/theme` works as before, and the copies you have keep working.'],
+      ['Add `data-us` to your `<html>`', 'The theme now styles only what is inside an element with `data-us`. New uispace components carry it; the copies you already have, UI SDK primitives you wrote by hand, and variables you set on `:root` don’t. `<html data-us>` keeps all of them exactly as they were.'],
+      ['Beside another library, re-add your components instead', 'In a project with shadcn/ui, Nuxt UI or another library, leave `<html>` alone, add the uispace components you have again, and set uispace’s variables on `[data-us]`. The other library keeps its own look from then on.'],
       ['Rich text and the PDF viewer bring their own library', 'The registry installs Tiptap for `rich-text` and pdf.js for `pdf-viewer`. Both are optional peers of `@uispace/core` and load only when the component is on the page.'],
     ],
     highlights: [
-      '`@uispace/theme/scoped` styles uispace components and nothing else. The other library keeps its look, and the shadcn registries now install this theme.',
+      'The theme styles uispace components and nothing else, so another library keeps its look. Checked beside 29, from MUI and Chakra UI to Vuetify and Angular Material, with nothing to set up in 28 of them.',
+      'A page-wide reset (Bootstrap’s, Tailwind’s, Vite’s starter CSS) no longer takes the padding or colours off a component, whichever loads first.',
+      'Escape in a phone input, notification bell or reaction picker closes its popup and not the dialog of another library around it.',
+      'Loading `@uispace/scenes` before the theme no longer turns components grey.',
       'Persona draws an avatar from a name: 13 styles, faces that follow the pointer, and states such as thinking or talking. Persona group puts several together.',
       'For work apps: event calendar, data grid, Gantt chart, org chart, Sankey chart, rich text editor and PDF viewer.',
       'For AI products: tool call, agent run, streaming message, inline citation and voice input.',
