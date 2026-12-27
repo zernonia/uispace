@@ -82,6 +82,11 @@ export interface Doc {
   markdown: string
 }
 
+/** A card picture's file, in the 640px copy where it has one (scripts/shots.mjs makes one of every
+ *  picture wider than 800px). */
+export const pictureWidth = (e: Entry) => (e.kind === 'block' || e.kind === 'template' ? 1280 : (e.pic?.[0] ?? 0) * 2)
+export const smallPicture = (e: Entry, scheme: string) => `/shots/${pictureWidth(e) > 800 ? '640/' : ''}${e.slug}-${scheme}.webp`
+
 /** The frameworks with a page of their own, by its address. */
 export const FW_PAGES = ['react', 'vue', 'svelte', 'solid', 'angular', 'web-components'] as const
 export type FwPage = (typeof FW_PAGES)[number]

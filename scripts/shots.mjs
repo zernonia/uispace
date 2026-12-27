@@ -11,13 +11,17 @@
 //                         run that is cut off loses one batch, not the lot
 //   pnpm shots <slug>… --rest-unchanged   only these, and mark the others as current
 //   pnpm shots hero-product pricing-cards   just these
+//   pnpm shots --small    only the 640px copies (shots/640), of every picture wider than 800px
+//
+// Each picture wider than 800px also gets a 640px copy, which is what a card on a phone or an
+// ordinary screen loads.
 //
 // Needs a built site (`pnpm build:site`); run it again and rebuild after a block or template changes.
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
-import { extname, join, normalize } from 'node:path'
+import { basename, extname, join, normalize } from 'node:path'
 import puppeteer from 'puppeteer-core'
 import { buildCatalog } from '../apps/site/catalog.mjs'
 
@@ -123,7 +127,7 @@ const changed = entries.filter((e) => {
   return manifest[e.slug] !== hashOf(e.slug) || SCHEMES.some((s) => !existsSync(join(OUT, `${e.slug}-${s}.webp`))) || (PICTURED.has(e.kind) && !sizes[e.slug])
 })
 const todo = changed.slice(0, next)
-if (!todo.length) {
+if (!todo.length && !process.argv.includes('--small')) {
   console.log(`Card images up to date (${entries.length}).`)
   process.exit(0)
 }
@@ -145,7 +149,9 @@ const browser = await puppeteer.launch({
 })
 const page = await browser.newPage()
 await page.setViewport({ width: W, height: H, deviceScaleFactor: 1 })
-await mkdir(OUT, { recursive: true })
+await mkdir(join(OUT, '640'), { recursive: true })
+const shrinker = await browser.newPage()
+await page.bringToFront()
 
 // A card's picture is a thumbnail: one heavy with photographs is taken again at a lower quality
 // until it is a reasonable weight (photos hide it; flat interface colours never get this far).
@@ -157,6 +163,29 @@ async function save(path, quality, options) {
     if (shot.length <= HEAVY) break
   }
   await writeFile(path, shot)
+  await small(path, shot)
+}
+
+/** The 640px copy of a picture wider than 800px. */
+async function small(path, bytes) {
+  const copy = join(OUT, '640', basename(path))
+  const data = await shrinker.evaluate(async (b64) => {
+    const image = await createImageBitmap(await (await fetch(`data:image/webp;base64,${b64}`)).blob())
+    if (image.width <= 800) return null
+    const w = 640, h = Math.round((image.height * w) / image.width)
+    const canvas = Object.assign(document.createElement('canvas'), { width: w, height: h })
+    canvas.getContext('2d').drawImage(await createImageBitmap(image, { resizeWidth: w, resizeHeight: h, resizeQuality: 'high' }), 0, 0)
+    return canvas.toDataURL('image/webp', 0.82).split(',')[1]
+  }, Buffer.from(bytes).toString('base64'))
+  if (data) await writeFile(copy, Buffer.from(data, 'base64'))
+  else await rm(copy, { force: true })
+}
+if (process.argv.includes('--small')) {
+  const files = readdirSync(OUT).filter((f) => f.endsWith('.webp'))
+  for (const f of files) await small(join(OUT, f), readFileSync(join(OUT, f)))
+  console.log(`640px copies: ${readdirSync(join(OUT, '640')).length} of ${files.length} pictures.`)
+  await browser.close()
+  process.exit(0)
 }
 
 /** A component's picture: its demo at its own size, cropped round what it draws. */

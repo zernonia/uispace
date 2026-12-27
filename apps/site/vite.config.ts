@@ -6,17 +6,20 @@ import { fileURLToPath } from 'node:url'
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { crc32 } from 'node:zlib'
+import { createHash } from 'node:crypto'
 import playground from '../playground/vite.config.ts'
 import { buildCatalog } from './catalog.mjs'
 import { buildDocs } from './docs.mjs'
 import { buildRegistry } from './registry.mjs'
-import { page, meta, parse, SITE, REPO, DOC_PAGES } from './src/render.ts'
+import { page, meta, parse, sheetName, SITE, REPO, DOC_PAGES, type Route } from './src/render.ts'
 import { sidebar } from './src/sidebar.ts'
 import { seoHead, seoPage, type SeoPage } from './src/seo.ts'
 import { UTILS } from './src/utils-data.ts'
 import { RIVALS } from './src/docs-landing.ts'
 import { FW_PAGES, KINDS } from './src/catalog.ts'
 import { PRO } from './flags.mjs'
+import { pickData } from './pick-data.ts'
+import { demoReader, namesOf, pageCss, wordsOf } from './page-css.ts'
 
 const here = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -48,20 +51,46 @@ function zip(files: [string, Buffer][]) {
   return Buffer.concat([...local, ...central, end])
 }
 
+const EXT: Record<string, string> = { react: 'tsx', vue: 'vue', svelte: 'svelte', solid: 'tsx', angular: 'ts', web: 'ts' }
+/** A component's example files in one framework: its own demo and its docs' extra ones. */
+const folders = new Map<string, string[]>()
+const examples = (fw: string, slug: string): [string, string][] => ['animated', 'components'].flatMap((kind) => {
+  const dir = here(`../playground/src/${kind}/${fw}`)
+  if (!folders.has(dir)) folders.set(dir, readdirSync(dir))
+  return folders.get(dir)!.filter((f) => f.endsWith(`.${EXT[fw]}`)).map((f) => f.slice(0, -EXT[fw].length - 1)).filter((n) => n === slug || n.startsWith(`${slug}--`)).map((n) => [n, `${dir}/${n}.${EXT[fw]}`] as [string, string])
+})
+/** What the Code tabs show for a component in one framework: `{ source, usage: { [example]: text } }`,
+ *  fetched as /code/<framework>/<slug>.json. Pro sources aren't published. */
+const codeOf = (fw: string, entry: { slug: string; kind: string; pro?: boolean }) => {
+  const text = (path: string) => (existsSync(here(path)) ? readFileSync(here(path), 'utf8') : undefined)
+  if (entry.kind === 'template') return { source: text(`../../registry/generated-templates/content/${entry.slug}.ts`), usage: { [entry.slug]: text(`../../registry/generated-templates/${fw}/${entry.slug}.${EXT[fw]}`) } }
+  return { source: entry.pro ? undefined : text(`../../registry/generated/${fw}/${entry.slug}.${EXT[fw]}`), usage: Object.fromEntries(examples(fw, entry.slug).map(([name, file]) => [name, readFileSync(file, 'utf8')])) }
+}
+
 function site(): Plugin {
   let catalog: Awaited<ReturnType<typeof buildCatalog>> = []
   let docs: Record<string, any> = {}
+  let demos: ReturnType<typeof demoReader> | undefined
   return {
     name: 'uispace-site',
     async buildStart() {
       catalog = await buildCatalog()
       docs = await buildDocs(catalog)
     },
-    // The catalogue is small and always loaded; each page's docs is its own chunk.
-    resolveId: (id) => (id === 'virtual:catalog' || id === 'virtual:docs' || id.startsWith('virtual:doc:') ? `\0${id}` : null),
+    // Names are always loaded; the catalogue comes when it is searched or navigated, and each
+    // page's docs is its own chunk.
+    resolveId: (id) => (id === 'virtual:catalog' || id === 'virtual:docs' || id === 'virtual:names' || /^virtual:(doc|demos|demo|live):/.test(id) ? `\0${id}` : null),
     load(id) {
       if (id === '\0virtual:catalog') return `export default ${JSON.stringify(catalog)}`
+      if (id === '\0virtual:names') return `export default ${JSON.stringify(catalog.map(({ slug, title, kind, category, pro }: any) => ({ slug, title, kind, category, pro })))}`
       if (id === '\0virtual:docs') return `export default {${Object.keys(docs).map((s) => `${JSON.stringify(s)}: () => import(${JSON.stringify(`virtual:doc:${s}`)})`).join(',')}}`
+      // The live examples, a framework at a time (fw.ts): a list of components, then each one's examples.
+      const list = /^\0virtual:demos:(\w+)$/.exec(id)
+      if (list) return `export default {${catalog.filter((c) => examples(list[1], c.slug).length).map((c) => `${JSON.stringify(c.slug)}: () => import('virtual:demo:${list[1]}:${c.slug}')`).join(',')}}`
+      const live = /^\0virtual:live:(\w+)$/.exec(id)
+      if (live) return `export default {${catalog.map((c) => [c.slug, here(`../../registry/generated/${live[1]}/${c.slug}.${EXT[live[1]]}`)]).filter(([, f]) => existsSync(f)).map(([s, f]) => `${JSON.stringify(s)}: () => import(${JSON.stringify(f)})`).join(',')}}`
+      const demo = /^\0virtual:demo:(\w+):([\w-]+)$/.exec(id)
+      if (demo) return `export default {${examples(demo[1], demo[2]).map(([name, file]) => `${JSON.stringify(name)}: () => import(${JSON.stringify(file)})`).join(',')}}`
       if (id.startsWith('\0virtual:doc:')) return `export default ${JSON.stringify(docs[id.slice('\0virtual:doc:'.length)] ?? null)}`
       return null
     },
@@ -80,11 +109,17 @@ function site(): Plugin {
         f.imports.forEach(walk)
       }
       if (first) walk(first.fileName)
+      // What each demo is made of, while the module graph is at hand (page-css.ts).
+      demos = demoReader(here('../../'), (id) => this.getModuleInfo(id))
+      for (const id of [...catalog.map((c) => c.slug), ...Object.values(docs).flatMap((d: any) => d.demos.map((v: any) => v.id))]) demos.demo(id)
     },
     // Dev: serve the shell for every route (the app renders it).
     configureServer(server) {
       server.middlewares.use((req, _res, next) => {
         const url = req.url ?? '/'
+        const code = /^\/code\/(\w+)\/([\w-]+)\.json$/.exec(url)
+        const entry = code && catalog.find((c) => c.slug === code[2])
+        if (entry) { _res.setHeader('content-type', 'application/json'); return void _res.end(JSON.stringify(codeOf(code[1], entry))) }
         if (req.method === 'GET' && !url.includes('.') && !url.startsWith('/@') && !url.startsWith('/node_modules')) req.url = '/index.html'
         next()
       })
@@ -92,13 +127,16 @@ function site(): Plugin {
     async closeBundle() {
       const out = here('dist')
       // Rollup calls this after a failed build too; leave the real error to be seen.
-      if (!existsSync(join(out, 'index.html'))) return
+      if (!demos || !existsSync(join(out, 'index.html'))) return
       const shell = readFileSync(join(out, 'index.html'), 'utf8')
       const variants = Object.values(docs).flatMap((d: any) => d.demos.map((v: any) => v.id))
       // Centres the current page's link in the sidebar before the first paint (it runs once the
       // sidebar and the page are parsed and laid out with the stylesheet), so a reload never shows the list jump. The app
       // centres it the same way later (revealCurrent), which lands on the same spot.
       const REVEAL = `<script>(()=>{const n=document.querySelector('#side .side-nav'),c=n&&n.querySelector('a[aria-current="page"]');if(!c)return;const b=n.getBoundingClientRect(),r=c.getBoundingClientRect();n.scrollTop+=r.top-b.top-n.clientHeight/2+r.height/2})()</script>`
+      // The first cards' pictures are what a visitor sees first: they don't wait their turn. (Only
+      // the ones for the scheme showing, which the HTML can't know.)
+      const FIRST = `<script>for(const i of [...document.querySelectorAll('#view .card-frame .shot-'+(document.documentElement.dataset.theme==='dark'?'dark':'light'))].slice(0,2)){i.fetchPriority='high';i.loading='eager'}</script>`
       const routes = ['/', ...KINDS.map((k) => `/browse/${k.id}/`), ...catalog.map((c) => `/c/${c.slug}/`), ...[...catalog.map((c) => c.slug), ...variants].map((s) => `/preview/${s}/`), '/installation/', '/ai/', ...FW_PAGES.map((f) => `/${f}/`), '/compare/', ...RIVALS.map((r) => `/compare/${r.slug}/`), ...DOC_PAGES.map((p) => `/${p}/`), ...UTILS.map((u) => `/utilities/${u.slug}/`), ...(PRO ? ['/pricing/'] : [])]
       // Last changed, where Git knows (pnpm site-data): the components.
       const lastmod: Record<string, string> = existsSync(here('data/lastmod.json')) ? JSON.parse(readFileSync(here('data/lastmod.json'), 'utf8')) : {}
@@ -133,6 +171,47 @@ function site(): Plugin {
         const group = path.startsWith('/utilities/') && path !== '/utilities/' ? 'Utilities' : path.startsWith('/compare/') ? 'Compare' : path.startsWith('/browse/') ? 'Browse' : FW_PAGES.some((f) => path === `/${f}/`) ? 'Frameworks' : path === '/' ? 'Home' : groupOf.get(path) || 'Docs'
         index.push({ u: path, t: title, d: description, g: group, x: plain(parts[0]).slice(0, 600), s: sections })
       }
+      // The text behind the Code tabs.
+      for (const fw of Object.keys(EXT)) {
+        mkdirSync(join(out, 'code', fw), { recursive: true })
+        for (const c of catalog) writeFileSync(join(out, 'code', fw, `${c.slug}.json`), JSON.stringify(codeOf(fw, c)))
+      }
+      // Each page's own stylesheet, in one folder named after what is in them (page-css.ts).
+      const link = /<link rel="stylesheet"[^>]*href="(\/assets\/index-[^"]+\.css)"[^>]*>/.exec(shell)!
+      const own = pageCss(readFileSync(join(out, link[1]), 'utf8'))
+      const src = (...names: string[]) => names.reduce((w, n) => wordsOf(readFileSync(here(`src/${n}.ts`), 'utf8'), w), new Set<string>())
+      const everywhere = src('app', 'icons', 'sponsors', 'palette', 'theme-panel', 'site-sound', 'fit', 'anatomy', 'not-found', 'catalog')
+      const EXTRA: Record<string, string[]> = { detail: ['customize', 'live'], preview: ['customize', 'live'], browse: ['render', 'hero-picks'], utilities: ['utilities'], util: ['utilities'], sound: ['sound-demo'], agents: ['agents-demo'], 'getting-started': ['getting-started'], 'map-functions': ['own-demos'], 'scene-functions': ['own-demos'] }
+      const sheets = new Map<string, string>()
+      const sheet = (route: Route, path: string, body: string, side: string) => {
+        const key = sheetName(path)
+        if (sheets.has(key)) return
+        const words = namesOf(shell, namesOf(side, namesOf(body, new Set(everywhere))))
+        for (const w of src(...(EXTRA[route.page] ?? []))) words.add(w)
+        const ids = [...body.matchAll(/data-(?:preview|demo)="([\w-]+)"/g)].map((m) => m[1])
+        if (route.page === 'detail' || route.page === 'preview') { const slug = route.slug.split('--')[0]; ids.push(slug, ...(docs[slug]?.demos ?? []).map((v: any) => v.id))
+          // Its anatomy drawings, fetched when they come near.
+          for (const f of readdirSync(here('public/anatomy'))) if (f.endsWith('.svg') && (f === `${slug}.svg` || f.startsWith(`${slug}-`))) namesOf(readFileSync(here(`public/anatomy/${f}`), 'utf8'), words)
+        }
+        if (route.page === 'agents') ids.push('rating-summary')
+        const owners = new Set<string>()
+        // The box a demo is drawn in: app.ts names it, and a page without demos has none.
+        if (!ids.length && !EXTRA[route.page]) words.delete('frame')
+        for (const id of ids) { const d = demos!.demo(id); d.words.forEach((w) => words.add(w)); d.owners.forEach((o) => owners.add(o)) }
+        sheets.set(key, own(words, [...owners]))
+      }
+      const bodyOf = (route: Route) => page(catalog as never, route, route.page === 'detail' ? docs[route.slug] : route.page === 'for' ? docs['rating-summary'] : undefined)
+      for (const path of [...routes.filter((r) => !r.startsWith('/preview/')), '/404/']) { const route = parse(path); sheet(route, path, await bodyOf(route), sidebar(catalog as never, route)) }
+      const cssDir = `/assets/css-${createHash('sha256').update([...sheets].flat().join()).digest('hex').slice(0, 10)}/`
+      mkdirSync(join(out, cssDir), { recursive: true })
+      for (const [key, css] of sheets) writeFileSync(join(out, cssDir, `${key}.css`), css)
+      // A module fetched later lists the whole stylesheet among what it needs (it came with the
+      // first script): it is replaced by that script, which is already here.
+      const entry = /<script type="module"[^>]*src="\/(assets\/index-[^"]+\.js)"/.exec(shell)![1]
+      for (const f of readdirSync(join(out, 'assets'))) if (f.endsWith('.js')) {
+        const js = readFileSync(join(out, 'assets', f), 'utf8')
+        if (js.includes(link[1].slice(1))) writeFileSync(join(out, 'assets', f), js.replaceAll(link[1].slice(1), entry))
+      }
       const write = async (path: string, file: string) => {
         const route = parse(path)
         const m = await meta(catalog as never, route)
@@ -143,9 +222,10 @@ function site(): Plugin {
         const head = seo
           ? seoHead({ site: SITE, repo: REPO, page: seo, route, catalog: catalog as never, doc: route.page === 'detail' ? docs[route.slug] : undefined, image, modified: modifiedOf(path), markdown: route.page === 'detail' && !!docs[route.slug] })
           : '<meta name="robots" content="noindex">'
-        const body = await page(catalog as never, route, route.page === 'detail' ? docs[route.slug] : route.page === 'for' ? docs['rating-summary'] : undefined)
+        const body = await bodyOf(route)
         indexPage(path, m.description, body)
         const html = shell
+          .replace(link[0], () => `<link rel="stylesheet" href="${cssDir}${sheetName(path)}.css" data-page-css="${link[1]}">`)
           .replace('<meta name="twitter:card" content="summary_large_image">', () => `<meta name="twitter:card" content="summary_large_image">\n${head}`)
           .replace('<title>uispace</title>', () => `<title>${esc(m.title)}</title>`)
           .replace('<meta name="description" content="">', () => `<meta name="description" content="${esc(m.description)}">`)
@@ -153,7 +233,7 @@ function site(): Plugin {
           .replace('<meta property="og:title" content="">', () => `<meta property="og:title" content="${esc(m.title)}">`)
           .replace('<meta property="og:description" content="">', () => `<meta property="og:description" content="${esc(m.description)}">`)
           .replace('<aside class="side" id="side"></aside>', () => `<aside class="side" id="side">${sidebar(catalog as never, route)}</aside>`)
-          .replace('<main class="main" id="view" data-route=""></main>', () => `<main class="main" id="view" data-route="${path}">${body}</main>${REVEAL}`)
+          .replace('<main class="main" id="view" data-route=""></main>', () => `<main class="main" id="view" data-route="${path}">${body}</main>${REVEAL}${route.page === 'browse' ? FIRST : ''}`)
           .replace('<body>', () => `<body data-page="${route.page}">`)
         const target = join(out, file)
         mkdirSync(dirname(target), { recursive: true })
@@ -217,7 +297,7 @@ export default defineConfig({
   base: '/',
   publicDir: here('public'),
   server: { fs: { allow: [here('../..')] } },
-  plugins: [site(), ...(PRO ? [] : [withoutPro()]), ...(playground.plugins ?? [])],
+  plugins: [site(), pickData(here('../playground/src/animated/')), ...(PRO ? [] : [withoutPro()]), ...(playground.plugins ?? [])],
   build: {
     ...playground.build,
     outDir: here('dist'),

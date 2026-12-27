@@ -2,7 +2,7 @@
 // with these, and the browser re-renders with them when navigating. The browse and component pages
 // are here; a docs page's text is fetched when it is opened (DOCS), so never import a docs-*.ts
 // file at the top of this one, except docs-kit.ts.
-import { KINDS, FRAMEWORK_LABELS, FW_PAGES, kindOf, type Entry, type FwPage, type Kind, type Doc, type AnatomyNode } from './catalog'
+import { KINDS, FRAMEWORK_LABELS, FW_PAGES, kindOf, pictureWidth, smallPicture, type Entry, type FwPage, type Kind, type Doc, type AnatomyNode } from './catalog'
 import { icon, fwMark, type IconName } from './icons'
 import { PRO } from '../flags.mjs'
 import { sponsorCard } from './sponsors'
@@ -79,6 +79,10 @@ export function parse(path: string, search = ''): Route {
   if (DOC_PAGES.includes(parts[0] as never)) return { page: parts[0] as (typeof DOC_PAGES)[number] }
   return { page: 'missing' }
 }
+
+/** The file name of a page's stylesheet (the build writes one per page: page-css.ts). A demo's own
+ *  page uses its component's. */
+export const sheetName = (path: string) => path.replace(/^\/preview\/([\w-]+?)(?:--[\w-]+)?\/?$/, '/c/$1/').replace(/^\/+|\/+$/g, '').replace(/\//g, '-') || 'home'
 
 /** The Docs pages with no data of their own in the route, by their path segment. */
 export const DOC_PAGES = ['introduction', 'getting-started', 'philosophy', 'styling', 'css-frameworks', 'animation', 'composition', 'customization', 'core-functions', 'map-functions', 'scene-functions', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'agents', 'accessibility', 'changelog', 'compatibility', 'package-sizes', 'cli', 'dark-mode', 'sound', 'utilities', 'forms', 'registry', 'llms-txt'] as const
@@ -229,12 +233,12 @@ export const kindIcon = (k: Kind) => icon(KIND_ICON[k])
 
 // Blocks and templates are whole desktop layouts: their cards show a screenshot (light and dark,
 // made by `pnpm shots`) instead of mounting the page, so a grid of them stays light on a phone.
-const shot = (e: Entry) => `<div class="card-preview card-shot" inert>${(['light', 'dark'] as const).map((s) => `<img class="shot-${s}" src="/shots/${e.slug}-${s}.webp" alt="" loading="lazy" decoding="async" width="1280" height="880">`).join('')}</div>`
+const shot = (e: Entry) => `<div class="card-preview card-shot" inert>${(['light', 'dark'] as const).map((s) => `<img class="shot-${s}" src="/shots/${e.slug}-${s}.webp" srcset="${smallPicture(e, s)} 640w, /shots/${e.slug}-${s}.webp 1280w" sizes="(max-width: 767px) 84vw, (max-width: 1200px) 624px, 480px" alt="" loading="lazy" decoding="async" width="1280" height="880">`).join('')}</div>`
 
 // Components show a picture too (pnpm shots): the demo at its own size, cropped round what it
 // draws, on a transparent background, so it sits on the card in either theme without being
 // squeezed into the card's width.
-const pic = (e: Entry) => `<div class="card-preview card-pic" inert style="--pw:${e.pic![0]};--ar:${(e.pic![0] / e.pic![1]).toFixed(4)}">${(['light', 'dark'] as const).map((s) => `<img class="shot-${s}" srcset="/shots/${e.slug}-${s}.webp 2x" alt="" loading="lazy" decoding="async" width="${e.pic![0]}" height="${e.pic![1]}">`).join('')}</div>`
+const pic = (e: Entry) => `<div class="card-preview card-pic" inert style="--pw:${e.pic![0]};--ar:${(e.pic![0] / e.pic![1]).toFixed(4)}">${(['light', 'dark'] as const).map((s) => `<img class="shot-${s}" ${pictureWidth(e) > 800 ? `srcset="${smallPicture(e, s)} 640w, /shots/${e.slug}-${s}.webp ${pictureWidth(e)}w" sizes="min(${e.pic![0]}px, 84vw)"` : `srcset="/shots/${e.slug}-${s}.webp 2x"`} alt="" loading="lazy" decoding="async" width="${e.pic![0]}" height="${e.pic![1]}">`).join('')}</div>`
 
 export function card(e: Entry) {
   return `<a class="card" href="${href.detail(e.slug)}" data-slug="${e.slug}" data-kind="${e.kind}">

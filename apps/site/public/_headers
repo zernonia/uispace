@@ -9,3 +9,11 @@
 /getting-started/*
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: credentialless
+# Pictures keep their name when they are taken again: a day without asking, then the old one shows
+# while the new one is fetched.
+/shots/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/anatomy/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/demo/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

@@ -168,7 +168,7 @@ export function setupCustomize(o: CustomizeOptions) {
     // The live adapters (and every component's loader) arrive when the panel first needs them.
     const { canLive, mountLive } = await import('./live')
     if (my !== token) return
-    if (!canLive(fw, o.slug)) return o.remountDemo()
+    if (!(await canLive(fw, o.slug))) return o.remountDemo()
     try {
       const l = await mountLive(fw, frame, o.slug, o.name, structuredClone(values), o.events, (event, detail) => {
         log.unshift(`${event}${detail && typeof detail === 'object' ? ` ${JSON.stringify(detail).slice(0, 80)}` : ''}`)

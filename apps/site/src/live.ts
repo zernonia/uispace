@@ -7,23 +7,23 @@ export interface Live {
   destroy(): void
 }
 
-const components: Record<Framework, Record<string, () => Promise<any>>> = {
-  react: import.meta.glob('../../../registry/generated/react/*.tsx'),
-  vue: import.meta.glob('../../../registry/generated/vue/*.vue'),
-  svelte: import.meta.glob('../../../registry/generated/svelte/*.svelte'),
-  solid: import.meta.glob('../../../registry/generated/solid/*.tsx'),
-  angular: import.meta.glob('../../../registry/generated/angular/*.ts'),
-  web: import.meta.glob('../../../registry/generated/web/*.ts'),
+// A list a framework, of every component's file (virtual:live, vite.config.ts).
+const LISTS: Record<Framework, () => Promise<{ default: Record<string, () => Promise<any>> }>> = {
+  react: () => import('virtual:live:react'),
+  vue: () => import('virtual:live:vue'),
+  svelte: () => import('virtual:live:svelte'),
+  solid: () => import('virtual:live:solid'),
+  angular: () => import('virtual:live:angular'),
+  web: () => import('virtual:live:web'),
 }
-const EXT: Record<Framework, string> = { react: 'tsx', vue: 'vue', svelte: 'svelte', solid: 'tsx', angular: 'ts', web: 'ts' }
 
-export const canLive = (fw: Framework, slug: string) => !!components[fw][`../../../registry/generated/${fw}/${slug}.${EXT[fw]}`]
+export const canLive = async (fw: Framework, slug: string) => slug in (await LISTS[fw]()).default
 
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
 
 /** Mounts `slug` into `el` with `props`; `on(event, detail)` hears every event it fires. */
 export async function mountLive(fw: Framework, el: HTMLElement, slug: string, name: string, props: Record<string, unknown>, events: string[], on: (event: string, detail: unknown) => void): Promise<Live> {
-  const mod = await components[fw][`../../../registry/generated/${fw}/${slug}.${EXT[fw]}`]()
+  const mod = await (await LISTS[fw]()).default[slug]()
   switch (fw) {
     case 'react': {
       const [{ createElement }, { flushSync }, { createRoot }] = await Promise.all([import('react'), import('react-dom'), import('react-dom/client')])

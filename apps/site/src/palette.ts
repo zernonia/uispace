@@ -3,7 +3,7 @@
 // framework and comparison pages and each of their sections come from /search.json, which the
 // build writes (vite.config.ts) and this fetches on first open. Actions (theme, framework, copy)
 // live here too. Loaded the first time the palette opens, so the entry script stays small.
-import { kindOf, FRAMEWORK_LABELS, type Entry, type Kind } from './catalog'
+import { kindOf, smallPicture, FRAMEWORK_LABELS, type Entry, type Kind } from './catalog'
 import { icon, fwMark, type IconName } from './icons'
 import { kindIcon, cliCommand, CLI_FWS, REPO } from './render'
 
@@ -404,7 +404,7 @@ function build(host: PaletteHost) {
   const theme = () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')
   const thumb = (i: Item) => {
     const e = i.entry
-    if (e && e.kind !== 'three' && e.kind !== 'webgl') return `<span class="cmdk-thumb" data-kind="${e.kind}"><img src="/shots/${e.slug}-${theme()}.webp" alt="" loading="lazy" decoding="async"></span>`
+    if (e && e.kind !== 'three' && e.kind !== 'webgl') return `<span class="cmdk-thumb" data-kind="${e.kind}"><img src="${smallPicture(e, theme())}" alt="" loading="lazy" decoding="async"></span>`
     if (e) return `<span class="cmdk-thumb cmdk-ico">${kindIcon(e.kind)}</span>`
     if (i.ico === 'fw' && i.fw) return `<span class="cmdk-thumb cmdk-ico cmdk-fw">${fwMark(i.fw)}</span>`
     if (i.kind) return `<span class="cmdk-thumb cmdk-ico">${kindIcon(i.kind)}</span>`
@@ -470,7 +470,7 @@ function build(host: PaletteHost) {
       const big = e.kind === 'block' || e.kind === 'template'
       const pic = e.kind === 'three' || e.kind === 'webgl'
         ? `<div class="cmdk-shot cmdk-shot-live">${kindIcon(e.kind)}<small>Live ${kindOf(e.kind).label} scene</small></div>`
-        : `<div class="cmdk-shot"${big ? ' data-wide' : ''}><img src="/shots/${e.slug}-${theme()}.webp" alt="" decoding="async"></div>`
+        : `<div class="cmdk-shot"${big ? ' data-wide' : ''}><img src="${smallPicture(e, theme())}" alt="" decoding="async"></div>`
       const fw = host.framework()
       const cmd = CLI_FWS.includes(fw) ? cliCommand(fw, 'npx', e.slug) : ''
       // Its props and events, the ones the query names first (and marked).

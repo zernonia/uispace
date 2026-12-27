@@ -1,6 +1,6 @@
 // What the docs pages are written with: snippets, headings, questions, links to read next. Kept
 // apart from the pages, so opening one page doesn't fetch another's text.
-import type { Entry } from './catalog'
+import { smallPicture, type Entry } from './catalog'
 import { icon, type IconName } from './icons'
 
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -28,7 +28,7 @@ export const next = (links: [string, string, IconName, string][]) =>
 export const thumb = (e: Entry) => {
   const tall = e.kind === 'block' || e.kind === 'template'
   if (!tall && !e.pic) return `<span class="dp-thumb-empty">${icon('sparkles')}</span>`
-  return (['light', 'dark'] as const).map((s) => `<img class="shot-${s}" src="/shots/${e.slug}-${s}.webp" alt="" loading="lazy" decoding="async">`).join('')
+  return (['light', 'dark'] as const).map((s) => `<img class="shot-${s}" src="${smallPicture(e, s)}" alt="" loading="lazy" decoding="async">`).join('')
 }
 
 /** 2026-12-27 as 27 December 2026. */

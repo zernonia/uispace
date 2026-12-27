@@ -10,8 +10,7 @@ import '@uispace/pro/styles.css'
 import '../../playground/src/components/demos.css'
 import './site.css'
 import { highlight } from 'sugar-high'
-import catalog from 'virtual:catalog'
-import docs from 'virtual:docs'
+import names from 'virtual:names'
 import type { setupCustomize } from './customize'
 import { fitDesktop } from './fit'
 import { setupThemePanel, applyUserTheme } from './theme-panel'
@@ -23,11 +22,17 @@ import { wireSoundSwitch } from './site-sound'
 applyUserTheme()
 import { promptFor } from '../prompt'
 import { FRAMEWORKS, EXT, loaderFor, mounterFor, type Framework } from './fw'
-import { parse, page, meta, warm, card, FW_COLORS, type Route } from './render'
+import { parse, page, meta, warm, card, sheetName, FW_COLORS, type Route } from './render'
 import { FRAMEWORK_LABELS, type Doc } from './catalog'
 import { icon, fwMark } from './icons'
 
 const CHECK = icon('check')
+const later = (fn: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 5000 }) : setTimeout(fn, 2000))
+
+// Every component's name and kind is here from the start; the rest of the catalogue (what each
+// takes and does) and the list of their pages come with the first navigation or search.
+const catalogue = () => import('virtual:catalog').then((m) => m.default)
+const docOf = async (slug: string) => ((await (await import('virtual:docs')).default[slug]?.())?.default ?? null) as Doc | null
 
 /** Follows the segmented controls whose items carry `data-<attr>` (render.ts `seg`). */
 type Seg = HTMLElement & { value: string | null }
@@ -94,8 +99,7 @@ const setFw = (next: Framework) => {
 }
 if (document.documentElement.dataset.fw !== fw) document.documentElement.dataset.fw = fw
 // Reading the accent makes the browser lay out the whole page: at the start that waits until it is idle.
-if ('requestIdleCallback' in window) requestIdleCallback(paintFavicon, { timeout: 3000 })
-else setTimeout(paintFavicon, 1000)
+later(paintFavicon)
 if (/(?:^|; )us-fw=/.test(document.cookie) || new URLSearchParams(location.search).has('fw')) addEventListener('load', () => trackFw(fw))
 const syncFwButtons = () => {
   for (const s of document.querySelectorAll<HTMLElement & { value: string | null }>('ui-select[data-fw-select]')) if (s.value !== fw) s.value = fw
@@ -114,7 +118,7 @@ const syncFwButtons = () => {
  *  this framework's. Templates keep their React page file, which says so. */
 const MD_LANG: Record<string, string> = { react: 'tsx', vue: 'vue', svelte: 'svelte', solid: 'tsx', angular: 'ts', web: 'ts' }
 async function pageMarkdown(slug: string, f: Framework = fw) {
-  const doc = (await docs[slug]?.())?.default as Doc | null
+  const doc = await docOf(slug)
   if (!doc) return null
   let md = doc.markdown
   const react = doc.install?.react, mine = doc.install?.[f]
@@ -195,6 +199,9 @@ const cards: (() => void)[] = []
 // For `pnpm shots`: one block or template mounted alone at desktop width, on top of the page.
 ;(window as unknown as { __uvShot: (slug: string) => Promise<HTMLElement> }).__uvShot = async (slug) => {
   document.querySelector('#us-shot')?.remove()
+  // Any component can come here: with the whole stylesheet, not this page's.
+  const whole = sheetNow()?.dataset.pageCss
+  if (whole) wearSheet(await fetchSheet(whole))
   const box = document.createElement('div')
   box.id = 'us-shot'
   box.style.cssText = 'position:absolute;top:0;left:0;width:1280px;min-height:100vh;box-sizing:border-box;z-index:2147483647;background:var(--ui-background,var(--bg))'
@@ -215,7 +222,7 @@ async function mountInto(el: HTMLElement, slug: string, f: Framework, bucket: ((
   frame.className = 'frame'
   frame.dataset.usPlain = ''
   // UI SDK's examples bring bare buttons and fields of their own (demos.css styles them).
-  if (slug === 'form-kitchen-sink' || catalog.find((c) => c.slug === slug.split('--')[0])?.kind === 'primitive') frame.dataset.primitive = ''
+  if (slug === 'form-kitchen-sink' || names.find((c) => c.slug === slug.split('--')[0])?.kind === 'primitive') frame.dataset.primitive = ''
   el.append(frame)
   if (!load) {
     frame.textContent = `No ${FRAMEWORK_LABELS[f]} example yet.`
@@ -230,7 +237,7 @@ async function mountInto(el: HTMLElement, slug: string, f: Framework, bucket: ((
     bucket.push(() => { try { stop() } catch {} })
     // Blocks and templates render at desktop width and scale down to their stage (their cards
     // are screenshots: see render.ts).
-    const kind = catalog.find((c) => c.slug === slug.split('--')[0])?.kind
+    const kind = names.find((c) => c.slug === slug.split('--')[0])?.kind
     if ((kind === 'block' || kind === 'template') && !el.classList.contains('card-preview')) {
       bucket.push(fitDesktop(el, frame))
     } else if (el.classList.contains('card-preview') && kind !== 'three' && kind !== 'webgl') {
@@ -384,26 +391,27 @@ function lazyPreviews(root: ParentNode) {
 
 // ---------------------------------------------------------------- code
 
-// The loaders for every file's text live in code-maps.ts, fetched when code is first shown.
-let maps: Promise<typeof import('./code-maps')> | undefined
+// A component's files as text, one framework at a time, fetched when code is first shown.
+type Code = { source?: string; usage: Record<string, string | undefined> }
+const texts = new Map<string, Promise<Code>>()
+const textOf = (slug: string, f: Framework) => {
+  const at = `/code/${f}/${slug}.json`
+  if (!texts.has(at)) texts.set(at, fetch(at).then((r) => (r.ok ? (r.json() as Promise<Code>) : Promise.reject(new Error(at)))).catch((e) => { texts.delete(at); throw e }))
+  return texts.get(at)!
+}
 
 async function codeFor(id: string, f: Framework, file: 'usage' | 'source') {
   const slug = id.split('--')[0]
-  const entry = catalog.find((c) => c.slug === slug)!
-  const ext = EXT[f]
-  const { usage, sources, templatePages } = await (maps ??= import('./code-maps'))
+  const entry = names.find((c) => c.slug === slug)!
+  const { source, usage } = await textOf(slug, f)
+  const shown = (name: string, text: string | undefined) => ({ name, load: text === undefined ? undefined : async () => text })
   // Templates: the page file, and the content file it imports.
   if (entry.kind === 'template') {
-    if (file === 'source') return { name: 'content.ts', load: templatePages[`../../../registry/generated-templates/content/${slug}.ts`] }
-    const name = f === 'vue' ? 'Page.vue' : f === 'svelte' ? 'Page.svelte' : f === 'angular' ? 'page.component.ts' : f === 'web' ? 'page.ts' : 'Page.tsx'
-    return { name, load: templatePages[`../../../registry/generated-templates/${f}/${slug}.${ext}`] }
+    if (file === 'source') return shown('content.ts', source)
+    return shown(f === 'vue' ? 'Page.vue' : f === 'svelte' ? 'Page.svelte' : f === 'angular' ? 'page.component.ts' : f === 'web' ? 'page.ts' : 'Page.tsx', usage[id])
   }
-  if (file === 'source') {
-    if (entry.pro) return null
-    return { name: `${slug}.${ext}`, load: sources[`../../../registry/generated/${f}/${slug}.${ext}`] }
-  }
-  const dir = entry.kind === 'primitive' ? `components/${f}` : `animated/${f}`
-  return { name: `example.${ext}`, load: usage[`../../playground/src/${dir}/${id}.${ext}`] }
+  if (file === 'source') return entry.pro ? null : shown(`${slug}.${EXT[f]}`, source)
+  return shown(`example.${EXT[f]}`, usage[id])
 }
 
 // ---------------------------------------------------------------- toast
@@ -511,8 +519,9 @@ function enhanceDetail(root: HTMLElement) {
   }
   onStageFw = select
   void (async () => {
-    const doc = (await docs[slug]?.())?.default as Doc | null
+    const doc = await docOf(slug)
     // The Customize panel (its controls, sample data and map shapes) arrives after the page.
+    await new Promise<void>((go) => later(go))
     const { setupCustomize } = await import('./customize')
     if (!doc || !root.isConnected) return
     cz = setupCustomize({
@@ -735,7 +744,7 @@ function enhanceBrowse(root: HTMLElement) {
   const results = $('#browse-results', root)!
   const route = parse(location.pathname, location.search) as Extract<Route, { page: 'browse' }>
   let sort: 'recent' | 'az' = 'recent'
-  const update = () => {
+  const update = async () => {
     const q = input.value.trim().toLowerCase()
     const filtering = !!q || sort === 'az'
     body.hidden = filtering
@@ -744,6 +753,8 @@ function enhanceBrowse(root: HTMLElement) {
       lazyPreviews(body)
       return
     }
+    const catalog = await catalogue()
+    if (!root.isConnected || q !== input.value.trim().toLowerCase()) return // typed on meanwhile
     let list = catalog.filter((c) => (!route.kind || c.kind === route.kind) && (!q || `${c.title} ${c.slug} ${c.description} ${c.kind}`.toLowerCase().includes(q)))
     if (sort === 'az') list = [...list].sort((a, b) => a.title.localeCompare(b.title))
     stopAll(cards)
@@ -770,7 +781,7 @@ function enhanceBrowse(root: HTMLElement) {
       const cat = b.dataset.blockCat!
       for (const o of $$('[data-block-cat]', root)) o.toggleAttribute('aria-current', o === b)
       for (const c of $$<HTMLElement>('.grid.blocks .card', root)) {
-        const entry = catalog.find((e) => e.slug === c.dataset.slug)
+        const entry = names.find((e) => e.slug === c.dataset.slug)
         c.hidden = !!cat && entry?.category !== cat
       }
       lazyPreviews(root)
@@ -818,7 +829,7 @@ function enhanceNotFound(root: HTMLElement) {
       return n + (near <= (w.length > 5 ? 2 : 1) ? w.length - near : 0)
     }, 0)
   }
-  const hits = catalog
+  const hits = names
     .map((e) => ({ e, s: score(`${e.slug} ${e.title.toLowerCase()}`) }))
     .filter((h) => h.s > 0)
     .sort((a, b) => b.s - a.s || a.e.slug.length - b.e.slug.length)
@@ -860,6 +871,31 @@ function enhance(route: Route) {
 
 // ---------------------------------------------------------------- routing
 
+// The page's own stylesheet (page-css.ts). The next page's is fetched switched off, and takes over
+// in the same step as the page, so nothing is ever drawn with the other's. The dev server has none.
+const sheetNow = () => document.querySelector<HTMLLinkElement>('link[data-page-css]:not([media])')
+const sheetUrl = (path: string) => sheetNow()?.getAttribute('href')!.replace(/[^/]+$/, `${sheetName(path)}.css`)
+function fetchSheet(url: string | undefined): Promise<HTMLLinkElement | null> {
+  const now = sheetNow()
+  if (!now || !url || now.getAttribute('href') === url) return Promise.resolve(null)
+  return new Promise((done, fail) => {
+    const link = document.createElement('link')
+    link.rel = 'stylesheet'
+    link.media = 'not all'
+    link.dataset.pageCss = now.dataset.pageCss
+    link.href = url
+    link.onload = () => done(link)
+    link.onerror = () => { link.remove(); fail(new Error(url)) }
+    now.after(link)
+  })
+}
+const wearSheet = (next: HTMLLinkElement | null) => {
+  if (!next) return
+  const was = sheetNow()
+  next.removeAttribute('media')
+  was?.remove()
+}
+
 let turn = 0
 async function render(route: Route, scroll = true) {
   shown = location.pathname + location.search
@@ -868,14 +904,17 @@ async function render(route: Route, scroll = true) {
   const next = (async () => {
     // A framework page prints one component's usage in that framework.
     const slug = route.page === 'detail' ? route.slug : route.page === 'for' ? 'rating-summary' : ''
-    const doc = (await docs[slug]?.())?.default ?? undefined
-    return Promise.all([page(catalog, route, doc), meta(catalog, route), $('.side-nav', side) ? '' : import('./sidebar').then((m) => m.sidebar(catalog, route))])
+    const [catalog, doc] = await Promise.all([catalogue(), slug ? docOf(slug).then((d) => d ?? undefined) : undefined])
+    const url = sheetUrl(location.pathname)
+    // An address with no page has no stylesheet either: the 404 page's.
+    const css = fetchSheet(url).catch(() => fetchSheet(url!.replace(/[^/]+$/, '404.css')))
+    return Promise.all([page(catalog, route, doc), meta(catalog, route), $('.side-nav', side) ? '' : import('./sidebar').then((m) => m.sidebar(catalog, route)), css])
   })()
   // A file that is gone (the site was deployed since this page loaded): load the page itself.
   const got = await next.catch(() => null)
-  if (mine !== turn) return // another link was followed meanwhile
+  if (mine !== turn) return got?.[3]?.remove() // another link was followed meanwhile
   if (!got) return location.reload()
-  const [html, m, nav] = got
+  const [html, m, nav, css] = got
   teardown()
   document.title = m.title
   $('meta[name=description]')?.setAttribute('content', m.description)
@@ -887,6 +926,7 @@ async function render(route: Route, scroll = true) {
     wireSidebar()
   }
   view.innerHTML = html
+  wearSheet(css)
   view.dataset.route = location.pathname
   document.body.dataset.page = route.page
   if (scroll) view.scrollTo?.(0, 0), scrollTo(0, 0)
@@ -916,9 +956,14 @@ function navigate(url: string, push = true) {
 
 // A docs page's text starts loading when its link is pointed at, touched or focused, so it is
 // usually here by the press.
+const warmed = new Set<string>()
 for (const type of ['pointerover', 'pointerdown', 'focusin'] as const) document.addEventListener(type, (e) => {
   const a = (e.target as Element).closest?.('a')
-  if (a && a.origin === location.origin && a.pathname !== location.pathname) warm(parse(a.pathname))
+  if (!a || a.origin !== location.origin || a.pathname === location.pathname) return
+  warm(parse(a.pathname))
+  void catalogue()
+  const css = sheetUrl(a.pathname)
+  if (css && !warmed.has(css)) warmed.add(css), void fetch(css, { priority: 'low' } as RequestInit).catch(() => {})
 }, { passive: true })
 
 document.addEventListener('click', (e) => {
@@ -1005,7 +1050,7 @@ function applyTheme(choice: 'light' | 'dark' | 'system') {
   remountPreviews()
 }
 // WebMCP: the site's own tools for a browser's agent (search, read, open, switch).
-void import('./webmcp').then((m) => m.registerSiteTools({ catalog, navigate, framework: () => fw, setFramework: (f) => changeFw(f as Framework), setTheme: applyTheme }))
+later(() => void Promise.all([import('./webmcp'), catalogue()]).then(([m, catalog]) => m.registerSiteTools({ catalog, navigate, framework: () => fw, setFramework: (f) => changeFw(f as Framework), setTheme: applyTheme })))
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
   if ((document.documentElement.dataset.themeChoice ?? 'system') === 'system') applyTheme('system')
 })
@@ -1014,7 +1059,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
 // docs index it fetches) load the first time it opens.
 const showPalette = async (query = '') => {
   closeMenu()
-  const { openPalette } = await import('./palette')
+  const [{ openPalette }, catalog] = await Promise.all([import('./palette'), catalogue()])
   openPalette({ catalog, navigate, framework: () => fw, setFramework: (f) => changeFw(f as Framework), setTheme: applyTheme, toast, markdown: (slug) => pageMarkdown(slug) }, query)
 }
 addEventListener('keydown', (e) => {
