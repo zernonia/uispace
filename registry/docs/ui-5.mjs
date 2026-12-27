@@ -207,7 +207,7 @@ export default {
   persona: {
     intro: [
       'Give it a name and it draws a picture that is always the same for that name. It looks at your pointer, warms up when you hover, squashes when you press, blinks now and then, and shows what someone is doing with `status`.',
-      'Clay, the default, is modelled from one lump: 11 shapes and 16 moods that turn into one another, and 12 moves to play with `move`. The other 12 styles are imported by name, so you load only the ones you use: `import { orb } from \'@uispace/core/persona-styles\'`, then pass `orb` as the `variant`. To write `variant="orb"` instead, call `addPersonaStyles(orb)` once when your app starts.',
+      'Clay, the default, is modelled from one lump: 11 shapes and 16 moods that turn into one another, and 12 moves to play with `move`. The other 12 styles are imported by name, so you load only the ones you use: `import { orb } from \'@uispace/core/persona-styles\'`, then pass `orb` as the `variant`. To write `variant="orb"` instead, call `addPersonaStyles(orb)` once when your app starts ([its reference](https://uispace.dev/c/persona/#api-functions)).',
       'Every trait comes from the name. Set the ones you care about in `traits`, and the name still decides the rest. `buildPersona({ name })` lists the traits of a style and the values each one takes.',
       'At rest it is a plain SVG image, on the server too. It moves on a canvas only while something happens. `personaSvg({ name })` gives you the SVG as text, for a file or a route of your own.',
     ],

@@ -2,7 +2,7 @@
 // frameworks (printed from one small description in utils-data.ts), its options, what it
 // returns and what it does on the server. utilities.ts runs the demos.
 import { icon, type IconName } from './icons'
-import { snippet, head, next } from './docs-pages'
+import { snippet, head, next } from './docs-kit'
 import { UTILS, GROUPS, utilByName, utilName, type Fw, type Util, type Use } from './utils-data'
 
 const FWS: Fw[] = ['react', 'vue', 'svelte', 'solid', 'angular', 'web']

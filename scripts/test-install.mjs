@@ -6,7 +6,7 @@
 //   pnpm test:install --local          this checkout: the registry from apps/site/dist (build the
 //                                      site first) and the packages packed from packages/*
 //   pnpm test:install --pm pnpm        install with pnpm (or yarn, bun); npm by default
-//   pnpm test:install --only react-vite,angular
+//   pnpm test:install --only react-vite,angular   runs these, and updates their rows
 //   pnpm test:install --keep           keep the projects (in $TMPDIR/uispace-install)
 //   pnpm test:install --no-write       print the results, leave compat.json alone
 //
@@ -408,11 +408,15 @@ const report = {
 }
 const passed = results.filter((r) => r.ok).length
 log(`\n${passed}/${results.length} projects passed (${PM}, packages ${report.packages}).`)
-if (!flag('no-write') && !ONLY.length) {
+if (!flag('no-write')) {
   // One file per package manager the check ran with; npm's is the one the page leads with.
   const file = join(root, 'apps/site/data/compat.json')
   const all = existsSync(file) ? readJson(file) : {}
-  all[PM] = report
+  const last = all[PM]
+  // With --only, the rows just run replace theirs in a report of the same version and source.
+  const same = last?.uispace === report.uispace && last?.packages === report.packages
+  if (ONLY.length && !same) { log('Not written: --only needs a full report of this version first.'); process.exit(passed === results.length ? 0 : 1) }
+  all[PM] = ONLY.length ? { ...report, projects: last.projects.map((x) => results.find((r) => r.id === x.id) ?? x) } : report
   writeJson(file, all)
   log(`Wrote apps/site/data/compat.json (${PM}).`)
 }

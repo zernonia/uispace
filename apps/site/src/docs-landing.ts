@@ -4,9 +4,9 @@
 // components) and ends with the questions asked about it, which also go in the page's JSON-LD
 // (PAGE_FAQ in seo.ts). Facts about other libraries are theirs to change: each comparison says
 // when it was checked and links to the source.
-import { KINDS, type Doc, type Entry, type Kind } from './catalog'
+import { FW_PAGES, KINDS, type Doc, type Entry, type FwPage, type Kind } from './catalog'
 import { icon, fwMark, type IconName } from './icons'
-import { FW, faqList, head, next, snippet, thumb } from './docs-pages'
+import { FW, faqList, head, next, snippet, thumb } from './docs-kit'
 import { PAGE_FAQ } from './seo'
 
 const SITE = 'https://uispace.dev'
@@ -17,8 +17,6 @@ const an = (name: string) => (/^[AEIO]/.test(name) ? 'an' : 'a')
 
 // ---------------------------------------------------------------- frameworks
 
-export const FW_PAGES = ['react', 'vue', 'svelte', 'solid', 'angular', 'web-components'] as const
-export type FwPage = (typeof FW_PAGES)[number]
 /** The page's framework as the rest of the site names it. */
 export const fwId = (page: FwPage) => (page === 'web-components' ? 'web' : page)
 
@@ -441,6 +439,7 @@ export function compareIndex() {
 
 export const compareMeta = (slug?: string) => {
   const r = RIVALS.find((x) => x.slug === slug)
+  if (slug && !r) return
   return r
     ? { title: `uispace vs ${r.name}: ${r.port && r.port !== 'react' ? `shadcn/ui for ${INFO[r.port].name}, compared` : 'frameworks, styling, motion and licence'} | uispace`, description: `uispace and ${r.name} side by side: which frameworks each supports, how they are styled and animated, how you install them, and when to choose which.` }
     : { title: 'shadcn/ui for every framework: Vue, Svelte, Solid, Angular, Web Components | uispace', description: 'shadcn/ui is React; Vue, Svelte, Solid and Angular each have a separate port. uispace is one copy-and-own library for all six. See how it compares with shadcn/ui, shadcn-vue, shadcn-svelte, spartan/ui and SolidUI.' }

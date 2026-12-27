@@ -3,7 +3,7 @@
 // what it explains, drawn in HTML and SVG so it pre-renders and follows the theme; code that
 // differs by framework is one snippet per framework, switched by the sidebar's framework picker.
 import { icon, fwMark, type IconName } from './icons'
-import { snippet, head, next, faqList, FW } from './docs-pages'
+import { snippet, head, next, faqList, FW } from './docs-kit'
 import { PAGE_FAQ } from './seo'
 import springs from '../data/springs.json'
 import cssChecks from '../data/css-frameworks.json'

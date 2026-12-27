@@ -1,0 +1,227 @@
+// Functions a component's module exports beside its controller, for the Functions part of its API
+// reference: what each takes and gives back, and an example. Every example runs in
+// tests/e2e/docs-functions.test.mjs: a line ending in `// → value` must give that value.
+// `show` lists Persona looks drawn under the example.
+const at = (slug) => `@uispace/core/${slug}`
+const F = {
+  persona: [
+    { name: 'buildPersona', sig: '(look: PersonaLook) => { knobs, colors, palette, art }', text: 'What a name turns into, without drawing it. `knobs` lists every trait of the style: the values it can take (`list`, or `min` and `max`), the one this name got (`value`), and whether you set it yourself (`set`). Use it to build an avatar editor. `look` takes the component’s props.', code: `import { buildPersona } from '${at('persona')}'
+
+const { knobs, colors, palette } = buildPersona({ name: 'Maya Chen' })
+palette // → 'lagoon'
+colors[1] // → '#14A3A0'
+knobs.shape.value // → 'drop'
+knobs.shape.list?.length // → 11
+
+// Pass a choice back as a trait: the name still decides the rest.
+buildPersona({ name: 'Maya Chen', traits: { shape: 'star' } }).knobs.shape.value // → 'star'`, show: [{ name: 'Maya Chen' }, { name: 'Maya Chen', traits: { shape: 'star' } }, { name: 'Maya Chen', traits: { shape: 'heart' } }, { name: 'Maya Chen', traits: { shape: 'puff', mood: 'laughing' } }] },
+    { name: 'addPersonaStyles', sig: '(...styles: PersonaStyle[]) => void', text: 'Registers styles by name, so `variant` can be a word anywhere in the app: handy when the style comes from your database. Call it once, where your app starts, on the server too if you render there. Without it, import a style and pass it as the `variant`. A name that isn’t registered is drawn in clay, with a warning.', code: `import { addPersonaStyles, buildPersona } from '${at('persona')}'
+import { halo, orb, pals, tiles } from '${at('persona-styles')}'
+
+addPersonaStyles(pals, orb, halo, tiles)
+
+// From here on: <Persona name="Maya Chen" variant="pals" />
+buildPersona({ name: 'Maya Chen', variant: 'pals' }).knobs.glasses.value // → 'round'`, show: [{ name: 'Maya Chen', variant: 'pals' }, { name: 'Maya Chen', variant: 'orb' }, { name: 'Maya Chen', variant: 'halo' }, { name: 'Maya Chen', variant: 'tiles' }] },
+    { name: 'personaSvg', sig: '(look: PersonaLook) => string', text: 'The still picture as SVG text. It needs no browser, so it works in an API route or a build script.', code: `import { personaSvg } from '${at('persona')}'
+
+const svg = personaSvg({ name: 'Maya Chen', status: 'happy' })
+svg.startsWith('<svg') // → true
+
+// As an image address of your own, say /avatar?name=Maya
+export const GET = (request) => new Response(
+  personaSvg({ name: new URL(request.url).searchParams.get('name') ?? '' }),
+  { headers: { 'content-type': 'image/svg+xml' } },
+)` },
+    { name: 'personaUri', sig: '(svg: string) => string', text: 'Turns that SVG into an address for an `<img>` or a CSS `background-image`. Use it when a page shows several, rather than putting the SVG text in the page.', code: `import { personaSvg, personaUri } from '${at('persona')}'
+
+const src = personaUri(personaSvg({ name: 'Maya Chen' }))
+src.startsWith('data:image/svg+xml,') // → true` },
+    { name: 'PERSONA_FRAMES, PERSONA_PALETTES', sig: 'Record<string, …>', text: 'The nine frames as SVG paths in a 100 by 100 box, and the 16 palettes, each as five hex colours: ground, main, second, dark, accent. For a picker of your own.', code: `import { PERSONA_FRAMES, PERSONA_PALETTES } from '${at('persona')}'
+
+Object.keys(PERSONA_FRAMES).length // → 9
+PERSONA_PALETTES.lagoon[1] // → '#14A3A0'` },
+    { name: 'CLAY_MOODS, CLAY_MOVES', sig: 'readonly string[]', text: 'The moods clay can wear, for `traits.mood`, and the moves it can make, for `move`. For a picker, or to choose one at random.', code: `import { personaSvg } from '${at('persona')}'
+import { CLAY_MOODS, CLAY_MOVES } from '${at('persona-styles')}'
+
+CLAY_MOODS.length // → 16
+CLAY_MOVES.includes('twirl') // → true
+personaSvg({ name: 'Maya Chen', traits: { mood: CLAY_MOODS[4] } }).startsWith('<svg') // → true` },
+    { name: 'PERSONA_WORDS', sig: 'Record<PersonaStatus, string>', text: 'What a screen reader hears after the name for each `status`. Use it when you draw an avatar yourself and write its `alt`.', code: `import { PERSONA_WORDS } from '${at('persona')}'
+
+PERSONA_WORDS.asleep // → 'away'
+PERSONA_WORDS.idle // → ''` },
+  ],
+  toaster: [
+    { name: 'toast', sig: '(input: ToastInput | string) => string', text: 'Shows a toast from anywhere, no hook or context needed, and gives back its id. `ToastInput` is `{ title, description?, type?, duration? }`; `duration` is in milliseconds (4000, or `Infinity` to stay).', code: `import { toast, toasts } from '${at('toaster')}'
+
+const id = toast({ title: 'Saving…', duration: Infinity })
+typeof id // → 'string'
+toasts.dismiss(id)` },
+    { name: 'createToastStore', sig: '() => ToastStore', text: 'A second, separate stack, such as one inside a panel. Pass it to a Toaster as its `store`.', code: `import { createToastStore } from '${at('toaster')}'
+
+const uploads = createToastStore()
+typeof uploads.toast('2 files added') // → 'string'` },
+  ],
+  'masked-input': [
+    { name: 'applyMask', sig: '(text: string, mask: string) => { value, raw, complete }', text: 'The same shaping, without the field: for values from a file or your database, or a check on the server. `#` is a digit, `A` a letter, `*` either.', code: `import { applyMask } from '${at('masked-input')}'
+
+applyMask('4242424242424242', '#### #### #### ####').value // → '4242 4242 4242 4242'
+applyMask('12', '##/##').complete // → false` },
+  ],
+  'filter-builder': [
+    { name: 'matchFilter', sig: '(row: object, group: FilterGroup, fields?: FilterField[]) => boolean', text: 'Whether a row passes the filter that `valueChange` gave you. A rule still waiting for its value lets every row through.', code: `import { matchFilter, type FilterField, type FilterGroup } from '${at('filter-builder')}'
+
+const filter: FilterGroup = { id: 'g', join: 'and', rules: [
+  { id: 'a', field: 'city', op: 'is', value: 'Lisbon' },
+  { id: 'b', field: 'guests', op: 'more', value: '2' },
+] }
+const fields: FilterField[] = [
+  { id: 'city', label: 'City', type: 'text' },
+  { id: 'guests', label: 'Guests', type: 'number' },
+]
+const stays = [{ city: 'Lisbon', guests: 4 }, { city: 'Lisbon', guests: 1 }, { city: 'Porto', guests: 6 }]
+stays.filter((row) => matchFilter(row, filter, fields)).length // → 1` },
+  ],
+  'schedule-editor': [
+    { name: 'readSchedule', sig: '(rule: string) => Plan | null', text: 'A cron rule as plain choices, or `null` when the editor can’t show it. Check a saved rule with it before you open one.', code: `import { readSchedule } from '${at('schedule-editor')}'
+
+readSchedule('30 9 * * 1-5')?.every // → 'week'
+readSchedule('*/5 * * * *') // → null` },
+    { name: 'writeSchedule', sig: '(plan: Plan) => string', text: 'The other way round: the cron rule of a plan.', code: `import { writeSchedule } from '${at('schedule-editor')}'
+
+writeSchedule({ every: 'week', minute: 30, hour: 9, days: [1, 2, 3, 4, 5], date: 1 }) // → '30 9 * * 1-5'` },
+  ],
+  'wheel-picker': [
+    { name: 'timeColumns', sig: '({ step?, hour12? }) => WheelColumn[]', text: 'Ready-made columns for a time of day: hours, minutes in steps of 5, and AM/PM on a 12-hour clock.', code: `import { timeColumns } from '${at('wheel-picker')}'
+
+timeColumns({ step: 15 }).map((c) => c.id) // → ['hour', 'minute', 'period']
+timeColumns({ hour12: false })[0].options.length // → 24` },
+  ],
+  barcode: [
+    { name: 'encodeBarcode', sig: '(value: string, format?: BarcodeFormat) => { bits, text } | null', text: 'The bars as a string of 1 (bar) and 0 (space), for a label printer or a check before you save. `null` when the value doesn’t fit the format. The last digit of an EAN or UPC is worked out for you.', code: `import { encodeBarcode } from '${at('barcode')}'
+
+encodeBarcode('400638133393', 'ean13')?.text // → '4 006381 333931'
+encodeBarcode('hello', 'ean13') // → null` },
+  ],
+  'data-grid': [
+    { name: 'toTsv, fromTsv', sig: '(cells: string[][]) => string, (text: string) => string[][]', text: 'What the grid uses to copy and paste with Excel and Google Sheets: tabs between cells, lines between rows, quotes round the awkward ones.', code: `import { fromTsv, toTsv } from '${at('data-grid')}'
+
+toTsv([['Ines', '12'], ['Tom', '9']]) // → 'Ines\\t12\\nTom\\t9'
+fromTsv('Ines\\t12\\nTom\\t9')[1][0] // → 'Tom'` },
+  ],
+  'gantt-chart': [
+    { name: 'pushAfter', sig: '(tasks: GanttTask[], id: string) => { tasks, moved }', text: 'Moves everything that waits for a task just far enough to start after it ends. Run it when a date changes outside the chart, or on your server.', code: `import { pushAfter } from '${at('gantt-chart')}'
+
+const plan = [
+  { id: 'design', label: 'Design', start: '2027-03-01', end: '2027-03-10' },
+  { id: 'build', label: 'Build', start: '2027-03-05', end: '2027-03-12', after: ['design'] },
+]
+const { tasks, moved } = pushAfter(plan, 'design')
+moved // → ['build']
+tasks[1].start // → '2027-03-11'` },
+  ],
+  'waveform-trimmer': [
+    { name: 'trimSamples', sig: '(channel: Float32Array, rate: number, start: number, end: number, cut?: boolean) => Float32Array', text: 'Cuts one channel of audio, times in seconds. It keeps the piece, or with `cut` everything else, joined smoothly.', code: `import { trimSamples } from '${at('waveform-trimmer')}'
+
+const channel = new Float32Array(48000 * 10) // ten seconds
+trimSamples(channel, 48000, 2, 5).length / 48000 // → 3` },
+    { name: 'toWav', sig: '(channels: Float32Array[], rate: number) => Blob', text: 'Samples as a 16-bit WAV file, ready to download or upload.', code: `import { toWav } from '${at('waveform-trimmer')}'
+
+toWav([new Float32Array(48000)], 48000).type // → 'audio/wav'` },
+  ],
+  'blossom-picker': [
+    { name: 'BLOSSOM_HUES, BLOSSOM_PASTELS', sig: 'number[]', text: 'The hues of the outer ring and of the inner one, in OKLCH degrees.', code: `import { BLOSSOM_HUES, BLOSSOM_PASTELS } from '${at('blossom-picker')}'
+
+BLOSSOM_HUES.length // → 12
+BLOSSOM_PASTELS.length // → 6` },
+    { name: 'oklchToHex', sig: '(l: number, c: number, h: number) => string', text: 'An OKLCH colour as hex, clipped to what a screen can show.', code: `import { oklchToHex } from '${at('blossom-picker')}'
+
+oklchToHex(0.62, 0.19, 150) // → '#00a440'` },
+  ],
+  'box-plot-chart': [
+    { name: 'boxSummary', sig: '(group: BoxGroup) => { min, q1, median, q3, max, outliers, n }', text: 'The numbers behind a box, for a table beside the chart. `min` and `max` leave out the outliers.', code: `import { boxSummary } from '${at('box-plot-chart')}'
+
+const stats = boxSummary({ label: 'Tuesday', values: [12, 14, 15, 16, 18, 19, 21, 48] })
+stats.median // → 17
+stats.outliers // → [48]` },
+  ],
+  'sankey-chart': [
+    { name: 'layoutSankey', sig: '(stops: SankeyStop[], flows: SankeyFlow[]) => { at, links, last }', text: 'Where every stop goes: its column, how much passes through it, its place and height, in `at`. For a drawing of your own.', code: `import { layoutSankey } from '${at('sankey-chart')}'
+
+const stops = [{ id: 'visit', label: 'Visits' }, { id: 'trial', label: 'Trials' }]
+const { at } = layoutSankey(stops, [{ from: 'visit', to: 'trial', value: 40 }])
+at.get('trial')?.col // → 1
+at.get('trial')?.value // → 40` },
+  ],
+  'treemap-chart': [
+    { name: 'squarify', sig: '(values: number[], box: { x, y, w, h }) => Box[]', text: 'Fills a box with one rectangle per value, sized by it and kept as square as it can.', code: `import { squarify } from '${at('treemap-chart')}'
+
+const boxes = squarify([60, 40], { x: 0, y: 0, w: 100, h: 100 })
+Math.round(boxes[0].w * boxes[0].h) // → 6000` },
+  ],
+  'grid-layout': [
+    { name: 'compact', sig: '(cells: Cell[], moving?: string) => Cell[]', text: 'Floats every tile up as far as it goes, and pushes down what the moving tile lands on. Use it on a layout you saved or built yourself.', code: `import { compact } from '${at('grid-layout')}'
+
+compact([{ id: 'a', x: 0, y: 3, w: 2, h: 1 }])[0].y // → 0` },
+  ],
+  'emoji-picker': [
+    { name: 'EMOJI', sig: 'EmojiCategory[]', text: 'The emoji that come with the picker, by category: `{ id, label, icon, items: { e, n }[] }`. Filter it, or add your own category to it.', code: `import { EMOJI } from '${at('emoji-picker')}'
+
+const food = EMOJI.filter((c) => c.id === 'food')
+food[0].items[0] // → { e: '🍏', n: 'green apple' }` },
+  ],
+  loader: [
+    { name: 'LOADERS', sig: 'Record<string, …>', text: 'Every style by name, for a picker of your own.', code: `import { LOADERS } from '${at('loader')}'
+
+'bounce-dots' in LOADERS // → true` },
+  ],
+  'quote-calculator': [
+    { name: 'quoteOf', sig: '(fields: QuoteField[], values?: object, base?: number, baseLabel?: string) => { total, values, lines }', text: 'The sums alone, for your server: never trust a total that came from a browser.', code: `import { quoteOf, type QuoteField } from '@uispace/core/blocks/quote-calculator'
+
+const fields: QuoteField[] = [
+  { id: 'pages', label: 'Pages', kind: 'range', min: 1, max: 20, price: 120 },
+  { id: 'rush', label: 'Rush', kind: 'extra', price: 300 },
+]
+quoteOf(fields, { pages: 5, rush: true }, 400).total // → 1300` },
+  ],
+  'seat-picker': [
+    { name: 'layoutSeats', sig: '(rows: SeatRow[], kinds: SeatKind[], taken?: string[], curve?: number) => { seats, cell, height }', text: 'Every seat with its id, its place and its kind, from the same few lines of text the picker takes.', code: `import { layoutSeats } from '@uispace/core/blocks/seat-picker'
+
+const rows = [{ label: 'A', seats: 'ss_ss' }, { label: 'B', seats: 'ss_ss' }]
+const kinds = [{ id: 's', label: 'Standard', price: 40 }]
+layoutSeats(rows, kinds).seats.length // → 8` },
+    { name: 'bestSeats', sig: '(seats, count: number) => string[]', text: 'The ids of `count` free seats side by side, as near the middle as there are. Empty when no row has room.', code: `import { bestSeats, layoutSeats } from '@uispace/core/blocks/seat-picker'
+
+const rows = [{ label: 'A', seats: 'ss_ss' }, { label: 'B', seats: 'ss_ss' }]
+const { seats } = layoutSeats(rows, [{ id: 's', label: 'Standard', price: 40 }])
+bestSeats(seats, 2).length // → 2
+bestSeats(seats, 5) // → []` },
+  ],
+  'flow-canvas': [
+    { name: 'edgePath', sig: "(type: 'bezier' | 'straight' | 'step' | 'smoothstep' | undefined, from: { x, y }, side, to: { x, y }, side) => { path, mid }", text: 'The line between two points, as the canvas draws it, and its middle, for a label. A `side` is where the line leaves or arrives: `left`, `right`, `top` or `bottom`.', code: `import { edgePath } from '@uispace/core/flow-canvas'
+
+const edge = edgePath('straight', { x: 0, y: 0 }, 'right', { x: 100, y: 40 }, 'left')
+edge.path // → 'M0,0 L100,40'
+edge.mid // → { x: 50, y: 20 }` },
+  ],
+  'sketch-canvas': [
+    { name: 'strokePath', sig: '(points: [x, y][]) => string', text: 'A pen’s points as one smooth SVG path. Use it to show a saved drawing without the canvas.', code: `import { strokePath } from '@uispace/core/sketch-canvas'
+
+strokePath([[0, 0], [10, 20], [30, 20]]) // → 'M0.0,0.0 Q10.0,20.0 20.0,20.0 L30.0,20.0'` },
+  ],
+  'hero-product': [
+    { name: 'appView', sig: '(screen: AppScreen) => AppView', text: 'Your product screen as the markup draws it: an id for every item, the current link marked, and initials for each row. It also feeds the screens in Features showcase and Auth split.', code: `import { appView } from '@uispace/core/blocks/app-screen'
+
+const screen = appView({ name: 'Ledger', nav: ['Invoices', 'Clients'], heading: 'Invoices', columns: ['Client'], rows: [{ id: '1', cells: ['Maya Chen'] }] })
+screen.nav[0].active // → true
+screen.rows[0].avatar // → 'MC'` },
+  ],
+  'logos-marquee': [
+    { name: 'logoViews', sig: '(logos: (string | { name, src? })[]) => { name, src, mark }[]', text: 'A list of names or pictures, each with a drawn mark for when it has no picture. The same name gives the same mark unless a name before it in the list has taken it.', code: `import { logoViews } from '@uispace/core/blocks/logo-mark'
+
+const [north, atlas] = logoViews(['Northwind', { name: 'Atlas', src: '/atlas.svg' }])
+north.mark.startsWith('M') // → true
+atlas.src // → '/atlas.svg'` },
+  ],
+}
+export default F

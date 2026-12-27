@@ -6,8 +6,8 @@
   "dependencies": {
     "@solidjs/web": "^2.0.5",
     "@ui-sdk/core": "0.1.0-beta.25",
-    "@uispace/core": "^0.3.0",
-    "@uispace/theme": "^0.3.0",
+    "@uispace/core": "^0.4.0",
+    "@uispace/theme": "^0.4.0",
     "animejs": "^5.1.0",
     "solid-js": "^2.0.5"
   },

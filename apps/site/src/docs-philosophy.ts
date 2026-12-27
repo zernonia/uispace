@@ -3,7 +3,7 @@
 // picture drawn in HTML so it pre-renders and follows the theme.
 import type { Entry } from './catalog'
 import { icon, fwMark, type IconName } from './icons'
-import { snippet, head, next, FW } from './docs-pages'
+import { snippet, head, next, FW } from './docs-kit'
 import bundle from '../data/bundle.json'
 
 const h2 = (i: IconName, t: string, id: string) => `<h2 class="doc-h2" id="${id}">${icon(i)}${t}</h2>`

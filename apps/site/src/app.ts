@@ -23,7 +23,7 @@ import { wireSoundSwitch } from './site-sound'
 applyUserTheme()
 import { promptFor } from '../prompt'
 import { FRAMEWORKS, EXT, loaderFor, mounterFor, type Framework } from './fw'
-import { parse, page, sidebar, meta, card, FW_COLORS, type Route } from './render'
+import { parse, page, meta, warm, card, FW_COLORS, type Route } from './render'
 import { FRAMEWORK_LABELS, type Doc } from './catalog'
 import { icon, fwMark } from './icons'
 
@@ -92,8 +92,10 @@ const setFw = (next: Framework) => {
   sendPick(next, (FRAMEWORKS as readonly string[]).includes(before ?? '') ? (before as Framework) : null)
   for (const n of document.querySelectorAll('.fw-nudge')) n.dispatchEvent(new Event('fw-chosen'))
 }
-document.documentElement.dataset.fw = fw
-paintFavicon()
+if (document.documentElement.dataset.fw !== fw) document.documentElement.dataset.fw = fw
+// Reading the accent makes the browser lay out the whole page: at the start that waits until it is idle.
+if ('requestIdleCallback' in window) requestIdleCallback(paintFavicon, { timeout: 3000 })
+else setTimeout(paintFavicon, 1000)
 if (/(?:^|; )us-fw=/.test(document.cookie) || new URLSearchParams(location.search).has('fw')) addEventListener('load', () => trackFw(fw))
 const syncFwButtons = () => {
   for (const s of document.querySelectorAll<HTMLElement & { value: string | null }>('ui-select[data-fw-select]')) if (s.value !== fw) s.value = fw
@@ -341,6 +343,7 @@ const stopAll = (list: (() => void)[]) => { for (const stop of list.splice(0)) s
 let stopUtilities: (() => void) | undefined
 let stopHeroPicks: (() => void) | undefined
 let stopSound: (() => void) | undefined
+let stopOwn: (() => void) | undefined
 let stopGettingStarted: (() => void) | undefined
 let stopNotFound: (() => void) | undefined
 function teardown() {
@@ -349,6 +352,8 @@ function teardown() {
   stopHeroPicks = undefined
   stopSound?.()
   stopSound = undefined
+  stopOwn?.()
+  stopOwn = undefined
   stopUtilities = undefined
   stopGettingStarted?.()
   stopGettingStarted = undefined
@@ -715,11 +720,13 @@ function wireToc(root: HTMLElement) {
     const t = document.getElementById(a.dataset.toc!)
     if (!t) return
     e.preventDefault()
+    document.documentElement.dataset.laid = ''
     t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
     history.replaceState(history.state, '', `#${t.id}`)
   })
   for (const h of $$<HTMLAnchorElement>('.doc-section > h2 > a', root)) h.addEventListener('click', () => history.replaceState(history.state, '', h.getAttribute('href')!))
-  spy()
+  // With the frame's other work done, and still before it is painted.
+  requestAnimationFrame(() => { if (toc.isConnected) spy() })
 }
 
 function enhanceBrowse(root: HTMLElement) {
@@ -831,16 +838,17 @@ function enhance(route: Route) {
   syncFwButtons()
   lazyPreviews(view)
   // A component address that names no component renders the 404 page instead.
-  const notFound = route.page === 'missing' || (route.page === 'detail' && !$('.detail', view))
+  const notFound = !!$('.nf', view)
   if (route.page === 'detail' && !notFound) enhanceDetail($('.detail', view)!)
   if (route.page === 'browse') enhanceBrowse($('.browse', view)!)
-  if (['installation', 'ai', 'introduction', 'philosophy', 'getting-started', 'styling', 'css-frameworks', 'animation', 'composition', 'customization', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'agents', 'accessibility', 'changelog', 'compatibility', 'package-sizes', 'cli', 'dark-mode', 'sound', 'utilities', 'util', 'forms', 'registry', 'llms-txt', 'for', 'compare'].includes(route.page)) {
+  if (['installation', 'ai', 'introduction', 'philosophy', 'getting-started', 'styling', 'css-frameworks', 'animation', 'composition', 'customization', 'core-functions', 'map-functions', 'scene-functions', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'agents', 'accessibility', 'changelog', 'compatibility', 'package-sizes', 'cli', 'dark-mode', 'sound', 'utilities', 'util', 'forms', 'registry', 'llms-txt', 'for', 'compare'].includes(route.page)) {
     enhanceSnippets(view)
     wireToc(view)
   }
   if (notFound) enhanceNotFound(view)
   if ($('.hero-tiles', view)) void import('./hero-picks').then((m) => { if ($('.hero-tiles', view)) stopHeroPicks ??= m.mountHeroPicks(view) })
   if (route.page === 'sound') void import('./sound-demo').then((m) => { if ($('[data-snd]', view)) stopSound ??= m.mountSoundDemo(view) })
+  if (route.page === 'map-functions' || route.page === 'scene-functions') void import('./own-demos').then((m) => { if ($('[data-own]', view)) stopOwn ??= m.mountOwnDemos(view) })
   if (route.page === 'agents') void import('./agents-demo').then((m) => m.mountAgentsDemo(view, (el) => mountInto(el, 'rating-summary', fw, stageMounts)))
   if (route.page === 'getting-started') void import('./getting-started').then((m) => (stopGettingStarted = m.mountGettingStarted(view)))
   if (route.page === 'utilities' || route.page === 'util') void import('./utilities').then((m) => (stopUtilities = m.mountUtilities(view)))
@@ -852,26 +860,39 @@ function enhance(route: Route) {
 
 // ---------------------------------------------------------------- routing
 
+let turn = 0
 async function render(route: Route, scroll = true) {
   shown = location.pathname + location.search
-  // A framework page prints one component's usage in that framework.
-  const doc = route.page === 'detail' ? ((await docs[route.slug]?.())?.default ?? undefined) : route.page === 'for' ? ((await docs['rating-summary']?.())?.default ?? undefined) : undefined
+  const mine = ++turn
+  // The page on screen stays until everything the next one needs is here, then they swap at once.
+  const next = (async () => {
+    // A framework page prints one component's usage in that framework.
+    const slug = route.page === 'detail' ? route.slug : route.page === 'for' ? 'rating-summary' : ''
+    const doc = (await docs[slug]?.())?.default ?? undefined
+    return Promise.all([page(catalog, route, doc), meta(catalog, route), $('.side-nav', side) ? '' : import('./sidebar').then((m) => m.sidebar(catalog, route))])
+  })()
+  // A file that is gone (the site was deployed since this page loaded): load the page itself.
+  const got = await next.catch(() => null)
+  if (mine !== turn) return // another link was followed meanwhile
+  if (!got) return location.reload()
+  const [html, m, nav] = got
   teardown()
-  const m = meta(catalog, route)
   document.title = m.title
   $('meta[name=description]')?.setAttribute('content', m.description)
   // The sidebar stays put between pages: re-rendering it would re-upgrade every collapsible
   // and reset its scroll, which flickers. Only the current link and its group change.
-  if ($('.side-nav', side)) syncSidebar()
+  if (!nav) syncSidebar()
   else {
-    side.innerHTML = sidebar(catalog, route)
+    side.innerHTML = nav
     wireSidebar()
   }
-  view.innerHTML = page(catalog, route, doc)
+  view.innerHTML = html
   view.dataset.route = location.pathname
   document.body.dataset.page = route.page
   if (scroll) view.scrollTo?.(0, 0), scrollTo(0, 0)
   enhance(route)
+  // Set by a jump to a section (site.css), and by index.html when the address has one.
+  document.documentElement.toggleAttribute('data-laid', !!location.hash)
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
   closeMenu()
   // After moving to another page, focus starts at its content (as a fresh page load would put
@@ -893,12 +914,22 @@ function navigate(url: string, push = true) {
   void render(parse(u.pathname, u.search))
 }
 
+// A docs page's text starts loading when its link is pointed at, touched or focused, so it is
+// usually here by the press.
+for (const type of ['pointerover', 'pointerdown', 'focusin'] as const) document.addEventListener(type, (e) => {
+  const a = (e.target as Element).closest?.('a')
+  if (a && a.origin === location.origin && a.pathname !== location.pathname) warm(parse(a.pathname))
+}, { passive: true })
+
 document.addEventListener('click', (e) => {
   const a = (e.target as Element).closest?.('a')
   if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || a.target || a.hasAttribute('download')) return
   const u = new URL(a.href, location.href)
   if (u.origin !== location.origin || u.pathname.startsWith('/preview/')) return
-  if (u.pathname === location.pathname && u.hash) return
+  if (u.pathname === location.pathname && u.hash) {
+    document.documentElement.dataset.laid = ''
+    return
+  }
   e.preventDefault()
   navigate(u.href)
 })
@@ -934,7 +965,7 @@ function wireSidebar() {
     },
   })
   wireSoundSwitch(side)
-  revealCurrent(true)
+  requestAnimationFrame(() => revealCurrent(true))
 }
 
 /** Brings the current page's link into the sidebar's own scroller: centred on first load,

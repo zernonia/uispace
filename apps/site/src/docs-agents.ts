@@ -2,7 +2,7 @@
 // agent bridge, its marks, WebMCP), with a live console wired to a real component, and how
 // agents that write code get uispace (docs in the packages, the skill, the MCP server).
 import { icon, type IconName } from './icons'
-import { head, snippet, next } from './docs-pages'
+import { head, snippet, next } from './docs-kit'
 
 const SITE = 'https://uispace.dev'
 

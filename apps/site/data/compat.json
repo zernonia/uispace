@@ -1,7 +1,7 @@
 {
   "npm": {
-    "checked": "2026-12-25",
-    "uispace": "0.3.6",
+    "checked": "2026-12-27",
+    "uispace": "0.4.0",
     "packages": "npm",
     "registry": "https://uispace.dev/r",
     "packageManager": "npm",
@@ -35,7 +35,7 @@
           {
             "step": "Create with shadcn init",
             "ok": true,
-            "seconds": 58.2
+            "seconds": 51.6
           },
           {
             "step": "Use the package manager",
@@ -50,7 +50,7 @@
           {
             "step": "shadcn add @uispace/…",
             "ok": true,
-            "seconds": 8.3
+            "seconds": 10.5
           },
           {
             "step": "Local packages",
@@ -65,7 +65,7 @@
           {
             "step": "Build",
             "ok": true,
-            "seconds": 13.7
+            "seconds": 14.3
           }
         ],
         "render": {
@@ -92,7 +92,7 @@
           {
             "step": "Create with shadcn init",
             "ok": true,
-            "seconds": 21.2
+            "seconds": 20.8
           },
           {
             "step": "Use the package manager",
@@ -102,7 +102,7 @@
           {
             "step": "Existing: shadcn add button card",
             "ok": true,
-            "seconds": 1.9
+            "seconds": 2
           },
           {
             "step": "Add the uispace registry",
@@ -112,7 +112,7 @@
           {
             "step": "shadcn add @uispace/…",
             "ok": true,
-            "seconds": 5.6
+            "seconds": 6.3
           },
           {
             "step": "Local packages",
@@ -127,7 +127,7 @@
           {
             "step": "Type-check and build",
             "ok": true,
-            "seconds": 5.9
+            "seconds": 6
           }
         ],
         "render": {
@@ -154,7 +154,7 @@
           {
             "step": "Create with shadcn-vue init",
             "ok": true,
-            "seconds": 31.2
+            "seconds": 27.2
           },
           {
             "step": "Use the package manager",
@@ -169,7 +169,7 @@
           {
             "step": "shadcn-vue add @uispace/…",
             "ok": true,
-            "seconds": 8.3
+            "seconds": 11.6
           },
           {
             "step": "Local packages",
@@ -184,7 +184,7 @@
           {
             "step": "Type-check and build",
             "ok": true,
-            "seconds": 6.5
+            "seconds": 7.2
           }
         ],
         "render": {
@@ -211,7 +211,7 @@
           {
             "step": "Create with shadcn-vue init",
             "ok": true,
-            "seconds": 48.7
+            "seconds": 49.6
           },
           {
             "step": "Use the package manager",
@@ -221,7 +221,7 @@
           {
             "step": "Existing: shadcn-vue add button card",
             "ok": true,
-            "seconds": 4
+            "seconds": 4.3
           },
           {
             "step": "Add the uispace registry",
@@ -231,7 +231,7 @@
           {
             "step": "shadcn-vue add @uispace/…",
             "ok": true,
-            "seconds": 8.1
+            "seconds": 8.7
           },
           {
             "step": "Local packages",
@@ -246,7 +246,7 @@
           {
             "step": "Build",
             "ok": true,
-            "seconds": 16.9
+            "seconds": 18.3
           }
         ],
         "render": {
@@ -277,7 +277,7 @@
           {
             "step": "Create with sv create",
             "ok": true,
-            "seconds": 7.6
+            "seconds": 6.1
           },
           {
             "step": "Workaround: $lib paths and alias",
@@ -287,17 +287,17 @@
           {
             "step": "Existing: shadcn-svelte init",
             "ok": true,
-            "seconds": 9.6
+            "seconds": 9.2
           },
           {
             "step": "Existing: shadcn-svelte add button card",
             "ok": true,
-            "seconds": 3.4
+            "seconds": 3.6
           },
           {
             "step": "shadcn-svelte add <url>…",
             "ok": true,
-            "seconds": 20.9
+            "seconds": 23.4
           },
           {
             "step": "Local packages",
@@ -312,12 +312,12 @@
           {
             "step": "svelte-check",
             "ok": true,
-            "seconds": 4.9
+            "seconds": 4.6
           },
           {
             "step": "Build",
             "ok": true,
-            "seconds": 7.3
+            "seconds": 5.9
           }
         ],
         "render": {
@@ -344,12 +344,12 @@
           {
             "step": "Create with create-vite",
             "ok": true,
-            "seconds": 0.9
+            "seconds": 0.7
           },
           {
             "step": "Install",
             "ok": true,
-            "seconds": 7.3
+            "seconds": 7.9
           },
           {
             "step": "Files and packages from the registry JSON",
@@ -369,7 +369,7 @@
           {
             "step": "Type-check and build",
             "ok": true,
-            "seconds": 2.9
+            "seconds": 3.1
           }
         ],
         "render": {
@@ -398,12 +398,12 @@
           {
             "step": "Create with ng new",
             "ok": true,
-            "seconds": 27.7
+            "seconds": 22.2
           },
           {
             "step": "Files and packages from the registry JSON",
             "ok": true,
-            "seconds": 4.4
+            "seconds": 4.2
           },
           {
             "step": "@import the theme in CSS",
@@ -418,7 +418,7 @@
           {
             "step": "Build",
             "ok": true,
-            "seconds": 9.7
+            "seconds": 9.1
           }
         ],
         "render": {
@@ -449,12 +449,12 @@
           {
             "step": "Install",
             "ok": true,
-            "seconds": 3.3
+            "seconds": 2.2
           },
           {
             "step": "Files and packages from the registry JSON",
             "ok": true,
-            "seconds": 2.2
+            "seconds": 2
           },
           {
             "step": "@import the theme in CSS",
@@ -469,7 +469,7 @@
           {
             "step": "Type-check and build",
             "ok": true,
-            "seconds": 2.3
+            "seconds": 2
           }
         ],
         "render": {

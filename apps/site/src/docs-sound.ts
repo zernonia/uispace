@@ -1,7 +1,9 @@
 // The Sound page of the Handbook: @uispace/sound, tried on the page itself (sound-demo.ts).
 import { icon, type IconName } from './icons'
-import { snippet, head, next, faqList } from './docs-pages'
+import { snippet, head, next, faqList } from './docs-kit'
+import { fnGroups } from './docs-core'
 import { PAGE_FAQ } from './seo'
+import functions from '../../../registry/docs/sound-functions.mjs'
 import waves from '../data/sound-waves.json'
 
 type Fw = 'react' | 'vue' | 'svelte' | 'solid' | 'angular' | 'web'
@@ -111,6 +113,7 @@ export function soundPage() {
       ['<code>setPack(pack)</code>, <code>setVolume(n)</code>, <code>setMuted(on)</code>', 'Change it while it runs'],
       ['<code>destroy()</code>', 'Stops listening and closes the audio'],
     ])}
+    ${fnGroups(functions)}
     ${h2('a11y', 'Accessibility', 'accessibility')}
     <ul class="notes">
       <li>Sound is an extra. Every cue follows something the component already shows and announces, so nothing is lost with it off.</li>

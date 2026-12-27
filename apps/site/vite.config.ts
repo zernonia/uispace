@@ -10,11 +10,12 @@ import playground from '../playground/vite.config.ts'
 import { buildCatalog } from './catalog.mjs'
 import { buildDocs } from './docs.mjs'
 import { buildRegistry } from './registry.mjs'
-import { page, sidebar, meta, parse, SITE, REPO, DOC_PAGES } from './src/render.ts'
+import { page, meta, parse, SITE, REPO, DOC_PAGES } from './src/render.ts'
+import { sidebar } from './src/sidebar.ts'
 import { seoHead, seoPage, type SeoPage } from './src/seo.ts'
 import { UTILS } from './src/utils-data.ts'
-import { FW_PAGES, RIVALS } from './src/docs-landing.ts'
-import { KINDS } from './src/catalog.ts'
+import { RIVALS } from './src/docs-landing.ts'
+import { FW_PAGES, KINDS } from './src/catalog.ts'
 import { PRO } from './flags.mjs'
 
 const here = (path: string) => fileURLToPath(new URL(path, import.meta.url))
@@ -64,6 +65,22 @@ function site(): Plugin {
       if (id.startsWith('\0virtual:doc:')) return `export default ${JSON.stringify(docs[id.slice('\0virtual:doc:'.length)] ?? null)}`
       return null
     },
+    // Every docs page's text is fetched when the page is opened (DOCS in render.ts). An import in
+    // the wrong place would put it all back in the script every page loads, so that stops the build.
+    generateBundle(_, bundle) {
+      const files = Object.values(bundle).filter((f) => f.type === 'chunk')
+      const first = files.find((f) => f.isEntry && f.name === 'index')
+      const seen = new Set<string>()
+      const walk = (name: string) => {
+        const f = files.find((x) => x.fileName === name)
+        if (!f || seen.has(name)) return
+        seen.add(name)
+        const docs = f.moduleIds.filter((id) => /\/apps\/site\/(src\/(docs-(?!kit)|sidebar|seo|utils-data)|data\/)|\/registry\/docs\//.test(id))
+        if (docs.length) this.error(`The site's first script would carry ${docs.join(', ')}. Import it lazily, as DOCS in src/render.ts does.`)
+        f.imports.forEach(walk)
+      }
+      if (first) walk(first.fileName)
+    },
     // Dev: serve the shell for every route (the app renders it).
     configureServer(server) {
       server.middlewares.use((req, _res, next) => {
@@ -72,7 +89,7 @@ function site(): Plugin {
         next()
       })
     },
-    closeBundle() {
+    async closeBundle() {
       const out = here('dist')
       // Rollup calls this after a failed build too; leave the real error to be seen.
       if (!existsSync(join(out, 'index.html'))) return
@@ -116,9 +133,9 @@ function site(): Plugin {
         const group = path.startsWith('/utilities/') && path !== '/utilities/' ? 'Utilities' : path.startsWith('/compare/') ? 'Compare' : path.startsWith('/browse/') ? 'Browse' : FW_PAGES.some((f) => path === `/${f}/`) ? 'Frameworks' : path === '/' ? 'Home' : groupOf.get(path) || 'Docs'
         index.push({ u: path, t: title, d: description, g: group, x: plain(parts[0]).slice(0, 600), s: sections })
       }
-      const write = (path: string, file: string) => {
+      const write = async (path: string, file: string) => {
         const route = parse(path)
-        const m = meta(catalog as never, route)
+        const m = await meta(catalog as never, route)
         const seo = file === '404.html' ? null : seoPage(catalog as never, route, path, m)
         if (seo) shared.push(seo)
         // The share picture scripts/og.mjs drew for this page, or the site's own.
@@ -126,7 +143,7 @@ function site(): Plugin {
         const head = seo
           ? seoHead({ site: SITE, repo: REPO, page: seo, route, catalog: catalog as never, doc: route.page === 'detail' ? docs[route.slug] : undefined, image, modified: modifiedOf(path), markdown: route.page === 'detail' && !!docs[route.slug] })
           : '<meta name="robots" content="noindex">'
-        const body = page(catalog as never, route, route.page === 'detail' ? docs[route.slug] : route.page === 'for' ? docs['rating-summary'] : undefined)
+        const body = await page(catalog as never, route, route.page === 'detail' ? docs[route.slug] : route.page === 'for' ? docs['rating-summary'] : undefined)
         indexPage(path, m.description, body)
         const html = shell
           .replace('<meta name="twitter:card" content="summary_large_image">', () => `<meta name="twitter:card" content="summary_large_image">\n${head}`)
@@ -142,8 +159,8 @@ function site(): Plugin {
         mkdirSync(dirname(target), { recursive: true })
         writeFileSync(target, html)
       }
-      for (const path of routes) write(path, path === '/' ? 'index.html' : `${path.slice(1)}index.html`)
-      write('/404/', '404.html')
+      for (const path of routes) await write(path, path === '/' ? 'index.html' : `${path.slice(1)}index.html`)
+      await write('/404/', '404.html')
       writeFileSync(join(out, 'search.json'), JSON.stringify(index))
       // Markdown for every component (Copy Markdown, and for AI tools), plus an llms.txt index.
       for (const c of catalog) if (docs[c.slug]) writeFileSync(join(out, 'c', c.slug, 'index.md'), docs[c.slug].markdown)

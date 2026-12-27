@@ -6,6 +6,7 @@
 // - lastmod.json, from Git: the day each component last changed, for the sitemap and
 //   the pages' structured data.
 // Run `pnpm site-data` after committing.
+import './controllers.mjs'
 import { execFileSync } from 'node:child_process'
 import { writeFileSync, existsSync, readFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
@@ -48,6 +49,10 @@ const out = [...days.entries()]
     added: commits.flatMap((c) => c.added),
   }))
   .filter((d) => d.notes.length || d.added.length)
+
+// The files the Map and Scene functions pages both print and run.
+const own = Object.fromEntries(['day-night', 'ripples', 'sunflower'].map((n) => [n, readFileSync(join(root, `apps/playground/src/own/${n}.ts`), 'utf8').trimEnd()]))
+writeFileSync(join(root, 'apps/site/data/own.json'), JSON.stringify(own, null, 1) + '\n')
 
 const file = join(root, 'apps/site/data/changelog.json')
 writeFileSync(file, JSON.stringify(out, null, 1) + '\n')

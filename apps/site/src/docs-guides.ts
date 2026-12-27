@@ -2,7 +2,7 @@
 // others, each has a picture of what it explains, drawn in HTML and SVG so it pre-renders and
 // follows the theme. Code that differs by framework is one snippet per framework, switched by CSS.
 import { icon, fwMark, type IconName } from './icons'
-import { snippet, head, next, FW, faqList } from './docs-pages'
+import { snippet, head, next, FW, faqList } from './docs-kit'
 import { PAGE_FAQ } from './seo'
 import { registryUrl, registriesJson } from './render'
 import { UTILS, utilName } from './utils-data'

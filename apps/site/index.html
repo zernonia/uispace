@@ -32,6 +32,8 @@
     html.dataset.fw = fw
     const pm = pick(read('us-pm'), ['pnpm', 'npm', 'yarn', 'bun'], 'pnpm')
     html.dataset.pm = pm
+    // A page opened at a section is laid out in full first, so it lands on it (site.css).
+    if (location.hash) html.dataset.laid = ''
     // A customized theme: the stylesheet the theme panel made.
     const css = read('us-user-theme-css')
     if (css) {

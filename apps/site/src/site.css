@@ -1920,10 +1920,12 @@ h1.with-icon {
 
   & a {
     color: var(--accent-ink);
-    text-decoration: none;
+    text-decoration: underline;
+    text-decoration-color: var(--accent-line);
+    text-underline-offset: 3px;
 
     &:hover {
-      text-decoration: underline;
+      text-decoration-color: currentColor;
     }
   }
 }
@@ -10381,3 +10383,50 @@ html[data-fw="web"] [data-for-fw~="web"] .fw-yours) { display: inline-block; ani
 .hb-version { color: var(--ui-muted-foreground); font-size: 0.8125rem; }
 .hb-fws { display: inline-flex; gap: 6px; }
 :not(.dp-2) > .snippet + .snippet { margin-top: 12px; }
+
+/* A component's functions, in its API reference. */
+.fn-doc { display: grid; gap: 10px; min-width: 0; margin-top: 28px; scroll-margin-top: 24px; }
+.fn-doc > * { min-width: 0; margin: 0; }
+.fn-doc h4, .fn-doc h3 { font-size: 1rem; }
+.fn-doc h4 code, .fn-doc h3 code { padding: 0; border: 0; background: none; color: var(--ui-foreground); font-size: 1em; font-weight: 600; }
+.fn-sig { justify-self: start; max-width: 100%; color: var(--ui-muted-foreground); font-size: 0.8125rem; overflow-wrap: anywhere; }
+.fn-pictures { display: flex; flex-wrap: wrap; gap: 14px 22px; padding: 18px; border: 1px solid var(--ui-border); border-radius: 14px; background: var(--us-raised); }
+.fn-pictures figure { display: grid; justify-items: center; gap: 8px; width: 84px; margin: 0; color: var(--ui-muted-foreground); font-size: 0.8125rem; text-align: center; }
+.fn-pictures img { border-radius: 50%; }
+
+/* A controller's state, folded: it is long, and only for people writing their own markup. */
+.api-state { margin-top: 14px; }
+.api-state summary { display: flex; align-items: center; gap: 8px; width: fit-content; min-height: 32px; color: var(--ui-muted-foreground); cursor: pointer; list-style: none; }
+.api-state summary::-webkit-details-marker { display: none; }
+.api-state summary .i { width: 16px; rotate: -90deg; transition: rotate var(--us-spring-snappy-duration, 300ms) var(--us-spring-snappy, ease); }
+.api-state[open] summary .i { rotate: 0deg; }
+
+/* How core fits together (Core functions). */
+.cf-figure { display: grid; justify-items: center; gap: 6px; }
+.cf-row { display: grid; gap: 10px; width: 100%; }
+.cf-row.one { max-width: 320px; }
+.cf-row.four { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+.cf-box { display: grid; justify-items: center; gap: 4px; min-width: 0; padding: 14px 12px; border-radius: 14px; background: var(--us-raised); box-shadow: inset 0 0 0 1px var(--ui-border); color: inherit; text-align: center; text-decoration: none; transition: background-color 160ms; }
+a.cf-box:hover { background: var(--us-selected-bg); }
+.cf-box .i { width: 20px; color: var(--us-primary-ink); }
+.cf-box small { color: var(--ui-muted-foreground); font-size: 0.8125rem; }
+.cf-down { display: grid; justify-items: center; color: var(--ui-muted-foreground); font-size: 0.8125rem; }
+.cf-down::before, .cf-down::after { content: ''; width: 1px; height: 10px; background: var(--ui-border); }
+/* The API tables after a block of code. */
+.snippet + .api-table, .code + .api-table, figure + .api-table, .api-state .api-table { margin-top: 14px; }
+/* The live pictures on the Map and Scene functions pages (own-demos.ts). */
+.own-scene { position: relative; height: clamp(260px, 42vw, 400px); overflow: hidden; border-radius: 16px; background: var(--us-raised); border: 1px solid var(--ui-border); }
+.own-scene canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.own-map { gap: 12px; }
+.own-map-plot { aspect-ratio: 960 / 418; }
+.own-map svg { display: block; width: 100%; height: auto; }
+.own-map .land { fill: color-mix(in oklab, var(--ui-primary) 32%, var(--us-raised)); stroke: var(--us-raised); stroke-width: 0.6; transition: fill 0.15s; }
+.own-map .land:hover { fill: var(--ui-primary); }
+.own-map .night { fill: oklch(0.22 0.05 265 / 0.42); pointer-events: none; }
+.own-map .sun { fill: oklch(0.82 0.16 80); stroke: var(--us-raised); stroke-width: 2.5; pointer-events: none; }
+.own-map figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; }
+.own-map label { display: flex; flex: 0 1 300px; align-items: center; gap: 10px; white-space: nowrap; }
+.own-map input { flex: 1; min-width: 0; accent-color: var(--ui-primary); }
+/* Long reference lists far below the screen aren't laid out until they come near it, or until
+   someone jumps to a section (data-laid): a jump has to know how tall everything it passes is. */
+html:not([data-laid]) :is(#api-reference :is(.api-table, .fn-doc), .cf .fn-doc, .dp-notes) { content-visibility: auto; contain-intrinsic-block-size: auto 420px; overflow-clip-margin: 8px; }

@@ -468,6 +468,13 @@ function markdown(e, d) {
   if (d.keys.length) lines.push('| Key | Action |', '| --- | --- |', ...d.keys.map(([k, a]) => `| ${k} | ${a} |`), '')
   if (d.props.length) lines.push('## Props', '', '| Prop | Type | Default | Description |', '| --- | --- | --- | --- |', ...d.props.map((p) => `| ${p.name} | \`${p.type.replace(/\|/g, '\\|')}\` | ${p.default || '—'} | ${p.desc || ''} |`), '')
   if (d.events.length) lines.push('## Events', '', ...d.events.map((v) => `- \`${v.name}\` (\`${v.type}\`): ${v.desc}`), '')
+  if (d.controller) {
+    const c = d.controller
+    lines.push('## Controller', '', `\`${c.create}(props)\` from \`${c.from}\`: the behaviour without a framework. It has \`mount(el)\`, \`getState()\`, \`subscribe(listener)\` and \`destroy()\`${c.setters.length ? ', and a setter for each prop' : ''}.`, '')
+    if (c.actions.length) lines.push(...c.actions.map((a) => `- \`${a.name}\` (\`${a.sig}\`): ${a.text}`), '')
+    if (c.state.length) lines.push(`State: ${c.state.map((s) => `\`${s.name}\``).join(', ')}`, '')
+  }
+  if (d.functions.length) lines.push('## Functions', '', ...d.functions.flatMap((f) => [`### ${f.name}`, '', `\`${f.sig}\``, '', f.text, '', '```ts', f.code, '```', '']))
   if (d.faq.length) lines.push('## FAQ', '', ...d.faq.flatMap(([q, a]) => [`### ${q}`, '', a, '']))
   return lines.join('\n')
 }
@@ -480,7 +487,7 @@ function templateDoc(e) {
   const content = read(join(root, 'registry/generated-templates/content', `${e.slug}.ts`)).trim()
   const d = {
     name: '', live: false, intro: [`${e.blocks.length} sections art-directed as one product: a fictional brand with its own accent, scheme, type and copy, written so the page reads like a real launch rather than a block catalogue.`, `The page file sets the look on its \`main\` element (the brand's CSS variables and colour scheme) and imports everything it says from a content file beside it. Copy both, add the blocks it uses, then change the brand in one place and the words in the other. Every block still works on its own, so swap, reorder or drop them freely.`], install: install(e.scenes?.length ? 'three' : 'block', e.pro), anatomy: { tree: [], code: {} }, usage, content,
-    a11y: [], keys: [], demos: [], faq: [], props: [], events: [], slots: [], dataAttrs: [], cssVars: [], pairs: [], related: [], based: 'uispace blocks',
+    a11y: [], keys: [], demos: [], faq: [], props: [], events: [], slots: [], dataAttrs: [], cssVars: [], functions: [], pairs: [], related: [], based: 'uispace blocks',
   }
   d.markdown = [`# ${e.title}`, '', e.description, '', `Blocks, top to bottom: ${e.blocks.join(', ')}.`, '', '## Page (React)', '', '```tsx', usage.react, '```', '', '## content.ts', '', '```ts', content, '```', ''].join('\n')
   return d
@@ -488,6 +495,13 @@ function templateDoc(e) {
 
 export async function buildDocs(catalog) {
   const written = (await import(pathToFileURL(join(root, 'registry/docs/index.mjs')).href + `?t=${Date.now()}`)).default
+  const functions = (await import(pathToFileURL(join(root, 'registry/docs/functions.mjs')).href + `?t=${Date.now()}`)).default
+  // The avatars under Persona's examples, drawn here by the functions they are about.
+  const dist = (f) => import(pathToFileURL(join(root, 'packages/core/dist', f)).href)
+  const [persona, styles] = existsSync(join(root, 'packages/core/dist/components/persona.js')) ? await Promise.all([dist('components/persona.js'), dist('persona/styles.js')]) : []
+  const drawn = (look) => ({ src: persona.personaUri(persona.personaSvg({ ...look, variant: styles[look.variant] })), alt: [look.name, look.variant, ...Object.values(look.traits ?? {})].filter(Boolean).join(', '), label: look.variant ?? (Object.values(look.traits ?? {}).join(', ') || 'from the name') })
+  const file = join(root, 'apps/site/data/controllers.json')
+  const controllers = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {}
   const out = {}
   for (const e of catalog) {
     const doc = written[e.slug] ?? {}
@@ -562,6 +576,8 @@ export async function buildDocs(catalog) {
       slots,
       dataAttrs,
       cssVars,
+      controller: controllers[e.slug],
+      functions: (functions[e.slug] ?? []).map(({ show, ...f }) => ({ ...f, pictures: persona && show ? show.map(drawn) : [] })),
       pairs: doc.pairs ?? [],
       related: doc.related ?? [],
       based: doc.based ?? (e.kind === 'primitive' ? 'UI SDK' : e.kind === 'three' ? 'Three.js' : e.kind === 'webgl' ? 'WebGL' : 'anime.js'),

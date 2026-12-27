@@ -5,8 +5,8 @@
   "scripts": { "dev": "vite", "build": "vite build", "preview": "vite preview" },
   "dependencies": {
     "@ui-sdk/core": "0.1.0-beta.25",
-    "@uispace/core": "^0.3.0",
-    "@uispace/theme": "^0.3.0",
+    "@uispace/core": "^0.4.0",
+    "@uispace/theme": "^0.4.0",
     "animejs": "^5.1.0",
     "svelte": "^5.59.0"
   },

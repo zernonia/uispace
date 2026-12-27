@@ -74,8 +74,14 @@ export interface Doc {
   slots: { name: string; receives: string; desc: string }[]
   dataAttrs: { attr: string; part: string; values: string[] }[]
   cssVars: { name: string; part: string; default: string; type: string; setBy: 'component' | 'you'; desc: string }[]
+  controller?: { create: string; from: string; setters: string[]; actions: { name: string; sig: string; text: string }[]; state: { name: string; type: string; text: string }[] }
+  functions: { name: string; sig: string; text: string; code: string; pictures: { src: string; alt: string; label: string }[] }[]
   pairs: string[]
   related: string[]
   based: string
   markdown: string
 }
+
+/** The frameworks with a page of their own, by its address. */
+export const FW_PAGES = ['react', 'vue', 'svelte', 'solid', 'angular', 'web-components'] as const
+export type FwPage = (typeof FW_PAGES)[number]

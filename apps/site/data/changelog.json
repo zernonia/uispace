@@ -3,6 +3,12 @@
   "date": "2026-12-27",
   "notes": [
    {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "f043d05"
+   },
+   {
     "text": "One theme that sits beside any library: no reset touches it, Escape stays in the popup, checked with 29",
     "kind": "improved",
     "pro": false,

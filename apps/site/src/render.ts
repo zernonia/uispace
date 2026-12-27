@@ -1,24 +1,16 @@
 // Every page as an HTML string, from the catalogue alone: the build pre-renders each route
-// with these, and the browser re-renders with them when navigating.
-import { KINDS, FRAMEWORK_LABELS, kindOf, type Entry, type Kind, type Doc, type AnatomyNode } from './catalog'
-import { FW_PAGES, RIVALS, frameworkPage, comparePage, compareIndex, fwMeta, compareMeta, type FwPage } from './docs-landing'
-import { icon, fwMark, FW_DEFS, type IconName } from './icons'
+// with these, and the browser re-renders with them when navigating. The browse and component pages
+// are here; a docs page's text is fetched when it is opened (DOCS), so never import a docs-*.ts
+// file at the top of this one, except docs-kit.ts.
+import { KINDS, FRAMEWORK_LABELS, FW_PAGES, kindOf, type Entry, type FwPage, type Kind, type Doc, type AnatomyNode } from './catalog'
+import { icon, fwMark, type IconName } from './icons'
 import { PRO } from '../flags.mjs'
 import { sponsorCard } from './sponsors'
-import { introduction, themes, skill, accessibility, changelog, compatibility, packageSizes, faqList } from './docs-pages'
-import { philosophy } from './docs-philosophy'
-import { agents } from './docs-agents'
-import { styling, cssFrameworks, animation, composition, customization, typescript, datesAndTimes, serverRendering } from './docs-handbook'
-import { soundPage } from './docs-sound'
-import { cli, darkMode, utilities, forms, registry, llmsTxt, gettingStarted } from './docs-guides'
-import skillData from '../data/skill.json'
-import { utilPage, utilMeta, sidebarUtils } from './docs-utils'
-import { UTILS } from './utils-data'
 
 export const REPO = 'https://github.com/zernonia/uispace'
 export const SITE = 'https://uispace.dev'
 
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 export type Route =
   | { page: 'browse'; kind?: Kind; q?: string }
@@ -36,6 +28,9 @@ export type Route =
   | { page: 'animation' }
   | { page: 'composition' }
   | { page: 'customization' }
+  | { page: 'core-functions' }
+  | { page: 'map-functions' }
+  | { page: 'scene-functions' }
   | { page: 'typescript' }
   | { page: 'dates-and-times' }
   | { page: 'server-rendering' }
@@ -77,16 +72,16 @@ export function parse(path: string, search = ''): Route {
   if (parts[0] === 'preview' && parts[1]) return { page: 'preview', slug: parts[1] }
   if (parts[0] === 'installation') return { page: 'installation' }
   if (FW_PAGES.includes(parts[0] as FwPage) && !parts[1]) return { page: 'for', fw: parts[0] as FwPage }
-  if (parts[0] === 'compare') return !parts[1] ? { page: 'compare' } : RIVALS.some((r) => r.slug === parts[1]) ? { page: 'compare', slug: parts[1] } : { page: 'missing' }
+  if (parts[0] === 'compare') return parts[1] ? { page: 'compare', slug: parts[1] } : { page: 'compare' }
   if (parts[0] === 'pricing' && PRO) return { page: 'pricing' }
   if (parts[0] === 'ai') return { page: 'ai' }
-  if (parts[0] === 'utilities' && parts[1]) return UTILS.some((u) => u.slug === parts[1]) ? { page: 'util', slug: parts[1] } : { page: 'missing' }
+  if (parts[0] === 'utilities' && parts[1]) return { page: 'util', slug: parts[1] }
   if (DOC_PAGES.includes(parts[0] as never)) return { page: parts[0] as (typeof DOC_PAGES)[number] }
   return { page: 'missing' }
 }
 
 /** The Docs pages with no data of their own in the route, by their path segment. */
-export const DOC_PAGES = ['introduction', 'getting-started', 'philosophy', 'styling', 'css-frameworks', 'animation', 'composition', 'customization', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'agents', 'accessibility', 'changelog', 'compatibility', 'package-sizes', 'cli', 'dark-mode', 'sound', 'utilities', 'forms', 'registry', 'llms-txt'] as const
+export const DOC_PAGES = ['introduction', 'getting-started', 'philosophy', 'styling', 'css-frameworks', 'animation', 'composition', 'customization', 'core-functions', 'map-functions', 'scene-functions', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'agents', 'accessibility', 'changelog', 'compatibility', 'package-sizes', 'cli', 'dark-mode', 'sound', 'utilities', 'forms', 'registry', 'llms-txt'] as const
 
 export const href = {
   browse: (kind?: Kind) => (kind ? `/browse/${kind}/` : '/'),
@@ -97,13 +92,15 @@ export const href = {
 /** A kind's name for one of its entries, as it reads in a page title. */
 const KIND_NOUN: Partial<Record<Kind, string>> = { primitive: 'component', ui: 'component', animated: 'component', chart: 'chart', map: 'map', block: 'block', template: 'page template', three: 'Three.js scene', webgl: 'WebGL scene' }
 
-export function meta(catalog: Entry[], route: Route) {
+const NOT_FOUND = { title: 'Not found | uispace', description: 'This page does not exist.' }
+
+export async function meta(catalog: Entry[], route: Route): Promise<{ title: string; description: string }> {
   const count = catalog.length
   switch (route.page) {
     case 'detail':
     case 'preview': {
       const e = catalog.find((c) => c.slug === route.slug.split('--')[0])
-      if (!e) return { title: 'Not found | uispace', description: 'This page does not exist.' }
+      if (!e) return NOT_FOUND
       // What it is, in the words people search with ("tabs component for vue"), then what it does.
       const noun = KIND_NOUN[e.kind] ?? 'component'
       // "Area chart" is already a chart, and a "… landing page" only needs "template".
@@ -121,9 +118,9 @@ export function meta(catalog: Entry[], route: Route) {
       }
       break
     case 'for':
-      return fwMeta(route.fw, count)
+      return (await import('./docs-landing')).fwMeta(route.fw, count)
     case 'compare':
-      return compareMeta(route.slug)
+      return (await import('./docs-landing')).compareMeta(route.slug) ?? NOT_FOUND
     case 'installation':
       return { title: 'Installation | uispace', description: 'Add uispace components to a React, Vue, Svelte, Solid, Angular or Web Components project.' }
     case 'introduction':
@@ -142,6 +139,12 @@ export function meta(catalog: Entry[], route: Route) {
       return { title: 'Composition | uispace', description: 'Fill slots, wire components together with props and events, and learn composition from the blocks, in six frameworks.' }
     case 'customization':
       return { title: 'Customization | uispace', description: "Add a variant, change a component's markup, take updates with your edits kept, or build your own markup on a uispace controller." }
+    case 'core-functions':
+      return { title: 'Core functions | uispace', description: 'The plain functions uispace components are made of: controllers, springs, gestures, keys and charts. Each with its signature and a tested example.' }
+    case 'map-functions':
+      return { title: 'Map functions | uispace', description: 'Draw your own map from country shapes with d3-geo, or add layers to a MapLibre map that follows light and dark. Each function with a tested example.' }
+    case 'scene-functions':
+      return { title: 'Scene functions | uispace', description: 'Write your own WebGL shader or Three.js scene on the uispace engine: theme colours, pointer, reduced motion and one shared context, with live examples.' }
     case 'typescript':
       return { title: 'TypeScript | uispace', description: 'Typed component files for every framework: props, slots, event payloads and controller types, checked in strict mode.' }
     case 'dates-and-times':
@@ -168,11 +171,8 @@ export function meta(catalog: Entry[], route: Route) {
       return { title: 'Sound for UI components | uispace', description: 'Interface sounds for React, Vue, Svelte, Solid, Angular and Web Components in one call: three packs, no audio files, under 4 kB, and only uispace components are heard.' }
     case 'utilities':
       return { title: 'Utilities | uispace', description: 'useMagicKeys, useHotkey, useElementSize, useScroll, useSpring, useInertia, useLocalStorage, useDark and more, the same in React, Vue, Svelte, Solid, Angular and Web Components.' }
-    case 'util': {
-      const m = utilMeta(route.slug)
-      if (m) return m
-      break
-    }
+    case 'util':
+      return (await import('./docs-utils')).utilMeta(route.slug) ?? NOT_FOUND
     case 'forms':
       return { title: 'Forms | uispace', description: 'Use uispace with native forms, React Hook Form, VeeValidate, Angular reactive forms and more: primitives submit by name, components are controlled.' }
     case 'registry':
@@ -186,7 +186,7 @@ export function meta(catalog: Entry[], route: Route) {
     case 'pricing':
       return { title: 'Pricing | uispace', description: 'Free MIT core; Pro adds 90 WebGL and Three.js scenes and 40 page templates built on them, for $99 once.' }
     case 'missing':
-      return { title: 'Not found | uispace', description: 'This page does not exist.' }
+      return NOT_FOUND
   }
   return PRO
     ? { title: 'uispace · Animated UI for every framework', description: `${count} animated components, blocks and WebGL scenes for React, Vue, Svelte, Solid, Angular and Web Components. Copy them in and make them yours.` }
@@ -224,93 +224,6 @@ export const fwMarks = (cls = 'fw-row-marks') =>
 
 const KIND_ICON: Record<Kind, IconName> = { chart: 'chart', map: 'map', template: 'template', block: 'block', ui: 'ui', three: 'three', webgl: 'webgl', animated: 'animated', primitive: 'primitive' }
 export const kindIcon = (k: Kind) => icon(KIND_ICON[k])
-
-// ---------------------------------------------------------------- sidebar
-
-export function sidebar(catalog: Entry[], route: Route) {
-  const active = route.page === 'detail' ? route.slug : ''
-  const doc = (label: string, to: string, on: boolean, i: IconName) => `<a class="side-link" href="${to}"${on ? ' aria-current="page"' : ''}>${icon(i)}<span>${label}</span></a>`
-  const groups = KINDS.map((k) => {
-    // The primitives: UI SDK's, then uispace components that also come as parts.
-    const own = catalog.filter((c) => c.kind === k.id)
-    // Listed again under Primitives, linking to their Parts section; their own group stays the current one.
-    const also = k.id === 'primitive' ? catalog.filter((c) => c.parts) : []
-    // The count is the group's own, the same as on its page.
-    const items = [...own, ...also]
-    const open = route.page === 'browse' ? route.kind === k.id : own.some((i) => i.slug === active)
-    // uispace's own collapsible (UI SDK's, animated by @uispace/theme).
-    return `<ui-collapsible class="side-group" data-slot="collapsible" data-kind="${k.id}"${open ? ' default-open data-open' : ''}>
-      <ui-collapsible-trigger><button type="button" class="side-summary" data-slot="collapsible-trigger" aria-expanded="${open}"${open ? ' data-open' : ''}>${kindIcon(k.id)}<span>${k.label}</span><small>${own.length}</small></button></ui-collapsible-trigger>
-      <ui-collapsible-panel data-slot="collapsible-panel"${open ? ' data-open' : ' hidden'}><div class="side-items"><a class="side-item side-all" href="${href.browse(k.id)}"${route.page === 'browse' && route.kind === k.id ? ' aria-current="page"' : ''}>${icon('browse')}<span>All ${esc(k.label.toLowerCase())}</span><small>${own.length}</small></a>${items
-        .map((i) => `${i === also[0] ? '<p class="side-also">Also as parts</p>' : ''}${also.includes(i) ? `<a class="side-item" href="${href.detail(i.slug)}#parts" data-alias data-search="${esc(`${i.title} ${i.slug} ${k.label} parts`.toLowerCase())}">` : `<a class="side-item" href="${href.detail(i.slug)}" data-search="${esc(`${i.title} ${i.slug} ${k.label}`.toLowerCase())}"${i.slug === active ? ' aria-current="page"' : ''}>`}<span>${esc(i.title)}</span>${i.pro ? '<i class="tag-pro" data-slot="badge" data-variant="warning">PRO</i>' : ''}${i.parts ? '<i class="tag-parts" data-slot="badge" title="Also comes as parts">PARTS</i>' : ''}</a>`)
-        .join('')}</div></ui-collapsible-panel>
-    </ui-collapsible>`
-  }).join('')
-  // The utilities, one collapsible per group, like the component kinds above them.
-  const utilGroup = `<div class="side-docs-items">${doc('Overview', '/utilities/', route.page === 'utilities', 'utils')}</div>${sidebarUtils(route.page === 'util' ? route.slug : '')}`
-  return `${FW_DEFS}<div class="side-top">
-    <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="bm-ring" x="1.5" y="1.5" width="29" height="29" rx="8.5" fill="none" stroke="currentColor" stroke-width="3"/><g class="bm-orbit"><rect class="bm-tile" style="--i:0;--c:${FW_COLORS.react}" x="13.5" y="13.5" width="5" height="5" rx="1.5"/><rect class="bm-tile" style="--i:1;--c:${FW_COLORS.vue}" x="13.5" y="13.5" width="5" height="5" rx="1.5"/><rect class="bm-tile" style="--i:2;--c:${FW_COLORS.svelte}" x="13.5" y="13.5" width="5" height="5" rx="1.5"/><rect class="bm-tile" style="--i:3;--c:${FW_COLORS.solid}" x="13.5" y="13.5" width="5" height="5" rx="1.5"/><rect class="bm-tile" style="--i:4;--c:${FW_COLORS.angular}" x="13.5" y="13.5" width="5" height="5" rx="1.5"/><rect class="bm-tile" style="--i:5;--c:${FW_COLORS.web}" x="13.5" y="13.5" width="5" height="5" rx="1.5"/></g><rect class="bm-core" x="8" y="8" width="16" height="16" rx="4" fill="currentColor"/></svg><span class="brand-word"><span style="--i:0;--k:${FW_COLORS.react}">u</span><span style="--i:1;--k:${FW_COLORS.vue}">i</span><span style="--i:2;--k:${FW_COLORS.svelte}">s</span><span style="--i:3;--k:${FW_COLORS.solid}">p</span><span style="--i:4;--k:${FW_COLORS.angular}">a</span><span style="--i:5;--k:${FW_COLORS.web}">c</span><span style="--i:6;--k:${FW_COLORS.react}">e</span></span></a>
-    <a class="gh" data-slot="button" data-variant="outline" data-size="sm" href="${REPO}" data-hq-event="github_click" aria-label="GitHub repository"><span class="gh-icon" aria-hidden="true"></span>GitHub</a>
-  </div>
-  <button type="button" class="side-search-btn" id="side-search" data-palette aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K">${icon('search', 'search-icon')}<span>Search…</span><kbd data-slot="kbd" data-shortcut>⌘K</kbd></button>
-  <div class="side-fw"><span>Framework</span>${fwSwitch()}</div>
-  <nav class="side-nav" aria-label="Site">
-    <div class="side-section">
-      <p class="side-heading">Get started</p>
-      <div class="side-docs-items">
-        ${doc('Introduction', '/introduction/', route.page === 'introduction', 'info')}
-        ${doc('Installation', '/installation/', route.page === 'installation', 'install')}
-        ${doc('Getting started', '/getting-started/', route.page === 'getting-started', 'steps')}
-        ${doc('Philosophy', '/philosophy/', route.page === 'philosophy', 'compass')}
-        ${doc('CLI', '/cli/', route.page === 'cli', 'terminal')}
-        ${doc('Using with AI', '/ai/', route.page === 'ai', 'sparkles')}
-        ${doc('Changelog', '/changelog/', route.page === 'changelog', 'history')}
-        ${doc('Compatibility', '/compatibility/', route.page === 'compatibility', 'flask')}
-        ${doc('Package sizes', '/package-sizes/', route.page === 'package-sizes', 'scale')}
-        ${doc('shadcn/ui for all', '/compare/', route.page === 'compare', 'compass')}
-        ${PRO ? doc('Pricing', '/pricing/', route.page === 'pricing', 'pricing') : ''}
-      </div>
-    </div>
-    <p class="side-heading">Components</p>
-    ${groups}
-    <p class="side-heading">Utilities</p>
-    ${utilGroup}
-    <div class="side-section">
-      <p class="side-heading">Handbook</p>
-      <div class="side-docs-items">
-        ${doc('Styling', '/styling/', route.page === 'styling', 'palette')}
-        ${doc('CSS frameworks', '/css-frameworks/', route.page === 'css-frameworks', 'layers')}
-        ${doc('Themes and modes', '/themes/', route.page === 'themes', 'sun')}
-        ${doc('Dark mode', '/dark-mode/', route.page === 'dark-mode', 'scheme')}
-        ${doc('Animation', '/animation/', route.page === 'animation', 'animated')}
-        ${doc('Sound', '/sound/', route.page === 'sound', 'volume')}
-        ${doc('Composition', '/composition/', route.page === 'composition', 'puzzle')}
-        ${doc('Customization', '/customization/', route.page === 'customization', 'wrench')}
-        ${doc('Forms', '/forms/', route.page === 'forms', 'form')}
-        ${doc('TypeScript', '/typescript/', route.page === 'typescript', 'braces')}
-        ${doc('Dates and times', '/dates-and-times/', route.page === 'dates-and-times', 'calendar')}
-        ${doc('Server rendering', '/server-rendering/', route.page === 'server-rendering', 'server')}
-        ${doc('Accessibility', '/accessibility/', route.page === 'accessibility', 'a11y')}
-      </div>
-    </div>
-    <div class="side-section">
-      <p class="side-heading">For tools</p>
-      <div class="side-docs-items">
-        ${doc('Registry', '/registry/', route.page === 'registry', 'registry')}
-        ${doc('llms.txt', '/llms-txt/', route.page === 'llms-txt', 'markdown')}
-        ${doc('Agents', '/agents/', route.page === 'agents', 'bot')}
-        ${doc('Agent skill', '/skill/', route.page === 'skill', 'browse')}
-      </div>
-    </div>
-  </nav>
-  <div class="side-bottom">
-    ${PRO ? `<a class="side-pro" href="/pricing/">${icon('gem')} Get Pro <b>$99 lifetime</b></a>` : ''}
-    ${seg('Theme', 'theme-choice', [['light', 'Light', 'sun'], ['dark', 'Dark', 'moon'], ['system', 'Auto', 'monitor']], 'system', 'theme-switch')}
-    <button type="button" class="theme-custom" data-theme-panel-toggle aria-expanded="false" aria-controls="theme-panel">${icon('palette')}<span>Customize theme</span><i class="theme-dot" aria-hidden="true"></i></button>
-    <button type="button" class="theme-custom sound-switch" data-sound-switch data-sound="off" aria-pressed="false">${icon('volume')}<span>Sound</span><b data-sound-state>Off</b></button>
-    <div class="theme-panel" id="theme-panel" data-theme-panel role="dialog" aria-label="Theme" hidden></div>
-  </div>`
-}
 
 // ---------------------------------------------------------------- cards
 
@@ -419,7 +332,7 @@ const hero = (catalog: Entry[]) => `<div class="hero-wrap"><section class="hero"
 
 // ---------------------------------------------------------------- detail
 
-const table = (head: string[], rows: string[][], cls = '') =>
+export const table = (head: string[], rows: string[][], cls = '') =>
   `<div class="api-table${cls ? ` ${cls}` : ''}"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
 
 /** Inline docs text: `code`, **bold**, [[slug]] component links and [text](url) links. */
@@ -595,6 +508,17 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
     if (d.slots.length) sub('api-slots', 'Slots', 'slots', table(['Slot', 'Receives', 'What goes there'], d.slots.map((s) => [`<code>${s.name}</code>`, s.receives ? `<code>${esc(s.receives)}</code>` : '<span class="muted">content</span>', inline(s.desc, catalog)]), 'props'))
     if (d.dataAttrs.length) sub('api-data-attributes', 'Data attributes', 'attrs', table(['Attribute', 'On', 'Values'], d.dataAttrs.map((a) => [`<code>${a.attr}</code>`, a.part ? `<code class="part">${a.part}</code>` : '<span class="muted">root</span>', a.values.map((v) => `<code class="dflt">${esc(v)}</code>`).join(' ')])))
     if (d.cssVars.length) sub('api-css-variables', 'CSS variables', 'vars', table(['Variable', 'On', 'Type', 'Default', 'What it does'], d.cssVars.map((v) => [`<code>${v.name}</code>`, v.part ? `<code class="part">${v.part}</code>` : '<span class="muted">—</span>', `<span class="muted">${v.type}</span>`, v.default ? `<code class="dflt">${esc(v.default)}</code>` : '<span class="muted">—</span>', v.desc ? inline(v.desc, catalog) : v.setBy === 'component' ? '<span class="muted">Set by the component</span>' : '<span class="muted">Override in your CSS</span>'])))
+    if (d.controller) {
+      const c = d.controller, opts = d.props.filter((p) => p.required).map((p) => p.name)
+      const use = `import { ${c.create} } from '${c.from}'\n\nconst controller = ${c.create}({ ${opts.length ? `${opts.join(', ')} ` : ''}})${d.events[0] ? ` // the props above, and ${`on${d.events[0].name[0].toUpperCase()}${d.events[0].name.slice(1)}`}` : ' // the props above'}\ncontroller.mount(root)${c.state.length ? '\nconst stop = controller.subscribe(() => draw(controller.getState()))' : ''}\n\n// When it goes away\n${c.state.length ? 'stop()\n' : ''}controller.destroy()`
+      sub('api-controller', 'Controller', 'command', `<p class="section-lede">The behaviour, with no framework in it. Your copied file already does this; use it yourself for <a href="/customization/#own-markup">markup of your own</a>.${c.setters.length ? ` Each prop also has a setter, such as <code>${c.setters[0]}</code>.` : ''}</p>${codeBlock(use, `${e.slug}.ts`)}${c.actions.length ? table(['Action', 'Takes', 'What it does'], c.actions.map((a) => [`<code>${a.name}</code>`, `<code>${esc(a.sig)}</code>`, inline(a.text, catalog)]), 'props') : ''}${c.state.length ? `<details class="api-state"><summary>${icon('chevron')}What <code>getState()</code> gives you: ${c.state.length} ${c.state.length === 1 ? 'field' : 'fields'}</summary>${table(['Field', 'Type'], c.state.map((s) => [`<code>${s.name}</code>`, `<code>${esc(s.type)}</code>${s.text ? `<br><span class="muted">${inline(s.text, catalog)}</span>` : ''}`]))}</details>` : ''}`)
+    }
+    if (d.functions.length) sub('api-functions', 'Functions', 'braces', `<p class="section-lede">Plain functions from the same package. They need no framework, and most run on a server too.</p>${d.functions.map((f) => `<div class="fn-doc" id="fn-${f.name.split(',')[0]}">
+        <h4><code>${esc(f.name)}</code></h4><code class="fn-sig">${esc(f.sig)}</code>
+        <p>${inline(f.text, catalog)}</p>
+        ${codeBlock(f.code, `${e.slug}.ts`)}
+        ${f.pictures.length ? `<div class="fn-pictures">${f.pictures.map((x) => `<figure><img src="${esc(x.src)}" alt="${esc(x.alt)}" width="72" height="72" decoding="async"><figcaption>${esc(x.label)}</figcaption></figure>`).join('')}</div>` : ''}
+      </div>`).join('')}`)
     if (api.length) section('api-reference', 'API Reference', 'braces', api.join(''), apiKids)
     if (pairs.length) section('with-other-components', 'With other components', 'puzzle', `<p class="section-lede">Components that work well alongside ${esc(e.title.toLowerCase())}.</p>${grid(pairs)}`)
     if (relatedList.length) section('related', 'Related', 'blocks', `${grid(relatedList)}<p class="all-link"><a href="${href.browse(e.kind)}">All ${siblings.length} ${k.label}${icon('arrow')}</a></p>`)
@@ -651,147 +575,7 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
 
 // ---------------------------------------------------------------- docs pages
 
-const codeBlock = (code: string, label = '') => `<div class="snippet"${label === 'terminal' ? ' data-plain' : ''}>${label ? `<div class="snippet-head"><span>${icon(label === 'terminal' ? 'terminal' : 'file')}${label}</span><button type="button" class="snippet-copy" data-slot="button" data-variant="ghost" data-size="sm" data-copy-text="${esc(code)}">${icon('copy')}<span>Copy</span></button></div>` : ''}<pre class="code" tabindex="0"><code>${esc(code)}</code></pre></div>`
-
-// Each one met installing uispace into new and existing projects (Next.js, Vite, Nuxt, SvelteKit,
-// Solid, Angular, plain Vite) with the CLIs and by hand.
-const TROUBLE: [string, string][] = [
-  ["TypeScript: “Cannot find module or type declarations for side-effect import of '@uispace/theme'”", 'TypeScript 6 checks side-effect imports, and a stylesheet has no types. Load the theme from your global CSS instead, as the CLIs do: `@import "@uispace/theme";`. (Or declare `*.css` modules in a `.d.ts` file if you prefer the JavaScript import.)'],
-  ['npm: “ERESOLVE could not resolve” with maplibre-gl', 'The tile maps need MapLibre 5 (`@uispace/core` lists it as an optional peer), and MapLibre 6 is out. Install `maplibre-gl@5`. The registry pins it, so a fresh `add` does this for you.'],
-  ['shadcn-svelte: “$lib/components does not use an existing path alias defined in your tsconfig.json”', 'New SvelteKit projects extend `$app/tsconfig`, which shadcn-svelte can’t read yet. Add the paths yourself under `compilerOptions`: `"paths": { "$lib": ["./src/lib"], "$lib/*": ["./src/lib/*"] }`, then run `init` again.'],
-  ['SvelteKit 3: “$lib has been removed. Use #lib instead”', 'shadcn-svelte’s own components still import `$lib`. Keep it working with `alias: { $lib: \'src/lib\' }` in the `sveltekit()` options (vite.config.ts). uispace’s files import each other relatively, so they work either way.'],
-  ['shadcn-svelte stops at “Updates to your layout.css are required”', 'It asks before adding `@import "@uispace/theme";` to your stylesheet, even with `-y`. Answer Yes; nothing else in the file changes.'],
-  ['shadcn-svelte doesn’t find @uispace/… names', 'shadcn-svelte doesn’t read registry names yet: add an item by its URL, as each component page shows (`npx shadcn-svelte@latest add https://uispace.dev/r/shadcn-svelte/<slug>.json`).'],
-  ['Angular: “bundle initial exceeded maximum budget”', 'A tile map brings MapLibre (about 1 MB, 280 kB gzipped). Load the map with `@defer` so it isn’t in the first bundle, or raise the budget in angular.json.'],
-  ["A template or block builds with “Cannot find module '../../navbar'”", 'A template uses its blocks, and some blocks use other components (a photo grid uses the lightbox). The CLIs add them with the item; by hand, add the components the item’s JSON lists under `uses` (and a template’s `blocks`), each into `components/uispace/`.'],
-]
-
-export function installation() {
-  const steps = [
-    ['Install the core and theme', 'Behaviour lives in @uispace/core; the look in @uispace/theme. A component’s page lists anything else it needs under Installation (a primitive’s UI SDK package, @uispace/web for Web Components, three for a scene).', codeBlock('pnpm add @uispace/core @uispace/theme @ui-sdk/core animejs', 'terminal')],
-    ['Load the theme once', 'One stylesheet styles every component in every framework. It sits in cascade layers, so your own CSS always wins. Import it from your global stylesheet, as the CLI does: TypeScript 6 rejects a CSS import in a .ts entry file unless you declare it.', codeBlock(PRO ? '@import "@uispace/theme";\n/* WebGL and Three.js scenes */\n@import "@uispace/scenes/styles.css";\n/* Pro */\n@import "@uispace/pro/styles.css";' : '@import "@uispace/theme";\n/* WebGL and Three.js scenes */\n@import "@uispace/scenes/styles.css";', 'styles.css')],
-    ['Copy a component', 'Open any component, pick your framework and press Copy code. Each file is a thin adapter: it renders the template and wires the core controller.', codeBlock("import { SwipeDeck } from './components/uispace/swipe-deck'\n\n<SwipeDeck items={trips} onSwipe={(e) => console.log(e.direction)} />", 'App.tsx')],
-    ['Restyle with slots and variables', 'Every part has a data-slot and every motion a CSS variable, so you can change the look without touching behaviour.', codeBlock('[data-slot="swipe-deck-card"] {\n  border-radius: 28px;\n}\n:root {\n  --us-spring-bouncy-duration: 900ms;\n}', 'styles.css')],
-  ]
-  return `<div class="page doc">
-    <header class="page-head"><h1>Installation</h1><p class="lede">uispace works the same in React, Vue, Svelte, Solid, Angular and plain Web Components. Add components with the shadcn CLI, or in four steps by hand.</p></header>
-    <figure class="doc-figure" aria-label="How uispace fits together">
-      <div class="flow">
-        <div class="flow-node">${icon('command')}<b>@uispace/core</b><small>controllers · springs · gestures</small></div>
-        <div class="flow-arrow" aria-hidden="true"></div>
-        <div class="flow-node core">${fwMarks('fw-row-marks')}<b>your framework</b><small>a generated adapter per component</small></div>
-        <div class="flow-arrow" aria-hidden="true"></div>
-        <div class="flow-node">${icon('palette')}<b>@uispace/theme</b><small>one stylesheet, cascade layers</small></div>
-      </div>
-    </figure>
-    <section id="packages">
-      <h2 class="doc-subhead">${icon('package')}What you install</h2>
-      <p>uispace builds on <a href="https://ui-sdk.dev" rel="noopener">UI SDK</a>: its <code>@ui-sdk/*</code> packages are the accessible primitives (dialog, menu, select…) and the gestures and physics, and uispace themes them and adds its own components on top. So an installed component can bring packages from both. The CLI adds the ones an item needs; by hand, the component’s page lists them.</p>
-      ${table(['Package', 'What it is', 'When you get it'], [
-        ['<code>@uispace/theme</code>', 'The one stylesheet that styles everything, in cascade layers', 'Always, imported once'],
-        ['<code>@ui-sdk/core</code> and <code>@ui-sdk/&lt;framework&gt;</code>', 'UI SDK: the primitives, gestures and physics', 'Primitives bring their framework’s package; everything brings the core'],
-        ['<code>@uispace/core</code> and <code>animejs</code>', 'The behaviour of uispace’s own components, and the engine that runs their motion', 'Every UI component, chart, map, block and template'],
-        ['<code>@uispace/web</code>', 'The small base the Web Components build on', 'Web Components only'],
-        ['<code>@uispace/scenes</code> and <code>three</code>', 'The WebGL and Three.js engine', 'Three.js and WebGL scenes only'],
-        ['<code>maplibre-gl</code>', 'Street maps', 'The tile maps only'],
-      ])}
-      <p class="install-note">The component files you copy are the framework code: they don’t import <code>@uispace/react</code>, <code>@uispace/vue</code> and so on. Those packages hold the <a href="/utilities/">utilities</a> (<code>useSpring</code>, <code>useMagicKeys</code>…) and the <a href="/agents/">agent bridge</a>, for when you want them.</p>
-    </section>
-    <section class="doc-cli" id="cli">
-      <h2 class="doc-subhead">${icon('terminal')}With the shadcn CLI <small>React, Vue and Svelte</small></h2>
-      <p>uispace is a shadcn registry. One command adds a component, block or whole page template to <code>components/uispace/</code>, installs its packages and adds the theme to your CSS. Pick your framework in the sidebar.</p>
-      <ol class="mini-steps">
-        <li data-fw-code="react"><b>Add uispace to <code>components.json</code></b>, once per project:${codeBlock(registriesJson('react'), 'components.json')}</li>
-        <li data-fw-code="vue"><b>Add uispace to <code>components.json</code></b>, once per project:${codeBlock(registriesJson('vue'), 'components.json')}</li>
-        <li data-fw-code="react"><b>Add what you need</b>, by name:${codeBlock('npx shadcn@latest add @uispace/number-ticker @uispace/pricing-toggle', 'terminal')}</li>
-        <li data-fw-code="vue"><b>Add what you need</b>, by name:${codeBlock('npx shadcn-vue@latest add @uispace/number-ticker @uispace/pricing-toggle', 'terminal')}</li>
-        <li data-fw-code="svelte"><b>Add what you need</b> by its URL (shadcn-svelte doesn’t read <code>@uispace/</code> names yet):${codeBlock(`npx shadcn-svelte@latest add ${registryUrl('svelte', 'number-ticker')}`, 'terminal')}</li>
-        <li class="install-soon-item">A uispace CLI for Solid, Angular and Web Components is on the way. Until then, follow the steps below.</li>
-      </ol>
-      <p class="install-note">New to it? <a href="/getting-started/">Getting started</a> takes one component from this command to your own styles, motion and behaviour. Every component page has its own command under <b>Installation</b>. The whole registry is listed at ${CLI_FWS.map((f) => `<a data-fw-code="${f}" href="${registryUrl(f, 'registry')}"><code>${registryUrl(f, 'registry').replace(SITE, '')}</code></a>`).join('')}.</p>
-    </section>
-    <h2 class="doc-subhead">${icon('file')}By hand <small>every framework</small></h2>
-    <ol class="steps">${steps.map(([t, d, c], i) => `<li><span class="step-n">${i + 1}</span><div><h2>${icon((['install', 'palette', 'copy', 'sparkles'] as IconName[])[i])}${t}</h2><p>${d}</p>${c}</div></li>`).join('')}</ol>
-    <section id="troubleshooting">
-      <h2 class="doc-subhead">${icon('wrench')}Troubleshooting</h2>
-      <p>What came up installing uispace into fresh and existing projects in each framework, and the fix.</p>
-      ${faqList(TROUBLE)}
-    </section>
-    ${PRO ? `<div class="callout">${icon('gem')}<div><b>Pro components</b> need <code>@uispace/pro</code> (and <code>three</code> for the Three.js scenes). Every Pro component on a page shares one WebGL context, so you can use as many as you like. <a href="/pricing/">See pricing →</a></div></div>` : ''}
-  </div>`
-}
-
-// ---------------------------------------------------------------- AI and MCP
-
-const CLIENTS: [string, string, string][] = [
-  ['Claude Code', 'terminal', `claude mcp add --transport http uispace ${SITE}/mcp`],
-  ['Cursor', '.cursor/mcp.json', JSON.stringify({ mcpServers: { uispace: { url: `${SITE}/mcp` } } }, null, 2)],
-  ['VS Code', '.vscode/mcp.json', JSON.stringify({ servers: { uispace: { type: 'http', url: `${SITE}/mcp` } } }, null, 2)],
-  ['Windsurf', 'mcp_config.json', JSON.stringify({ mcpServers: { uispace: { serverUrl: `${SITE}/mcp` } } }, null, 2)],
-  ['Claude (web and desktop)', 'Connector URL', `${SITE}/mcp`],
-]
-
-export function ai() {
-  const flow = `<svg class="ai-flow" viewBox="0 0 880 200" role="img" aria-labelledby="ai-flow-title">
-    <title id="ai-flow-title">Your agent asks the uispace MCP server, which reads the registry and returns files to write into your project</title>
-    <defs><marker id="ai-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-    <g class="ai-node"><rect x="10" y="50" width="180" height="100" rx="16"/><text x="100" y="92" text-anchor="middle" class="t">Your AI agent</text><text x="100" y="116" text-anchor="middle" class="s">Claude Code, Cursor, VS Code</text></g>
-    <g class="ai-node accent"><rect x="350" y="50" width="180" height="100" rx="16"/><text x="440" y="92" text-anchor="middle" class="t">uispace MCP</text><text x="440" y="116" text-anchor="middle" class="s">search · get · setup</text></g>
-    <g class="ai-node"><rect x="690" y="50" width="180" height="100" rx="16"/><text x="780" y="92" text-anchor="middle" class="t">Your project</text><text x="780" y="116" text-anchor="middle" class="s">components/uispace/*</text></g>
-    <path class="ai-line" d="M195 85 H345" marker-end="url(#ai-arrow)"/><text x="270" y="74" text-anchor="middle" class="s">“add a pricing slider”</text>
-    <path class="ai-line back" d="M345 120 H195" marker-end="url(#ai-arrow)"/><text x="270" y="142" text-anchor="middle" class="s">files + install + usage</text>
-    <path class="ai-line" d="M535 100 H685" marker-end="url(#ai-arrow)"/><text x="610" y="88" text-anchor="middle" class="s">agent writes them</text>
-    <circle class="ai-pulse" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" path="M195 85 H345"/></circle>
-  </svg>`
-  const chat = `<div class="ai-chat" aria-label="Example conversation with an agent">
-    <div class="ai-msg you"><b>You</b><p>Add a usage-based pricing section to the landing page, in Vue.</p></div>
-    <div class="ai-msg tool"><b>${icon('plug')}search_components</b><p><code>pricing</code> → pricing-slider, pricing-toggle, pricing-compare</p></div>
-    <div class="ai-msg tool"><b>${icon('plug')}get_component</b><p><code>pricing-slider</code>, <code>vue</code> → 1 file, 3 packages, usage</p></div>
-    <div class="ai-msg agent"><b>Agent</b><p>Added <code>components/uispace/pricing-slider.vue</code>, installed <code>@uispace/core</code>, <code>@uispace/theme</code> and <code>animejs</code>, and placed it under the features section with your three tiers.</p></div>
-  </div>`
-  return `<div class="page doc ai-page">
-    <header class="page-head"><h1>Using with AI</h1><p class="lede">Your coding agent can find any uispace component, block or template and add it to your project in the right framework, without you copying a thing.</p></header>
-    <figure class="doc-figure">${flow}</figure>
-    <ol class="steps">
-      <li><span class="step-n">1</span><div><h2>${icon('plug')}Connect the MCP server</h2><p>It is remote: nothing to install. Add it to your agent once.</p>
-        <div class="ai-clients">${CLIENTS.map(([n, label, code]) => `<details class="ai-client" name="ai-client"${n === 'Claude Code' ? ' open' : ''}><summary>${esc(n)}${icon('chevron', 'faq-chevron')}</summary>${codeBlock(code, label)}</details>`).join('')}</div></div></li>
-      <li><span class="step-n">2</span><div><h2>${icon('bot')}Ask for what you want</h2><p>The server gives the agent three tools: <code>search_components</code>, <code>get_component</code> (files, packages, usage, props and events for your framework) and <code>get_setup</code>.</p>${chat}</div></li>
-      <li><span class="step-n">3</span><div><h2>${icon('copy')}Or copy a prompt</h2><p>Every page has a <b>Copy for AI</b> button. It copies a prompt with the component’s file, install command and usage in the framework you picked, ready to paste into any chat. If you changed props in Customize, the usage matches.</p></div></li>
-    </ol>
-    <a class="dp-banner" href="/skill/">${icon('sparkles')}<span><b>Teach your agent uispace</b><small>Add the uispace skill so Claude Code and other agents reach for these components on their own.</small></span>${icon('arrow')}</a>
-    <h2 class="doc-h2">${icon('package')}Registry and docs for tools</h2>
-    <div class="ai-cards">
-      <div class="ai-card"><b>shadcn CLI</b><p>React components and blocks are also shadcn registry items.</p>${codeBlock(`npx shadcn@latest add ${SITE}/r/pricing-slider.json`, 'terminal')}</div>
-      <div class="ai-card"><b>JSON registry</b><p>Every item, in every framework, as JSON your own tools can read.</p>${codeBlock(`${SITE}/r/index.json
-${SITE}/r/vue/pricing-slider.json`, 'URLs')}</div>
-      <div class="ai-card"><b>llms.txt and Markdown</b><p>An index for language models, and each page as plain Markdown.</p>${codeBlock(`${SITE}/llms.txt
-${SITE}/c/pricing-slider/index.md`, 'URLs')}</div>
-    </div>
-  </div>`
-}
-
-export function pricing(catalog: Entry[]) {
-  const free = catalog.filter((c) => !c.pro).length
-  const pro = catalog.filter((c) => c.pro && c.kind !== 'template').length
-  const proPages = catalog.filter((c) => c.pro && c.kind === 'template').length
-  return `<div class="page doc pricing">
-    <header class="page-head"><h1>Pricing</h1><p class="lede">The core is free and MIT. Pro is one payment for every WebGL and Three.js scene and every page template built on them, now and later.</p></header>
-    <div class="plans">
-      <article class="plan">
-        <h2>${icon('blocks')}Open source</h2>
-        <p class="price">Free <small>MIT</small></p>
-        <ul class="checks">${[`${free} components, blocks and templates`, 'All six frameworks', 'Theme with spring tokens', 'Use in commercial projects'].map((t) => `<li>${icon('check')}${t}</li>`).join('')}</ul>
-        <a data-slot="button" href="/">${icon('browse')}Browse components</a>
-      </article>
-      <article class="plan featured">
-        <h2>${icon('gem')}Pro <i class="tag-pro" data-slot="badge" data-variant="warning">PRO</i></h2>
-        <p class="price">$99 <small>once · lifetime updates</small></p>
-        <ul class="checks">${[`${pro} WebGL and Three.js scenes`, `${proPages} page templates on live scenes`, 'One shared WebGL context: any number per page', 'All six frameworks, full source', 'New scenes as they ship'].map((t) => `<li>${icon('check')}${t}</li>`).join('')}</ul>
-        <a data-slot="button" data-variant="solid" href="https://x.com/zernonia" data-checkout>${icon('gem')}Get Pro</a>
-      </article>
-    </div>
-  </div>`
-}
+export const codeBlock = (code: string, label = '') => `<div class="snippet"${label === 'terminal' ? ' data-plain' : ''}>${label ? `<div class="snippet-head"><span>${icon(label === 'terminal' ? 'terminal' : 'file')}${label}</span><button type="button" class="snippet-copy" data-slot="button" data-variant="ghost" data-size="sm" data-copy-text="${esc(code)}">${icon('copy')}<span>Copy</span></button></div>` : ''}<pre class="code" tabindex="0"><code>${esc(code)}</code></pre></div>`
 
 export function preview(catalog: Entry[], slug: string) {
   // Docs demos preview as <slug>--<demo>.
@@ -839,47 +623,57 @@ export function withToc(html: string) {
   return `${out.slice(0, open - 1).replace('class="page doc', 'class="page doc has-toc')}><div class="doc-body">${out.slice(open, close)}</div>${toc}</div>${out.slice(close + 6)}`
 }
 
-export function page(catalog: Entry[], route: Route, doc?: Doc) {
-  const html = pageBody(catalog, route, doc)
-  return TOC_PAGES.has(route.page) ? withToc(html) : html
+type Body = (catalog: Entry[], route: never, doc?: Doc) => string | undefined
+const body = <R extends Route>(fn: (catalog: Entry[], route: R, doc?: Doc) => string | undefined) => fn as Body
+
+/** The docs pages, each fetched with the file that holds it. */
+const DOCS: Partial<Record<Route['page'], () => Promise<Body>>> = {
+  installation: async () => (await import('./docs-install')).installation,
+  ai: async () => (await import('./docs-install')).ai,
+  pricing: async () => (await import('./docs-install')).pricing,
+  for: async () => { const m = await import('./docs-landing'); return body<Extract<Route, { page: 'for' }>>((c, r, d) => m.frameworkPage(c, r.fw, d)) },
+  compare: async () => { const m = await import('./docs-landing'); return body<Extract<Route, { page: 'compare' }>>((_, r) => (!r.slug ? m.compareIndex() : m.compareMeta(r.slug) && m.comparePage(r.slug))) },
+  introduction: async () => (await import('./docs-pages')).introduction,
+  themes: async () => (await import('./docs-pages')).themes,
+  accessibility: async () => (await import('./docs-pages')).accessibility,
+  skill: async () => { const [m, text] = await Promise.all([import('./docs-pages'), import('../data/skill.json')]); return () => m.skill(text.default.text) },
+  changelog: async () => (await import('./docs-changelog')).changelog,
+  compatibility: async () => (await import('./docs-measured')).compatibility,
+  'package-sizes': async () => (await import('./docs-measured')).packageSizes,
+  philosophy: async () => (await import('./docs-philosophy')).philosophy,
+  styling: async () => (await import('./docs-handbook')).styling,
+  'css-frameworks': async () => (await import('./docs-handbook')).cssFrameworks,
+  animation: async () => (await import('./docs-handbook')).animation,
+  composition: async () => (await import('./docs-handbook')).composition,
+  customization: async () => (await import('./docs-handbook')).customization,
+  typescript: async () => (await import('./docs-handbook')).typescript,
+  'dates-and-times': async () => (await import('./docs-handbook')).datesAndTimes,
+  'server-rendering': async () => (await import('./docs-handbook')).serverRendering,
+  'core-functions': async () => (await import('./docs-core')).coreFunctions,
+  'map-functions': async () => (await import('./docs-core')).mapFunctions,
+  'scene-functions': async () => (await import('./docs-core')).sceneFunctions,
+  agents: async () => (await import('./docs-agents')).agents,
+  sound: async () => (await import('./docs-sound')).soundPage,
+  'getting-started': async () => (await import('./docs-guides')).gettingStarted,
+  cli: async () => (await import('./docs-guides')).cli,
+  'dark-mode': async () => (await import('./docs-guides')).darkMode,
+  utilities: async () => (await import('./docs-guides')).utilities,
+  forms: async () => (await import('./docs-guides')).forms,
+  registry: async () => (await import('./docs-guides')).registry,
+  'llms-txt': async () => { const m = await import('./docs-guides'); return (c) => m.llmsTxt(c.length) },
+  util: async () => { const m = await import('./docs-utils'); return body<Extract<Route, { page: 'util' }>>((_, r) => m.utilMeta(r.slug) && m.utilPage(r.slug)) },
 }
 
-function pageBody(catalog: Entry[], route: Route, doc?: Doc) {
+/** Fetches a docs page's text ahead of time: a link calls it when it is pointed at. */
+export const warm = (route: Route) => void DOCS[route.page]?.().catch(() => {})
+
+export async function page(catalog: Entry[], route: Route, doc?: Doc): Promise<string> {
   switch (route.page) {
     case 'browse': return browse(catalog, route)
     case 'detail': return detail(catalog, route.slug, doc)
-    case 'installation': return installation()
-    case 'for': return frameworkPage(catalog, route.fw, doc)
-    case 'compare': return route.slug ? comparePage(route.slug) : compareIndex()
-    case 'pricing': return pricing(catalog)
-    case 'ai': return ai()
-    case 'introduction': return introduction(catalog)
-    case 'philosophy': return philosophy(catalog)
-    case 'styling': return styling()
-    case 'getting-started': return gettingStarted()
-    case 'css-frameworks': return cssFrameworks()
-    case 'animation': return animation()
-    case 'composition': return composition()
-    case 'customization': return customization()
-    case 'typescript': return typescript()
-    case 'dates-and-times': return datesAndTimes()
-    case 'server-rendering': return serverRendering()
-    case 'themes': return themes()
-    case 'skill': return skill(skillData.text)
-    case 'agents': return agents()
-    case 'accessibility': return accessibility(catalog)
-    case 'compatibility': return compatibility()
-    case 'package-sizes': return packageSizes()
-    case 'changelog': return changelog(catalog)
-    case 'cli': return cli()
-    case 'dark-mode': return darkMode()
-    case 'sound': return soundPage()
-    case 'utilities': return utilities()
-    case 'util': return utilPage(route.slug)
-    case 'forms': return forms()
-    case 'registry': return registry()
-    case 'llms-txt': return llmsTxt(catalog.length)
     case 'preview': return preview(catalog, route.slug)
-    default: return missing()
   }
+  const html = (await DOCS[route.page]?.())?.(catalog, route as never, doc)
+  if (!html) return missing()
+  return TOC_PAGES.has(route.page) ? withToc(html) : html
 }
