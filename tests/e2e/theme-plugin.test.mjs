@@ -25,7 +25,7 @@ afterAll(() => { process.chdir(was); rmSync(HOME, { recursive: true, force: true
 
 let n = 0
 /** A project with these files; `@name.tsx` is the registry's own. Returns its stylesheet. */
-const build = async (files, { options, css = full, from } = {}) => {
+const build = async (files, { options, css = full, from, relative, before } = {}) => {
   const dir = join(HOME, `p${n++}`), app = join(dir, 'app')
   mkdirSync(app, { recursive: true })
   writeFileSync(join(app, 'package.json'), '{}')
@@ -35,8 +35,9 @@ const build = async (files, { options, css = full, from } = {}) => {
     if (text === true) cpSync(join(REPO, 'registry/generated/react', name.split('/').pop()), to)
     else writeFileSync(to, text)
   }
+  before?.(dir)
   process.chdir(app)
-  return postcss([plugin(options)]).process(css, { from: from ? join(dir, from) : join(app, 'app.css') })
+  return postcss([plugin(options)]).process(css, { from: relative ?? (from ? join(dir, from) : join(app, 'app.css')) })
 }
 const rules = (css, name) => (css.match(new RegExp(`data-slot=["']?${name}\\b`, 'g')) ?? []).length
 
@@ -62,7 +63,19 @@ test('content reads a shared package, and a stylesheet in one brings its own', a
   const files = { 'app/a.tsx': "import '@uispace/core/dock'", 'ui/package.json': '{}', 'ui/kanban.tsx': true }
   assert.ok(!rules((await build(files)).css, 'kanban'))
   assert.ok(rules((await build(files, { options: { content: ['../ui/**/*.tsx'] } })).css, 'kanban'))
-  assert.ok(rules((await build(files, { from: 'ui/globals.css' })).css, 'kanban'))
+  assert.ok(rules((await build({ ...files, 'ui/globals.css': '' }, { from: 'ui/globals.css' })).css, 'kanban'))
+})
+
+test('a workspace package the app depends on is read too, and Turbopack’s relative path', async () => {
+  const files = { 'app/a.tsx': "import '@uispace/core/dock'", 'ui/package.json': '{ "name": "@acme/ui" }', 'ui/kanban.tsx': true, 'ui/globals.css': '' }
+  const { css } = await build(files, { before: (dir) => {
+    writeFileSync(join(dir, 'app/package.json'), '{ "dependencies": { "@acme/ui": "workspace:*" } }')
+    mkdirSync(join(dir, 'app/node_modules/@acme'), { recursive: true })
+    symlinkSync(join(dir, 'ui'), join(dir, 'app/node_modules/@acme/ui'))
+  } })
+  assert.ok(rules(css, 'kanban'))
+  const loose = await build(files, { relative: '../ui/globals.css' })
+  assert.ok(rules(loose.css, 'kanban'))
 })
 
 test('safelist keeps a component nothing mentions, with what its controller draws', async () => {

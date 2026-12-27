@@ -4,7 +4,7 @@
 // setup is the one the CSS frameworks page shows; the "without" rows are the same project with
 // the one line the page asks for left out, to show what it is for.
 // Usage: pnpm test:css [name…] [--local]   Writes apps/site/data/css-frameworks.json (all of them only).
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync, copyFileSync, readFileSync } from 'node:fs'
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, copyFileSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { execSync, spawn } from 'node:child_process'
 import { tmpdir } from 'node:os'
@@ -148,39 +148,54 @@ for (const [name, fw] of Object.entries(FW)) {
     console.log(name, 'BUILD FAILED', results[name].error.slice(-1500))
     continue
   }
-  const p = port++
-  const child = spawn('npx', ['vite', 'preview', '--port', String(p), '--strictPort'], { cwd: dir, stdio: 'ignore', detached: true })
-  await new Promise((r) => setTimeout(r, 2500))
-  const tab = await browser.newPage()
-  try {
-    await tab.goto(`http://127.0.0.1:${p}/`, { waitUntil: 'networkidle0' })
-    await new Promise((r) => setTimeout(r, 600))
-    results[name] = await tab.evaluate(() => {
-      const cs = (sel) => getComputedStyle(document.querySelector(sel))
-      const b = cs('#btn')
-      return {
-        button: { radius: b.borderRadius, padding: b.paddingLeft, bg: b.backgroundColor, height: b.height },
-        plain: cs('#plain [data-slot="stat-card"]').borderRadius,
-        styled: cs('#styled [data-slot="stat-card"]').borderRadius,
-        styledClass: document.querySelector('#styled [data-slot="stat-card"]').className,
-      }
-    })
-    const r = results[name]
-    const lock = JSON.parse(readFileSync(join(dir, 'package-lock.json'), 'utf8')).packages
-    Object.assign(r, {
-      label: fw.label, without: fw.without, version: lock[`node_modules/${fw.pkg}`]?.version,
-      // The theme kept: the button is rounded and padded. The class won: the card is square.
-      themed: parseFloat(r.button.radius) > 0 && parseFloat(r.button.padding) > 4,
-      wins: parseFloat(r.plain) > 0 && parseFloat(r.styled) === 0,
-    })
-  } catch (e) { results[name] = { error: String(e) } }
-  await tab.close()
-  try { process.kill(-child.pid) } catch {}
+  const look = async () => {
+    let out = {}
+    const p = port++
+    const child = spawn('npx', ['vite', 'preview', '--port', String(p), '--strictPort'], { cwd: dir, stdio: 'ignore', detached: true })
+    await new Promise((r) => setTimeout(r, 2500))
+    const tab = await browser.newPage()
+    try {
+      await tab.goto(`http://127.0.0.1:${p}/`, { waitUntil: 'networkidle0' })
+      await new Promise((r) => setTimeout(r, 600))
+      out = await tab.evaluate(() => {
+        const cs = (sel) => getComputedStyle(document.querySelector(sel))
+        const b = cs('#btn')
+        return {
+          button: { radius: b.borderRadius, padding: b.paddingLeft, bg: b.backgroundColor, height: b.height },
+          plain: cs('#plain [data-slot="stat-card"]').borderRadius,
+          styled: cs('#styled [data-slot="stat-card"]').borderRadius,
+          styledClass: document.querySelector('#styled [data-slot="stat-card"]').className,
+        }
+      })
+      const r = out
+      const lock = JSON.parse(readFileSync(join(dir, 'package-lock.json'), 'utf8')).packages
+      Object.assign(r, {
+        label: fw.label, without: fw.without, version: lock[`node_modules/${fw.pkg}`]?.version,
+        // The theme kept: the button is rounded and padded. The class won: the card is square.
+        themed: parseFloat(r.button.radius) > 0 && parseFloat(r.button.padding) > 4,
+        wins: parseFloat(r.plain) > 0 && parseFloat(r.styled) === 0,
+      })
+    } catch (e) { out = { error: String(e) } }
+    await tab.close()
+    try { process.kill(-child.pid) } catch {}
+    return out
+  }
+  results[name] = await look()
+  // The same project with the theme's plugin, in the PostCSS config it has or a new one.
+  const own = Object.keys(fw.files ?? {}).find((f) => f.startsWith('postcss.config'))
+  if (own) writeFileSync(join(dir, own), fw.files[own].replace('plugins: {', "plugins: { '@uispace/theme/postcss': {},"))
+  else writeFileSync(join(dir, '.postcssrc.json'), JSON.stringify({ plugins: { '@uispace/theme/postcss': {} } }))
+  const size = () => readdirSync(join(dir, 'dist/assets')).filter((f) => f.endsWith('.css')).reduce((n, f) => n + statSync(join(dir, 'dist/assets', f)).size, 0)
+  const whole = size()
+  try { sh('npx vite build') } catch (e) { console.log(name, 'WITH THE PLUGIN: BUILD FAILED', String(e.stdout ?? '') + String(e.stderr ?? '')) }
+  const slim = await look()
+  results[name].plugin = size() < whole / 5 && ['themed', 'wins', 'plain', 'styled'].every((k) => slim[k] === results[name][k]) && JSON.stringify(slim.button) === JSON.stringify(results[name].button)
+  console.log(`  ${results[name].plugin ? '✓' : '✗'} with the plugin: ${Math.round(whole / 1024)} kB, now ${Math.round(size() / 1024)} kB, ${results[name].plugin ? 'the same look' : `now ${JSON.stringify(slim)}`}`)
   console.log(`${results[name].themed && results[name].wins ? '✓' : '✗'} ${fw.label}: theme ${results[name].themed ? 'kept' : 'lost'}, class ${results[name].wins ? 'wins' : 'loses'} (${results[name].version})`)
   rmSync(dir, { recursive: true, force: true })
 }
 await browser.close()
-const ok = Object.values(results).filter((r) => !r.without).every((r) => r.themed && r.wins)
+const ok = Object.values(results).filter((r) => !r.without).every((r) => r.themed && r.wins) && Object.values(results).every((r) => r.plugin)
 console.log(ok ? 'Every setup keeps the theme and lets the class win.' : 'A setup failed.')
 if (!only.length) {
   const out = { checked: new Date().toISOString().slice(0, 10), uispace: V, results: Object.fromEntries(Object.entries(results).map(([k, r]) => [k, { label: r.label ?? FW[k].label, pkg: FW[k].pkg, version: r.version, without: r.without, themed: r.themed, wins: r.wins, error: r.error }])) }

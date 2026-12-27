@@ -40,7 +40,7 @@ In Nuxt it goes in `nuxt.config.ts`, under `postcss.plugins`. The import above s
 
 | Option | |
 | --- | --- |
-| `content` | Folders outside the app that hold components: `["../ui/src"]` |
+| `content` | Folders to read beside the app and the workspace packages it depends on: `["../shared/src"]` |
 | `safelist` | Components to keep when nothing in your code mentions them: `["kanban"]` |
 
 ## Docs

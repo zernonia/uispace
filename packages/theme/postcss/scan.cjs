@@ -118,13 +118,36 @@ const projectOf = (file) => {
   return null
 }
 
+const INSTALLED = /[\\/]node_modules[\\/]/
+/** The packages a project depends on that are linked, not installed. @param {string} root */
+const workspacePackages = (root) => {
+  const file = path.join(root, 'package.json')
+  if (!fs.existsSync(file)) return []
+  /** @type {any} */
+  let json
+  try { json = JSON.parse(fs.readFileSync(file, 'utf8')) } catch { return [] }
+  return Object.keys({ ...json.dependencies, ...json.devDependencies }).filter((name) => !name.startsWith('@uispace/')).flatMap((name) => {
+    for (let at = root; ; at = path.dirname(at)) {
+      const link = path.join(at, 'node_modules', name)
+      if (fs.existsSync(link)) { const real = fs.realpathSync(link); return INSTALLED.test(real + path.sep) ? [] : [real] }
+      if (at === path.dirname(at)) return []
+    }
+  })
+}
+
 /** @param {import('./index').Options} options @param {string} [from] The stylesheet being built. */
 function scan(options, from) {
   const cwd = process.cwd()
   const roots = new Set([cwd])
   // The stylesheet may live in a shared package, with the components (a shadcn monorepo does this).
-  const near = from && path.isAbsolute(from) && !/[\\/]node_modules[\\/]/.test(from) ? projectOf(from.split('?')[0]) : null
-  if (near && path.relative(cwd, near).startsWith('..') && !near.startsWith(__dirname.replace(/[\\/]postcss$/, ''))) roots.add(near)
+  // Turbopack gives its path from where the build runs.
+  const sheet = from ? path.resolve(cwd, from.split('?')[0]) : null
+  const near = sheet && fs.existsSync(sheet) && !INSTALLED.test(sheet) ? projectOf(sheet) : null
+  if (near) roots.add(near)
+  // Packages of the same workspace, which these depend on.
+  for (const root of roots) for (const dir of workspacePackages(root)) roots.add(dir)
+  // One inside another is read already.
+  for (const r of roots) if ([...roots].some((o) => o !== r && r.startsWith(o + path.sep))) roots.delete(r)
   for (const c of options.content ?? []) roots.add(path.resolve(cwd, c.replace(/[\\/]?\*.*$/, '')))
 
   /** @type {string[]} */

@@ -18,6 +18,7 @@ import { execFileSync, spawn } from 'node:child_process'
 import { createServer } from 'node:http'
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync, cpSync } from 'node:fs'
 import { join, dirname, resolve } from 'node:path'
+import { gzipSync } from 'node:zlib'
 import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import puppeteer from 'puppeteer-core'
@@ -301,9 +302,32 @@ const PROJECTS = [
 
 // ---------------------------------------------------------------- rendering
 
+/** Every uispace element's place and look, to hold two builds of a page against each other. */
+const looks = (page) => page.evaluate(() => [...document.querySelectorAll('[data-us], [data-us] *')].map((e) => {
+  const s = getComputedStyle(e), r = e.getBoundingClientRect()
+  return `${e.tagName.toLowerCase()}[${e.dataset.slot ?? ''}] ${['display', 'position', 'color', 'backgroundColor', 'borderTopWidth', 'borderTopLeftRadius', 'boxShadow', 'paddingTop', 'paddingLeft', 'gap', 'fontSize', 'fontWeight', 'lineHeight', 'cursor', 'fill', 'stroke', 'animationName'].map((k) => s[k]).join('|')}|${Math.round(r.width)}x${Math.round(r.height)}`
+}))
+
+/** The recommended setup: the theme's plugin, in the config the project has or in .postcssrc.json. */
+function usePlugin(p, dir) {
+  const ID = '@uispace/theme/postcss'
+  if (p.id === 'vue-nuxt') { edit(join(dir, 'nuxt.config.ts'), (t) => t.replace('defineNuxtConfig({', `defineNuxtConfig({\n  postcss: { plugins: { '${ID}': {} } },`)); return }
+  const own = ['postcss.config.mjs', 'postcss.config.js'].map((f) => join(dir, f)).find(existsSync)
+  if (!own) { writeJson(join(dir, '.postcssrc.json'), { plugins: { [ID]: {} } }); return }
+  edit(own, (t) => { const out = t.replace(/plugins:\s*\{/, `plugins: {\n    "${ID}": {},`); if (out === t) throw new Error(`${own}: no plugins to add to`); return out })
+}
+/** All the CSS a build wrote. */
+const cssOf = (dir) => {
+  let n = 0
+  const walk = (at) => { for (const e of readdirSync(at, { withFileTypes: true })) { const f = join(at, e.name); if (e.isDirectory()) { if (!/^(node_modules|server|cache|dev|types|src|ssr)$/.test(e.name)) walk(f) } else if (e.name.endsWith('.css')) n += gzipSync(readFileSync(f)).length } }
+  for (const d of ['dist', '.next/static', '.output/public', '.svelte-kit/output/client']) if (existsSync(join(dir, d))) walk(join(dir, d))
+  return +(n / 1024).toFixed(1)
+}
+
 async function render(browser, url) {
   const page = await browser.newPage()
   await page.setViewport({ width: 1280, height: 900 })
+  await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }])
   const errors = []
   page.on('pageerror', (e) => errors.push(String(e).slice(0, 240)))
   // Map tiles and web fonts come from third parties: their failures aren't the install's.
@@ -328,8 +352,9 @@ async function render(browser, url) {
     // The page gives the stat card a class: it lands on the card's root, as on any element.
     classed: !!document.querySelector('[data-slot="stat-card"].install-class'),
   }), MOUNTED).catch(() => ({ mounted: {}, blocks: 0, themed: false, classed: false, apart: false }))
+  const look = await looks(page).catch(() => [])
   await page.close()
-  return { status, errors, ...found }
+  return { status, errors, look, ...found }
 }
 
 // ---------------------------------------------------------------- run
@@ -386,11 +411,30 @@ for (const p of PROJECTS.filter((x) => !ONLY.length || ONLY.includes(x.id))) {
     ok = view.status === 200 && !view.errors.length && !missing.length && view.blocks === 11 && view.themed && view.classed && (view.apart || !/^shadcn/.test(p.via))
     log(`  ${ok ? '✓' : '✗'} Render: HTTP ${view.status}, ${MOUNTED.length - missing.length}/${MOUNTED.length} mounted, template ${view.blocks}/11 blocks, theme ${view.themed ? 'loaded' : 'missing'}, class on the root ${view.classed ? 'yes' : 'no'}${view.errors.length ? `, errors:\n      ${view.errors.join('\n      ')}` : ''}${missing.length ? `, missing: ${missing.join(', ')}` : ''}`)
   }
+  // Again with the theme's plugin: the same page, from a fraction of the CSS.
+  let plugin = null
+  if (ok) {
+    const before = cssOf(dir)
+    usePlugin(p, dir)
+    const [label, build] = p.steps(dir, name).at(-1)
+    const r = await build()
+    if (r.ok) {
+      const [cmd, list, cwd, env] = p.serve(dir, ++port, name)
+      const child = spawn(cmd, list, { cwd, env: { ...process.env, ...env }, stdio: 'ignore', detached: true })
+      let v
+      try { v = await render(browser, `http://127.0.0.1:${port}/`) } finally { try { process.kill(-child.pid) } catch {} }
+      const differ = v.look.length === view.look.length ? view.look.filter((l, i) => l !== v.look[i]).map((l) => `${l}\n        now ${v.look[view.look.indexOf(l)]}`) : [`${view.look.length} elements, now ${v.look.length}`]
+      plugin = { ok: v.status === 200 && !v.errors.length && !differ.length && cssOf(dir) < before / 2, css: [before, cssOf(dir)] }
+      log(`  ${plugin.ok ? '✓' : '✗'} With the plugin: ${before} kB of CSS, now ${plugin.css[1]} kB, ${v.look.length} elements, ${differ.length} differ${differ.length ? `\n      ${differ.slice(0, 6).join('\n      ')}` : ''}${v.errors.join('\n')}`)
+    } else { plugin = { ok: false }; log(`  ✗ With the plugin: ${label}\n${lastLines(r.out)}`) }
+    ok = plugin.ok
+  }
   results.push({
     id: p.id, framework: p.framework, state: p.state, stack: p.stack, via: p.via, ok,
     versions: Object.fromEntries(p.versions.map((v) => [v, version(dir, v)]).filter(([, v]) => v)),
     ...(p.workarounds ? { workarounds: p.workarounds } : {}),
     steps,
+    ...(plugin ? { plugin } : {}),
     ...(view ? { render: { status: view.status, mounted: Object.values(view.mounted).filter(Boolean).length, of: MOUNTED.length, blocks: view.blocks, errors: view.errors } } : {}),
   })
 }
