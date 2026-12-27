@@ -28,6 +28,21 @@ Its variables live on `[data-us]`:
 [data-us] { --ui-primary: var(--primary); }
 ```
 
+## Ship only the CSS you use (recommended)
+
+The theme covers every component. Its PostCSS plugin keeps the rules for the ones in your project and drops the rest, in development and in the build. Put it in `.postcssrc.json` at the root of your project, or add the line to the PostCSS config you have:
+
+```json
+{ "plugins": { "@uispace/theme/postcss": {} } }
+```
+
+In Nuxt it goes in `nuxt.config.ts`, under `postcss.plugins`. The import above stays as it is. The plugin is optional: without it you get the whole theme.
+
+| Option | |
+| --- | --- |
+| `content` | Folders outside the app that hold components: `["../ui/src"]` |
+| `safelist` | Components to keep when nothing in your code mentions them: `["kanban"]` |
+
 ## Docs
 
 Components, live previews and code for React, Vue, Svelte, Solid, Angular and Web Components: https://uispace.dev

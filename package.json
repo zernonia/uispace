@@ -28,6 +28,7 @@
     "trust": "node scripts/trust.mjs",
     "release": "node scripts/release.mjs",
     "check:shake": "node scripts/check-shake.mjs",
+    "check:picked": "node scripts/check-picked.mjs",
     "docs:packages": "node scripts/package-docs.mjs",
     "og": "node scripts/og.mjs",
     "getting-started": "node scripts/getting-started.mjs"

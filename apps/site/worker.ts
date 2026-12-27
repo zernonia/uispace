@@ -117,6 +117,7 @@ async function callTool(env: Env, origin: string, name: string, args: Json) {
       `# uispace in ${fw}`,
       `1. Install: npm install @uispace/core @uispace/theme animejs${fw === 'web' ? ' @uispace/web' : ''}`,
       "2. Import the theme once, in your app's entry file: import '@uispace/theme'. It styles only uispace components, so it is safe beside shadcn/ui, Nuxt UI, MUI and others. If uispace is the page's only library, or you write UI SDK primitives by hand, put data-us on <html> so the theme dresses the whole page.",
+      `   Recommended: ship only the CSS the project uses. ${fw === 'vue' ? "In Nuxt add postcss: { plugins: { '@uispace/theme/postcss': {} } } to nuxt.config.ts; with plain Vite" : 'In the project root'} create .postcssrc.json with { "plugins": { "@uispace/theme/postcss": {} } }, or add that plugin to the PostCSS config there is. Leave the theme import as it is.`,
       '3. Add components with get_component: write each file it returns (they go in components/uispace/). The files are yours to edit; behaviour lives in @uispace/core.',
       '4. Theme with CSS variables: --ui-primary, --ui-radius, --ui-background and friends. Add data-us-scheme="dark" to any element to force dark mode inside it.',
       `Docs: ${origin}/installation/`,

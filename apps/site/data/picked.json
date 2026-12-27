@@ -1,0 +1,57 @@
+{
+  "full": 140.9,
+  "sets": [
+    {
+      "name": "One button",
+      "slugs": [
+        "button"
+      ],
+      "gzip": 6
+    },
+    {
+      "name": "A form",
+      "slugs": [
+        "button",
+        "input",
+        "select",
+        "checkbox",
+        "switch",
+        "field",
+        "textarea"
+      ],
+      "gzip": 8.3
+    },
+    {
+      "name": "A landing page",
+      "slugs": [
+        "navbar",
+        "hero-product",
+        "logos-marquee",
+        "features-bento",
+        "pricing-toggle",
+        "testimonials-grid",
+        "faq-split",
+        "footer-columns"
+      ],
+      "gzip": 12.9
+    },
+    {
+      "name": "A dashboard",
+      "slugs": [
+        "sidebar",
+        "stat-card",
+        "area-chart",
+        "bar-chart",
+        "data-table",
+        "activity-feed",
+        "command",
+        "dialog",
+        "select",
+        "button",
+        "tabs",
+        "toaster"
+      ],
+      "gzip": 21.6
+    }
+  ]
+}

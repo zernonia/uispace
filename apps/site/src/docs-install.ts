@@ -1,7 +1,8 @@
 // Installation, Using with AI and Pricing.
 import type { Entry } from './catalog'
 import { icon, type IconName } from './icons'
-import { faqList } from './docs-kit'
+import { faqList, snippet } from './docs-kit'
+import picked from '../data/picked.json'
 import { PRO } from '../flags.mjs'
 import { CLI_FWS, SITE, codeBlock, esc, fwMarks, registriesJson, registryUrl, table } from './render'
 
@@ -9,6 +10,7 @@ import { CLI_FWS, SITE, codeBlock, esc, fwMarks, registriesJson, registryUrl, ta
 // Solid, Angular, plain Vite) with the CLIs and by hand.
 const TROUBLE: [string, string][] = [
   ["TypeScript: “Cannot find module or type declarations for side-effect import of '@uispace/theme'”", 'TypeScript 6 checks side-effect imports, and a stylesheet has no types. Load the theme from your global CSS instead, as the CLIs do: `@import "@uispace/theme";`. (Or declare `*.css` modules in a `.d.ts` file if you prefer the JavaScript import.)'],
+  ['A component has no styles in the build, with `@uispace/theme/postcss` on', 'The plugin found no mention of it. If your components live outside the app (a shared package), add that folder to `content`. If only data or a database names the component, add it to `safelist`.'],
   ['npm: “ERESOLVE could not resolve” with maplibre-gl', 'The tile maps need MapLibre 5 (`@uispace/core` lists it as an optional peer), and MapLibre 6 is out. Install `maplibre-gl@5`. The registry pins it, so a fresh `add` does this for you.'],
   ['shadcn-svelte: “$lib/components does not use an existing path alias defined in your tsconfig.json”', 'New SvelteKit projects extend `$app/tsconfig`, which shadcn-svelte can’t read yet. Add the paths yourself under `compilerOptions`: `"paths": { "$lib": ["./src/lib"], "$lib/*": ["./src/lib/*"] }`, then run `init` again.'],
   ['SvelteKit 3: “$lib has been removed. Use #lib instead”', 'shadcn-svelte’s own components still import `$lib`. Keep it working with `alias: { $lib: \'src/lib\' }` in the `sveltekit()` options (vite.config.ts). uispace’s files import each other relatively, so they work either way.'],
@@ -17,6 +19,35 @@ const TROUBLE: [string, string][] = [
   ['Angular: “bundle initial exceeded maximum budget”', 'A tile map brings MapLibre (about 1 MB, 280 kB gzipped). Load the map with `@defer` so it isn’t in the first bundle, or raise the budget in angular.json.'],
   ["A template or block builds with “Cannot find module '../../navbar'”", 'A template uses its blocks, and some blocks use other components (a photo grid uses the lightbox). The CLIs add them with the item; by hand, add the components the item’s JSON lists under `uses` (and a template’s `blocks`), each into `components/uispace/`.'],
 ]
+
+/** The plugin in the project's PostCSS config: the same file for every build tool, but Nuxt's. */
+const POSTCSS = `{
+  "plugins": {
+    "@uispace/theme/postcss": {}
+  }
+}`
+const NUXT = `export default defineNuxtConfig({
+  postcss: {
+    plugins: { '@uispace/theme/postcss': {} },
+  },
+})`
+const smaller = () => {
+  const rows = [...picked.sets.map((s) => ({ name: s.name, note: s.slugs.length === 1 ? '1 component' : `${s.slugs.length} components`, kb: s.gzip })), { name: 'Without the plugin', note: 'every component', kb: picked.full }]
+  return `<section id="css-size">
+      <h2 class="doc-subhead">${icon('palette')}Ship only the CSS you use <small>recommended</small></h2>
+      <p>The theme is one stylesheet for every component. Its PostCSS plugin keeps the rules for the components in your project and drops the rest when you build. Your <code>@import "@uispace/theme"</code> stays as it is.</p>
+      <figure class="doc-figure css-size" aria-label="Theme CSS a visitor downloads, gzipped">
+        <ul>${rows.map((r) => `<li${r.kb === picked.full ? ' data-full' : ''}><b>${r.name}</b><small>${r.note}</small><span class="css-size-bar" style="--w:${((r.kb / picked.full) * 100).toFixed(1)}%"></span><em>${Math.round(r.kb)} kB</em></li>`).join('')}</ul>
+        <figcaption>Theme CSS a visitor downloads, minified and gzipped.</figcaption>
+      </figure>
+      <p data-fw-code="vue">In Nuxt, add it to <code>nuxt.config.ts</code>. With plain Vite, put it in <code>.postcssrc.json</code>, at the root of your project.</p>
+      ${(['react', 'svelte', 'solid', 'angular', 'web'] as const).map((f) => `<p data-fw-code="${f}">Add it to <code>.postcssrc.json</code>, at the root of your project. If you already have a PostCSS config, add the one line to that.</p>`).join('')}
+      <div data-fw-code="vue">${snippet(NUXT, 'nuxt.config.ts')}</div>
+      ${snippet(POSTCSS, '.postcssrc.json')}
+      <p class="install-note" data-fw-code="react">Next.js turns off its own PostCSS defaults (prefixes and fallbacks for old browsers) once a project has a config. If you need them, <a href="https://nextjs.org/docs/pages/guides/post-css" rel="noopener">list them beside it</a>.</p>
+      <p class="install-note">Add or remove a component and the stylesheet follows, in development too. The plugin is optional: without it everything works, with the whole theme. Two options, for unusual projects: <code>content</code> lists folders outside your app that hold components (<code>["../ui/src"]</code>), and <code>safelist</code> names components to keep when nothing in your code mentions them (<code>["kanban"]</code>).</p>
+    </section>`
+}
 
 export function installation() {
   const steps = [
@@ -64,6 +95,7 @@ export function installation() {
     </section>
     <h2 class="doc-subhead">${icon('file')}By hand <small>every framework</small></h2>
     <ol class="steps">${steps.map(([t, d, c], i) => `<li><span class="step-n">${i + 1}</span><div><h2>${icon((['install', 'palette', 'copy', 'sparkles'] as IconName[])[i])}${t}</h2><p>${d}</p>${c}</div></li>`).join('')}</ol>
+    ${smaller()}
     <section id="troubleshooting">
       <h2 class="doc-subhead">${icon('wrench')}Troubleshooting</h2>
       <p>What came up installing uispace into fresh and existing projects in each framework, and the fix.</p>

@@ -5,6 +5,7 @@ import type { Entry } from './catalog'
 import { icon, fwMark, type IconName } from './icons'
 import { snippet, head, next, FW } from './docs-kit'
 import bundle from '../data/bundle.json'
+import picked from '../data/picked.json'
 
 const h2 = (i: IconName, t: string, id: string) => `<h2 class="doc-h2" id="${id}">${icon(i)}${t}</h2>`
 const p = (t: string) => `<p class="dp-p">${t}</p>`
@@ -345,7 +346,7 @@ export function philosophy(catalog: Entry[]) {
     </ul>
     ${sizes()}
     ${p('<code>pnpm check:shake</code> bundles these imports with esbuild, fails if one pulls in something it shouldn\'t (a utility bringing <code>Motion</code>, one controller bringing another), and rejects any top-level call in a package without a pure annotation. It runs in <code>pnpm release:check</code>, and the numbers on this page come from its last run. Rolldown, the bundler inside Vite, gives the same sizes.')}
-    <div class="ph-note">${icon('palette')}<div><b>The stylesheet is the exception.</b><p>Bundlers can\'t tree-shake CSS, so <code>@uispace/theme</code> is one stylesheet for everything: ${kb(bundle.theme.bytes)} kB minified, ${kb(bundle.theme.gzip)} kB gzipped, downloaded once and cached. Its files are importable one by one (<code>@uispace/theme/tokens.css</code>…), but they are cut by area rather than by component, so the whole theme is the supported way to load it.</p></div></div>
+    <div class="ph-note">${icon('palette')}<div><b>The stylesheet needs one line of help.</b><p>Bundlers can\'t tree-shake CSS, so <code>@uispace/theme</code> comes whole: ${kb(bundle.theme.bytes)} kB minified, ${kb(bundle.theme.gzip)} kB gzipped. Its <a href="/installation/#css-size">PostCSS plugin</a> does the shaking instead: it keeps the rules for the components in your project, in their original order, so a landing page ships about ${Math.round(picked.sets[2].gzip)} kB.</p></div></div>
 
     ${h2('scale', 'Choices we made on purpose', 'choices')}
     <div class="dp-ideas">${choices.map(([i, t, d]) => `<div class="dp-idea"><span class="dp-idea-icon">${icon(i)}</span><b>${t}</b><p>${d}</p></div>`).join('')}</div>

@@ -30,6 +30,8 @@
   "files": [
     "src",
     "dist",
+    "postcss.cjs",
+    "postcss",
     "README.md"
   ],
   "style": "./src/index.css",
@@ -37,6 +39,10 @@
     ".": "./dist/index.css",
     "./index.css": "./dist/index.css",
     "./scoped": "./dist/index.css",
+    "./postcss": {
+      "types": "./postcss/index.d.ts",
+      "default": "./postcss.cjs"
+    },
     "./*.css": "./src/*.css",
     "./package.json": "./package.json"
   },
@@ -48,7 +54,8 @@
     "@ui-sdk/core": ">=0.1.0-beta.24"
   },
   "devDependencies": {
-    "@ui-sdk/core": "0.1.0-beta.24"
+    "@ui-sdk/core": "0.1.0-beta.24",
+    "postcss": "^8.5.0"
   },
   "publishConfig": {
     "access": "public"

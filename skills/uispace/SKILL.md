@@ -68,6 +68,10 @@ The CLI writes the file, installs the packages and adds the theme import.
    a `.ts` entry file fails TypeScript 6 without a declaration). It styles only uispace
    components, so it is safe beside shadcn/ui, Nuxt UI, MUI and other libraries. If uispace is the
    only library on the page, or you write UI SDK primitives by hand, put `data-us` on `<html>`.
+   Recommended, once per project: add `"@uispace/theme/postcss": {}` to the PostCSS plugins
+   (`.postcssrc.json`; in Nuxt `postcss.plugins` in nuxt.config.ts), so the build keeps only the
+   CSS of the components in the project. Leave the import as it is. If a component then has no
+   styles, list its folder in `content` or its slug in `safelist`.
 3. Write the item's files at their `path`, exactly as given, then do the same for every slug in
    its `uses` (and a template's `blocks`): those are the uispace components its files import.
 4. Use it with the props and events from its page.

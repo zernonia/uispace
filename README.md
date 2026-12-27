@@ -70,6 +70,12 @@ npx shadcn-vue@latest add @uispace/number-ticker   # Vue
 npx shadcn-svelte@latest add https://uispace.dev/r/shadcn-svelte/number-ticker.json
 ```
 
+**Ship only the CSS you use (recommended).** The theme covers every component; this plugin keeps the rules for yours. Put it in `.postcssrc.json` (in Nuxt, under `postcss.plugins` in `nuxt.config.ts`). Nothing else changes:
+
+```json
+{ "plugins": { "@uispace/theme/postcss": {} } }
+```
+
 **Solid, Angular and Web Components.** Copy the files from `https://uispace.dev/r/<framework>/<slug>.json` (`solid`, `angular` or `web`), or follow the steps on the component's page. The [installation guide](https://uispace.dev/installation/) covers every framework.
 
 Then use it like any component of your own:
