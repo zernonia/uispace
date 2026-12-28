@@ -602,7 +602,7 @@
  "media-upload": {
   "w": 705,
   "h": 452,
-  "hash": "c941215c8e8654b1"
+  "hash": "373bfce602a6803f"
  },
  "member-list": {
   "w": 790,
@@ -955,9 +955,9 @@
   "hash": "93f5517c4063e38f"
  },
  "sidebar": {
-  "w": 730,
-  "h": 452,
-  "hash": "7df832f43dadc2da"
+  "w": 790,
+  "h": 416,
+  "hash": "4e5bf47ade215958"
  },
  "signature-pad": {
   "w": 798,
