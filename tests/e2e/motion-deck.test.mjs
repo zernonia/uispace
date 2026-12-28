@@ -140,11 +140,24 @@ for (const fw of FRAMEWORKS) {
     assert.equal(await b.page.$eval('[data-slot=lightbox-caption]', (e) => e.textContent), 'Fjord')
     assert.equal(await b.page.$$eval('#lightbox [data-id=fjord] [data-slot=lightbox-tile]', (l) => l.length), 0)
     assert.equal(await lastLog(), 'Opened Fjord')
+    // Nothing on the page is over it, whatever its z-index; and focus is inside, and stays.
+    assert.deepEqual(await b.page.evaluate(() => {
+      const over = Object.assign(document.createElement('div'), { id: 'over' })
+      over.style.cssText = 'position:fixed;inset:0;z-index:2147483647'
+      document.body.append(over)
+      const hit = [[5, 5], [innerWidth - 5, innerHeight / 2], [innerWidth / 2, innerHeight / 2]].map(([x, y]) => !!document.elementFromPoint(x, y)?.closest('[data-slot=lightbox-overlay]'))
+      over.remove()
+      const r = document.querySelector('[data-slot=lightbox-overlay]').getBoundingClientRect()
+      return [...hit, r.width === document.documentElement.clientWidth, r.height === innerHeight]
+    }), [true, true, true, true, true])
+    await b.page.keyboard.press('Tab')
+    assert.equal(await b.page.evaluate(() => document.activeElement.dataset.slot), 'lightbox-close')
 
     await b.page.keyboard.press('Escape')
     await settle()
     assert.equal(await b.page.$$eval('[data-slot=lightbox-overlay]', (l) => l.length), 0)
     assert.equal(await lastLog(), 'Closed Fjord')
+    assert.equal(await b.page.evaluate(() => document.activeElement.closest('[data-id]')?.dataset.id), 'fjord', 'focus goes back to its tile')
 
     // Drag the open photo away to close it.
     const moss = await rect('#lightbox [data-id=moss]')

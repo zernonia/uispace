@@ -45,7 +45,7 @@ export function Lightbox(props: LightboxProps) {
         ))}
       </div>
       {state.isOpen ? (
-        <div data-slot="lightbox-overlay">
+        <div data-slot="lightbox-overlay" role="dialog" aria-modal="true" aria-label={state.current.title}>
           <div data-slot="lightbox-backdrop" aria-hidden="true" onClick={() => controller.close()}></div>
           <figure data-slot="lightbox-photo" style={{ '--lightbox-color': state.current.color } as CSSProperties}>
             {state.current.src ? (

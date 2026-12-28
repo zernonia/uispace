@@ -44,7 +44,7 @@
     {/each}
   </div>
   {#if view.isOpen}
-    <div data-slot="lightbox-overlay">
+    <div data-slot="lightbox-overlay" role="dialog" aria-modal="true" aria-label={view.current.title}>
       <div data-slot="lightbox-backdrop" aria-hidden="true" onclick={() => controller.close()}></div>
       <figure data-slot="lightbox-photo" style:--lightbox-color={view.current.color}>
         {#if view.current.src}

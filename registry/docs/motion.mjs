@@ -72,7 +72,7 @@ export default {
   },
   lightbox: {
     intro: ['A grid of photos where one opens by growing out of its tile. Drag it away (or press Escape) and it shrinks back into place.'],
-    a11y: ['Tiles are buttons labelled with the photo title; the open photo has a close button and Escape closes it.'],
+    a11y: ['Tiles are buttons labelled with the photo title; the open photo is a modal dialog over the whole page: focus moves to its close button, Escape closes it, and focus goes back to the tile.'],
     keys: [['Enter / Space', 'Open the focused photo'], ['Escape', 'Close']],
     props: { items: ['', 'Photos: `id`, `title` and `src` or `color`.'] },
     events: { openChange: 'When a photo opens or closes.' },

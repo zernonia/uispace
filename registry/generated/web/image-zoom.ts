@@ -1,5 +1,5 @@
 // Generated from registry/image-zoom/image-zoom.spec.mjs: edit the spec, then run `pnpm generate`.
-// Hover an image and a lens magnifies what is under the pointer; scroll to change the zoom. Hold on touch.
+// Hover an image and a lens magnifies what is under the pointer; scroll to change the zoom, click to put it away. Hold on touch.
 // <us-image-zoom>: set `src`, `alt`, `zoom` as properties, listen for  (the event's detail).
 import { createImageZoom } from '@uispace/core/image-zoom'
 import { attr, text, toggle } from '@uispace/web/render'

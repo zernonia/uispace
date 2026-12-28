@@ -3,7 +3,9 @@
 // out while that item is open) and, while open, a fixed overlay with the enlarged
 // [data-slot=lightbox-photo]. Opening grows the photo out of the tile; closing (Escape,
 // the backdrop, or dragging the photo away) shrinks it back into the tile's place before
-// the tile returns. The photo lives in a fixed overlay, so no container clips the flight.
+// the tile returns. The photo lives in a fixed overlay, so no container clips the flight, and
+// the overlay in the browser's top layer, so nothing on the page shows over it, whatever its
+// z-index and wherever the lightbox sits.
 import { animate } from 'animejs'
 import { timing } from '../motion'
 import { bindDragDismiss } from '../gestures/dismiss'
@@ -127,8 +129,22 @@ export function createLightbox<T extends LightboxItem>(options: LightboxOptions<
   }
   const part = (slot: string) => root?.querySelector<HTMLElement>(`[data-slot="${slot}"]`) ?? null
   const cell = (id: string) => root?.querySelector<HTMLElement>(`[data-slot="lightbox-cell"][data-id="${CSS.escape(id)}"]`) ?? null
+  // First in line on the window, so Escape closes the photo and not a dialog around it.
   const onKey = (e: KeyboardEvent) => {
-    if (e.key === 'Escape') void api.close()
+    if (e.key === 'Escape') {
+      e.stopPropagation()
+      void api.close()
+    } else if (e.key === 'Tab') {
+      // Close is the one control there is.
+      e.preventDefault()
+      part('lightbox-close')?.focus()
+    }
+  }
+  /** Over everything on the page, unless --lightbox-position keeps it in a container. */
+  const raise = (el: HTMLElement | null) => {
+    if (!el?.showPopover || getComputedStyle(el).position !== 'fixed') return
+    el.popover = 'manual'
+    el.showPopover()
   }
 
   const api: Lightbox<T> = {
@@ -156,6 +172,8 @@ export function createLightbox<T extends LightboxItem>(options: LightboxOptions<
       busy = true
       commit({ isOpen: true, current: item })
       await flush()
+      raise(part('lightbox-overlay'))
+      part('lightbox-close')?.focus({ preventScroll: true })
       const photo = part('lightbox-photo')
       if (photo) {
         const base = photo.getBoundingClientRect()
@@ -169,7 +187,7 @@ export function createLightbox<T extends LightboxItem>(options: LightboxOptions<
           if (state.isOpen && photo.isConnected) undrag = bindDragDismiss(photo, { backdrop: part('lightbox-backdrop'), onDismiss: () => void api.close() })
         })
       }
-      document.addEventListener('keydown', onKey)
+      window.addEventListener('keydown', onKey, true)
       busy = false
       opts.onOpenChange?.({ item, open: true })
     },
@@ -178,7 +196,7 @@ export function createLightbox<T extends LightboxItem>(options: LightboxOptions<
       busy = true
       undrag?.()
       undrag = undefined
-      document.removeEventListener('keydown', onKey)
+      window.removeEventListener('keydown', onKey, true)
       const photo = part('lightbox-photo')
       const to = cell(state.current.id)?.getBoundingClientRect()
       if (photo && to) {
@@ -200,13 +218,16 @@ export function createLightbox<T extends LightboxItem>(options: LightboxOptions<
         // The tile is hidden while open; its cell has the same box, and CSS gives tiles one radius.
         await travel(photo, base, box(now, radius), box(to, tileRadius), true)
       }
+      const back = part('lightbox-overlay')?.contains(document.activeElement)
       commit({ isOpen: false })
+      await flush()
+      if (back) cell(state.current.id)?.querySelector<HTMLElement>('[data-slot="lightbox-tile"]')?.focus({ preventScroll: true })
       busy = false
       opts.onOpenChange?.({ item: state.current, open: false })
     },
     destroy() {
       undrag?.()
-      document.removeEventListener('keydown', onKey)
+      window.removeEventListener('keydown', onKey, true)
     },
   }
   return api

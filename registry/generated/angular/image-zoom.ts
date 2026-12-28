@@ -1,5 +1,5 @@
 // Generated from registry/image-zoom/image-zoom.spec.mjs: edit the spec, then run `pnpm generate`.
-// Hover an image and a lens magnifies what is under the pointer; scroll to change the zoom. Hold on touch.
+// Hover an image and a lens magnifies what is under the pointer; scroll to change the zoom, click to put it away. Hold on touch.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { createImageZoom } from '@uispace/core/image-zoom'

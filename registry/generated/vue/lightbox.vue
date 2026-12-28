@@ -35,7 +35,7 @@ onBeforeUnmount(() => {
         </button>
       </div>
     </div>
-    <div v-if="state.isOpen" data-slot="lightbox-overlay">
+    <div v-if="state.isOpen" data-slot="lightbox-overlay" role="dialog" aria-modal="true" :aria-label="state.current.title">
       <div data-slot="lightbox-backdrop" aria-hidden="true" @click="controller.close()"></div>
       <figure data-slot="lightbox-photo" :style="{ '--lightbox-color': state.current.color }">
         <img v-if="state.current.src" draggable="false" :src="state.current.src" :alt="state.current.title" />

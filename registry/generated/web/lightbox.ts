@@ -81,6 +81,8 @@ export class LightboxElement extends HTMLElement {
     const n8show = toggle(n8, () => {
       const n9 = document.createElement('div')
       n9.setAttribute('data-slot', "lightbox-overlay")
+      n9.setAttribute('role', "dialog")
+      n9.setAttribute('aria-modal', "true")
       const n10 = document.createElement('div')
       n10.setAttribute('data-slot', "lightbox-backdrop")
       n10.setAttribute('aria-hidden', "true")
@@ -113,6 +115,7 @@ export class LightboxElement extends HTMLElement {
       n16.append(n17)
       n9.append(n16)
       return { nodes: [n9], update: () => {
+        attr(n9, 'aria-label', state.current.title)
         n11.style.setProperty('--lightbox-color', text(state.current.color))
         n12show(Boolean(state.current.src))
         n15.data = text(state.current.title)

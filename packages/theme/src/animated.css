@@ -210,6 +210,17 @@
     display: grid;
     place-items: center;
     padding: calc(var(--ui-spacing) * 6);
+
+    /* It opens as a popover, to be over the whole page: without the browser's look for one. */
+    &[popover] {
+      width: auto;
+      height: auto;
+      margin: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      overflow: visible;
+    }
   }
 
   [data-slot="lightbox-backdrop"] {

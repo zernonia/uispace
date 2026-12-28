@@ -3,7 +3,7 @@ import { defineComponent, el, when, text } from '../spec.mjs'
 export default defineComponent({
   name: 'ImageZoom',
   slug: 'image-zoom',
-  description: 'Hover an image and a lens magnifies what is under the pointer; scroll to change the zoom. Hold on touch.',
+  description: 'Hover an image and a lens magnifies what is under the pointer; scroll to change the zoom, click to put it away. Hold on touch.',
   controller: { create: 'createImageZoom', from: '@uispace/core/image-zoom', types: [] },
   props: [
     { name: 'src', type: 'string', sync: 'setSrc' },

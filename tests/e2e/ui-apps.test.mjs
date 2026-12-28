@@ -166,6 +166,27 @@ for (const fw of FRAMEWORKS) {
     await b.page.mouse.move(img.x + img.w / 2, img.y + img.h / 2, { steps: 6 })
     await wait(250)
     assert.equal(await has('#image-zoom [data-slot=image-zoom-lens]'), true, 'the lens follows the pointer')
+    for (const [shown, what] of [[false, 'a click puts it away'], [true, 'the next brings it back, without leaving the image'], [false, 'and away again']]) {
+      await b.page.mouse.click(img.x + img.w / 2, img.y + img.h / 2)
+      await wait(250)
+      assert.equal(await has('#image-zoom [data-slot=image-zoom-lens]'), shown, what)
+    }
+    await b.page.mouse.move(img.x + img.w / 3, img.y + img.h / 3, { steps: 3 })
+    assert.equal(await has('#image-zoom [data-slot=image-zoom-lens]'), false, 'moving on doesn’t bring it back by itself')
+    // A finger: press and hold, move, let go.
+    const cdp = await b.page.createCDPSession()
+    const finger = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: x === undefined ? [] : [{ x, y }] })
+    await finger('touchStart', img.x + img.w * 0.25, img.y + img.h * 0.5)
+    await wait(500)
+    const at = async () => { const l = await box('#image-zoom [data-slot=image-zoom-lens]'); return Math.round(((l.x + l.w / 2 - img.x) / img.w) * 100) }
+    assert.ok(Math.abs((await at()) - 25) < 6, `the lens is under the finger (${await at()}%)`)
+    await finger('touchMove', img.x + img.w * 0.6, img.y + img.h * 0.6)
+    await finger('touchMove', img.x + img.w * 0.7, img.y + img.h * 0.7)
+    await wait(500)
+    assert.ok(Math.abs((await at()) - 70) < 6, `and goes along with it (${await at()}%)`)
+    await finger('touchEnd')
+    await wait(250)
+    assert.equal(await has('#image-zoom [data-slot=image-zoom-lens]'), false, 'it goes when the finger does')
     await b.page.mouse.move(2, 2, { steps: 4 })
     await wait(250)
     assert.equal(await has('#image-zoom [data-slot=image-zoom-lens]'), false)

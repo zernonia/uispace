@@ -23,7 +23,7 @@ import { createLightbox, type LightboxItem } from '@uispace/core/lightbox'
         }
       </div>
       @if (state().isOpen) {
-        <div data-slot="lightbox-overlay">
+        <div data-slot="lightbox-overlay" role="dialog" aria-modal="true" [attr.aria-label]="state().current.title">
           <div data-slot="lightbox-backdrop" aria-hidden="true" (click)="controller.close()"></div>
           <figure data-slot="lightbox-photo" [style.--lightbox-color]="state().current.color">
             @if (state().current.src) {

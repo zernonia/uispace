@@ -190,7 +190,7 @@ export default {
     related: ['toc', 'context-menu', 'kanban', 'code-block'],
   },
   'image-zoom': {
-    intro: ['Hover an image and a round lens magnifies what is under the pointer; scroll to zoom in or out. On touch, press and hold.'],
+    intro: ['Hover an image and a round lens magnifies what is under the pointer; scroll to zoom in or out. Click to put the lens away and click again to bring it back. On touch, press and hold.'],
     a11y: ['The image keeps its `alt`; the lens is decorative.', 'Zoom is an extra: everything is still visible at normal size.'],
     props: { src: ['', 'The image.'], alt: ["''", 'Alternative text.'], zoom: ['2.5', 'The starting magnification (1.5 to 6).'] },
     demos: [{ id: 'strong', name: 'Stronger zoom', text: 'Start at 4× for fine print.', props: { zoom: '4' } }],
