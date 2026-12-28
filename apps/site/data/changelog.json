@@ -3,6 +3,24 @@
   "date": "2026-12-29",
   "notes": [
    {
+    "text": "Inset sidebar demo: the ground is tinted",
+    "kind": "improved",
+    "pro": false,
+    "commit": "bc01bce"
+   },
+   {
+    "text": "Pictures and anatomy for the sidebar, media upload, docs navigator and analytics template",
+    "kind": "improved",
+    "pro": false,
+    "commit": "825571a"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "b46ff13"
+   },
+   {
     "text": "Sidebar: line icons, workspaces and account, search, resizable edge, hidden with a peek, floating and inset, drill-in menus, flyouts, drawer; 15 demos",
     "kind": "improved",
     "pro": false,
