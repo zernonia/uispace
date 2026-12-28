@@ -12,8 +12,11 @@ let b
 beforeAll(async () => { b = await startBrowser() })
 afterAll(() => b.close())
 
+let at // the framework whose gallery is open: mounting it is nearly all of this file's time, so its three tests share it
 const open = async (fw) => {
   b.errors.length = 0
+  if (at === fw) return
+  at = undefined
   await b.page.goto(b.url(`components.html?fw=${fw}`))
   // Angular and Web Components mount ~380 cards one by one, 47 of them whole pages with live
   // scenes (90 s for Web Components alone, 230 s on a slow machine): give them time on a busy machine.
@@ -22,6 +25,7 @@ const open = async (fw) => {
     assert.fail(`${fw}: ${left.length} not mounted after 480 s: ${left.slice(0, 8).join(', ')}`)
   })
   await wait(300)
+  at = fw
 }
 
 /** Real mouse press on the visible element inside a card whose own text is `text`. */
@@ -53,7 +57,7 @@ for (const fw of FRAMEWORKS) {
       failed: [...document.querySelectorAll('[data-error]')].map((e) => e.id),
       bare: [...document.querySelectorAll('.frame')].filter((f) => !f.querySelector('[data-slot]')).map((f) => f.closest('.card').id),
     }))
-    assert.equal(r.cards, 522)
+    assert.equal(r.cards, 538)
     assert.deepEqual(r.failed, [])
     assert.equal(r.ready, r.cards)
     assert.deepEqual(r.bare, [])
