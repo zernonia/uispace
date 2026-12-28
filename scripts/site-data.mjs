@@ -57,13 +57,21 @@ writeFileSync(join(root, 'apps/site/data/own.json'), JSON.stringify(own, null, 1
 // The Forms page's examples: the files it runs (apps/playground/src/forms), printed as they look in
 // a project, with the version of each form library they are run with.
 const formsDir = join(root, 'apps/playground/src/forms')
-const forms = Object.fromEntries(readdirSync(formsDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => [d.name, Object.fromEntries(readdirSync(join(formsDir, d.name)).map((f) => [
+const forms = Object.fromEntries(readdirSync(formsDir, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== 'schemas').map((d) => [d.name, Object.fromEntries(readdirSync(join(formsDir, d.name)).map((f) => [
   f.replace(/^form-example--|\.\w+$/g, ''),
   readFileSync(join(formsDir, d.name, f), 'utf8').replace(/^\/\*\* @jsxImportSource \w+ \*\/\n/, '').replace(/@registry\/\w+\//g, './components/uispace/').trimEnd(),
 ]))]))
 const installed = (name) => JSON.parse(readFileSync(join(root, 'apps/playground/node_modules', name, 'package.json'), 'utf8')).version
-const formLibs = Object.fromEntries(['react-hook-form', '@tanstack/form-core', 'vee-validate', '@formisch/solid', '@angular/forms'].map((n) => [n, installed(n)]))
-writeFileSync(join(root, 'apps/site/data/forms.json'), JSON.stringify({ versions: formLibs, css: readFileSync(join(formsDir, 'signup.css'), 'utf8').trimEnd(), code: forms }, null, 1) + '\n')
+const formLibs = Object.fromEntries(['react-hook-form', '@tanstack/form-core', 'vee-validate', '@formisch/solid', '@angular/forms', 'formik', '@conform-to/react', '@vuelidate/core', '@regle/core', 'felte', '@ngx-formly/core', 'zod'].map((n) => [n, installed(n)]))
+// The four schemas the Forms page shows, each with what it adds to an app (minified, gzipped).
+const { build } = await import('esbuild'), { gzipSync } = await import('node:zlib')
+const schemas = {}
+for (const n of ['zod', 'valibot', 'arktype', 'yup']) {
+  const file = join(formsDir, 'schemas', `${n}.ts`)
+  const { outputFiles } = await build({ entryPoints: [file], bundle: true, minify: true, format: 'esm', write: false })
+  schemas[n] = { code: readFileSync(file, 'utf8').trimEnd(), kb: +(gzipSync(outputFiles[0].contents).length / 1000).toFixed(1) }
+}
+writeFileSync(join(root, 'apps/site/data/forms.json'), JSON.stringify({ versions: formLibs, css: readFileSync(join(formsDir, 'signup.css'), 'utf8').trimEnd(), code: forms, schemas }, null, 1) + '\n')
 
 // The guides' (apps/playground/src/guides): each one's file per framework, and the framework-free
 // files they share.

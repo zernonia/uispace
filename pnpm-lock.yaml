@@ -156,12 +156,27 @@ importers:
       '@babel/core':
         specifier: ^7.29.17
         version: 7.29.17
+      '@conform-to/react':
+        specifier: ^1.21.5
+        version: 1.21.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@conform-to/zod':
+        specifier: ^1.21.5
+        version: 1.21.5(zod@4.6.7)
       '@formisch/solid':
         specifier: ^1.3.0
         version: 1.3.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)(typescript@5.9.3)(valibot@1.6.0(typescript@5.9.3))
       '@hookform/resolvers':
         specifier: ^7.0.36
-        version: 7.0.36(@standard-schema/spec@1.1.0)(ajv@8.20.0)(react-hook-form@7.94.0(@types/react@19.3.3)(react@19.3.1))(valibot@1.6.0(typescript@5.9.3))(zod@4.6.7)
+        version: 7.0.36(@standard-schema/spec@1.1.0)(ajv@8.20.0)(arktype@3.0.11)(react-hook-form@7.94.0(@types/react@19.3.3)(react@19.3.1))(valibot@1.6.0(typescript@5.9.3))(yup@1.7.1)(zod@4.6.7)
+      '@ngx-formly/core':
+        specifier: ^11.4.1
+        version: 11.4.1(@angular/forms@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)))(rxjs@7.8.2))(rxjs@7.8.2)
+      '@regle/core':
+        specifier: ^1.31.0
+        version: 1.31.0(vue@3.5.47(typescript@5.9.3))
+      '@regle/rules':
+        specifier: ^1.31.0
+        version: 1.31.0(vue@3.5.47(typescript@5.9.3))
       '@solidjs/babel-plugin':
         specifier: ^2.0.4
         version: 2.0.4(@babel/core@7.29.17)
@@ -201,9 +216,24 @@ importers:
       '@vitejs/plugin-vue':
         specifier: ^6.0.0
         version: 6.1.1(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2))(vue@3.5.47(typescript@5.9.3))
+      '@vuelidate/core':
+        specifier: ^2.0.3
+        version: 2.0.3(vue@3.5.47(typescript@5.9.3))
+      '@vuelidate/validators':
+        specifier: ^2.0.4
+        version: 2.0.4(vue@3.5.47(typescript@5.9.3))
+      arktype:
+        specifier: ^3.0.11
+        version: 3.0.11
       d3-geo:
         specifier: ^3.1.2
         version: 3.1.2
+      felte:
+        specifier: ^1.3.0
+        version: 1.3.0(svelte@5.60.2)
+      formik:
+        specifier: ^2.4.9
+        version: 2.4.9(@types/react@19.3.3)(react@19.3.1)
       react-hook-form:
         specifier: ^7.94.0
         version: 7.94.0(@types/react@19.3.3)(react@19.3.1)
@@ -222,6 +252,9 @@ importers:
       vite:
         specifier: ^8.0.0
         version: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)
+      yup:
+        specifier: ^1.7.1
+        version: 1.7.1
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -832,6 +865,20 @@ packages:
       vitest:
         optional: true
 
+  '@conform-to/dom@1.21.5':
+    resolution: {integrity: sha512-HMQ4Jt0sg7K4puW/JFCDBqahHz3+INAbmyGSMs0BrPDFpzHAfwl6AhbqZztrZjefTopDlTFnXvMFgIHrmfwJyg==}
+
+  '@conform-to/react@1.21.5':
+    resolution: {integrity: sha512-gRsqCNswfUgFhU28TpV+LSTKbYmWiqCS2u7G+WulZdD4elcaDEyFQxTMk3edsKlHzth0Gf0KEItrNQ1+ac231w==}
+    peerDependencies:
+      react: '>=18'
+      react-dom: '>=18'
+
+  '@conform-to/zod@1.21.5':
+    resolution: {integrity: sha512-dR2xlyepUTaYOZY+g67gYajCHxz4108F5chkO/yKVKs8Iheu7vRzlJGB9qeh4ww9jEQ2qMBqPWEWpJkedX1/RA==}
+    peerDependencies:
+      zod: ^3.21.0 || ^4.0.0
+
   '@cspotcode/source-map-support@0.8.1':
     resolution: {integrity: sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw==}
     engines: {node: '>=12'}
@@ -1159,6 +1206,14 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@felte/common@1.1.9':
+    resolution: {integrity: sha512-d9e9M5FWc7AyaX/fb2I78AvwIAAA6S8ncKoTd3vYdPGQfgryl18oMU+ScM1WgFnbOBSoItdt61oaZAuRqfE4AA==}
+    engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
+
+  '@felte/core@1.4.4':
+    resolution: {integrity: sha512-qXEofmfc0tKvd1MOP9T1ixoI4+u0ZcUtC7JpBfb2A/lr/mhc8HrkvVWGatrGBnNovTc4lgIKWOySVVFswa4BYg==}
+    engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
 
   '@formisch/solid@1.3.0':
     resolution: {integrity: sha512-+Mc3+FsEX88RiTvoQxLAtWzGXMmbAHcYLq36nwbCNlSSCRbpeswTukNgkAlW88oxGLn1MQX9D5LZ2GF4d9bbhQ==}
@@ -1545,6 +1600,12 @@ packages:
       '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
       '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
 
+  '@ngx-formly/core@11.4.1':
+    resolution: {integrity: sha512-t3k6MMZb7RCSjivf7uzGvwJIeIVADyRLXeKh6DYUWYQsHx2MmkUhKxYrsHdrFCtOyNKEGJpE9ohFojBQaSBbtA==}
+    peerDependencies:
+      '@angular/forms': '>=22.0.0'
+      rxjs: ^6.5.3 || ^7.0.0
+
   '@oxc-project/types@0.160.0':
     resolution: {integrity: sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==}
 
@@ -1646,6 +1707,18 @@ packages:
 
   '@quansync/fs@1.1.0':
     resolution: {integrity: sha512-qAPG/t3HqML1TlN7sY/pTbEjzFVAKsMjNNMGheyDosro+kT4iw2KCUoHcVdmliwWjorm4elZbgNQyU2eD97eDg==}
+
+  '@regle/core@1.31.0':
+    resolution: {integrity: sha512-7IIHpTx2ZeE/BWHlLDD64S0XMLumoh0vgua92tT8B9gg+KkKj+iDbqpBLY70AqCt6WgW9Cgi8Zteno26OWjKJg==}
+    peerDependencies:
+      pinia: '>=2.2.5'
+      vue: '>=3.5.0'
+    peerDependenciesMeta:
+      pinia:
+        optional: true
+
+  '@regle/rules@1.31.0':
+    resolution: {integrity: sha512-FTRxUQIsrzih0vDliiU2tgUIpr/1JcuASZOqu6a3zJKhR4TTNGRv7DxonzI/bwAfGWAqFSH7S5gkVmEo8VP6zw==}
 
   '@rolldown/binding-android-arm-eabi@1.3.4':
     resolution: {integrity: sha512-xCW8CkL/ualx/SbYqeG9iK87lJCZGDQ0soE+kaORJ0Bd+pHALyE4qK7BStmEAyYWLEzZ3/biSIpA6/7GDFvzIg==}
@@ -2259,6 +2332,11 @@ packages:
   '@types/geojson@7946.0.16':
     resolution: {integrity: sha512-6C8nqWur3j98U6+lXDfTUWIfgvZU+EumvpHKcYjujKH7woYyLj2sUmff0tRhrqM7BohUw7Pz3ZB1jj2gW9Fvmg==}
 
+  '@types/hoist-non-react-statics@3.3.7':
+    resolution: {integrity: sha512-PQTyIulDkIDro8P+IHbKCsw7U2xxBYflVzW/FgWdCAePD9xGSidgA76/GeJ6lBKoblyhf9pBY763gbrN+1dI8g==}
+    peerDependencies:
+      '@types/react': '*'
+
   '@types/jsesc@2.5.1':
     resolution: {integrity: sha512-9VN+6yxLOPLOav+7PwjZbxiID2bVaeq0ED4qSQmdQTdjnXJSaCVKTR58t15oqH1H5t8Ng2ZX1SabJVoN9Q34bw==}
 
@@ -2409,11 +2487,20 @@ packages:
   '@vue/devtools-api@7.7.10':
     resolution: {integrity: sha512-KxtEpUOOpFz/qOGRrAwA36QF7DqIA+FXgCYit9mk9wjbaZt0sXOFz81ElOZtKA4HbWHUdwNjZHBFsFFyp5BZiA==}
 
+  '@vue/devtools-api@8.2.1':
+    resolution: {integrity: sha512-6u4vXBlIBAC1wMplIZgpyPn7uh/s4Bf6F5bMzvLv+EdJ0aHs/+4B7Ygv864EStQSjRbsRzTko/kUG1A1IejQ3A==}
+
   '@vue/devtools-kit@7.7.10':
     resolution: {integrity: sha512-3WNi2Kq4tbpVbmhml7RiphmAt0279oh3fKNeWMQIrltfX8Q91b4i5PL8DtyNKdwmcsGrV4fg+erwWOmD05CLIw==}
 
+  '@vue/devtools-kit@8.2.1':
+    resolution: {integrity: sha512-FIGIuq3AWReEpbAHY/cRGeHDfI0qOb8OCQ3YjbEAX04uaxIDbGc9rhkbVcG7rnfHPXE3RsU5KrWOu9V/okd8AQ==}
+
   '@vue/devtools-shared@7.7.10':
     resolution: {integrity: sha512-wOPslzB8vTvpxwdaOcR2qAbwmuSP0L+rhpoC6Cf56V3Jip+HWb7PQQXOUPgBNQARpXsbQX/+mvi8kKucmBGRwQ==}
+
+  '@vue/devtools-shared@8.2.1':
+    resolution: {integrity: sha512-Fkac7lUdGReh6pVOi3AYPRGe82LQqRmAfThW7RRligOAP0ZA/Z1z9XLHDM9dv34pV2HRc79DK8uKPeG2fLnA/g==}
 
   '@vue/reactivity@3.5.47':
     resolution: {integrity: sha512-6iuspHOyn9yenqhwELQiOeBa+JX3bpLVadwg8cwNkslqcOJZHuSUsbF7EUw92nV4ifKjZzF78EQnLThHwOnfAA==}
@@ -2429,6 +2516,24 @@ packages:
 
   '@vue/shared@3.5.47':
     resolution: {integrity: sha512-MrIBiAoWPEs9NBg2ZElTghaUMDfpVL+Zbogw31saY9vmHXShBncOAUzuYkAVASRWB3AsDhgCcn8L9LDG7Lez2Q==}
+
+  '@vuelidate/core@2.0.3':
+    resolution: {integrity: sha512-AN6l7KF7+mEfyWG0doT96z+47ljwPpZfi9/JrNMkOGLFv27XVZvKzRLXlmDPQjPl/wOB1GNnHuc54jlCLRNqGA==}
+    peerDependencies:
+      '@vue/composition-api': ^1.0.0-rc.1
+      vue: ^2.0.0 || >=3.0.0
+    peerDependenciesMeta:
+      '@vue/composition-api':
+        optional: true
+
+  '@vuelidate/validators@2.0.4':
+    resolution: {integrity: sha512-odTxtUZ2JpwwiQ10t0QWYJkkYrfd0SyFYhdHH44QQ1jDatlZgTh/KRzrWVmn/ib9Gq7H4hFD4e8ahoo5YlUlDw==}
+    peerDependencies:
+      '@vue/composition-api': ^1.0.0-rc.1
+      vue: ^2.0.0 || >=3.0.0
+    peerDependenciesMeta:
+      '@vue/composition-api':
+        optional: true
 
   '@yuku-toolchain/darwin-arm64@0.30.0':
     resolution: {integrity: sha512-JTS4zLO21uiVRmGIsCyZsD/w63CvCtnVTCvgdThnN/ZZzO0JjLGbpUMkx7yyJY0W2tJi9n/wl0ZPkP26qcoyZg==}
@@ -2514,6 +2619,10 @@ packages:
   aria-query@5.3.1:
     resolution: {integrity: sha512-Z/ZeOgVl7bcSYZ/u/rh0fOpvEpq//LZmdbkXyc7syVzjPAhfOa9ebsdTSjEBDU4vs5nC98Kfduj1uFo0qyET3g==}
     engines: {node: '>= 0.4'}
+
+  arktype@3.0.11:
+    resolution: {integrity: sha512-mkhguHJrbhTv6QOT4uJR4u/kvrSS33kpyU5ams9ZOTIQN6Nnv8OP3OjDFNjMd1PJJHsM+UYNqII0CO6t1TEknQ==}
+    hasBin: true
 
   assertion-error@2.0.1:
     resolution: {integrity: sha512-Izi8RQcffqCeNVgFigKli1ssklIbpHnCYc6AknXGYoB6grJqyeby7jv12JUQgmTAnIDnbck1uxksT4dzN3PWBA==}
@@ -2743,6 +2852,10 @@ packages:
   dedent-js@1.0.1:
     resolution: {integrity: sha512-OUepMozQULMLUmhxS95Vudo0jb0UchLimi3+pQ2plj61Fcy8axbP9hbiD4Sz6DPqn6XG3kfmziVfQ1rSys5AJQ==}
 
+  deepmerge@2.2.1:
+    resolution: {integrity: sha512-R9hc1Xa/NOBi9WRVUWg19rl1UB7Tt4kuPd+thNJgFZoxXsTz7ncaPaeIm+40oSGuP33DfMb4sZt1QIGiJzC4EA==}
+    engines: {node: '>=0.10.0'}
+
   defu@6.1.7:
     resolution: {integrity: sha512-7z22QmUWiQ/2d0KkdYmANbRUVABpZ9SNYyH5vx6PZ+nE5bcC0l7uFvEfHlyld/HcGBFTL536ClDt3DEcSlEJAQ==}
 
@@ -2941,6 +3054,12 @@ packages:
       picomatch:
         optional: true
 
+  felte@1.3.0:
+    resolution: {integrity: sha512-J09vuOC2Hw/d+ajhT4ueVEcSU0af+tlnfwF9QWVTuOWQf286pSGS48cFYhjmS7K7hUNMRUIwXwCnHWpyasadmA==}
+    engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
+    peerDependencies:
+      svelte: ^3.31.0 || ^4.0.0 || ^5.0.0
+
   fflate@0.8.4:
     resolution: {integrity: sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==}
 
@@ -2966,6 +3085,11 @@ packages:
   formdata-node@4.4.1:
     resolution: {integrity: sha512-0iirZp3uVDjVGt9p49aTaqjk84TrglENEDuqfdlZQ1roC9CWlPk6Avf8EEnZNcAqPonwkG35x4n3ww/1THYAeQ==}
     engines: {node: '>= 12.20'}
+
+  formik@2.4.9:
+    resolution: {integrity: sha512-5nI94BMnlFDdQRBY4Sz39WkhxajZJ57Fzs8wVbtsQlm5ScKIR1QLYqv/ultBnobObtlUyxpxoLodpixrsf36Og==}
+    peerDependencies:
+      react: '>=16.8.0'
 
   fsevents@2.3.3:
     resolution: {integrity: sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==}
@@ -3043,6 +3167,9 @@ packages:
   hasown@2.0.4:
     resolution: {integrity: sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==}
     engines: {node: '>= 0.4'}
+
+  hoist-non-react-statics@3.3.2:
+    resolution: {integrity: sha512-/gGivxi8JPKWNm/W0jSmzcMPpfpPLc3dY/6GxhX2hQ9iGj3aDfklV4ET7NjKpSinLpJ5vafa9iiGIEZg10SfBw==}
 
   hookable@5.5.3:
     resolution: {integrity: sha512-Yc+BQe8SvoXH1643Qez1zqLRmbA5rCL+sSmk6TVos0LWVfNIB7PGncdlId77WzLGSIB5KaWgTaNTs2lNVEI6VQ==}
@@ -3230,8 +3357,14 @@ packages:
   locate-character@3.0.0:
     resolution: {integrity: sha512-SW13ws7BjaeJ6p7Q6CO2nchbYEc3X3J6WrmTTDto7yMPqVSZTUyY5Tjbid+Ab8gLnATtygYtiDIJGQRRn2ZOiA==}
 
+  lodash-es@4.18.1:
+    resolution: {integrity: sha512-J8xewKD/Gk22OZbhpOVSwcs60zhd95ESDwezOFuA3/099925PdHJ7OFHNTGtajL3AlZkykD32HykiMo+BIBI8A==}
+
   lodash.merge@4.6.2:
     resolution: {integrity: sha512-0KpjqXRVvrYyCsX1swR/XTK0va6VQkQM6MNo7PqW77ByjAhoARA8EfrP1N4+KlKj8YS0ZUCtRT/YUuhyYDujIQ==}
+
+  lodash@4.18.1:
+    resolution: {integrity: sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==}
 
   log-symbols@7.0.1:
     resolution: {integrity: sha512-ja1E3yCr9i/0hmBVaM0bfwDjnGy8I/s6PP4DFp+yP+a+mrHO4Rm7DtmnqROTUkHIkqffC84YY7AeqX6oFk0WFg==}
@@ -3443,6 +3576,9 @@ packages:
   perfect-debounce@1.0.0:
     resolution: {integrity: sha512-xCy9V055GLEqoFaHoC1SoLIaLmWctgCUaBaWxDZ7/Zx4CTyX7cJQLJOok/orfjZAh9kEYpjJa4d0KcJmCbctZA==}
 
+  perfect-debounce@2.1.0:
+    resolution: {integrity: sha512-LjgdTytVFXeUgtHZr9WYViYSM/g8MkcTPYDlPa3cDqMirHjKiSZPYd6DoL7pK8AJQr+uWkQvCjHNdiMqsrJs+g==}
+
   picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
 
@@ -3467,6 +3603,9 @@ packages:
   progress@2.0.3:
     resolution: {integrity: sha512-7PiHtLll5LdnKIMw100I+8xJXR5gW2QwWYkT6iJva0bXitZKa/XMrSbdmg3r2Xnaidz9Qumd0VPaMrZlF9V9sA==}
     engines: {node: '>=0.4.0'}
+
+  property-expr@2.0.6:
+    resolution: {integrity: sha512-SVtmxhRE/CGkn3eZY1T6pC8Nln6Fr/lu1mKSgRud0eC73whjGfoAogbn78LkD8aFL0zz3bAFerKSnOl7NlErBA==}
 
   prosemirror-changeset@2.5.0:
     resolution: {integrity: sha512-CdYVroZq6MKkq7levKkGFIfOkU8ZnpOXyX1oUjkTJhbmWM11ikkhFqdKlwZ1rJa8e3FSTHrP9wFUGLTeCdjMew==}
@@ -3541,6 +3680,9 @@ packages:
     peerDependencies:
       react: ^19.3.1
 
+  react-fast-compare@2.0.4:
+    resolution: {integrity: sha512-suNP+J1VU1MWFKcyt7RtjiSWUjvidmQSlqu+eHslq+342xCbGTYmC0mEhPCOHxlW0CywylOC1u2DFAT+bv4dBw==}
+
   react-hook-form@7.94.0:
     resolution: {integrity: sha512-ebG11u+E3Lu652Gvm5aoX6UjUnbXttjXfdUWMPYnrw8qzEnYHvicgruSyX0ITOxhKABm6Mzaswbe568ZUzDvEA==}
     engines: {node: '>=18.0.0'}
@@ -3550,6 +3692,9 @@ packages:
     peerDependenciesMeta:
       '@types/react':
         optional: true
+
+  react-is@16.13.1:
+    resolution: {integrity: sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ==}
 
   react@19.3.1:
     resolution: {integrity: sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==}
@@ -3911,6 +4056,10 @@ packages:
     resolution: {integrity: sha512-gAQ9qrUN/UCypHtGFbbe7Rc/f9bzO88IwrG8TDo/aMKAApKyD6E3W4Cm0EfhfBb6Z6SKt59tTCTfD+n1xmAvMg==}
     engines: {node: '>=16.0.0'}
 
+  tagged-tag@1.0.0:
+    resolution: {integrity: sha512-yEFYrVhod+hdNyx7g5Bnkkb0G6si8HJurOoOEgC8B/O0uXLHlaey/65KRv6cuWBNhBgHKAROVpc7QyYqE5gFng==}
+    engines: {node: '>=20'}
+
   tar-fs@3.1.4:
     resolution: {integrity: sha512-S0lrlrJkynj6otwBGsd+1YHWvbgac42+LeHavSzgokehNdiRg1D4eGFDi1cceiG1fQlSTnnss+agdRQl5Bb1DA==}
 
@@ -3925,6 +4074,12 @@ packages:
 
   three@0.187.0:
     resolution: {integrity: sha512-Qiu7R+Cmh8CstZsY1uJOSWnVlfo7ZtNLV7mF8Jltk3LB3AtDu9cRZlcnRKkAk8Y4z6KKw35z7Y7Urd7jWY8etA==}
+
+  tiny-case@1.0.3:
+    resolution: {integrity: sha512-Eet/eeMhkO6TX8mnUteS9zgPbUMQa4I6Kkp5ORiBD5476/m+PIRiumP5tmh5ioJpH7k51Kehawy2UDfsnxxY8Q==}
+
+  tiny-warning@1.0.3:
+    resolution: {integrity: sha512-lBN9zLN/oAf68o3zNXYrdCt1kP8WsiGW8Oo2ka41b2IM5JL/S1CTyX1rW0mb/zSuJun0ZUrDxx4sqvYS2FWzPA==}
 
   tinybench@6.2.5:
     resolution: {integrity: sha512-b/8GRMdnY4cqkfCLyaFpTGIv1qwfi3oT0mWaepwT++6Z/ZrYehNfZZ2JDKVLKGhNoEkS3IIB1ELtCT0XS5DtOA==}
@@ -3944,6 +4099,9 @@ packages:
   topojson-client@3.1.0:
     resolution: {integrity: sha512-605uxS6bcYxGXw9qi62XyrV6Q3xwbndjachmNxu8HWTtVPxZfEJN9fd/SZS1Q54Sn2y0TMyMxFj/cJINqGHrKw==}
     hasBin: true
+
+  toposort@2.0.2:
+    resolution: {integrity: sha512-0a5EOkAUp8D4moMi2W8ZF8jcga7BgZd91O/yabJCFY8az+XSzeGyTKs0Aoo897iV1Nj6guFq8orWDS96z91oGg==}
 
   tr46@0.0.3:
     resolution: {integrity: sha512-N3WMsuqV66lT30CrXNbEjx4GEwlow3v6rr4mCcv6prnfwhS01rkgyFdjPNBYd9br7LpXV1+Emh01fHnq2Gdgrw==}
@@ -3980,9 +4138,17 @@ packages:
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
+  type-fest@2.19.0:
+    resolution: {integrity: sha512-RAH822pAdBgcNMAfWnCBU3CFZcfZ/i1eZjwFU/dsLKumyuuP3niueg2UAukXYF0E2AAoc82ZSSf9J0WQBinzHA==}
+    engines: {node: '>=12.20'}
+
   type-fest@4.41.0:
     resolution: {integrity: sha512-TeTSQ6H5YHvpqVwBRcnLDCBnDOHWYu7IvGbHT6N8AOymcr9PJGjc1GTtiWZTYg0NCgYwvnYWEkVChQAr9bjfwA==}
     engines: {node: '>=16'}
+
+  type-fest@6.0.3:
+    resolution: {integrity: sha512-MOJXegkac3h+sWdVb6VY/ACclsa71z3BprNpedGV8ljIzYCo+LRWgyIkWhidKNoiNJOb6kUds1pNCyzQ2p6hJQ==}
+    engines: {node: '>=22'}
 
   typed-query-selector@2.12.4:
     resolution: {integrity: sha512-lF6/OY655DSWZeuNovde8TZhju6QyC0Xtav57b07oZQ1EQvfSowA3+WfLEhvFJOc9sVfAtW5hie1lGIppOqbpQ==}
@@ -4139,6 +4305,17 @@ packages:
       jsdom:
         optional: true
 
+  vue-demi@0.13.11:
+    resolution: {integrity: sha512-IR8HoEEGM65YY3ZJYAjMlKygDQn25D5ajNFNoKh9RSDMQtlzCxtfQjdQgv9jjK+m3377SsJXY8ysq8kLCZL25A==}
+    engines: {node: '>=12'}
+    hasBin: true
+    peerDependencies:
+      '@vue/composition-api': ^1.0.0-rc.1
+      vue: ^3.0.0-0 || ^2.6.0
+    peerDependenciesMeta:
+      '@vue/composition-api':
+        optional: true
+
   vue-demi@0.14.10:
     resolution: {integrity: sha512-nMZBOwuzabUO0nLgIcc6rycZEebF6eeUfaiQx9+WSk8e29IbLvPU9feI6tqW4kTo3hvoYAJkMh8n8D0fuISphg==}
     engines: {node: '>=12'}
@@ -4264,6 +4441,9 @@ packages:
     peerDependenciesMeta:
       '@yuku-toolchain/wasm':
         optional: true
+
+  yup@1.7.1:
+    resolution: {integrity: sha512-GKHFX2nXul2/4Dtfxhozv701jLQHdf6J34YDh2cEkpqoo8le5Mg6/LrdseVLrFarmFygZTlfIhHx/QKfb/QWXw==}
 
   zimmerframe@1.1.5:
     resolution: {integrity: sha512-msJxIvYDYcoNL+PJsu+7qmpDWsYmAxTY+2TNYXXF0hzBzBk0BMecOqDOG/EckUoKCuKwObfbugIl8QpqHDXeFA==}
@@ -4554,6 +4734,19 @@ snapshots:
     optionalDependencies:
       vitest: 5.1.2(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2))
 
+  '@conform-to/dom@1.21.5': {}
+
+  '@conform-to/react@1.21.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@conform-to/dom': 1.21.5
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+
+  '@conform-to/zod@1.21.5(zod@4.6.7)':
+    dependencies:
+      '@conform-to/dom': 1.21.5
+      zod: 4.6.7
+
   '@cspotcode/source-map-support@0.8.1':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.9
@@ -4732,6 +4925,12 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
+  '@felte/common@1.1.9': {}
+
+  '@felte/core@1.4.4':
+    dependencies:
+      '@felte/common': 1.1.9
+
   '@formisch/solid@1.3.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)(typescript@5.9.3)(valibot@1.6.0(typescript@5.9.3))':
     dependencies:
       solid-js: 2.0.5
@@ -4740,14 +4939,16 @@ snapshots:
       '@solidjs/web': 2.0.5(solid-js@2.0.5)
       typescript: 5.9.3
 
-  '@hookform/resolvers@7.0.36(@standard-schema/spec@1.1.0)(ajv@8.20.0)(react-hook-form@7.94.0(@types/react@19.3.3)(react@19.3.1))(valibot@1.6.0(typescript@5.9.3))(zod@4.6.7)':
+  '@hookform/resolvers@7.0.36(@standard-schema/spec@1.1.0)(ajv@8.20.0)(arktype@3.0.11)(react-hook-form@7.94.0(@types/react@19.3.3)(react@19.3.1))(valibot@1.6.0(typescript@5.9.3))(yup@1.7.1)(zod@4.6.7)':
     dependencies:
       '@standard-schema/utils': 0.3.0
       react-hook-form: 7.94.0(@types/react@19.3.3)(react@19.3.1)
     optionalDependencies:
       '@standard-schema/spec': 1.1.0
       ajv: 8.20.0
+      arktype: 3.0.11
       valibot: 1.6.0(typescript@5.9.3)
+      yup: 1.7.1
       zod: 4.6.7
 
   '@img/colour@1.1.0': {}
@@ -4995,6 +5196,12 @@ snapshots:
       '@tybys/wasm-util': 0.10.5
     optional: true
 
+  '@ngx-formly/core@11.4.1(@angular/forms@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)))(rxjs@7.8.2))(rxjs@7.8.2)':
+    dependencies:
+      '@angular/forms': 22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)))(rxjs@7.8.2)
+      rxjs: 7.8.2
+      tslib: 2.9.1
+
   '@oxc-project/types@0.160.0': {}
 
   '@oxc-project/types@0.161.0': {}
@@ -5088,6 +5295,21 @@ snapshots:
   '@quansync/fs@1.1.0':
     dependencies:
       quansync: 1.0.0
+
+  '@regle/core@1.31.0(vue@3.5.47(typescript@5.9.3))':
+    dependencies:
+      '@standard-schema/spec': 1.1.0
+      '@vue/devtools-api': 8.2.1
+      type-fest: 6.0.3
+      vue: 3.5.47(typescript@5.9.3)
+
+  '@regle/rules@1.31.0(vue@3.5.47(typescript@5.9.3))':
+    dependencies:
+      '@regle/core': 1.31.0(vue@3.5.47(typescript@5.9.3))
+      type-fest: 6.0.3
+    transitivePeerDependencies:
+      - pinia
+      - vue
 
   '@rolldown/binding-android-arm-eabi@1.3.4':
     optional: true
@@ -5572,6 +5794,11 @@ snapshots:
 
   '@types/geojson@7946.0.16': {}
 
+  '@types/hoist-non-react-statics@3.3.7(@types/react@19.3.3)':
+    dependencies:
+      '@types/react': 19.3.3
+      hoist-non-react-statics: 3.3.2
+
   '@types/jsesc@2.5.1': {}
 
   '@types/node-fetch@2.6.13':
@@ -5729,6 +5956,10 @@ snapshots:
     dependencies:
       '@vue/devtools-kit': 7.7.10
 
+  '@vue/devtools-api@8.2.1':
+    dependencies:
+      '@vue/devtools-kit': 8.2.1
+
   '@vue/devtools-kit@7.7.10':
     dependencies:
       '@vue/devtools-shared': 7.7.10
@@ -5739,9 +5970,18 @@ snapshots:
       speakingurl: 14.0.1
       superjson: 2.2.7
 
+  '@vue/devtools-kit@8.2.1':
+    dependencies:
+      '@vue/devtools-shared': 8.2.1
+      birpc: 2.9.0
+      hookable: 5.5.3
+      perfect-debounce: 2.1.0
+
   '@vue/devtools-shared@7.7.10':
     dependencies:
       rfdc: 1.4.1
+
+  '@vue/devtools-shared@8.2.1': {}
 
   '@vue/reactivity@3.5.47':
     dependencies:
@@ -5766,6 +6006,16 @@ snapshots:
       '@vue/shared': 3.5.47
 
   '@vue/shared@3.5.47': {}
+
+  '@vuelidate/core@2.0.3(vue@3.5.47(typescript@5.9.3))':
+    dependencies:
+      vue: 3.5.47(typescript@5.9.3)
+      vue-demi: 0.13.11(vue@3.5.47(typescript@5.9.3))
+
+  '@vuelidate/validators@2.0.4(vue@3.5.47(typescript@5.9.3))':
+    dependencies:
+      vue: 3.5.47(typescript@5.9.3)
+      vue-demi: 0.13.11(vue@3.5.47(typescript@5.9.3))
 
   '@yuku-toolchain/darwin-arm64@0.30.0':
     optional: true
@@ -5822,6 +6072,8 @@ snapshots:
   ansis@4.5.0: {}
 
   aria-query@5.3.1: {}
+
+  arktype@3.0.11: {}
 
   assertion-error@2.0.1: {}
 
@@ -6007,6 +6259,8 @@ snapshots:
       ms: 2.1.3
 
   dedent-js@1.0.1: {}
+
+  deepmerge@2.2.1: {}
 
   defu@6.1.7: {}
 
@@ -6204,6 +6458,11 @@ snapshots:
     optionalDependencies:
       picomatch: 4.0.7
 
+  felte@1.3.0(svelte@5.60.2):
+    dependencies:
+      '@felte/core': 1.4.4
+      svelte: 5.60.2
+
   fflate@0.8.4: {}
 
   find-cache-directory@6.0.0:
@@ -6229,6 +6488,20 @@ snapshots:
     dependencies:
       node-domexception: 1.0.0
       web-streams-polyfill: 4.0.0-beta.3
+
+  formik@2.4.9(@types/react@19.3.3)(react@19.3.1):
+    dependencies:
+      '@types/hoist-non-react-statics': 3.3.7(@types/react@19.3.3)
+      deepmerge: 2.2.1
+      hoist-non-react-statics: 3.3.2
+      lodash: 4.18.1
+      lodash-es: 4.18.1
+      react: 19.3.1
+      react-fast-compare: 2.0.4
+      tiny-warning: 1.0.3
+      tslib: 2.9.1
+    transitivePeerDependencies:
+      - '@types/react'
 
   fsevents@2.3.3:
     optional: true
@@ -6299,6 +6572,10 @@ snapshots:
   hasown@2.0.4:
     dependencies:
       function-bind: 1.1.2
+
+  hoist-non-react-statics@3.3.2:
+    dependencies:
+      react-is: 16.13.1
 
   hookable@5.5.3: {}
 
@@ -6452,8 +6729,12 @@ snapshots:
 
   locate-character@3.0.0: {}
 
+  lodash-es@4.18.1: {}
+
   lodash.merge@4.6.2:
     optional: true
+
+  lodash@4.18.1: {}
 
   log-symbols@7.0.1:
     dependencies:
@@ -6683,6 +6964,8 @@ snapshots:
 
   perfect-debounce@1.0.0: {}
 
+  perfect-debounce@2.1.0: {}
+
   picocolors@1.1.1: {}
 
   picomatch@4.0.7: {}
@@ -6708,6 +6991,8 @@ snapshots:
     optional: true
 
   progress@2.0.3: {}
+
+  property-expr@2.0.6: {}
 
   prosemirror-changeset@2.5.0:
     dependencies:
@@ -6836,11 +7121,15 @@ snapshots:
       react: 19.3.1
       scheduler: 0.28.0
 
+  react-fast-compare@2.0.4: {}
+
   react-hook-form@7.94.0(@types/react@19.3.3)(react@19.3.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:
       '@types/react': 19.3.3
+
+  react-is@16.13.1: {}
 
   react@19.3.1: {}
 
@@ -7248,6 +7537,8 @@ snapshots:
 
   sync-message-port@1.2.0: {}
 
+  tagged-tag@1.0.0: {}
+
   tar-fs@3.1.4(bare-buffer@3.7.4):
     dependencies:
       pump: 3.0.4
@@ -7286,6 +7577,10 @@ snapshots:
 
   three@0.187.0: {}
 
+  tiny-case@1.0.3: {}
+
+  tiny-warning@1.0.3: {}
+
   tinybench@6.2.5: {}
 
   tinyexec@1.5.1: {}
@@ -7300,6 +7595,8 @@ snapshots:
   topojson-client@3.1.0:
     dependencies:
       commander: 2.20.3
+
+  toposort@2.0.2: {}
 
   tr46@0.0.3: {}
 
@@ -7334,7 +7631,13 @@ snapshots:
 
   tslib@2.9.1: {}
 
+  type-fest@2.19.0: {}
+
   type-fest@4.41.0: {}
+
+  type-fest@6.0.3:
+    dependencies:
+      tagged-tag: 1.0.0
 
   typed-query-selector@2.12.4: {}
 
@@ -7469,6 +7772,10 @@ snapshots:
     transitivePeerDependencies:
       - msw
     optional: true
+
+  vue-demi@0.13.11(vue@3.5.47(typescript@5.9.3)):
+    dependencies:
+      vue: 3.5.47(typescript@5.9.3)
 
   vue-demi@0.14.10(vue@3.5.47(typescript@5.9.3)):
     dependencies:
@@ -7615,6 +7922,13 @@ snapshots:
       '@yuku-toolchain/linux-x64': 0.30.0
       '@yuku-toolchain/win32-arm64': 0.30.0
       '@yuku-toolchain/win32-x64': 0.30.0
+
+  yup@1.7.1:
+    dependencies:
+      property-expr: 2.0.6
+      tiny-case: 1.0.3
+      toposort: 2.0.2
+      type-fest: 2.19.0
 
   zimmerframe@1.1.5: {}
 

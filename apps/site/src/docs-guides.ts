@@ -199,7 +199,7 @@ export function utilities() {
 
 export function forms() {
   const figure = `<figure class="doc-figure dp-forms">
-    <div class="dp-forms-side"><b>${icon('form')}Your form</b><small>React Hook Form, TanStack Form, VeeValidate, Angular forms or a plain &lt;form&gt;</small></div>
+    <div class="dp-forms-side"><b>${icon('form')}Your form</b><small>${([['react', 'React Hook Form, TanStack Form, Formik or Conform'], ['vue', 'VeeValidate, Regle, Vuelidate or TanStack Form'], ['svelte', 'Superforms, TanStack Form or Felte'], ['solid', 'Formisch'], ['angular', 'Signal Forms, Reactive Forms or Formly'], ['web', 'Zod or TanStack Form']] as [Fw, string][]).map(([f, t]) => `<span data-fw-code="${f}">${t}, or a plain &lt;form&gt;</span>`).join('')}</small></div>
     <div class="dp-forms-wires" aria-hidden="true">
       <div class="dp-forms-wire"><code>value</code><i class="to"></i></div>
       <div class="dp-forms-wire back"><i class="from"></i><code>valueChange</code></div>
@@ -216,25 +216,51 @@ export function forms() {
   const versions = formsData.versions as Record<string, string>
   /** One example: running on the left, its file on the right. Only the picked framework's is on screen. */
   const example = (id: string) => `<div class="fm-pair"><div class="fm-live"><div data-preview="form-example--${id}"><span class="card-loading" aria-hidden="true"></span></div></div>${FWS.filter((f) => code[f][id]).map((f) => snippet(code[f][id], files[f]).replace('<div class="snippet"', `<div class="snippet" data-fw-code="${f}"`)).join('')}</div>`
-  const libs: [string, string, string, Partial<Record<Fw, [string, string]>>][] = [
-    ['react-hook-form', 'React Hook Form', 'https://react-hook-form.com', {
-      react: ['react-hook-form @hookform/resolvers zod', `Wrap each field in <code>Controller</code> and hand it the value and the change event. Passing <code>field.ref</code> lets React Hook Form focus the first field that is wrong. Run here with ${versions['react-hook-form']}.`],
-    }],
-    ['vee-validate', 'VeeValidate', 'https://vee-validate.logaretm.com', {
-      vue: ['vee-validate', `<code>defineField</code> gives a ref per field, so primitives take it with <code>v-model</code> and uispace components with <code>:value</code> and <code>@value-change</code>. Run here with ${versions['vee-validate']}.`],
-    }],
-    ['formisch', 'Formisch', 'https://formisch.dev', {
-      solid: ['@formisch/solid valibot', `A form from a Valibot schema. Its <code>/v2</code> entry is for Solid 2, which uispace uses; TanStack Form for Solid still asks for Solid 1. Run here with ${versions['@formisch/solid']}.`],
-    }],
-    ['signal-forms', 'Signal Forms', 'https://angular.dev/guide/forms/signals/overview', {
-      angular: ['@angular/forms', `Angular’s newer forms: a signal holds the values, and a schema holds the rules. Bind each field’s <code>value</code> signal to the component. Run here with ${versions['@angular/forms']}.`],
-    }],
-    ['reactive-forms', 'Reactive Forms', 'https://angular.dev/guide/forms/reactive-forms', {
-      angular: ['@angular/forms', 'The forms most Angular apps already have. Read the control’s <code>value</code> into the component and call <code>setValue</code> from its change event.'],
-    }],
-    ['tanstack', 'TanStack Form', 'https://tanstack.com/form', Object.fromEntries(([['react', 'react-form'], ['vue', 'vue-form'], ['svelte', 'svelte-form'], ['web', 'form-core']] as [Fw, string][]).map(([f, pkg]) => [f, [`@tanstack/${pkg} zod`,
-      `${f === 'web' ? 'The core has no framework in it: events go in with <code>setFieldValue</code>, and one <code>subscribe</code> shows the errors.' : `The same form in ${FW.find(([id]) => id === f)![1]} as in the other frameworks it supports. Each field hands you its value, its errors and <code>handleChange</code>.`} Run here with ${versions['@tanstack/form-core']}.`]]))],
+  /** Downloads from npm for the week of 20 December 2026: what people use, not what is best. */
+  const WEEK = '20 to 26 December 2026'
+  type Lib = { id: string; name: string; url: string; week: number; fws: Partial<Record<Fw, { pkg: string; say: string; pick: string; week?: number }>>; run?: string; also?: string }
+  const libs: Lib[] = [
+    { id: 'react-hook-form', name: 'React Hook Form', url: 'https://react-hook-form.com', week: 65_094_091, run: 'react-hook-form', fws: {
+      react: { pkg: 'react-hook-form @hookform/resolvers zod', pick: 'Most React apps. Small, quick, and well known.', say: 'Wrap each field in <code>Controller</code> and hand it the value and the change event. Passing <code>field.ref</code> lets React Hook Form focus the first field that is wrong.' } } },
+    { id: 'vee-validate', name: 'VeeValidate', url: 'https://vee-validate.logaretm.com', week: 1_524_042, run: 'vee-validate', fws: {
+      vue: { pkg: 'vee-validate', pick: 'Most Vue and Nuxt apps. Composables, with a <code>v-model</code> per field.', say: '<code>defineField</code> gives a ref per field, so primitives take it with <code>v-model</code> and uispace components with <code>:value</code> and <code>@value-change</code>.' } } },
+    { id: 'vuelidate', name: 'Vuelidate', url: 'https://vuelidate-next.netlify.app', week: 510_541, run: '@vuelidate/core', fws: {
+      vue: { pkg: '@vuelidate/core @vuelidate/validators', pick: 'An app that already has it. Its last release was in 2023; Regle is the same idea, kept up to date.', say: 'Your state stays a plain <code>reactive</code> object, with rules beside it. <code>$validate()</code> touches every field, so errors show from then on.' } } },
+    { id: 'signal-forms', name: 'Signal Forms', url: 'https://angular.dev/guide/forms/signals/overview', week: 6_642_539, run: '@angular/forms', fws: {
+      angular: { pkg: '@angular/forms', pick: 'New Angular apps on version 22 or later. A signal is the form.', say: 'A signal holds the values, and a schema holds the rules. Bind each field’s <code>value</code> signal to the component.' } } },
+    { id: 'reactive-forms', name: 'Reactive Forms', url: 'https://angular.dev/guide/forms/reactive-forms', week: 6_642_539, run: '@angular/forms', fws: {
+      angular: { pkg: '@angular/forms', pick: 'The forms most Angular apps already have.', say: 'Read the control’s <code>value</code> into the component and call <code>setValue</code> from its change event.' } } },
+    { id: 'formisch', name: 'Formisch', url: 'https://formisch.dev', week: 9_535, run: '@formisch/solid', fws: {
+      solid: { pkg: '@formisch/solid valibot', pick: 'Solid 2, which uispace is built for.', say: 'A form from a Valibot schema. Its <code>/v2</code> entry is for Solid 2. TanStack Form, Modular Forms and Felte for Solid still ask for Solid 1, so they don’t run beside uispace yet.' } } },
+    { id: 'zod', name: 'Zod on its own', url: 'https://zod.dev', week: 456_705_384, run: 'zod', fws: {
+      web: { pkg: 'zod', pick: 'A form or two. The browser keeps the values, Zod says what is wrong.', say: 'No form library: <code>FormData</code> is the state. Read it, check it against a schema, and put each message on its field.' } } },
+    { id: 'tanstack', name: 'TanStack Form', url: 'https://tanstack.com/form', week: 6_914_430, run: '@tanstack/form-core', fws: Object.fromEntries(([['react', 'react-form', 6_914_430], ['vue', 'vue-form', 101_170], ['svelte', 'svelte-form', 37_476], ['web', 'form-core', 7_551_457]] as [Fw, string, number][]).map(([f, pkg, week]) => [f, {
+      week,
+      pkg: `@tanstack/${pkg} zod`,
+      pick: f === 'web' ? 'Large forms without a framework, or one form shared by several.' : 'Large, strictly typed forms, or a team that works in more than one framework.',
+      say: f === 'web' ? 'The core has no framework in it: events go in with <code>setFieldValue</code>, and one <code>subscribe</code> shows the errors.' : `The same form in ${FW.find(([id]) => id === f)![1]} as in the other frameworks it supports. Each field hands you its value, its errors and <code>handleChange</code>.`,
+    }])) },
+    { id: 'formik', name: 'Formik', url: 'https://formik.org', week: 5_091_966, run: 'formik', fws: {
+      react: { pkg: 'formik yup', pick: 'An app that already has it, often with Yup.', say: '<code>getFieldProps</code> spreads onto an Input as it would onto a plain one. A uispace component calls <code>setFieldValue</code>.' } } },
+    { id: 'conform', name: 'Conform', url: 'https://conform.guide', week: 364_458, run: '@conform-to/react', fws: {
+      react: { pkg: '@conform-to/react @conform-to/zod zod', pick: 'Server actions in Next.js or React Router: one schema checks both ends.', say: 'Works from <code>FormData</code>, so a form with a <code>name</code> on each Input is nearly there. <code>useInputControl</code> puts a component that isn’t a native input in the same data.' } } },
+    { id: 'regle', name: 'Regle', url: 'https://reglejs.dev', week: 56_856, run: '@regle/core', fws: {
+      vue: { pkg: '@regle/core @regle/rules', pick: 'Rules beside your state, as in Vuelidate, fully typed and actively developed.', say: '<code>r$</code> holds the values and what is wrong with each. <code>$validate()</code> gives you typed data when everything passes.' } } },
+    { id: 'felte', name: 'Felte', url: 'https://felte.dev', week: 17_112, run: 'felte', fws: {
+      svelte: { pkg: 'felte zod', pick: 'Svelte without SvelteKit. Small, and it reads your inputs by name.', say: 'One action on the form tracks every named input. A uispace component reports its value with <code>setFields</code>; the third argument marks it as touched.' } } },
+    { id: 'formly', name: 'Formly', url: 'https://formly.dev', week: 163_818, run: '@ngx-formly/core', fws: {
+      angular: { pkg: '@ngx-formly/core @angular/forms', pick: 'Many forms, or forms described by JSON. You write each control once.', say: 'Give Formly one field type per uispace control. After that a form is a list of fields, and this file’s last component is all a new one takes.' } } },
   ]
+  const superformsLib: Lib = { id: 'superforms', name: 'Superforms', url: 'https://superforms.rocks', week: 314_661, fws: { svelte: { pkg: 'sveltekit-superforms zod', pick: 'SvelteKit: one schema in the browser and on the server.', say: '' } } }
+  const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumSignificantDigits: 3 })
+  /** What to choose, in the picked framework: each library with its weekly downloads and when it fits. */
+  const chooser = FWS.map((f) => {
+    const mine = [superformsLib, ...libs].filter((l) => l.fws[f]).map((l) => ({ ...l, week: l.fws[f]!.week ?? l.week })).sort((x, y) => y.week - x.week)
+    const most = mine[0].week
+    // Bars compare form libraries with each other: one alone, or Zod beside one, has nothing to compare.
+    const bars = mine.length > 1 && f !== 'web'
+    return `<ul class="fm-pick" data-fw-code="${f}">${mine.map((l) => `<li><a href="#${l.id}"><b>${l.name}</b>${bars ? `<span class="fm-week"><i style="--w:${Math.max(1.5, (l.week / most) * 100).toFixed(1)}%"></i><small>${compact.format(l.week)} a week</small></span>` : ''}</a><p>${l.fws[f]!.pick}</p></li>`).join('')}</ul>${bars ? p(`<small>npm downloads, ${WEEK}.${f === 'angular' ? ' Signal Forms and Reactive Forms are one package, so they share a number.' : ''}</small>`).replace('<p', `<p data-fw-code="${f}"`) : ''}`
+  }).join('')
   const kit = (formsData.code as Record<string, Record<string, string>>).superforms
   const superforms = `<section class="fm-lib" data-fw-in="svelte">
       <h3 class="dp-h3" id="superforms">Superforms</h3>
@@ -242,11 +268,26 @@ export function forms() {
       ${snippet('pnpm add sveltekit-superforms zod', 'Terminal', true)}
       <div class="fm-files">${snippet(kit['+page'], '+page.svelte')}${snippet(kit['+page.server'], '+page.server.ts')}${snippet(kit.schema, 'schema.ts')}</div>
     </section>`
-  const library = ([id, name, url, by]: (typeof libs)[number]) => `<section class="fm-lib" data-fw-in="${Object.keys(by).join(' ')}">
+  const library = ({ id, name, url, fws, run }: Lib) => `<section class="fm-lib" data-fw-in="${Object.keys(fws).join(' ')}">
       <h3 class="dp-h3" id="${id}">${name}</h3>
-      ${FWS.filter((f) => by[f]).map((f) => `<div data-fw-code="${f}">${p(`${by[f]![1]} <a href="${url}">${name}’s docs</a>.`)}${snippet(`pnpm add ${by[f]![0]}`, 'Terminal', true)}</div>`).join('')}
+      ${FWS.filter((f) => fws[f]).map((f) => `<div data-fw-code="${f}">${p(`${fws[f]!.say}${run ? ` Run here with ${versions[run]}.` : ''} <a href="${url}">${name}’s docs</a>.`)}${snippet(`pnpm add ${fws[f]!.pkg}`, 'Terminal', true)}</div>`).join('')}
       ${example(id)}
     </section>`
+  const schemas = formsData.schemas as Record<string, { code: string; kb: number }>
+  const plug: [Fw, string, string][] = [
+    ['react', 'React Hook Form', '<code>resolver: zodResolver(schema)</code>, or <code>standardSchemaResolver</code> for any of the four'],
+    ['react', 'Formik', '<code>validationSchema</code> takes a Yup schema as it is'],
+    ['react', 'Conform', '<code>parseWithZod</code>, <code>parseWithValibot</code> or <code>parseWithYup</code>'],
+    ['vue', 'VeeValidate', 'Version 4 takes a Yup schema as it is. Its Zod adapter is for Zod 3; version 5, in beta, takes any of the four'],
+    ['vue', 'Regle', '<code>useRegleSchema(values, schema)</code> from <code>@regle/schemas</code>: Zod, Valibot or ArkType'],
+    ['vue', 'Vuelidate', 'Its own rules only'],
+    ['svelte', 'Superforms', 'An adapter for each: <code>zod4(schema)</code>, <code>valibot(schema)</code>, <code>arktype(schema)</code>, <code>yup(schema)</code>'],
+    ['svelte', 'Felte', '<code>validate</code> returns messages by field, from any of them'],
+    ['solid', 'Formisch', 'Valibot'],
+    ['angular', 'Signal Forms', '<code>validateStandardSchema(path, schema)</code> takes any of the four'],
+    ['angular', 'Reactive Forms and Formly', 'Angular’s own validators'],
+    ['web', 'On its own', '<code>schema.safeParse(data)</code>, as in the Zod example above'],
+  ]
   const change = table(['Framework', 'A primitive, such as Input', 'A uispace component, such as Toggle group'], ([
     ['react', 'onValueChange={(v) => set(v)}', 'onValueChange={(e) => set(e.value)}'],
     ['vue', 'v-model="v"', '@value-change="(e) => (v = e.value)"'],
@@ -265,10 +306,19 @@ export function forms() {
     ${p('The examples on this page share these few lines of layout. The rest of their look is the theme’s.')}
     ${snippet(formsData.css, 'signup.css')}
     ${h2('form', 'With a form library', 'library')}
-    ${p('A form library keeps the values and the errors. Every uispace input is controlled, so there are two things to connect: pass the value in, and send the change event back, which a primitive and a uispace component each name their framework’s way. An error goes on the field: <code>invalid</code> marks it, and a <code>FieldError</code> with <code>match</code> says why.')}
+    ${p('A form library keeps the values and the errors. Every uispace input is controlled, so any of these can drive it. Start here if you haven’t picked one:')}
+    ${chooser}
+    ${h2('plug', 'How a component connects', 'connect')}
+    ${p('Whichever you choose, the wiring is the same two lines. A primitive reports its new value; a uispace component reports an event with the value in it. An error goes on the field: <code>invalid</code> marks it, and a <code>FieldError</code> with <code>match</code> says why.')}
     ${change}
+    ${h2('code', 'The same form in each', 'examples')}
     ${superforms}
     ${libs.map(library).join('')}
+    ${h2('braces', 'Bring your own schema', 'schema')}
+    ${p('A schema says what a form must hold, once, for the browser and the server. These four say the same thing, with the same three messages. Zod is the most used, Valibot the smallest, ArkType reads like TypeScript, and Yup is the one older apps have. The size beside each is this very schema, bundled with esbuild and gzipped.')}
+    ${p('Import Zod as <code>import * as z</code>: with <code>import { z }</code> the same schema came to 93 kB.')}
+    <div class="dp-2 fm-schemas">${[['zod', 'Zod'], ['valibot', 'Valibot'], ['arktype', 'ArkType'], ['yup', 'Yup']].map(([n, name]) => snippet(schemas[n].code, `${name} · ${schemas[n].kb < 10 ? schemas[n].kb : Math.round(schemas[n].kb)} kB`)).join('')}</div>
+    ${table(['Library', 'How it takes a schema'], plug.map(([f, name, how]) => [`<b data-of="${f}">${name}</b>`, how])).replace(/<tr><td><b data-of="(\w+)">/g, '<tr data-for-fw="$1"><td><b>')}
     ${h2('check', 'Errors people can find')}
     <ul class="dp-list">
       <li>Wrap each control in a <a href="/c/field/">Field</a>: it ties the label, the description and the error to the control, so a screen reader says them together.</li>
@@ -276,7 +326,7 @@ export function forms() {
       <li>Disable the submit button only while the form is sending; before that, let people press it and see what is missing.</li>
     </ul>
     ${h2('layers', 'Every form component')}
-    ${p('All the form primitives side by side, live in the framework you picked, each as its basic example: one height, one edge, one type size. Pick another framework in the sidebar and they mount again.')}
+    ${p('Every control a form is made of, live in the framework you picked: one height, one edge, one type size. Press a name for its page.')}
     <div class="dp-sink" data-preview="form-kitchen-sink"><span class="card-loading" aria-hidden="true"></span></div>
     ${next([
       ['Utilities', '/utilities/', 'utils', 'useLocalStorage keeps a draft between visits'],

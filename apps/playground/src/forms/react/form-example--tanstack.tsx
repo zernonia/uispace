@@ -1,7 +1,7 @@
 /** @jsxImportSource react */
 import { useState } from 'react'
 import { revalidateLogic, useForm } from '@tanstack/react-form'
-import { z } from 'zod'
+import * as z from 'zod'
 import { Checkbox, CheckboxIndicator } from '@ui-sdk/react/checkbox'
 import { Field, FieldError, FieldLabel, FieldLegend, FieldSet } from '@ui-sdk/react/field'
 import { Input } from '@ui-sdk/react/input'

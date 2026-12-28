@@ -9546,7 +9546,7 @@ details > summary .i:last-child {
 
 /* Forms guide: the form kitchen sink, live in the picked framework. */
 /* The Forms page's examples: the form running beside its file, one section per form library. */
-.page .fm-pair {
+.page .fm-pair.fm-pair {
   display: grid;
   grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
   gap: 12px;
@@ -9591,6 +9591,50 @@ details > summary .i:last-child {
   & .code { max-height: 420px; overflow: auto; }
 }
 
+/* Which form library: a row each, its weekly downloads as a bar. */
+.fm-pick {
+  display: grid;
+  gap: 0;
+  margin: 0 0 10px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  list-style: none;
+
+  & li {
+    display: grid;
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+    gap: 4px 24px;
+    align-items: center;
+    padding: 13px 16px;
+  }
+  & li + li { border-top: 1px solid var(--line); }
+  & a { display: grid; gap: 6px; color: var(--text); text-decoration: none; }
+  & a:hover b { color: var(--us-primary-ink, var(--accent)); }
+  & p { margin: 0; color: var(--dim); font-size: 14px; line-height: 1.5; }
+
+  @media (width < 700px) { & li { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+}
+.fm-week {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px;
+  gap: 10px;
+  align-items: center;
+
+  & i { height: 6px; border-radius: 3px; background: color-mix(in oklab, var(--accent) 14%, transparent); }
+  & i::before { content: ""; display: block; width: var(--w); height: 100%; border-radius: 3px; background: var(--accent); }
+  & small { color: var(--dim); font-size: 12px; font-variant-numeric: tabular-nums; }
+}
+
+.page .fm-schemas.fm-schemas {
+  align-items: stretch;
+  margin: 0 0 16px;
+
+  & > .snippet { margin: 0; }
+}
+
 .fm-lib {
   scroll-margin-top: 80px;
 
@@ -9607,14 +9651,13 @@ details > summary .i:last-child {
 }
 
 .dp-sink {
+  /* About the wall's height, so what follows stays put while it loads. */
+  min-height: 1990px;
   margin: 0 0 28px;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--sunk);
-  min-height: 420px;
 
   & > .frame { display: block; width: 100%; }
+
+  @media (width < 700px) { min-height: 5860px; }
 }
 
 /* The logo on hover: the core gives way to six squares, one per framework, which fly out into a

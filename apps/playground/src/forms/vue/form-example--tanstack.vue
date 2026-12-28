@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { revalidateLogic, useForm } from '@tanstack/vue-form'
-import { z } from 'zod'
+import * as z from 'zod'
 import { CheckIcon } from '@lucide/vue'
 import { Checkbox, CheckboxIndicator } from '@ui-sdk/vue/checkbox'
 import { Field, FieldError, FieldLabel, FieldLegend, FieldSet } from '@ui-sdk/vue/field'

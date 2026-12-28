@@ -11,12 +11,12 @@ import.meta.glob([
 ])
 
 const EXAMPLES = {
-  react: ['plain', 'react-hook-form', 'tanstack'],
-  vue: ['plain', 'vee-validate', 'tanstack'],
-  svelte: ['plain', 'tanstack'],
+  react: ['plain', 'react-hook-form', 'tanstack', 'formik', 'conform'],
+  vue: ['plain', 'vee-validate', 'vuelidate', 'regle', 'tanstack'],
+  svelte: ['plain', 'tanstack', 'felte'],
   solid: ['plain', 'formisch'],
-  angular: ['plain', 'signal-forms', 'reactive-forms'],
-  web: ['plain', 'tanstack'],
+  angular: ['plain', 'signal-forms', 'reactive-forms', 'formly'],
+  web: ['plain', 'tanstack', 'zod'],
 }
 
 let t

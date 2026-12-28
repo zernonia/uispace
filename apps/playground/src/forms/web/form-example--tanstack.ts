@@ -1,5 +1,5 @@
 import { FormApi, revalidateLogic } from '@tanstack/form-core'
-import { z } from 'zod'
+import * as z from 'zod'
 import '@ui-sdk/web/checkbox'
 import '@ui-sdk/web/field'
 import '@ui-sdk/web/input'

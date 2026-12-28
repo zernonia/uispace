@@ -472,13 +472,28 @@
 .frame[data-primitive] [data-slot=color-picker]:has([data-slot=popover-trigger]) { display: flex; flex-direction: column; align-items: center }
 
 /* The form kitchen sink: every form primitive's basic example, one card each. */
-.frame [data-slot=kitchen-sink]{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;width:100%;align-items:start}
-.frame [data-slot=kitchen-sink-item]{display:grid;gap:12px;align-content:start;min-width:0;padding:16px;border:1px solid var(--ui-border);border-radius:calc(var(--ui-radius) * 1.6);background:var(--ui-background)}
-.frame [data-slot=kitchen-sink-item]>:last-child{min-width:0}
-.frame [data-slot=kitchen-sink-label]{margin:0;color:var(--ui-muted-foreground);font-size:.8125rem;font-weight:500}
-.frame [data-slot=kitchen-sink-item]>ng-component{display:block}
-.frame [data-slot=kitchen-sink-item] :is([data-slot=toggle-group],[data-slot=segmented-control]){width:fit-content}
-.frame [data-slot=kitchen-sink-item] :is([data-slot=input-group],[data-slot=token-input],[data-slot=token-input-host],[data-slot=token-input-editor],[data-slot=date-picker],[data-slot=autocomplete-input],[data-slot=password-input],[data-slot=select-trigger],[data-slot=textarea],[data-slot=select],[data-slot=field]>[data-slot=input],[data-slot=file-input-dropzone]){width:100%;max-width:none}
+/* The wall of form controls. Without masonry.ts (the playground) it is a plain grid. */
+.frame [data-slot=kitchen-sink]{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,256px),1fr));gap:14px;width:100%;align-items:start}
+.frame [data-slot=kitchen-sink][data-masonry]{grid-auto-rows:1px;gap:0 14px;opacity:0;transition:opacity 260ms ease}
+.frame [data-slot=kitchen-sink][data-masonry][data-ready]{opacity:1}
+.frame [data-slot=kitchen-sink-item]{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start;min-width:0;padding:14px 16px 18px;border:1px solid var(--ui-border);border-radius:16px;background:var(--ui-background)}
+.frame [data-slot=kitchen-sink-item]>*{min-width:0}
+.frame [data-slot=kitchen-sink-label]{margin:0;font-size:.75rem;font-weight:500}
+.frame [data-slot=kitchen-sink-label] a{color:var(--ui-muted-foreground);text-decoration:none}
+.frame [data-slot=kitchen-sink-label] a:hover{color:var(--us-primary-ink)}
+.frame [data-slot=kitchen-sink-item]>:is(ng-component,ng-component>*,div:not([class],[data-slot])){display:block}
+/* Each control fills its card, whatever width its own page gives it. */
+.frame [data-slot=kitchen-sink-item] :is([data-slot=stack],.demo-scene){display:grid;grid-template-columns:minmax(0,1fr);justify-items:stretch;gap:10px;width:100%;max-width:none;min-width:0;padding:0;border:0;background:none;box-shadow:none;text-align:start}
+.frame [data-slot=kitchen-sink-item] :is([data-slot=toggle-group],[data-slot=segmented-control],[data-slot=rating],[data-slot=number-input]){justify-self:start;width:fit-content}
+.frame [data-slot=kitchen-sink-item] :is([data-slot=input-group],[data-slot=token-input],[data-slot=token-input-host],[data-slot=token-input-editor],[data-slot=date-picker],[data-slot=date-input],[data-slot=time-input],[data-slot=autocomplete-input],[data-slot=password-input],[data-slot=select-trigger],[data-slot=textarea],[data-slot=select],[data-slot=field]>[data-slot=input],[data-slot=file-input-dropzone],[data-slot=color-picker],[data-slot=color-picker-area],[data-slot=phone-input],[data-slot=masked-input],[data-slot=signature-pad]){width:100%;max-width:none;min-width:0}
+.frame [data-slot=kitchen-sink-item] :is(.scene-eyebrow,.demo-scene>b,.scene-who>b){margin:0;color:var(--ui-foreground)!important;font-family:inherit;font-size:.8125rem!important;font-weight:500;letter-spacing:0;text-transform:none}
+.frame [data-slot=kitchen-sink-item] .scene-who{display:grid;justify-items:start;gap:4px;text-align:start}
+.frame [data-slot=kitchen-sink-item] :is(.scene-hint,.scene-who small){margin:0;color:var(--ui-muted-foreground);font-size:.8125rem;line-height:1.45}
+.frame [data-slot=kitchen-sink-item] [data-slot=angle-slider]{justify-self:center}
+.frame [data-slot=kitchen-sink-item] li[data-slot=row]{display:flex;flex-wrap:nowrap;align-items:start;font-size:.8125rem;line-height:1.35}
+.frame [data-slot=kitchen-sink-item] [data-slot=row]:has(>[data-slot=combobox-chips]){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:start}
+.frame[data-primitive] [data-slot=kitchen-sink-item] [data-slot=row]:has(>[data-slot=switch]):has(>[data-slot=label]):only-child{flex-direction:row;justify-content:start;gap:10px;padding:0;border:0;background:none;box-shadow:none}
+.frame [data-slot=kitchen-sink-item] [data-slot=combobox-chips]{width:100%;min-width:0;max-width:none}
 /* A heading inside an example is a group's label: the same size as the other labels. */
 .frame[data-primitive] :is(h2,h3,h4):not([data-slot]){margin:0;font-size:.875rem;font-weight:500}
 

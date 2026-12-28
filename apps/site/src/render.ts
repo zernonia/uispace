@@ -214,7 +214,7 @@ export async function meta(catalog: Entry[], route: Route): Promise<{ title: str
     case 'guide':
       return (await import('./docs-howto')).guideMeta(route.page === 'guide' ? route.slug : undefined) ?? NOT_FOUND
     case 'forms':
-      return { title: 'Forms | uispace', description: 'Live forms in React, Vue, Svelte, Solid, Angular and Web Components: plain, and with React Hook Form, TanStack Form, VeeValidate, Superforms, Formisch and Angular forms.' }
+      return { title: 'Forms | uispace', description: 'Live forms in React, Vue, Svelte, Solid, Angular and Web Components: plain, and with React Hook Form, TanStack Form, Formik, Conform, VeeValidate, Regle, Superforms, Formisch and Angular forms.' }
     case 'registry':
       return { title: 'Registry | uispace', description: 'uispace as data: shadcn registry items, per-framework JSON and an MCP server, generated from the same specs.' }
     case 'llms-txt':

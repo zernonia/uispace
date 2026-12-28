@@ -289,6 +289,8 @@ async function mountInto(el: HTMLElement, slug: string, f: Framework, bucket: ((
       }, 600)
       bucket.push(() => clearTimeout(t))
     }
+    const wall = frame.querySelector<HTMLElement>('[data-slot="kitchen-sink"]')
+    if (wall) bucket.push((await import('./masonry')).mountMasonry(wall))
     el.dataset.mounted = f
   } catch (error) {
     frame.textContent = 'This preview failed to load.'

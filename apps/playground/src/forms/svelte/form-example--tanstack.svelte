@@ -1,6 +1,6 @@
 <script lang="ts">
   import { createForm, revalidateLogic } from '@tanstack/svelte-form'
-  import { z } from 'zod'
+  import * as z from 'zod'
   import { CheckIcon } from '@lucide/svelte'
   import { Checkbox, CheckboxIndicator } from '@ui-sdk/svelte/checkbox'
   import { Field, FieldError, FieldLabel, FieldLegend, FieldSet } from '@ui-sdk/svelte/field'
