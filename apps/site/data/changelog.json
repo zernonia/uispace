@@ -3,6 +3,30 @@
   "date": "2026-12-28",
   "notes": [
    {
+    "text": "Pictures for media upload, photo editor and flip counter",
+    "kind": "improved",
+    "pro": false,
+    "commit": "a1bff97"
+   },
+   {
+    "text": "Media upload: Undo floats, so nothing jumps; notes",
+    "kind": "improved",
+    "pro": false,
+    "commit": "a9ec4d8"
+   },
+   {
+    "text": "Media upload: camera, voice, screen, links and folders, players, film cutting, resumable uploads, cards and walls, undo, any language; photo editor: pinch, round crop, duplicate, words; flip counter counts up",
+    "kind": "improved",
+    "pro": false,
+    "commit": "d32d09c"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "a05470f"
+   },
+   {
     "text": "Pictures for the new components, OTP input, toggle and toolbar",
     "kind": "improved",
     "pro": false,

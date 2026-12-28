@@ -7806,6 +7806,7 @@
    "setValue",
    "setFrom",
    "setTo",
+   "setSince",
    "setOffset",
    "setDigits",
    "setDecimals",
@@ -12362,17 +12363,38 @@
   "setters": [
    "setFiles",
    "setSend",
+   "setUnsend",
    "setAccept",
    "setMaxMb",
    "setMaxFiles",
-   "setMinSide",
-   "setShrinkTo",
+   "setLimits",
+   "setCheck",
+   "setImages",
+   "setTransform",
+   "setRename",
+   "setPoster",
+   "setSources",
    "setLayout",
+   "setColumns",
+   "setMediaHeight",
+   "setFit",
+   "setParallax",
    "setEditable",
+   "setRenameable",
    "setManual",
+   "setAtOnce",
+   "setRetries",
+   "setKeep",
+   "setDropAnywhere",
+   "setNoDrop",
+   "setDisabled",
    "setName",
+   "setFormValue",
    "setPrompt",
-   "setHint"
+   "setHint",
+   "setWords",
+   "setEditorWords",
+   "setLocale"
   ],
   "actions": [
    {
@@ -12381,9 +12403,49 @@
     "text": "Opens the system's file dialog. Call it from a press."
    },
    {
+    "name": "browseFolder",
+    "sig": "() => void",
+    "text": "The same, for a whole folder."
+   },
+   {
     "name": "add",
-    "sig": "(list: Iterable<File>) => Promise<void>",
-    "text": "Adds files, as if they had been dropped."
+    "sig": "(list: Iterable<File | Blob | HTMLCanvasElement | string> | File | Blob | HTMLCanvasElement | string) => Promise<void>",
+    "text": "Adds files, as if they had been dropped. Also takes blobs, canvases and addresses, data URLs included."
+   },
+   {
+    "name": "askLink",
+    "sig": "() => void",
+    "text": "Opens or closes the field for an address."
+   },
+   {
+    "name": "fetchLink",
+    "sig": "() => void",
+    "text": ""
+   },
+   {
+    "name": "capture",
+    "sig": "(kind: CaptureKind) => void",
+    "text": "Opens the camera, the microphone or a recording of the screen."
+   },
+   {
+    "name": "captureMode",
+    "sig": "(mode: string) => void",
+    "text": ""
+   },
+   {
+    "name": "shutter",
+    "sig": "() => void",
+    "text": "Takes the photo, or starts and stops the recording."
+   },
+   {
+    "name": "flipCamera",
+    "sig": "() => void",
+    "text": ""
+   },
+   {
+    "name": "closeCapture",
+    "sig": "() => void",
+    "text": ""
    },
    {
     "name": "start",
@@ -12391,14 +12453,64 @@
     "text": "Sends everything that is ready, when `manual` is on."
    },
    {
+    "name": "sendOne",
+    "sig": "(id: string) => void",
+    "text": "Sends one of them."
+   },
+   {
+    "name": "pause",
+    "sig": "() => void",
+    "text": "Stops everything that is going up, or lets it go on."
+   },
+   {
     "name": "remove",
     "sig": "(id: string) => void",
     "text": "Take a file out: pass its id."
    },
    {
+    "name": "undo",
+    "sig": "() => void",
+    "text": "Brings back the file that was just taken out."
+   },
+   {
+    "name": "clear",
+    "sig": "() => void",
+    "text": ""
+   },
+   {
     "name": "retry",
     "sig": "(id: string) => void",
     "text": "Try a file that failed again: pass its id."
+   },
+   {
+    "name": "rename",
+    "sig": "(id: string) => void",
+    "text": "Lets people type a new name."
+   },
+   {
+    "name": "play",
+    "sig": "(id: string) => void",
+    "text": "Play or pause a film or a sound: pass its id."
+   },
+   {
+    "name": "mute",
+    "sig": "(id: string) => void",
+    "text": ""
+   },
+   {
+    "name": "cut",
+    "sig": "(id: string) => void",
+    "text": "Opens the handles that cut a film."
+   },
+   {
+    "name": "cancelCut",
+    "sig": "() => void",
+    "text": ""
+   },
+   {
+    "name": "applyCut",
+    "sig": "() => Promise<void>",
+    "text": ""
    },
    {
     "name": "edit",
@@ -12417,6 +12529,11 @@
    }
   ],
   "state": [
+   {
+    "name": "words",
+    "type": "MediaWords",
+    "text": ""
+   },
    {
     "name": "accept",
     "type": "string",
@@ -12439,7 +12556,7 @@
    },
    {
     "name": "layout",
-    "type": "'list' | 'grid'",
+    "type": "'list' | 'cards' | 'grid'",
     "text": ""
    },
    {
@@ -12454,6 +12571,41 @@
    },
    {
     "name": "said",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "problem",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "disabled",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "noDrop",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "fit",
+    "type": "'cover' | 'contain'",
+    "text": ""
+   },
+   {
+    "name": "parallax",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "parallaxHalf",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "parallaxBy",
     "type": "string",
     "text": ""
    },
@@ -12483,6 +12635,21 @@
     "text": ""
    },
    {
+    "name": "editSize",
+    "type": "number | undefined",
+    "text": ""
+   },
+   {
+    "name": "editType",
+    "type": "'image/jpeg' | 'image/png' | 'image/webp' | undefined",
+    "text": ""
+   },
+   {
+    "name": "editorWords",
+    "type": "Partial<PhotoWords> | undefined",
+    "text": ""
+   },
+   {
     "name": "prompt",
     "type": "string",
     "text": ""
@@ -12498,8 +12665,8 @@
     "text": ""
    },
    {
-    "name": "editSize",
-    "type": "number | undefined",
+    "name": "textField",
+    "type": "string",
     "text": ""
    },
    {
@@ -12508,8 +12675,128 @@
     "text": ""
    },
    {
+    "name": "sources",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "folder",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "link",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "camera",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "voice",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "screen",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "linking",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "fetching",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "totalOn",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "totalP",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "totalWords",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "paused",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "pauseLabel",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "undo",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "cam",
+    "type": "'' | CaptureKind",
+    "text": ""
+   },
+   {
+    "name": "camFilm",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "camMode",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "camOn",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "camLive",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "camTime",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "camError",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "camMany",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "camLabel",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "camChoose",
+    "type": "boolean",
+    "text": ""
+   },
+   {
     "name": "files",
-    "type": "{ id, name, said, retryLabel, editLabel, removeLabel, note, busy, … }[]",
+    "type": "{ id, name, said, note, busy, url, filmUrl, poster, … }[]",
     "text": ""
    }
   ]
@@ -14484,6 +14771,8 @@
    "setQuality",
    "setMaxSize",
    "setDoneLabel",
+   "setRound",
+   "setWords",
    "setClosable"
   ],
   "actions": [
@@ -14563,6 +14852,11 @@
     "text": ""
    },
    {
+    "name": "copy",
+    "sig": "() => void",
+    "text": "Another of what is picked, a little to the side."
+   },
+   {
     "name": "remove",
     "sig": "() => void",
     "text": ""
@@ -14579,6 +14873,16 @@
    }
   ],
   "state": [
+   {
+    "name": "words",
+    "type": "PhotoWords",
+    "text": ""
+   },
+   {
+    "name": "round",
+    "type": "boolean",
+    "text": ""
+   },
    {
     "name": "alt",
     "type": "string",
@@ -14681,7 +14985,7 @@
    },
    {
     "name": "adjusts",
-    "type": "{ on: boolean; id: PhotoAdjust; label: string; }[]",
+    "type": "{ id: PhotoAdjust; label: string; on: boolean; }[]",
     "text": ""
    },
    {
@@ -14763,8 +15067,8 @@
    "setSubheading",
    "setOnOpen",
    "setCover",
-   "setPhotos",
    "setCoverAlt",
+   "setPhotos",
    "setStory"
   ],
   "actions": [],
@@ -16623,10 +16927,10 @@
    "setValue",
    "setOnChange",
    "setStep",
-   "setSound",
    "setLeftLabel",
    "setRightLabel",
-   "setDisabled"
+   "setDisabled",
+   "setSound"
   ],
   "actions": [
    {
@@ -21793,10 +22097,10 @@
    "setHeading",
    "setSubheading",
    "setSrc",
+   "setPoster",
    "setOnComplete",
    "setCourse",
-   "setLessons",
-   "setPoster"
+   "setLessons"
   ],
   "actions": [
    {
