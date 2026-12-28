@@ -1598,3 +1598,4 @@ export const authFace = face(FACES[10])
 export const splitPhoto = photo('1524758631624-e2822e304c36', 1100, 1000)
 export * from './items-next'
 export * from './items-work'
+export * from './items-craft'

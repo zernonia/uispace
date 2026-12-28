@@ -1352,6 +1352,54 @@
     "./masonry": {
       "types": "./dist/components/masonry.d.ts",
       "import": "./dist/components/masonry.js"
+    },
+    "./virtual-list": {
+      "types": "./dist/components/virtual-list.d.ts",
+      "import": "./dist/components/virtual-list.js"
+    },
+    "./expanding-card": {
+      "types": "./dist/components/expanding-card.d.ts",
+      "import": "./dist/components/expanding-card.js"
+    },
+    "./slide-to-confirm": {
+      "types": "./dist/components/slide-to-confirm.d.ts",
+      "import": "./dist/components/slide-to-confirm.js"
+    },
+    "./number-scrubber": {
+      "types": "./dist/components/number-scrubber.d.ts",
+      "import": "./dist/components/number-scrubber.js"
+    },
+    "./image-annotator": {
+      "types": "./dist/components/image-annotator.d.ts",
+      "import": "./dist/components/image-annotator.js"
+    },
+    "./clip-timeline": {
+      "types": "./dist/components/clip-timeline.d.ts",
+      "import": "./dist/components/clip-timeline.js"
+    },
+    "./curve-editor": {
+      "types": "./dist/components/curve-editor.d.ts",
+      "import": "./dist/components/curve-editor.js"
+    },
+    "./gradient-editor": {
+      "types": "./dist/components/gradient-editor.d.ts",
+      "import": "./dist/components/gradient-editor.js"
+    },
+    "./flipbook": {
+      "types": "./dist/components/flipbook.d.ts",
+      "import": "./dist/components/flipbook.js"
+    },
+    "./falling-tags": {
+      "types": "./dist/components/falling-tags.d.ts",
+      "import": "./dist/components/falling-tags.js"
+    },
+    "./scroll-film": {
+      "types": "./dist/components/scroll-film.d.ts",
+      "import": "./dist/components/scroll-film.js"
+    },
+    "./photo-sphere": {
+      "types": "./dist/components/photo-sphere.d.ts",
+      "import": "./dist/components/photo-sphere.js"
     }
   },
   "scripts": {

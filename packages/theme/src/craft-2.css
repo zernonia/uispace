@@ -1,0 +1,348 @@
+/* The fun ones: flipbook, falling tags, scroll film, photo sphere. */
+@layer uispace {
+  :where([data-slot="flipbook"], [data-slot="falling-tags"], [data-slot="scroll-film"], [data-slot="photo-sphere"]) {
+    box-sizing: border-box;
+    width: 100%;
+    color: var(--ui-foreground);
+    font-size: 0.875rem;
+    text-align: start;
+
+    & *,
+    & *::before,
+    & *::after {
+      box-sizing: border-box;
+    }
+  }
+
+  /* ---------------------------------------------------------------- Flipbook */
+  [data-slot="flipbook"] {
+    /* The tallest a page may be, in pixels. */
+    --flipbook-height: 460;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  [data-slot="flipbook-stage"] {
+    position: relative;
+    height: var(--h, 24rem);
+    translate: var(--shift, 0) 0;
+    cursor: pointer;
+    touch-action: pan-y;
+    filter: drop-shadow(0 14px 22px light-dark(rgb(40 30 20 / 0.22), rgb(0 0 0 / 0.55)));
+  }
+
+  :is([data-slot="flipbook-page"], [data-slot="flipbook-paper"], [data-slot="flipbook-cast"], [data-slot="flipbook-gloss"]) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--w, 50%);
+    height: var(--h, 100%);
+    visibility: hidden;
+    transform-origin: 0 0;
+  }
+
+  [data-slot="flipbook-page"] {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    overflow: hidden;
+    background: light-dark(oklch(0.985 0.008 85), oklch(0.93 0.012 85));
+    color: oklch(0.24 0.014 60);
+    font-size: 0.875rem;
+
+    & > img {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    &[data-full] > img { grid-row: 1 / -1; grid-column: 1; }
+    &[data-full] > [data-slot="flipbook-words"] { grid-row: 2; grid-column: 1; }
+
+    &[data-tinted] { background: var(--tint); color: #fff; }
+
+    /* The page bends into the spine. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgb(30 20 10 / 0.24), rgb(30 20 10 / 0.07) 4%, transparent 11%);
+      pointer-events: none;
+    }
+
+    &[data-left]::after { transform: scaleX(-1); }
+  }
+
+  [data-slot="flipbook-words"] {
+    align-self: end;
+    padding: 22px 24px 24px;
+
+    & small { display: block; font-size: 0.8125rem; font-weight: 500; }
+
+    & h3 {
+      margin: 4px 0 0;
+      font-size: 1.5rem;
+      font-weight: 650;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    & p { margin: 10px 0 0; line-height: 1.55; text-wrap: pretty; }
+
+    /* On its own, it is a page of text. */
+    &:first-child { grid-row: 1 / -1; align-self: center; }
+
+    /* Over a full page picture, a shade held to the words. */
+    [data-full] > & {
+      position: relative;
+      z-index: 1;
+      color: #fff;
+
+      &::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: -60px 0 0;
+        background: rgb(12 14 20 / 0.74);
+        mask-image: linear-gradient(transparent, #000 70%);
+      }
+    }
+  }
+
+  [data-slot="flipbook-paper"] { z-index: 4; background: light-dark(oklch(0.975 0.01 85), oklch(0.9 0.012 85)); }
+
+  :is([data-slot="flipbook-cast"], [data-slot="flipbook-gloss"]) {
+    overflow: hidden;
+    pointer-events: none;
+
+    /* A bar along the crease, as long as any crease can be; its middle sits on the crease. */
+    & > i {
+      position: absolute;
+      top: -200%;
+      left: 0;
+      width: 100%;
+      height: 400%;
+      transform-origin: 0 50%;
+      margin-top: 0;
+    }
+  }
+
+  [data-slot="flipbook-cast"] > i { background: linear-gradient(90deg, rgb(20 14 8 / 0.42), rgb(20 14 8 / 0.12) 16%, transparent 38%); }
+
+  [data-slot="flipbook-gloss"] > i { background: linear-gradient(90deg, rgb(20 14 8 / 0.3), rgb(20 14 8 / 0.05) 5%, rgb(255 255 255 / 0.22) 11%, rgb(20 14 8 / 0.08) 26%, transparent 46%); }
+
+  [data-slot="flipbook-foot"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--ui-muted-foreground);
+    font-variant-numeric: tabular-nums;
+
+    & > span:not([data-slot]) { min-width: 4.5rem; text-align: center; }
+  }
+
+  [data-slot="flipbook-step"] {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--ui-border);
+    border-radius: 50%;
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
+    color: var(--ui-foreground);
+    cursor: pointer;
+    transition: scale var(--us-spring-snappy-duration) var(--us-spring-snappy);
+
+    & svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    &:hover:not(:disabled) { background: var(--ui-muted); }
+    &:active:not(:disabled) { scale: 0.92; }
+    &:disabled { opacity: 0.4; cursor: default; }
+    &:focus-visible { outline: 2px solid var(--ui-ring-border); outline-offset: 2px; }
+  }
+
+  /* ---------------------------------------------------------------- Falling tags */
+  [data-slot="falling-tags"] {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-content: end;
+    height: var(--falling-tags-height, 22rem);
+    padding: 12px;
+    overflow: hidden;
+    border-radius: calc(var(--ui-radius) * 2);
+    background: light-dark(oklch(0.925 0.011 85), oklch(0.215 0.01 275));
+    box-shadow: var(--us-well);
+
+    &[data-live] { display: block; padding: 0; }
+  }
+
+  [data-slot="falling-tags-tag"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 22px;
+    background: light-dark(var(--us-raised), oklch(0.37 0.014 275));
+    box-shadow: var(--us-shadow-sm);
+    color: var(--ui-foreground);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 550;
+    white-space: nowrap;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+
+    [data-live] > & { position: absolute; top: 0; left: 0; will-change: transform; }
+
+    &[data-tinted] { background: var(--tint); color: #fff; }
+
+    & i { font-size: 1.125rem; font-style: normal; }
+    & img { width: 30px; height: 30px; margin-inline-start: -13px; border-radius: 50%; object-fit: cover; pointer-events: none; }
+
+    &[data-held] { z-index: 1; box-shadow: var(--us-shadow-lg); cursor: grabbing; }
+
+    &:focus-visible { z-index: 1; outline: 3px solid var(--ui-foreground); outline-offset: 2px; }
+  }
+
+  /* ---------------------------------------------------------------- Scroll film */
+  [data-slot="scroll-film"] {
+    /* The stage is as tall as what scrolls it. In a box of your own, set it to the box's height. */
+    --stage: var(--scroll-film-height, 100dvh);
+    height: calc(var(--stage) * var(--screens));
+    container-type: inline-size;
+  }
+
+  [data-slot="scroll-film-stage"] {
+    position: sticky;
+    top: 0;
+    height: var(--stage);
+    overflow: hidden;
+  }
+
+  [data-slot="scroll-film-canvas"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    /* Room for the words under it. To run the picture behind them, make it 0px. */
+    height: calc(100% - var(--scroll-film-words, 6.5rem));
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 500ms ease;
+
+    [data-ready] & { opacity: 1; }
+  }
+
+  [data-slot="scroll-film-captions"] {
+    position: absolute;
+    inset: auto 0 0;
+    display: grid;
+    padding: 0 24px 28px;
+  }
+
+  [data-slot="scroll-film-caption"] {
+    grid-area: 1 / 1;
+    align-self: end;
+    justify-self: center;
+    max-width: 26rem;
+    text-align: center;
+    opacity: 0;
+    translate: 0 14px;
+    transition: opacity 120ms ease, translate var(--us-spring-gentle-duration) var(--us-spring-gentle);
+
+    & b { font-size: 1.375rem; font-weight: 650; letter-spacing: -0.02em; text-wrap: balance; }
+    & p { margin: 4px 0 0; color: var(--ui-muted-foreground); font-size: 0.9375rem; line-height: 1.5; text-wrap: pretty; }
+
+    &[data-on] { opacity: 1; translate: 0 0; transition: opacity 260ms ease 110ms, translate var(--us-spring-gentle-duration) var(--us-spring-gentle) 90ms; }
+  }
+
+  /* ---------------------------------------------------------------- Photo sphere */
+  [data-slot="photo-sphere"] {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: var(--photo-sphere-height, 28rem);
+    overflow: hidden;
+    perspective: calc(var(--r, 160px) * 4.2);
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+
+    &[data-dragging] { cursor: grabbing; }
+  }
+
+  [data-slot="photo-sphere-ball"] {
+    position: relative;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+  }
+
+  [data-slot="photo-sphere-tile"] {
+    --size: calc(var(--r, 160px) * 0.45);
+    position: absolute;
+    left: calc(var(--size) / -2);
+    top: calc(var(--size) / -2);
+    width: var(--size);
+    height: var(--size);
+    padding: 0;
+    border: 0;
+    border-radius: 16%;
+    background: var(--ui-muted);
+    transform: rotateY(var(--lon)) rotateX(var(--lat)) translateZ(var(--r, 160px));
+    cursor: inherit;
+    transition: transform var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
+
+    & img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      object-fit: cover;
+      pointer-events: none;
+      transition: transform var(--us-spring-bouncy-duration) var(--us-spring-bouncy), box-shadow 200ms ease;
+    }
+
+    &:hover img { transform: scale(1.08); }
+
+    &[data-on] {
+      z-index: 1;
+      transform: rotateY(var(--lon)) rotateX(var(--lat)) translateZ(calc(var(--r, 160px) * 1.45)) scale(1.55);
+
+      & img { transform: none; box-shadow: var(--us-shadow-lg); }
+    }
+
+    &:focus-visible { outline: none; }
+    &:focus-visible img { outline: 3px solid var(--ui-foreground); outline-offset: 3px; }
+  }
+
+  [data-slot="photo-sphere-label"] {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    margin: 0;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--us-raised);
+    box-shadow: var(--us-shadow-md);
+    font-weight: 550;
+    white-space: nowrap;
+    translate: -50% 0;
+    transition: opacity 200ms ease, translate var(--us-spring-snappy-duration) var(--us-spring-snappy);
+
+    [data-slot="photo-sphere"]:not([data-picked]) > & { opacity: 0; translate: -50% 10px; }
+  }
+}

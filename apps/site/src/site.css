@@ -1131,7 +1131,7 @@ h1.with-icon {
 }
 
 /* Apps in themselves take the width there is, up to what they are drawn for. */
-.stage-preview:has([data-slot="event-calendar"], [data-slot="data-grid"], [data-slot="gantt-chart"], [data-slot="org-chart"], [data-slot="rich-text"], [data-slot="pdf-viewer"], [data-slot="sankey-chart"], [data-slot="waveform-trimmer"], [data-slot="masonry"]) {
+.stage-preview:has([data-slot="event-calendar"], [data-slot="data-grid"], [data-slot="gantt-chart"], [data-slot="org-chart"], [data-slot="rich-text"], [data-slot="pdf-viewer"], [data-slot="sankey-chart"], [data-slot="waveform-trimmer"], [data-slot="masonry"], [data-slot="virtual-list"], [data-slot="expanding-card"], [data-slot="image-annotator"], [data-slot="clip-timeline"], [data-slot="flipbook"], [data-slot="falling-tags"], [data-slot="scroll-film"], [data-slot="photo-sphere"]) {
   padding-inline: 20px;
 
   & > .frame {
@@ -1140,6 +1140,9 @@ h1.with-icon {
 
   /* Filtered down to a few tiles, its buttons stay where they were. */
   & > .frame:has([data-slot="masonry"]) { align-self: start; }
+
+  & > .frame:has([data-slot="virtual-list"]) { width: min(100%, 38rem); }
+  & > .frame:has([data-slot="falling-tags"]) { width: min(100%, 44rem); }
 
   & > .frame:has([data-slot="waveform-trimmer"]) {
     width: min(100%, 42rem);

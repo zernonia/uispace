@@ -1,0 +1,83 @@
+<script setup lang="ts">
+// Generated from registry/curve-editor/curve-editor.spec.mjs: edit the spec, then run `pnpm generate`.
+// Draw an easing or shape a spring by hand, see it move the moment you let go, and copy the CSS.
+import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { createCurveEditor, type Bezier, type CurveMode, type CurveValue } from '@uispace/core/curve-editor'
+import NumberScrubber from './number-scrubber.vue'
+import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/vue/segmented-control'
+import { Radio, RadioGroup } from '@ui-sdk/vue/radio'
+
+const props = defineProps<{ mode?: CurveMode; bezier?: Bezier; bounce?: number; duration?: number; label?: string }>()
+const emit = defineEmits<{ change: [event: CurveValue] }>()
+
+const controller = createCurveEditor({
+  mode: props.mode,
+  bezier: props.bezier,
+  bounce: props.bounce,
+  duration: props.duration,
+  label: props.label,
+  onChange: (event) => emit('change', event),
+})
+const state = shallowRef(controller.getState())
+const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))
+const root = useTemplateRef<HTMLElement>('root')
+
+watch(() => props.mode, (value) => controller.setMode(value))
+watch(() => props.bezier, (value) => controller.setBezier(value))
+watch(() => props.bounce, (value) => controller.setBounce(value))
+watch(() => props.duration, (value) => controller.setDuration(value))
+watch(() => props.label, (value) => controller.setLabel(value))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'curve-editor', controller: controller, agent: {'actions':{'mode':'Pass \'bezier\' or \'spring\'.','preset':'Take a ready-made curve: \'out\', \'in-out\', \'over\', \'wind-up\' or \'in\' for a bezier; \'smooth\', \'snappy\', \'bouncy\' or \'wobbly\' for a spring.','time':'Set how long it takes, in milliseconds.','bounciness':'Set a spring’s bounce, 0 to 85.','play':'Play it.','copy':'Copy the CSS.'}} })
+  controller.mount(root.value!)
+})
+onBeforeUnmount(() => {
+  unsubscribe()
+  controller.destroy()
+})
+</script>
+
+<template>
+  <section data-slot="curve-editor" data-us="" ref="root" :aria-label="state.label" :data-mode="state.mode">
+    <header data-slot="curve-editor-head">
+      <b>{{ state.label }}</b>
+      <SegmentedControl data-part="curve-editor-modes" aria-label="Kind of curve" :value="state.mode" @value-change="($value: any) => controller.mode($value)">
+        <SegmentedControlIndicator></SegmentedControlIndicator>
+        <SegmentedControlItem value="bezier">Bezier</SegmentedControlItem>
+        <SegmentedControlItem value="spring">Spring</SegmentedControlItem>
+      </SegmentedControl>
+    </header>
+    <div data-slot="curve-editor-graph">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path data-line="edge" :d="'M0 ' + state.zero + 'H100M0 ' + state.one + 'H100'"></path>
+        <path v-if="!state.spring" data-line="arm" :d="state.arm1 + state.arm2"></path>
+        <path data-line="curve" :d="state.path"></path>
+      </svg>
+      <i data-slot="curve-editor-dot" aria-hidden="true"></i>
+      <button v-if="!state.spring" type="button" data-slot="curve-editor-handle" data-handle="a" role="slider" aria-label="Start handle" aria-valuenow="0" :aria-valuetext="state.aText" :style="{ '--x': state.ax, '--y': state.ay }"></button>
+      <button v-if="!state.spring" type="button" data-slot="curve-editor-handle" data-handle="b" role="slider" aria-label="End handle" aria-valuenow="0" :aria-valuetext="state.bText" :style="{ '--x': state.bx, '--y': state.by }"></button>
+      <button v-if="state.spring" type="button" data-slot="curve-editor-handle" data-handle="s" role="slider" aria-label="Spring" aria-valuenow="0" :aria-valuetext="state.sText" :style="{ '--x': state.sx, '--y': state.sy }"></button>
+    </div>
+    <button type="button" data-slot="curve-editor-stage" aria-label="Play it again" @click="controller.play()">
+      <i data-slot="curve-editor-ball"></i>
+      <i data-slot="curve-editor-tile"></i>
+      <i data-slot="curve-editor-turn"></i>
+    </button>
+    <RadioGroup data-part="curve-editor-presets" data-variant="tiles" aria-label="Ready-made curves" :value="state.preset" @value-change="($value: any) => controller.preset($value)">
+      <Radio v-for="p in state.presets" :key="p.id" :value="p.id">
+        <svg viewBox="-1 -6 26 32" aria-hidden="true"><path :d="p.path"></path></svg>
+        <span>{{ p.label }}</span>
+      </Radio>
+    </RadioGroup>
+    <div data-slot="curve-editor-numbers">
+      <NumberScrubber label="Duration" unit="ms" :value="state.duration" :min="100" :max="3000" :step="10" @valueChange="controller.time($event.value)" />
+      <template v-if="state.spring">
+        <NumberScrubber label="Bounce" unit="%" :value="state.bounce" :min="0" :max="85" @valueChange="controller.bounciness($event.value)" />
+      </template>
+    </div>
+    <div data-slot="curve-editor-css">
+      <code>{{ state.css }}</code>
+      <button type="button" data-slot="button" data-variant="solid" data-size="sm" @click="controller.copy()">{{ state.copyLabel }}</button>
+    </div>
+  </section>
+</template>

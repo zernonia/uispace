@@ -159,6 +159,66 @@ at.get('trial')?.value // → 40` },
 const boxes = squarify([60, 40], { x: 0, y: 0, w: 100, h: 100 })
 Math.round(boxes[0].w * boxes[0].h) // → 6000` },
   ],
+  'number-scrubber': [
+    { name: 'readNumber', sig: '(input: string, was?: number) => number', text: 'What a typed number or a small sum comes to: `+ - * /`, brackets, a comma for a point, a unit at the end, and `%` of what the number was. `NaN` when it isn’t one. It reads the text itself and never runs it as code.', code: `import { readNumber } from '${at('number-scrubber')}'
+
+readNumber('(48 + 12) / 4') // → 15
+readNumber('1,5') // → 1.5
+readNumber('12px') // → 12
+readNumber('50%', 80) // → 40
+readNumber('soon') // → NaN` },
+  ],
+  'clip-timeline': [
+    { name: 'placeClip', sig: '(clips: TimelineClip[], clip: TimelineClip, start: number) => number', text: 'Where a clip can start on its track, as near the time you ask for as there is room. The others don’t move.', code: `import { placeClip } from '${at('clip-timeline')}'
+
+const intro = { id: 'a', track: 'film', label: 'Intro', start: 0, length: 4 }
+const ending = { id: 'b', track: 'film', label: 'Ending', start: 6, length: 3 }
+const title = { id: 'c', track: 'film', label: 'Title', start: 20, length: 2 }
+
+placeClip([intro, ending, title], title, 5) // → 4
+placeClip([intro, ending, title], title, 8) // → 9` },
+  ],
+  'curve-editor': [
+    { name: 'springToCss', sig: '(bounce: number) => string', text: 'A spring as a CSS `linear()` easing, `bounce` from 0 to 0.85. Use it as a timing function, with how long you like.', code: `import { springToCss } from '${at('curve-editor')}'
+
+const easing = springToCss(0.35)
+easing.startsWith('linear(0,') // → true
+
+// element.style.transition = \`translate 720ms \${easing}\`` },
+    { name: 'bezierAt, springAt', sig: '(curve: Bezier | bounce: number, x: number) => number', text: 'Where a curve is at a time from 0 to 1, to draw it or to run an animation of your own.', code: `import { bezierAt, springAt } from '${at('curve-editor')}'
+
+Math.round(bezierAt([0.65, 0, 0.35, 1], 0.5) * 100) // → 50
+springAt(0.35, 1) // → 1
+springAt(0.35, 0.35) > 1 // → true` },
+  ],
+  'gradient-editor': [
+    { name: 'gradientToCss', sig: '(value: GradientValue) => string', text: 'The CSS of a saved gradient, for the page that shows it.', code: `import { gradientToCss } from '${at('gradient-editor')}'
+
+gradientToCss({ kind: 'linear', angle: 90, stops: [{ id: 'a', color: '#2b3a75', at: 0 }, { id: 'b', color: '#ffc27a', at: 100 }] })
+// → 'linear-gradient(90deg, #2b3a75 0%, #ffc27a 100%)'` },
+    { name: 'colorAt', sig: '(stops: { color: string; at: number }[], at: number) => string', text: 'The colour a set of stops has at a place from 0 to 100.', code: `import { colorAt } from '${at('gradient-editor')}'
+
+colorAt([{ color: '#000', at: 0 }, { color: '#fff', at: 100 }], 50) // → '#808080'` },
+  ],
+  flipbook: [
+    { name: 'foldPage', sig: '(w: number, h: number, bottom: boolean, to: Point) => { corner, crease, normal, stays, folds }', text: 'The fold itself: a page with its spine at x = 0 and one corner pulled to `to`. It gives where the corner can really go, since paper doesn’t stretch, a point on the crease and which way it faces, and the two parts of the page as polygons.', code: `import { foldPage } from '${at('flipbook')}'
+
+// The bottom corner of a 300 by 400 page, pulled 100 to the left.
+const { corner, crease, stays } = foldPage(300, 400, true, { x: 200, y: 400 })
+corner.x // → 200
+crease.x // → 250
+stays.length // → 4` },
+  ],
+  'scroll-film': [
+    { name: 'loadOrder', sig: '(count: number) => number[]', text: 'The order to load frames in: both ends, then halves, quarters and so on, so what is missing is always spread evenly.', code: `import { loadOrder } from '${at('scroll-film')}'
+
+loadOrder(9) // → [0, 8, 4, 2, 6, 1, 3, 5, 7]` },
+  ],
+  'photo-sphere': [
+    { name: 'sphereSpots', sig: '(across?: number) => { lon: number; lat: number }[]', text: 'Places round a globe in five even rows, with `across` of them on the middle one, in degrees.', code: `import { sphereSpots } from '${at('photo-sphere')}'
+
+sphereSpots(12).filter((p) => p.lat === 0).length // → 12` },
+  ],
   masonry: [
     { name: 'masonry', dom: true, sig: '(root: HTMLElement, options?: MasonryOptions) => { ready, columns, layout, update, destroy }', text: 'The same layout for markup of your own: every child of `root` becomes a tile. Options are `columnWidth`, `maxColumns`, `gap`, `pack`, `tiles` (a selector, when not every child is one) and `span` (a function giving how many columns a tile takes). It follows children that come, go or change size. `ready` resolves when the first layout has settled.', code: `import { masonry } from '${at('masonry')}'
 

@@ -105,6 +105,10 @@ const survey = () => {
   const press = []
   const count = {}
   for (const e of frame.querySelectorAll('button, a[href], [role=button], [role=tab], [role=option], [role=switch], [role=radio], [role=checkbox], [role=menuitem], [role=treeitem], [aria-roledescription=slide]')) {
+    // Turned away on purpose (the far side of a globe): nothing to reach.
+    if (getComputedStyle(e).pointerEvents === 'none') continue
+    // Still falling (falling tags): wherever it is now, it won't be there when it is pressed.
+    if (e.closest('[data-live]:not([data-still])')) continue
     if (!shown(e) || e.disabled || e.getAttribute('aria-disabled') === 'true' || e.dataset.disabled !== undefined) continue
     const r = box(e)
     const points = [[0.5, 0.5], [0.2, 0.5], [0.8, 0.5], [0.5, 0.2], [0.5, 0.8]].map(([u, v]) => [r.left + r.width * u, r.top + r.height * v]).filter(([x, y]) => inView(e, x, y))
