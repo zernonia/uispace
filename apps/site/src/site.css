@@ -9543,6 +9543,67 @@ details > summary .i:last-child {
 }
 
 /* Forms guide: the form kitchen sink, live in the picked framework. */
+/* The Forms page's examples: the form running beside its file, one section per form library. */
+.page .fm-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 12px;
+  margin: 0 0 22px;
+
+  & > .snippet { margin: 0; }
+  & .snippet .code {
+    max-height: 460px;
+    overflow: auto;
+  }
+
+  @media (width < 860px) {
+    grid-template-columns: minmax(0, 1fr);
+
+    & .fm-live { min-height: 340px; }
+    & .snippet .code { max-height: 380px; }
+  }
+}
+
+.fm-live {
+  display: grid;
+  align-items: center;
+  padding: 24px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+
+  & > div, & .frame { display: block; width: 100%; }
+  & [data-preview] { min-height: 300px; display: grid; align-items: center; }
+  & .signup { margin-inline: auto; }
+  & [role="status"] { min-height: 1.5em; margin: -6px 0 0; color: var(--dim); font-size: 13px; }
+}
+
+/* An example of several files, with nothing running beside them. */
+.page .fm-files {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 0 0 22px;
+
+  & > .snippet { margin: 0; }
+  & .code { max-height: 420px; overflow: auto; }
+}
+
+.fm-lib {
+  scroll-margin-top: 80px;
+
+  .page & > .snippet, .page & > div:not(.fm-pair) > .snippet { margin: 0 0 12px; }
+}
+
+:root[data-fw="react"] .fm-lib:not([data-fw-in~="react"]),
+:root[data-fw="vue"] .fm-lib:not([data-fw-in~="vue"]),
+:root[data-fw="svelte"] .fm-lib:not([data-fw-in~="svelte"]),
+:root[data-fw="solid"] .fm-lib:not([data-fw-in~="solid"]),
+:root[data-fw="angular"] .fm-lib:not([data-fw-in~="angular"]),
+:root[data-fw="web"] .fm-lib:not([data-fw-in~="web"]) {
+  display: none;
+}
+
 .dp-sink {
   margin: 0 0 28px;
   padding: 16px;

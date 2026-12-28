@@ -7,9 +7,10 @@ if (new URLSearchParams(location.search).has('scoped')) document.documentElement
 import '@uispace/scenes/styles.css'
 import '@uispace/pro/styles.css'
 import './demos.css'
+import '../forms/signup.css'
 import names from './names.json'
 
-import { FRAMEWORKS, PRO, ANIMATED, EXT, mounter, loader, type Framework } from './mount'
+import { FRAMEWORKS, PRO, ANIMATED, EXT, FORMS, mounter, loader, type Framework } from './mount'
 
 // ?fw=vue or #fw=vue (the hash form survives hosts that drop query strings).
 const params = new URLSearchParams(location.hash.length > 1 ? location.hash.slice(1) : location.search)
@@ -44,7 +45,7 @@ const gallery = document.getElementById('gallery')!
 const only = params.get('c')?.split(',')
 const all = [...ANIMATED, ...(names as string[])]
 // ?c= can also name an extra demo (`emoji-picker--parts`), for tests of one variant.
-const list = only ? only.filter((n) => all.includes(n.split('--')[0])) : all
+const list = only ? only.filter((n) => n.startsWith(FORMS) || all.includes(n.split('--')[0])) : all
 gallery.innerHTML = list
   .map((n) => `<section class="card" id="${n}" data-component="${n}"${ANIMATED.includes(n.split('--')[0]) ? ' data-uispace' : ''}><h2>${n.replace(/-/g, ' ')}<small>${PRO.includes(n) ? 'uispace pro · ' : ANIMATED.includes(n.split('--')[0]) ? 'uispace · ' : ''}${n}.${ext}</small></h2><div class="demo"><div class="frame" data-us-plain></div></div></section>`)
   .join('')

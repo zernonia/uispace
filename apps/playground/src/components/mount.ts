@@ -30,7 +30,19 @@ export const modules: Record<Framework, Record<string, () => Promise<any>>> = {
   web: import.meta.glob(['./web/*.ts', '!./web/log.ts']),
 }
 
+// The Forms page's examples: the same sign-up form, plain and with each framework's form libraries.
+export const FORMS = 'form-example'
+const forms: Record<Framework, Record<string, () => Promise<any>>> = {
+  react: import.meta.glob('../forms/react/*.tsx'),
+  vue: import.meta.glob('../forms/vue/*.vue'),
+  svelte: import.meta.glob('../forms/svelte/*.svelte'),
+  solid: import.meta.glob('../forms/solid/*.tsx'),
+  angular: import.meta.glob('../forms/angular/*.ts'),
+  web: import.meta.glob('../forms/web/*.ts'),
+}
+
 /** The loader for one example (a uispace component's demo, or a UI SDK primitive's example). */
 export function loader(fw: Framework, name: string) {
+  if (name.startsWith(FORMS)) return forms[fw][`../forms/${fw}/${name}.${EXT[fw]}`]
   return ANIMATED.includes(name.split("--")[0]) ? animated[fw][`../animated/${fw}/${name}.${EXT[fw]}`] : modules[fw][`./${fw}/${name}.${EXT[fw]}`]
 }

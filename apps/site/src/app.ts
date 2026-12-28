@@ -4,6 +4,7 @@ import '@uispace/theme'
 import '@uispace/scenes/styles.css'
 import '@uispace/pro/styles.css'
 import '../../playground/src/components/demos.css'
+import '../../playground/src/forms/signup.css'
 import './site.css'
 import names from 'virtual:names'
 import type { setupCustomize } from './customize'
@@ -221,7 +222,7 @@ async function mountInto(el: HTMLElement, slug: string, f: Framework, bucket: ((
   frame.className = 'frame'
   frame.dataset.usPlain = ''
   // UI SDK's examples bring bare buttons and fields of their own (demos.css styles them).
-  if (slug === 'form-kitchen-sink' || names.find((c) => c.slug === slug.split('--')[0])?.kind === 'primitive') frame.dataset.primitive = ''
+  if (slug === 'form-kitchen-sink' || slug.startsWith('form-example') || names.find((c) => c.slug === slug.split('--')[0])?.kind === 'primitive') frame.dataset.primitive = ''
   el.append(frame)
   if (!load) {
     frame.textContent = `No ${FRAMEWORK_LABELS[f]} example yet.`

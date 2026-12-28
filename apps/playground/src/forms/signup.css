@@ -1,0 +1,15 @@
+.signup {
+  display: grid;
+  gap: 18px;
+  width: 100%;
+  max-width: 20rem;
+}
+.signup fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.signup [data-slot="toggle-group"] {
+  width: fit-content;
+}

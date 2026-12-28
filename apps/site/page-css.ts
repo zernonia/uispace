@@ -123,7 +123,7 @@ export function demoReader(repo: string, info: (id: string) => { code: string | 
     demo(id: string) {
       let d = memo.get(id)
       if (!d) {
-        d = closure(FWS.flatMap(([fw, ext]) => [`${repo}apps/playground/src/animated/${fw}/${id}.${ext}`, `${repo}apps/playground/src/components/${fw}/${id}.${ext}`]).filter(existsSync))
+        d = closure(FWS.flatMap(([fw, ext]) => [`${repo}apps/playground/src/animated/${fw}/${id}.${ext}`, `${repo}apps/playground/src/components/${fw}/${id}.${ext}`, `${repo}apps/playground/src/forms/${fw}/${id}.${ext}`]).filter(existsSync))
         d.owners.add(id.split('--')[0])
         memo.set(id, d)
       }

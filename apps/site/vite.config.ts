@@ -55,7 +55,9 @@ function zip(files: [string, Buffer][]) {
 const EXT: Record<string, string> = { react: 'tsx', vue: 'vue', svelte: 'svelte', solid: 'tsx', angular: 'ts', web: 'ts' }
 /** A component's example files in one framework: its own demo and its docs' extra ones. */
 const folders = new Map<string, string[]>()
-const examples = (fw: string, slug: string): [string, string][] => ['animated', 'components'].flatMap((kind) => {
+/** Live examples that belong to a page, not to a component: the Forms page's. */
+const PAGE_DEMOS = ['form-kitchen-sink', 'form-example']
+const examples = (fw: string, slug: string): [string, string][] => ['animated', 'components', 'forms'].flatMap((kind) => {
   const dir = here(`../playground/src/${kind}/${fw}`)
   if (!folders.has(dir)) folders.set(dir, readdirSync(dir))
   return folders.get(dir)!.filter((f) => f.endsWith(`.${EXT[fw]}`)).map((f) => f.slice(0, -EXT[fw].length - 1)).filter((n) => n === slug || n.startsWith(`${slug}--`)).map((n) => [n, `${dir}/${n}.${EXT[fw]}`] as [string, string])
@@ -87,7 +89,7 @@ function site(): Plugin {
       if (id === '\0virtual:docs') return `export default {${Object.keys(docs).map((s) => `${JSON.stringify(s)}: () => import(${JSON.stringify(`virtual:doc:${s}`)})`).join(',')}}`
       // The live examples, a framework at a time (fw.ts): a list of components, then each one's examples.
       const list = /^\0virtual:demos:(\w+)$/.exec(id)
-      if (list) return `export default {${catalog.filter((c) => examples(list[1], c.slug).length).map((c) => `${JSON.stringify(c.slug)}: () => import('virtual:demo:${list[1]}:${c.slug}')`).join(',')}}`
+      if (list) return `export default {${[...catalog.map((c) => c.slug), ...PAGE_DEMOS].filter((s) => examples(list[1], s).length).map((s) => `${JSON.stringify(s)}: () => import('virtual:demo:${list[1]}:${s}')`).join(',')}}`
       const live = /^\0virtual:live:(\w+)$/.exec(id)
       if (live) return `export default {${catalog.map((c) => [c.slug, here(`../../registry/generated/${live[1]}/${c.slug}.${EXT[live[1]]}`)]).filter(([, f]) => existsSync(f)).map(([s, f]) => `${JSON.stringify(s)}: () => import(${JSON.stringify(f)})`).join(',')}}`
       const demo = /^\0virtual:demo:(\w+):([\w-]+)$/.exec(id)
@@ -112,7 +114,7 @@ function site(): Plugin {
       if (first) walk(first.fileName)
       // What each demo is made of, while the module graph is at hand (page-css.ts).
       demos = demoReader(here('../../'), (id) => this.getModuleInfo(id))
-      for (const id of [...catalog.map((c) => c.slug), ...Object.values(docs).flatMap((d: any) => d.demos.map((v: any) => v.id))]) demos.demo(id)
+      for (const id of [...catalog.map((c) => c.slug), ...PAGE_DEMOS.flatMap((s) => Object.keys(EXT).flatMap((fw) => examples(fw, s).map(([name]) => name))), ...Object.values(docs).flatMap((d: any) => d.demos.map((v: any) => v.id))]) demos.demo(id)
     },
     // Dev: serve the shell for every route (the app renders it).
     configureServer(server) {
@@ -194,6 +196,8 @@ function site(): Plugin {
           // Its anatomy drawings, fetched when they come near.
           for (const f of readdirSync(here('public/anatomy'))) if (f.endsWith('.svg') && (f === `${slug}.svg` || f.startsWith(`${slug}-`))) namesOf(readFileSync(here(`public/anatomy/${f}`), 'utf8'), words)
         }
+        // A page can't ask for a demo that no framework has: it would say "No example yet".
+        for (const id of ids) if (!Object.keys(EXT).some((fw) => examples(fw, id.split('--')[0]).some(([name]) => name === id))) throw new Error(`${path} shows the demo "${id}", which doesn't exist. Demos outside the catalogue go in PAGE_DEMOS (vite.config.ts).`)
         if (route.page === 'agents') ids.push('rating-summary')
         const owners = new Set<string>()
         // The box a demo is drawn in: app.ts names it, and a page without demos has none.

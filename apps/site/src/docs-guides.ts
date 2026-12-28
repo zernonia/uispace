@@ -7,6 +7,7 @@ import { PAGE_FAQ } from './seo'
 import { registryUrl, registriesJson } from './render'
 import { UTILS, utilName } from './utils-data'
 import { demoCard, utilHref } from './docs-utils'
+import formsData from '../data/forms.json'
 
 const SITE = 'https://uispace.dev'
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -210,29 +211,68 @@ export function forms() {
     </div>
     <figcaption>Every uispace input takes its value as a prop and reports changes as an event. That is all a form library needs to drive it.</figcaption>
   </figure>`
-  const native = `<form action="/subscribe" method="post">\n  <!-- UI SDK primitives with a name submit like native inputs -->\n  <Slider name="volume" defaultValue={40} />\n  <Switch name="newsletter" />\n  <Select name="plan" items={plans} />\n  <button>Save</button>\n</form>`
-  const libs: Partial<Record<Fw, string>> = {
-    react: `import { useForm, Controller } from 'react-hook-form'\nimport { InputGroup } from './components/uispace/input-group'\n\nexport function Signup() {\n  const { control, handleSubmit } = useForm({ defaultValues: { email: '' } })\n  return (\n    <form onSubmit={handleSubmit(save)}>\n      <Controller\n        name="email"\n        control={control}\n        rules={{ required: 'Enter your email' }}\n        render={({ field, fieldState }) => (\n          <>\n            <InputGroup value={field.value} onValueChange={(e) => field.onChange(e.value)} type="email" />\n            {fieldState.error && <p role="alert">{fieldState.error.message}</p>}\n          </>\n        )}\n      />\n      <button>Sign up</button>\n    </form>\n  )\n}`,
-    vue: `<script setup lang="ts">\nimport { useField, useForm } from 'vee-validate'\nimport InputGroup from './components/uispace/input-group.vue'\n\nconst { handleSubmit } = useForm()\nconst { value: email, errorMessage } = useField<string>('email', (v) => !!v || 'Enter your email')\nconst onSubmit = handleSubmit(save)\n</script>\n\n<template>\n  <form @submit="onSubmit">\n    <InputGroup :value="email" type="email" @value-change="(e) => (email = e.value)" />\n    <p v-if="errorMessage" role="alert">{{ errorMessage }}</p>\n    <button>Sign up</button>\n  </form>\n</template>`,
-    svelte: `<script lang="ts">\n  import InputGroup from './components/uispace/input-group.svelte'\n\n  let email = $state('')\n  let error = $derived(email.includes('@') ? '' : 'Enter your email')\n</script>\n\n<form method="post">\n  <InputGroup value={email} type="email" onvaluechange={(e) => (email = e.value)} />\n  <input type="hidden" name="email" value={email} />\n  {#if error}<p role="alert">{error}</p>{/if}\n  <button disabled={!!error}>Sign up</button>\n</form>`,
-    solid: `import { createSignal } from 'solid-js'\nimport { InputGroup } from './components/uispace/input-group'\n\nexport function Signup() {\n  const [email, setEmail] = createSignal('')\n  const error = () => (email().includes('@') ? '' : 'Enter your email')\n  return (\n    <form onSubmit={(e) => { e.preventDefault(); save({ email: email() }) }}>\n      <InputGroup value={email()} type="email" onValueChange={(e) => setEmail(e.value)} />\n      {error() && <p role="alert">{error()}</p>}\n      <button disabled={!!error()}>Sign up</button>\n    </form>\n  )\n}`,
-    angular: `import { Component } from '@angular/core'\nimport { FormControl, ReactiveFormsModule, Validators } from '@angular/forms'\nimport { InputGroup } from './components/uispace/input-group'\n\n@Component({\n  selector: 'app-signup',\n  imports: [InputGroup, ReactiveFormsModule],\n  template: \`\n    <form (ngSubmit)="save(email.value)">\n      <us-input-group type="email" [value]="email.value ?? ''" (valueChange)="email.setValue($event.value)" />\n      @if (email.touched && email.invalid) { <p role="alert">Enter your email</p> }\n      <button [disabled]="email.invalid">Sign up</button>\n    </form>\n  \`,\n})\nexport class Signup {\n  email = new FormControl('', [Validators.required, Validators.email])\n}`,
-    web: `import { defineInputGroup } from './components/uispace/input-group'\ndefineInputGroup()\n\nconst field = document.querySelector('us-input-group')!\nconst hidden = document.querySelector<HTMLInputElement>('input[name=email]')!\nfield.addEventListener('valuechange', (e) => {\n  hidden.value = (e as CustomEvent<{ value: string }>).detail.value\n})`,
-  }
-  const files = { react: 'Signup.tsx', vue: 'Signup.vue', svelte: 'Signup.svelte', solid: 'Signup.tsx', angular: 'signup.ts', web: 'main.ts' }
+  const files: Record<Fw, string> = { react: 'Signup.tsx', vue: 'Signup.vue', svelte: 'Signup.svelte', solid: 'Signup.tsx', angular: 'signup.ts', web: 'signup.ts' }
+  const code = formsData.code as Record<Fw, Record<string, string>>
+  const versions = formsData.versions as Record<string, string>
+  /** One example: running on the left, its file on the right. Only the picked framework's is on screen. */
+  const example = (id: string) => `<div class="fm-pair"><div class="fm-live"><div data-preview="form-example--${id}"><span class="card-loading" aria-hidden="true"></span></div></div>${FWS.filter((f) => code[f][id]).map((f) => snippet(code[f][id], files[f]).replace('<div class="snippet"', `<div class="snippet" data-fw-code="${f}"`)).join('')}</div>`
+  const libs: [string, string, string, Partial<Record<Fw, [string, string]>>][] = [
+    ['react-hook-form', 'React Hook Form', 'https://react-hook-form.com', {
+      react: ['react-hook-form @hookform/resolvers zod', `Wrap each field in <code>Controller</code> and hand it the value and the change event. Passing <code>field.ref</code> lets React Hook Form focus the first field that is wrong. Run here with ${versions['react-hook-form']}.`],
+    }],
+    ['vee-validate', 'VeeValidate', 'https://vee-validate.logaretm.com', {
+      vue: ['vee-validate', `<code>defineField</code> gives a ref per field, so primitives take it with <code>v-model</code> and uispace components with <code>:value</code> and <code>@value-change</code>. Run here with ${versions['vee-validate']}.`],
+    }],
+    ['formisch', 'Formisch', 'https://formisch.dev', {
+      solid: ['@formisch/solid valibot', `A form from a Valibot schema. Its <code>/v2</code> entry is for Solid 2, which uispace uses; TanStack Form for Solid still asks for Solid 1. Run here with ${versions['@formisch/solid']}.`],
+    }],
+    ['signal-forms', 'Signal Forms', 'https://angular.dev/guide/forms/signals/overview', {
+      angular: ['@angular/forms', `Angular’s newer forms: a signal holds the values, and a schema holds the rules. Bind each field’s <code>value</code> signal to the component. Run here with ${versions['@angular/forms']}.`],
+    }],
+    ['reactive-forms', 'Reactive Forms', 'https://angular.dev/guide/forms/reactive-forms', {
+      angular: ['@angular/forms', 'The forms most Angular apps already have. Read the control’s <code>value</code> into the component and call <code>setValue</code> from its change event.'],
+    }],
+    ['tanstack', 'TanStack Form', 'https://tanstack.com/form', Object.fromEntries(([['react', 'react-form'], ['vue', 'vue-form'], ['svelte', 'svelte-form'], ['web', 'form-core']] as [Fw, string][]).map(([f, pkg]) => [f, [`@tanstack/${pkg} zod`,
+      `${f === 'web' ? 'The core has no framework in it: events go in with <code>setFieldValue</code>, and one <code>subscribe</code> shows the errors.' : `The same form in ${FW.find(([id]) => id === f)![1]} as in the other frameworks it supports. Each field hands you its value, its errors and <code>handleChange</code>.`} Run here with ${versions['@tanstack/form-core']}.`]]))],
+  ]
+  const kit = (formsData.code as Record<string, Record<string, string>>).superforms
+  const superforms = `<section class="fm-lib" data-fw-in="svelte">
+      <h3 class="dp-h3" id="superforms">Superforms</h3>
+      ${p('The usual choice in SvelteKit: one schema checks the form in the browser and on the server, and the form still works before scripts load. <code>$form</code> binds to the primitives; a uispace component’s value goes along in a hidden input. It needs a server, so it isn’t live here: it was run in a SvelteKit 3 project with Superforms 3. In SvelteKit 2, write <code>$lib</code> for <code>#lib</code>. <a href="https://superforms.rocks">Superforms’s docs</a>.')}
+      ${snippet('pnpm add sveltekit-superforms zod', 'Terminal', true)}
+      <div class="fm-files">${snippet(kit['+page'], '+page.svelte')}${snippet(kit['+page.server'], '+page.server.ts')}${snippet(kit.schema, 'schema.ts')}</div>
+    </section>`
+  const library = ([id, name, url, by]: (typeof libs)[number]) => `<section class="fm-lib" data-fw-in="${Object.keys(by).join(' ')}">
+      <h3 class="dp-h3" id="${id}">${name}</h3>
+      ${FWS.filter((f) => by[f]).map((f) => `<div data-fw-code="${f}">${p(`${by[f]![1]} <a href="${url}">${name}’s docs</a>.`)}${snippet(`pnpm add ${by[f]![0]}`, 'Terminal', true)}</div>`).join('')}
+      ${example(id)}
+    </section>`
+  const change = table(['Framework', 'A primitive, such as Input', 'A uispace component, such as Toggle group'], ([
+    ['react', 'onValueChange={(v) => set(v)}', 'onValueChange={(e) => set(e.value)}'],
+    ['vue', 'v-model="v"', '@value-change="(e) => (v = e.value)"'],
+    ['svelte', 'bind:value={v}', 'onvaluechange={(e) => (v = e.value)}'],
+    ['solid', 'onValueChange={(v) => set(v)}', 'onValueChange={(e) => set(e.value)}'],
+    ['angular', '[(value)]="v"', '(valueChange)="v.set($event.value)"'],
+    ['web', "valuechange → e.detail.value", "valuechange → e.detail.value"],
+  ] as [Fw, string, string][]).map(([f, a, b]) => [`<b>${FW.find(([id]) => id === f)![1]}</b>`, `<code>${esc(a)}</code>`, `<code>${esc(b)}</code>`]))
+    .replace(/<tr><td><b>([^<]+)/g, (m, n) => m.replace('<tr>', `<tr data-for-fw="${FW.find(([, name]) => name === n)![0]}">`))
   return `<div class="page doc dp">
     ${head('Forms', 'uispace works with the form tools you already use. Primitives submit like native inputs; the richer components are controlled, so any form library can drive them.')}
     ${figure}
-    ${h2('file', 'A plain form')}
-    ${p('The primitives (Input, Select, Checkbox, Switch, Slider, Radio, Number input, Date picker and the rest, from UI SDK) take a <code>name</code> and join the form around them: they submit with it, reset with it and show up in <code>FormData</code>, with no script of yours.')}
-    ${snippet(native, 'form.html')}
-    ${h2('form', 'With a form library')}
-    ${p('The uispace components that hold a value (an input group, a toggle group, an editable title, an angle or ratio slider) are controlled: pass the value in, update it from the change event. Here is the same email field in each framework\'s usual tool:')}
-    ${fwSnippet(libs, files)}
+    ${h2('file', 'A plain form', 'plain')}
+    ${p('The primitives (Input, Select, Checkbox, Switch, Slider, Radio, Number input, Date picker and the rest, from UI SDK) take a <code>name</code> and join the form around them: they submit with it, reset with it and show up in <code>FormData</code>. The browser checks <code>required</code> and <code>type="email"</code>; <code>FieldError</code> shows what is wrong in the page. Press Sign up with it empty.')}
+    ${example('plain')}
+    ${p('The examples on this page share these few lines of layout. The rest of their look is the theme’s.')}
+    ${snippet(formsData.css, 'signup.css')}
+    ${h2('form', 'With a form library', 'library')}
+    ${p('A form library keeps the values and the errors. Every uispace input is controlled, so there are two things to connect: pass the value in, and send the change event back, which a primitive and a uispace component each name their framework’s way. An error goes on the field: <code>invalid</code> marks it, and a <code>FieldError</code> with <code>match</code> says why.')}
+    ${change}
+    ${superforms}
+    ${libs.map(library).join('')}
     ${h2('check', 'Errors people can find')}
     <ul class="dp-list">
-      <li>Show the message next to the field in an element with <code>role="alert"</code>, so screen readers announce it when it appears.</li>
-      <li>Wrap a field in UI SDK's <a href="/c/field/">Field</a> to tie its label, description and error to the control.</li>
+      <li>Wrap each control in a <a href="/c/field/">Field</a>: it ties the label, the description and the error to the control, so a screen reader says them together.</li>
+      <li>Check on submit first, then as people type. An error while someone is still writing their address is noise.</li>
       <li>Disable the submit button only while the form is sending; before that, let people press it and see what is missing.</li>
     </ul>
     ${h2('layers', 'Every form component')}

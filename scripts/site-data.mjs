@@ -8,7 +8,7 @@
 // Run `pnpm site-data` after committing.
 import './controllers.mjs'
 import { execFileSync } from 'node:child_process'
-import { writeFileSync, existsSync, readFileSync } from 'node:fs'
+import { writeFileSync, existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -53,6 +53,17 @@ const out = [...days.entries()]
 // The files the Map and Scene functions pages both print and run.
 const own = Object.fromEntries(['day-night', 'ripples', 'sunflower'].map((n) => [n, readFileSync(join(root, `apps/playground/src/own/${n}.ts`), 'utf8').trimEnd()]))
 writeFileSync(join(root, 'apps/site/data/own.json'), JSON.stringify(own, null, 1) + '\n')
+
+// The Forms page's examples: the files it runs (apps/playground/src/forms), printed as they look in
+// a project, with the version of each form library they are run with.
+const formsDir = join(root, 'apps/playground/src/forms')
+const forms = Object.fromEntries(readdirSync(formsDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => [d.name, Object.fromEntries(readdirSync(join(formsDir, d.name)).map((f) => [
+  f.replace(/^form-example--|\.\w+$/g, ''),
+  readFileSync(join(formsDir, d.name, f), 'utf8').replace(/^\/\*\* @jsxImportSource \w+ \*\/\n/, '').replace(/@registry\/\w+\//g, './components/uispace/').trimEnd(),
+]))]))
+const installed = (name) => JSON.parse(readFileSync(join(root, 'apps/playground/node_modules', name, 'package.json'), 'utf8')).version
+const formLibs = Object.fromEntries(['react-hook-form', '@tanstack/form-core', 'vee-validate', '@formisch/solid', '@angular/forms'].map((n) => [n, installed(n)]))
+writeFileSync(join(root, 'apps/site/data/forms.json'), JSON.stringify({ versions: formLibs, css: readFileSync(join(formsDir, 'signup.css'), 'utf8').trimEnd(), code: forms }, null, 1) + '\n')
 
 const file = join(root, 'apps/site/data/changelog.json')
 writeFileSync(file, JSON.stringify(out, null, 1) + '\n')
