@@ -2,6 +2,26 @@
 
 Release notes for the uispace packages. The day-by-day log is on the site: https://uispace.dev/changelog/
 
+## 0.6.0 (29 December 2026)
+
+16 new components: a photo editor, an uploader that takes files from anywhere, a masonry wall, tools for people who build tools, and a few just for fun.
+
+### Upgrading from 0.5.0
+
+1. **Update core and theme together.** The new components need both `@uispace/core` and `@uispace/theme` at 0.6.0.
+2. **Look at your OTP inputs and grouped toggles.** Their look has changed with the theme. OTP boxes stand apart and are a little larger; toggles in a group or a toolbar are flat until pressed. Nothing in your code has to change.
+
+### Highlights
+
+- Media upload: files dropped, pasted, chosen, fetched from a link, or made on the spot with the camera, the microphone or the screen. Photos, films and sound show and play at once; uploads try again by themselves, wait while offline, and large files carry on where they stopped (tus).
+- Photo editor: crop, straighten, filters, colour, drawing, and hiding what shouldn’t be seen, all in the browser and all undoable. Edits can be saved and opened again.
+- Flip counter: any number, a countdown or a stopwatch on split-flap cards.
+- Masonry: tiles of any height in even columns that glide when they change, and `masonry()` for markup of your own.
+- Virtual list, expanding card, slide to confirm and number scrubber.
+- For people who build tools: image annotator, clip timeline, curve editor and gradient editor.
+- For fun: flipbook, falling tags, scroll film and photo sphere.
+- OTP input: boxes that stand apart, and digits that land as you type.
+
 ## 0.5.0 (28 December 2026)
 
 Ship only the CSS you use: a plugin for the theme that keeps the rules for your components and drops the rest.
