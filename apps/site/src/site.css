@@ -8768,6 +8768,9 @@ kbd:not([data-slot]) {
 }
 
 details::details-content {
+  /* Holds its contents' margins, so the height that eases is all of it: a margin outside came
+     and went in one frame. */
+  display: flow-root;
   block-size: 0;
   overflow: clip;
   opacity: 0;
