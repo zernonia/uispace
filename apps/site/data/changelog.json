@@ -3,6 +3,24 @@
   "date": "2026-12-29",
   "notes": [
    {
+    "text": "Sidebar: line icons, workspaces and account, search, resizable edge, hidden with a peek, floating and inset, drill-in menus, flyouts, drawer; 15 demos",
+    "kind": "improved",
+    "pro": false,
+    "commit": "9def845"
+   },
+   {
+    "text": "Fields are flat (no inner shadow), the password toggle keeps its icon, media upload's tick is the primary colour",
+    "kind": "improved",
+    "pro": false,
+    "commit": "3732a93"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "3485450"
+   },
+   {
     "text": "Release v0.6.0",
     "kind": "improved",
     "pro": false,

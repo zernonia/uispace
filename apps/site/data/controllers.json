@@ -19231,23 +19231,64 @@
    "setGroups",
    "setValue",
    "setCollapsed",
-   "setCollapseBelow"
+   "setCollapse",
+   "setVariant",
+   "setSide",
+   "setSubmenu",
+   "setResizable",
+   "setWidth",
+   "setMinWidth",
+   "setMaxWidth",
+   "setShortcut",
+   "setCollapseBelow",
+   "setPhone",
+   "setBrand",
+   "setLogo",
+   "setSearch",
+   "setWorkspaces",
+   "setWorkspace",
+   "setUser"
   ],
   "actions": [
    {
     "name": "select",
     "sig": "(id: string) => void",
-    "text": "Go to a page: pass the item id."
+    "text": "Goes to a page, or opens and closes the sub-menu of an item that has one."
    },
    {
     "name": "expand",
     "sig": "(id: string) => void",
-    "text": "Opens or closes a sub-menu written as parts (expanding a collapsed sidebar first)."
+    "text": "Opens or closes a sub-menu; as icons, brings it out beside its item."
+   },
+   {
+    "name": "fold",
+    "sig": "(id: string, now?: boolean) => void",
+    "text": "Folds a group away, or opens it."
    },
    {
     "name": "toggle",
     "sig": "() => void",
-    "text": "Collapse the sidebar to icons, or expand it."
+    "text": "Collapses the sidebar, or brings it back; on a small screen, its menu."
+   },
+   {
+    "name": "move",
+    "sig": "(id: string) => void",
+    "text": "Moves to another workspace."
+   },
+   {
+    "name": "act",
+    "sig": "(id: string, from?: 'item' | 'account') => void",
+    "text": "Reports an item’s own button, or an entry of the account menu."
+   },
+   {
+    "name": "filter",
+    "sig": "(words: string) => void",
+    "text": "Shows only the items whose name holds these words."
+   },
+   {
+    "name": "icon",
+    "sig": "(icon?: string) => SidebarIcon",
+    "text": "How an icon is drawn (for the template)."
    }
   ],
   "state": [
@@ -19257,13 +19298,58 @@
     "text": ""
    },
    {
+    "name": "hidden",
+    "type": "string | undefined",
+    "text": ""
+   },
+   {
     "name": "narrow",
+    "type": "string | undefined",
+    "text": ""
+   },
+   {
+    "name": "drawer",
     "type": "string | undefined",
     "text": ""
    },
    {
     "name": "expanded",
     "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "variant",
+    "type": "SidebarVariant",
+    "text": ""
+   },
+   {
+    "name": "side",
+    "type": "'left' | 'right'",
+    "text": ""
+   },
+   {
+    "name": "submenu",
+    "type": "'unfold' | 'drill'",
+    "text": ""
+   },
+   {
+    "name": "resizable",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "width",
+    "type": "number",
+    "text": ""
+   },
+   {
+    "name": "minWidth",
+    "type": "number",
+    "text": ""
+   },
+   {
+    "name": "maxWidth",
+    "type": "number",
     "text": ""
    },
    {
@@ -19277,13 +19363,93 @@
     "text": ""
    },
    {
+    "name": "closed",
+    "type": "Record<string, boolean>",
+    "text": ""
+   },
+   {
+    "name": "query",
+    "type": "string",
+    "text": ""
+   },
+   {
     "name": "toggleLabel",
     "type": "string",
     "text": ""
    },
    {
+    "name": "canToggle",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "brand",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "logo",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "search",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "workspaces",
+    "type": "SidebarChoice[]",
+    "text": ""
+   },
+   {
+    "name": "workspace",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "place",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "placeDetail",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "placeIcon",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "placeTint",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "userName",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "userDetail",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "userImage",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "userMenu",
+    "type": "SidebarChoice[]",
+    "text": ""
+   },
+   {
     "name": "groups",
-    "type": "{ id: string; label: string; rows: SidebarRow[]; }[]",
+    "type": "{ id, label, collapsible, closed, rows }[]",
     "text": ""
    }
   ]
