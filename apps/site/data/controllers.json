@@ -7795,6 +7795,61 @@
    }
   ]
  },
+ "flip-counter": {
+  "life": [
+   "mount",
+   "destroy"
+  ],
+  "create": "createFlipCounter",
+  "from": "@uispace/core/flip-counter",
+  "setters": [
+   "setValue",
+   "setFrom",
+   "setTo",
+   "setOffset",
+   "setDigits",
+   "setDecimals",
+   "setLeading",
+   "setTrailing",
+   "setSeparator",
+   "setDuration",
+   "setUnits",
+   "setLabel"
+  ],
+  "actions": [],
+  "state": [
+   {
+    "name": "groups",
+    "type": "{ key, label, cells }[]",
+    "text": ""
+   },
+   {
+    "name": "leading",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "trailing",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "timer",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "said",
+    "type": "string",
+    "text": ""
+   }
+  ]
+ },
  "flipbook": {
   "life": [
    "mount",
@@ -12297,6 +12352,168 @@
    }
   ]
  },
+ "media-upload": {
+  "life": [
+   "mount",
+   "destroy"
+  ],
+  "create": "createMediaUpload",
+  "from": "@uispace/core/media-upload",
+  "setters": [
+   "setFiles",
+   "setSend",
+   "setAccept",
+   "setMaxMb",
+   "setMaxFiles",
+   "setMinSide",
+   "setShrinkTo",
+   "setLayout",
+   "setEditable",
+   "setManual",
+   "setName",
+   "setPrompt",
+   "setHint"
+  ],
+  "actions": [
+   {
+    "name": "browse",
+    "sig": "() => void",
+    "text": "Opens the system's file dialog. Call it from a press."
+   },
+   {
+    "name": "add",
+    "sig": "(list: Iterable<File>) => Promise<void>",
+    "text": "Adds files, as if they had been dropped."
+   },
+   {
+    "name": "start",
+    "sig": "() => void",
+    "text": "Sends everything that is ready, when `manual` is on."
+   },
+   {
+    "name": "remove",
+    "sig": "(id: string) => void",
+    "text": "Take a file out: pass its id."
+   },
+   {
+    "name": "retry",
+    "sig": "(id: string) => void",
+    "text": "Try a file that failed again: pass its id."
+   },
+   {
+    "name": "edit",
+    "sig": "(id: string) => void",
+    "text": "Open a photo in the editor: pass its id."
+   },
+   {
+    "name": "closeEditor",
+    "sig": "() => void",
+    "text": ""
+   },
+   {
+    "name": "edited",
+    "sig": "(e: PhotoResult) => void",
+    "text": "Takes the photo editor's result in place of the file, and sends it again if it had gone."
+   }
+  ],
+  "state": [
+   {
+    "name": "accept",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "many",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "over",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "near",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "layout",
+    "type": "'list' | 'grid'",
+    "text": ""
+   },
+   {
+    "name": "some",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "full",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "said",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "editing",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "editUrl",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "edits",
+    "type": "PhotoEdits | undefined",
+    "text": ""
+   },
+   {
+    "name": "editName",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "editLabel",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "prompt",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "hint",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "field",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "editSize",
+    "type": "number | undefined",
+    "text": ""
+   },
+   {
+    "name": "start",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "files",
+    "type": "{ id, name, said, retryLabel, editLabel, removeLabel, note, busy, … }[]",
+    "text": ""
+   }
+  ]
+ },
  "member-list": {
   "life": [
    "mount",
@@ -14248,6 +14465,292 @@
    }
   ]
  },
+ "photo-editor": {
+  "life": [
+   "mount",
+   "destroy"
+  ],
+  "create": "createPhotoEditor",
+  "from": "@uispace/core/photo-editor",
+  "setters": [
+   "setImage",
+   "setAlt",
+   "setEdits",
+   "setTabs",
+   "setTab",
+   "setAspects",
+   "setColors",
+   "setType",
+   "setQuality",
+   "setMaxSize",
+   "setDoneLabel",
+   "setClosable"
+  ],
+  "actions": [
+   {
+    "name": "show",
+    "sig": "(id: string) => void",
+    "text": "Open a set of tools: crop, filter, adjust or draw."
+   },
+   {
+    "name": "undo",
+    "sig": "() => void",
+    "text": "One step back."
+   },
+   {
+    "name": "redo",
+    "sig": "() => void",
+    "text": "One step forward again."
+   },
+   {
+    "name": "reset",
+    "sig": "() => void",
+    "text": "Back to the photo as it was."
+   },
+   {
+    "name": "rotate",
+    "sig": "() => void",
+    "text": "A quarter turn to the left."
+   },
+   {
+    "name": "mirror",
+    "sig": "() => void",
+    "text": "Mirrors it, left to right."
+   },
+   {
+    "name": "tilt",
+    "sig": "(deg: number) => void",
+    "text": "Straighten it: degrees from -45 to 45."
+   },
+   {
+    "name": "rest",
+    "sig": "() => void",
+    "text": "Ends a run of small changes, so the next is a step of its own."
+   },
+   {
+    "name": "shape",
+    "sig": "(id: string) => void",
+    "text": "Crop to a shape: free, own, 1:1, 4:5, 3:2 or 16:9."
+   },
+   {
+    "name": "filter",
+    "sig": "(id: string) => void",
+    "text": "Choose a filter: none, vivid, gold, coast, chalk, plum, print, mono or ink."
+   },
+   {
+    "name": "choose",
+    "sig": "(id: string) => void",
+    "text": "Choose what adjust changes: brightness, contrast, colour, warmth, fade or vignette."
+   },
+   {
+    "name": "adjust",
+    "sig": "(amount: number) => void",
+    "text": "Set the chosen correction, from -100 to 100."
+   },
+   {
+    "name": "take",
+    "sig": "(id: string) => void",
+    "text": ""
+   },
+   {
+    "name": "paint",
+    "sig": "(c: string) => void",
+    "text": ""
+   },
+   {
+    "name": "fill",
+    "sig": "() => void",
+    "text": ""
+   },
+   {
+    "name": "remove",
+    "sig": "() => void",
+    "text": ""
+   },
+   {
+    "name": "save",
+    "sig": "() => Promise<PhotoResult | undefined>",
+    "text": "Makes the file. The `save` event carries it, and so does what this returns."
+   },
+   {
+    "name": "cancel",
+    "sig": "() => void",
+    "text": ""
+   }
+  ],
+  "state": [
+   {
+    "name": "alt",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "ready",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "failed",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "busy",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "tab",
+    "type": "PhotoTab",
+    "text": ""
+   },
+   {
+    "name": "tabs",
+    "type": "{ id: PhotoTab; label: string; }[]",
+    "text": ""
+   },
+   {
+    "name": "many",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "canUndo",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "canRedo",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "changed",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "closable",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "done",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "aspect",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "aspects",
+    "type": "{ id: string; label: string; }[]",
+    "text": ""
+   },
+   {
+    "name": "tilt",
+    "type": "number",
+    "text": ""
+   },
+   {
+    "name": "filter",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "filters",
+    "type": "{ id: string; label: string; }[]",
+    "text": ""
+   },
+   {
+    "name": "adjusting",
+    "type": "PhotoAdjust",
+    "text": ""
+   },
+   {
+    "name": "amount",
+    "type": "number",
+    "text": ""
+   },
+   {
+    "name": "amountLabel",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "adjusts",
+    "type": "{ on: boolean; id: PhotoAdjust; label: string; }[]",
+    "text": ""
+   },
+   {
+    "name": "tool",
+    "type": "'move' | PhotoTool",
+    "text": ""
+   },
+   {
+    "name": "colors",
+    "type": "string[]",
+    "text": ""
+   },
+   {
+    "name": "color",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "picked",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "hasPick",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "isText",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "canFill",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "filled",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "canColor",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "ends",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "boxy",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "cropping",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "live",
+    "type": "string",
+    "text": ""
+   }
+  ]
+ },
  "photo-grid": {
   "life": [
    "mount",
@@ -14260,8 +14763,8 @@
    "setSubheading",
    "setOnOpen",
    "setCover",
-   "setCoverAlt",
    "setPhotos",
+   "setCoverAlt",
    "setStory"
   ],
   "actions": [],
@@ -16120,10 +16623,10 @@
    "setValue",
    "setOnChange",
    "setStep",
+   "setSound",
    "setLeftLabel",
    "setRightLabel",
-   "setDisabled",
-   "setSound"
+   "setDisabled"
   ],
   "actions": [
    {

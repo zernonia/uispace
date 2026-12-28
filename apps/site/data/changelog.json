@@ -3,6 +3,36 @@
   "date": "2026-12-28",
   "notes": [
    {
+    "text": "Pictures for the new components, OTP input, toggle and toolbar",
+    "kind": "improved",
+    "pro": false,
+    "commit": "611a967"
+   },
+   {
+    "text": "Photo editor, media upload and flip counter: docs, notes, small fixes",
+    "kind": "fixed",
+    "pro": false,
+    "commit": "0fd8d5c"
+   },
+   {
+    "text": "Photo editor, media upload and flip counter",
+    "kind": "new",
+    "pro": false,
+    "commit": "1940037"
+   },
+   {
+    "text": "OTP boxes stand apart, toggles in a group or toolbar are flat until pressed",
+    "kind": "improved",
+    "pro": false,
+    "commit": "bdfe563"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "b147163"
+   },
+   {
     "text": "Pictures, anatomy and share pictures for the twelve",
     "kind": "improved",
     "pro": false,
@@ -228,6 +258,18 @@
    },
    {
     "slug": "virtual-list",
+    "pro": false
+   },
+   {
+    "slug": "flip-counter",
+    "pro": false
+   },
+   {
+    "slug": "media-upload",
+    "pro": false
+   },
+   {
+    "slug": "photo-editor",
     "pro": false
    }
   ]
