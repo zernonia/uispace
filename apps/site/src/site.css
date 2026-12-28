@@ -1131,12 +1131,15 @@ h1.with-icon {
 }
 
 /* Apps in themselves take the width there is, up to what they are drawn for. */
-.stage-preview:has([data-slot="event-calendar"], [data-slot="data-grid"], [data-slot="gantt-chart"], [data-slot="org-chart"], [data-slot="rich-text"], [data-slot="pdf-viewer"], [data-slot="sankey-chart"], [data-slot="waveform-trimmer"]) {
+.stage-preview:has([data-slot="event-calendar"], [data-slot="data-grid"], [data-slot="gantt-chart"], [data-slot="org-chart"], [data-slot="rich-text"], [data-slot="pdf-viewer"], [data-slot="sankey-chart"], [data-slot="waveform-trimmer"], [data-slot="masonry"]) {
   padding-inline: 20px;
 
   & > .frame {
     width: min(100%, 60rem);
   }
+
+  /* Filtered down to a few tiles, its buttons stay where they were. */
+  & > .frame:has([data-slot="masonry"]) { align-self: start; }
 
   & > .frame:has([data-slot="waveform-trimmer"]) {
     width: min(100%, 42rem);

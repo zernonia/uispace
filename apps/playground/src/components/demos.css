@@ -472,9 +472,9 @@
 .frame[data-primitive] [data-slot=color-picker]:has([data-slot=popover-trigger]) { display: flex; flex-direction: column; align-items: center }
 
 /* The form kitchen sink: every form primitive's basic example, one card each. */
-/* The wall of form controls. Without masonry.ts (the playground) it is a plain grid. */
+/* The wall of form controls. Without core's masonry (the playground) it is a plain grid. */
 .frame [data-slot=kitchen-sink]{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,256px),1fr));gap:14px;width:100%;align-items:start}
-.frame [data-slot=kitchen-sink][data-masonry]{grid-auto-rows:1px;gap:0 14px;opacity:0;transition:opacity 260ms ease}
+.frame [data-slot=kitchen-sink][data-masonry]{display:block;opacity:0;transition:opacity 260ms ease}
 .frame [data-slot=kitchen-sink][data-masonry][data-ready]{opacity:1}
 .frame [data-slot=kitchen-sink-item]{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start;min-width:0;padding:14px 16px 18px;border:1px solid var(--ui-border);border-radius:16px;background:var(--ui-background)}
 .frame [data-slot=kitchen-sink-item]>*{min-width:0}
@@ -641,3 +641,8 @@
 .scene-room{grid-template-columns:minmax(0,1fr);gap:14px;width:32rem;padding:20px 16px 18px}.scene-room>.scene-who{padding-inline:8px}.scene-room [data-slot=persona-group]{grid-template-columns:repeat(4,minmax(0,1fr))}.scene-room [data-slot=controls]{padding-inline:8px}@container (max-width:22rem){.scene-room{padding-inline:8px}}
 .frame:has([data-slot=event-calendar],[data-slot=data-grid],[data-slot=gantt-chart],[data-slot=org-chart],[data-slot=rich-text],[data-slot=pdf-viewer]){width:min(100%,60rem)}.frame [data-slot=stack]:has([data-slot=event-calendar],[data-slot=data-grid],[data-slot=gantt-chart],[data-slot=org-chart],[data-slot=rich-text],[data-slot=pdf-viewer]){width:100%}
 .frame:has([data-slot=waveform-trimmer]){width:min(100%,42rem)}.frame [data-slot=stack]:has([data-slot=waveform-trimmer]){width:100%}
+/* Masonry: the whole width, a scroller for the endless one, and a guestbook's own cards. */
+.frame:has([data-slot=masonry]){width:100%}.frame [data-slot=stack]:has([data-slot=masonry]){display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:none}.frame [data-slot=stack]:has([data-slot=masonry])>[data-slot=controls]{order:-1;margin:0 0 16px}
+.scene-scroll.scene-wall{width:100%;height:30rem;padding:14px}
+.wall-quote{display:grid;gap:12px;margin:0;padding:16px 18px;border:1px solid var(--ui-border);border-radius:16px;background:var(--us-raised);box-shadow:var(--us-shadow-sm)}.wall-quote p{margin:0;font-size:.9375rem;line-height:1.5}.wall-quote cite{color:var(--ui-muted-foreground);font-size:.8125rem;font-style:normal}
+#gallery>.card:has([data-slot=masonry]){grid-column:1/-1}

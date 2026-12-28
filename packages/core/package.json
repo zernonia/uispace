@@ -1348,6 +1348,10 @@
     "./blocks/seat-picker": {
       "types": "./dist/blocks/seat-picker.d.ts",
       "import": "./dist/blocks/seat-picker.js"
+    },
+    "./masonry": {
+      "types": "./dist/components/masonry.d.ts",
+      "import": "./dist/components/masonry.js"
     }
   },
   "scripts": {

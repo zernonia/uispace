@@ -846,3 +846,127 @@
     }
   }
 }
+
+/* Masonry. Where a tile goes is worked out in core (masonry.ts); until that runs, on the server and
+   without scripts, the browser's own columns give much the same picture. */
+@layer uispace {
+  [data-slot="masonry"] {
+    box-sizing: border-box;
+    width: 100%;
+    color: var(--ui-foreground);
+    font-size: 0.875rem;
+    text-align: start;
+
+    &:not([data-columns]) {
+      columns: var(--masonry-min, 240px);
+      column-gap: var(--masonry-gap, 16px);
+
+      & > [data-slot="masonry-item"] {
+        margin-bottom: var(--masonry-gap, 16px);
+        break-inside: avoid;
+      }
+    }
+  }
+
+  [data-slot="masonry-item"] {
+    min-width: 0;
+
+    &[data-enter] {
+      animation: us-masonry-enter var(--us-spring-gentle-duration) var(--us-spring-gentle) backwards;
+    }
+  }
+
+  @keyframes us-masonry-enter {
+    from {
+      opacity: 0;
+      scale: 0.94;
+    }
+  }
+
+  [data-slot="masonry-end"] {
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    pointer-events: none;
+  }
+
+  [data-slot="masonry-card"] {
+    position: relative;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 1px solid var(--ui-border);
+    border-radius: calc(var(--ui-radius) * 1.8);
+    background: var(--us-raised);
+    box-shadow: var(--us-shadow-sm, none);
+
+    &[data-tinted] {
+      border-color: transparent;
+      background: light-dark(color-mix(in oklab, var(--tint) 16%, var(--us-raised)), color-mix(in oklab, var(--tint) 26%, var(--us-raised)));
+      box-shadow: none;
+    }
+
+    &:has(> [data-slot="masonry-link"]) [data-slot="masonry-image"] {
+      transition: scale var(--us-spring-gentle-duration) var(--us-spring-gentle);
+    }
+
+    &:has(> [data-slot="masonry-link"]:hover) [data-slot="masonry-image"] {
+      scale: 1.04;
+    }
+  }
+
+  [data-slot="masonry-image"] {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--ui-muted);
+    object-fit: cover;
+  }
+
+  [data-slot="masonry-words"] {
+    position: relative;
+    display: grid;
+    gap: 4px;
+    padding: 12px 14px 14px;
+    background: inherit;
+  }
+
+  [data-slot="masonry-title"] {
+    font-weight: 600;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  [data-slot="masonry-text"] {
+    margin: 0;
+    line-height: 1.5;
+    text-wrap: pretty;
+
+    [data-tinted] > [data-slot="masonry-words"] > &:first-child {
+      font-size: 1.0625rem;
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+  }
+
+  [data-slot="masonry-meta"] {
+    color: var(--ui-muted-foreground);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+
+    [data-tinted] & {
+      color: color-mix(in oklab, var(--ui-foreground) 74%, transparent);
+    }
+  }
+
+  [data-slot="masonry-link"] {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+
+    &:focus-visible {
+      outline: 2px solid var(--ui-ring);
+      outline-offset: -3px;
+    }
+  }
+}

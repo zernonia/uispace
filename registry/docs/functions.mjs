@@ -159,6 +159,27 @@ at.get('trial')?.value // → 40` },
 const boxes = squarify([60, 40], { x: 0, y: 0, w: 100, h: 100 })
 Math.round(boxes[0].w * boxes[0].h) // → 6000` },
   ],
+  masonry: [
+    { name: 'masonry', dom: true, sig: '(root: HTMLElement, options?: MasonryOptions) => { ready, columns, layout, update, destroy }', text: 'The same layout for markup of your own: every child of `root` becomes a tile. Options are `columnWidth`, `maxColumns`, `gap`, `pack`, `tiles` (a selector, when not every child is one) and `span` (a function giving how many columns a tile takes). It follows children that come, go or change size. `ready` resolves when the first layout has settled.', code: `import { masonry } from '${at('masonry')}'
+
+const wall = masonry(document.querySelector<HTMLElement>('#cards')!, {
+  columnWidth: 280,
+  gap: 20,
+  span: (tile) => (tile.dataset.featured ? 2 : 1),
+})
+wall.update({ gap: 12 })
+wall.destroy()` },
+    { name: 'packMasonry', sig: '(tiles: { height: number; span?: number }[], columns: number, options?: { gap?, pack?, keep? }) => { column, top, height }', text: 'Only the sum: which column each tile goes in, how far down, and how tall the whole is. It needs no browser, so you can lay out a canvas, a PDF or an image with it.', code: `import { packMasonry } from '${at('masonry')}'
+
+const tiles = [{ height: 100 }, { height: 100 }, { height: 100 }, { height: 300 }]
+const { column, top, height } = packMasonry(tiles, 2, { gap: 10 })
+column // → [0, 1, 0, 1]
+top // → [0, 0, 110, 110]
+height // → 410
+
+// Levelled, the tall one gets a column to itself.
+packMasonry(tiles, 2, { gap: 10, pack: 'level' }).height // → 320` },
+  ],
   'grid-layout': [
     { name: 'compact', sig: '(cells: Cell[], moving?: string) => Cell[]', text: 'Floats every tile up as far as it goes, and pushes down what the moving tile lands on. Use it on a layout you saved or built yourself.', code: `import { compact } from '${at('grid-layout')}'
 

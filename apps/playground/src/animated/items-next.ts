@@ -8,6 +8,7 @@ import type { AgentQueued, AgentStep } from '@uispace/core/agent-run'
 import type { Citation } from '@uispace/core/inline-citation'
 import type { IslandActivity } from '@uispace/core/dynamic-island'
 import type { OrbitItem } from '@uispace/core/orbit'
+import type { MasonryItem } from '@uispace/core/masonry'
 import type { PilePhoto } from '@uispace/core/photo-pile'
 import type { BeamStop } from '@uispace/core/scroll-beam'
 import type { ScrollStackItem } from '@uispace/core/scroll-stack'
@@ -147,3 +148,41 @@ export const personaAgents: PersonaPerson[] = [
   { id: 'check', label: 'Reviewer', name: 'Reviewer', variant: silk, status: 'asleep' },
 ]
 export const personaStyles: PersonaPerson[] = [clay, pals, pixels, aura, orb, silk, bubble, halo, tiles, maze, bloom, orbit, waves].map((variant) => ({ id: variant.name, label: variant.name[0].toUpperCase() + variant.name.slice(1), name: `Kenji ${variant.name}`, variant }))
+
+const wallPhoto = (id: string, at: string, h: number, words: Partial<MasonryItem> = {}): MasonryItem => ({ id, image: photo(at, 480, h), width: 480, height: h, ...words })
+/** A trip saved as it went: photographs, and notes on colour. */
+export const tripWall: MasonryItem[] = [
+  wallPhoto('stokksnes', P.stokksnes, 600, { alt: 'A black beach under a jagged mountain' }),
+  { id: 'say', text: '“Leave before the bus tours. You get the whole beach for an hour.”', meta: 'Hildur, at the guesthouse', color: 'oklch(0.72 0.14 75)' },
+  wallPhoto('glacier', P.glacier, 330, { title: 'The glacier walk', text: 'Three hours, crampons included.', meta: 'Day 4' }),
+  wallPhoto('aurora', P.aurora, 640, { alt: 'Green northern lights over a dark ridge' }),
+  wallPhoto('moss', P.moss, 380, { title: 'Moss, everywhere', meta: 'Day 2' }),
+  { id: 'pack', title: 'Glad we packed', text: 'Swimsuits, a second pair of gloves, and far too much chocolate.', color: 'oklch(0.62 0.13 200)' },
+  wallPhoto('fjord', P.fjord, 300, { alt: 'A fjord between steep green slopes' }),
+  wallPhoto('lava', P.lava, 520, { title: 'Still warm underfoot', meta: 'Day 7' }),
+  { id: 'soup', text: 'The lamb soup in Vík. Go twice.', meta: 'Everyone, unanimously', color: 'oklch(0.65 0.17 25)' },
+  wallPhoto('ice', P.ice, 420, { alt: 'Blue ice on dark sand' }),
+  wallPhoto('frost', P.frost, 320, { title: 'First frost', meta: 'Day 9' }),
+  wallPhoto('vik', P.vik, 330, { alt: 'The coast at Vík' }),
+]
+export const shuffled = (list: MasonryItem[]): MasonryItem[] => list.map((x) => [Math.random(), x] as const).sort((a, b) => a[0] - b[0]).map(([, x]) => x)
+export const wallOf = (kind: 'photos' | 'notes'): MasonryItem[] => tripWall.filter((x) => (kind === 'photos' ? !!x.image : !x.image))
+
+const WALL: [string, string, number][] = [['dunes', P.dunes, 620], ['kyoto', P.kyoto, 360], ['lavender', P.lavender, 300], ['fern', P.fern, 580], ['lisbon', P.lisbon, 420], ['shore', P.shore, 320], ['fuji', P.fuji, 500], ['souk', P.souk, 640], ['oaxaca', P.oaxaca, 340], ['barrel', P.barrel, 420], ['dawn', P.dawn, 300], ['marrakesh', P.marrakesh, 560]]
+/** The next twelve photographs, sizes and all, as a server would send them. */
+const wallPage = (from: number): MasonryItem[] => WALL.map((_, i) => { const [name, at, h] = WALL[(i * 5 + (from / 12) * 7) % WALL.length]; return wallPhoto(`${name}-${from + i}`, at, h, { alt: name }) })
+export const wallStart: MasonryItem[] = /* @__PURE__ */ wallPage(0)
+export const wallMore = (list: MasonryItem[]): MasonryItem[] => (list.length >= 96 ? list : [...list, ...wallPage(list.length)])
+
+/** What guests wrote, from one word to a paragraph. */
+export const guestbook: MasonryItem[] = [
+  { id: 'g1', text: 'We came for one night and stayed for four. The bread alone is worth the ferry.', meta: 'Maya Lindqvist' },
+  { id: 'g2', text: 'Perfect.', meta: 'Tom Okafor' },
+  { id: 'g3', text: 'Quiet, warm, and nobody asked us to rate anything. The room at the top has a window over the harbour, and at six in the morning you can watch the boats go out with a cup of tea in your hand.', meta: 'Ines Carvalho' },
+  { id: 'g4', text: 'Our son still talks about the cat.', meta: 'Kenji Mori' },
+  { id: 'g5', text: 'Ask for the soup. Then ask again.', meta: 'Sofia Reyes' },
+  { id: 'g6', text: 'The best week of the year, for the third year running. Same table, same view, slightly better at chess.', meta: 'Lars Holm' },
+  { id: 'g7', text: 'I finished a whole book. That has not happened since school.', meta: 'Priya Nair' },
+  { id: 'g8', text: 'Bring a jumper, even in July.', meta: 'Ava Lim' },
+]
+export const bookOrder = (pack: 'order' | 'level'): 'order' | 'level' => (pack === 'level' ? 'order' : 'level')

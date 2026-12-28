@@ -186,6 +186,22 @@ export default {
     events: { pick: 'When a print is picked up or pressed.' },
     pairs: ['lightbox'], related: ['swipe-deck', 'coverflow', 'image-zoom'],
   },
+  masonry: {
+    intro: ['Tiles of any height, packed into even columns with no holes. It fits as many columns as there is room for, and when that changes, or you shuffle, filter or add tiles, everything glides to its new place. A tile that grows pushes down the ones under it, and none of them changes column.', 'Give photos their `width` and `height` and the wall has its final shape before a single one has loaded. A tile can be a photo, words or both, and the `item` slot takes any markup of your own.', 'For cards you already have on the page, `masonry()` does the same to any element’s children: [its reference](https://uispace.dev/c/masonry/#api-functions).'],
+    a11y: ['It is a list, read in the order of `items`. With `pack="order"` the picture follows that order closely. `level` moves tiles about more, so keep it for walls where the order means nothing: Tab would jump around otherwise.', 'Under reduced motion tiles take their new places at once.', 'If you load more with `endReached`, keep a way to reach what comes after the wall, such as a limit or a button.'],
+    props: { items: ['', 'The tiles: `id`, and any of `image` (with `alt`, `width`, `height`), `title`, `text`, `meta`, `color`, `href` and `span`, the number of columns it is wide.'], columnWidth: ['240', 'The least a column may be, in px. As many as fit are used.'], maxColumns: ['', 'Never more columns than this.'], gap: ['16', 'The space between tiles, in px.'], pack: ["'order'", '`order` puts each tile in the shortest column so far. `level` moves tiles about so the columns end together.'], label: ['', 'The accessible name.'] },
+    slots: { item: 'Your own tile; receives the item.' },
+    events: { endReached: 'When the last tiles are about 600px away: add more to `items`. Told once for each number of tiles.' },
+    demos: [
+      { id: 'endless', name: 'More as you scroll', text: '`endReached` asks for the next page before the reader gets there. The tiles already on the wall stay where they are.', imports: ['wallStart', 'wallMore'], state: { wall: null, seen: 'wallStart' }, props: { items: 'seen', columnWidth: '140', maxColumns: null, gap: '10', label: "'Photographs'" }, sets: { endReached: ['seen', 'wallMore(seen)'] }, events: { endReached: '`${e.count} photos, and more coming`' }, controls: null, scene: { class: 'scene-scroll scene-wall' } },
+      { id: 'own', name: 'Your own tiles, level at the bottom', text: 'The `item` slot draws the tile, and `pack="level"` moves tiles until the columns end together. Switch to see the difference.', imports: ['guestbook', 'bookOrder'], state: { wall: null, pack: "'level'" }, props: { items: 'guestbook', pack: 'pack', columnWidth: '180', maxColumns: '3', gap: '12', label: "'Guestbook'" }, renders: { item: '<blockquote class="wall-quote"><p>{item.text}</p><cite>{item.meta}</cite></blockquote>' }, controls: [{ label: 'Level or in order', set: ['pack', 'bookOrder(pack)'] }] },
+    ],
+    faq: [
+      ['Why not CSS columns or grid?', 'CSS columns read downwards, so the second tile sits under the first instead of beside it, and adding one moves all the rest. Grid rows leave holes under short tiles. Until the script runs, and on the server, this component does use CSS columns, so the page is never empty.'],
+      ['How many tiles can it hold?', 'They are all in the page: it isn’t a virtual list. For thousands, load pages with `endReached` and stop at a sensible number.'],
+    ],
+    pairs: ['lightbox', 'pill-tabs'], related: ['grid-layout', 'photo-pile', 'testimonials-grid'],
+  },
   'split-flap': {
     intro: ['The board from an old station. Change the lines and every letter that differs falls through its drum until it finds the right one, rippling from the left.', 'It sizes its letters to the room it has, and only starts when it is in view.'],
     a11y: ['The lines are read out as ordinary text; the flaps are hidden from screen readers.', 'Under reduced motion the letters simply change.'],
