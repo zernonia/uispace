@@ -3,6 +3,24 @@
   "date": "2026-12-28",
   "notes": [
    {
+    "text": "Forms page: live forms in every framework, plain and with form libraries, and the form components back",
+    "kind": "improved",
+    "pro": false,
+    "commit": "52a68d7"
+   },
+   {
+    "text": "Fix the jump when a list item opens or closes on Using with AI",
+    "kind": "fixed",
+    "pro": false,
+    "commit": "e55d99f"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "09b0abb"
+   },
+   {
     "text": "Release v0.5.0",
     "kind": "improved",
     "pro": false,
