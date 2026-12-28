@@ -3,6 +3,24 @@
   "date": "2026-12-28",
   "notes": [
    {
+    "text": "Pictures, anatomy and share pictures for the twelve",
+    "kind": "improved",
+    "pro": false,
+    "commit": "f1b92ef"
+   },
+   {
+    "text": "Twelve new components: virtual list, expanding card, slide to confirm, number scrubber, image annotator, clip timeline, curve editor, gradient editor, flipbook, falling tags, scroll film and photo sphere",
+    "kind": "new",
+    "pro": false,
+    "commit": "816cb6b"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "25131f8"
+   },
+   {
     "text": "Masonry pictures, anatomy and share picture",
     "kind": "improved",
     "pro": false,
@@ -162,6 +180,54 @@
   "added": [
    {
     "slug": "masonry",
+    "pro": false
+   },
+   {
+    "slug": "clip-timeline",
+    "pro": false
+   },
+   {
+    "slug": "curve-editor",
+    "pro": false
+   },
+   {
+    "slug": "expanding-card",
+    "pro": false
+   },
+   {
+    "slug": "falling-tags",
+    "pro": false
+   },
+   {
+    "slug": "flipbook",
+    "pro": false
+   },
+   {
+    "slug": "gradient-editor",
+    "pro": false
+   },
+   {
+    "slug": "image-annotator",
+    "pro": false
+   },
+   {
+    "slug": "number-scrubber",
+    "pro": false
+   },
+   {
+    "slug": "photo-sphere",
+    "pro": false
+   },
+   {
+    "slug": "scroll-film",
+    "pro": false
+   },
+   {
+    "slug": "slide-to-confirm",
+    "pro": false
+   },
+   {
+    "slug": "virtual-list",
     "pro": false
    }
   ]

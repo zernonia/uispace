@@ -2759,6 +2759,146 @@
    }
   ]
  },
+ "clip-timeline": {
+  "life": [
+   "mount",
+   "destroy"
+  ],
+  "create": "createClipTimeline",
+  "from": "@uispace/core/clip-timeline",
+  "setters": [
+   "setTracks",
+   "setClips",
+   "setDuration",
+   "setTime",
+   "setSnap",
+   "setLabel"
+  ],
+  "actions": [
+   {
+    "name": "toggle",
+    "sig": "() => void",
+    "text": "Play or pause."
+   },
+   {
+    "name": "split",
+    "sig": "() => void",
+    "text": "Cuts the chosen clip in two at the playhead, or every clip under it when none is chosen."
+   },
+   {
+    "name": "remove",
+    "sig": "() => void",
+    "text": "Delete the chosen clip."
+   },
+   {
+    "name": "toggleSnap",
+    "sig": "() => void",
+    "text": "Snap to other clips, or move freely."
+   },
+   {
+    "name": "zoomBy",
+    "sig": "(k: number) => void",
+    "text": "Twice as close, or half."
+   },
+   {
+    "name": "seek",
+    "sig": "(t: number) => void",
+    "text": "Moves the playhead: pass the seconds."
+   }
+  ],
+  "state": [
+   {
+    "name": "label",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "wide",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "head",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "guide",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "playing",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "snapping",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "zoom",
+    "type": "number",
+    "text": ""
+   },
+   {
+    "name": "picked",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "clock",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "total",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "now",
+    "type": "number",
+    "text": ""
+   },
+   {
+    "name": "max",
+    "type": "number",
+    "text": ""
+   },
+   {
+    "name": "said",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "canZoomOut",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "canZoomIn",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "canSplit",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "marks",
+    "type": "{ id: number; x: string; text: string; }[]",
+    "text": ""
+   },
+   {
+    "name": "tracks",
+    "type": "{ id, label, color, icon, clips }[]",
+    "text": ""
+   }
+  ]
+ },
  "clipboard": {
   "life": [
    "mount",
@@ -4080,6 +4220,175 @@
    {
     "name": "email",
     "type": "string",
+    "text": ""
+   }
+  ]
+ },
+ "curve-editor": {
+  "life": [
+   "mount",
+   "destroy"
+  ],
+  "create": "createCurveEditor",
+  "from": "@uispace/core/curve-editor",
+  "setters": [
+   "setMode",
+   "setBezier",
+   "setBounce",
+   "setDuration",
+   "setLabel"
+  ],
+  "actions": [
+   {
+    "name": "play",
+    "sig": "() => void",
+    "text": "Play it."
+   },
+   {
+    "name": "mode",
+    "sig": "(next: string) => void",
+    "text": "`bezier` or `spring`."
+   },
+   {
+    "name": "preset",
+    "sig": "(id: string) => void",
+    "text": "Takes a ready-made curve by its id."
+   },
+   {
+    "name": "time",
+    "sig": "(ms: number) => void",
+    "text": "Set how long it takes, in milliseconds."
+   },
+   {
+    "name": "bounciness",
+    "sig": "(percent: number) => void",
+    "text": "Set a spring’s bounce, 0 to 85."
+   },
+   {
+    "name": "copy",
+    "sig": "() => Promise<void>",
+    "text": "Copy the CSS."
+   }
+  ],
+  "state": [
+   {
+    "name": "label",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "mode",
+    "type": "CurveMode",
+    "text": ""
+   },
+   {
+    "name": "spring",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "text": ""
+   },
+   {
+    "name": "bounce",
+    "type": "number",
+    "text": ""
+   },
+   {
+    "name": "css",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "copied",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "copyLabel",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "path",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "zero",
+    "type": "number",
+    "text": ""
+   },
+   {
+    "name": "one",
+    "type": "number",
+    "text": ""
+   },
+   {
+    "name": "arm1",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "arm2",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "ax",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "ay",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "bx",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "by",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "sx",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "sy",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "aText",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "bText",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "sText",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "preset",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "presets",
+    "type": "{ id: string; label: string; path: string; }[]",
     "text": ""
    }
   ]
@@ -6407,6 +6716,52 @@
    }
   ]
  },
+ "expanding-card": {
+  "life": [
+   "mount",
+   "destroy"
+  ],
+  "create": "createExpandingCard",
+  "from": "@uispace/core/expanding-card",
+  "setters": [
+   "setItems",
+   "setLabel"
+  ],
+  "actions": [
+   {
+    "name": "open",
+    "sig": "(id: string) => Promise<void>",
+    "text": "Open one card: pass its id."
+   },
+   {
+    "name": "close",
+    "sig": "(v?: number) => Promise<void>",
+    "text": "Close the open card."
+   }
+  ],
+  "state": [
+   {
+    "name": "items",
+    "type": "ExpandingItem[]",
+    "text": ""
+   },
+   {
+    "name": "isOpen",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "current",
+    "type": "ExpandingItem | undefined",
+    "text": ""
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "text": ""
+   }
+  ]
+ },
  "expanding-search": {
   "life": [
    "mount",
@@ -6440,6 +6795,44 @@
    },
    {
     "name": "query",
+    "type": "string",
+    "text": ""
+   }
+  ]
+ },
+ "falling-tags": {
+  "life": [
+   "mount",
+   "destroy"
+  ],
+  "create": "createFallingTags",
+  "from": "@uispace/core/falling-tags",
+  "setters": [
+   "setItems",
+   "setGravity",
+   "setBounce",
+   "setLabel"
+  ],
+  "actions": [
+   {
+    "name": "pick",
+    "sig": "(id: string) => void",
+    "text": "Choose a tag: pass its id."
+   },
+   {
+    "name": "shake",
+    "sig": "() => void",
+    "text": "Throws the whole heap up in the air."
+   }
+  ],
+  "state": [
+   {
+    "name": "items",
+    "type": "FallingTag[]",
+    "text": ""
+   },
+   {
+    "name": "label",
     "type": "string",
     "text": ""
    }
@@ -7402,6 +7795,69 @@
    }
   ]
  },
+ "flipbook": {
+  "life": [
+   "mount",
+   "destroy"
+  ],
+  "create": "createFlipbook",
+  "from": "@uispace/core/flipbook",
+  "setters": [
+   "setPages",
+   "setPage",
+   "setRatio",
+   "setLabel"
+  ],
+  "actions": [
+   {
+    "name": "next",
+    "sig": "() => void",
+    "text": "Turn to the next page."
+   },
+   {
+    "name": "previous",
+    "sig": "() => void",
+    "text": "Turn back a page."
+   },
+   {
+    "name": "open",
+    "sig": "(page: number) => void",
+    "text": "Opens at a page: pass its number, from 0."
+   }
+  ],
+  "state": [
+   {
+    "name": "pages",
+    "type": "FlipPage[]",
+    "text": ""
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "first",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "final",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "place",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "said",
+    "type": "string",
+    "text": ""
+   }
+  ]
+ },
  "flow-canvas": {
   "life": [
    "mount",
@@ -8325,6 +8781,132 @@
    {
     "name": "summary",
     "type": "string",
+    "text": ""
+   }
+  ]
+ },
+ "gradient-editor": {
+  "life": [
+   "mount",
+   "destroy"
+  ],
+  "create": "createGradientEditor",
+  "from": "@uispace/core/gradient-editor",
+  "setters": [
+   "setValue",
+   "setLabel"
+  ],
+  "actions": [
+   {
+    "name": "kind",
+    "sig": "(kind: string) => void",
+    "text": "`linear`, `radial` or `conic`."
+   },
+   {
+    "name": "turn",
+    "sig": "(angle: number) => void",
+    "text": "Set the angle in degrees."
+   },
+   {
+    "name": "place",
+    "sig": "(at: number) => void",
+    "text": ""
+   },
+   {
+    "name": "remove",
+    "sig": "() => void",
+    "text": ""
+   },
+   {
+    "name": "flip",
+    "sig": "() => void",
+    "text": "The last colour first."
+   },
+   {
+    "name": "toggleSmooth",
+    "sig": "() => void",
+    "text": "Mixes in oklab, or the plain way."
+   },
+   {
+    "name": "copy",
+    "sig": "() => Promise<void>",
+    "text": "Copy the CSS."
+   }
+  ],
+  "state": [
+   {
+    "name": "label",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "kind",
+    "type": "GradientKind",
+    "text": ""
+   },
+   {
+    "name": "angle",
+    "type": "number",
+    "text": ""
+   },
+   {
+    "name": "turns",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "smooth",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "css",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "strip",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "copied",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "copyLabel",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "kx",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "ky",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "color",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "at",
+    "type": "number",
+    "text": ""
+   },
+   {
+    "name": "canRemove",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "stops",
+    "type": "{ id, color, x, now, picked, away, said }[]",
     "text": ""
    }
   ]
@@ -10184,6 +10766,95 @@
    {
     "name": "current",
     "type": "T",
+    "text": ""
+   }
+  ]
+ },
+ "image-annotator": {
+  "life": [
+   "mount",
+   "destroy"
+  ],
+  "create": "createImageAnnotator",
+  "from": "@uispace/core/image-annotator",
+  "setters": [
+   "setSrc",
+   "setPins",
+   "setMe",
+   "setAlt",
+   "setReadonly"
+  ],
+  "actions": [
+   {
+    "name": "setOpen",
+    "sig": "(id: string, open: boolean) => void",
+    "text": "Open or close a comment: pass its id, and true or false."
+   },
+   {
+    "name": "send",
+    "sig": "(id: string) => void",
+    "text": "Sends what is written in a pin's box."
+   },
+   {
+    "name": "settle",
+    "sig": "(id: string) => void",
+    "text": "Mark a comment as dealt with, or open it again: pass its id."
+   },
+   {
+    "name": "toggleSettled",
+    "sig": "() => void",
+    "text": "Show or hide the settled ones."
+   },
+   {
+    "name": "add",
+    "sig": "() => void",
+    "text": "Starts a comment in the middle of the picture, for those who don't use a pointer: the arrow keys move it once it is written."
+   }
+  ],
+  "state": [
+   {
+    "name": "src",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "alt",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "settled",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "done",
+    "type": "number",
+    "text": ""
+   },
+   {
+    "name": "moving",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "writable",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "count",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "doneLabel",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "pins",
+    "type": "{ id, n, x, y, open, resolved, isNew, moving, … }[]",
     "text": ""
    }
   ]
@@ -12347,6 +13018,78 @@
    }
   ]
  },
+ "number-scrubber": {
+  "life": [
+   "mount",
+   "destroy"
+  ],
+  "create": "createNumberScrubber",
+  "from": "@uispace/core/number-scrubber",
+  "setters": [
+   "setValue",
+   "setMin",
+   "setMax",
+   "setStep",
+   "setLabel",
+   "setUnit",
+   "setRuler",
+   "setDisabled"
+  ],
+  "actions": [
+   {
+    "name": "finish",
+    "sig": "() => void",
+    "text": ""
+   }
+  ],
+  "state": [
+   {
+    "name": "value",
+    "type": "number",
+    "text": ""
+   },
+   {
+    "name": "text",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "ruler",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "disabled",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "dragging",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "said",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "min",
+    "type": "number | undefined",
+    "text": ""
+   },
+   {
+    "name": "max",
+    "type": "number | undefined",
+    "text": ""
+   }
+  ]
+ },
  "number-ticker": {
   "life": [
    "mount",
@@ -13597,6 +14340,48 @@
    {
     "name": "label",
     "type": "string",
+    "text": ""
+   }
+  ]
+ },
+ "photo-sphere": {
+  "life": [
+   "mount",
+   "destroy"
+  ],
+  "create": "createPhotoSphere",
+  "from": "@uispace/core/photo-sphere",
+  "setters": [
+   "setItems",
+   "setSpin",
+   "setLabel"
+  ],
+  "actions": [
+   {
+    "name": "pick",
+    "sig": "(id: string, at?: number) => void",
+    "text": "Brings a photo to the front: pass its id, and which copy of it if you know."
+   },
+   {
+    "name": "clear",
+    "sig": "() => void",
+    "text": "Puts the photo back among the others, and lets it turn again."
+   }
+  ],
+  "state": [
+   {
+    "name": "label",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "picked",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "tiles",
+    "type": "{ key, id, image, label, lon, lat, real, at, … }[]",
     "text": ""
    }
   ]
@@ -16606,6 +17391,39 @@
    }
   ]
  },
+ "scroll-film": {
+  "life": [
+   "mount",
+   "destroy"
+  ],
+  "create": "createScrollFilm",
+  "from": "@uispace/core/scroll-film",
+  "setters": [
+   "setFrames",
+   "setDraw",
+   "setCaptions",
+   "setScreens",
+   "setLabel"
+  ],
+  "actions": [],
+  "state": [
+   {
+    "name": "label",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "captions",
+    "type": "{ text: string; on: boolean; id: string; at: number; title: string; }[]",
+    "text": ""
+   },
+   {
+    "name": "tall",
+    "type": "string",
+    "text": ""
+   }
+  ]
+ },
  "scroll-stack": {
   "life": [
    "mount",
@@ -18104,6 +18922,84 @@
    },
    {
     "name": "summary",
+    "type": "string",
+    "text": ""
+   }
+  ]
+ },
+ "slide-to-confirm": {
+  "life": [
+   "mount",
+   "destroy"
+  ],
+  "create": "createSlideToConfirm",
+  "from": "@uispace/core/slide-to-confirm",
+  "setters": [
+   "setLabel",
+   "setPendingLabel",
+   "setDoneLabel",
+   "setFailedLabel",
+   "setMode",
+   "setTone",
+   "setStatus",
+   "setHoldFor",
+   "setDisabled"
+  ],
+  "actions": [
+   {
+    "name": "reset",
+    "sig": "() => void",
+    "text": "Ready to be confirmed again."
+   }
+  ],
+  "state": [
+   {
+    "name": "status",
+    "type": "ConfirmStatus",
+    "text": ""
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "said",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "armed",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "mode",
+    "type": "ConfirmMode",
+    "text": ""
+   },
+   {
+    "name": "tone",
+    "type": "'primary' | 'danger'",
+    "text": ""
+   },
+   {
+    "name": "disabled",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "busy",
+    "type": "boolean",
+    "text": ""
+   },
+   {
+    "name": "hint",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "live",
     "type": "string",
     "text": ""
    }
@@ -20611,6 +21507,50 @@
    {
     "name": "visible",
     "type": "boolean",
+    "text": ""
+   }
+  ]
+ },
+ "virtual-list": {
+  "life": [
+   "mount",
+   "destroy"
+  ],
+  "create": "createVirtualList",
+  "from": "@uispace/core/virtual-list",
+  "setters": [
+   "setItems",
+   "setEstimate",
+   "setShow",
+   "setFollow",
+   "setLabel"
+  ],
+  "actions": [
+   {
+    "name": "jump",
+    "sig": "(id: string) => void",
+    "text": "Brings a row to the top of the view: pass its id."
+   }
+  ],
+  "state": [
+   {
+    "name": "rows",
+    "type": "VirtualRow[]",
+    "text": ""
+   },
+   {
+    "name": "height",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "count",
+    "type": "number",
     "text": ""
    }
   ]
