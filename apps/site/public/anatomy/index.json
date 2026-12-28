@@ -169,6 +169,11 @@
   "h": 422,
   "hash": "b3d1751ff1be4954"
  },
+ "clip-timeline": {
+  "w": 783,
+  "h": 436,
+  "hash": "f93f0f45b9fa258b"
+ },
  "clipboard": {
   "w": 783,
   "h": 378,
@@ -253,6 +258,11 @@
   "w": 804,
   "h": 452,
   "hash": "6f72d30beb177759"
+ },
+ "curve-editor": {
+  "w": 833,
+  "h": 452,
+  "hash": "d44065dc4a4b91d6"
  },
  "data-grid": {
   "w": 752,
@@ -349,10 +359,20 @@
   "h": 436,
   "hash": "c592d408c6e9ea69"
  },
+ "expanding-card": {
+  "w": 730,
+  "h": 452,
+  "hash": "2fdcc19b2f2fb35a"
+ },
  "expanding-search": {
   "w": 783,
   "h": 402,
   "hash": "541bbd6847a59b4a"
+ },
+ "falling-tags": {
+  "w": 760,
+  "h": 437,
+  "hash": "085c4259d12bf4bd"
  },
  "field": {
   "w": 820,
@@ -383,6 +403,11 @@
   "w": 820,
   "h": 423,
   "hash": "06a5a5549553666c"
+ },
+ "flipbook": {
+  "w": 710,
+  "h": 452,
+  "hash": "ce9376524cddd97c"
  },
  "flow-canvas": {
   "w": 858,
@@ -419,6 +444,11 @@
   "h": 452,
   "hash": "684d46bdd4b7df3d"
  },
+ "gradient-editor": {
+  "w": 858,
+  "h": 449,
+  "hash": "32911e6a578a6ffc"
+ },
  "grid-layout": {
   "w": 828,
   "h": 440,
@@ -443,6 +473,11 @@
   "w": 775,
   "h": 440,
   "hash": "0cf32db9893e4415"
+ },
+ "image-annotator": {
+  "w": 775,
+  "h": 443,
+  "hash": "3070a9c9ea0bb962"
  },
  "image-cropper": {
   "w": 810,
@@ -614,6 +649,11 @@
   "h": 395,
   "hash": "83826055ce4bcc10"
  },
+ "number-scrubber": {
+  "w": 783,
+  "h": 433,
+  "hash": "1d0bda783ac269d9"
+ },
  "number-ticker": {
   "w": 726,
   "h": 386,
@@ -688,6 +728,11 @@
   "w": 737,
   "h": 452,
   "hash": "a0e1ebeae7e08533"
+ },
+ "photo-sphere": {
+  "w": 721,
+  "h": 452,
+  "hash": "fd5aaf71460d1893"
  },
  "pie-chart": {
   "w": 775,
@@ -849,6 +894,11 @@
   "h": 452,
   "hash": "6af2b3e4b0c245ba"
  },
+ "scroll-film": {
+  "w": 799,
+  "h": 452,
+  "hash": "c88fbc670a1dc7c1"
+ },
  "scroll-stack": {
   "w": 768,
   "h": 448,
@@ -908,6 +958,11 @@
   "w": 798,
   "h": 452,
   "hash": "ba5187c53f940597"
+ },
+ "slide-to-confirm": {
+  "w": 775,
+  "h": 408,
+  "hash": "330ab59fd56f8679"
  },
  "slider": {
   "w": 820,
@@ -1128,6 +1183,11 @@
   "w": 820,
   "h": 426,
   "hash": "ac9f8cdc6bb5ace3"
+ },
+ "virtual-list": {
+  "w": 762,
+  "h": 452,
+  "hash": "d930548d3b0f58f6"
  },
  "voice-input": {
   "w": 783,
