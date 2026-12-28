@@ -3,8 +3,8 @@
 // has one, and JSON-LD that says what the page is: the site and its source on the home page, a
 // breadcrumb everywhere else, an article per component and docs page, its FAQ as question and
 // answer pairs, and a list of its components on a browse page.
-import { kindOf, type Doc, type Entry } from './catalog'
-import type { Route } from './render'
+import { fwSegment, kindOf, type Doc, type Entry } from './catalog'
+import { FRAMEWORK_NAMES, type Route } from './render'
 
 export interface SeoPage {
   /** The share picture's file name in /og (scripts/og.mjs draws one per page). */
@@ -33,12 +33,13 @@ export function seoPage(catalog: Entry[], route: Route, path: string, m: { title
   if (route.page === 'preview' || route.page === 'missing') return null
   if (route.page === 'detail') {
     const e = catalog.find((c) => c.slug === route.slug)
-    return e ? { ...base, id: e.slug, label: e.title, kind: kindOf(e.kind).label, slug: e.slug, picture: e.description.length < 110 && e.kind !== 'template' ? `${e.description} ${e.pro ? 'For' : 'Free and MIT, for'} React, Vue, Svelte, Solid, Angular and Web Components.` : e.description } : null
+    return e ? { ...base, id: e.slug, label: route.fw ? `${FRAMEWORK_NAMES[route.fw]} ${e.title}` : e.title, kind: kindOf(e.kind).label, slug: e.slug, picture: e.description.length < 110 && e.kind !== 'template' ? `${e.description} ${e.pro ? 'For' : 'Free and MIT, for'} React, Vue, Svelte, Solid, Angular and Web Components.` : e.description } : null
   }
   if (route.page === 'browse') return route.kind ? { ...base, id: `browse-${route.kind}`, label: kindOf(route.kind).label, kind: `${catalog.filter((c) => c.kind === route.kind).length} to copy` } : { ...base, id: 'home', label: 'Animated UI for every framework', kind: 'Open source, MIT' }
   if (route.page === 'for') return { ...base, id: `for-${route.fw}`, label: label.replace(/:.*$/, ''), kind: 'Free, MIT' }
   if (route.page === 'compare') return { ...base, id: route.slug ? `compare-${route.slug}` : 'compare', label: label.replace(/:.*$/, ''), kind: 'Compare' }
   if (route.page === 'util') return { ...base, id: `util-${route.slug}`, label: label.replace(/ ·.*$/, ''), kind: 'Utility' }
+  if (route.page === 'guide') return { ...base, id: `guide-${route.slug}`, label: label.replace(/ in React.*$/, ''), kind: 'Guide' }
   return { ...base, id: `page-${route.page}`, label, kind: 'Docs' }
 }
 
@@ -105,15 +106,17 @@ export function seoHead(opts: { site: string; repo: string; page: SeoPage; route
     })
   } else if (route.page === 'detail') {
     const e = catalog.find((c) => c.slug === route.slug)!
-    crumbs.push([kindOf(e.kind).label, `/browse/${e.kind}/`], [e.title, page.path])
-    graph.push(article({ about: { '@type': 'SoftwareSourceCode', name: 'uispace', codeRepository: repo, license: 'https://opensource.org/licenses/MIT' }, articleSection: kindOf(e.kind).label, ...(e.added ? { datePublished: e.added } : {}), keywords: [e.title, kindOf(e.kind).label, 'React', 'Vue', 'Svelte', 'Solid', 'Angular', 'Web Components'].join(', ') }))
+    if (route.fw) crumbs.push([FRAMEWORK_NAMES[route.fw], `/${fwSegment(route.fw)}/`], [e.title, page.path])
+    else crumbs.push([kindOf(e.kind).label, `/browse/${e.kind}/`], [e.title, page.path])
+    graph.push(article({ about: { '@type': 'SoftwareSourceCode', name: 'uispace', codeRepository: repo, license: 'https://opensource.org/licenses/MIT' }, articleSection: kindOf(e.kind).label, ...(e.added ? { datePublished: e.added } : {}), keywords: [e.title, kindOf(e.kind).label, ...(route.fw ? [FRAMEWORK_NAMES[route.fw]] : ['React', 'Vue', 'Svelte', 'Solid', 'Angular', 'Web Components'])].join(', ') }))
     if (doc?.faq?.length) graph.push({ '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: doc.faq.map(([q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) })
   } else {
+    if (route.page === 'guide') crumbs.push(['Guides', '/guides/'])
     if (route.page === 'util') crumbs.push(['Utilities', '/utilities/'])
     if (route.page === 'compare' && route.slug) crumbs.push(['Compare', '/compare/'])
     crumbs.push([page.label, page.path])
     graph.push(article())
-    const faq = PAGE_FAQ[route.page === 'for' ? `for-${route.fw}` : route.page === 'compare' && route.slug ? `compare-${route.slug}` : route.page]
+    const faq = PAGE_FAQ[route.page === 'for' ? `for-${route.fw}` : route.page === 'compare' && route.slug ? `compare-${route.slug}` : route.page === 'guide' ? `guide-${route.slug}` : route.page]
     if (faq) graph.push({ '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) })
   }
   if (crumbs.length > 1) graph.push({ '@type': 'BreadcrumbList', '@id': `${url}#crumbs`, itemListElement: crumbs.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${site}${p}` })) })

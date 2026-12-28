@@ -41,6 +41,7 @@ export function sidebar(catalog: Entry[], route: Route) {
         ${doc('Introduction', '/introduction/', route.page === 'introduction', 'info')}
         ${doc('Installation', '/installation/', route.page === 'installation', 'install')}
         ${doc('Getting started', '/getting-started/', route.page === 'getting-started', 'steps')}
+        ${doc('Guides', '/guides/', route.page === 'guides' || route.page === 'guide', 'docs')}
         ${doc('Philosophy', '/philosophy/', route.page === 'philosophy', 'compass')}
         ${doc('CLI', '/cli/', route.page === 'cli', 'terminal')}
         ${doc('Using with AI', '/ai/', route.page === 'ai', 'sparkles')}

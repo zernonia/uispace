@@ -3,6 +3,12 @@
   "date": "2026-12-28",
   "notes": [
    {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "b57f266"
+   },
+   {
     "text": "Forms page: live forms in every framework, plain and with form libraries, and the form components back",
     "kind": "improved",
     "pro": false,

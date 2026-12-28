@@ -4,7 +4,7 @@
 // components) and ends with the questions asked about it, which also go in the page's JSON-LD
 // (PAGE_FAQ in seo.ts). Facts about other libraries are theirs to change: each comparison says
 // when it was checked and links to the source.
-import { FW_PAGES, KINDS, type Doc, type Entry, type FwPage, type Kind } from './catalog'
+import { FW_PAGES, KINDS, pathIn, type Doc, type Entry, type FwPage, type Kind } from './catalog'
 import { icon, fwMark, type IconName } from './icons'
 import { FW, faqList, head, next, snippet, thumb } from './docs-kit'
 import { PAGE_FAQ } from './seo'
@@ -138,7 +138,7 @@ export function frameworkPage(catalog: Entry[], page: FwPage, doc?: Doc) {
     </a>`
   }).join('')
   const popular = POPULAR.map((s) => catalog.find((c) => c.slug === s)).filter((c): c is Entry => !!c).slice(0, 12)
-  const cards = popular.map((c) => `<a class="dp-kind" href="/c/${c.slug}/" data-fw-pick="${id}">
+  const cards = popular.map((c) => `<a class="dp-kind" href="${pathIn(`/c/${c.slug}/`, id)}">
       <span class="dp-kind-pic" inert>${thumb(c)}</span>
       <span class="dp-kind-meta"><b>${esc(c.title)} for ${esc(f.name)}</b></span>
     </a>`).join('')
@@ -169,6 +169,9 @@ export function frameworkPage(catalog: Entry[], page: FwPage, doc?: Doc) {
     <div class="dp-kinds">${kinds}</div>
     ${h2('play', `Popular ${esc(f.name)} components`, 'popular')}
     <div class="dp-kinds">${cards}</div>
+    ${h2('docs', `Every ${esc(f.name)} component`, 'all')}
+    ${p(`All ${catalog.length}, by name. Each opens with its ${esc(f.name)} code, install command and a live example.`)}
+    <div class="ld-all">${KINDS.filter((k) => count(k.id)).map((k) => `<section><h3>${esc(f.name)} ${k.id === 'ui' ? 'UI components' : k.id === 'animated' ? 'motion components' : k.id === 'three' || k.id === 'webgl' ? `${k.label} scenes` : k.label.toLowerCase()}<small>${count(k.id)}</small></h3><ul>${catalog.filter((c) => c.kind === k.id).sort((a, b) => a.title.localeCompare(b.title)).map((c) => `<li><a href="${pathIn(`/c/${c.slug}/`, id)}">${esc(c.title)}</a></li>`).join('')}</ul></section>`).join('')}</div>
     ${h2('faq', 'Questions', 'questions')}
     ${faqList(PAGE_FAQ[`for-${page}`])}
     ${h2('docs', 'Other frameworks', 'others')}

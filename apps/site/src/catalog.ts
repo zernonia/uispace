@@ -90,3 +90,18 @@ export const smallPicture = (e: Entry, scheme: string) => `/shots/${pictureWidth
 /** The frameworks with a page of their own, by its address. */
 export const FW_PAGES = ['react', 'vue', 'svelte', 'solid', 'angular', 'web-components'] as const
 export type FwPage = (typeof FW_PAGES)[number]
+
+// Every component has an address in each framework: /vue/kanban/ beside /c/kanban/, which speaks for
+// all six. The Worker makes them from the /c/ page (fw-pages.ts); the browser follows the same names.
+/** The framework an address segment stands for (web-components is `web`). */
+export const fwOf = (page: string | undefined) => (FW_PAGES.includes(page as FwPage) ? (page === 'web-components' ? 'web' : page) : undefined) as string | undefined
+export const fwSegment = (fw: string) => (fw === 'web' ? 'web-components' : fw)
+/** /vue/kanban/ and /c/kanban/ are the same component: its address without a framework. */
+export const plainPath = (path: string) => path.replace(new RegExp(`^/(?:${FW_PAGES.join('|')})/([a-z0-9-]+)/?$`), '/c/$1/')
+/** The address in one framework, of a component (/c/kanban/, /react/kanban/) or of a framework's own
+ *  page; any other address is left as it is. */
+export function pathIn(path: string, fw: string) {
+  const c = /^\/c\/([a-z0-9-]+)\/?$/.exec(plainPath(path))
+  if (c) return `/${fwSegment(fw)}/${c[1]}/`
+  return fwOf(path.split('/')[1]) && !path.split('/')[2] ? `/${fwSegment(fw)}/` : path
+}

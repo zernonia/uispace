@@ -15,9 +15,10 @@ import { buildRegistry } from './registry.mjs'
 import { page, meta, parse, sheetName, SITE, REPO, DOC_PAGES, type Route } from './src/render.ts'
 import { sidebar } from './src/sidebar.ts'
 import { seoHead, seoPage, type SeoPage } from './src/seo.ts'
+import { GUIDES } from './src/docs-howto.ts'
 import { UTILS } from './src/utils-data.ts'
 import { RIVALS } from './src/docs-landing.ts'
-import { FW_PAGES, KINDS } from './src/catalog.ts'
+import { FW_PAGES, KINDS, pathIn, plainPath } from './src/catalog.ts'
 import { PRO } from './flags.mjs'
 import { pickData } from './pick-data.ts'
 import { demoReader, namesOf, pageCss, wordsOf } from './page-css.ts'
@@ -55,9 +56,9 @@ function zip(files: [string, Buffer][]) {
 const EXT: Record<string, string> = { react: 'tsx', vue: 'vue', svelte: 'svelte', solid: 'tsx', angular: 'ts', web: 'ts' }
 /** A component's example files in one framework: its own demo and its docs' extra ones. */
 const folders = new Map<string, string[]>()
-/** Live examples that belong to a page, not to a component: the Forms page's. */
-const PAGE_DEMOS = ['form-kitchen-sink', 'form-example']
-const examples = (fw: string, slug: string): [string, string][] => ['animated', 'components', 'forms'].flatMap((kind) => {
+/** Live examples that belong to a page, not to a component: the Forms page's and the guides'. */
+const PAGE_DEMOS = ['form-kitchen-sink', 'form-example', 'guide']
+const examples = (fw: string, slug: string): [string, string][] => ['animated', 'components', 'forms', 'guides'].flatMap((kind) => {
   const dir = here(`../playground/src/${kind}/${fw}`)
   if (!folders.has(dir)) folders.set(dir, readdirSync(dir))
   return folders.get(dir)!.filter((f) => f.endsWith(`.${EXT[fw]}`)).map((f) => f.slice(0, -EXT[fw].length - 1)).filter((n) => n === slug || n.startsWith(`${slug}--`)).map((n) => [n, `${dir}/${n}.${EXT[fw]}`] as [string, string])
@@ -140,11 +141,11 @@ function site(): Plugin {
       // The first cards' pictures are what a visitor sees first: they don't wait their turn. (Only
       // the ones for the scheme showing, which the HTML can't know.)
       const FIRST = `<script>for(const i of [...document.querySelectorAll('#view .card-frame .shot-'+(document.documentElement.dataset.theme==='dark'?'dark':'light'))].slice(0,2)){i.fetchPriority='high';i.loading='eager'}</script>`
-      const routes = ['/', ...KINDS.map((k) => `/browse/${k.id}/`), ...catalog.map((c) => `/c/${c.slug}/`), ...[...catalog.map((c) => c.slug), ...variants].map((s) => `/preview/${s}/`), '/installation/', '/ai/', ...FW_PAGES.map((f) => `/${f}/`), '/compare/', ...RIVALS.map((r) => `/compare/${r.slug}/`), ...DOC_PAGES.map((p) => `/${p}/`), ...UTILS.map((u) => `/utilities/${u.slug}/`), ...(PRO ? ['/pricing/'] : [])]
+      const routes = ['/', ...KINDS.map((k) => `/browse/${k.id}/`), ...catalog.map((c) => `/c/${c.slug}/`), ...[...catalog.map((c) => c.slug), ...variants].map((s) => `/preview/${s}/`), '/installation/', '/ai/', ...FW_PAGES.map((f) => `/${f}/`), '/compare/', ...RIVALS.map((r) => `/compare/${r.slug}/`), ...DOC_PAGES.map((p) => `/${p}/`), '/guides/', ...GUIDES.map((g) => `/guides/${g.slug}/`), ...UTILS.map((u) => `/utilities/${u.slug}/`), ...(PRO ? ['/pricing/'] : [])]
       // Last changed, where Git knows (pnpm site-data): the components.
       const lastmod: Record<string, string> = existsSync(here('data/lastmod.json')) ? JSON.parse(readFileSync(here('data/lastmod.json'), 'utf8')) : {}
       const shared: SeoPage[] = []
-      const modifiedOf = (path: string) => (path.startsWith('/c/') ? (lastmod[path.slice(3, -1)] as string | undefined) : undefined)
+      const modifiedOf = (path: string) => { const c = /^\/c\/([\w-]+)\/$/.exec(plainPath(path)); return c ? (lastmod[c[1]] as string | undefined) : undefined }
       // The ⌘K palette's index of every page that isn't a component (components come from the
       // catalogue the app already has): its heading, summary, sidebar group and sections (h2 with
       // an id), each with a snippet and a little text to match on. Fetched on first open.
@@ -171,7 +172,7 @@ function site(): Plugin {
           const body = plain(part.slice(h[0].length))
           return [{ id: h[1], t: plain(h[2]), d: body.slice(0, 160), x: body.slice(0, 900) }]
         })
-        const group = path.startsWith('/utilities/') && path !== '/utilities/' ? 'Utilities' : path.startsWith('/compare/') ? 'Compare' : path.startsWith('/browse/') ? 'Browse' : FW_PAGES.some((f) => path === `/${f}/`) ? 'Frameworks' : path === '/' ? 'Home' : groupOf.get(path) || 'Docs'
+        const group = path.startsWith('/utilities/') && path !== '/utilities/' ? 'Utilities' : path.startsWith('/compare/') ? 'Compare' : path.startsWith('/guides/') ? 'Guides' : path.startsWith('/browse/') ? 'Browse' : FW_PAGES.some((f) => path === `/${f}/`) ? 'Frameworks' : path === '/' ? 'Home' : groupOf.get(path) || 'Docs'
         index.push({ u: path, t: title, d: description, g: group, x: plain(parts[0]).slice(0, 600), s: sections })
       }
       // The text behind the Code tabs.
@@ -249,13 +250,42 @@ function site(): Plugin {
       }
       for (const path of routes) await write(path, path === '/' ? 'index.html' : `${path.slice(1)}index.html`)
       await write('/404/', '404.html')
+      // Each component's head in each framework, for the Worker (fw-pages.ts): /vue/kanban/ is the
+      // /c/ page with this in place of its title. Page templates and scenes are the same page in
+      // every framework to someone searching, so theirs name the /c/ page as the one to list.
+      const ownPage = (c: { kind: string }) => !['template', 'three', 'webgl'].includes(c.kind)
+      mkdirSync(join(out, '_fw'), { recursive: true })
+      for (const c of catalog) {
+        const heads: Record<string, string> = {}
+        for (const fw of Object.keys(EXT)) {
+          const path = pathIn(`/c/${c.slug}/`, fw)
+          const route = parse(path)
+          const m = await meta(catalog as never, route)
+          const image = existsSync(here(`public/og/${c.slug}.jpg`)) ? `/og/${c.slug}.jpg` : '/og/home.jpg'
+          heads[fw] = [
+            `<title>${esc(m.title)}</title>`,
+            `<meta name="description" content="${esc(m.description)}">`,
+            `<link rel="canonical" href="${SITE}${ownPage(c) ? path : `/c/${c.slug}/`}">`,
+            `<meta property="og:title" content="${esc(m.title)}">`,
+            `<meta property="og:description" content="${esc(m.description)}">`,
+            '<meta property="og:type" content="website">',
+            '<meta name="twitter:card" content="summary_large_image">',
+            seoHead({ site: SITE, repo: REPO, page: seoPage(catalog as never, route, path, m)!, route, catalog: catalog as never, doc: docs[c.slug], image, modified: modifiedOf(path) }),
+          ].join('\n')
+        }
+        writeFileSync(join(out, '_fw', `${c.slug}.json`), JSON.stringify(heads))
+      }
       writeFileSync(join(out, 'search.json'), JSON.stringify(index))
       // Markdown for every component (Copy Markdown, and for AI tools), plus an llms.txt index.
       for (const c of catalog) if (docs[c.slug]) writeFileSync(join(out, 'c', c.slug, 'index.md'), docs[c.slug].markdown)
       writeFileSync(join(out, 'llms.txt'), `# uispace\n\n> Every component, every framework: ${PRO ? 'primitives, UI components, blocks, charts, page templates, Three.js shaders and WebGL' : 'primitives, UI components, blocks, charts and page templates'} for React, Vue, Svelte, Solid, Angular and Web Components.\n\nEvery component's page in one file: ${SITE}/llms-full.txt\n\n## Install\n\nuispace is a shadcn registry. React: add \`"registries": { "@uispace": "${SITE}/r/{name}.json" }\` to components.json, then \`npx shadcn@latest add @uispace/<slug>\`. Vue: the same with \`${SITE}/r/shadcn-vue/{name}.json\` and \`npx shadcn-vue@latest add @uispace/<slug>\`. Svelte: \`npx shadcn-svelte@latest add ${SITE}/r/shadcn-svelte/<slug>.json\`. Each item installs its packages and the theme (\`@import "@uispace/theme"\`).\n\n## Agent skill\n\nA skill that teaches coding agents to find, add and restyle uispace components: ${SITE}/skill/SKILL.md\n\n## Agents\n\nAn interface built with uispace can be read and operated by an AI agent: \`createAgent\` from \`@uispace/<framework>/agent\` lists UI SDK primitives and uispace components in one snapshot, with \`act\` and \`query\`, the marks \`data-agent-confirm\`, \`data-agent-secret\` and \`data-agent-hidden\`, and \`registerTools\` for WebMCP. Docs: ${SITE}/agents/ and ${SITE}/skill/references/agent-ready.md. \`@uispace/core\` also ships these docs for its own version in \`node_modules/@uispace/core/docs/\` (\`llms.txt\`, \`components.md\`, \`agents.md\`).\n\n## Utilities\n\nReactive helpers in every framework's package (\`useX\` in React, Vue, Svelte and Solid, \`injectX\` in Angular, \`createX\` from \`@uispace/core/utils\`): MagicKeys, Hotkey, Pointer, Idle, ElementSize, Intersection, Scroll, MediaQuery, Breakpoints, Spring, ReducedMotion, Inertia, Parallax, Clipboard, LocalStorage, SessionStorage, Dark, Now, TimeAgo, FocusTrap. Docs: ${SITE}/utilities/\n\n## Components\n\n${catalog.map((c) => `- [${c.title}](${SITE}/c/${c.slug}/index.md): ${c.description}`).join('\n')}\n`)
       buildRegistry(catalog, docs, out, SITE)
       const urls = routes.filter((r) => !r.startsWith('/preview/'))
-      writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc>${modifiedOf(u) ? `<lastmod>${modifiedOf(u)}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`)
+      // One sitemap for the site's own pages and one per framework, so Search Console says how each does.
+      const sitemap = (name: string, list: string[]) => writeFileSync(join(out, name), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${list.map((u) => `  <url><loc>${SITE}${u}</loc>${modifiedOf(u) ? `<lastmod>${modifiedOf(u)}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`)
+      const maps: [string, string[]][] = [['sitemap-pages.xml', urls], ...FW_PAGES.map((f) => [`sitemap-${f}.xml`, catalog.filter(ownPage).map((c) => `/${f}/${c.slug}/`)] as [string, string[]])]
+      for (const [name, list] of maps) sitemap(name, list)
+      writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${maps.map(([name]) => `  <sitemap><loc>${SITE}/${name}</loc></sitemap>`).join('\n')}\n</sitemapindex>\n`)
       // The pages scripts/og.mjs draws a share picture for.
       writeFileSync(join(out, 'og-pages.json'), JSON.stringify(shared))
       // Every component's Markdown in one file, for a model that wants the whole library at once.

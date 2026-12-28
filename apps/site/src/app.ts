@@ -5,6 +5,7 @@ import '@uispace/scenes/styles.css'
 import '@uispace/pro/styles.css'
 import '../../playground/src/components/demos.css'
 import '../../playground/src/forms/signup.css'
+import '../../playground/src/guides/shared/guides.css'
 import './site.css'
 import names from 'virtual:names'
 import type { setupCustomize } from './customize'
@@ -19,7 +20,7 @@ applyUserTheme()
 import { promptFor } from '../prompt'
 import { FRAMEWORKS, EXT, loaderFor, mounterFor, type Framework } from './fw'
 import { parse, page, meta, warm, card, sheetName, FW_COLORS, type Route } from './render'
-import { FRAMEWORK_LABELS, type Doc } from './catalog'
+import { FRAMEWORK_LABELS, fwOf, pathIn, plainPath, type Doc } from './catalog'
 import { icon, fwMark } from './icons'
 
 void import('./controls')
@@ -54,7 +55,19 @@ let shown = location.pathname + location.search
 const stored = remembered('us-fw')
 // The theme choice is applied by index.html's inline script; this only moves an old one across.
 remembered('us-theme')
-let fw: Framework = (FRAMEWORKS as readonly string[]).includes(new URLSearchParams(location.search).get('fw') ?? '') ? (new URLSearchParams(location.search).get('fw') as Framework) : (FRAMEWORKS as readonly string[]).includes(stored ?? '') ? (stored as Framework) : 'react'
+// A framework's own address (/vue/, /vue/kanban/) shows that framework, whatever was picked before.
+const ownFw = (path: string) => fwOf(path.split('/')[1]) as Framework | undefined
+let fw: Framework = ownFw(location.pathname) ?? ((FRAMEWORKS as readonly string[]).includes(new URLSearchParams(location.search).get('fw') ?? '') ? (new URLSearchParams(location.search).get('fw') as Framework) : (FRAMEWORKS as readonly string[]).includes(stored ?? '') ? (stored as Framework) : 'react')
+// Someone who picked a framework, or came to its address, is shown it: links to components lead to
+// their address in it. Anyone else sees the pages that speak for all six.
+let settled = !!stored || !!ownFw(location.pathname)
+const scoped = (path: string) => (settled && path.startsWith('/c/') ? pathIn(path, fw) : path)
+/** A link keeps to the framework showing, but for the row that offers the others. (A page served in
+ *  one framework links to it, and may have been switched since.) */
+const keepTo = (a: HTMLAnchorElement) => {
+  const to = a.dataset.fwRow ? a.pathname : scoped(plainPath(a.pathname))
+  if (to !== a.pathname && to !== plainPath(a.pathname)) a.pathname = to
+}
 // The favicon is the logo in the current accent colour.
 const paintFavicon = () => {
   const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#5b4bdb'
@@ -88,6 +101,7 @@ const trackFw = (f: string) => {
 const setFw = (next: Framework) => {
   if (next !== fw) track('framework_switch', { from: fw, to: next })
   const before = getCookie('us-fw')
+  settled = true
   fw = next
   document.documentElement.dataset.fw = next
   paintFavicon()
@@ -100,7 +114,7 @@ const setFw = (next: Framework) => {
 if (document.documentElement.dataset.fw !== fw) document.documentElement.dataset.fw = fw
 // Reading the accent makes the browser lay out the whole page: at the start that waits until it is idle.
 later(paintFavicon)
-if (/(?:^|; )us-fw=/.test(document.cookie) || new URLSearchParams(location.search).has('fw')) addEventListener('load', () => trackFw(fw))
+if (/(?:^|; )us-fw=/.test(document.cookie) || ownFw(location.pathname) || new URLSearchParams(location.search).has('fw')) addEventListener('load', () => trackFw(fw))
 const syncFwButtons = () => {
   for (const s of document.querySelectorAll<HTMLElement & { value: string | null }>('ui-select[data-fw-select]')) if (s.value !== fw) s.value = fw
   const chosen = document.querySelector<HTMLElement>(`ui-select-item[data-fw="${fw}"]`)
@@ -132,6 +146,21 @@ function changeFw(next: Framework) {
   if (next === fw) return setFw(next)
   setFw(next)
   syncFwButtons()
+  // A component's page and a framework's own page move to the address of the one picked.
+  const to = pathIn(location.pathname, next)
+  if (to !== location.pathname) {
+    history.replaceState(history.state, '', to + location.hash)
+    const route = parse(to)
+    // Served in one framework (the Worker took the other five out): drawn again, with all of them.
+    if (route.page === 'for' || view.hasAttribute('data-one-fw')) return void render(route, false)
+    shown = to
+    view.dataset.route = to
+    void catalogue().then((c) => meta(c, route)).then((m) => {
+      if (location.pathname !== to) return
+      document.title = m.title
+      $('meta[name=description]')?.setAttribute('content', m.description)
+    })
+  }
   remountPreviews()
   const url = new URL(location.href)
   if (url.searchParams.has('fw')) {
@@ -857,7 +886,7 @@ function enhance(route: Route) {
   const notFound = !!$('.nf', view)
   if (route.page === 'detail' && !notFound) enhanceDetail($('.detail', view)!)
   if (route.page === 'browse') enhanceBrowse($('.browse', view)!)
-  if (['installation', 'ai', 'introduction', 'philosophy', 'getting-started', 'styling', 'css-frameworks', 'animation', 'composition', 'customization', 'core-functions', 'map-functions', 'scene-functions', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'agents', 'accessibility', 'changelog', 'compatibility', 'package-sizes', 'cli', 'dark-mode', 'sound', 'utilities', 'util', 'forms', 'registry', 'llms-txt', 'for', 'compare'].includes(route.page)) {
+  if (['installation', 'ai', 'introduction', 'philosophy', 'getting-started', 'styling', 'css-frameworks', 'animation', 'composition', 'customization', 'core-functions', 'map-functions', 'scene-functions', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'agents', 'accessibility', 'changelog', 'compatibility', 'package-sizes', 'cli', 'dark-mode', 'sound', 'utilities', 'util', 'forms', 'guides', 'guide', 'registry', 'llms-txt', 'for', 'compare'].includes(route.page)) {
     enhanceSnippets(view)
     wireToc(view)
   }
@@ -931,6 +960,7 @@ async function render(route: Route, scroll = true) {
     wireSidebar()
   }
   view.innerHTML = html
+  view.removeAttribute('data-one-fw')
   wearSheet(css)
   view.dataset.route = location.pathname
   document.body.dataset.page = route.page
@@ -954,6 +984,9 @@ view.tabIndex = -1
 const isolated = (path: string) => path.startsWith('/getting-started')
 function navigate(url: string, push = true) {
   const u = new URL(url, location.href)
+  u.pathname = scoped(u.pathname)
+  const own = ownFw(u.pathname)
+  if (own && own !== fw) setFw(own)
   if (isolated(u.pathname) !== self.crossOriginIsolated) return location.assign(u.href)
   if (push) history.pushState({}, '', u)
   void render(parse(u.pathname, u.search))
@@ -964,7 +997,10 @@ function navigate(url: string, push = true) {
 const warmed = new Set<string>()
 for (const type of ['pointerover', 'pointerdown', 'focusin'] as const) document.addEventListener(type, (e) => {
   const a = (e.target as Element).closest?.('a')
-  if (!a || a.origin !== location.origin || a.pathname === location.pathname) return
+  if (!a || a.origin !== location.origin) return
+  // The address it will lead to, for the status bar and a new tab.
+  keepTo(a)
+  if (a.pathname === location.pathname) return
   warm(parse(a.pathname))
   void catalogue()
   const css = sheetUrl(a.pathname)
@@ -974,6 +1010,7 @@ for (const type of ['pointerover', 'pointerdown', 'focusin'] as const) document.
 document.addEventListener('click', (e) => {
   const a = (e.target as Element).closest?.('a')
   if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || a.target || a.hasAttribute('download')) return
+  if (a.origin === location.origin) keepTo(a)
   const u = new URL(a.href, location.href)
   if (u.origin !== location.origin || u.pathname.startsWith('/preview/')) return
   if (u.pathname === location.pathname && u.hash) {
@@ -992,6 +1029,8 @@ addEventListener('popstate', () => {
     if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click()
     return
   }
+  const own = ownFw(location.pathname)
+  if (own && own !== fw) setFw(own)
   if (isolated(location.pathname) !== self.crossOriginIsolated) location.reload()
   else void render(parse(location.pathname, location.search), false)
 })
@@ -1034,9 +1073,9 @@ function revealCurrent(center: boolean) {
 
 /** Marks the link for the page now showing, and opens its group. */
 function syncSidebar() {
-  const here = location.pathname
+  const here = plainPath(location.pathname)
   for (const a of $$<HTMLAnchorElement>('.side-nav a', side)) {
-    const on = !a.hasAttribute('data-alias') && new URL(a.href, location.href).pathname === here
+    const on = !a.hasAttribute('data-alias') && plainPath(new URL(a.href, location.href).pathname) === here
     if (on) a.setAttribute('aria-current', 'page')
     else a.removeAttribute('aria-current')
   }

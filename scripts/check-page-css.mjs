@@ -19,7 +19,8 @@ const server = createServer((q, r) => {
 }).listen(0)
 const url = `http://localhost:${server.address().port}`
 const only = arg('only')?.split(',')
-const pages = [...readFileSync(join(DIST, 'sitemap.xml'), 'utf8').matchAll(/<loc>https:\/\/uispace\.dev(\/[^<]*)<\/loc>/g)].map((m) => m[1]).filter((p) => !p.startsWith('/getting-started') && (!only || only.some((o) => p.split('/').includes(o))))
+const pages = [...readFileSync(join(DIST, 'sitemap-pages.xml'), 'utf8').matchAll(/<loc>https:\/\/uispace\.dev(\/[^<]*)<\/loc>/g)].map((m) => m[1]).filter((p) => !p.startsWith('/getting-started') && (!only || only.some((o) => p.split('/').includes(o))))
+if (!pages.length) throw new Error('No page to check: is the site built, and does --only name a page?')
 const FWS = arg('fw')?.split(',') ?? ['react', 'vue', 'svelte', 'solid', 'angular', 'web']
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome', args: ['--no-sandbox', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader'] })
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))

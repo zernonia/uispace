@@ -65,6 +65,15 @@ const installed = (name) => JSON.parse(readFileSync(join(root, 'apps/playground/
 const formLibs = Object.fromEntries(['react-hook-form', '@tanstack/form-core', 'vee-validate', '@formisch/solid', '@angular/forms'].map((n) => [n, installed(n)]))
 writeFileSync(join(root, 'apps/site/data/forms.json'), JSON.stringify({ versions: formLibs, css: readFileSync(join(formsDir, 'signup.css'), 'utf8').trimEnd(), code: forms }, null, 1) + '\n')
 
+// The guides' (apps/playground/src/guides): each one's file per framework, and the framework-free
+// files they share.
+const guidesDir = join(root, 'apps/playground/src/guides')
+const readAll = (dir) => Object.fromEntries(readdirSync(dir).map((f) => [f, readFileSync(join(dir, f), 'utf8').replace(/^\/\*\* @jsxImportSource \w+ \*\/\n/, '').replace(/@registry\/\w+\//g, './components/uispace/').replace(/'\.\.\/shared\//g, "'./").trimEnd()]))
+writeFileSync(join(root, 'apps/site/data/guides.json'), JSON.stringify({
+  shared: readAll(join(guidesDir, 'shared')),
+  code: Object.fromEntries(['react', 'vue', 'svelte', 'solid', 'angular', 'web'].map((fw) => [fw, Object.fromEntries(Object.entries(readAll(join(guidesDir, fw))).map(([f, text]) => [f.replace(/^guide--|\.\w+$/g, ''), text]))])),
+}, null, 1) + '\n')
+
 const file = join(root, 'apps/site/data/changelog.json')
 writeFileSync(file, JSON.stringify(out, null, 1) + '\n')
 console.log(`changelog: ${out.length} days, ${out.reduce((n, d) => n + d.notes.length, 0)} notes, ${out.reduce((n, d) => n + d.added.length, 0)} new components → ${file.replace(root + '/', '')}`)

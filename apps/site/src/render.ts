@@ -2,7 +2,7 @@
 // with these, and the browser re-renders with them when navigating. The browse and component pages
 // are here; a docs page's text is fetched when it is opened (DOCS), so never import a docs-*.ts
 // file at the top of this one, except docs-kit.ts.
-import { KINDS, FRAMEWORK_LABELS, FW_PAGES, kindOf, pictureWidth, smallPicture, type Entry, type FwPage, type Kind, type Doc, type AnatomyNode } from './catalog'
+import { KINDS, FRAMEWORK_LABELS, FW_PAGES, fwOf, fwSegment, kindOf, plainPath, pictureWidth, smallPicture, type Entry, type FwPage, type Kind, type Doc, type AnatomyNode } from './catalog'
 import { icon, fwMark, type IconName } from './icons'
 import { PRO } from '../flags.mjs'
 import { sponsorCard } from './sponsors'
@@ -14,7 +14,7 @@ export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 
 export type Route =
   | { page: 'browse'; kind?: Kind; q?: string }
-  | { page: 'detail'; slug: string }
+  | { page: 'detail'; slug: string; fw?: string }
   | { page: 'installation' }
   | { page: 'for'; fw: FwPage }
   | { page: 'compare'; slug?: string }
@@ -47,6 +47,8 @@ export type Route =
   | { page: 'utilities' }
   | { page: 'util'; slug: string }
   | { page: 'forms' }
+  | { page: 'guides' }
+  | { page: 'guide'; slug: string }
   | { page: 'registry' }
   | { page: 'llms-txt' }
   | { page: 'preview'; slug: string }
@@ -71,10 +73,12 @@ export function parse(path: string, search = ''): Route {
   if (parts[0] === 'c' && parts[1]) return { page: 'detail', slug: parts[1] }
   if (parts[0] === 'preview' && parts[1]) return { page: 'preview', slug: parts[1] }
   if (parts[0] === 'installation') return { page: 'installation' }
+  if (fwOf(parts[0]) && parts[1] && !parts[2]) return { page: 'detail', slug: parts[1], fw: fwOf(parts[0]) }
   if (FW_PAGES.includes(parts[0] as FwPage) && !parts[1]) return { page: 'for', fw: parts[0] as FwPage }
   if (parts[0] === 'compare') return parts[1] ? { page: 'compare', slug: parts[1] } : { page: 'compare' }
   if (parts[0] === 'pricing' && PRO) return { page: 'pricing' }
   if (parts[0] === 'ai') return { page: 'ai' }
+  if (parts[0] === 'guides') return parts[1] ? { page: 'guide', slug: parts[1] } : { page: 'guides' }
   if (parts[0] === 'utilities' && parts[1]) return { page: 'util', slug: parts[1] }
   if (DOC_PAGES.includes(parts[0] as never)) return { page: parts[0] as (typeof DOC_PAGES)[number] }
   return { page: 'missing' }
@@ -82,7 +86,7 @@ export function parse(path: string, search = ''): Route {
 
 /** The file name of a page's stylesheet (the build writes one per page: page-css.ts). A demo's own
  *  page uses its component's. */
-export const sheetName = (path: string) => path.replace(/^\/preview\/([\w-]+?)(?:--[\w-]+)?\/?$/, '/c/$1/').replace(/^\/+|\/+$/g, '').replace(/\//g, '-') || 'home'
+export const sheetName = (path: string) => plainPath(path).replace(/^\/preview\/([\w-]+?)(?:--[\w-]+)?\/?$/, '/c/$1/').replace(/^\/+|\/+$/g, '').replace(/\//g, '-') || 'home'
 
 /** The Docs pages with no data of their own in the route, by their path segment. */
 export const DOC_PAGES = ['introduction', 'getting-started', 'philosophy', 'styling', 'css-frameworks', 'animation', 'composition', 'customization', 'core-functions', 'map-functions', 'scene-functions', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'agents', 'accessibility', 'changelog', 'compatibility', 'package-sizes', 'cli', 'dark-mode', 'sound', 'utilities', 'forms', 'registry', 'llms-txt'] as const
@@ -95,6 +99,25 @@ export const href = {
 
 /** A kind's name for one of its entries, as it reads in a page title. */
 const KIND_NOUN: Partial<Record<Kind, string>> = { primitive: 'component', ui: 'component', animated: 'component', chart: 'chart', map: 'map', block: 'block', template: 'page template', three: 'Three.js scene', webgl: 'WebGL scene' }
+
+/** The frameworks' names in a sentence or a title. */
+export const FRAMEWORK_NAMES: Record<string, string> = { ...FRAMEWORK_LABELS, web: 'Web Components' }
+/** Names people search for, where the component's own name isn't it, and what sets a component apart
+ *  from a neighbour it would otherwise compete with. */
+const SEARCH_AS: Record<string, { name?: string; says?: string }> = {
+  kanban: { name: 'Kanban component', says: 'drag and drop columns' },
+  'kanban-board': { name: 'Kanban board', says: 'a ready-made project board' },
+  'heatmap-map': { name: 'Heat map', says: 'a density layer on a map' },
+  'heatmap-chart': { name: 'Calendar heatmap', says: 'a contribution graph' },
+  'store-locator': { name: 'Store locator', says: 'a searchable list and map' },
+  'treemap-chart': { name: 'Treemap chart', says: 'with drill-down' },
+  'candlestick-chart': { name: 'Candlestick chart', says: 'OHLC with volume' },
+  'file-manager': { name: 'File manager component' },
+  'event-calendar': { name: 'Event calendar component' },
+  'data-grid': { name: 'Data grid component' },
+}
+/** A name inside a sentence keeps the capitals it needs (JSON viewer, 3D card). */
+const lowerFirst = (s: string) => (/^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s)
 
 const NOT_FOUND = { title: 'Not found | uispace', description: 'This page does not exist.' }
 
@@ -110,9 +133,19 @@ export async function meta(catalog: Entry[], route: Route): Promise<{ title: str
       // "Area chart" is already a chart, and a "… landing page" only needs "template".
       const words = noun.split(' ')
       const lower = e.title.toLowerCase()
-      const named = lower.endsWith(words.at(-1)!) ? e.title : `${e.title} ${words.length > 1 && lower.endsWith(words[0]) ? words.slice(1).join(' ') : noun}`
+      const search = SEARCH_AS[e.slug]
+      const fw = route.page === 'detail' ? route.fw : undefined
+      const fwName = fw ? FRAMEWORK_NAMES[fw] : ''
+      const named = search?.name ?? (lower.endsWith(words.at(-1)!) ? e.title : `${e.title} ${words.length > 1 && lower.endsWith(words[0]) ? words.slice(1).join(' ') : noun}`)
+      if (fwName) {
+        // One framework's page: "Vue Kanban component", as people type it.
+        const name = fw === 'web' ? `${named.replace(/ component$/, '')} web component` : `${fwName} ${named}`
+        const title = search?.says ? `${name}: ${search.says}` : `${name}, free and open source`
+        const how = CLI_FWS.includes(fw!) ? `Add it with the ${CLI_NAME[fw!]} CLI` : 'Copy the file into your project'
+        return { title: `${title} | uispace`, description: `${name}${e.pro ? '' : ', free and MIT'}. ${e.description} ${how} and make it yours.` }
+      }
       // Every framework is named first, where a search result still shows it, then what it does.
-      return { title: `${named} for React, Vue, Svelte, Solid, Angular | uispace`, description: `${named} for React, Vue, Svelte, Solid, Angular and Web Components${e.pro ? '' : ', free and MIT'}. ${e.description}` }
+      return { title: `${named} for React, Vue, Svelte, Solid, Angular | uispace`, description: `${named}${search?.says ? `: ${search.says}` : ''}, for React, Vue, Svelte, Solid, Angular and Web Components${e.pro ? '' : ', free and MIT'}. ${e.description}` }
     }
     case 'browse':
       if (route.kind) {
@@ -177,6 +210,9 @@ export async function meta(catalog: Entry[], route: Route): Promise<{ title: str
       return { title: 'Utilities | uispace', description: 'useMagicKeys, useHotkey, useElementSize, useScroll, useSpring, useInertia, useLocalStorage, useDark and more, the same in React, Vue, Svelte, Solid, Angular and Web Components.' }
     case 'util':
       return (await import('./docs-utils')).utilMeta(route.slug) ?? NOT_FOUND
+    case 'guides':
+    case 'guide':
+      return (await import('./docs-howto')).guideMeta(route.page === 'guide' ? route.slug : undefined) ?? NOT_FOUND
     case 'forms':
       return { title: 'Forms | uispace', description: 'Live forms in React, Vue, Svelte, Solid, Angular and Web Components: plain, and with React Hook Form, TanStack Form, VeeValidate, Superforms, Formisch and Angular forms.' }
     case 'registry':
@@ -445,7 +481,29 @@ const demoBlock = (id: string, kind: Kind, h?: number) =>
 type TocItem = { id: string; label: string; kids?: { id: string; label: string }[] }
 const slugId = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
-export function detail(catalog: Entry[], slug: string, d?: Doc) {
+/** The frameworks a component can be read in, each at its own address; the one showing is lit. */
+const fwRow = (e: Entry) => `<nav class="fw-row" aria-label="${esc(e.title)} in each framework">${FWS.map((f) => `<a href="/${fwSegment(f)}/${e.slug}/" data-fw-row="${f}"><span class="fw-logo" data-lit style="--fw:${FW_COLORS[f]}">${fwMark(f)}</span><span>${FRAMEWORK_LABELS[f]}</span></a>`).join('')}</nav>`
+
+const kebab = (s: string) => s.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)
+/** An event as each framework writes it. */
+const EVENT: Record<string, (n: string) => string> = {
+  react: (n) => `on${n[0].toUpperCase()}${n.slice(1)}`, solid: (n) => `on${n[0].toUpperCase()}${n.slice(1)}`,
+  vue: (n) => `@${kebab(n)}`, svelte: (n) => `on${n.toLowerCase()}`, angular: (n) => `(${n})`, web: (n) => n.toLowerCase(),
+}
+/** What using it is like in one framework: the file, how props and events are written, where it runs. */
+function inFramework(e: Entry, d: Doc, f: string, file: string) {
+  const c = (t: string) => `<code>${esc(t)}</code>`
+  const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`)
+  const prop = d.props.find((p) => p.required) ?? d.props[0]
+  const KIND: Record<string, string> = { react: 'a typed function component, marked <code>\'use client\'</code>', vue: 'a <code>&lt;script setup&gt;</code> single-file component with typed props and emits', svelte: 'a Svelte 5 component with typed props', solid: 'a typed Solid component, for Solid 2', angular: `a standalone component you add to <code>imports</code>, used as ${c(`<us-${e.slug}>`)}`, web: `a custom element: call its define function once, then use ${c(`<us-${e.slug}>`)}` }
+  const RUNS: Record<string, string> = { react: 'It works in Next.js, React Router, TanStack Start and Vite.', vue: 'It works in Nuxt and Vite, and renders on the server.', svelte: 'It works in SvelteKit and Vite, and renders on the server.', solid: 'It works in SolidStart and Vite.', angular: 'It mounts after the first render, so it works with Angular SSR.', web: 'It works in plain HTML, Astro, Lit, Rails or Laravel, with no framework on the page.' }
+  if (e.kind === 'primitive') return `In ${FRAMEWORK_NAMES[f]}, the parts come from ${c(`@ui-sdk/${f}`)} and the look from ${c('@uispace/theme')}. ${RUNS[f]}`
+  const bind: Record<string, (n: string) => string> = { react: (n) => `${n}={…}`, solid: (n) => `${n}={…}`, svelte: (n) => `${n}={…}`, vue: (n) => `:${kebab(n)}="…"`, angular: (n) => `[${n}]="…"`, web: (n) => `element.${n} = …` }
+  const events = d.events.slice(0, 3).map((v) => c(EVENT[f](v.name)))
+  return `In ${FRAMEWORK_NAMES[f]}, ${esc(lowerFirst(e.title))} is one file, ${c(file)}: ${KIND[f]}.${prop ? ` Pass its data with ${c(bind[f](prop.name))}${events.length ? ` and listen with ${list(events)}` : ''}.` : ''} ${RUNS[f]}`
+}
+
+export function detail(catalog: Entry[], slug: string, d?: Doc, fw?: string) {
   const e = catalog.find((c) => c.slug === slug)
   if (!e) return missing()
   const k = kindOf(e.kind)
@@ -492,7 +550,7 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
       ${e.anat ? anatomyMap(slug, e.anat) : ''}
       <figure class="anatomy">${anatomyDiagram(d.anatomy.tree)}</figure>
       ${d.anatomy.code.html ? `<div class="snippet"><div class="snippet-head"><span>${icon('file')}Rendered parts</span></div><pre class="code" tabindex="0"><code>${esc(d.anatomy.code.html)}</code></pre></div>` : ''}`)
-    section('usage', 'Usage', 'code', fwCode(d.usage, (f) => `${FRAMEWORK_LABELS[f]} · ${f === 'vue' ? 'App.vue' : f === 'svelte' ? 'App.svelte' : f === 'angular' ? 'app.component.ts' : f === 'web' ? 'main.ts' : 'App.tsx'}`))
+    section('usage', fw ? `Usage in ${FWS.map((f) => `<span data-fw-code="${f}">${FRAMEWORK_NAMES[f]}</span>`).join('')}` : 'Usage', 'code', FWS.map((f) => `<p class="section-lede" data-fw-code="${f}">${inFramework(e, d, f, fileOf(f))}</p>`).join('') + fwCode(d.usage, (f) => `${FRAMEWORK_LABELS[f]} · ${f === 'vue' ? 'App.vue' : f === 'svelte' ? 'App.svelte' : f === 'angular' ? 'app.component.ts' : f === 'web' ? 'main.ts' : 'App.tsx'}`))
     if (d.parts) section('parts', 'Parts', 'puzzle', `<p class="section-lede">The ${esc(e.title.toLowerCase())} also comes as parts, for when the ready-made layout isn’t the one you want. <code>${d.parts.list[0].name}</code> holds the behaviour; put the parts inside it in any order, wrap them in your own markup, put it in a popover, or leave a part out. Installing the component adds the part files beside it.</p>
       ${table(['Part', 'Content', 'What it does'], d.parts.list.map((p) => [`<code data-fw-name>${FWS.map((f) => `<span data-fw-code="${f}">${f === 'angular' || f === 'web' ? `&lt;${p.tag}&gt;` : p.name}</span>`).join('')}</code>`, p.content ? 'yes' : '<span class="muted">no</span>', inline(p.desc, catalog)]), 'props')}
       ${fwCode(d.parts.usage, (f) => `${FRAMEWORK_LABELS[f]} · ${f === 'vue' ? 'App.vue' : f === 'svelte' ? 'App.svelte' : f === 'angular' ? 'app.component.ts' : f === 'web' ? 'main.ts' : 'App.tsx'}`)}
@@ -542,8 +600,9 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
     <header class="detail-head">
       <div class="detail-copy">
         <div class="eyebrow"><a class="kind-link" href="${href.browse(e.kind)}">${kindIcon(e.kind)}${k.label}</a>${e.category ? `<span class="based">${esc(e.category)}</span>` : ''}${e.pro ? `<span class="tag-pro" data-slot="badge" data-variant="warning">${icon('gem')}PRO</span>` : `<span class="tag-free" data-slot="badge" data-variant="success">${PRO ? 'FREE · MIT' : 'MIT'}</span>`}${d ? `<span class="based">Built on ${esc(d.based)}</span>` : ''}</div>
-        <h1>${esc(e.title)}</h1>
+        <h1>${fw ? FWS.map((f) => `<span data-fw-code="${f}">${FRAMEWORK_NAMES[f]} </span>`).join('') : ''}${esc(e.title)}</h1>
         <p class="lede">${esc(e.description)}</p>
+        ${fwRow(e)}
         <nav class="neighbours" aria-label="Neighbouring components"><a data-slot="button" data-variant="outline" data-size="sm" href="${href.detail(prev.slug)}">${icon('prev')}${esc(prev.title)}</a><a data-slot="button" data-variant="outline" data-size="sm" href="${href.detail(next.slug)}">${esc(next.title)}${icon('next')}</a></nav>
       </div>
       <div class="detail-actions">
@@ -611,7 +670,7 @@ export function missing() {
 
 // Docs pages get the same "On this page" outline as component pages, built from their
 // section headings (every h2). A heading without an id gets one from its text.
-const TOC_PAGES = new Set<string>(['installation', 'ai', 'util', 'for', 'compare', ...DOC_PAGES.filter((p) => p !== 'getting-started')])
+const TOC_PAGES = new Set<string>(['installation', 'ai', 'util', 'for', 'compare', 'guide', ...DOC_PAGES.filter((p) => p !== 'getting-started')])
 const slugify = (t: string) => t.toLowerCase().replace(/&[a-z#0-9]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 export function withToc(html: string) {
@@ -669,6 +728,8 @@ const DOCS: Partial<Record<Route['page'], () => Promise<Body>>> = {
   'dark-mode': async () => (await import('./docs-guides')).darkMode,
   utilities: async () => (await import('./docs-guides')).utilities,
   forms: async () => (await import('./docs-guides')).forms,
+  guides: async () => (await import('./docs-howto')).guides,
+  guide: async () => { const m = await import('./docs-howto'); return body<Extract<Route, { page: 'guide' }>>((_, r) => m.guidePage(r.slug)) },
   registry: async () => (await import('./docs-guides')).registry,
   'llms-txt': async () => { const m = await import('./docs-guides'); return (c) => m.llmsTxt(c.length) },
   util: async () => { const m = await import('./docs-utils'); return body<Extract<Route, { page: 'util' }>>((_, r) => m.utilMeta(r.slug) && m.utilPage(r.slug)) },
@@ -680,7 +741,7 @@ export const warm = (route: Route) => void DOCS[route.page]?.().catch(() => {})
 export async function page(catalog: Entry[], route: Route, doc?: Doc): Promise<string> {
   switch (route.page) {
     case 'browse': return browse(catalog, route)
-    case 'detail': return detail(catalog, route.slug, doc)
+    case 'detail': return detail(catalog, route.slug, doc, route.fw)
     case 'preview': return preview(catalog, route.slug)
   }
   const html = (await DOCS[route.page]?.())?.(catalog, route as never, doc)
