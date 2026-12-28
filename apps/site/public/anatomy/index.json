@@ -407,7 +407,7 @@
  "flip-counter": {
   "w": 765,
   "h": 393,
-  "hash": "4b21400a3aaed88c"
+  "hash": "6dc5f98129f35d83"
  },
  "flipbook": {
   "w": 710,
@@ -600,9 +600,9 @@
   "hash": "fb92903f304f43bb"
  },
  "media-upload": {
-  "w": 798,
+  "w": 705,
   "h": 452,
-  "hash": "cb9eb3db34d5fd57"
+  "hash": "c941215c8e8654b1"
  },
  "member-list": {
   "w": 790,
@@ -737,7 +737,7 @@
  "photo-editor": {
   "w": 836,
   "h": 452,
-  "hash": "9ed74a5a0a512846"
+  "hash": "ca18cff9e7671e9f"
  },
  "photo-pile": {
   "w": 737,
