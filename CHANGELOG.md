@@ -2,6 +2,27 @@
 
 Release notes for the uispace packages. The day-by-day log is on the site: https://uispace.dev/changelog/
 
+## 0.5.0 (28 December 2026)
+
+Ship only the CSS you use: a plugin for the theme that keeps the rules for your components and drops the rest.
+
+### Upgrading from 0.4.0
+
+1. **Update core and theme together.** The lightbox fix needs both `@uispace/core` and `@uispace/theme` at 0.5.0.
+2. **Add the plugin (recommended).** Put `{ "plugins": { "@uispace/theme/postcss": {} } }` in `.postcssrc.json`, or add the line to the PostCSS config you have. In Nuxt it goes in `nuxt.config.ts`, under `postcss.plugins`. Your `@import "@uispace/theme"` stays as it is.
+   Without it you get the whole theme, as before.
+3. **Re-add `lightbox`** if you want screen readers to announce it as a dialog: that part is in the component’s own file. The rest of the fix comes with the update.
+
+### Highlights
+
+- A landing page downloads about 13 kB of theme CSS instead of 141 kB, and a dashboard about 22 kB (minified and gzipped).
+- One plugin for all six frameworks: tested in Vite, Next.js (Turbopack and webpack), Angular, Nuxt and SvelteKit, and beside Tailwind CSS, UnoCSS, Panda CSS, StyleX, vanilla-extract and Bootstrap.
+- Monorepos work without options: it reads the workspace packages your app depends on.
+- Checked on 385 components, 15 templates and 20 scenes: with only the rules it needs, each looks the same as with the whole theme.
+- Lightbox opens over everything on the page, whatever the z-index. It is a proper dialog now: focus moves in, stays, and goes back to the photo.
+- Image zoom: a click puts the lens away and the next brings it back, and press-and-hold works on touch.
+- Gantt chart: the dates stay on one line in a narrow card.
+
 ## 0.4.0 (27 December 2026)
 
 32 new components, and one theme that sits beside MUI, Vuetify, shadcn/ui and any other library.
