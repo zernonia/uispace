@@ -255,7 +255,7 @@
     border: 1px solid var(--ui-border);
     border-radius: var(--ui-radius);
     background: var(--us-raised);
-    box-shadow: var(--us-well);
+    box-shadow: none;
     color: inherit;
     font: inherit;
     font-size: 1rem;

@@ -1702,7 +1702,7 @@
     border: 1px solid var(--ui-border);
     border-radius: 999px;
     background: var(--ui-background);
-    box-shadow: var(--us-well);
+    box-shadow: none;
 
     & span {
       width: 15px;
@@ -2412,7 +2412,7 @@
       border: 1px solid var(--ui-border);
       border-radius: var(--ui-radius);
       background: var(--ui-background);
-      box-shadow: var(--us-well);
+      box-shadow: none;
       color: inherit;
       font: inherit;
       transition: border-color 150ms ease, box-shadow 150ms ease;
@@ -4276,7 +4276,7 @@
       border: 1px solid var(--ui-border);
       border-radius: var(--ui-radius);
       background: var(--ui-background);
-      box-shadow: var(--us-well);
+      box-shadow: none;
       color: inherit;
       font: inherit;
       font-weight: 400;

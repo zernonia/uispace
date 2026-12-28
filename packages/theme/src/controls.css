@@ -271,7 +271,7 @@
     border-color: var(--ui-input);
     border-radius: var(--ui-radius);
     background: var(--ui-background);
-    box-shadow: var(--us-well);
+    box-shadow: none;
     transition:
       border-color 160ms ease,
       box-shadow 200ms ease;

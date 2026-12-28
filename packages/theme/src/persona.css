@@ -65,7 +65,7 @@
   }
   @media (hover: hover) {
     [data-slot='persona-group-item']:hover {
-      background: var(--us-well);
+      background: color-mix(in oklab, var(--ui-foreground) 5%, transparent);
       color: var(--ui-foreground);
     }
   }

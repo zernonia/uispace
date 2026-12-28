@@ -10,7 +10,7 @@
     border: 1px solid var(--ui-input);
     border-radius: var(--ui-radius);
     background: var(--ui-background);
-    box-shadow: var(--us-well);
+    box-shadow: none;
     color: var(--ui-foreground);
     font-size: 0.875rem;
     transition: border-color 120ms ease;
@@ -340,7 +340,7 @@
     border: 1px solid var(--ui-input);
     border-radius: calc(var(--ui-radius) * 1.25);
     background: var(--ui-background);
-    box-shadow: var(--us-well);
+    box-shadow: none;
     color: var(--ui-foreground);
     white-space: pre-wrap;
     overflow-wrap: anywhere;

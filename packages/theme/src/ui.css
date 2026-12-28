@@ -433,7 +433,7 @@
     border: 1px solid var(--ui-input);
     border-radius: var(--ui-radius);
     background: var(--ui-background);
-    box-shadow: var(--us-well);
+    box-shadow: none;
     color: var(--ui-foreground);
     font-family: inherit;
     cursor: pointer;
@@ -463,7 +463,7 @@
     border: 1px solid var(--ui-border);
     border-radius: calc(var(--ui-radius) + 2px);
     background: var(--ui-muted);
-    box-shadow: var(--us-well);
+    box-shadow: none;
   }
 
   [data-slot="clipboard-value"] {
@@ -865,7 +865,7 @@
   [data-slot="input-group"] {
     width: min(100%, 22rem);
     border-radius: var(--ui-radius);
-    box-shadow: var(--us-well);
+    box-shadow: none;
     cursor: text;
     transition: border-color 160ms ease, box-shadow 160ms ease;
 

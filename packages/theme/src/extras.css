@@ -536,7 +536,7 @@
     border: 1px solid var(--ui-input);
     border-radius: var(--ui-radius);
     background: var(--ui-background);
-    box-shadow: var(--us-well);
+    box-shadow: none;
     cursor: text;
     transition: border-color 160ms ease, box-shadow 200ms ease;
 
@@ -615,7 +615,7 @@
   /* Two icons for one state, the way the Web Components examples write them (React and the
      others render only the one that applies): show the one that matches. */
   [data-slot="password-input-toggle"]:not([data-visible]) svg:nth-of-type(2),
-  [data-slot="password-input-toggle"][data-visible] svg:nth-of-type(1),
+  [data-slot="password-input-toggle"][data-visible] svg:first-of-type:not(:only-of-type),
   li:not([data-met]):has(> svg + svg) > svg:nth-of-type(2),
   li[data-met]:has(> svg + svg) > svg:nth-of-type(1) {
     display: none;

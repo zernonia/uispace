@@ -234,6 +234,16 @@ for (const fw of FRAMEWORKS) {
 }
 
 for (const fw of FRAMEWORKS) {
+  test(`${fw}: password toggle keeps an icon`, async () => {
+    const { p, visit, tap } = kit(fw)
+    await visit('password-input')
+    const T = '#password-input [data-slot=password-input-toggle]'
+    const icons = () => p.$$eval(`${T} svg`, (l) => l.filter((e) => e.checkVisibility()).length)
+    assert.equal(await icons(), 1, 'one icon while hidden')
+    await tap(T)
+    assert.equal(await icons(), 1, 'and one while shown')
+  })
+
   test(`${fw}: sidebar as parts`, async () => {
     b.errors.length = 0
     await b.page.setViewport({ width: 1200, height: 900 })

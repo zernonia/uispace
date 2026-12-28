@@ -871,8 +871,8 @@
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: oklch(0.56 0.14 152);
-    color: #fff;
+    background: var(--ui-primary);
+    color: var(--ui-primary-foreground);
     box-shadow: 0 1px 5px rgb(0 0 0 / 0.25);
     animation: us-pop var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
     & [data-icon] { width: 14px; height: 14px; stroke-width: 3; }
