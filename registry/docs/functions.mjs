@@ -304,5 +304,34 @@ const [north, atlas] = logoViews(['Northwind', { name: 'Atlas', src: '/atlas.svg
 north.mark.startsWith('M') // → true
 atlas.src // → '/atlas.svg'` },
   ],
+  'photo-editor': [
+    { name: 'renderPhoto', sig: '(photo, edits: PhotoEdits, options?: { maxSize? }) => HTMLCanvasElement', text: 'Draws a photo with its edits at full size, or no larger than `maxSize`. Use it to apply saved edits to the original, or the same filter to a batch. Runs in the browser.', code: `import { noEdits, renderPhoto } from '@uispace/core/photo-editor'
+
+const photo = document.querySelector('img')!
+const canvas = renderPhoto(photo, { ...noEdits(), filter: 'mono' }, { maxSize: 1600 })
+canvas.toBlob((blob) => console.log(blob?.size), 'image/webp', 0.85)` },
+    { name: 'noEdits', sig: '() => PhotoEdits', text: 'A photo as it was taken: the edits to start from when you write your own.', code: `import { noEdits } from '@uispace/core/photo-editor'
+
+noEdits().filter // → 'none'` },
+  ],
+  'media-upload': [
+    { name: 'accepts', sig: '(accept: string | undefined, file: { name, type }) => boolean', text: 'Whether a file fits an `accept` list. The browser’s own check only covers the file dialog, not files that are dropped or pasted.', code: `import { accepts } from '@uispace/core/media-upload'
+
+accepts('image/*,.pdf', { name: 'plan.PDF', type: '' }) // → true
+accepts('image/*', { name: 'clip.mp4', type: 'video/mp4' }) // → false` },
+    { name: 'fileSize', sig: '(bytes: number) => string', text: 'Bytes as people write them.', code: `import { fileSize } from '@uispace/core/media-upload'
+
+fileSize(2_410_000) // → '2.4 MB'` },
+  ],
+  'flip-counter': [
+    { name: 'splitTime', sig: '(ms: number) => { days, hours, minutes, seconds }', text: 'What is left of a stretch of time, as the countdown shows it. For your own words beside it.', code: `import { splitTime } from '@uispace/core/flip-counter'
+
+splitTime(90_061_000).days // → 1
+splitTime(90_061_000).hours // → 1` },
+    { name: 'flipsFor', sig: '(from: number, to: number, place: number) => number', text: 'How many cards a digit turns between two numbers. Place 0 is the last digit; long ways are cut to a couple of rounds.', code: `import { flipsFor } from '@uispace/core/flip-counter'
+
+flipsFor(98, 103, 0) // → 5
+flipsFor(98, 103, 1) // → 1` },
+  ],
 }
 export default F

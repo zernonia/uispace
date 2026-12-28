@@ -161,7 +161,7 @@ export function createNumberScrubber(options: Options) {
     setUnit(unit?: string) { opts = { ...opts, unit }; refresh() },
     setRuler(ruler?: boolean) { opts = { ...opts, ruler }; refresh() },
     setDisabled(disabled?: boolean) { opts = { ...opts, disabled }; refresh() },
-    destroy() { run?.stop(); stopDrag?.(); root?.removeEventListener('pointerdown', onDown); root?.removeEventListener('keydown', onKey); root?.removeEventListener('input', onType); root?.removeEventListener('focusout', onLeave); root = undefined },
+    destroy() { const was = run; run = undefined; was?.stop(); stopDrag?.(); root?.removeEventListener('pointerdown', onDown); root?.removeEventListener('keydown', onKey); root?.removeEventListener('input', onType); root?.removeEventListener('focusout', onLeave); root = undefined },
   }
   return api
 }

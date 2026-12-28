@@ -658,3 +658,7 @@
 .film-line{padding:9px 14px;border-bottom:1px solid var(--ui-border)}
 .scene-film:has([aria-label^="The sun"]){--scroll-film-words:0px}.scene-film:has([aria-label^="The sun"]) [data-slot=scroll-film-caption]{padding:8px 18px;border-radius:14px;background:rgb(14 16 34/.72);color:#fff}
 @media (min-width:700px){.frame [data-slot=expanding-card]{--expanding-card-min:9.5rem}}
+/* Photo editor, media upload, flip counter. */
+#gallery>.card:has([data-slot=photo-editor],[data-slot=media-upload]){grid-column:1/-1}
+.frame:has([data-slot=photo-editor]){width:min(100%,46rem)}.frame:has([data-slot=media-upload]){width:min(100%,42rem)}.frame [data-slot=stack]:has([data-slot=photo-editor],[data-slot=media-upload]){display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:none}
+.scene-flips{justify-items:center;gap:20px;width:min(100%,34rem);padding:26px 22px 24px;text-align:center;container-type:inline-size}.scene-flips .scene-who{justify-items:center}.scene-flips [data-slot=controls]{justify-content:center}.scene-flips [data-slot=stack]{justify-items:center;width:100%;gap:22px}

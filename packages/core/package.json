@@ -1400,6 +1400,18 @@
     "./photo-sphere": {
       "types": "./dist/components/photo-sphere.d.ts",
       "import": "./dist/components/photo-sphere.js"
+    },
+    "./photo-editor": {
+      "types": "./dist/components/photo-editor.d.ts",
+      "import": "./dist/components/photo-editor.js"
+    },
+    "./media-upload": {
+      "types": "./dist/components/media-upload.d.ts",
+      "import": "./dist/components/media-upload.js"
+    },
+    "./flip-counter": {
+      "types": "./dist/components/flip-counter.d.ts",
+      "import": "./dist/components/flip-counter.js"
     }
   },
   "scripts": {

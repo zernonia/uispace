@@ -39,7 +39,7 @@ function read(file: string): Source {
 }
 
 export function pickData(dir: string): Plugin {
-  const FILES = ['items.ts', 'maps-data.ts', 'items-next.ts', 'items-work.ts', 'items-craft.ts']
+  const FILES = ['items.ts', 'maps-data.ts', 'items-next.ts', 'items-work.ts', 'items-craft.ts', 'items-media.ts']
   let sources: Source[] | undefined
   const DEMO = new RegExp(`^${dir.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(react|vue|svelte|solid|angular|web)/[\\w-]+\\.(tsx|vue|svelte|ts)$`)
   return {
