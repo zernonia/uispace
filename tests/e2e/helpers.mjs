@@ -8,7 +8,7 @@ import puppeteer from 'puppeteer-core'
 
 export const FRAMEWORKS = ['react', 'vue', 'svelte', 'solid', 'angular', 'wc']
 const ROOT = fileURLToPath(new URL('../../apps/playground/dist/', import.meta.url))
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' }
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.txt': 'text/plain' }
 
 export const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 
@@ -20,7 +20,15 @@ export async function startBrowser() {
       if (!file.startsWith(ROOT)) throw new Error('outside root')
       // Read first, so a missing file is a 404 rather than a 200 that then fails.
       const body = await readFile(file)
-      res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' })
+      // A film or a sound is asked for in parts, or it can't be moved through.
+      const part = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? '')
+      if (part) {
+        const from = Number(part[1]), to = Math.min(body.length - 1, part[2] ? Number(part[2]) : Infinity)
+        res.writeHead(206, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'content-range': `bytes ${from}-${to}/${body.length}`, 'accept-ranges': 'bytes', 'content-length': to - from + 1 })
+        res.end(body.subarray(from, to + 1))
+        return
+      }
+      res.writeHead(200, { 'accept-ranges': 'bytes', 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' })
       res.end(body)
     } catch {
       if (!res.headersSent) res.writeHead(404)
@@ -31,7 +39,8 @@ export async function startBrowser() {
   const base = `http://127.0.0.1:${server.address().port}/`
   const browser = await puppeteer.launch({
     executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome',
-    args: ['--no-sandbox'],
+    // A camera and a microphone that aren't there: a moving picture and a beep, allowed without asking.
+    args: ['--no-sandbox', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--autoplay-policy=no-user-gesture-required'],
     // A page with every component on it can be busy for minutes on a slow machine (3 by default).
     protocolTimeout: 900_000,
   })

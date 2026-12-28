@@ -7,6 +7,7 @@ export interface FlipCounterProps {
   value?: number
   from?: number
   to?: number
+  since?: number
   offset?: number
   digits?: number
   decimals?: number
@@ -27,6 +28,7 @@ export function FlipCounter(props: FlipCounterProps) {
     value: props.value,
     from: props.from,
     to: props.to,
+    since: props.since,
     offset: props.offset,
     digits: props.digits,
     decimals: props.decimals,
@@ -45,6 +47,7 @@ export function FlipCounter(props: FlipCounterProps) {
   createEffect(() => props.value, (value) => controller.setValue(value))
   createEffect(() => props.from, (value) => controller.setFrom(value))
   createEffect(() => props.to, (value) => controller.setTo(value))
+  createEffect(() => props.since, (value) => controller.setSince(value))
   createEffect(() => props.offset, (value) => controller.setOffset(value))
   createEffect(() => props.digits, (value) => controller.setDigits(value))
   createEffect(() => props.decimals, (value) => controller.setDecimals(value))

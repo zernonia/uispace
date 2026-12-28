@@ -9,6 +9,7 @@ type Options = {
   value?: number
   from?: number
   to?: number
+  since?: number
   offset?: number
   digits?: number
   decimals?: number
@@ -49,7 +50,8 @@ export function createFlipCounter(options: Options) {
   // What each cell showed when it was made. After that its cards are turned by hand, and a framework that
   // renders again has nothing to put back.
   let first = new Map<string, string>()
-  const counting = () => opts.to !== undefined
+  const counting = () => opts.to !== undefined || opts.since !== undefined
+  const up = () => opts.to === undefined && opts.since !== undefined
   const now = () => Date.now() + (opts.offset ?? 0)
   let value = counting() ? 0 : (options.from ?? options.value ?? 0)
   const round = (v: number) => Math.round(Math.abs(v) * 10 ** (opts.decimals ?? 0))
@@ -67,11 +69,12 @@ export function createFlipCounter(options: Options) {
     })
     return { key, label, cells }
   }
-  const time = () => splitTime((opts.to ?? 0) - now())
+  // Counting up, a second is there once it is over; counting down, until it is.
+  const time = () => splitTime(up() ? Math.floor((now() - opts.since!) / 1000) * 1000 : (opts.to ?? 0) - now())
   const view = () => {
     if (counting()) {
       const t = time(), names = { days: 'Days', hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds', ...opts.units }, on = UNITS.filter((u) => u !== 'days' || t.days > 0 || opts.units?.days)
-      return { groups: on.map((u) => group(u, t[u], 2, names[u])), leading: '', trailing: '', timer: true, label: opts.label ?? 'Time left', said: on.filter((u) => u !== 'seconds').map((u) => `${t[u]} ${names[u].toLowerCase()}`).join(', ') }
+      return { groups: on.map((u) => group(u, t[u], 2, names[u])), leading: '', trailing: '', timer: true, label: opts.label ?? (up() ? 'Time so far' : 'Time left'), said: on.filter((u) => u !== 'seconds').map((u) => `${t[u]} ${names[u].toLowerCase()}`).join(', ') }
     }
     const least = Math.max(opts.digits ?? 1, (opts.decimals ?? 0) + 1), target = opts.value ?? 0
     return { groups: [group('n', round(value), least, '', false, value < 0)], leading: opts.leading ?? '', trailing: opts.trailing ?? '', timer: false, label: opts.label ?? '', said: `${opts.label ? `${opts.label}: ` : ''}${opts.leading ?? ''}${target.toLocaleString('en', { minimumFractionDigits: opts.decimals ?? 0, maximumFractionDigits: opts.decimals ?? 0 })}${opts.trailing ?? ''}` }
@@ -142,14 +145,14 @@ export function createFlipCounter(options: Options) {
   const tick = () => {
     clearTimeout(timer)
     if (!root || !counting()) return
-    const was = digits(), left = (opts.to ?? 0) - now()
+    const was = digits(), left = up() ? now() - opts.since! : (opts.to ?? 0) - now()
     s.set(view())
     // A clock's cards fall whichever way the time runs.
-    for (const [id, d] of digits()) { const old = was.get(id); if (old !== undefined && old !== d) void flip(id, old, d, 1, -1, 460) }
+    for (const [id, d] of digits()) { const old = was.get(id); if (old !== undefined && old !== d) void flip(id, old, d, 1, up() ? 1 : -1, 460) }
     still()
-    if (left <= 0) { if (!ended) { ended = true; opts.onDone?.({ value: 0 }) } return }
+    if (!up() && left <= 0) { if (!ended) { ended = true; opts.onDone?.({ value: 0 }) } return }
     // On the second by the clock, not a second after the last one: a timer alone drifts.
-    timer = setTimeout(tick, (left % 1000 || 1000) + 4)
+    timer = setTimeout(tick, (up() ? 1000 - (((left % 1000) + 1000) % 1000) : left % 1000 || 1000) + 4)
   }
   return {
     ...s,
@@ -170,6 +173,7 @@ export function createFlipCounter(options: Options) {
     setValue(v?: number) { if (v === undefined || v === opts.value) return; opts = { ...opts, value: v }; if (!counting()) count(v) },
     setFrom(from?: number) { if (from === opts.from) return; opts = { ...opts, from }; if (!seen && from !== undefined && !counting()) { value = from; s.set(view()); if (root) still() } },
     setTo(to?: number) { if (to === opts.to) return; opts = { ...opts, to }; ended = false; first = new Map(); s.set(view()); if (root) tick() },
+    setSince(since?: number) { if (since === opts.since) return; opts = { ...opts, since }; first = new Map(); s.set(view()); if (root) tick() },
     setOffset(offset?: number) { opts = { ...opts, offset }; if (root && counting()) tick() },
     setDigits(d?: number) { opts = { ...opts, digits: d }; s.set(view()); if (root) still() },
     setDecimals(d?: number) { opts = { ...opts, decimals: d }; s.set(view()); if (root) still() },

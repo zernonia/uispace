@@ -315,6 +315,30 @@ canvas.toBlob((blob) => console.log(blob?.size), 'image/webp', 0.85)` },
 noEdits().filter // → 'none'` },
   ],
   'media-upload': [
+    { name: 'postFile', dom: true, sig: '(url, options?: { field?, method?, headers?, fields?, credentials? }) => SendFile', text: 'Posts each file as a form would, with real progress. The server’s own message is shown when it refuses; a lost connection or a busy server is tried again.', code: `import { postFile } from '@uispace/core/media-upload'
+
+const send = postFile('/api/files', { headers: () => ({ Authorization: 'Bearer …' }), fields: { album: '12' } })` },
+    { name: 'putFile', dom: true, sig: '(address: (file) => string | Promise<string>, options?: { headers? }) => SendFile', text: 'Puts each file straight at an address you hand out, such as a signed one for S3, R2 or Google Cloud Storage. Gives back the address without its signature.', code: `import { putFile } from '@uispace/core/media-upload'
+
+const send = putFile(async (file) => (await fetch('/api/sign?name=' + encodeURIComponent(file.name))).text())` },
+    { name: 'tusFile', dom: true, sig: '(endpoint, options?: { chunkMb?, headers?, metadata?, remember? }) => SendFile', text: 'Sends a file in pieces to a server that speaks tus 1.0. A pause, a dropped connection or a closed tab carries on from the last piece that arrived. Gives back the upload’s address.', code: `import { tusFile } from '@uispace/core/media-upload'
+
+const send = tusFile('https://files.example.com/uploads/', { chunkMb: 8, metadata: { album: '12' } })` },
+    { name: 'UploadError', sig: 'new UploadError(message, again?, status?)', text: 'Throw it from your own `send`. `again` of false means trying once more won’t help, so it fails at once.', code: `import { UploadError } from '@uispace/core/media-upload'
+
+new UploadError('Your storage is full', false).again // → false` },
+    { name: 'cutFilm', dom: true, sig: '(film: Blob, start, end, options?: { progress?, signal? }) => Promise<Blob>', text: 'Cuts a film to the part between two moments, in seconds, in the browser. It plays that part once and records it.', code: `import { cutFilm } from '@uispace/core/media-upload'
+
+const film = await (await fetch('/demo/surf.mp4')).blob()
+const short = await cutFilm(film, 1, 3.5)` },
+    { name: 'measureMedia', dom: true, sig: '(file: Blob) => Promise<{ width?, height?, seconds? }>', text: 'The size of a photo or a film in pixels, and how long a film or a sound is.', code: `import { measureMedia } from '@uispace/core/media-upload'
+
+const photo = await (await fetch('/demo/fuji.jpg')).blob()
+const { width, height } = await measureMedia(photo)` },
+    { name: 'soundShape', dom: true, sig: '(sound: Blob, bars = 64) => Promise<number[]>', text: 'How loud a sound is over time, from 0 to 1, for drawing it.', code: `import { soundShape } from '@uispace/core/media-upload'
+
+const bells = await (await fetch('/demo/bells.mp3')).blob()
+const bars = await soundShape(bells, 48)` },
     { name: 'accepts', sig: '(accept: string | undefined, file: { name, type }) => boolean', text: 'Whether a file fits an `accept` list. The browser’s own check only covers the file dialog, not files that are dropped or pasted.', code: `import { accepts } from '@uispace/core/media-upload'
 
 accepts('image/*,.pdf', { name: 'plan.PDF', type: '' }) // → true

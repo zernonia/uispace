@@ -1,22 +1,22 @@
 // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
 import { defineMediaUpload, type MediaUploadElement } from '@registry/web/media-upload'
 import { log } from '../../components/web/log'
-import { listingPhotos, pretendSend } from '../items'
+import { boatFiles, pretendSend, boatSources, boatImages, squareImages } from '../items'
 
 export function mount(root: HTMLElement) {
   defineMediaUpload()
-
+  let look = 'cards'
   const el = document.createElement('us-media-upload') as MediaUploadElement
   const apply = () => {
     el.send = pretendSend
+    el.layout = 'cards'
     el.accept = 'image/*'
-    el.maxMb = 20
-    el.shrinkTo = 2400
+    el.images = squareImages
     el.editable = true
     el.prompt = 'Drop a cover photo'
+    el.columns = 1
     el.maxFiles = 1
-    el.minSide = 400
-    el.hint = 'At least 400 pixels on the short side'
+    el.hint = 'It is cut to a square and made small'
   }
   apply()
 

@@ -6,6 +6,6 @@ import { editorPhoto, savedPhoto } from '../items'
 export function Example() {
   const log = useLog()
   return (
-    <PhotoEditor image={editorPhoto} alt={'Sea stacks off a black beach'} maxSize={512} doneLabel={'Set as cover'} tabs={['crop']} aspects={[{ label: 'Square', value: 1 }]} type={'image/webp'} onSave={(e) => log(savedPhoto(e))} />
+    <PhotoEditor image={editorPhoto} alt={'Sea stacks off a black beach'} maxSize={512} doneLabel={'Set as my picture'} tabs={['crop']} round={true} type={'image/webp'} onSave={(e) => log(savedPhoto(e))} />
   )
 }

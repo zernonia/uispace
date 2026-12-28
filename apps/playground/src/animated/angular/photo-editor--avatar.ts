@@ -8,7 +8,7 @@ import { editorPhoto, savedPhoto } from '../items'
   selector: 'demo-photo-editor--avatar',
   imports: [PhotoEditor],
   template: `
-    <us-photo-editor [image]="editorPhoto" [alt]="'Sea stacks off a black beach'" [maxSize]="512" [doneLabel]="'Set as cover'" [tabs]="['crop']" [aspects]="[{ label: 'Square', value: 1 }]" [type]="'image/webp'" (save)="onSave($event)"></us-photo-editor>
+    <us-photo-editor [image]="editorPhoto" [alt]="'Sea stacks off a black beach'" [maxSize]="512" [doneLabel]="'Set as my picture'" [tabs]="['crop']" [round]="true" [type]="'image/webp'" (save)="onSave($event)"></us-photo-editor>
   `,
 })
 export class Example {

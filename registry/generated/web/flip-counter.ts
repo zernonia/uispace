@@ -1,6 +1,6 @@
 // Generated from registry/flip-counter/flip-counter.spec.mjs: edit the spec, then run `pnpm generate`.
 // A number on split-flap cards. Change it and every digit falls through the ones in between, several cards in the air at once. Or give it a date, and it counts down the days.
-// <us-flip-counter>: set `value`, `from`, `to`, `offset`, `digits`, `decimals`, `leading`, `trailing`, `separator`, `duration`, `units`, `label` as properties, listen for "done" (the event's detail).
+// <us-flip-counter>: set `value`, `from`, `to`, `since`, `offset`, `digits`, `decimals`, `leading`, `trailing`, `separator`, `duration`, `units`, `label` as properties, listen for "done" (the event's detail).
 import { createFlipCounter, type FlipUnits } from '@uispace/core/flip-counter'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
 
@@ -10,6 +10,7 @@ export class FlipCounterElement extends HTMLElement {
     value: undefined,
     from: undefined,
     to: undefined,
+    since: undefined,
     offset: undefined,
     digits: undefined,
     decimals: undefined,
@@ -48,6 +49,13 @@ export class FlipCounterElement extends HTMLElement {
   set to(value: number | undefined) {
     this.#to = value
     this.#controller.setTo(value)
+  }
+
+  #since?: number
+  get since(): number | undefined { return this.#since }
+  set since(value: number | undefined) {
+    this.#since = value
+    this.#controller.setSince(value)
   }
 
   #offset?: number

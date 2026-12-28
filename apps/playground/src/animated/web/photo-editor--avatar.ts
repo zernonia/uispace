@@ -11,9 +11,9 @@ export function mount(root: HTMLElement) {
     el.image = editorPhoto
     el.alt = 'Sea stacks off a black beach'
     el.maxSize = 512
-    el.doneLabel = 'Set as cover'
+    el.doneLabel = 'Set as my picture'
     el.tabs = ['crop']
-    el.aspects = [{ label: 'Square', value: 1 }]
+    el.round = true
     el.type = 'image/webp'
   }
   apply()

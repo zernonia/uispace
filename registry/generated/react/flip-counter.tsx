@@ -8,6 +8,7 @@ export interface FlipCounterProps {
   value?: number
   from?: number
   to?: number
+  since?: number
   offset?: number
   digits?: number
   decimals?: number
@@ -24,7 +25,7 @@ export interface FlipCounterProps {
 }
 
 export function FlipCounter(props: FlipCounterProps) {
-  const [controller] = useState(() => createFlipCounter({ value: props.value, from: props.from, to: props.to, offset: props.offset, digits: props.digits, decimals: props.decimals, leading: props.leading, trailing: props.trailing, separator: props.separator, duration: props.duration, units: props.units, label: props.label }))
+  const [controller] = useState(() => createFlipCounter({ value: props.value, from: props.from, to: props.to, since: props.since, offset: props.offset, digits: props.digits, decimals: props.decimals, leading: props.leading, trailing: props.trailing, separator: props.separator, duration: props.duration, units: props.units, label: props.label }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
@@ -35,6 +36,7 @@ export function FlipCounter(props: FlipCounterProps) {
   useEffect(() => controller.setValue(props.value), [controller, props.value])
   useEffect(() => controller.setFrom(props.from), [controller, props.from])
   useEffect(() => controller.setTo(props.to), [controller, props.to])
+  useEffect(() => controller.setSince(props.since), [controller, props.since])
   useEffect(() => controller.setOffset(props.offset), [controller, props.offset])
   useEffect(() => controller.setDigits(props.digits), [controller, props.digits])
   useEffect(() => controller.setDecimals(props.decimals), [controller, props.decimals])

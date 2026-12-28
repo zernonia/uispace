@@ -14,6 +14,8 @@ export default defineComponent({
     { name: 'from', type: 'number', sync: 'setFrom', optional: true },
     // A countdown: when it ends, in milliseconds.
     { name: 'to', type: 'number', sync: 'setTo', optional: true },
+    // Or counting up: when it began.
+    { name: 'since', type: 'number', sync: 'setSince', optional: true },
     { name: 'offset', type: 'number', sync: 'setOffset', optional: true },
     { name: 'digits', type: 'number', sync: 'setDigits', optional: true },
     { name: 'decimals', type: 'number', sync: 'setDecimals', optional: true },

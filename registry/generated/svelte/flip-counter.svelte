@@ -4,10 +4,11 @@
   import { onMount, untrack } from 'svelte'
   import { createFlipCounter, type FlipUnits } from '@uispace/core/flip-counter'
 
-  let { value, from, to, offset, digits, decimals, leading, trailing, separator, duration, units, label, ondone, class: className }: {
+  let { value, from, to, since, offset, digits, decimals, leading, trailing, separator, duration, units, label, ondone, class: className }: {
     value?: number
     from?: number
     to?: number
+    since?: number
     offset?: number
     digits?: number
     decimals?: number
@@ -25,6 +26,7 @@
     value: untrack(() => value),
     from: untrack(() => from),
     to: untrack(() => to),
+    since: untrack(() => since),
     offset: untrack(() => offset),
     digits: untrack(() => digits),
     decimals: untrack(() => decimals),
@@ -43,6 +45,7 @@
   $effect(() => controller.setValue(value))
   $effect(() => controller.setFrom(from))
   $effect(() => controller.setTo(to))
+  $effect(() => controller.setSince(since))
   $effect(() => controller.setOffset(offset))
   $effect(() => controller.setDigits(digits))
   $effect(() => controller.setDecimals(decimals))

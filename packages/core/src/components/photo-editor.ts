@@ -11,6 +11,22 @@ export { noEdits, renderPhoto } from './photo-render'
 export type PhotoTab = 'crop' | 'filter' | 'adjust' | 'draw'
 export interface PhotoResult { blob: Blob; width: number; height: number; edits: PhotoEdits }
 export interface PhotoAspect { label: string; value: number }
+export interface PhotoWords {
+  editor: string; undo: string; redo: string; reset: string; cancel: string; done: string; saving: string; tools: string; opening: string; failed: string; photo: string; stage: string; cropStage: string
+  crop: string; filter: string; adjust: string; draw: string; straighten: string; turn: string; mirror: string; shape: string; free: string; original: string
+  topLeft: string; topRight: string; bottomRight: string; bottomLeft: string; top: string; right: string; bottom: string; left: string
+  none: string; vivid: string; gold: string; coast: string; chalk: string; plum: string; print: string; mono: string; ink: string
+  change: string; brightness: string; contrast: string; colour: string; warmth: string; fade: string; vignette: string
+  tool: string; move: string; pen: string; arrow: string; box: string; oval: string; text: string; hide: string; words: string; color: string; hideHint: string; fill: string; copy: string; remove: string; size: string; rotate: string; arrowStart: string; arrowEnd: string; noFile: string
+}
+const WORDS: PhotoWords = {
+  editor: 'Photo editor', undo: 'Undo', redo: 'Redo', reset: 'Reset', cancel: 'Cancel', done: 'Done', saving: 'Saving…', tools: 'Tools', opening: 'Opening…', failed: 'This photo couldn’t be opened', photo: 'The photo being edited', stage: 'Photo', cropStage: 'Crop: arrow keys move it',
+  crop: 'Crop', filter: 'Filter', adjust: 'Adjust', draw: 'Draw', straighten: 'Straighten', turn: 'Turn left', mirror: 'Mirror', shape: 'Shape', free: 'Free', original: 'Original',
+  topLeft: 'Top left corner', topRight: 'Top right corner', bottomRight: 'Bottom right corner', bottomLeft: 'Bottom left corner', top: 'Top edge', right: 'Right edge', bottom: 'Bottom edge', left: 'Left edge',
+  none: 'Original', vivid: 'Vivid', gold: 'Gold', coast: 'Coast', chalk: 'Chalk', plum: 'Plum', print: 'Print', mono: 'Mono', ink: 'Ink',
+  change: 'What to change', brightness: 'Light', contrast: 'Contrast', colour: 'Colour', warmth: 'Warmth', fade: 'Fade', vignette: 'Corners',
+  tool: 'Tool', move: 'Move', pen: 'Pen', arrow: 'Arrow', box: 'Box', oval: 'Oval', text: 'Text', hide: 'Hide', words: 'Words', color: 'Colour', hideHint: 'Draw over what shouldn’t be seen. It is gone from the file, not covered.', fill: 'Filled in', copy: 'Duplicate', remove: 'Delete', size: 'Size', rotate: 'Turn', arrowStart: 'Start of the arrow', arrowEnd: 'Point of the arrow', noFile: 'This browser couldn’t make the file',
+}
 type Options = {
   image: string
   alt?: string
@@ -24,6 +40,8 @@ type Options = {
   maxSize?: number
   doneLabel?: string
   closable?: boolean
+  round?: boolean
+  words?: Partial<PhotoWords>
   onSave?: (e: PhotoResult) => void
   onCancel?: (e: { edits: PhotoEdits }) => void
   onEdit?: (e: { edits: PhotoEdits }) => void
@@ -31,8 +49,8 @@ type Options = {
 type Rect = { x: number; y: number; w: number; h: number }
 type View = { x: number; y: number; k: number }
 
-const TABS: Record<PhotoTab, string> = { crop: 'Crop', filter: 'Filter', adjust: 'Adjust', draw: 'Draw' }
-const ADJUST: { id: PhotoAdjust; label: string }[] = [{ id: 'brightness', label: 'Light' }, { id: 'contrast', label: 'Contrast' }, { id: 'colour', label: 'Colour' }, { id: 'warmth', label: 'Warmth' }, { id: 'fade', label: 'Fade' }, { id: 'vignette', label: 'Corners' }]
+const TABS: PhotoTab[] = ['crop', 'filter', 'adjust', 'draw']
+const ADJUST: PhotoAdjust[] = ['brightness', 'contrast', 'colour', 'warmth', 'fade', 'vignette']
 const ASPECTS: PhotoAspect[] = [{ label: '1:1', value: 1 }, { label: '4:5', value: 0.8 }, { label: '3:2', value: 1.5 }, { label: '16:9', value: 16 / 9 }]
 const COLORS = ['#e5484d', '#ffb224', '#30a46c', '#0091ff', '#ffffff', '#1c1d22']
 const SIZES = { pen: 0.008, arrow: 0.01, box: 0.007, oval: 0.007, text: 0.045, hide: 0 }
@@ -71,20 +89,22 @@ export function createPhotoEditor(options: Options) {
   let stopDrag: (() => void) | undefined
   let sizes: ResizeObserver | undefined
 
-  const tabs = () => (opts.tabs?.length ? opts.tabs : (['crop', 'filter', 'adjust', 'draw'] as PhotoTab[]))
+  const tabs = () => (opts.tabs?.length ? opts.tabs : TABS)
   const colors = () => opts.colors ?? COLORS
   const ink = () => color || colors()[0]
   const sheet = (e = edits) => (photo ? sheetOf(sizeOf(photo), e.turn) : { w: 1, h: 0.7 })
   const cropOf = (e = edits): Rect => e.crop ?? { x: 0, y: 0, ...sheet(e) }
+  const w = (): PhotoWords => ({ ...WORDS, ...opts.words })
   const mark = () => edits.marks.find((m) => m.id === picked)
   const view_ = () => {
-    const m = mark(), a = edits.adjust[adjusting] ?? 0
+    const m = mark(), a = edits.adjust[adjusting] ?? 0, words = w()
     return {
-      alt: opts.alt ?? 'The photo being edited', ready: !!photo, failed, busy: saving, tab, tabs: tabs().map((id) => ({ id, label: TABS[id] })), many: tabs().length > 1,
-      canUndo: at > 0, canRedo: at < past.length - 1, changed: at > 0 || past.length > 1, closable: !!opts.closable, done: saving ? 'Saving…' : (opts.doneLabel ?? 'Done'),
-      aspect, aspects: [{ id: 'free', label: 'Free' }, { id: 'own', label: 'Original' }, ...(opts.aspects ?? ASPECTS).map((x) => ({ id: x.label, label: x.label }))], tilt: Math.round(edits.tilt * 10) / 10,
-      filter: edits.filter, filters: PHOTO_FILTERS.map(({ id, label }) => ({ id, label })),
-      adjusting, amount: a, amountLabel: ADJUST.find((x) => x.id === adjusting)!.label, adjusts: ADJUST.map((x) => ({ ...x, on: !!edits.adjust[x.id] })),
+      words, round: !!opts.round,
+      alt: opts.alt ?? words.photo, ready: !!photo, failed, busy: saving, tab, tabs: tabs().map((id) => ({ id, label: words[id] })), many: tabs().length > 1,
+      canUndo: at > 0, canRedo: at < past.length - 1, changed: at > 0 || past.length > 1, closable: !!opts.closable, done: saving ? words.saving : (opts.doneLabel ?? words.done),
+      aspect, aspects: [{ id: 'free', label: words.free }, { id: 'own', label: words.original }, ...(opts.aspects ?? ASPECTS).map((x) => ({ id: x.label, label: x.label }))], tilt: Math.round(edits.tilt * 10) / 10,
+      filter: edits.filter, filters: PHOTO_FILTERS.map(({ id, label }) => ({ id, label: words[id as 'mono'] ?? label })),
+      adjusting, amount: a, amountLabel: words[adjusting], adjusts: ADJUST.map((id) => ({ id, label: words[id], on: !!edits.adjust[id] })),
       tool, colors: colors(), color: m?.color ?? ink(), picked: m?.kind ?? '', hasPick: !!m, isText: m?.kind === 'text', canFill: !!m && ['box', 'oval', 'hide'].includes(m.kind), filled: !!m?.fill, canColor: tab === 'draw' && tool !== 'hide' && !(m?.kind === 'hide' && !m.fill), ends: !!m && m.kind === 'arrow', boxy: !!m && !m.points,
       cropping: tab === 'crop', live: '',
     }
@@ -210,7 +230,7 @@ export function createPhotoEditor(options: Options) {
   const setMark = (id: string, next: Partial<PhotoMark>, group = '') => change({ marks: edits.marks.map((m) => (m.id === id ? { ...m, ...next } : m)) }, group)
   const move = (m: PhotoMark, dx: number, dy: number): Partial<PhotoMark> => ({ x: m.x + dx, y: m.y + dy, points: m.points?.map(([x, y]) => [x + dx, y + dy]) })
 
-  const ratio = () => { if (aspect === 'free') return 0; if (aspect === 'own') { const q = sheet(); return q.w / q.h } return (opts.aspects ?? ASPECTS).find((x) => x.label === aspect)?.value ?? 0 }
+  const ratio = () => { if (opts.round) return 1; if (aspect === 'free') return 0; if (aspect === 'own') { const q = sheet(); return q.w / q.h } return (opts.aspects ?? ASPECTS).find((x) => x.label === aspect)?.value ?? 0 }
   const fitCrop = (r: number, about = cropOf()): Rect => {
     const q = sheet(), w = Math.min(q.w, q.h * r), h = w / r, cx = about.x + about.w / 2, cy = about.y + about.h / 2
     return { x: clamp(cx - w / 2, 0, q.w - w), y: clamp(cy - h / 2, 0, q.h - h), w, h }
@@ -243,12 +263,12 @@ export function createPhotoEditor(options: Options) {
   const fresh = (kind: PhotoTool, x: number, y: number): PhotoMark => {
     // Sizes suit what is in view, so a line on a small crop isn't a beam.
     const c = cropOf(), k = Math.max(c.w, c.h), size = SIZES[kind] * k, m: PhotoMark = { id: `mark-${Date.now().toString(36)}-${++made}`, kind, color: kind === 'hide' ? '#1c1d22' : ink(), size, x, y, w: 0, h: 0, angle: 0 }
-    if (kind === 'text') Object.assign(m, { text: 'Text', ...textBox('Text', size) })
+    if (kind === 'text') Object.assign(m, { text: w().text, ...textBox(w().text, size) })
     if (kind === 'pen' || kind === 'arrow') m.points = [[x, y]]
     return m
   }
-  const add = (m: PhotoMark) => { picked = m.id; tool = m.kind === 'pen' ? 'pen' : 'move'; if (m.kind === 'pen') picked = ''; change({ marks: [...edits.marks, m] }); if (m.kind === 'text') requestAnimationFrame(() => requestAnimationFrame(() => { const f = words(); f?.focus({ preventScroll: true }); f?.select() })) }
-  const words = () => root?.querySelector<HTMLInputElement>('[data-slot="photo-editor-words"]') ?? null
+  const add = (m: PhotoMark) => { picked = m.id; tool = m.kind === 'pen' ? 'pen' : 'move'; if (m.kind === 'pen') picked = ''; change({ marks: [...edits.marks, m] }); if (m.kind === 'text') requestAnimationFrame(() => requestAnimationFrame(() => { const f = field(); f?.focus({ preventScroll: true }); f?.select() })) }
+  const field = () => root?.querySelector<HTMLInputElement>('[data-slot="photo-editor-words"]') ?? null
 
   const onDown = (e: PointerEvent) => {
     if (e.button || !photo || !stage) return
@@ -339,16 +359,37 @@ export function createPhotoEditor(options: Options) {
     else if (e.key === 'Escape' && m) { e.preventDefault(); e.stopPropagation(); picked = ''; refresh() }
     else if (e.key === 'Enter' && tab === 'draw' && tool !== 'move') { e.preventDefault(); const c = cropOf(), kind = tool, n = fresh(kind, c.x + c.w / 2, c.y + c.h / 2); if (kind === 'pen') return; if (kind !== 'text') Object.assign(n, sized(kind, n.x, n.y)); add(n) }
   }
+  // Two fingers: closer or further, and along, while drawing.
+  const fingers = new Map<number, { x: number; y: number }>()
+  let pinch: { gap: number; x: number; y: number } | null = null
+  const twoOf = () => { const [a, b] = [...fingers.values()]; return { gap: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } }
+  const onFinger = (e: PointerEvent) => {
+    if (e.pointerType !== 'touch') return
+    if (e.type === 'pointerdown') { if (!(e.target as Element).closest('[data-slot="photo-editor-stage"]')) return; fingers.set(e.pointerId, { x: e.clientX, y: e.clientY }) }
+    else if (!fingers.has(e.pointerId)) return
+    else if (e.type === 'pointermove') fingers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    else { fingers.delete(e.pointerId); if (fingers.size < 2) pinch = null; return }
+    if (fingers.size !== 2 || tab !== 'draw' || !photo) return
+    e.stopPropagation()
+    const now = twoOf()
+    if (!pinch) { pinch = now; stopDrag?.(); stopDrag = undefined; drawing = null; draw(); return }
+    closer(zoom * (now.gap / pinch.gap), pinch, now)
+    pinch = now
+  }
+  /** Goes closer, keeping what was at `was` under `at`. */
+  const closer = (to: number, was: { x: number; y: number }, at_: { x: number; y: number }) => {
+    const before = point({ clientX: was.x, clientY: was.y })
+    zoom = clamp(to, 1, 8)
+    run?.stop(); run = undefined
+    if (zoom === 1) pan = { x: 0, y: 0 }
+    view = goal()
+    if (zoom > 1) { const now = point({ clientX: at_.x, clientY: at_.y }); pan = { x: pan.x + before[0] - now[0], y: pan.y + before[1] - now[1] }; view = goal() }
+    draw()
+  }
   const onWheel = (e: WheelEvent) => {
     if (tab !== 'draw' || !stage || !photo) return
     e.preventDefault()
-    const before = point(e)
-    zoom = clamp(zoom * Math.exp(-e.deltaY * (e.ctrlKey ? 0.012 : 0.0025)), 1, 8)
-    if (zoom === 1) pan = { x: 0, y: 0 }
-    run?.stop(); run = undefined
-    view = goal()
-    if (zoom > 1) { const now = point(e); pan = { x: pan.x + before[0] - now[0], y: pan.y + before[1] - now[1] }; view = goal() }
-    draw()
+    closer(zoom * Math.exp(-e.deltaY * (e.ctrlKey ? 0.012 : 0.0025)), { x: e.clientX, y: e.clientY }, { x: e.clientX, y: e.clientY })
   }
   const onInput = (e: Event) => { const f = e.target as HTMLInputElement, m = mark(); if (f.dataset.slot === 'photo-editor-words' && m) setMark(m.id, { text: f.value, ...textBox(f.value, m.size) }, `text-${m.id}`) }
   const onFocus = (e: FocusEvent) => { const f = e.target as HTMLInputElement; if (f.dataset?.slot === 'photo-editor-words') f.value = mark()?.text ?? '' }
@@ -363,21 +404,21 @@ export function createPhotoEditor(options: Options) {
     if (!/^(data|blob):/.test(src)) img.crossOrigin = 'anonymous'
     img.decoding = 'async'
     img.src = src
-    img.decode().then(() => { if (mine !== loading) return; photo = img; jump(); refresh(); root?.setAttribute('data-ready', '') }, () => { if (mine !== loading) return; failed = true; s.set(view_()) })
+    img.decode().then(() => { if (mine !== loading) return; photo = img; if (opts.round && !edits.crop) { edits = { ...edits, crop: fitCrop(1) }; past[at] = edits } jump(); refresh(); root?.setAttribute('data-ready', '') }, () => { if (mine !== loading) return; failed = true; s.set(view_()) })
   }
   const about = (q: { w: number; h: number }) => ({ x: q.w / 2, y: q.h / 2 })
 
   const api = {
     ...s,
     show(id: string) {
-      if (id === tab || !(id in TABS)) return
+      if (id === tab || !TABS.includes(id as PhotoTab)) return
       tab = id as PhotoTab; picked = ''; zoom = 1; pan = { x: 0, y: 0 }; last = ''
       refresh()
       travel()
     },
     undo() { goTo(at - 1) },
     redo() { goTo(at + 1) },
-    reset() { picked = ''; aspect = 'free'; change(noEdits()); jump() },
+    reset() { picked = ''; aspect = 'free'; change(noEdits(), 'reset'); if (opts.round) change({ crop: fitCrop(1) }, 'reset'); last = ''; jump() },
     /** A quarter turn to the left. */
     rotate() {
       const q = sheet(), c = edits.crop, turn = ((edits.turn + (edits.flip ? 90 : 270)) % 360) as PhotoEdits['turn']
@@ -417,6 +458,8 @@ export function createPhotoEditor(options: Options) {
     take(id: string) { if (id === tool) return; tool = id as PhotoTool; picked = ''; refresh() },
     paint(c: string) { color = c; const m = mark(); if (m) { if (m.color !== c) setMark(m.id, { color: c }) } else refresh() },
     fill() { const m = mark(); if (m) setMark(m.id, { fill: !m.fill }) },
+    /** Another of what is picked, a little to the side. */
+    copy() { const m = mark(); if (!m) return; const d = 14 / view.k; add({ ...m, ...move(m, d, d), id: `mark-${Date.now().toString(36)}-${++made}` } as PhotoMark) },
     remove() { if (!mark()) return; const id = picked; picked = ''; change({ marks: edits.marks.filter((m) => m.id !== id) }); stage?.focus({ preventScroll: true }) },
     /** Makes the file. The `save` event carries it, and so does what this returns. */
     async save(): Promise<PhotoResult | undefined> {
@@ -429,7 +472,7 @@ export function createPhotoEditor(options: Options) {
         const out = renderPhoto(photo, edits, { maxSize: opts.maxSize }), type = opts.type ?? 'image/jpeg'
         if (type === 'image/jpeg') { const c = out.getContext('2d')!; c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'destination-over'; c.fillStyle = '#fff'; c.fillRect(0, 0, out.width, out.height) }
         const blob = await new Promise<Blob | null>((r) => out.toBlob(r, type, opts.quality ?? 0.9))
-        if (!blob) throw new Error('This browser couldn’t make the file')
+        if (!blob) throw new Error(w().noFile)
         const result = { blob, width: out.width, height: out.height, edits }
         opts.onSave?.(result)
         return result
@@ -443,6 +486,7 @@ export function createPhotoEditor(options: Options) {
       if (!root || !stage) return
       sizes = new ResizeObserver(() => { if (!run) { view = goal(); draw() } })
       sizes.observe(stage)
+      for (const t of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel'] as const) window.addEventListener(t, onFinger, true)
       root.addEventListener('pointerdown', onDown)
       root.addEventListener('keydown', onKey)
       root.addEventListener('input', onInput)
@@ -462,12 +506,16 @@ export function createPhotoEditor(options: Options) {
     setQuality(quality?: number) { opts = { ...opts, quality } },
     setMaxSize(maxSize?: number) { opts = { ...opts, maxSize } },
     setDoneLabel(doneLabel?: string) { opts = { ...opts, doneLabel }; s.set(view_()) },
+    setRound(round?: boolean) { opts = { ...opts, round }; s.set(view_()) },
+    setWords(words?: Partial<PhotoWords>) { opts = { ...opts, words }; s.set(view_()) },
     setClosable(closable?: boolean) { opts = { ...opts, closable }; s.set(view_()) },
     destroy() {
       loading++
       cancelAnimationFrame(frame); frame = 0
       run?.stop(); spin?.stop(); stopDrag?.()
       sizes?.disconnect()
+      for (const t of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel'] as const) window.removeEventListener(t, onFinger, true)
+      fingers.clear()
       root?.removeEventListener('pointerdown', onDown)
       root?.removeEventListener('keydown', onKey)
       root?.removeEventListener('input', onInput)

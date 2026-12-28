@@ -1,19 +1,23 @@
 // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
-import { Component } from '@angular/core'
+import { Component, signal } from '@angular/core'
 import { MediaUpload } from '@registry/angular/media-upload'
 import { useLog } from '../../components/angular/log'
-import { listingPhotos, pretendSend } from '../items'
+import { boatFiles, pretendSend, boatSources, boatImages, squareImages } from '../items'
 
 @Component({
   selector: 'demo-media-upload--one',
   imports: [MediaUpload],
   template: `
-    <us-media-upload [send]="pretendSend" [accept]="'image/*'" [maxMb]="20" [shrinkTo]="2400" [editable]="true" [prompt]="'Drop a cover photo'" [maxFiles]="1" [minSide]="400" [hint]="'At least 400 pixels on the short side'" (uploaded)="onUploaded($event)"></us-media-upload>
+    <us-media-upload [send]="pretendSend" [layout]="'cards'" [accept]="'image/*'" [images]="squareImages" [editable]="true" [prompt]="'Drop a cover photo'" [columns]="1" [maxFiles]="1" [hint]="'It is cut to a square and made small'" (uploaded)="onUploaded($event)"></us-media-upload>
   `,
 })
 export class Example {
-  protected readonly listingPhotos = listingPhotos
+  protected readonly boatFiles = boatFiles
   protected readonly pretendSend = pretendSend
+  protected readonly boatSources = boatSources
+  protected readonly boatImages = boatImages
+  protected readonly squareImages = squareImages
+  protected readonly look = signal('cards')
   protected readonly log = useLog()
   protected onUploaded(e: any) {
     this.log(`${e.file.name} is up`)

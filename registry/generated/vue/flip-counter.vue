@@ -4,13 +4,14 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createFlipCounter, type FlipUnits } from '@uispace/core/flip-counter'
 
-const props = defineProps<{ value?: number; from?: number; to?: number; offset?: number; digits?: number; decimals?: number; leading?: string; trailing?: string; separator?: string; duration?: number; units?: FlipUnits; label?: string }>()
+const props = defineProps<{ value?: number; from?: number; to?: number; since?: number; offset?: number; digits?: number; decimals?: number; leading?: string; trailing?: string; separator?: string; duration?: number; units?: FlipUnits; label?: string }>()
 const emit = defineEmits<{ done: [event: { value: number }] }>()
 
 const controller = createFlipCounter({
   value: props.value,
   from: props.from,
   to: props.to,
+  since: props.since,
   offset: props.offset,
   digits: props.digits,
   decimals: props.decimals,
@@ -29,6 +30,7 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.value, (value) => controller.setValue(value))
 watch(() => props.from, (value) => controller.setFrom(value))
 watch(() => props.to, (value) => controller.setTo(value))
+watch(() => props.since, (value) => controller.setSince(value))
 watch(() => props.offset, (value) => controller.setOffset(value))
 watch(() => props.digits, (value) => controller.setDigits(value))
 watch(() => props.decimals, (value) => controller.setDecimals(value))

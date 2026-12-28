@@ -57,6 +57,7 @@ export class FlipCounter {
   readonly value = input<number>()
   readonly from = input<number>()
   readonly to = input<number>()
+  readonly since = input<number>()
   readonly offset = input<number>()
   readonly digits = input<number>()
   readonly decimals = input<number>()
@@ -74,6 +75,7 @@ export class FlipCounter {
     value: undefined,
     from: undefined,
     to: undefined,
+    since: undefined,
     offset: undefined,
     digits: undefined,
     decimals: undefined,
@@ -93,6 +95,7 @@ export class FlipCounter {
     effect(() => this.controller.setValue(this.value()))
     effect(() => this.controller.setFrom(this.from()))
     effect(() => this.controller.setTo(this.to()))
+    effect(() => this.controller.setSince(this.since()))
     effect(() => this.controller.setOffset(this.offset()))
     effect(() => this.controller.setDigits(this.digits()))
     effect(() => this.controller.setDecimals(this.decimals()))

@@ -9,5 +9,5 @@ const log = useLog()
 </script>
 
 <template>
-  <PhotoEditor :image="editorPhoto" :alt="'Sea stacks off a black beach'" :max-size="512" :done-label="'Set as cover'" :tabs="['crop']" :aspects="[{ label: 'Square', value: 1 }]" :type="'image/webp'" @save="(e) => log(savedPhoto(e))" />
+  <PhotoEditor :image="editorPhoto" :alt="'Sea stacks off a black beach'" :max-size="512" :done-label="'Set as my picture'" :tabs="['crop']" :round="true" :type="'image/webp'" @save="(e) => log(savedPhoto(e))" />
 </template>
