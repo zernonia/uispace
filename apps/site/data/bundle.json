@@ -139,8 +139,8 @@
     }
   ],
   "theme": {
-    "bytes": 886856,
-    "gzip": 149723,
+    "bytes": 899992,
+    "gzip": 151972,
     "files": [
       {
         "file": "blocks-4.css",
@@ -183,6 +183,11 @@
         "gzip": 7310
       },
       {
+        "file": "media.css",
+        "bytes": 32645,
+        "gzip": 7009
+      },
+      {
         "file": "animated.css",
         "bytes": 33581,
         "gzip": 7007
@@ -206,11 +211,6 @@
         "file": "data.css",
         "bytes": 23900,
         "gzip": 5082
-      },
-      {
-        "file": "media.css",
-        "bytes": 19509,
-        "gzip": 4637
       },
       {
         "file": "charts.css",
@@ -324,11 +324,11 @@
       "name": "@uispace/core",
       "version": "0.5.0",
       "description": "Framework-free motion and gesture core for uispace.",
-      "packed": 787192,
-      "unpacked": 3422224,
-      "files": 736,
+      "packed": 807524,
+      "unpacked": 3491950,
+      "files": 742,
       "parts": {
-        "code": 1843508,
+        "code": 1913234,
         "docs": 1510591,
         "skill": 18098,
         "other": 50027
@@ -351,11 +351,11 @@
       "name": "@uispace/theme",
       "version": "0.5.0",
       "description": "uispace's soft, tactile theme for UI SDK components in every framework, with spring motion built in.",
-      "packed": 369552,
-      "unpacked": 2421178,
+      "packed": 375291,
+      "unpacked": 2455637,
       "files": 44,
       "parts": {
-        "code": 2397326,
+        "code": 2431785,
         "docs": 0,
         "skill": 0,
         "other": 23852

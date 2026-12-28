@@ -262,17 +262,15 @@ import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } fro
           }
         </ol>
       }
-      @if (state().undo || state().start) {
+      @if (state().start) {
         <div data-slot="media-upload-foot">
-          @if (state().undo) {
-            <span data-slot="media-upload-undo">
-              <span>{{ state().undo }}</span>
-              <button type="button" (click)="controller.undo()">{{ state().words.undo }}</button>
-            </span>
-          }
-          @if (state().start) {
-            <button type="button" data-slot="button" data-variant="solid" (click)="controller.start()">{{ state().start }}</button>
-          }
+          <button type="button" data-slot="button" data-variant="solid" (click)="controller.start()">{{ state().start }}</button>
+        </div>
+      }
+      @if (state().undo) {
+        <div data-slot="media-upload-undo">
+          <span>{{ state().undo }}</span>
+          <button type="button" (click)="controller.undo()">{{ state().words.undo }}</button>
         </div>
       }
       <span data-slot="sr-only" role="status">{{ state().said }}</span>

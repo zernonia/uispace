@@ -384,17 +384,15 @@
       {/each}
     </ol>
   {/if}
-  {#if view.undo || view.start}
+  {#if view.start}
     <div data-slot="media-upload-foot">
-      {#if view.undo}
-        <span data-slot="media-upload-undo">
-          <span>{view.undo}</span>
-          <button type="button" onclick={() => controller.undo()}>{view.words.undo}</button>
-        </span>
-      {/if}
-      {#if view.start}
-        <button type="button" data-slot="button" data-variant="solid" onclick={() => controller.start()}>{view.start}</button>
-      {/if}
+      <button type="button" data-slot="button" data-variant="solid" onclick={() => controller.start()}>{view.start}</button>
+    </div>
+  {/if}
+  {#if view.undo}
+    <div data-slot="media-upload-undo">
+      <span>{view.undo}</span>
+      <button type="button" onclick={() => controller.undo()}>{view.words.undo}</button>
     </div>
   {/if}
   <span data-slot="sr-only" role="status">{view.said}</span>

@@ -347,17 +347,15 @@ export function MediaUpload(props: MediaUploadProps) {
           ))}
         </ol>
       ) : null}
-      {state.undo || state.start ? (
+      {state.start ? (
         <div data-slot="media-upload-foot">
-          {state.undo ? (
-            <span data-slot="media-upload-undo">
-              <span>{state.undo}</span>
-              <button type="button" onClick={() => controller.undo()}>{state.words.undo}</button>
-            </span>
-          ) : null}
-          {state.start ? (
-            <button type="button" data-slot="button" data-variant="solid" onClick={() => controller.start()}>{state.start}</button>
-          ) : null}
+          <button type="button" data-slot="button" data-variant="solid" onClick={() => controller.start()}>{state.start}</button>
+        </div>
+      ) : null}
+      {state.undo ? (
+        <div data-slot="media-upload-undo">
+          <span>{state.undo}</span>
+          <button type="button" onClick={() => controller.undo()}>{state.words.undo}</button>
         </div>
       ) : null}
       <span data-slot="sr-only" role="status">{state.said}</span>

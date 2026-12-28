@@ -386,17 +386,15 @@ export function MediaUpload(props: MediaUploadProps) {
           </For>
         </ol>
       </Show>
-      <Show when={state().undo || state().start}>
+      <Show when={state().start}>
         <div data-slot="media-upload-foot">
-          <Show when={state().undo}>
-            <span data-slot="media-upload-undo">
-              <span>{state().undo}</span>
-              <button type="button" onClick={() => controller.undo()}>{state().words.undo}</button>
-            </span>
-          </Show>
-          <Show when={state().start}>
-            <button type="button" data-slot="button" data-variant="solid" onClick={() => controller.start()}>{state().start}</button>
-          </Show>
+          <button type="button" data-slot="button" data-variant="solid" onClick={() => controller.start()}>{state().start}</button>
+        </div>
+      </Show>
+      <Show when={state().undo}>
+        <div data-slot="media-upload-undo">
+          <span>{state().undo}</span>
+          <button type="button" onClick={() => controller.undo()}>{state().words.undo}</button>
         </div>
       </Show>
       <span data-slot="sr-only" role="status">{state().said}</span>

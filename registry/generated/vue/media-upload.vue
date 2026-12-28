@@ -270,12 +270,12 @@ onBeforeUnmount(() => {
         </div>
       </li>
     </ol>
-    <div v-if="state.undo || state.start" data-slot="media-upload-foot">
-      <span v-if="state.undo" data-slot="media-upload-undo">
-        <span>{{ state.undo }}</span>
-        <button type="button" @click="controller.undo()">{{ state.words.undo }}</button>
-      </span>
-      <button v-if="state.start" type="button" data-slot="button" data-variant="solid" @click="controller.start()">{{ state.start }}</button>
+    <div v-if="state.start" data-slot="media-upload-foot">
+      <button type="button" data-slot="button" data-variant="solid" @click="controller.start()">{{ state.start }}</button>
+    </div>
+    <div v-if="state.undo" data-slot="media-upload-undo">
+      <span>{{ state.undo }}</span>
+      <button type="button" @click="controller.undo()">{{ state.words.undo }}</button>
     </div>
     <span data-slot="sr-only" role="status">{{ state.said }}</span>
     <div v-if="state.cam" data-slot="media-upload-capture" data-us="" role="dialog" aria-modal="true" :aria-label="state.camLabel" :data-kind="state.cam" :data-recording="state.camOn ? '' : undefined">

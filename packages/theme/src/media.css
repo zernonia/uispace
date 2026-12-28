@@ -952,19 +952,32 @@
     & [data-slot="media-upload-picture"]:has([data-slot="media-upload-cut"]) { flex: 1 0 calc(100% - 12px); width: auto; height: auto; margin: 6px; aspect-ratio: 16 / 9; & [data-slot="media-upload-cut"] { position: absolute; } }
   }
 
-  [data-slot="media-upload-foot"] { display: flex; align-items: center; justify-content: space-between; gap: 12px; & > [data-slot="button"] { margin-inline-start: auto; } }
+  [data-slot="media-upload-foot"] { display: flex; justify-content: flex-end; }
+  /* Sits on the lower edge for a few seconds, so nothing has to make room for it. */
   [data-slot="media-upload-undo"] {
+    position: absolute;
+    z-index: 3;
+    inset-block-end: -14px;
+    inset-inline-start: 12px;
     display: flex;
     align-items: center;
-    gap: 6px;
-    min-width: 0;
-    color: var(--ui-muted-foreground);
+    gap: 4px;
+    max-width: calc(100% - 24px);
+    height: 38px;
+    padding: 0 5px;
+    padding-inline-start: 14px;
+    border-radius: 99px;
+    background: light-dark(oklch(0.25 0.01 270), oklch(0.93 0.005 270));
+    box-shadow: var(--us-shadow-lg);
+    color: light-dark(#fff, #17181c);
     font-size: 0.8125rem;
-    animation: us-photo-panel var(--us-spring-gentle-duration) var(--us-spring-gentle);
+    font-weight: 500;
+    animation: us-media-undo var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
 
     & > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    & > button { flex: none; height: 28px; padding: 0 9px; border: 0; border-radius: 8px; background: none; color: var(--us-primary-ink); font: inherit; font-weight: 600; cursor: pointer; &:hover { background: var(--us-selected-bg); } }
+    & > button { flex: none; height: 28px; padding: 0 11px; border: 0; border-radius: 99px; background: color-mix(in oklab, currentColor 16%, transparent); color: inherit; font: inherit; font-weight: 600; cursor: pointer; &:hover { background: color-mix(in oklab, currentColor 26%, transparent); } }
   }
+  @keyframes us-media-undo { from { opacity: 0; translate: 0 14px; scale: 0.9; } }
 
   /* The editor over the page: the browser's top layer, so nothing can cut it off. */
   :is([data-slot="media-upload-editor"], [data-slot="media-upload-capture"]) {

@@ -130,10 +130,10 @@ export default defineComponent({
         ]),
       ])),
     ])),
-    when('state.undo || state.start', el('div', { 'data-slot': 'media-upload-foot' }, [
-      when('state.undo', el('span', { 'data-slot': 'media-upload-undo' }, [el('span', {}, [text('state.undo')]), el('button', { type: 'button', '@click': 'controller.undo()' }, [text('state.words.undo')])])),
-      when('state.start', el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'solid', '@click': 'controller.start()' }, [text('state.start')])),
+    when('state.start', el('div', { 'data-slot': 'media-upload-foot' }, [
+      el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'solid', '@click': 'controller.start()' }, [text('state.start')]),
     ])),
+    when('state.undo', el('div', { 'data-slot': 'media-upload-undo' }, [el('span', {}, [text('state.undo')]), el('button', { type: 'button', '@click': 'controller.undo()' }, [text('state.words.undo')])])),
     el('span', { 'data-slot': 'sr-only', role: 'status' }, [text('state.said')]),
     when('state.cam', el('div', { 'data-slot': 'media-upload-capture', 'data-us': '', role: 'dialog', 'aria-modal': 'true', ':aria-label': 'state.camLabel', ':data-kind': 'state.cam', ':data-recording': "state.camOn ? '' : undefined" }, [
       el('div', { 'data-slot': 'media-upload-booth' }, [
