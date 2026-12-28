@@ -32,6 +32,8 @@ export async function startBrowser() {
   const browser = await puppeteer.launch({
     executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome',
     args: ['--no-sandbox'],
+    // A page with every component on it can be busy for minutes on a slow machine (3 by default).
+    protocolTimeout: 900_000,
   })
   const page = await browser.newPage()
   await page.setViewport({ width: 1340, height: 1000 })

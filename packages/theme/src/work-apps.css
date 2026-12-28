@@ -977,7 +977,8 @@
     }
 
     & > span {
-      flex: 1;
+      flex: 1 0 auto;
+      white-space: nowrap;
       color: var(--ui-muted-foreground);
       font-size: 0.8125rem;
       font-variant-numeric: tabular-nums;

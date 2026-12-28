@@ -90,7 +90,8 @@ const survey = () => {
   for (const e of frame.querySelectorAll('*')) {
     const typed = e.tagName === 'INPUT' && !/checkbox|radio|range|color|file|hidden/.test(e.type)
     if (!typed && ![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue
-    if (shown(e) && /^(Arial|system-ui|sans-serif|"?Times)/i.test(getComputedStyle(e).fontFamily)) fonts.add(e.dataset.slot ?? e.tagName.toLowerCase())
+    // (pdf.js lays see-through text over the page's picture, to select.)
+    if (shown(e) && !e.closest('[data-slot=pdf-viewer-text]') && /^(Arial|system-ui|sans-serif|"?Times)/i.test(getComputedStyle(e).fontFamily)) fonts.add(e.dataset.slot ?? e.tagName.toLowerCase())
   }
   const raw = new Set()
   for (const e of frame.querySelectorAll('button, input, select, textarea, fieldset, ul, ol, dialog')) {
@@ -116,6 +117,10 @@ const survey = () => {
       const over = document.elementFromPoint(...points[0])
       // Behind an open modal, or behind its own neighbour in a stack: as meant.
       const stacked = e.dataset.slot && over?.closest(`[data-slot="${e.dataset.slot}"]`)
+      // Scrolled under a column or a header that stays put.
+      let fixed = over
+      while (fixed && !fixed.contains(e) && getComputedStyle(fixed).position !== 'sticky') fixed = fixed.parentElement
+      if (fixed && !fixed.contains(e)) continue
       if (!stacked && !over?.closest('[data-slot*=backdrop],[data-slot*=overlay]')) blocked.push(`${name(e)} under ${over?.dataset?.slot ?? over?.tagName?.toLowerCase()}`)
       continue
     }
