@@ -11581,6 +11581,51 @@
    }
   ]
  },
+ "masonry": {
+  "life": [
+   "mount",
+   "destroy"
+  ],
+  "create": "createMasonry",
+  "from": "@uispace/core/masonry",
+  "setters": [
+   "setItems",
+   "setColumnWidth",
+   "setMaxColumns",
+   "setGap",
+   "setPack",
+   "setLabel"
+  ],
+  "actions": [
+   {
+    "name": "layout",
+    "sig": "() => void",
+    "text": "Arranges the tiles again. It does so by itself when they come, go or change size."
+   }
+  ],
+  "state": [
+   {
+    "name": "items",
+    "type": "MasonryItem[]",
+    "text": ""
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "min",
+    "type": "string",
+    "text": ""
+   },
+   {
+    "name": "gap",
+    "type": "string",
+    "text": ""
+   }
+  ]
+ },
  "member-list": {
   "life": [
    "mount",

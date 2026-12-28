@@ -139,8 +139,8 @@
     }
   ],
   "theme": {
-    "bytes": 830850,
-    "gzip": 139991,
+    "bytes": 832866,
+    "gzip": 140416,
     "files": [
       {
         "file": "blocks-4.css",
@@ -218,6 +218,11 @@
         "gzip": 4354
       },
       {
+        "file": "canvas.css",
+        "bytes": 17167,
+        "gzip": 3924
+      },
+      {
         "file": "ai-2.css",
         "bytes": 17091,
         "gzip": 3918
@@ -226,11 +231,6 @@
         "file": "controls.css",
         "bytes": 17484,
         "gzip": 3625
-      },
-      {
-        "file": "canvas.css",
-        "bytes": 15151,
-        "gzip": 3503
       },
       {
         "file": "blocks-3.css",
@@ -309,14 +309,14 @@
       "name": "@uispace/core",
       "version": "0.5.0",
       "description": "Framework-free motion and gesture core for uispace.",
-      "packed": 705433,
-      "unpacked": 3131937,
-      "files": 702,
+      "packed": 709881,
+      "unpacked": 3147176,
+      "files": 704,
       "parts": {
-        "code": 1616703,
+        "code": 1631820,
         "docs": 1449319,
         "skill": 18098,
-        "other": 47817
+        "other": 47939
       },
       "dependencies": [
         "qrcode-generator"
@@ -336,11 +336,11 @@
       "name": "@uispace/theme",
       "version": "0.5.0",
       "description": "uispace's soft, tactile theme for UI SDK components in every framework, with spring motion built in.",
-      "packed": 344521,
-      "unpacked": 2264440,
+      "packed": 345577,
+      "unpacked": 2270300,
       "files": 41,
       "parts": {
-        "code": 2240588,
+        "code": 2246448,
         "docs": 0,
         "skill": 0,
         "other": 23852

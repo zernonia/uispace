@@ -3,6 +3,24 @@
   "date": "2026-12-28",
   "notes": [
    {
+    "text": "Masonry pictures, anatomy and share picture",
+    "kind": "improved",
+    "pro": false,
+    "commit": "4cb8211"
+   },
+   {
+    "text": "Masonry: photos, notes and cards in even columns that glide when they change, with masonry() for markup of your own; the Forms wall runs on it",
+    "kind": "new",
+    "pro": false,
+    "commit": "40916c7"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "6e4c8db"
+   },
+   {
     "text": "Share picture for the Forms page",
     "kind": "improved",
     "pro": false,
@@ -141,7 +159,12 @@
     "commit": "c2d4e4a"
    }
   ],
-  "added": []
+  "added": [
+   {
+    "slug": "masonry",
+    "pro": false
+   }
+  ]
  },
  {
   "date": "2026-12-27",
