@@ -3,6 +3,36 @@
   "date": "2026-12-28",
   "notes": [
    {
+    "text": "Site: Angular pages load one icon at a time, not all of them",
+    "kind": "improved",
+    "pro": false,
+    "commit": "8a5c044"
+   },
+   {
+    "text": "Gantt chart: the dates stay on one line, and a sweep without its two false alarms",
+    "kind": "improved",
+    "pro": false,
+    "commit": "78db43f"
+   },
+   {
+    "text": "Site: no layout shift, nothing running at rest, and less script before the page answers",
+    "kind": "improved",
+    "pro": false,
+    "commit": "d82d04a"
+   },
+   {
+    "text": "Theme plugin: monorepos without options, and checks for templates, scenes, CSS frameworks and real installs",
+    "kind": "improved",
+    "pro": false,
+    "commit": "2bb8fc3"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "de05163"
+   },
+   {
     "text": "A PostCSS plugin for the theme: ship only the CSS a project uses",
     "kind": "improved",
     "pro": false,
