@@ -3,6 +3,24 @@
   "date": "2026-12-28",
   "notes": [
    {
+    "text": "Share pictures for the guides",
+    "kind": "improved",
+    "pro": false,
+    "commit": "9f6351f"
+   },
+   {
+    "text": "An address for every component in every framework (/vue/kanban/), full lists on the framework pages, and no more sideways scroll on phones",
+    "kind": "improved",
+    "pro": false,
+    "commit": "d1654d3"
+   },
+   {
+    "text": "Guides: a kanban board, a heat map and a store locator, live in every framework",
+    "kind": "improved",
+    "pro": false,
+    "commit": "9e5446d"
+   },
+   {
     "text": "Refresh site data",
     "kind": "improved",
     "pro": false,
