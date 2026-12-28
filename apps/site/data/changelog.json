@@ -3,6 +3,18 @@
   "date": "2026-12-28",
   "notes": [
    {
+    "text": "Release v0.5.0",
+    "kind": "improved",
+    "pro": false,
+    "commit": "6434bee"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "8437a9d"
+   },
+   {
     "text": "Lightbox opens over the whole page, as a dialog; Image zoom comes back on a click",
     "kind": "improved",
     "pro": false,
