@@ -25,7 +25,7 @@
  "store-locator": "147bb5d7bbc53bbe",
  "uptime-monitor": "6a996a7dd2f6f5b3",
  "geojson-map": "0ff9e2b18b886cae",
- "heatmap-map": "06a5987dd1802560",
+ "heatmap-map": "f287e0900d507763",
  "choropleth-map": "68530cf7313589ed",
  "cluster-map": "e7a16d576c4bed90",
  "dot-map": "40c8687264501947",
@@ -241,7 +241,7 @@
  "data-list": "3715e2258e745076",
  "editable": "769a4a835b94deea",
  "file-tree": "4c8e7ee6a7f3f8a2",
- "image-zoom": "69ae57d297929c22",
+ "image-zoom": "7816ddb5336e5135",
  "input-group": "155865a9407f09d5",
  "kanban": "05341b6929b1598c",
  "limelight-nav": "423d0bf08dfc32c2",
@@ -408,7 +408,7 @@
  "page-cli": "27d100110926e86e",
  "page-dark-mode": "f9f19e12c4549a9f",
  "page-utilities": "8f335975328bc741",
- "page-forms": "48f42023433fab37",
+ "page-forms": "3c2e824e51061f2d",
  "page-registry": "e1bc5252a510fbea",
  "page-llms-txt": "3262e9b103d1caff",
  "util-magic-keys": "6ddbe177efb50ba8",
@@ -491,5 +491,9 @@
  "wheel-picker": "fe12875a2d3db3b5",
  "page-core-functions": "2e6fb54b67f20984",
  "page-map-functions": "2b30579b40a3deaf",
- "page-scene-functions": "227779710d66bcc6"
+ "page-scene-functions": "227779710d66bcc6",
+ "page-guides": "5d359958fbbf7c5f",
+ "guide-kanban-board": "9b2dc2b1c44611d3",
+ "guide-heat-map": "eafb7f02d331a16d",
+ "guide-store-locator": "9786fafa8fc73282"
 }
