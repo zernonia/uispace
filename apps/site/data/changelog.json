@@ -1,7 +1,31 @@
 [
  {
+  "date": "2026-12-29",
+  "notes": [
+   {
+    "text": "Release v0.6.0",
+    "kind": "improved",
+    "pro": false,
+    "commit": "4d357be"
+   }
+  ],
+  "added": []
+ },
+ {
   "date": "2026-12-28",
   "notes": [
+   {
+    "text": "Components test: open each framework's gallery once, and expect the 538 cards there are now",
+    "kind": "improved",
+    "pro": false,
+    "commit": "825f9b6"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "1b2e87a"
+   },
    {
     "text": "Pictures for media upload, photo editor and flip counter",
     "kind": "improved",
