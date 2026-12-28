@@ -356,7 +356,22 @@
     height: 100%;
   }
   [data-slot="otp-input"], [data-slot="otp-input-group"] { min-width: 0; max-width: 100%; }
-  [data-slot="otp-input-slot"] { min-width: 0; width: calc(var(--ui-spacing) * 9); height: calc(var(--ui-spacing) * 9); }
+  /* A code is boxes of its own, with air between them: joined ones would overlap at their round corners. */
+  [data-slot="otp-input-group"] { gap: calc(var(--ui-spacing) * 1.5); }
+  [data-slot="otp-input-slot"] {
+    min-width: 0;
+    width: calc(var(--ui-spacing) * 10);
+    height: calc(var(--ui-spacing) * 11);
+    font-size: 1.125rem;
+    font-weight: 550;
+
+    & + & { margin-inline-start: 0; }
+    /* The digit lands in its box. */
+    &:not(:empty) { animation: us-digit var(--us-spring-snappy-duration) var(--us-spring-snappy); }
+  }
+  @keyframes us-digit {
+    from { font-size: 0.5rem; color: transparent; }
+  }
   [data-slot="number-input-decrement"],
   [data-slot="number-input-increment"] { width: calc(var(--ui-spacing) * 9); font-size: inherit; }
 
@@ -656,6 +671,29 @@
     background: var(--ui-muted);
     box-shadow: var(--us-well);
   }
+
+  /* Toggles that share a well or a bar are flat until pressed: the pressed ones are what stands out. */
+  [data-slot="toggle-group"]:not([data-us]) { gap: 2px; }
+  :is([data-slot="toggle-group"], [data-slot="toolbar"]) [data-slot="toggle"] {
+    height: calc(var(--ui-spacing) * 7);
+    min-width: calc(var(--ui-spacing) * 8);
+    margin: 0;
+    padding-inline: calc(var(--ui-spacing) * 2);
+    border-color: transparent;
+    border-radius: calc(var(--ui-radius) - 1px);
+
+    &:not([data-pressed]) {
+      background: transparent;
+      box-shadow: none;
+      color: var(--ui-muted-foreground);
+    }
+    &:hover:not([data-pressed], [data-disabled]) {
+      background: color-mix(in oklab, var(--ui-foreground) 6%, transparent);
+      color: var(--ui-foreground);
+    }
+  }
+
+  [data-slot="toolbar"] [data-slot="toggle"]:not([data-pressed]) { color: var(--ui-foreground); }
 
   [data-slot="tabs-list"] {
     display: inline-flex;
