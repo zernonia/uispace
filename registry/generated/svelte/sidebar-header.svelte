@@ -1,6 +1,6 @@
 <script lang="ts">
   // Generated from registry/sidebar/sidebar.spec.mjs: edit the spec, then run `pnpm generate`.
-  // The top row: your brand, and usually the Trigger.
+  // The top row: your brand or the Switcher, and usually the Trigger.
   import type { Snippet } from 'svelte'
   import { getSidebarContext } from './sidebar-context'
 

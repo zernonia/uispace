@@ -20,7 +20,7 @@ import { RelativeTime } from './relative-time'
         </header>
       }
       <div data-slot="docs-navigator-grid">
-        <us-sidebar [groups]="state().groups" [value]="state().value" (valueChange)="controller.go($event.value)"></us-sidebar>
+        <us-sidebar collapse="none" [groups]="state().groups" [value]="state().value" (valueChange)="controller.go($event.value)"></us-sidebar>
         <article data-slot="docs-navigator-page" aria-live="polite">
           <us-breadcrumb [items]="state().crumbs"></us-breadcrumb>
           <h3>{{ state().title }}</h3>

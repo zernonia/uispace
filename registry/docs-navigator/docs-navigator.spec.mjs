@@ -31,7 +31,7 @@ export default defineComponent({
   template: section('docs-navigator', [
     head(),
     el('div', { 'data-slot': 'docs-navigator-grid' }, [
-      use(Sidebar, { ':groups': 'state.groups', ':value': 'state.value', '@valueChange': 'controller.go($event.value)' }),
+      use(Sidebar, { collapse: 'none', ':groups': 'state.groups', ':value': 'state.value', '@valueChange': 'controller.go($event.value)' }),
       el('article', { 'data-slot': 'docs-navigator-page', 'aria-live': 'polite' }, [
         use(Breadcrumb, { ':items': 'state.crumbs' }),
         el('h3', {}, [text('state.title')]),

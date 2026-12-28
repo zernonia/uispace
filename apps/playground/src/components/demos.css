@@ -261,14 +261,25 @@
 .scene-tiles :is([data-slot="tile-map"],[data-slot="route-map"],[data-slot="cluster-map"],[data-slot="geojson-map"],[data-slot="heatmap-map"]){width:100%}
 .scene-keys .scene-label{color:var(--ui-foreground);text-shadow:none;font-size:inherit}
 
-/* The sidebar parts demo's brand, written by hand in its Header. */
-.sidebar-parts-brand {
-  flex: 1;
-  padding-inline: 6px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
-  [data-collapsed] & { display: none; }
-}
+/* The sidebar in an app window: the page beside it. */
+.demo-scene.scene-app{width:min(48rem,100%);height:32rem;margin-inline:auto;padding:0;gap:0;background:var(--us-raised);display:flex;align-items:stretch}
+.card:has(.scene-app){grid-column:1/-1}.frame:has(>.scene-app,>div>.scene-app){width:min(100%,60rem)}
+.demo-scene.scene-app-phone{width:min(22rem,100%);height:32rem}
+.app-main{display:flex;flex-direction:column;background:var(--us-raised)}
+.app-top{position:sticky;top:0;z-index:2;display:flex;flex:none;align-items:center;gap:8px;min-height:50px;box-sizing:border-box;padding:8px 14px;border-bottom:1px solid var(--ui-border);background:var(--us-raised)}
+.app-top>b{flex:1;overflow:hidden;font-size:14px;text-overflow:ellipsis;white-space:nowrap}
+.app-top>[data-slot=sidebar-open]:first-child{margin-left:-4px}
+.app-who{display:flex}.app-who img{width:24px;height:24px;border:2px solid var(--us-raised);border-radius:50%;object-fit:cover}.app-who img+img{margin-left:-7px}
+.app-main>div{padding:14px}
+.app-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(12rem,100%),1fr));gap:16px 14px}
+.app-cards div{display:grid;gap:2px;min-width:0}.app-cards img{width:100%;height:auto;aspect-ratio:3/2;margin-bottom:6px;border-radius:12px;object-fit:cover}.app-cards span{color:var(--ui-muted-foreground);font-size:12.5px}
+.app-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(8.500rem,45%),1fr));gap:8px}.app-photos img{width:100%;height:auto;aspect-ratio:4/3;border-radius:10px;object-fit:cover}
+.app-chat{display:grid;align-content:end;flex:1;gap:16px}.app-chat p{display:flex;gap:10px;margin:0;line-height:1.5}.app-chat img{flex:none;width:32px;height:32px;border-radius:50%;object-fit:cover}.app-chat b{display:block}
+.app-rows{display:grid;align-content:start}.app-rows p{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center;margin:0;padding:13px 0;border-bottom:1px solid var(--ui-border)}.app-rows span{color:var(--ui-muted-foreground);font-size:12.5px}
+.app-rows i{grid-area:1/2/3/3;width:34px;height:20px;padding:2px;box-sizing:border-box;border-radius:99px;background:color-mix(in oklab,var(--ui-foreground) 18%,transparent)}.app-rows i::before{content:"";display:block;width:16px;height:16px;border-radius:50%;background:#fff}.app-rows i[data-on]{background:var(--ui-primary)}.app-rows i[data-on]::before{margin-left:14px}
+.app-text{line-height:1.65}.app-text p{max-width:34rem;margin:14px 0 0}.app-text img{width:100%;height:auto;aspect-ratio:36/13;border-radius:12px;object-fit:cover}
+.sidebar-parts-card{display:grid;gap:4px;padding:11px 12px;border-radius:12px;background:var(--us-selected-bg);font-size:12.5px;[data-collapsed] &{display:none}}.sidebar-parts-card b{font-size:13px}.sidebar-parts-card span:not(.sidebar-parts-meter){color:var(--ui-muted-foreground)}
+.sidebar-parts-meter{height:5px;margin-top:5px;border-radius:9px;background:color-mix(in oklab,var(--ui-foreground) 10%,transparent);overflow:hidden}.sidebar-parts-meter i{display:block;width:43%;height:100%;border-radius:9px;background:var(--ui-primary)}
 
 /* The kanban demo's own cards and headers (its card and header slots). */
 .kanban-own-meta {

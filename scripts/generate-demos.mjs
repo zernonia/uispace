@@ -32,7 +32,10 @@ const handler = (d, k, e, set) => (d.sets?.[k] ? `{ ${set(...d.sets[k])}; log(${
 const itemsImport = (d) => (d.imports?.length ? `import { ${d.imports.join(', ')} } from '../items'\n` : '')
 const usesLog = (d) => Object.keys(d.events ?? {}).length > 0
 /** Put the demo in its scene: a wrapper with some static markup around it, so it is seen in use. */
-const scened = (d, body, html = (x) => x, cls = 'class') => (d.scene ? `<div ${cls}="demo-scene ${d.scene.class ?? ''}"${/scene-scroll/.test(d.scene.class) ? ` role="region" aria-label="Scroll here" ${cls === 'className' ? 'tabIndex={0}' : 'tabindex="0"'}` : ''}>\n${indent([html(d.scene.before ?? ''), body, html(d.scene.after ?? '')].filter(Boolean).join('\n'), 2)}\n</div>` : body)
+// `{page}` in it shows the demo's state variable `page`; `attrs` go on the wrapper.
+const TOKEN = /\{(\w+)\}/g
+const live = (fw, d) => (html) => html.replace(TOKEN, (all, k) => (!(k in (d.state ?? {})) ? all : { vue: `{{ ${k} }}`, solid: `{${k}()}`, angular: `{{ ${k}() }}`, web: `<span data-live="${k}">${String(d.state[k]).replace(/^'|'$/g, '')}</span>` }[fw] ?? all))
+const scened = (d, body, html = (x) => x, cls = 'class') => (d.scene ? `<div ${cls}="demo-scene ${d.scene.class ?? ''}"${d.scene.attrs ? ` ${d.scene.attrs}` : ''}${/scene-scroll/.test(d.scene.class) ? ` role="region" aria-label="Scroll here" ${cls === 'className' ? 'tabIndex={0}' : 'tabindex="0"'}` : ''}>\n${indent([html(d.scene.before ?? ''), body, html(d.scene.after ?? '')].filter(Boolean).join('\n'), 2)}\n</div>` : body)
 
 // A slot that passes a value (a kanban card): `renders: { card: '<b>{item.title}</b>' }` is
 // written in each framework's syntax, with the value named `item` and {…} as its expressions.
@@ -47,7 +50,7 @@ function react(spec, d, from, solid = false) {
     ...Object.entries(d.props ?? {}).map(([k, e]) => `${k}={${v(e)}}`),
     ...Object.entries(d.events ?? {}).map(([k, e]) => `on${cap(k)}={(e) => ${handler(d, k, e, (n, x) => `set${cap(n)}(${v(x)})`)}}`),
   ]
-  const jsx = (html) => (solid ? html : html.replace(/ class=/g, ' className=').replace(/ for=/g, ' htmlFor='))
+  const jsx = (html) => (solid ? live('solid', d)(html) : html.replace(/ class=/g, ' className=').replace(/ for=/g, ' htmlFor='))
   const content = d.content ? jsx(d.content) : ''
   attrs.push(...Object.entries(d.slots ?? {}).map(([k, html]) => `${k}={${jsx(html)}}`))
   attrs.push(...renders(d).map(([k, html]) => `render${cap(k)}={(item) => (<>${jsx(renderAs('react', html))}</>)}`))
@@ -74,7 +77,7 @@ function vue(spec, d, from) {
   const inner = (d.content ?? '') + Object.entries(d.slots ?? {}).map(([k, html]) => `<template #${k}>${html}</template>`).join('') + renders(d).map(([k, html]) => `<template #${k}="{ ${spec.slots.find((x) => x.name === k).arg.name}: item }">${renderAs('vue', html)}</template>`).join('')
   const tag = `<${N}${attrs.length ? ' ' + attrs.join(' ') : ''}${inner ? `>${inner}</${N}>` : ' />'}`
   const controls = (d.controls ?? []).map((c) => `<button type="button" @click="${c.set[0]} = ${c.set[1].replace(/"/g, "'")}">${c.label}</button>`)
-  const body = scened(d, controls.length ? `<div data-slot="stack">\n  ${tag}\n  <div data-slot="controls">${controls.join('')}</div>\n</div>` : tag)
+  const body = scened(d, controls.length ? `<div data-slot="stack">\n  ${tag}\n  <div data-slot="controls">${controls.join('')}</div>\n</div>` : tag, live('vue', d))
   return `<script setup lang="ts">
 // ${MARK}: edit registry spec, then run \`pnpm generate\`.
 ${vars(d).length ? "import { ref } from 'vue'\n" : ''}import ${N} from '${from}/vue/${spec.slug}.vue'
@@ -97,7 +100,7 @@ function svelte(spec, d, from) {
   const inner = (d.content ?? '') + Object.entries(d.slots ?? {}).map(([k, html]) => `{#snippet ${k}()}${html}{/snippet}`).join('') + renders(d).map(([k, html]) => `{#snippet ${k}(item)}${renderAs('svelte', html)}{/snippet}`).join('')
   const tag = `<${N}${attrs.length ? ' ' + attrs.join(' ') : ''}${inner ? `>${inner}</${N}>` : ' />'}`
   const controls = (d.controls ?? []).map((c) => `<button type="button" onclick={() => (${c.set[0]} = ${c.set[1]})}>${c.label}</button>`)
-  const body = scened(d, controls.length ? `<div data-slot="stack">\n  ${tag}\n  <div data-slot="controls">${controls.join('')}</div>\n</div>` : tag)
+  const body = scened(d, controls.length ? `<div data-slot="stack">\n  ${tag}\n  <div data-slot="controls">${controls.join('')}</div>\n</div>` : tag, live('svelte', d))
   return `<script lang="ts">
   // ${MARK}: edit registry spec, then run \`pnpm generate\`.
   import ${N} from '${from}/svelte/${spec.slug}.svelte'
@@ -119,7 +122,7 @@ function angular(spec, d, from) {
   const templates = renders(d).map(([k, html]) => `<ng-template #${k} let-item>${renderAs('angular', html)}</ng-template>`).join('')
   const tag = `<us-${spec.slug}${attrs.length ? ' ' + attrs.join(' ') : ''}>${d.content ?? ''}${named}${templates}</us-${spec.slug}>`
   const controls = (d.controls ?? []).map((c) => `<button type="button" (click)="${c.set[0]}.set(${call(d, c.set[1]).replace(/"/g, "'")})">${c.label}</button>`)
-  const body = scened(d, controls.length ? `<div data-slot="stack">\n  ${tag}\n  <div data-slot="controls">${controls.join('')}</div>\n</div>` : tag)
+  const body = scened(d, controls.length ? `<div data-slot="stack">\n  ${tag}\n  <div data-slot="controls">${controls.join('')}</div>\n</div>` : tag, live('angular', d))
   // Angular templates only see the component's fields, so globals they use become fields too.
   const globals = ['Math', 'JSON', 'Date'].filter((g) => JSON.stringify(d).includes(`${g}.`))
   const fields = [
@@ -147,6 +150,7 @@ ${fields.join('\n')}
 `
 }
 
+const tokens = (d) => [...new Set([...`${d.scene?.before ?? ''}${d.scene?.after ?? ''}`.matchAll(TOKEN)].map((m) => m[1]).filter((k) => k in (d.state ?? {})))]
 function web(spec, d, from) {
   const N = spec.name
   const assign = Object.entries(d.props ?? {}).map(([k, e]) => `  el.${k} = ${e}`)
@@ -159,7 +163,7 @@ export function mount(root: HTMLElement) {
 ${vars(d).map((k) => `  let ${k} = ${d.state[k]}`).join('\n')}
   const el = document.createElement('us-${spec.slug}') as ${N}Element
 ${d.content || d.slots ? `  el.innerHTML = ${JSON.stringify((d.content ?? '') + Object.entries(d.slots ?? {}).map(([k, html]) => html.replace(/^<(\w+)/, `<$1 slot="${k}"`)).join(''))}\n` : ''}  const apply = () => {
-${indent(assign.join('\n') || '  // no props', 2)}
+${indent(assign.join('\n') || '  // no props', 2)}${tokens(d).map((k) => `\n    root.querySelectorAll('[data-live="${k}"]').forEach((e) => (e.textContent = ${k}))`).join('')}
   }
   apply()
 ${renders(d).map(([k, html]) => `  el.render${cap(k)} = (item: any) => {\n    const node = document.createElement('div')\n    node.style.display = 'contents'\n    node.innerHTML = \`${renderAs('web', html)}\`\n    return node\n  }`).join('\n')}
@@ -184,7 +188,7 @@ ${d.scene ? `
 function place(root: HTMLElement, node: HTMLElement) {
   const scene = document.createElement('div')
   scene.className = ${JSON.stringify(`demo-scene ${d.scene.class ?? ''}`.trim())}
-${/scene-scroll/.test(d.scene.class) ? "  scene.tabIndex = 0\n  scene.setAttribute('role', 'region')\n  scene.setAttribute('aria-label', 'Scroll here')\n" : ''}  scene.innerHTML = ${JSON.stringify(`${d.scene.before ?? ''}<i data-demo-here></i>${d.scene.after ?? ''}`)}
+${/scene-scroll/.test(d.scene.class) ? "  scene.tabIndex = 0\n  scene.setAttribute('role', 'region')\n  scene.setAttribute('aria-label', 'Scroll here')\n" : ''}${(d.scene.attrs ?? '').split(' ').filter(Boolean).map((a) => `  scene.setAttribute('${a.split('=')[0]}', ${a.split('=')[1] ?? "''"})\n`).join('')}  scene.innerHTML = ${JSON.stringify(`${d.scene.before ?? ''}<i data-demo-here></i>${d.scene.after ?? ''}`.replace(TOKEN, (all, k) => (k in (d.state ?? {}) ? `<span data-live="${k}">${String(d.state[k]).replace(/^'|'$/g, '')}</span>` : all)))}
   scene.querySelector('[data-demo-here]')!.replaceWith(node)
   root.append(scene)
 }
@@ -201,7 +205,8 @@ function partsDemo(fw, spec, d, from) {
   const tagOf = (part) => (fw === 'angular' || fw === 'web' ? `us-${spec.slug}${kebab(part)}` : (names.add(`${N}${part}`), `${N}${part}`))
   const cls = fw === 'react' ? 'className' : 'class'
   const isPart = (n) => n === 'Root' || spec.parts.list.some((p) => p.name === n)
-  const html = (t) => (fw === 'react' ? t.replace(/ class=/g, ' className=') : t)
+  const html = (t) => (fw === 'react' ? t.replace(/ class=/g, ' className=') : live(fw, d)(t))
+  const state = vars(d)
   const node = (n) => {
     // A bare string is a part's name, or text when it isn't one ('Open' beside a Shortcut).
     if (typeof n === 'string') return !isPart(n) ? html(n) : fw === 'angular' || fw === 'web' ? `<${tagOf(n)}></${tagOf(n)}>` : `<${tagOf(n)} />`
@@ -213,10 +218,10 @@ function partsDemo(fw, spec, d, from) {
   const rootTag = tagOf('Root')
   const props = Object.entries(d.props ?? {}), events = Object.entries(d.events ?? {})
   const open = {
-    react: [...props.map(([k, e]) => `${k}={${e}}`), ...events.map(([k, e]) => `on${cap(k)}={(e) => log(${e})}`)],
-    solid: [...props.map(([k, e]) => `${k}={${call(d, e)}}`), ...events.map(([k, e]) => `on${cap(k)}={(e) => log(${e})}`)],
-    vue: [...props.map(([k, e]) => `:${kebab(k)}="${e.replace(/"/g, "'")}"`), ...events.map(([k, e]) => `@${kebab(k)}="(e) => log(${e.replace(/"/g, "'")})"`)],
-    svelte: [...props.map(([k, e]) => `${k}={${e}}`), ...events.map(([k, e]) => `on${lower(k)}={(e) => log(${e})}`)],
+    react: [...props.map(([k, e]) => `${k}={${e}}`), ...events.map(([k, e]) => `on${cap(k)}={(e) => ${handler(d, k, e, (n, x) => `set${cap(n)}(${x})`)}}`)],
+    solid: [...props.map(([k, e]) => `${k}={${call(d, e)}}`), ...events.map(([k, e]) => `on${cap(k)}={(e) => ${handler(d, k, e, (n, x) => `set${cap(n)}(${x})`)}}`)],
+    vue: [...props.map(([k, e]) => `:${kebab(k)}="${e.replace(/"/g, "'")}"`), ...events.map(([k, e]) => `@${kebab(k)}="(e) => ${handler(d, k, e, (n, x) => `${n} = ${x}`).replace(/"/g, "'")}"`)],
+    svelte: [...props.map(([k, e]) => `${k}={${e}}`), ...events.map(([k, e]) => `on${lower(k)}={(e) => ${handler(d, k, e, (n, x) => `${n} = ${x}`)}}`)],
     angular: [...props.map(([k, e]) => `[${k}]="${call(d, e).replace(/"/g, "'")}"`), ...events.map(([k]) => `(${k})="on${cap(k)}($event)"`)],
     web: [],
   }[fw]
@@ -225,18 +230,18 @@ function partsDemo(fw, spec, d, from) {
   const header = `// ${MARK}: edit registry spec, then run \`pnpm generate\`.`
   const log = usesLog(d)
   if (fw === 'react' || fw === 'solid') return `${fw === 'react' ? '/** @jsxImportSource react */\n' : ''}${header}
-import { ${[...names].join(', ')} } from '${from}/${fw}/${spec.slug}-parts'
+${state.length ? (fw === 'solid' ? "import { createSignal } from 'solid-js'\n" : "import { useState } from 'react'\n") : ''}import { ${[...names].join(', ')} } from '${from}/${fw}/${spec.slug}-parts'
 ${log ? `import { useLog } from '../../components/${fw}/log'\n` : ''}${itemsImport(d)}
 export function Example() {
-${log ? '  const log = useLog()\n' : ''}  return (
+${log ? '  const log = useLog()\n' : ''}${state.map((k) => `  const [${k}, set${cap(k)}] = ${fw === 'solid' ? 'createSignal' : 'useState'}(${d.state[k]})\n`).join('')}  return (
 ${indent(body, 4)}
   )
 }
 `
   if (fw === 'vue') return `<script setup lang="ts">
 ${header}
-import { ${[...names].join(', ')} } from '${from}/vue/${spec.slug}-parts'
-${log ? "import { useLog } from '../../components/vue/log'\n" : ''}${itemsImport(d)}${log ? '\nconst log = useLog()\n' : ''}</script>
+${state.length ? "import { ref } from 'vue'\n" : ''}import { ${[...names].join(', ')} } from '${from}/vue/${spec.slug}-parts'
+${log ? "import { useLog } from '../../components/vue/log'\n" : ''}${itemsImport(d)}${log ? '\nconst log = useLog()\n' : ''}${state.map((k) => `const ${k} = ref(${d.state[k]})\n`).join('')}</script>
 
 <template>
 ${indent(body, 2)}
@@ -245,7 +250,7 @@ ${indent(body, 2)}
   if (fw === 'svelte') return `<script lang="ts">
   ${header}
   import { ${[...names].join(', ')} } from '${from}/svelte/${spec.slug}-parts'
-${log ? "  import { useLog } from '../../components/svelte/log'\n" : ''}${d.imports?.length ? `  import { ${d.imports.join(', ')} } from '../items'\n` : ''}${log ? '\n  const log = useLog()\n' : ''}</script>
+${log ? "  import { useLog } from '../../components/svelte/log'\n" : ''}${d.imports?.length ? `  import { ${d.imports.join(', ')} } from '../items'\n` : ''}${log ? '\n  const log = useLog()\n' : ''}${state.map((k) => `  let ${k} = $state(${d.state[k]})\n`).join('')}</script>
 
 ${body}
 `
@@ -253,10 +258,11 @@ ${body}
     const fields = [
       ...(d.imports ?? []).map((n) => `  protected readonly ${n} = ${n}`),
       ...(log ? ['  protected readonly log = useLog()'] : []),
-      ...events.map(([k, e]) => `  protected on${cap(k)}(e: any) {\n    this.log(${e})\n  }`),
+      ...state.map((k) => `  protected readonly ${k} = signal(${d.state[k]})`),
+      ...events.map(([k, e]) => `  protected on${cap(k)}(e: any) {\n${d.sets?.[k] ? `    this.${d.sets[k][0]}.set(${d.sets[k][1]})\n` : ''}    this.log(${e})\n  }`),
     ]
     return `${header}
-import { Component } from '@angular/core'
+import { Component${state.length ? ', signal' : ''} } from '@angular/core'
 import { ${N}Parts } from '${from}/angular/${spec.slug}-parts'
 ${log ? "import { useLog } from '../../components/angular/log'\n" : ''}${itemsImport(d)}
 @Component({
@@ -279,8 +285,8 @@ export function mount(root: HTMLElement) {
   const host = document.createElement('div')
   host.innerHTML = ${JSON.stringify(body)}
   const el = host.querySelector('us-${spec.slug}-root') as any
-${props.map(([k, e]) => `  el.${k} = ${e}`).join('\n')}
-${events.map(([k, e]) => `  el.addEventListener('${lower(k)}', (event: Event) => {\n    const e = (event as CustomEvent).detail\n    log(root, ${e})\n  })`).join('\n')}
+${state.map((k) => `  let ${k} = ${d.state[k]}\n`).join('')}${props.map(([k, e]) => `  el.${k} = ${e}`).join('\n')}
+${events.map(([k, e]) => `  el.addEventListener('${lower(k)}', (event: Event) => {\n    const e = (event as CustomEvent).detail\n${d.sets?.[k] ? `    ${d.sets[k][0]} = ${d.sets[k][1]}\n    root.querySelectorAll('[data-live="${d.sets[k][0]}"]').forEach((l) => (l.textContent = ${d.sets[k][0]}))\n` : ''}    log(root, ${e})\n  })`).join('\n')}
   root.append(...host.childNodes)
 }
 `

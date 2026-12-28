@@ -45,7 +45,7 @@ export function DocsNavigator(props: DocsNavigatorProps) {
         <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
       ) : null}
       <div data-slot="docs-navigator-grid">
-        <Sidebar groups={state.groups} value={state.value} onValueChange={($event) => controller.go($event.value)} />
+        <Sidebar collapse="none" groups={state.groups} value={state.value} onValueChange={($event) => controller.go($event.value)} />
         <article data-slot="docs-navigator-page" aria-live="polite">
           <Breadcrumb items={state.crumbs} />
           <h3>{state.title}</h3>

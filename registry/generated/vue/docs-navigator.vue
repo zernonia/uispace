@@ -41,7 +41,7 @@ onBeforeUnmount(() => {
   <section data-slot="docs-navigator" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header v-if="state.heading" data-slot="block-head"><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></header>
     <div data-slot="docs-navigator-grid">
-      <Sidebar :groups="state.groups" :value="state.value" @valueChange="controller.go($event.value)" />
+      <Sidebar collapse="none" :groups="state.groups" :value="state.value" @valueChange="controller.go($event.value)" />
       <article data-slot="docs-navigator-page" aria-live="polite">
         <Breadcrumb :items="state.crumbs" />
         <h3>{{ state.title }}</h3>

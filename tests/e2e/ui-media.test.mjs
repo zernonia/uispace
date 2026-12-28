@@ -1,4 +1,4 @@
-// Media, chart, sidebar and AI components, driven with a real mouse in all six frameworks.
+// Media, chart and AI components, driven with a real mouse in all six frameworks.
 import { test, beforeAll, afterAll } from 'vitest'
 import assert from 'node:assert/strict'
 import { startBrowser, wait, drag, translateX } from './helpers.mjs'
@@ -15,7 +15,6 @@ import.meta.glob([
   '../../packages/core/src/components/line-chart.ts',
   '../../packages/core/src/components/prompt-input.ts',
   '../../packages/core/src/components/reasoning.ts',
-  '../../packages/core/src/components/sidebar.ts',
   '../../packages/core/src/components/sources.ts',
   '../../packages/theme/src/charts.css',
   '../../packages/theme/src/controls.css',
@@ -40,7 +39,7 @@ beforeAll(async () => { b = ctx.b = await startBrowser() })
 afterAll(() => b.close())
 
 for (const fw of FRAMEWORKS) {
-  test(`${fw}: media, charts, sidebar and AI components (device frame, audio, bar, line, donut, beam, sidebar, prompt, reasoning, sources)`, async () => {
+  test(`${fw}: media, charts and AI components (device frame, audio, bar, line, donut, beam, prompt, reasoning, sources)`, async () => {
     b.errors.length = 0
     await b.page.setViewport({ width: 1300, height: 900 })
     const visit = async (c) => {
@@ -105,18 +104,6 @@ for (const fw of FRAMEWORKS) {
     await wait(300)
     assert.equal(await count('#animated-beam [data-slot=animated-beam-path]'), 6, 'one path per node')
     assert.ok((await attr('#animated-beam [data-slot=animated-beam-path]', 'd')).startsWith('M'), 'paths are measured')
-
-    await visit('sidebar')
-    await clickSel('#sidebar [data-slot=sidebar-link][aria-expanded]')
-    await wait(400)
-    assert.equal(await attr('#sidebar [data-slot=sidebar-link][aria-expanded]', 'aria-expanded'), 'true', 'the group unfolds')
-    await pressText('#sidebar', 'Website')
-    await wait(200)
-    assert.equal(await lastLog(), 'Opened p-site')
-    assert.equal(await textOf('#sidebar [data-slot=sidebar-sublink][aria-current]'), 'Website')
-    await clickSel('#sidebar [data-slot=sidebar-toggle]')
-    await wait(200)
-    assert.equal(await has('#sidebar [data-slot=sidebar][data-collapsed]'), true, 'collapses to icons')
 
     await visit('prompt-input')
     assert.equal(await b.page.$eval('#prompt-input [data-slot=prompt-input-send]', (e) => e.disabled), true, 'nothing to send yet')

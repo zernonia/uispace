@@ -1,7 +1,7 @@
 // Generated from registry/sidebar/sidebar.spec.mjs: edit the spec, then run `pnpm generate`.
-// An item that unfolds to SubItems: `value` names it, `label` and `icon` show on its row.
+// An item with pages under it, which unfold or slide in: `value` names it, `label` and `icon` show on its row.
 // <us-sidebar-sub>: a part of <us-sidebar-root>, which it shares the controller with; children fill the content.
-import { attr, slotted, text } from '@uispace/web/render'
+import { attr, slotted, text, toggle } from '@uispace/web/render'
 import type { SidebarRootElement } from './sidebar-root'
 
 export class SidebarSubElement extends HTMLElement {
@@ -9,7 +9,7 @@ export class SidebarSubElement extends HTMLElement {
   #unsubscribe?: () => void
   #update?: () => void
   // Set as properties, or as attributes in HTML.
-  static observedAttributes = ['value', 'label', 'icon']
+  static observedAttributes = ['value', 'label', 'icon', 'tint']
   attributeChangedCallback() {
     this.#update?.()
   }
@@ -35,6 +35,13 @@ export class SidebarSubElement extends HTMLElement {
     this.#update?.()
   }
 
+  #tint?: string
+  get tint(): string | undefined { return this.#tint ?? (this.getAttribute('tint') ?? undefined) as string }
+  set tint(value: string | undefined) {
+    this.#tint = value
+    this.#update?.()
+  }
+
   connectedCallback() {
     if (this.#unsubscribe) return
     // The controller lives on the root around this part (once the root is defined).
@@ -53,44 +60,81 @@ export class SidebarSubElement extends HTMLElement {
     const n2 = document.createElement('span')
     n2.setAttribute('data-slot', "sidebar-icon")
     n2.setAttribute('aria-hidden', "true")
-    const n3 = document.createTextNode('')
+    const n3 = document.createComment('if')
+    const n3show = toggle(n3, () => {
+      const n4 = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+      n4.setAttribute('viewBox', "0 0 24 24")
+      n4.setAttribute('aria-hidden', "true")
+      const n5 = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+      n4.append(n5)
+      return { nodes: [n4], update: () => {
+        attr(n5, 'd', controller.icon((this.icon ?? '')).path)
+      } }
+    }, () => {
+      const n6 = document.createComment('if')
+      const n6show = toggle(n6, () => {
+        const n7 = document.createElement('img')
+        n7.setAttribute('alt', "")
+        return { nodes: [n7], update: () => {
+          attr(n7, 'src', controller.icon((this.icon ?? '')).src)
+        } }
+      }, () => {
+        const n8 = document.createTextNode('')
+        return { nodes: [n8], update: () => {
+          n8.data = text(controller.icon((this.icon ?? '')).text)
+        } }
+      })
+      return { nodes: [n6], update: () => {
+        n6show(Boolean(controller.icon((this.icon ?? '')).src))
+      } }
+    })
     n2.append(n3)
     n1.append(n2)
-    const n4 = document.createElement('span')
-    n4.setAttribute('data-slot', "sidebar-text")
-    const n5 = document.createTextNode('')
-    n4.append(n5)
-    n1.append(n4)
-    const n6 = document.createElement('span')
-    n6.setAttribute('data-slot', "sidebar-caret")
-    n6.setAttribute('aria-hidden', "true")
-    n1.append(n6)
-    n0.append(n1)
-    const n7 = document.createElement('div')
-    n7.setAttribute('data-slot', "sidebar-sub")
-    const n8 = document.createElement('ul')
     const n9 = document.createElement('span')
-    n9.style.display = 'contents'
-    const n9given = slotted(given, 'default')
-    const n9render = n9given.length ? () => n9given : undefined
-    if (!n9render) (() => {
+    n9.setAttribute('data-slot', "sidebar-text")
+    const n10 = document.createTextNode('')
+    n9.append(n10)
+    n1.append(n9)
+    const n11 = document.createElement('span')
+    n11.setAttribute('data-slot', "sidebar-caret")
+    n11.setAttribute('aria-hidden', "true")
+    n1.append(n11)
+    n0.append(n1)
+    const n12 = document.createElement('div')
+    n12.setAttribute('data-slot', "sidebar-sub")
+    const n13 = document.createElement('button')
+    n13.setAttribute('type', "button")
+    n13.setAttribute('data-slot', "sidebar-back")
+    n13.addEventListener('click', () => controller.expand(this.value))
+    const n14 = document.createTextNode('')
+    n13.append(n14)
+    n12.append(n13)
+    const n15 = document.createElement('ul')
+    const n16 = document.createElement('span')
+    n16.style.display = 'contents'
+    const n16given = slotted(given, 'default')
+    const n16render = n16given.length ? () => n16given : undefined
+    if (!n16render) (() => {
 
-      n9.append()
+      n16.append()
       return () => {
       }
     })()
-    if (n9render) n9.append(...[n9render()].flat())
-    n8.append(n9)
-    n7.append(n8)
-    n0.append(n7)
+    if (n16render) n16.append(...[n16render()].flat())
+    n15.append(n16)
+    n12.append(n15)
+    n0.append(n12)
     const update = () => {
       state = controller.getState()
+      attr(n0, 'data-value', this.value)
       attr(n0, 'data-open', state.openIds.includes(this.value) ? '' : undefined)
-      attr(n1, 'title', this.label)
       attr(n1, 'aria-expanded', state.openIds.includes(this.value) ? 'true' : 'false')
-      n3.data = text(this.icon ?? '')
-      n5.data = text(this.label)
-      n7.toggleAttribute('inert', Boolean(!state.openIds.includes(this.value)))
+      attr(n2, 'data-tint', (this.tint ?? '') ? '' : undefined)
+      n2.style.setProperty('--sidebar-tint', text((this.tint ?? '') || 'transparent'))
+      n3show(Boolean(controller.icon((this.icon ?? '')).path))
+      n10.data = text(this.label)
+      n12.toggleAttribute('inert', Boolean(!(state.openIds.includes(this.value))))
+      n14.data = text(this.label)
     }
     // Placed first, so a part that is only a condition (shown while open) has a parent to draw into.
     this.replaceChildren(n0)

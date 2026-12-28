@@ -1,5 +1,5 @@
 // Generated from registry/sidebar/sidebar.spec.mjs: edit the spec, then run `pnpm generate`.
-// The top row: your brand, and usually the Trigger.
+// The top row: your brand or the Switcher, and usually the Trigger.
 // <us-sidebar-header>: a part of <us-sidebar-root>, which it shares the controller with; children fill the content.
 import { slotted } from '@uispace/web/render'
 import type { SidebarRootElement } from './sidebar-root'

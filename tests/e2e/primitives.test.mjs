@@ -256,7 +256,7 @@ for (const fw of FRAMEWORKS) {
     // A click moves the current page and reports it.
     await tap(`${C}-link]`, 1)
     assert.deepEqual(await current(), ['Calendar'])
-    assert.match(await p.$eval('#log', (e) => e.textContent), /Opened calendar/)
+    assert.match(await p.$eval('#log', (e) => e.textContent), /Opened Calendar/)
     // Projects unfolds to its SubItems, which are reachable only while open.
     assert.equal(await p.$eval(`${C}-sub]`, (e) => e.inert), true, 'closed sub-menus are inert')
     await tap(`${C}-link][aria-expanded]`)

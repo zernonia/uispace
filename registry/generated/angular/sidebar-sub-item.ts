@@ -10,17 +10,30 @@ import { SidebarRoot } from './sidebar-root'
   host: { style: 'display: contents' },
   template: `
     <li>
-      <button type="button" data-slot="sidebar-sublink" [attr.aria-current]="state().value === value() ? 'page' : undefined" (click)="controller.select(value())">
-        <ng-content>
+      @if (href()) {
+        <a data-slot="sidebar-sublink" [attr.href]="href()" [attr.aria-current]="state().value === value() ? 'page' : undefined" (click)="controller.select(value())">
+          <span data-slot="sidebar-text">
+            <ng-content>
 
-        </ng-content>
-      </button>
+            </ng-content>
+          </span>
+        </a>
+      } @else {
+        <button type="button" data-slot="sidebar-sublink" [attr.aria-current]="state().value === value() ? 'page' : undefined" (click)="controller.select(value())">
+          <span data-slot="sidebar-text">
+            <ng-content>
+
+            </ng-content>
+          </span>
+        </button>
+      }
     </li>
   `,
 })
 export class SidebarSubItem {
 
   readonly value = input.required<string>()
+  readonly href = input<string>()
   protected readonly controller = inject(SidebarRoot).controller
   protected readonly state = inject(SidebarRoot).state
 }

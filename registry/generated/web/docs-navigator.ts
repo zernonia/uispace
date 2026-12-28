@@ -97,6 +97,7 @@ export class DocsNavigatorElement extends HTMLElement {
     const n7 = document.createElement('div')
     n7.setAttribute('data-slot', "docs-navigator-grid")
     const n8 = document.createElement('us-sidebar') as any
+    n8.collapse = "none"
     n8.addEventListener('valuechange', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.go($event.value) })
     n7.append(n8)
     const n9 = document.createElement('article')

@@ -2,7 +2,7 @@ import { defineSidebar } from './components/uispace/sidebar'
 import { defineDashboardKpis } from './components/uispace/dashboard-kpis'
 import { defineDashboardRevenue } from './components/uispace/dashboard-revenue'
 import { defineDashboardTraffic } from './components/uispace/dashboard-traffic'
-import { days, devices, kpis, lists, menu, ranges, streams, themeStyle } from './content'
+import { days, devices, kpis, lists, menu, ranges, signedIn, streams, themeStyle } from './content'
 
 // Analytics dashboard: Northstar, product analytics: a dark app shell with a sidebar, a row of KPIs that count up, a revenue panel whose range morphs both charts and a traffic panel with ranked lists.
 const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
@@ -30,6 +30,8 @@ export function mountAnalyticsDashboardPage(root: HTMLElement) {
   Object.assign(b0, { groups: menu })
   Object.assign(b0, { value: 'overview' })
   Object.assign(b0, { collapseBelow: 720 })
+  Object.assign(b0, { brand: 'Northstar' })
+  Object.assign(b0, { user: signedIn })
   const b1 = document.createElement('us-dashboard-kpis')
   Object.assign(b1, { items: kpis })
   Object.assign(b1, { heading: 'Good morning, Ada. Here’s the last 30 days.' })

@@ -4,17 +4,19 @@ import type { RevenueRange } from '@uispace/core/blocks/dashboard-revenue'
 import type { TrafficList } from '@uispace/core/blocks/dashboard-traffic'
 
 export const menu = [
-  { id: 'main', label: 'Northstar', items: [
-    { id: 'overview', label: 'Overview', icon: '◎' },
-    { id: 'revenue', label: 'Revenue', icon: '$' },
-    { id: 'audience', label: 'Audience', icon: '◐', badge: 'new' },
-    { id: 'funnels', label: 'Funnels', icon: '▽', children: [{ id: 'f-signup', label: 'Sign-up' }, { id: 'f-checkout', label: 'Checkout' }] },
+  { id: 'main', label: 'Product', items: [
+    { id: 'overview', label: 'Overview', icon: 'M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4v-5.5H9V20H5a1 1 0 0 1-1-1Z' },
+    { id: 'revenue', label: 'Revenue', icon: 'M5 6h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2ZM3 10.500h18M7 14.500h3' },
+    { id: 'audience', label: 'Audience', icon: 'M9 11.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7ZM3 19.500c.4-3.400 2.800-5.200 6-5.200s5.600 1.800 6 5.200M16 5a3.300 3.300 0 0 1 0 6.200M18 14.800c1.700.8 2.700 2.400 3 4.700', badge: 'new' },
+    { id: 'funnels', label: 'Funnels', icon: 'M4 5.500h16l-6.200 7.300V19l-3.600-2v-4.200Z', children: [{ id: 'f-signup', label: 'Sign-up' }, { id: 'f-checkout', label: 'Checkout' }] },
   ] },
   { id: 'workspace', label: 'Workspace', items: [
-    { id: 'alerts', label: 'Alerts', icon: '⚑', badge: '3' },
-    { id: 'settings', label: 'Settings', icon: '⚙' },
+    { id: 'alerts', label: 'Alerts', icon: 'M6 16.500c1.200-1.300 1.500-2.700 1.500-5.500a4.500 4.500 0 0 1 9 0c0 2.800.3 4.200 1.500 5.500ZM10 19.500a2.200 2.200 0 0 0 4 0', badge: '3' },
+    { id: 'settings', label: 'Settings', icon: 'M12 15.200a3.200 3.200 0 1 0 0-6.400 3.200 3.200 0 0 0 0 6.400ZM12 3v2.600M12 18.400V21M3 12h2.600M18.400 12H21M5.600 5.600l1.900 1.900M16.500 16.500l1.900 1.900M18.400 5.600l-1.900 1.900M7.500 16.500l-1.900 1.900' },
   ] },
 ]
+
+export const signedIn = { name: 'Ada Lovelace', detail: 'ada@northstar.io', menu: [{ id: 'profile', label: 'Profile' }, { id: 'sign-out', label: 'Log out' }] }
 
 export const kpis: Kpi[] = [
   { id: 'mrr', label: 'Monthly recurring revenue', value: 84210, prefix: '$', delta: 9.6, trend: [61, 63, 64, 66, 70, 72, 75, 77, 81, 84] },

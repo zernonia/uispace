@@ -1,0 +1,11 @@
+<script setup lang="ts">
+// Generated from registry/sidebar/sidebar.spec.mjs: edit the spec, then run `pnpm generate`.
+// The edge: drag it (or use the arrow keys) to resize, past the smallest width to collapse, double-click for the first width.
+import { useSidebarContext } from './sidebar-context'
+
+const { state } = useSidebarContext('Rail')
+</script>
+
+<template>
+  <div data-slot="sidebar-rail" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Sidebar width" :aria-valuenow="state.width" :aria-valuemin="state.minWidth" :aria-valuemax="state.maxWidth"></div>
+</template>

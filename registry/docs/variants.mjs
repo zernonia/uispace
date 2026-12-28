@@ -3,6 +3,8 @@
 // how they are generated). Data they need lives in apps/playground/src/animated/items.ts.
 // Expressions are code in every framework's template, so they stay simple: names, literals,
 // arrays and .slice() (no arrow functions, which Angular templates can't hold).
+import { app } from '../_app-page.mjs'
+
 const v = (id, name, text, rest = {}) => ({ id, name, text, ...rest })
 // A chart card's heading, for variants whose data differs from the main demo's.
 const head = (small, big, range, cls = 'scene-chart') => ({ class: cls, before: `<div class="scene-chart-head"><span><small>${small}</small><b>${big}</b></span><span class="scene-range">${range}</span></div>` })
@@ -102,7 +104,6 @@ export default {
     v('streaming', 'Streaming', 'Starts with an answer coming in: the send button becomes stop.', { state: { loading: 'true' } }),
   ],
   reasoning: [v('short', 'A short thought', 'Short reasoning settles in one line.', { imports: ['shortThought'], props: { text: 'shortThought' } })],
-  sidebar: [v('settings', 'Another page open', '`value` picks the current item.', { props: { value: "'settings'" } })],
   sources: [v('two', 'Two sources', 'Fewer sources, fewer stacked icons.', { props: { items: 'sourceLinks.slice(0, 2)' } })],
   'angle-slider': [v('hue', 'A hue', 'Steps of 5°, starting at 200°.', { scene: { class: 'scene-ring', before: '<span class="scene-who"><b>Hue</b><small>200° is a clear blue</small></span>' }, props: { value: '200', step: '5' } })],
   'animated-tooltip': [v('pair', 'Two people', 'A pair of avatars.', { props: { items: 'tooltipPeople.slice(0, 2)' } })],
@@ -200,24 +201,41 @@ export default {
     }),
   ],
   sidebar: [
-    v('parts', 'Your own layout', 'Built from parts: the groups and pages are written out, with a badge and a Projects item that unfolds; the current page is `value`.', {
+    v('floating', 'Floating', '`variant="floating"`: a card of its own over the page.', { props: { phone: "'drawer'", variant: "'floating'" }, scene: app('board') }),
+    v('inset', 'Inset', '`variant="inset"`: the sidebar lies on the ground, and the page is the card.', { imports: ['libraryGroups'], state: { page: "'Favourites'" }, props: { phone: "'drawer'", variant: "'inset'", groups: 'libraryGroups', workspaces: null, brand: "'Shoebox'", search: null, resizable: null }, scene: app('photos') }),
+    v('hidden', 'Hidden, with a peek', '`collapse="hidden"` puts it away altogether. Bring the pointer to the left edge, or rest it on the button, and it comes out for a look; press ⌘B or the button to keep it.', { props: { phone: "'drawer'", collapse: "'hidden'", collapsed: 'true', shortcut: "'mod+b'", search: null, resizable: null }, scene: app('board') }),
+    v('resizable', 'Resizable', 'Drag the edge, or focus it and use the arrow keys. Pull it past the smallest width and it folds to icons; double-click goes back.', { props: { phone: "'drawer'", resizable: 'true', width: '230', minWidth: '180', maxWidth: '340' }, events: { widthChange: '`Now ${e.width}px wide`' }, scene: app('text') }),
+    v('drill', 'Pages inside pages', '`submenu="drill"`: an item’s pages slide in over the list, with a way back. Good for settings, and for deep menus on a small screen.', { imports: ['deepGroups'], state: { page: "'Plan and billing'" }, props: { submenu: "'drill'", groups: 'deepGroups', workspaces: null, brand: "'Settings'", collapse: "'none'", user: null, search: null, resizable: null }, scene: app('form', { open: false, faces: false }) }),
+    v('groups', 'Groups that fold', '`collapsible` on a group lets people fold it away by its label; `closed` starts it folded. Icons can be pictures, and `hint` is a quiet count.', { imports: ['libraryGroups'], state: { page: "'Iceland'" }, props: { groups: 'libraryGroups', workspaces: null, brand: "'Shoebox'", user: null, search: "'Search albums'", resizable: null }, scene: app('photos', { open: false }) }),
+    v('chat', 'Channels and people', 'Pictures with a `status`, unread badges, and an `action` button that shows on hover.', { imports: ['chatGroups'], state: { page: "'launch'" }, props: { groups: 'chatGroups', variant: "'plain'", search: "'Jump to…'", user: null, resizable: null }, scene: app('chat', { open: false }) }),
+    v('links', 'Links', 'With `href` an item is a real link: it opens in a new tab like any other, and `valueChange` hands you the `href` and `preventDefault()` for your router.', { imports: ['linkGroups'], state: { page: "'Bookings'" }, props: { groups: 'linkGroups', workspaces: null, brand: "'Field Studio'", search: null, resizable: null }, events: { valueChange: '(e.preventDefault(), `Your router goes to ${e.href}`)' }, scene: app('board', { open: false }) }),
+    v('right', 'On the right', '`side="right"`, for an outline or details. Everything turns round with it: the edge, the peek, the flyouts.', { imports: ['outlineGroups'], state: { page: "'Getting there'" }, props: { phone: "'drawer'", side: "'right'", groups: 'outlineGroups', workspaces: null, brand: "'Outline'", search: null, user: null, collapse: "'hidden'", width: '210', resizable: 'true' }, scene: app('text', { side: 'right', faces: false }) }),
+    v('dark', 'Dark beside a light page', '`data-us-scheme="dark"` on the sidebar’s wrapper, or as here on the whole window.', { props: { phone: "'drawer'", variant: "'inset'", search: null, resizable: null }, scene: { ...app('photos'), attrs: 'data-slot="sidebar-layout" data-us-scheme="dark"' } }),
+    v('drawer', 'A drawer on phones', '`collapseBelow` with `phone="drawer"`: narrower than that, it waits off screen and slides over the page. Escape or a press outside puts it away.', { props: { collapseBelow: '560', phone: "'drawer'", collapse: "'hidden'", resizable: null }, scene: app('board', { phone: true, faces: false }) }),
+    v('bar', 'A bar on phones', 'Without `phone`, `collapseBelow` makes it a bar on top with a menu button.', { props: { collapseBelow: '560', search: null, user: null, workspaces: null, brand: "'Northwind'", resizable: null }, scene: app('chat', { phone: true, open: false, faces: false }) }),
+    v('card', 'On its own', 'Without a page around it, it is a card.', { props: { collapseBelow: null, search: null, resizable: null, user: null }, scene: null }),
+    v('parts', 'Your own layout', 'Built from parts: the groups and pages are written out, with a folded group, a Projects item that unfolds, and a card of your own in the footer.', {
       parts: [
-        { part: 'Header', children: [{ tag: 'span', class: 'sidebar-parts-brand', children: ['Acme'] }, 'Trigger'] },
+        { part: 'Header', children: ['Switcher', 'Trigger'] },
+        { part: 'Search', attrs: { placeholder: 'Find anything' } },
         { part: 'Nav', children: [
           { part: 'Group', attrs: { label: 'Workspace' }, children: [
-            { part: 'Item', attrs: { value: 'inbox', icon: '📬', badge: '4' }, text: 'Inbox' },
-            { part: 'Item', attrs: { value: 'calendar', icon: '📅' }, text: 'Calendar' },
+            { part: 'Item', attrs: { value: 'Inbox', icon: '📬', badge: '4' }, text: 'Inbox' },
+            { part: 'Item', attrs: { value: 'Calendar', icon: '📅', hint: 'Today' }, text: 'Calendar' },
             { part: 'Sub', attrs: { value: 'projects', label: 'Projects', icon: '🗂️' }, children: [
-              { part: 'SubItem', attrs: { value: 'roadmap' }, text: 'Roadmap' },
-              { part: 'SubItem', attrs: { value: 'launch' }, text: 'Launch' },
+              { part: 'SubItem', attrs: { value: 'Roadmap' }, text: 'Roadmap' },
+              { part: 'SubItem', attrs: { value: 'Launch' }, text: 'Launch' },
             ] },
           ] },
-          { part: 'Group', attrs: { label: 'Account' }, children: [
-            { part: 'Item', attrs: { value: 'settings', icon: '⚙️' }, text: 'Settings' },
+          { part: 'Group', attrs: { label: 'Account', collapsible: true }, children: [
+            { part: 'Item', attrs: { value: 'Settings', icon: '⚙️' }, text: 'Settings' },
           ] },
+          { part: 'Empty', text: 'No page by that name' },
         ] },
+        { part: 'Footer', children: ['<div class="sidebar-parts-card"><b>8 days left</b><span>Your trial ends on 6 January.</span><span class="sidebar-parts-meter"><i></i></span></div>'] },
+        'Rail',
       ],
-      props: { groups: null, value: "'inbox'" },
+      props: { groups: null, search: null, resizable: null, user: null }, scene: app('board', { open: false }),
     }),
   ],
   tour: [

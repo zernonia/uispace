@@ -6,6 +6,7 @@
 
   let { children, ...props }: {
     value: string
+    href?: string
     children?: Snippet
   } = $props()
 
@@ -15,5 +16,13 @@
 </script>
 
 <li>
-  <button type="button" data-slot="sidebar-sublink" aria-current={view.value === props.value ? 'page' : undefined} onclick={() => controller.select(props.value)}>{@render children?.()}</button>
+  {#if props.href}
+    <a data-slot="sidebar-sublink" href={props.href} aria-current={view.value === props.value ? 'page' : undefined} onclick={() => controller.select(props.value)}>
+      <span data-slot="sidebar-text">{@render children?.()}</span>
+    </a>
+  {:else}
+    <button type="button" data-slot="sidebar-sublink" aria-current={view.value === props.value ? 'page' : undefined} onclick={() => controller.select(props.value)}>
+      <span data-slot="sidebar-text">{@render children?.()}</span>
+    </button>
+  {/if}
 </li>

@@ -5,12 +5,12 @@
   import DashboardKpis from '@registry/svelte/dashboard-kpis.svelte'
   import DashboardRevenue from '@registry/svelte/dashboard-revenue.svelte'
   import DashboardTraffic from '@registry/svelte/dashboard-traffic.svelte'
-  import { days, devices, kpis, lists, menu, ranges, streams, themeStyle } from '../template-content/analytics-dashboard'
+  import { days, devices, kpis, lists, menu, ranges, signedIn, streams, themeStyle } from '../template-content/analytics-dashboard'
 </script>
 
 <div data-slot="template-page">
   <main data-template="analytics-dashboard" data-us="" data-us-scheme="dark" data-template-layout="app" style={themeStyle}>
-    <aside data-slot="template-aside"><Sidebar groups={menu} value={'overview'} collapseBelow={720} /></aside>
+    <aside data-slot="template-aside"><Sidebar groups={menu} value={'overview'} collapseBelow={720} brand={'Northstar'} user={signedIn} /></aside>
     <div data-slot="template-main">
       <div data-slot="template-section"><DashboardKpis items={kpis} heading={'Good morning, Ada. Here’s the last 30 days.'} /></div>
       <div data-slot="template-section"><DashboardRevenue heading={'Revenue'} series={streams} ranges={ranges} range={'30d'} /></div>

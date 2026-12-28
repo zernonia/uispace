@@ -162,6 +162,10 @@ const PRIMS = {
   PopoverContent: { mod: 'popover', ng: ['div', '*uiPopoverContent'], web: ['ui-popover-content'] },
   PopoverClose: { mod: 'popover', ng: ['button', 'uiPopoverClose'], web: ['ui-popover-close', 'button'] },
   PopoverTitle: { mod: 'popover', ng: ['h2', 'uiPopoverTitle'], web: ['ui-popover-title'] },
+  Menu: { mod: 'menu', ng: ['ng-container', 'uiMenu'], web: ['ui-menu'] },
+  MenuTrigger: { mod: 'menu', ng: ['button', 'uiMenuTrigger'], web: ['ui-menu-trigger', 'button'] },
+  MenuContent: { mod: 'menu', ng: ['div', '*uiMenuContent'], web: ['ui-menu-content'] },
+  MenuItem: { mod: 'menu', ng: ['div', 'uiMenuItem'], web: ['ui-menu-item'] },
   RadioGroup: { mod: 'radio', ng: ['div', 'uiRadioGroup'], web: ['ui-radio-group'] },
   Radio: { mod: 'radio', ng: ['button', 'uiRadio'], web: ['ui-radio'] },
   RadioIndicator: { mod: 'radio', ng: ['span', 'uiRadioIndicator'], web: ['ui-radio-indicator'] },
@@ -584,12 +588,13 @@ function angular(spec) {
       const p = primParts(n)
       const [tag, dir] = primOf(n).ng
       if (tag === 'ng-container' && (p.attrs.length || p.binds.length)) throw new Error(`prim('${n.name}'): Angular puts it on <ng-container>, which takes no attributes`)
-      const ev = (v) => attrEsc(x(v).replace(/\$value\b/g, '$any($event)'))
+      // A menu's action hands over an object in Angular, the value itself elsewhere.
+      const ev = (v, k) => attrEsc(x(v).replace(/\$value\b/g, k === 'action' ? '$any($event).value' : '$any($event)'))
       const own = f.attrs({ attrs: p.attrs, binds: p.binds, events: [], vars: p.vars })
       const head = dir.startsWith('*')
         ? [(p.props.length || p.bound.length) ? `${dir}="{ ${[...p.props.map(([k, v]) => `${k}: '${v.replace(/'/g, "\\'")}'`), ...p.bound.map(([k, v]) => `${k}: ${x(v)}`)].join(', ')} }"` : dir]
         : [dir, ...p.props.map(([k, v]) => `${k}="${attrEsc(v)}"`), ...p.bound.map(([k, v]) => `[${k}]="${attrEsc(x(v))}"`)]
-      const open = [tag, ...head, ...own, ...p.events.map(([k, v]) => `(${k})="${ev(v)}"`)].join(' ')
+      const open = [tag, ...head, ...own, ...p.events.map(([k, v]) => `(${k})="${ev(v, k)}"`)].join(' ')
       return wrapTag(tag, open, primKids(n, f))
     },
   }
@@ -979,9 +984,8 @@ const tidy = (code) => pruneImports(pruneState(pruneWeb(pruneAngular(code))))
 // Components put it on a host that lays out as `display: contents`, so they pass it on.
 // `data-us` says that a part is uispace's: on every root, and on the popups a component opens
 // elsewhere in the page. The scoped theme (scripts/scope-theme.mjs) applies only inside them.
-const PORTALS = new Set(['PopoverContent'])
+const PORTALS = new Set(['PopoverContent', 'MenuContent'])
 function marked(spec) {
-  if (spec.role === 'part') return spec
   const walk = (n) => {
     if (Array.isArray(n)) return n.map(walk)
     if (!n || typeof n !== 'object') return n
@@ -989,6 +993,7 @@ function marked(spec) {
     return n.t === 'prim' && PORTALS.has(n.name) ? { ...next, props: { ...n.props, 'data-us': '' } } : next
   }
   const template = walk(spec.template)
+  if (spec.role === 'part') return { ...spec, template }
   return { ...spec, template: template?.t === 'el' ? { ...template, props: { ...template.props, 'data-us': '' } } : template }
 }
 const HOST_CLASS = { react: 'props.className', svelte: 'className', solid: 'props.class', angular: 'props.hostClass', web: '(this.className || undefined)' }

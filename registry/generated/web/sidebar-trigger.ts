@@ -1,5 +1,5 @@
 // Generated from registry/sidebar/sidebar.spec.mjs: edit the spec, then run `pnpm generate`.
-// Collapses the sidebar to icons, and back.
+// Collapses the sidebar, and brings it back.
 // <us-sidebar-trigger>: a part of <us-sidebar-root>, which it shares the controller with.
 import { attr } from '@uispace/web/render'
 import type { SidebarRootElement } from './sidebar-root'
@@ -22,6 +22,7 @@ export class SidebarTriggerElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'aria-label', state.toggleLabel)
+      attr(n0, 'data-tip', state.toggleLabel)
       attr(n0, 'aria-expanded', state.expanded ? 'true' : 'false')
     }
     // Placed first, so a part that is only a condition (shown while open) has a parent to draw into.

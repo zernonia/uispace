@@ -1,31 +1,46 @@
 // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
-import { SidebarHeader, SidebarTrigger, SidebarNav, SidebarGroup, SidebarItem, SidebarSub, SidebarSubItem, SidebarRoot } from '@registry/solid/sidebar-parts'
+import { createSignal } from 'solid-js'
+import { SidebarHeader, SidebarSwitcher, SidebarTrigger, SidebarSearch, SidebarNav, SidebarGroup, SidebarItem, SidebarSub, SidebarSubItem, SidebarEmpty, SidebarFooter, SidebarRail, SidebarRoot } from '@registry/solid/sidebar-parts'
 import { useLog } from '../../components/solid/log'
-import { sidebarGroups } from '../items'
+import { appGroups, appSpaces, appUser } from '../items'
 
 export function Example() {
   const log = useLog()
+  const [page, setPage] = createSignal('Inbox')
   return (
-    <SidebarRoot value={'inbox'} onValueChange={(e) => log(`Opened ${e.value}`)}>
-      <SidebarHeader>
-        <span class="sidebar-parts-brand">
-          Acme
-        </span>
-        <SidebarTrigger />
-      </SidebarHeader>
-      <SidebarNav>
-        <SidebarGroup label="Workspace">
-          <SidebarItem value="inbox" icon="📬" badge="4">Inbox</SidebarItem>
-          <SidebarItem value="calendar" icon="📅">Calendar</SidebarItem>
-          <SidebarSub value="projects" label="Projects" icon="🗂️">
-            <SidebarSubItem value="roadmap">Roadmap</SidebarSubItem>
-            <SidebarSubItem value="launch">Launch</SidebarSubItem>
-          </SidebarSub>
-        </SidebarGroup>
-        <SidebarGroup label="Account">
-          <SidebarItem value="settings" icon="⚙️">Settings</SidebarItem>
-        </SidebarGroup>
-      </SidebarNav>
-    </SidebarRoot>
+    <div class="demo-scene scene-app" data-slot="sidebar-layout">
+      <SidebarRoot value={page()} workspaces={appSpaces} collapseBelow={480} onValueChange={(e) => { setPage(e.value); log(`Opened ${e.value}`) }} onWorkspaceChange={(e) => log(`Moved to ${e.value}`)} onAction={(e) => log(`Chose ${e.value}`)}>
+        <SidebarHeader>
+          <SidebarSwitcher />
+          <SidebarTrigger />
+        </SidebarHeader>
+        <SidebarSearch placeholder="Find anything" />
+        <SidebarNav>
+          <SidebarGroup label="Workspace">
+            <SidebarItem value="Inbox" icon="📬" badge="4">Inbox</SidebarItem>
+            <SidebarItem value="Calendar" icon="📅" hint="Today">Calendar</SidebarItem>
+            <SidebarSub value="projects" label="Projects" icon="🗂️">
+              <SidebarSubItem value="Roadmap">Roadmap</SidebarSubItem>
+              <SidebarSubItem value="Launch">Launch</SidebarSubItem>
+            </SidebarSub>
+          </SidebarGroup>
+          <SidebarGroup label="Account" collapsible>
+            <SidebarItem value="Settings" icon="⚙️">Settings</SidebarItem>
+          </SidebarGroup>
+          <SidebarEmpty>No page by that name</SidebarEmpty>
+        </SidebarNav>
+        <SidebarFooter>
+          <div class="sidebar-parts-card"><b>8 days left</b><span>Your trial ends on 6 January.</span><span class="sidebar-parts-meter"><i></i></span></div>
+        </SidebarFooter>
+        <SidebarRail />
+      </SidebarRoot>
+      <div data-slot="sidebar-main" class="app-main"><header class="app-top"><b>{page()}</b><span class="app-who"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&amp;fit=crop&amp;w=64&amp;h=64&amp;q=75&amp;crop=faces" alt="" width="32" height="32" /><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&amp;fit=crop&amp;w=64&amp;h=64&amp;q=75&amp;crop=faces" alt="" width="32" height="32" /><img src="https://images.unsplash.com/photo-1627161683077-e34782c24d81?auto=format&amp;fit=crop&amp;w=64&amp;h=64&amp;q=75&amp;crop=faces" alt="" width="32" height="32" /></span></header>
+      <div class="app-cards">
+      <div><img src="https://images.unsplash.com/photo-1504829857797-ddff29c27927?auto=format&amp;fit=crop&amp;w=360&amp;h=240&amp;q=75" alt="" width="360" height="240" /><b>Harbour site</b><span>Photos in, copy due Thursday</span></div>
+      <div><img src="https://images.unsplash.com/photo-1585208798174-6cedd86e019a?auto=format&amp;fit=crop&amp;w=360&amp;h=240&amp;q=75" alt="" width="360" height="240" /><b>Lisbon guide</b><span>12 of 18 stops written</span></div>
+      <div><img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&amp;fit=crop&amp;w=360&amp;h=240&amp;q=75" alt="" width="360" height="240" /><b>Kyoto tours</b><span>Waiting for the guide</span></div>
+      <div><img src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&amp;fit=crop&amp;w=360&amp;h=240&amp;q=75" alt="" width="360" height="240" /><b>Surf school</b><span>Bookings open Monday</span></div>
+      </div></div>
+    </div>
   )
 }

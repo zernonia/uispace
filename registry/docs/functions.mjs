@@ -357,5 +357,12 @@ splitTime(90_061_000).hours // → 1` },
 flipsFor(98, 103, 0) // → 5
 flipsFor(98, 103, 1) // → 1` },
   ],
+  sidebar: [
+    { name: 'sidebarIcon', sig: '(icon?: string) => { path, src, text }', text: 'How the sidebar reads an icon: the path of a 24 × 24 line icon, a picture’s address, or text such as an emoji. For drawing the same icons elsewhere, a page’s heading say.', code: `import { sidebarIcon } from '@uispace/core/sidebar'
+
+sidebarIcon('M4 7h16').path // → 'M4 7h16'
+sidebarIcon('/faces/ada.jpg').src // → '/faces/ada.jpg'
+sidebarIcon('📬').text // → '📬'` },
+  ],
 }
 export default F

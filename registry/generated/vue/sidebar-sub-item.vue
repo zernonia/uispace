@@ -3,7 +3,7 @@
 // A page inside a Sub. Its children are the label.
 import { useSidebarContext } from './sidebar-context'
 
-const props = defineProps<{ value: string }>()
+const props = defineProps<{ value: string; href?: string }>()
 defineSlots<{ default?(props: {  }): unknown }>()
 
 const { controller, state } = useSidebarContext('SubItem')
@@ -11,10 +11,23 @@ const { controller, state } = useSidebarContext('SubItem')
 
 <template>
   <li>
-    <button type="button" data-slot="sidebar-sublink" :aria-current="state.value === props.value ? 'page' : undefined" @click="controller.select(props.value)">
-      <slot>
+    <template v-if="props.href">
+      <a data-slot="sidebar-sublink" :href="props.href" :aria-current="state.value === props.value ? 'page' : undefined" @click="controller.select(props.value)">
+        <span data-slot="sidebar-text">
+          <slot>
 
-      </slot>
-    </button>
+          </slot>
+        </span>
+      </a>
+    </template>
+    <template v-else>
+      <button type="button" data-slot="sidebar-sublink" :aria-current="state.value === props.value ? 'page' : undefined" @click="controller.select(props.value)">
+        <span data-slot="sidebar-text">
+          <slot>
+
+          </slot>
+        </span>
+      </button>
+    </template>
   </li>
 </template>

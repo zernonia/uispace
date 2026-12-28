@@ -49,7 +49,7 @@
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}
   <div data-slot="docs-navigator-grid">
-    <Sidebar groups={view.groups} value={view.value} onvaluechange={($event) => controller.go($event.value)} />
+    <Sidebar collapse="none" groups={view.groups} value={view.value} onvaluechange={($event) => controller.go($event.value)} />
     <article data-slot="docs-navigator-page" aria-live="polite">
       <Breadcrumb items={view.crumbs} />
       <h3>{view.title}</h3>
