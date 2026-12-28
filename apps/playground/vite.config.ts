@@ -5,6 +5,7 @@ import { svelte } from '@sveltejs/vite-plugin-svelte'
 import solid from '@solidjs/vite-plugin'
 import { fileURLToPath } from 'node:url'
 import { angularJitSignals } from './vite-angular-jit.ts'
+import { lucideAngular } from './vite-lucide-angular.ts'
 
 export default defineConfig({
   base: './',
@@ -17,6 +18,7 @@ export default defineConfig({
     dedupe: ['react', 'react-dom', 'vue', 'svelte', 'solid-js', '@solidjs/web', '@angular/core', '@angular/common', '@uispace/core', '@uispace/maps', '@uispace/web', '@uispace/scenes', '@uispace/pro', 'three', '@ui-sdk/core', '@ui-sdk/react', '@ui-sdk/vue', '@ui-sdk/svelte', '@ui-sdk/solid', '@ui-sdk/angular', '@ui-sdk/web'],
   },
   plugins: [
+    lucideAngular(),
     angularJitSignals(/registry\/(pro\/)?generated\/angular\/.*\.ts$/),
     vue(),
     react({ include: [/src\/(motion|gestures|components|animated|utils)\/react\/.*\.tsx$/, /registry\/(pro\/)?generated\/react\/.*\.tsx$/] }),
