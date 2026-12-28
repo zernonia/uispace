@@ -90,7 +90,7 @@ export default {
     a11y: ['The map is a labelled group with the count of points; the legend repeats the count and what the colours mean as text.', 'Points open a labelled card that closes with Escape; the zoom and fit buttons are labelled.'],
     keys: [['Tab', 'Move through the buttons'], ['+ / −', 'Zoom (MapLibre’s own keys, once the map is focused)'], ['Escape', 'Close the card']],
     props: { points: ['', 'Places: `id`, `label`, `lng`, `lat` and a `value` that weights their heat.'], center: ['', '`[longitude, latitude]` to start at.'], zoom: ['1.2', 'The zoom level to start at.'], globe: ['false', 'Draws the map as a globe instead of flat.'], radius: ['18', 'Pixels each point spreads its heat over; it grows as you zoom in.'], label: ["'Points'", 'What the points are, for the count and labels.'], format: FORMAT, mapStyle: STYLE },
-    faq: [['Isn’t the heat a gradient?', 'Yes, on purpose: density is continuous, so the heat blends five theme colours (`--us-map-heat-1` to `-5`). The legend shows them as steps.'], ...TILES_FAQ],
+    faq: [['What data does the heat map take?', 'A list of points, each with an `id`, a `label`, `lng`, `lat` and a `value` that weights its heat. [How to add a heat map](/guides/heat-map/) loads a live feed into one.'], ['Is there a heatmap for dates instead of places?', 'Yes: the [calendar heatmap](/c/heatmap-chart/) shades a grid of days, like a contribution graph.'], ['Isn’t the heat a gradient?', 'Yes, on purpose: density is continuous, so the heat blends five theme colours (`--us-map-heat-1` to `-5`). The legend shows them as steps.'], ...TILES_FAQ],
     pairs: ['card', 'stats-cards', 'bar-list'],
     related: ['cluster-map', 'dot-map', 'globe-map', 'choropleth-map'],
   },

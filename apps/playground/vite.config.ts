@@ -21,10 +21,10 @@ export default defineConfig({
     lucideAngular(),
     angularJitSignals(/registry\/(pro\/)?generated\/angular\/.*\.ts$/),
     vue(),
-    react({ include: [/src\/(motion|gestures|components|animated|utils|forms)\/react\/.*\.tsx$/, /registry\/(pro\/)?generated\/react\/.*\.tsx$/] }),
+    react({ include: [/src\/(motion|gestures|components|animated|utils|forms|guides)\/react\/.*\.tsx$/, /registry\/(pro\/)?generated\/react\/.*\.tsx$/] }),
     svelte(),
     // @ui-sdk/solid ships JSX (.jsx in dist), so Solid's compiler must see it too.
-    solid({ include: [/apps\/playground\/src\/(motion|gestures|components|animated|utils|forms)\/solid\//, /registry\/(pro\/)?generated\/solid\/.*\.tsx$/, /@ui-sdk\/solid\/dist\/.*\.jsx$/, /@formisch\/solid\/dist\/.*\.jsx$/], exclude: [] }),
+    solid({ include: [/apps\/playground\/src\/(motion|gestures|components|animated|utils|forms|guides)\/solid\//, /registry\/(pro\/)?generated\/solid\/.*\.tsx$/, /@ui-sdk\/solid\/dist\/.*\.jsx$/, /@formisch\/solid\/dist\/.*\.jsx$/], exclude: [] }),
   ],
   build: {
     target: 'es2022',

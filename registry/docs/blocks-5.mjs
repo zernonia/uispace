@@ -136,10 +136,11 @@ export default {
     related: ['steps', 'log-viewer', 'status'],
   }),
   'kanban-board': b({
-    intro: ['A project board: the people on it, a count per column and a bar of how much is done, above the kanban. Moving a card updates the counts and says what moved.'],
+    intro: ['A project board: the people on it, a count per column and a bar of how much is done, above the kanban. Moving a card updates the counts and says what moved.', 'Want only the columns and the dragging? That is the [Kanban](/c/kanban/) component this block is built on.'],
     a11y: ['The kanban keeps its keyboard moves; the last move is a polite live region.'],
     props: { ...HEAD, columns: ['', 'Kanban columns; the last one counts as done.'], people: ['[]', 'Avatars for the board.'] },
     events: { move: 'When a card moves, with its title and the columns.' },
+    faq: [['How is progress worked out?', 'The last column counts as done, and the bar is the share of cards in it.'], ['How do I save where a card was moved?', 'Listen to `move` and send it to your server. [How to build a kanban board](/guides/kanban-board/) keeps one between visits.']],
     pairs: ['sidebar', 'calendar-planner'],
     related: ['kanban', 'avatar-stack'],
   }),

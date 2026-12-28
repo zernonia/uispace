@@ -1,0 +1,10 @@
+.board { display: grid; gap: 16px; width: 100%; }
+.board-add { display: flex; gap: 8px; max-width: 24rem; }
+.board-add input { flex: 1; min-width: 0; }
+
+.quakes { width: 100%; }
+.quakes [data-slot="heatmap-map"] { width: 100%; max-width: none; }
+
+.find-us { width: 100%; }
+.find-us [data-block] { padding: 0; }
+.find-us > p { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }

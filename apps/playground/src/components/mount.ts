@@ -41,8 +41,20 @@ const forms: Record<Framework, Record<string, () => Promise<any>>> = {
   web: import.meta.glob('../forms/web/*.ts'),
 }
 
+// The guides' examples (site: /guides/), each a small app around one component.
+export const GUIDES = 'guide--'
+const guides: Record<Framework, Record<string, () => Promise<any>>> = {
+  react: import.meta.glob('../guides/react/*.tsx'),
+  vue: import.meta.glob('../guides/vue/*.vue'),
+  svelte: import.meta.glob('../guides/svelte/*.svelte'),
+  solid: import.meta.glob('../guides/solid/*.tsx'),
+  angular: import.meta.glob('../guides/angular/*.ts'),
+  web: import.meta.glob('../guides/web/*.ts'),
+}
+
 /** The loader for one example (a uispace component's demo, or a UI SDK primitive's example). */
 export function loader(fw: Framework, name: string) {
+  if (name.startsWith(GUIDES)) return guides[fw][`../guides/${fw}/${name}.${EXT[fw]}`]
   if (name.startsWith(FORMS)) return forms[fw][`../forms/${fw}/${name}.${EXT[fw]}`]
   return ANIMATED.includes(name.split("--")[0]) ? animated[fw][`../animated/${fw}/${name}.${EXT[fw]}`] : modules[fw][`./${fw}/${name}.${EXT[fw]}`]
 }

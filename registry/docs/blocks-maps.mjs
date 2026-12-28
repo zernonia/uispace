@@ -78,6 +78,7 @@ export default {
     a11y: ['The search is a labelled search field; the count of matches is a status line, so it is announced as you type.', 'Stores are buttons with `aria-pressed`; open or closed is written, not only coloured. The map markers are named buttons.', RM],
     props: { ...HEAD, stores: ['', 'Stores: `id`, `name`, `address`, `lng`, `lat`, `opens` and `closes` (hours, 7.5 = 7:30), and optional `tags`.'], query: ["''", 'A search to start with.'], selected: ['', 'The store open at first.'] },
     events: { select: 'When a store is chosen, with its `id`.' },
+    faq: [['Can it show the nearest store first?', 'Yes. The list keeps the order you pass, so sort `stores` by distance from the visitor. [How to build a store locator](/guides/store-locator/) does it with the browser’s location.'], ['Does it look up a postcode?', 'No. The search matches the names, addresses and tags of the stores you pass. Turn a postcode into coordinates on your server, then sort by distance.']],
     pairs: ['contact-split', 'events-list'],
     related: ['tile-map', 'input-group', 'data-list'],
   }, true),
