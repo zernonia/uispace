@@ -305,7 +305,7 @@ north.mark.startsWith('M') // → true
 atlas.src // → '/atlas.svg'` },
   ],
   'photo-editor': [
-    { name: 'renderPhoto', sig: '(photo, edits: PhotoEdits, options?: { maxSize? }) => HTMLCanvasElement', text: 'Draws a photo with its edits at full size, or no larger than `maxSize`. Use it to apply saved edits to the original, or the same filter to a batch. Runs in the browser.', code: `import { noEdits, renderPhoto } from '@uispace/core/photo-editor'
+    { name: 'renderPhoto', dom: true, sig: '(photo, edits: PhotoEdits, options?: { maxSize? }) => HTMLCanvasElement', text: 'Draws a photo with its edits at full size, or no larger than `maxSize`. Use it to apply saved edits to the original, or the same filter to a batch. Runs in the browser.', code: `import { noEdits, renderPhoto } from '@uispace/core/photo-editor'
 
 const photo = document.querySelector('img')!
 const canvas = renderPhoto(photo, { ...noEdits(), filter: 'mono' }, { maxSize: 1600 })

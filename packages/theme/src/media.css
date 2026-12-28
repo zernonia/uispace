@@ -652,7 +652,7 @@
     border-radius: 14px;
 
     & [data-slot="media-upload-picture"] { aspect-ratio: 1; margin: 6px 0 6px 6px; width: 46px; border-radius: 9px; }
-    & [data-slot="media-upload-paper"] { width: 28px; height: 34px; padding-bottom: 5px; border-radius: 5px 11px 5px 5px; font-size: 0.5rem; }
+    & [data-slot="media-upload-paper"] { translate: -4px -4px; width: 26px; height: 32px; padding-bottom: 6px; border-radius: 5px 11px 5px 5px; font-size: 0.5rem; }
     & [data-slot="media-upload-ring"] { width: 30px; height: 30px; }
     & [data-slot="media-upload-tick"] { right: 3px; bottom: 3px; width: 18px; height: 18px; & [data-icon] { width: 11px; height: 11px; } }
     & [data-slot="media-upload-film"] { left: 3px; bottom: 3px; width: 18px; height: 18px; & [data-icon] { width: 8px; height: 8px; } }
@@ -725,7 +725,7 @@
     }
     &[data-idle] { width: 0; opacity: 0; }
   }
-  [data-slot="flip-counter-sign"] { display: block; padding-top: 0.3em; text-align: center; }
+  [data-slot="flip-counter-sign"] { display: block; padding-top: 0.2em; text-align: center; }
 
   [data-slot="flip-counter-cell"] {
     position: relative;
