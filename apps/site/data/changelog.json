@@ -3,6 +3,24 @@
   "date": "2026-12-28",
   "notes": [
    {
+    "text": "Share picture for the Forms page",
+    "kind": "improved",
+    "pro": false,
+    "commit": "c336c41"
+   },
+   {
+    "text": "Forms page: seven more libraries running, which one to pick per framework, schemas compared, and every form control in a level masonry wall",
+    "kind": "improved",
+    "pro": false,
+    "commit": "0d06b3a"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "222bb2a"
+   },
+   {
     "text": "Share pictures for the guides",
     "kind": "improved",
     "pro": false,
