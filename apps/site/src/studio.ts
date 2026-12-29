@@ -88,7 +88,7 @@ export function mountStudio(view: HTMLElement, o: { mount: (el: HTMLElement, slu
     if (mine !== turn) return
     if (now === 'parts') {
       const { masonry } = await import('@uispace/core/masonry')
-      if (mine === turn) for (const s of panes) { const laid = masonry(s, { columnWidth: 226, maxColumns: 4, gap: 14, pack: 'level' }); stops.push(() => laid.destroy()) }
+      if (mine === turn) for (const s of panes) { const laid = masonry(s, { columnWidth: 272, maxColumns: 3, gap: 14, pack: 'level' }); stops.push(() => laid.destroy()) }
     }
   }
 
@@ -146,7 +146,7 @@ export function mountStudio(view: HTMLElement, o: { mount: (el: HTMLElement, slu
   addEventListener('hashchange', hash)
 
   // One pane at a time where there is only room for one.
-  if (matchMedia('(max-width: 860px)').matches) segs.scheme.value = $('[data-ts-stages]').dataset.show = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
+  if (matchMedia('(max-width: 1380px)').matches) segs.scheme.value = $('[data-ts-stages]').dataset.show = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
   show()
   void fill()
   return { stop() { turn++; clearTimeout(later); removeEventListener('hashchange', hash); empty() }, refill: () => void fill() }

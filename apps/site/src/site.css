@@ -10889,6 +10889,7 @@ html[data-fw="web"] [data-fw-row="web"]):is(a) { background: var(--us-selected-b
 .ts-side { display: grid; gap: 20px; }
 .ts-field {
   display: grid;
+  align-content: start;
   gap: 8px;
   min-width: 0;
 
@@ -10997,6 +10998,7 @@ html[data-fw="web"] [data-fw-row="web"]):is(a) { background: var(--us-selected-b
   &[data-bare] { padding: 0; border: 0; background: none; box-shadow: none; }
   &[data-bare] > .frame > * { max-width: none; width: 100%; }
 }
+.ts-item [data-slot="tabs-list"] { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 .ts-take {
   position: sticky;
   bottom: 16px;
@@ -11016,12 +11018,15 @@ html[data-fw="web"] [data-fw-row="web"]):is(a) { background: var(--us-selected-b
 
   & > span { width: 1px; height: 22px; background: var(--line); }
 }
-@media (max-width: 1180px) {
+@media (max-width: 1380px) {
+  .ts-stages { grid-template-columns: minmax(0, 1fr); }
+  .ts-take { gap: 6px; & svg, & > span { display: none; } & button { padding-inline: 11px; font-size: 13px; } }
+}
+@media (max-width: 1080px) {
   .ts-body { grid-template-columns: minmax(0, 1fr); }
   .ts-side { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
 }
 @media (max-width: 860px) {
-  .ts-stages { grid-template-columns: minmax(0, 1fr); }
   .ts-presets { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 200px; margin-inline: -20px; padding: 2px 20px; overflow-x: auto; scrollbar-width: none; }
   .ts-take { position: static; & > span { display: none; } }
 }
