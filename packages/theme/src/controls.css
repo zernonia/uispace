@@ -454,6 +454,7 @@
     &:is([data-checked], [data-indeterminate]) {
       border-color: color-mix(in oklab, var(--ui-primary) 80%, black);
       background: var(--ui-primary);
+      box-shadow: var(--us-shadow-sm);
     }
   }
 

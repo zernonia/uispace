@@ -35,6 +35,8 @@
     &:has([data-checked]) {
       border-color: transparent;
       background: color-mix(in oklab, var(--ui-primary) 12%, var(--us-raised));
+      /* A tint is flat: the raised card's white top edge shows on it as a stray line. */
+      box-shadow: none;
     }
   }
 
@@ -68,6 +70,7 @@
     &:has([data-checked]) {
       border-color: transparent;
       background: color-mix(in oklab, var(--ui-primary) 12%, var(--us-raised));
+      box-shadow: none;
     }
 
     & [data-slot="hint"] {

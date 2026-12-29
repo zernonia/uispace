@@ -1557,6 +1557,7 @@
     [data-picked] > & {
       border-color: transparent;
       background: color-mix(in oklab, var(--ui-primary) 15%, var(--us-raised));
+      box-shadow: var(--us-shadow-sm);
       color: var(--us-primary-ink);
 
       & small {
