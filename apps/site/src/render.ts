@@ -233,11 +233,6 @@ export async function meta(catalog: Entry[], route: Route): Promise<{ title: str
     : { title: 'uispace · Animated UI for every framework', description: `${count} animated components and blocks for React, Vue, Svelte, Solid, Angular and Web Components. Open source: copy them in and make them yours.` }
 }
 
-/** First visit, framework never chosen: which one the preview shows, with the six to pick from.
- *  In the page from the start, so nothing moves when it shows (index.html sets data-fw-new). */
-const fwNudge = () => `<div class="fw-nudge" role="region" aria-label="Choose your framework"><div class="fw-nudge-in"><p class="fw-nudge-text">Showing <b>React</b>. Using another framework?</p><span class="fw-nudge-picks">${(Object.keys(FRAMEWORK_LABELS) as (keyof typeof FRAMEWORK_LABELS)[]).map((f) =>
-  `<button type="button" class="fw-nudge-pick" data-fw-pick="${f}" aria-pressed="${f === 'react'}" title="${FRAMEWORK_LABELS[f]}"><span class="fw-logo" data-lit style="--fw:${FW_COLORS[f]}">${fwMark(f)}</span><span data-slot="sr-only">${FRAMEWORK_LABELS[f]}</span></button>`).join('')}</span><button type="button" class="fw-nudge-close" aria-label="Dismiss">${icon('close')}</button></div></div>`
-
 /** A uispace segmented control (UI SDK's, styled and animated by @uispace/theme): the site uses
  *  the same primitives it documents. Each item keeps a data attribute for the page script. */
 export const seg = (label: string, attr: string, items: [value: string, text: string, ic?: IconName][], value = items[0][0], cls = '') =>
@@ -619,7 +614,6 @@ export function detail(catalog: Entry[], slug: string, d?: Doc, fw?: string) {
       ${seg('View', 'view', [['preview', 'Preview', 'eye'], ['code', 'Code', 'code']])}
       ${d?.live ? `<button type="button" class="customize-toggle" data-slot="button" data-size="sm" data-customize aria-pressed="false" aria-controls="customize-panel">${icon('props')}Edit props</button>` : ''}
     </div>
-    ${fwNudge()}
     <div class="drafted"><section class="stage" data-view="preview">
       <div class="stage-preview" data-stage${reserve(e)}></div>
       <aside class="customize" id="customize-panel" data-customize-panel aria-label="Props" hidden></aside>

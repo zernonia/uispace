@@ -108,8 +108,6 @@ const setFw = (next: Framework) => {
   setCookie('us-fw', next)
   trackFw(next)
   sendPick(next, (FRAMEWORKS as readonly string[]).includes(before ?? '') ? (before as Framework) : null)
-  for (const n of document.querySelectorAll('.fw-nudge')) n.dispatchEvent(new Event('fw-chosen'))
-  if (!document.querySelector('.fw-nudge')) delete document.documentElement.dataset.fwNew
 }
 if (document.documentElement.dataset.fw !== fw) document.documentElement.dataset.fw = fw
 // Reading the accent makes the browser lay out the whole page: at the start that waits until it is idle.
@@ -142,7 +140,7 @@ async function pageMarkdown(slug: string, f: Framework = fw) {
 }
 
 function changeFw(next: Framework) {
-  // Choosing the one already showing still counts as a choice (remembered, counted, nudge closed).
+  // Choosing the one already showing still counts as a choice (remembered, counted).
   if (next === fw) return setFw(next)
   setFw(next)
   syncFwButtons()
@@ -487,30 +485,7 @@ async function copyText(text: string) {
 
 // ---------------------------------------------------------------- pages
 
-/** First visit, framework never chosen: a one-time bar over the component's preview saying which
- *  framework it shows, with the six to pick from. Gone for good once they pick (here or anywhere)
- *  or close it. */
-function fwNudge(root: HTMLElement) {
-  // In the page from the start (render.ts), shown by index.html's script on a first visit.
-  const bar = root.querySelector<HTMLElement>('.fw-nudge')
-  if (!bar || document.documentElement.dataset.fwNew === undefined) return
-  bar.querySelector('b')!.textContent = FRAMEWORK_LABELS[fw]
-  let gone = false
-  const close = (how: string) => {
-    if (gone) return
-    gone = true
-    try { localStorage.setItem('us-fw-nudge', '1') } catch {}
-    track(`fw_nudge_${how}`)
-    bar.dataset.leaving = ''
-    setTimeout(() => { bar.remove(); delete document.documentElement.dataset.fwNew }, 450)
-  }
-  bar.addEventListener('fw-chosen', () => close('pick'))
-  bar.querySelector('.fw-nudge-close')!.addEventListener('click', () => close('close'))
-  track('fw_nudge_shown')
-}
-
 function enhanceDetail(root: HTMLElement) {
-  fwNudge(root)
   const slug = root.dataset.slug!
   const pro = root.dataset.pro === 'true'
   const stage = $('[data-stage]', root)!
