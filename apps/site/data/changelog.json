@@ -3,6 +3,18 @@
   "date": "2026-12-29",
   "notes": [
    {
+    "text": "One focus look for every field, the primary colour where a fixed blue stood, autofill keeps the field's shape, and the theme panel shows the framework's colour",
+    "kind": "fixed",
+    "pro": false,
+    "commit": "3b08032"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "7876465"
+   },
+   {
     "text": "Site: one framework picker on screen at a time",
     "kind": "improved",
     "pro": false,
