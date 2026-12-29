@@ -357,7 +357,11 @@ export function createSidebar(options: SidebarOptions) {
     if (rail()) {
       // As icons a press brings the sub-menu out beside it, and goes into it.
       const link = $$(slot('item')).find((l) => l.dataset.value === id)?.querySelector<HTMLElement>(slot('link'))
-      if (!link) return
+      // A sidebar copied before 0.7 doesn't name its rows in the DOM: it opens instead.
+      if (!link) {
+        open.add(id)
+        return setCollapsed(false)
+      }
       flyFrom(link)
       link.closest(slot('item'))?.querySelector<HTMLElement>(slot('sublink'))?.focus({ preventScroll: true })
       return
