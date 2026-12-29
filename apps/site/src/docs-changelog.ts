@@ -14,6 +14,26 @@ type Day = { date: string; notes: { text: string; kind: 'new' | 'improved' | 'fi
 type Release = { version: string; date: string; summary: string; upgrade: [string, string][]; highlights: string[] }
 export const RELEASES: Release[] = [
   {
+    version: '0.7.0',
+    date: '2026-12-29',
+    summary: 'A sidebar you can build a whole app around, and flatter, cleaner form controls.',
+    upgrade: [
+      ['Update core and theme together', 'The new sidebar needs both `@uispace/core` and `@uispace/theme` at 0.7.0.'],
+      ['Look at your forms', 'Their look has changed with the theme: fields have no inner shadow, ticked checkboxes and radios are one solid shape, and a picked option card has a soft border in your primary colour. Nothing in your code has to change.'],
+      ['If you use the sidebar', 'The one you copied keeps working. To get the new features, add it again. Its name at the top is now the `brand` prop, which is empty until you set it.'],
+    ],
+    highlights: [
+      'Sidebar, new looks: plain, floating, inset, on the right, dark, or a card on its own.',
+      'Sidebar, out of the way: it folds to icons whose names and sub-menus come out beside them, or hides and peeks back when the pointer reaches the edge. On a phone it is a drawer or a bar.',
+      'Sidebar, more to it: a draggable edge, search, workspaces, an account menu, groups that fold, sub-menus that slide in, line icons, real links and shortcut hints.',
+      'Sidebar as 14 parts, for a layout of your own.',
+      'Inputs, selects and other fields are flat.',
+      'Checkbox and radio: one solid shape when on, with the mark in the middle.',
+      'Media upload: the tick on a finished file is your primary colour.',
+      'Fixed: the password input lost its show and hide icon while the password was shown.',
+    ],
+  },
+  {
     version: '0.6.0',
     date: '2026-12-29',
     summary: '16 new components: a photo editor, an uploader that takes files from anywhere, a masonry wall, tools for people who build tools, and a few just for fun.',

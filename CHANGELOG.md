@@ -2,6 +2,27 @@
 
 Release notes for the uispace packages. The day-by-day log is on the site: https://uispace.dev/changelog/
 
+## 0.7.0 (29 December 2026)
+
+A sidebar you can build a whole app around, and flatter, cleaner form controls.
+
+### Upgrading from 0.6.0
+
+1. **Update core and theme together.** The new sidebar needs both `@uispace/core` and `@uispace/theme` at 0.7.0.
+2. **Look at your forms.** Their look has changed with the theme: fields have no inner shadow, ticked checkboxes and radios are one solid shape, and a picked option card has a soft border in your primary colour. Nothing in your code has to change.
+3. **If you use the sidebar.** The one you copied keeps working. To get the new features, add it again. Its name at the top is now the `brand` prop, which is empty until you set it.
+
+### Highlights
+
+- Sidebar, new looks: plain, floating, inset, on the right, dark, or a card on its own.
+- Sidebar, out of the way: it folds to icons whose names and sub-menus come out beside them, or hides and peeks back when the pointer reaches the edge. On a phone it is a drawer or a bar.
+- Sidebar, more to it: a draggable edge, search, workspaces, an account menu, groups that fold, sub-menus that slide in, line icons, real links and shortcut hints.
+- Sidebar as 14 parts, for a layout of your own.
+- Inputs, selects and other fields are flat.
+- Checkbox and radio: one solid shape when on, with the mark in the middle.
+- Media upload: the tick on a finished file is your primary colour.
+- Fixed: the password input lost its show and hide icon while the password was shown.
+
 ## 0.6.0 (29 December 2026)
 
 16 new components: a photo editor, an uploader that takes files from anywhere, a masonry wall, tools for people who build tools, and a few just for fun.
