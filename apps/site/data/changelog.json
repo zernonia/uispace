@@ -3,6 +3,24 @@
   "date": "2026-12-29",
   "notes": [
    {
+    "text": "Sidebar: one copied before 0.7 still opens when an item with pages is pressed as an icon",
+    "kind": "improved",
+    "pro": false,
+    "commit": "bb2226f"
+   },
+   {
+    "text": "Release v0.7.0",
+    "kind": "improved",
+    "pro": false,
+    "commit": "6fcbaaf"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "66bd5d3"
+   },
+   {
     "text": "Option cards: a soft border in the primary colour when picked",
     "kind": "improved",
     "pro": false,
