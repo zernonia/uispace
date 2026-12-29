@@ -145,7 +145,7 @@
     margin-top: 6px;
     padding: 18px 28px;
     border: 1px solid var(--ui-border);
-    border-radius: 20px;
+    border-radius: calc(var(--ui-radius) * 2);
     background: var(--us-raised);
     box-shadow: var(--us-shadow-lg);
     animation: us-pop-in 520ms var(--us-spring-bouncy);
@@ -249,7 +249,7 @@
     display: grid;
     padding: 7px 18px 8px 44px;
     border: 0;
-    border-radius: 12px;
+    border-radius: calc(var(--ui-radius) * 1.2);
     background: var(--ui-foreground);
     color: var(--ui-background);
     font: inherit;
@@ -367,7 +367,7 @@
     & i {
       flex: 1;
       height: var(--h);
-      border-radius: 6px 6px 3px 3px;
+      border-radius: calc(var(--ui-radius) * 0.6) calc(var(--ui-radius) * 0.6) calc(var(--ui-radius) * 0.3) calc(var(--ui-radius) * 0.3);
       background: oklch(0.65 0.16 var(--hue));
       transform-origin: bottom;
       animation: us-b4-grow 700ms var(--us-spring-bouncy) both;
@@ -385,7 +385,7 @@
 
     & i {
       height: 34px;
-      border-radius: 10px;
+      border-radius: var(--ui-radius);
       background: color-mix(in oklab, var(--ui-muted) 80%, transparent);
     }
   }
@@ -450,7 +450,7 @@
     margin-top: 8px;
     padding: 6px 6px 6px 16px;
     border: 1px solid var(--ui-border);
-    border-radius: 16px;
+    border-radius: calc(var(--ui-radius) * 1.6);
     background: var(--us-raised);
     box-shadow: var(--us-shadow-lg);
     transition: box-shadow 250ms ease, scale 400ms var(--us-spring-bouncy);
@@ -544,7 +544,7 @@
     display: grid;
     gap: 8px;
     padding: 14px 16px;
-    border-radius: 14px;
+    border-radius: calc(var(--ui-radius) * 1.4);
     transition: background 400ms ease, box-shadow 400ms ease;
 
     &[data-active] {
@@ -938,7 +938,7 @@
       place-items: center;
       width: 30px;
       height: 30px;
-      border-radius: 9px;
+      border-radius: calc(var(--ui-radius) * 0.9);
       background: oklch(0.55 0.15 var(--hue));
       color: #fff;
       font-style: normal;
@@ -1065,7 +1065,7 @@
       width: 100%;
       padding: 5px 8px;
       border: 0;
-      border-radius: 8px;
+      border-radius: calc(var(--ui-radius) * 0.8);
       background: none;
       color: inherit;
       font: inherit;
@@ -1544,7 +1544,7 @@
 
   [data-slot="blog-featured-thumb"] {
     aspect-ratio: 4 / 3;
-    border-radius: 10px;
+    border-radius: var(--ui-radius);
     background: oklch(0.75 0.13 var(--hue));
     transition: rotate 400ms var(--us-spring-bouncy);
 
@@ -1608,7 +1608,7 @@
     place-items: center;
     width: 52px;
     height: 56px;
-    border-radius: 12px;
+    border-radius: calc(var(--ui-radius) * 1.2);
     background: color-mix(in oklab, oklch(0.75 0.12 var(--hue)) 22%, var(--us-raised));
     color: light-dark(oklch(0.42 0.11 var(--hue)), oklch(0.86 0.08 var(--hue)));
     line-height: 1;
@@ -1831,7 +1831,7 @@
 
   [data-slot="podcast-episodes-thumb"] {
     width: 56px;
-    border-radius: 12px;
+    border-radius: calc(var(--ui-radius) * 1.2);
 
     & > b { font-size: 1.2rem; }
   }
@@ -2315,7 +2315,7 @@
     align-items: center;
     gap: 12px;
     padding: 9px 12px;
-    border-radius: 10px;
+    border-radius: var(--ui-radius);
     font-size: 0.875rem;
 
     &[data-kind="signup"] { --c: oklch(0.62 0.15 250); }
@@ -2436,7 +2436,7 @@
     align-items: center;
     gap: 8px;
     padding: 8px 8px 8px 16px;
-    border-radius: 14px;
+    border-radius: calc(var(--ui-radius) * 1.4);
     background: var(--ui-foreground);
     color: var(--ui-background);
     box-shadow: var(--us-shadow-lg);
@@ -2535,7 +2535,7 @@
       align-content: start;
       gap: 2px;
       padding: 12px;
-      border-radius: 12px;
+      border-radius: calc(var(--ui-radius) * 1.2);
 
       & > span { font-size: 1.1rem; font-weight: 700; }
       & small { color: var(--ui-muted-foreground); font-size: 0.75rem; font-weight: 400; }
@@ -2560,7 +2560,7 @@
     bottom: 0;
     left: 0;
     width: calc((100% - (var(--n) - 1) * 8px) / var(--n));
-    border-radius: 12px;
+    border-radius: calc(var(--ui-radius) * 1.2);
     background: color-mix(in oklab, var(--ui-primary) 10%, transparent);
     box-shadow: inset 0 0 0 2px var(--ui-primary);
     translate: calc(var(--at) * (100% + 8px)) 0;
@@ -2585,7 +2585,7 @@
       grid-row: span 2;
       width: 44px;
       height: 30px;
-      border-radius: 6px;
+      border-radius: calc(var(--ui-radius) * 0.6);
       background: oklch(0.45 0.18 265);
       box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.15);
       position: relative;
@@ -2630,7 +2630,7 @@
     width: 30px;
     height: 30px;
     border: 1px solid var(--ui-border);
-    border-radius: 8px;
+    border-radius: calc(var(--ui-radius) * 0.8);
     background: none;
     color: var(--ui-muted-foreground);
     cursor: pointer;
@@ -2721,7 +2721,7 @@
       & button {
         padding: 3px 8px;
         border: 0;
-        border-radius: 6px;
+        border-radius: calc(var(--ui-radius) * 0.6);
         background: none;
         color: inherit;
         font: inherit;
@@ -2754,7 +2754,7 @@
     height: 22px;
     padding: 0;
     border: 1.5px solid var(--us-track);
-    border-radius: 7px;
+    border-radius: calc(var(--ui-radius) * 0.7);
     background: none;
     cursor: pointer;
     transition: background-color 200ms ease, border-color 200ms ease, scale 300ms var(--us-spring-bouncy);
@@ -2803,7 +2803,7 @@
     position: relative;
     display: grid;
     grid-template-rows: 1fr;
-    border-radius: 12px;
+    border-radius: calc(var(--ui-radius) * 1.2);
     animation: us-rise 380ms var(--us-spring-gentle) both;
     animation-delay: calc(var(--i) * 45ms);
     transition: background-color 150ms ease;
@@ -3279,7 +3279,7 @@
         right: -6%;
         bottom: -14%;
         height: 26%;
-        border-radius: 8px 12px 20px 20px;
+        border-radius: calc(var(--ui-radius) * 0.8) calc(var(--ui-radius) * 1.2) calc(var(--ui-radius) * 2) calc(var(--ui-radius) * 2);
         background: oklch(0.97 0.01 var(--hue));
       }
     }
@@ -3692,7 +3692,7 @@
     display: grid;
     grid-template-columns: 1fr auto;
     padding: 12px 14px;
-    border-radius: 12px;
+    border-radius: calc(var(--ui-radius) * 1.2);
     background: var(--ui-muted);
     font-size: 0.875rem;
 
@@ -3709,7 +3709,7 @@
       grid-template-columns: auto 1fr auto;
       gap: 12px;
       padding: 12px 14px;
-      border-radius: 12px;
+      border-radius: calc(var(--ui-radius) * 1.2);
 
       & > span:nth-child(2) { display: grid; }
       & small { color: var(--ui-muted-foreground); font-size: 0.8125rem; }
@@ -3733,7 +3733,7 @@
     height: 48px;
     overflow: hidden;
     border: 0;
-    border-radius: 12px;
+    border-radius: calc(var(--ui-radius) * 1.2);
     background: var(--ui-primary);
     color: var(--ui-primary-foreground, #fff);
     font: inherit;
@@ -3804,7 +3804,7 @@
     place-items: center;
     width: 44px;
     height: 44px;
-    border-radius: 12px;
+    border-radius: calc(var(--ui-radius) * 1.2);
     background: oklch(0.85 0.08 var(--hue));
     color: #fff;
     font-weight: 700;
@@ -3938,7 +3938,7 @@
       place-items: center;
       width: 28px;
       height: 28px;
-      border-radius: 8px;
+      border-radius: calc(var(--ui-radius) * 0.8);
       background: var(--ui-foreground);
       color: var(--ui-background);
       font-style: normal;
@@ -3997,7 +3997,7 @@
     gap: 8px;
     padding: 8px 8px 8px 14px;
     border: 1px solid var(--ui-border);
-    border-radius: 16px;
+    border-radius: calc(var(--ui-radius) * 1.6);
     background: color-mix(in oklab, var(--us-raised) 85%, transparent);
     backdrop-filter: blur(12px);
     box-shadow: var(--us-shadow-md);
@@ -4016,7 +4016,7 @@
     font-weight: 700;
     cursor: pointer;
 
-    & i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--ui-foreground); color: var(--ui-background); font-style: normal; }
+    & i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: calc(var(--ui-radius) * 0.8); background: var(--ui-foreground); color: var(--ui-background); font-style: normal; }
   }
 
   [data-part="navbar-mega-menus"] {
@@ -4030,7 +4030,7 @@
   :is([data-part="navbar-mega-trigger"], [data-part="navbar-mega-link"]) {
     height: auto;
     padding: 7px 12px;
-    border-radius: 10px;
+    border-radius: var(--ui-radius);
     color: var(--ui-muted-foreground);
     font-size: 0.875rem;
     font-weight: inherit;
@@ -4053,7 +4053,7 @@
     width: 36px;
     height: 36px;
     border: 0;
-    border-radius: 10px;
+    border-radius: var(--ui-radius);
     background: var(--ui-muted);
     cursor: pointer;
 
@@ -4067,7 +4067,7 @@
 
   /* The menu's viewport: one surface (the theme's), resizing to the open panel. */
   [data-part="navbar-mega-panel"] {
-    border-radius: 16px;
+    border-radius: calc(var(--ui-radius) * 1.6);
     transition:
       opacity 140ms ease,
       scale var(--us-spring-snappy-duration) var(--us-spring-snappy),
@@ -4097,7 +4097,7 @@
     align-items: flex-start;
     gap: 12px;
     padding: 12px;
-    border-radius: 12px;
+    border-radius: calc(var(--ui-radius) * 1.2);
     font-weight: inherit;
     transition: background-color 150ms ease;
 
@@ -4105,7 +4105,7 @@
       flex: none;
       width: 34px;
       height: 34px;
-      border-radius: 10px;
+      border-radius: var(--ui-radius);
       background: oklch(0.78 0.12 var(--hue));
       transition: rotate 400ms var(--us-spring-bouncy);
     }
@@ -4124,7 +4124,7 @@
     margin-top: 8px;
     padding: 16px;
     border: 1px solid var(--ui-border);
-    border-radius: 16px;
+    border-radius: calc(var(--ui-radius) * 1.6);
     background: var(--us-raised);
     box-shadow: var(--us-shadow-lg);
     transform-origin: top;
@@ -4199,7 +4199,7 @@
         grid-row: span 2;
         width: 34px;
         height: 34px;
-        border-radius: 10px;
+        border-radius: var(--ui-radius);
         background: var(--us-raised) no-repeat center / 16px var(--glyph);
         box-shadow: var(--us-shadow-sm);
         --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M3 7l9 6 9-6'/%3E%3C/svg%3E");
@@ -4218,7 +4218,7 @@
     height: 9rem;
     margin-top: 8px;
     overflow: hidden;
-    border-radius: 14px;
+    border-radius: calc(var(--ui-radius) * 1.4);
     background:
       linear-gradient(28deg, transparent 47%, oklch(0.85 0.03 80) 47% 53%, transparent 53%),
       linear-gradient(-62deg, transparent 46%, oklch(0.88 0.02 80) 46% 50%, transparent 50%),

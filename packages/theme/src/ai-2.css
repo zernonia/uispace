@@ -587,7 +587,7 @@
 
     & :not(pre) > * > code {
       padding: 0.15em 0.4em;
-      border-radius: 5px;
+      border-radius: calc(var(--ui-radius) * 0.5);
       background: var(--ui-muted);
     }
 
@@ -710,7 +710,7 @@
     margin-inline: 3px 1px;
     padding-inline: 4px;
     box-sizing: border-box;
-    border-radius: 6px;
+    border-radius: calc(var(--ui-radius) * 0.6);
     background: var(--ui-muted);
     color: var(--ui-muted-foreground);
     font-size: 0.75rem;
@@ -767,7 +767,7 @@
 
     & i {
       min-width: 16px;
-      border-radius: 5px;
+      border-radius: calc(var(--ui-radius) * 0.5);
       background: var(--us-selected-bg);
       color: var(--us-primary-ink);
       font-style: normal;
@@ -905,7 +905,7 @@
     &[aria-pressed="true"] i {
       width: 13px;
       height: 13px;
-      border-radius: 3px;
+      border-radius: calc(var(--ui-radius) * 0.3);
       mask: none;
       animation: us-pop var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
     }

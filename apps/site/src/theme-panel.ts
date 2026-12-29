@@ -3,7 +3,7 @@
 import { icon } from './icons'
 import { remembered, setCookie } from './cookies'
 
-export interface UserTheme { hue: number | null; chroma: number; radius: number | null; font: string | null }
+export interface UserTheme { hue: number | null; chroma: number; radius: number | null; font: string | null; /** A theme from the studio, by its link's code. */ made?: string }
 const KEY = 'us-user-theme'
 const DEFAULT: UserTheme = { hue: null, chroma: 1, radius: null, font: null }
 
@@ -19,9 +19,24 @@ function load(): UserTheme {
 }
 let theme = load()
 
+// A studio theme's tokens: worked out there (theme-make.ts stays out of the entry), and read back
+// from the stylesheet that index.html put in the page.
+let madeVars: [string, string][] = theme.made === undefined ? [] : [...(remembered(`${KEY}-css`) ?? '').matchAll(/^  (--[\w-]+): (.*);$/gm)].map((m) => [m[1], m[2]])
+
+/** The code of the studio theme the site wears, or null. */
+export const siteTheme = () => theme.made ?? null
+export function setSiteTheme(code: string | null, vars: [string, string][]) {
+  theme = code === null ? { ...DEFAULT } : { ...DEFAULT, made: code }
+  madeVars = vars
+  setCookie(KEY, code === null || !vars.length ? null : JSON.stringify(theme))
+  applyUserTheme()
+  document.documentElement.dispatchEvent(new CustomEvent('us-site-theme'))
+}
+
 /** The tokens this theme changes, as declarations. */
 export function themeVars(t: UserTheme = theme): [string, string][] {
   const out: [string, string][] = []
+  if (t.made !== undefined) return madeVars
   if (t.hue !== null) {
     // Neutral: an ink accent (near-black in light, near-white in dark).
     const [l1, c1, l2, c2, h] = t.hue < 0 ? [0.28, 0.01, 0.92, 0.01, 275] : [0.53, 0.2 * t.chroma, 0.72, 0.15 * t.chroma, t.hue]
@@ -58,9 +73,9 @@ export function applyUserTheme(t: UserTheme = theme) {
   // (set inline on its page) still wins.
   // html:root[data-user-theme] outranks the site's own "accent follows the framework" rule.
   const decl = vars.map(([k, v]) => `  ${k}: ${v};`).join('\n')
-  const focus = t.hue !== null ? '\n  --us-focus: var(--ui-primary);' : ''
-  const font = t.font ? `\n[data-stage], [data-preview], [data-demo-stage], .preview-page { font-family: var(--ui-font-sans); }` : ''
-  style.textContent = vars.length ? `html:root[data-user-theme], html:root[data-user-theme] [data-us-scheme] {\n${decl}${focus}\n}${font}` : ''
+  const focus = t.hue !== null || (t.made !== undefined && !vars.some(([k]) => k === '--us-focus')) ? '\n  --us-focus: var(--ui-primary);' : ''
+  const font = t.font || vars.some(([k]) => k === '--ui-font-sans') ? `\n[data-stage], [data-preview], [data-demo-stage], .preview-page { font-family: var(--ui-font-sans); }` : ''
+  style.textContent = vars.length ? `html:root[data-user-theme], html:root[data-user-theme] [data-us-scheme]:not([data-studio]) {\n${decl}${focus}\n}${font}` : ''
   // The stylesheet itself goes in a cookie too, for the inline script in index.html to apply
   // before first paint.
   setCookie(`${KEY}-css`, style.textContent || null)
@@ -91,8 +106,8 @@ export function setupThemePanel(root: HTMLElement, opts: { toast: (s: string) =>
   }
   const sync = () => {
     const own = followed()
-    for (const b of panel.querySelectorAll<HTMLElement>('[data-hue]')) b.setAttribute('aria-pressed', String((b.dataset.hue === '' ? null : Number(b.dataset.hue)) === theme.hue))
-    for (const b of panel.querySelectorAll<HTMLElement>('[data-font]')) b.setAttribute('aria-pressed', String((b.dataset.font || null) === theme.font))
+    for (const b of panel.querySelectorAll<HTMLElement>('[data-hue]')) b.setAttribute('aria-pressed', String(theme.made === undefined && (b.dataset.hue === '' ? null : Number(b.dataset.hue)) === theme.hue))
+    for (const b of panel.querySelectorAll<HTMLElement>('[data-font]')) b.setAttribute('aria-pressed', String(theme.made === undefined && (b.dataset.font || null) === theme.font))
     const hue = panel.querySelector<HTMLInputElement>('[data-hue-range]')!
     if (theme.hue === null || theme.hue >= 0) hue.value = String(theme.hue ?? own.hue)
     panel.querySelector<HTMLInputElement>('[data-chroma]')!.value = String(theme.hue === null ? own.chroma : theme.chroma)
@@ -110,10 +125,13 @@ export function setupThemePanel(root: HTMLElement, opts: { toast: (s: string) =>
     </div>
     <div class="tp-field"><label class="tp-label" for="tp-radius">Radius <output data-radius-out></output></label><input id="tp-radius" type="range" min="0" max="22" step="1" value="${theme.radius ?? 10}" data-radius></div>
     <div class="tp-field"><span class="tp-label">Font</span><div class="tp-fonts" role="group" aria-label="Font">${FONTS.map(([n, f]) => `<button type="button" data-font="${f ? f.replace(/"/g, '&quot;') : ''}" style="font-family:${f ? f.replace(/"/g, "'") : 'Inter, sans-serif'}">${n}</button>`).join('')}</div></div>
+    <a class="tp-more" href="/theme-studio/">${icon('sparkles')}More in the theme studio</a>
     <button type="button" class="tp-copy" data-slot="button" data-variant="solid" data-tp-copy>${icon('copy')}Copy theme CSS</button>`
   sync()
+  document.documentElement.addEventListener('us-site-theme', sync)
   new MutationObserver(sync).observe(document.documentElement, { attributeFilter: ['data-fw', 'data-theme'] })
   panel.addEventListener('input', (e) => {
+    delete theme.made
     const t = e.target as HTMLInputElement
     if (t.dataset.hueRange !== undefined) {
       if (theme.hue === null) theme.chroma = followed().chroma
@@ -129,6 +147,7 @@ export function setupThemePanel(root: HTMLElement, opts: { toast: (s: string) =>
   panel.addEventListener('click', async (e) => {
     const b = (e.target as HTMLElement).closest('button')
     if (!b) return
+    if (b.dataset.hue !== undefined || b.dataset.font !== undefined) delete theme.made
     if (b.dataset.hue !== undefined) theme.hue = b.dataset.hue === '' ? null : Number(b.dataset.hue)
     else if (b.dataset.font !== undefined) theme.font = b.dataset.font || null
     else if (b.hasAttribute('data-tp-reset')) theme = { ...DEFAULT }

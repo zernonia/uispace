@@ -55,8 +55,8 @@
     cursor: pointer;
     touch-action: pan-y;
 
-    &::-webkit-slider-runnable-track { height: 10px; border-radius: 9px; background: linear-gradient(to right, var(--c) var(--fill), var(--track) var(--fill)); }
-    &::-moz-range-track { height: 10px; border-radius: 9px; background: linear-gradient(to right, var(--c) var(--fill), var(--track) var(--fill)); }
+    &::-webkit-slider-runnable-track { height: 10px; border-radius: calc(var(--ui-radius) * 0.9); background: linear-gradient(to right, var(--c) var(--fill), var(--track) var(--fill)); }
+    &::-moz-range-track { height: 10px; border-radius: calc(var(--ui-radius) * 0.9); background: linear-gradient(to right, var(--c) var(--fill), var(--track) var(--fill)); }
     &::-webkit-slider-thumb { width: 26px; height: 26px; margin-top: -8px; appearance: none; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px oklch(0 0 0 / 0.08), var(--us-shadow-md); transition: scale var(--us-spring-snappy-duration) var(--us-spring-snappy); }
     &::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px oklch(0 0 0 / 0.08), var(--us-shadow-md); }
     &:hover::-webkit-slider-thumb { scale: 1.1; }
@@ -163,7 +163,7 @@
       flex: 0 0 auto;
       width: calc(var(--w) - 3px);
       min-width: 4px;
-      border-radius: 5px;
+      border-radius: calc(var(--ui-radius) * 0.5);
       background: var(--c);
       transition: width var(--us-spring-smooth-duration, 500ms) var(--us-spring-smooth, ease);
     }
@@ -187,7 +187,7 @@
       animation: us-line-in 260ms ease backwards;
     }
 
-    & li > i { flex: none; width: 10px; height: 10px; border-radius: 4px; background: var(--c); }
+    & li > i { flex: none; width: 10px; height: 10px; border-radius: calc(var(--ui-radius) * 0.4); background: var(--c); }
     & span { flex: 1; min-width: 0; color: color-mix(in oklab, var(--ui-foreground) 78%, transparent); }
     & b { font-weight: 550; font-variant-numeric: tabular-nums; }
   }
@@ -382,7 +382,7 @@
       height: 26px;
       padding: 0;
       border: 0;
-      border-radius: 8px;
+      border-radius: calc(var(--ui-radius) * 0.8);
       background: none;
       color: var(--ui-muted-foreground);
       cursor: pointer;
@@ -498,14 +498,14 @@
     bottom: 0;
     left: var(--a);
     width: 18px;
-    border-radius: 9px 3px 3px 9px;
+    border-radius: calc(var(--ui-radius) * 0.9) calc(var(--ui-radius) * 0.3) calc(var(--ui-radius) * 0.3) calc(var(--ui-radius) * 0.9);
     background: var(--wave);
     translate: -100% 0;
     cursor: ew-resize;
     touch-action: none;
     transition: background-color 220ms ease;
 
-    &[data-handle="end"] { left: var(--b); border-radius: 3px 9px 9px 3px; translate: 0 0; }
+    &[data-handle="end"] { left: var(--b); border-radius: calc(var(--ui-radius) * 0.3) calc(var(--ui-radius) * 0.9) calc(var(--ui-radius) * 0.9) calc(var(--ui-radius) * 0.3); translate: 0 0; }
     &::before { content: ""; position: absolute; inset: -8px -10px; }
 
     & i {
@@ -514,7 +514,7 @@
       left: 50%;
       width: 3px;
       height: 26px;
-      border-radius: 3px;
+      border-radius: calc(var(--ui-radius) * 0.3);
       background: oklch(1 0 0 / 0.85);
       translate: -50% -50%;
       transition: height var(--us-spring-snappy-duration) var(--us-spring-snappy);

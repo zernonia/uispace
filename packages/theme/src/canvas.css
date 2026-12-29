@@ -24,7 +24,7 @@
     gap: 4px;
     padding: 4px;
     border: 1px solid var(--ui-border);
-    border-radius: 14px;
+    border-radius: calc(var(--ui-radius) * 1.4);
     background: var(--us-raised);
     box-shadow: var(--us-inset), var(--us-shadow-md);
   }
@@ -36,7 +36,7 @@
     height: 32px;
     padding: 0;
     border: 0;
-    border-radius: 9px;
+    border-radius: calc(var(--ui-radius) * 0.9);
     background: none;
     color: var(--ui-foreground);
     font: inherit;
@@ -127,7 +127,7 @@
     height: 32px;
     padding: 0;
     border: 0;
-    border-radius: 8px;
+    border-radius: calc(var(--ui-radius) * 0.8);
     background: none;
     cursor: pointer;
 
@@ -349,7 +349,7 @@
     height: var(--fh);
     translate: -50% -50%;
     border: 1.5px solid rgb(255 255 255 / 0.9);
-    border-radius: 4px;
+    border-radius: calc(var(--ui-radius) * 0.4);
     /* Everything outside the frame dims. */
     box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.55);
     pointer-events: none;
@@ -405,7 +405,7 @@
     height: 30px;
     padding: 0 10px;
     border: 0;
-    border-radius: 9px;
+    border-radius: calc(var(--ui-radius) * 0.9);
     background: none;
     color: var(--ui-muted-foreground);
     font: inherit;
@@ -479,7 +479,7 @@
 
   [data-slot="grid-layout-placeholder"] {
     border: 1.5px dashed color-mix(in oklab, var(--ui-primary) 60%, transparent);
-    border-radius: 14px;
+    border-radius: calc(var(--ui-radius) * 1.4);
     background: color-mix(in oklab, var(--ui-primary) 9%, transparent);
     transition: translate 200ms var(--us-spring-snappy), width 200ms var(--us-spring-snappy), height 200ms var(--us-spring-snappy);
   }
@@ -493,7 +493,7 @@
     overflow: hidden;
     padding: 10px 14px 14px;
     border: 1px solid var(--ui-border);
-    border-radius: 14px;
+    border-radius: calc(var(--ui-radius) * 1.4);
     background: var(--us-raised);
     box-shadow: var(--us-inset), var(--us-shadow-sm);
     outline: none;
@@ -611,7 +611,7 @@
       height: 8px;
       border-right: 2px solid color-mix(in oklab, var(--ui-foreground) 35%, transparent);
       border-bottom: 2px solid color-mix(in oklab, var(--ui-foreground) 35%, transparent);
-      border-radius: 0 0 3px 0;
+      border-radius: 0 0 calc(var(--ui-radius) * 0.3) 0;
       transition: border-color 140ms ease;
     }
 
@@ -651,7 +651,7 @@
     height: var(--h);
     translate: var(--x) var(--y);
     rotate: var(--rotate);
-    border-radius: 10px;
+    border-radius: var(--ui-radius);
     outline: none;
     cursor: move;
 
@@ -748,7 +748,7 @@
     height: 11px;
     translate: -50% -50%;
     border: 1.5px solid var(--ui-primary);
-    border-radius: 3px;
+    border-radius: calc(var(--ui-radius) * 0.3);
     background: white;
     pointer-events: auto;
     cursor: var(--cursor);
@@ -770,13 +770,13 @@
     &:is([data-handle="n"], [data-handle="s"]) {
       width: 18px;
       height: 7px;
-      border-radius: 4px;
+      border-radius: calc(var(--ui-radius) * 0.4);
     }
 
     &:is([data-handle="e"], [data-handle="w"]) {
       width: 7px;
       height: 18px;
-      border-radius: 4px;
+      border-radius: calc(var(--ui-radius) * 0.4);
     }
   }
 
@@ -815,7 +815,7 @@
     translate: -50% 0;
     rotate: var(--counter);
     padding: 3px 8px;
-    border-radius: 6px;
+    border-radius: calc(var(--ui-radius) * 0.6);
     background: var(--ui-primary);
     color: var(--ui-primary-foreground, white);
     font-size: 0.75rem;

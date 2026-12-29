@@ -66,6 +66,8 @@ css.each((node) => { if (node.type !== 'atrule' || node.name !== 'layer') throw 
 // attribute rather than with color-scheme: follow the ones there are (Quasar's and Carbon's too).
 const dark = ':where(.dark, [data-theme="dark"], [data-mode="dark"], .body--dark, .cds--g90, .cds--g100, [data-carbon-theme="g90"], [data-carbon-theme="g100"])'
 const light = ':where(.light, [data-theme="light"], [data-mode="light"])'
+// A part of the page pinned with data-us-scheme keeps its scheme, whatever the page says.
+const FREE = '[data-us]:not([data-us-scheme], [data-us-scheme] *)'
 const LIGHT = '--lightningcss-light: initial; --lightningcss-dark: ;', DARK = '--lightningcss-light: ; --lightningcss-dark: initial;'
 
 // A page-wide reset that is in no layer (Bootstrap, Bulma, Quasar, Carbon, Vite's starter CSS…)
@@ -86,8 +88,10 @@ const head = `/* @uispace/theme: uispace's look, inside elements with data-us (e
   @media (prefers-color-scheme: dark) { :where(html[data-us]) { ${DARK} } }
   ${light} { ${LIGHT} }
   ${dark} { ${DARK} }
-  :where(${light}:where(html[data-us]), ${light} [data-us]) { color-scheme: light; }
-  :where(${dark}:where(html[data-us]), ${dark} [data-us]) { color-scheme: dark; }
+  :where([data-us-scheme="light"]) { ${LIGHT} }
+  :where([data-us-scheme="dark"]) { ${DARK} }
+  :where(${light}:where(html[data-us]), ${light} ${FREE}, [data-us-scheme] ${light} [data-us]) { color-scheme: light; }
+  :where(${dark}:where(html[data-us]), ${dark} ${FREE}, [data-us-scheme] ${dark} [data-us]) { color-scheme: dark; }
 }
 `
 const guard = `${OURS}:is(*, a b c d) { ${RESET.map((p) => `${p}: revert-layer;`).join(' ')} }`

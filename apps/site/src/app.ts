@@ -265,7 +265,7 @@ async function mountInto(el: HTMLElement, slug: string, f: Framework, bucket: ((
     // Blocks and templates render at desktop width and scale down to their stage (their cards
     // are screenshots: see render.ts).
     const kind = names.find((c) => c.slug === slug.split('--')[0])?.kind
-    if ((kind === 'block' || kind === 'template') && !el.classList.contains('card-preview')) {
+    if ((kind === 'block' || kind === 'template') && !el.classList.contains('card-preview') && el.dataset.natural === undefined) {
       bucket.push(fitDesktop(el, frame))
     } else if (el.classList.contains('card-preview') && kind !== 'three' && kind !== 'webgl') {
       bucket.push(fitCard(el, frame, CANVAS, kind !== 'chart'))
@@ -383,6 +383,7 @@ const stopAll = (list: (() => void)[]) => { for (const stop of list.splice(0)) s
 let stopUtilities: (() => void) | undefined
 let stopHeroPicks: (() => void) | undefined
 let stopSound: (() => void) | undefined
+let studio: { stop: () => void; refill: () => void } | undefined
 let stopOwn: (() => void) | undefined
 let stopGettingStarted: (() => void) | undefined
 let stopNotFound: (() => void) | undefined
@@ -391,6 +392,8 @@ function teardown() {
   stopHeroPicks?.()
   stopHeroPicks = undefined
   stopSound?.()
+  studio?.stop()
+  studio = undefined
   stopSound = undefined
   stopOwn?.()
   stopOwn = undefined
@@ -867,7 +870,7 @@ function enhance(route: Route) {
   const notFound = !!$('.nf', view)
   if (route.page === 'detail' && !notFound) enhanceDetail($('.detail', view)!)
   if (route.page === 'browse') enhanceBrowse($('.browse', view)!)
-  if (['installation', 'ai', 'introduction', 'philosophy', 'getting-started', 'styling', 'css-frameworks', 'animation', 'composition', 'customization', 'core-functions', 'map-functions', 'scene-functions', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'polish', 'agents', 'accessibility', 'changelog', 'compatibility', 'package-sizes', 'cli', 'dark-mode', 'sound', 'utilities', 'util', 'forms', 'guides', 'guide', 'registry', 'llms-txt', 'for', 'compare'].includes(route.page)) {
+  if (['installation', 'ai', 'introduction', 'philosophy', 'getting-started', 'styling', 'css-frameworks', 'animation', 'composition', 'customization', 'core-functions', 'map-functions', 'scene-functions', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'theme-studio', 'skill', 'polish', 'agents', 'accessibility', 'changelog', 'compatibility', 'package-sizes', 'cli', 'dark-mode', 'sound', 'utilities', 'util', 'forms', 'guides', 'guide', 'registry', 'llms-txt', 'for', 'compare'].includes(route.page)) {
     enhanceSnippets(view)
     wireToc(view)
   }
@@ -875,6 +878,7 @@ function enhance(route: Route) {
   if ($('.hero-tiles', view)) void import('./hero-picks').then((m) => { if ($('.hero-tiles', view)) stopHeroPicks ??= m.mountHeroPicks(view) })
   if (route.page === 'sound') void import('./sound-demo').then((m) => { if ($('[data-snd]', view)) stopSound ??= m.mountSoundDemo(view) })
   if (route.page === 'map-functions' || route.page === 'scene-functions') void import('./own-demos').then((m) => { if ($('[data-own]', view)) stopOwn ??= m.mountOwnDemos(view) })
+  if (route.page === 'theme-studio') void import('./studio').then((m) => { if (!$('[data-ts]', view)) return; studio ??= m.mountStudio(view, { mount: (el, slug, bucket) => mountInto(el, slug, fw, bucket), toast }); onStageFw = studio.refill })
   if (route.page === 'polish') void import('./polish-demo').then((m) => { if ($('[data-pol]', view)) m.mountPolish(view) })
   if (route.page === 'agents') void import('./agents-demo').then((m) => m.mountAgentsDemo(view, (el) => mountInto(el, 'rating-summary', fw, stageMounts)))
   if (route.page === 'getting-started') void import('./getting-started').then((m) => (stopGettingStarted = m.mountGettingStarted(view)))

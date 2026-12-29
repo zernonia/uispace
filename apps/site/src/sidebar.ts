@@ -62,6 +62,7 @@ export function sidebar(catalog: Entry[], route: Route) {
         ${doc('Styling', '/styling/', route.page === 'styling', 'palette')}
         ${doc('CSS frameworks', '/css-frameworks/', route.page === 'css-frameworks', 'layers')}
         ${doc('Themes and modes', '/themes/', route.page === 'themes', 'sun')}
+        ${doc('Theme studio', '/theme-studio/', route.page === 'theme-studio', 'sparkles')}
         ${doc('Dark mode', '/dark-mode/', route.page === 'dark-mode', 'scheme')}
         ${doc('Animation', '/animation/', route.page === 'animation', 'animated')}
         ${doc('Sound', '/sound/', route.page === 'sound', 'volume')}

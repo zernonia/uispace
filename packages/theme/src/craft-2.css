@@ -192,7 +192,7 @@
     height: 44px;
     padding: 0 20px;
     border: 0;
-    border-radius: 22px;
+    border-radius: calc(var(--ui-radius) * 2.2);
     background: light-dark(var(--us-raised), oklch(0.37 0.014 275));
     box-shadow: var(--us-shadow-sm);
     color: var(--ui-foreground);

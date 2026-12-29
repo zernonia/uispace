@@ -137,3 +137,20 @@ test('Escape inside a popup is the popup’s alone', async () => {
   await b.page.keyboard.press('Escape')
   assert.equal(await b.page.evaluate(() => window.heard), 1, 'until it is closed')
 })
+
+test('a pinned part keeps its scheme on a page that names the other one', async () => {
+  for (const page of ['light', 'dark']) {
+    const other = page === 'light' ? 'dark' : 'light'
+    await b.page.goto(b.url('components.html?fw=react&c=stat-card'))
+    await b.page.waitForSelector('.frame [data-slot="stat-card"]')
+    const got = await b.page.evaluate((page, other) => {
+      document.documentElement.dataset.theme = page
+      const frame = document.querySelector('.frame'), card = frame.querySelector('[data-slot="stat-card"]')
+      const before = getComputedStyle(card).colorScheme
+      frame.dataset.us = ''
+      frame.dataset.usScheme = other
+      return [before, getComputedStyle(card).colorScheme]
+    }, page, other)
+    assert.deepEqual(got, [page, other])
+  }
+})

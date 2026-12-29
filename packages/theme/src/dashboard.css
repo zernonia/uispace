@@ -105,14 +105,14 @@
     align-items: center;
     padding: 2px 8px;
     border-radius: 999px;
-    background: color-mix(in oklab, var(--us-chart-3) 14%, transparent);
+    background: color-mix(in oklab, var(--us-bad) 14%, transparent);
     color: light-dark(oklch(0.48 0.17 350), oklch(0.8 0.13 350));
     font-size: 0.78rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
 
     &[data-up] {
-      background: color-mix(in oklab, var(--us-chart-5) 16%, transparent);
+      background: color-mix(in oklab, var(--us-good) 16%, transparent);
       color: light-dark(oklch(0.45 0.13 150), oklch(0.82 0.15 150));
     }
   }
@@ -121,7 +121,7 @@
   [data-slot="dashboard-ranges"] {
     display: inline-flex;
     padding: 3px;
-    border-radius: 10px;
+    border-radius: var(--ui-radius);
     background: var(--ui-muted);
   }
 
@@ -130,7 +130,7 @@
     min-height: 28px;
     padding: 0 12px;
     border: 0;
-    border-radius: 7px;
+    border-radius: calc(var(--ui-radius) * 0.7);
     background: transparent;
     color: var(--ui-muted-foreground);
     font: inherit;
@@ -159,7 +159,7 @@
     display: flex;
     align-self: flex-start;
     padding: 3px;
-    border-radius: 10px;
+    border-radius: var(--ui-radius);
     background: var(--ui-muted);
   }
 

@@ -1,11 +1,11 @@
 /* Charts, set two: treemap, sunburst, composed, waterfall, candlestick, box plot, pyramid and
    range area. Same surface, ticks and tooltip look as charts.css; series colours from
-   --us-chart-1 … 6, rises in --us-chart-5 and falls in --us-chart-3. */
+   --us-chart-1 … 6, rises in --us-good and falls in --us-bad. */
 @layer uispace {
   :where([data-slot="treemap-chart"], [data-slot="sunburst-chart"], [data-slot="composed-chart"], [data-slot="waterfall-chart"], [data-slot="candlestick-chart"], [data-slot="box-plot-chart"], [data-slot="pyramid-chart"], [data-slot="range-area-chart"]) {
     --us-chart-pad: 22px;
-    --us-up: var(--us-chart-5);
-    --us-down: var(--us-chart-3);
+    --us-up: var(--us-good);
+    --us-down: var(--us-bad);
     position: relative;
     box-sizing: border-box;
     width: 40rem;
@@ -39,7 +39,7 @@
     outline: none;
 
     &:focus-visible {
-      border-radius: 8px;
+      border-radius: calc(var(--ui-radius) * 0.8);
       outline: 2px solid var(--us-focus, var(--ui-primary));
       outline-offset: 4px;
     }
@@ -98,7 +98,7 @@
     gap: 3px;
     min-width: 120px;
     padding: 8px 10px;
-    border-radius: 10px;
+    border-radius: var(--ui-radius);
     background: var(--ui-foreground);
     color: var(--ui-background);
     box-shadow: var(--us-shadow-md);
@@ -204,7 +204,7 @@
   [data-slot="composed-chart-swatch"] {
     width: 10px;
     height: 10px;
-    border-radius: 3px;
+    border-radius: calc(var(--ui-radius) * 0.3);
     background: var(--c);
     transition: scale 300ms var(--us-spring-bouncy), opacity 200ms ease;
 
@@ -241,7 +241,7 @@
     height: 28px;
     padding: 0 9px;
     border: 0;
-    border-radius: 8px;
+    border-radius: calc(var(--ui-radius) * 0.8);
     background: none;
     color: var(--ui-muted-foreground);
     font: inherit;
@@ -284,7 +284,7 @@
     position: absolute;
     inset: 0;
     overflow: hidden;
-    border-radius: 10px;
+    border-radius: var(--ui-radius);
   }
 
   [data-slot="treemap-chart-tile"] {
@@ -531,7 +531,7 @@
     width: 100%;
     padding: 7px 9px;
     border: 0;
-    border-radius: 9px;
+    border-radius: calc(var(--ui-radius) * 0.9);
     background: none;
     color: var(--ui-foreground);
     font: inherit;
@@ -552,7 +552,7 @@
     & i {
       width: 10px;
       height: 10px;
-      border-radius: 3px;
+      border-radius: calc(var(--ui-radius) * 0.3);
       background: var(--c);
     }
 
@@ -575,7 +575,7 @@
     flex: 1;
     display: flex;
     justify-content: center;
-    border-radius: 8px;
+    border-radius: calc(var(--ui-radius) * 0.8);
     transition: background 200ms ease;
 
     &[data-active] {
@@ -720,7 +720,7 @@
         content: "";
         width: 10px;
         height: 10px;
-        border-radius: 3px;
+        border-radius: calc(var(--ui-radius) * 0.3);
         background: var(--k);
       }
     }
@@ -750,7 +750,7 @@
   [data-slot="waterfall-chart-step"] {
     position: relative;
     flex: 1;
-    border-radius: 8px;
+    border-radius: calc(var(--ui-radius) * 0.8);
     transition: background 200ms ease, opacity 200ms ease;
 
     &[data-active] {
@@ -768,7 +768,7 @@
     right: 18%;
     top: var(--top);
     height: var(--h);
-    border-radius: 4px;
+    border-radius: calc(var(--ui-radius) * 0.4);
     background: var(--k);
     box-shadow: inset 0 1px 0 color-mix(in oklab, white 30%, transparent);
     transition: top 700ms var(--us-spring-bouncy), height 700ms var(--us-spring-bouncy);
@@ -920,7 +920,7 @@
     top: var(--y);
     translate: 0 -50%;
     padding: 2px 6px;
-    border-radius: 5px;
+    border-radius: calc(var(--ui-radius) * 0.5);
     background: var(--us-down);
     color: white;
     font-size: 0.6875rem;
@@ -969,7 +969,7 @@
   [data-slot="box-plot-chart-group"] {
     position: relative;
     flex: 1;
-    border-radius: 8px;
+    border-radius: calc(var(--ui-radius) * 0.8);
     transition: background 200ms ease, opacity 200ms ease;
 
     &[data-active] {
@@ -1014,7 +1014,7 @@
     translate: -50% 0;
     width: clamp(22px, 50%, 58px);
     border: 2px solid var(--c);
-    border-radius: 6px;
+    border-radius: calc(var(--ui-radius) * 0.6);
     background: color-mix(in oklab, var(--c) 22%, var(--us-chart-surface, var(--us-raised)));
   }
 
@@ -1058,7 +1058,7 @@
     & i {
       width: 10px;
       height: 10px;
-      border-radius: 3px;
+      border-radius: calc(var(--ui-radius) * 0.3);
       background: var(--c);
     }
 
@@ -1083,7 +1083,7 @@
     grid-template-columns: minmax(0, 1fr) 4.5rem minmax(0, 1fr);
     align-items: center;
     height: 24px;
-    border-radius: 7px;
+    border-radius: calc(var(--ui-radius) * 0.7);
     transition: background 200ms ease, opacity 200ms ease;
 
     &[data-active] {
@@ -1254,7 +1254,7 @@
     width: 8px;
     translate: -50% 0;
     border: 2px solid var(--us-chart-1);
-    border-radius: 6px;
+    border-radius: calc(var(--ui-radius) * 0.6);
     background: color-mix(in oklab, var(--us-chart-1) 30%, var(--us-chart-surface, var(--us-raised)));
     transition: left 220ms var(--us-spring-snappy), top 220ms var(--us-spring-snappy), height 220ms var(--us-spring-snappy);
   }
@@ -1377,7 +1377,7 @@
   [data-slot="brush-area-chart-swatch"] {
     width: 10px;
     height: 10px;
-    border-radius: 3px;
+    border-radius: calc(var(--ui-radius) * 0.3);
     background: var(--c);
 
     [aria-pressed="false"] > & {
@@ -1393,7 +1393,7 @@
     touch-action: pan-y;
 
     &:focus-visible {
-      border-radius: 8px;
+      border-radius: calc(var(--ui-radius) * 0.8);
       outline: 2px solid var(--us-focus, var(--ui-primary));
       outline-offset: 4px;
     }
@@ -1514,7 +1514,7 @@
     gap: 3px;
     min-width: 150px;
     padding: 8px 10px;
-    border-radius: 10px;
+    border-radius: var(--ui-radius);
     background: var(--ui-foreground);
     color: var(--ui-background);
     box-shadow: var(--us-shadow-md);
@@ -1579,7 +1579,7 @@
     position: relative;
     height: 3.25rem;
     margin-top: 10px;
-    border-radius: 8px;
+    border-radius: calc(var(--ui-radius) * 0.8);
     background: color-mix(in oklab, var(--ui-foreground) 4%, transparent);
     cursor: crosshair;
     touch-action: none;
@@ -1606,7 +1606,7 @@
     left: var(--left);
     width: var(--width);
     border: 1.5px solid var(--ui-primary);
-    border-radius: 8px;
+    border-radius: calc(var(--ui-radius) * 0.8);
     background: color-mix(in oklab, var(--ui-primary) 12%, transparent);
     box-shadow: 0 0 0 100vmax color-mix(in oklab, var(--us-chart-surface, var(--us-raised)) 45%, transparent);
     clip-path: inset(-2px -100vmax);
@@ -1635,7 +1635,7 @@
     width: 24px;
     height: 26px;
     translate: -50% -50%;
-    border-radius: 4px;
+    border-radius: calc(var(--ui-radius) * 0.4);
     cursor: ew-resize;
     outline: none;
     transition: scale 200ms var(--us-spring-bouncy);
@@ -1645,7 +1645,7 @@
       content: "";
       position: absolute;
       inset: 0 7px;
-      border-radius: 4px;
+      border-radius: calc(var(--ui-radius) * 0.4);
       background: var(--ui-primary);
       box-shadow: var(--us-shadow-sm);
     }

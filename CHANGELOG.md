@@ -2,9 +2,9 @@
 
 Release notes for the uispace packages. The day-by-day log is on the site: https://uispace.dev/changelog/
 
-## 0.7.1 (29 December 2026)
+## 0.7.1 (30 December 2026)
 
-One focus look for every field, and your primary colour where a fixed one had been.
+One focus look for every field, your primary colour where a fixed one had been, and corners that follow one number.
 
 ### Upgrading from 0.7.0
 
@@ -15,6 +15,10 @@ One focus look for every field, and your primary colour where a fixed one had be
 - Focus: every text field turns its border to your primary colour and grows the same soft ring, with the same animation. The OTP input, token input, native select, search boxes and many forms in blocks had their own.
 - Slider thumbs and tree rows show one focus ring, not two.
 - Your primary colour is now used in file upload, the call-to-action and announcement banners, the selected row of a tree, mentions in notifications, and the ticks for finished, copied and added.
+- New on the site: a [theme studio](https://uispace.dev/theme-studio/) that makes a whole theme from your colour, your logo or a preset, and a free [polish skill](https://uispace.dev/polish/) for your agent that finds and fixes what feels unfinished in any app.
+- Corners: `--ui-radius` now sets them everywhere, small parts included, so 0 is square and 20 is round. At the default nothing changes.
+- Fixed: components in a `data-us-scheme` section keep its scheme on a page that says `.dark`, `.light` or `data-theme`.
+- `--us-good` and `--us-bad` colour what rises and falls, apart from the chart series.
 - Fixed: a field filled in by Chrome’s autofill keeps its own background and rounded corners.
 
 ## 0.7.0 (29 December 2026)

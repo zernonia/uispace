@@ -117,6 +117,7 @@ export function themes() {
     <p class="dp-p">Every part of every component has a <code>data-slot</code>, listed on its page under Anatomy. The theme lives in the <code>uispace</code> cascade layer, so a plain selector of yours wins without <code>!important</code>.</p>
     ${snippet('[data-slot="pricing-slider-thumb"] {\n  border-radius: 6px;\n}\n.checkout {\n  --us-spring-bouncy-duration: 900ms; /* slower here only */\n}', 'styles.css')}
     ${next([
+      ['Theme studio', '/theme-studio/', 'sparkles', 'Make a theme from your colour or logo'],
       ['Accessibility', '/accessibility/', 'a11y', 'Keyboard, screen readers and reduced motion'],
       ['Installation', '/installation/', 'install', 'Load the theme once at your entry point'],
     ])}

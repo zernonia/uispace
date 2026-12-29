@@ -124,7 +124,7 @@
     margin: calc(var(--ui-spacing) * 2) auto calc(var(--ui-spacing) * 3);
     padding: 0;
     border: 0;
-    border-radius: 3px;
+    border-radius: calc(var(--ui-radius) * 0.3);
     background: color-mix(in oklab, var(--ui-muted-foreground) 45%, transparent);
     cursor: grab;
     transition: background-color 150ms ease, scale var(--us-spring-snappy-duration) var(--us-spring-snappy);
@@ -391,7 +391,7 @@
     bottom: calc(100% + 0.5rem);
     left: 50%;
     padding: 2px 8px;
-    border-radius: 6px;
+    border-radius: calc(var(--ui-radius) * 0.6);
     background: var(--ui-foreground);
     color: var(--ui-background);
     font-size: 0.75rem;
@@ -1474,7 +1474,7 @@
     height: 1.5rem;
     padding: 0;
     border: 0;
-    border-radius: 4px;
+    border-radius: calc(var(--ui-radius) * 0.4);
     background:
       radial-gradient(circle, var(--ui-muted-foreground) 1.5px, transparent 2px) 0 0 / 0.5rem 0.5rem;
     background-position: center;

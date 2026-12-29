@@ -139,28 +139,28 @@
     }
   ],
   "theme": {
-    "bytes": 917819,
-    "gzip": 155176,
+    "bytes": 928019,
+    "gzip": 155588,
     "files": [
       {
         "file": "blocks-4.css",
-        "bytes": 99586,
-        "gzip": 17883
+        "bytes": 100504,
+        "gzip": 17914
       },
       {
         "file": "ui-4.css",
-        "bytes": 83390,
-        "gzip": 15674
+        "bytes": 84514,
+        "gzip": 15709
       },
       {
         "file": "ui.css",
-        "bytes": 44763,
-        "gzip": 9186
+        "bytes": 45416,
+        "gzip": 9217
       },
       {
         "file": "blocks-2.css",
-        "bytes": 43048,
-        "gzip": 8470
+        "bytes": 43858,
+        "gzip": 8503
       },
       {
         "file": "loaders.css",
@@ -169,77 +169,77 @@
       },
       {
         "file": "work-apps.css",
-        "bytes": 42021,
-        "gzip": 8207
+        "bytes": 42577,
+        "gzip": 8222
       },
       {
         "file": "blocks-5.css",
-        "bytes": 41954,
-        "gzip": 7485
+        "bytes": 42199,
+        "gzip": 7486
       },
       {
         "file": "blocks-6.css",
-        "bytes": 32547,
-        "gzip": 7306
+        "bytes": 32667,
+        "gzip": 7315
       },
       {
         "file": "media.css",
-        "bytes": 32991,
-        "gzip": 7090
+        "bytes": 33747,
+        "gzip": 7132
       },
       {
         "file": "animated.css",
-        "bytes": 33581,
-        "gzip": 7007
+        "bytes": 33653,
+        "gzip": 7012
       },
       {
         "file": "blocks.css",
-        "bytes": 28151,
-        "gzip": 6272
+        "bytes": 28675,
+        "gzip": 6301
       },
       {
         "file": "craft.css",
-        "bytes": 25975,
-        "gzip": 5743
+        "bytes": 26383,
+        "gzip": 5758
       },
       {
         "file": "charts-2.css",
-        "bytes": 29301,
-        "gzip": 5284
+        "bytes": 29834,
+        "gzip": 5307
       },
       {
         "file": "charts.css",
-        "bytes": 21920,
-        "gzip": 4549
-      },
-      {
-        "file": "sidebar.css",
-        "bytes": 21240,
-        "gzip": 4399
+        "bytes": 22271,
+        "gzip": 4563
       },
       {
         "file": "motion-2.css",
-        "bytes": 16164,
-        "gzip": 4398
+        "bytes": 16460,
+        "gzip": 4411
+      },
+      {
+        "file": "sidebar.css",
+        "bytes": 21552,
+        "gzip": 4409
       },
       {
         "file": "maps.css",
-        "bytes": 20834,
-        "gzip": 4354
+        "bytes": 21314,
+        "gzip": 4379
       },
       {
         "file": "data.css",
-        "bytes": 18551,
-        "gzip": 4254
+        "bytes": 18791,
+        "gzip": 4265
       },
       {
         "file": "canvas.css",
-        "bytes": 17167,
-        "gzip": 3924
+        "bytes": 17469,
+        "gzip": 3936
       },
       {
         "file": "ai-2.css",
-        "bytes": 17091,
+        "bytes": 17187,
         "gzip": 3918
       },
       {
@@ -249,38 +249,38 @@
       },
       {
         "file": "blocks-3.css",
-        "bytes": 14235,
-        "gzip": 3464
+        "bytes": 14552,
+        "gzip": 3492
       },
       {
         "file": "ui-5.css",
-        "bytes": 15928,
-        "gzip": 3458
+        "bytes": 16000,
+        "gzip": 3464
       },
       {
         "file": "blocks-7.css",
-        "bytes": 14263,
-        "gzip": 3416
+        "bytes": 14599,
+        "gzip": 3431
       },
       {
         "file": "extras.css",
-        "bytes": 13992,
-        "gzip": 3052
+        "bytes": 14112,
+        "gzip": 3054
       },
       {
         "file": "craft-2.css",
-        "bytes": 7365,
-        "gzip": 2260
+        "bytes": 7389,
+        "gzip": 2259
       },
       {
         "file": "flow.css",
-        "bytes": 8191,
-        "gzip": 2208
+        "bytes": 8527,
+        "gzip": 2221
       },
       {
         "file": "blocks-maps.css",
-        "bytes": 8172,
-        "gzip": 1949
+        "bytes": 8208,
+        "gzip": 1952
       },
       {
         "file": "surfaces.css",
@@ -304,13 +304,13 @@
       },
       {
         "file": "tokens.css",
-        "bytes": 4220,
-        "gzip": 1390
+        "bytes": 4342,
+        "gzip": 1407
       },
       {
         "file": "dashboard.css",
-        "bytes": 4137,
-        "gzip": 1248
+        "bytes": 4178,
+        "gzip": 1252
       },
       {
         "file": "persona.css",
@@ -329,13 +329,13 @@
       "name": "@uispace/core",
       "version": "0.7.1",
       "description": "Framework-free motion and gesture core for uispace.",
-      "packed": 822934,
-      "unpacked": 3547396,
-      "files": 742,
+      "packed": 839006,
+      "unpacked": 3589865,
+      "files": 748,
       "parts": {
         "code": 1937505,
-        "docs": 1541766,
-        "skill": 18098,
+        "docs": 1541905,
+        "skill": 60428,
         "other": 50027
       },
       "dependencies": [
@@ -356,11 +356,11 @@
       "name": "@uispace/theme",
       "version": "0.7.1",
       "description": "uispace's soft, tactile theme for UI SDK components in every framework, with spring motion built in.",
-      "packed": 384152,
-      "unpacked": 2504134,
+      "packed": 385030,
+      "unpacked": 2525684,
       "files": 45,
       "parts": {
-        "code": 2480282,
+        "code": 2501832,
         "docs": 0,
         "skill": 0,
         "other": 23852
@@ -397,7 +397,7 @@
       "name": "@uispace/maps",
       "version": "0.7.1",
       "description": "uispace maps: drawn world maps (d3-geo) and tile maps (MapLibre), and the blocks built on them.",
-      "packed": 33666,
+      "packed": 33664,
       "unpacked": 144486,
       "files": 49,
       "parts": {

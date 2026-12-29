@@ -12,6 +12,7 @@ import playground from '../playground/vite.config.ts'
 import { buildCatalog } from './catalog.mjs'
 import { buildDocs } from './docs.mjs'
 import { buildRegistry } from './registry.mjs'
+import { VIEWS as STUDIO_VIEWS } from './src/docs-studio.ts'
 import { page, meta, parse, sheetName, SITE, REPO, DOC_PAGES, type Route } from './src/render.ts'
 import { sidebar } from './src/sidebar.ts'
 import { seoHead, seoPage, type SeoPage } from './src/seo.ts'
@@ -185,7 +186,7 @@ function site(): Plugin {
       const own = pageCss(readFileSync(join(out, link[1]), 'utf8'))
       const src = (...names: string[]) => names.reduce((w, n) => wordsOf(readFileSync(here(`src/${n}.ts`), 'utf8'), w), new Set<string>())
       const everywhere = src('app', 'icons', 'sponsors', 'palette', 'theme-panel', 'site-sound', 'fit', 'anatomy', 'not-found', 'catalog')
-      const EXTRA: Record<string, string[]> = { detail: ['customize', 'live'], preview: ['customize', 'live'], browse: ['render', 'hero-picks'], utilities: ['utilities'], util: ['utilities'], sound: ['sound-demo'], polish: ['polish-demo'], agents: ['agents-demo'], 'getting-started': ['getting-started'], 'map-functions': ['own-demos'], 'scene-functions': ['own-demos'] }
+      const EXTRA: Record<string, string[]> = { detail: ['customize', 'live'], preview: ['customize', 'live'], browse: ['render', 'hero-picks'], utilities: ['utilities'], util: ['utilities'], sound: ['sound-demo'], polish: ['polish-demo'], 'theme-studio': ['studio'], agents: ['agents-demo'], 'getting-started': ['getting-started'], 'map-functions': ['own-demos'], 'scene-functions': ['own-demos'] }
       const sheets = new Map<string, string>()
       const sheet = (route: Route, path: string, body: string, side: string) => {
         const key = sheetName(path)
@@ -200,6 +201,7 @@ function site(): Plugin {
         // A page can't ask for a demo that no framework has: it would say "No example yet".
         for (const id of ids) if (!Object.keys(EXT).some((fw) => examples(fw, id.split('--')[0]).some(([name]) => name === id))) throw new Error(`${path} shows the demo "${id}", which doesn't exist. Demos outside the catalogue go in PAGE_DEMOS (vite.config.ts).`)
         if (route.page === 'agents') ids.push('rating-summary')
+        if (route.page === 'theme-studio') ids.push(...Object.values(STUDIO_VIEWS).flat())
         const owners = new Set<string>()
         // The box a demo is drawn in: app.ts names it, and a page without demos has none.
         if (!ids.length && !EXTRA[route.page]) words.delete('frame')

@@ -292,7 +292,7 @@
     &[data-dark] { --p-bg: oklch(0.2 0.01 40); --p-fg: oklch(0.96 0 0); --p-line: oklch(0.32 0.01 40); }
 
     & header { display: flex; align-items: center; gap: 10px; }
-    & header i { width: 22px; height: 22px; border-radius: 6px; background: var(--accent); transition: background-color 200ms ease; }
+    & header i { width: 22px; height: 22px; border-radius: calc(var(--ui-radius) * 0.6); background: var(--accent); transition: background-color 200ms ease; }
     & header b { flex: 1; font-size: 0.875rem; }
     & header span { padding: 4px 10px; border-radius: 999px; background: var(--accent); /* Black or white, whichever reads on the accent chosen. */ color: oklch(from var(--accent) clamp(0, (0.58 - l) * 1000, 1) 0 0); font-size: 0.75rem; font-weight: 600; transition: background-color 200ms ease; }
     & > div { display: flex; align-items: end; gap: 6px; height: 64px; }
@@ -329,7 +329,7 @@
     justify-self: end;
     max-width: 80%;
     padding: 10px 14px;
-    border-radius: 16px 16px 4px 16px;
+    border-radius: calc(var(--ui-radius) * 1.6) calc(var(--ui-radius) * 1.6) calc(var(--ui-radius) * 0.4) calc(var(--ui-radius) * 1.6);
     background: var(--ui-muted);
   }
 
@@ -591,7 +591,7 @@
       bottom: 14px;
       width: 6px;
       height: 18px;
-      border-radius: 3px;
+      border-radius: calc(var(--ui-radius) * 0.3);
       background: #fff;
       opacity: 0;
       transform-origin: bottom;
@@ -632,7 +632,7 @@
     }
     & button:hover { background: var(--ui-muted); }
     & button[aria-current] { border-color: var(--ui-border); background: var(--us-raised); box-shadow: var(--us-shadow-sm); }
-    & button > span:first-child { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 10px; background: var(--ui-muted); font-size: 0.8125rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+    & button > span:first-child { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: var(--ui-radius); background: var(--ui-muted); font-size: 0.8125rem; font-weight: 650; font-variant-numeric: tabular-nums; }
     & button[aria-current] > span:first-child { background: var(--ui-primary); color: var(--ui-primary-foreground); }
     & button > span:last-child { display: grid; gap: 2px; }
     & small { color: var(--ui-muted-foreground); font-size: 0.75rem; }
@@ -863,7 +863,7 @@
     display: flex;
     gap: 4px;
 
-    & button { width: 28px; height: 28px; border: 1px solid var(--ui-border); border-radius: 8px; background: none; color: var(--ui-muted-foreground); font: inherit; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, scale 260ms cubic-bezier(0.3, 1.6, 0.5, 1); }
+    & button { width: 28px; height: 28px; border: 1px solid var(--ui-border); border-radius: calc(var(--ui-radius) * 0.8); background: none; color: var(--ui-muted-foreground); font: inherit; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, scale 260ms cubic-bezier(0.3, 1.6, 0.5, 1); }
     & button[aria-checked="true"] { border-color: transparent; background: var(--ui-primary); color: var(--ui-primary-foreground); }
     & button:active { scale: 0.9; }
   }
@@ -958,7 +958,7 @@
     & small { color: var(--ui-muted-foreground); font-size: 0.8125rem; }
   }
 
-  [data-slot="integration-hub-icon"] { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--ui-muted); font-weight: 700; }
+  [data-slot="integration-hub-icon"] { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--ui-radius); background: var(--ui-muted); font-weight: 700; }
 
   /* A switch drawn in the theme's colours. */
   [data-slot="integration-hub-switch"] {
@@ -1058,7 +1058,7 @@
   [data-slot="feedback-form-label"] { font-weight: 600; & small { margin-left: 4px; color: var(--ui-muted-foreground); font-size: 0.8125rem; font-weight: 400; } }
 
   [data-part="feedback-form-moods"] {
-    & > [data-slot="radio"] { justify-content: center; width: 48px; height: 48px; padding: 0; border-radius: 14px; font-size: 1.5rem; filter: grayscale(0.8); opacity: 0.7; transition: scale 260ms cubic-bezier(0.3, 1.6, 0.5, 1), filter 200ms ease, opacity 200ms ease, background-color 200ms ease; }
+    & > [data-slot="radio"] { justify-content: center; width: 48px; height: 48px; padding: 0; border-radius: calc(var(--ui-radius) * 1.4); font-size: 1.5rem; filter: grayscale(0.8); opacity: 0.7; transition: scale 260ms cubic-bezier(0.3, 1.6, 0.5, 1), filter 200ms ease, opacity 200ms ease, background-color 200ms ease; }
     & > [data-slot="radio"]:hover { filter: none; opacity: 1; scale: 1.08; }
     & > [data-slot="radio"][data-checked] { filter: none; opacity: 1; scale: 1.14; }
   }
@@ -1102,7 +1102,7 @@
     & header i:nth-of-type(2) { background: oklch(0.72 0.17 145); }
     & header b { margin-left: 8px; font-size: 0.8125rem; }
     & > div { display: grid; justify-items: center; gap: 8px; padding: 36px 20px; }
-    & > div span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: var(--app); font-size: 1.6rem; }
+    & > div span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: calc(var(--ui-radius) * 1.6); background: var(--app); font-size: 1.6rem; }
   }
 
   @keyframes us-window { from { opacity: 0; scale: 0.6; translate: -50% 140px; } }

@@ -230,7 +230,7 @@
     white-space: nowrap;
 
     /* Sidebars copied before 0.7 have a plain square here. */
-    & > i { flex: none; width: 26px; height: 26px; border-radius: 8px; background: var(--ui-primary); }
+    & > i { flex: none; width: 26px; height: 26px; border-radius: calc(var(--ui-radius) * 0.8); background: var(--ui-primary); }
     & [data-slot="sidebar-face"]:not(:has(svg, img)) { background: var(--ui-primary); color: var(--ui-primary-foreground); }
     & b { overflow: hidden; font-weight: 600; text-overflow: ellipsis; }
     [data-collapsed] & { padding: 0; & b { display: none; } }
@@ -245,7 +245,7 @@
     height: 30px;
     padding: 0;
     border: 0;
-    border-radius: 8px;
+    border-radius: calc(var(--ui-radius) * 0.8);
     background: none;
     color: var(--ui-muted-foreground);
     cursor: pointer;
@@ -276,7 +276,7 @@
     height: auto;
     padding: 5px 6px;
     border: 0;
-    border-radius: 10px;
+    border-radius: var(--ui-radius);
     background: none;
     box-shadow: none;
     color: var(--ui-foreground);
@@ -296,7 +296,7 @@
     place-items: center;
     width: 30px;
     height: 30px;
-    border-radius: 9px;
+    border-radius: calc(var(--ui-radius) * 0.9);
     background: var(--ui-muted);
     color: var(--ui-foreground);
     font-size: 0.8125rem;
@@ -331,7 +331,7 @@
     height: auto;
     min-height: 38px;
     padding-block: 6px;
-    & [data-slot="sidebar-face"] { width: 26px; height: 26px; border-radius: 8px; font-size: 0.75rem; }
+    & [data-slot="sidebar-face"] { width: 26px; height: 26px; border-radius: calc(var(--ui-radius) * 0.8); font-size: 0.75rem; }
     & [data-slot="sidebar-face"]:not([data-tint]):has(svg) { width: 18px; height: 18px; background: none; color: var(--ui-muted-foreground); }
     &[data-current]::after {
       content: "";
@@ -369,7 +369,7 @@
       height: 34px;
       padding: 0 10px 0 32px;
       border: 1px solid transparent;
-      border-radius: 10px;
+      border-radius: var(--ui-radius);
       background: color-mix(in oklab, var(--ui-foreground) 5%, transparent);
       color: var(--ui-foreground);
       font: inherit;
@@ -384,7 +384,7 @@
       width: 38px;
       height: 36px;
       margin: 0 0 6px;
-      border-radius: 9px;
+      border-radius: calc(var(--ui-radius) * 0.9);
       cursor: pointer;
       &::before { inset-inline-start: 50%; width: 17px; height: 17px; translate: -50% -50%; }
       &:hover { background: color-mix(in oklab, var(--ui-foreground) 5%, transparent); }
@@ -422,7 +422,7 @@
     left: 0;
     top: 0;
     z-index: 0;
-    border-radius: 9px;
+    border-radius: calc(var(--ui-radius) * 0.9);
     background: var(--us-selected-bg);
     opacity: 0;
     pointer-events: none;
@@ -436,7 +436,7 @@
     margin: 0 0 3px;
     padding: 4px 8px;
     border: 0;
-    border-radius: 7px;
+    border-radius: calc(var(--ui-radius) * 0.7);
     background: none;
     color: var(--ui-muted-foreground);
     font: inherit;
@@ -475,7 +475,7 @@
     min-height: 34px;
     padding: 5px 8px;
     border: 0;
-    border-radius: 9px;
+    border-radius: calc(var(--ui-radius) * 0.9);
     background: none;
     color: var(--sidebar-ink);
     font: inherit;
@@ -504,7 +504,7 @@
 
     & svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: scale var(--us-spring-bouncy-duration) var(--us-spring-bouncy); }
     & img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
-    &[data-tint] { width: 24px; height: 24px; border-radius: 7px; background: var(--sidebar-tint); color: #fff; & svg { width: 15px; height: 15px; stroke-width: 2; } }
+    &[data-tint] { width: 24px; height: 24px; border-radius: calc(var(--ui-radius) * 0.7); background: var(--sidebar-tint); color: #fff; & svg { width: 15px; height: 15px; stroke-width: 2; } }
     :is([data-active], [aria-current]) > &:not([data-tint]) { color: var(--us-primary-ink); }
     [data-slot="sidebar-link"]:active > & svg { scale: 0.86; }
   }
@@ -570,7 +570,7 @@
     margin-inline-end: 5px;
     padding: 0;
     border: 0;
-    border-radius: 7px;
+    border-radius: calc(var(--ui-radius) * 0.7);
     background: none;
     color: var(--ui-muted-foreground);
     cursor: pointer;
@@ -642,7 +642,7 @@
   [data-slot="sidebar-tip"][popover] {
     padding: 5px 9px;
     border-color: transparent;
-    border-radius: 8px;
+    border-radius: calc(var(--ui-radius) * 0.8);
     background: var(--ui-foreground);
     color: var(--ui-background);
     font-size: 0.75rem;
@@ -686,7 +686,7 @@
       margin-block-end: 6px;
       padding: 7px 8px 7px 4px;
       border: 0;
-      border-radius: 9px;
+      border-radius: calc(var(--ui-radius) * 0.9);
       background: none;
       color: var(--ui-foreground);
       font: inherit;

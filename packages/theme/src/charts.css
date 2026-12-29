@@ -55,7 +55,7 @@
   :where([data-slot="area-chart-swatch"], [data-slot="column-chart-swatch"], [data-slot="radar-chart-swatch"], [data-slot="scatter-chart-swatch"]) {
     width: 10px;
     height: 10px;
-    border-radius: 3px;
+    border-radius: calc(var(--ui-radius) * 0.3);
     background: var(--c);
     transition: scale 300ms var(--us-spring-bouncy), opacity 200ms ease;
 
@@ -70,7 +70,7 @@
     outline: none;
 
     &:focus-visible {
-      border-radius: 8px;
+      border-radius: calc(var(--ui-radius) * 0.8);
       outline: 2px solid var(--us-focus, var(--ui-primary));
       outline-offset: 4px;
     }
@@ -107,7 +107,7 @@
     gap: 3px;
     min-width: 120px;
     padding: 8px 10px;
-    border-radius: 10px;
+    border-radius: var(--ui-radius);
     background: var(--ui-foreground);
     color: var(--ui-background);
     box-shadow: var(--us-shadow-md);
@@ -290,7 +290,7 @@
     flex: 1 1 0;
     justify-content: center;
     min-width: 0;
-    border-radius: 8px;
+    border-radius: calc(var(--ui-radius) * 0.8);
     transition: background 200ms ease, opacity 200ms ease;
 
     &[data-active] {
@@ -532,7 +532,7 @@
     width: 100%;
     padding: 7px 8px;
     border: 0;
-    border-radius: 8px;
+    border-radius: calc(var(--ui-radius) * 0.8);
     background: transparent;
     color: var(--ui-foreground);
     font: inherit;
@@ -548,7 +548,7 @@
     & i {
       width: 10px;
       height: 10px;
-      border-radius: 3px;
+      border-radius: calc(var(--ui-radius) * 0.3);
       background: var(--c);
     }
 
@@ -591,9 +591,9 @@
   [data-slot="gauge-chart-zone"] {
     stroke-width: 4 !important;
 
-    &[data-tone="good"] { stroke: var(--us-chart-5); }
+    &[data-tone="good"] { stroke: var(--us-good); }
     &[data-tone="warn"] { stroke: var(--us-chart-2); }
-    &[data-tone="bad"] { stroke: var(--us-chart-3); }
+    &[data-tone="bad"] { stroke: var(--us-bad); }
     &[data-tone="neutral"] { stroke: var(--us-chart-6); }
   }
 
@@ -601,9 +601,9 @@
     stroke: var(--ui-primary);
     stroke-linecap: round;
 
-    [data-tone="good"] & { stroke: var(--us-chart-5); }
+    [data-tone="good"] & { stroke: var(--us-good); }
     [data-tone="warn"] & { stroke: var(--us-chart-2); }
-    [data-tone="bad"] & { stroke: var(--us-chart-3); }
+    [data-tone="bad"] & { stroke: var(--us-bad); }
   }
 
   [data-slot="gauge-chart-needle"] {
@@ -846,7 +846,7 @@
   [data-slot="heatmap-chart-cell"] {
     grid-column: var(--col);
     grid-row: var(--row);
-    border-radius: 3px;
+    border-radius: calc(var(--ui-radius) * 0.3);
     background: color-mix(in oklab, var(--ui-primary) calc(var(--p) * 100%), var(--ui-muted));
     box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ui-foreground) 6%, transparent);
     opacity: 0;
@@ -896,7 +896,7 @@
     & i {
       width: 11px;
       height: 11px;
-      border-radius: 3px;
+      border-radius: calc(var(--ui-radius) * 0.3);
       background: color-mix(in oklab, var(--ui-primary) calc(var(--p) * 100%), var(--ui-muted));
       box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ui-foreground) 6%, transparent);
     }
@@ -952,7 +952,7 @@
   [data-slot="funnel-chart-bar"] {
     width: var(--w);
     height: 100%;
-    border-radius: 7px;
+    border-radius: calc(var(--ui-radius) * 0.7);
     background: var(--ui-primary);
     transition: width 800ms var(--us-spring-bouncy);
     transition-delay: calc(var(--i) * 110ms);
@@ -1001,7 +1001,7 @@
     gap: 12px;
     min-height: 34px;
     padding: 0 10px;
-    border-radius: 8px;
+    border-radius: calc(var(--ui-radius) * 0.8);
     animation: us-chart-row-in 400ms ease both;
     animation-delay: calc(var(--i) * 40ms);
   }
@@ -1017,7 +1017,7 @@
     position: absolute;
     inset: 0 auto 0 0;
     width: var(--w);
-    border-radius: 8px;
+    border-radius: calc(var(--ui-radius) * 0.8);
     background: color-mix(in oklab, var(--ui-primary) 16%, transparent);
     transition: width 800ms var(--us-spring-bouncy), background 200ms ease;
     transition-delay: calc(var(--i) * 60ms), 0ms;
@@ -1058,7 +1058,7 @@
     margin-top: 8px;
     padding: 6px 10px;
     border: 0;
-    border-radius: 8px;
+    border-radius: calc(var(--ui-radius) * 0.8);
     background: none;
     color: var(--ui-muted-foreground);
     font: inherit;
@@ -1081,11 +1081,11 @@
     vertical-align: middle;
 
     &[data-tone="up"] {
-      --c: var(--us-chart-5);
+      --c: var(--us-good);
     }
 
     &[data-tone="down"] {
-      --c: var(--us-chart-3);
+      --c: var(--us-bad);
     }
   }
 
@@ -1201,7 +1201,7 @@
   }
 
   [data-slot="bar-chart-bar"] {
-    border-radius: 8px 8px 3px 3px;
+    border-radius: calc(var(--ui-radius) * 0.8) calc(var(--ui-radius) * 0.8) calc(var(--ui-radius) * 0.3) calc(var(--ui-radius) * 0.3);
     background: linear-gradient(to top, var(--ui-primary), color-mix(in oklab, var(--ui-primary) 65%, white));
     box-shadow: inset 0 1px 0 color-mix(in oklab, white 35%, transparent), 0 6px 14px -6px color-mix(in oklab, var(--ui-primary) 60%, transparent);
   }

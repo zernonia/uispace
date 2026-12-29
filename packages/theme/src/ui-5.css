@@ -359,7 +359,7 @@
   [data-slot="mention-input-chip"] {
     display: inline-block;
     padding: 0 6px;
-    border-radius: 6px;
+    border-radius: calc(var(--ui-radius) * 0.6);
     background: var(--us-selected-bg);
     color: var(--us-primary-ink);
     font-weight: 550;
@@ -420,7 +420,7 @@
       place-items: center;
       width: 28px;
       height: 28px;
-      border-radius: 8px;
+      border-radius: calc(var(--ui-radius) * 0.8);
       background: var(--ui-muted);
       font-style: normal;
     }
@@ -829,7 +829,7 @@
 
   [data-slot="schedule-editor-rule"] {
     padding: 3px 8px;
-    border-radius: 6px;
+    border-radius: calc(var(--ui-radius) * 0.6);
     background: var(--ui-background);
     font-size: 0.8125rem;
     white-space: nowrap;

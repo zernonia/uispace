@@ -25,6 +25,9 @@
     --us-chart-4: light-dark(oklch(0.56 0.1 195), oklch(0.79 0.11 195));
     --us-chart-5: light-dark(oklch(0.54 0.13 150), oklch(0.78 0.15 150));
     --us-chart-6: light-dark(oklch(0.52 0.12 300), oklch(0.76 0.1 300));
+    /* Better and worse: they keep their meaning when the series take the brand's colours. */
+    --us-good: light-dark(oklch(0.54 0.13 150), oklch(0.78 0.15 150));
+    --us-bad: light-dark(oklch(0.57 0.2 350), oklch(0.75 0.15 350));
     --us-chart-grid: color-mix(in oklab, var(--ui-foreground) 11%, transparent);
     --ui-primary: light-dark(oklch(0.53 0.2 277), oklch(0.68 0.16 277));
     --ui-primary-foreground: light-dark(oklch(0.99 0.004 277), oklch(0.2 0.04 277));
