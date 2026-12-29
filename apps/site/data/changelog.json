@@ -3,6 +3,18 @@
   "date": "2026-12-29",
   "notes": [
    {
+    "text": "Release v0.7.1",
+    "kind": "improved",
+    "pro": false,
+    "commit": "17b4b28"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "dd5c76a"
+   },
+   {
     "text": "PDF viewer's search card keeps its own entrance",
     "kind": "improved",
     "pro": false,
