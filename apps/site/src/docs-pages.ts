@@ -158,7 +158,7 @@ export function skill(text: string) {
     <h2 class="doc-h2">${icon('markdown')}What it says</h2>
     <div class="dp-skill-text">${snippet(text, 'SKILL.md', false, true)}<a data-slot="button" href="/skill/SKILL.md">${icon('arrow')}Open SKILL.md</a></div>
     <p class="dp-p">It comes with two references the agent opens when it needs them: <a href="/skill/references/restyle.md">restyle.md</a> (tokens, state attributes, the house style) and <a href="/skill/references/agent-ready.md">agent-ready.md</a> (the <a href="/agents/">agent bridge</a>, its marks and a test). Every <code>@uispace/*</code> package also ships the skill and the docs for its own version, in <code>skills/</code> and <code>docs/</code>.</p>
-    ${next([['Agents', '/agents/', 'bot', 'Make the interface itself operable by an agent'], ['Using with AI', '/ai/', 'sparkles', 'The MCP server, Copy for AI and llms.txt']])}
+    ${next([['Polish skill', '/polish/', 'sparkles', 'Fix what feels unfinished in any app'], ['Agents', '/agents/', 'bot', 'Make the interface itself operable by an agent'], ['Using with AI', '/ai/', 'sparkles', 'The MCP server, Copy for AI and llms.txt']])}
   </div>`
 }
 

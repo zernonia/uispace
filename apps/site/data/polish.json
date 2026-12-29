@@ -1,0 +1,339 @@
+{
+ "team": {
+  "before": {
+   "high": 9,
+   "medium": 5,
+   "low": 4
+  },
+  "found": [
+   [
+    "high",
+    "Text at 2.5:1, needs 4.5:1",
+    "p.sub \"Manage who has access to Fernway\""
+   ],
+   [
+    "high",
+    "Text at 2.3:1, needs 4.5:1",
+    "span \"ines@fernway.co\""
+   ],
+   [
+    "high",
+    "Text at 1.9:1, needs 4.5:1",
+    "button.x \"×\""
+   ],
+   [
+    "high",
+    "Can be clicked but not reached with the keyboard",
+    "div.sw"
+   ],
+   [
+    "high",
+    "Nothing shows that it has the focus",
+    "button#invite \"Invite member\""
+   ],
+   [
+    "high",
+    "Nothing shows that it has the focus",
+    "button \"Owner ▾\""
+   ],
+   [
+    "high",
+    "Nothing shows that it has the focus",
+    "button.x \"×\""
+   ],
+   [
+    "high",
+    "Escape doesn’t close it",
+    "button#invite \"Invite member\""
+   ],
+   [
+    "high",
+    "Still moves for people who asked for less motion",
+    "div.row \"Ines Moreau ines@fernway.co Owne\", div.row \"Tomás Rivera tomas@fernway.co Ad\", div.row \"Hana Sato hana@fernway.co Editor\""
+   ],
+   [
+    "medium",
+    "Only 20 by 20px to press",
+    "button.x \"×\""
+   ],
+   [
+    "medium",
+    "Picture with no alt",
+    "img \"photo-1580489944761-15a19d654956\""
+   ],
+   [
+    "medium",
+    "Changes size when hovered, so what is round it moves",
+    "button \"Owner ▾\""
+   ],
+   [
+    "medium",
+    "Changes size when hovered, so what is round it moves",
+    "button.x \"×\""
+   ],
+   [
+    "medium",
+    "Opens with no animation",
+    "button#invite \"Invite member\""
+   ],
+   [
+    "low",
+    "`transition: all` animates things nobody chose",
+    "div.row \"Ines Moreau ines@fernway.co Owne\""
+   ],
+   [
+    "low",
+    "8 different font sizes",
+    "whole page"
+   ],
+   [
+    "low",
+    "The page doesn’t say its language",
+    "html"
+   ],
+   [
+    "low",
+    "Its hover state snaps on",
+    "button#invite \"Invite member\""
+   ]
+  ],
+  "after": {
+   "high": 0,
+   "medium": 0,
+   "low": 0
+  }
+ },
+ "orders": {
+  "before": {
+   "high": 14,
+   "medium": 5,
+   "low": 5
+  },
+  "found": [
+   [
+    "high",
+    "Text at 2.4:1, needs 4.5:1",
+    "p \"Today\""
+   ],
+   [
+    "high",
+    "Text at 2.4:1, needs 4.5:1",
+    "i \"+12%\""
+   ],
+   [
+    "high",
+    "Text at 2.7:1, needs 4.5:1",
+    "button.tab \"Paid\""
+   ],
+   [
+    "high",
+    "Text at 2.2:1, needs 4.5:1",
+    "span \"ORDER\""
+   ],
+   [
+    "high",
+    "Text at 2.2:1, needs 4.5:1",
+    "span.badge \"Paid\""
+   ],
+   [
+    "high",
+    "Text at 2.0:1, needs 4.5:1",
+    "button.dots \"⋯\""
+   ],
+   [
+    "high",
+    "Text at 2.1:1, needs 4.5:1",
+    "span.badge \"Pending\""
+   ],
+   [
+    "high",
+    "Text at 2.1:1, needs 4.5:1",
+    "span.badge \"Refunded\""
+   ],
+   [
+    "high",
+    "No label (a placeholder goes away as you type)",
+    "input.search \"Search orders\""
+   ],
+   [
+    "high",
+    "Nothing shows that it has the focus",
+    "input.search \"Search orders\""
+   ],
+   [
+    "high",
+    "Nothing shows that it has the focus",
+    "button.tab \"All\""
+   ],
+   [
+    "high",
+    "Nothing shows that it has the focus",
+    "button.dots \"⋯\""
+   ],
+   [
+    "high",
+    "Escape doesn’t close it",
+    "button.dots \"⋯\""
+   ],
+   [
+    "high",
+    "Still moves for people who asked for less motion",
+    "div.stat \"Today $1,284+12%\", div.stat \"Orders 38+4\", div.stat \"In the shop now 17\""
+   ],
+   [
+    "medium",
+    "Text at 4.2:1, needs 4.5:1",
+    "button.tab \"All\""
+   ],
+   [
+    "medium",
+    "Only 22 by 22px to press",
+    "button.dots \"⋯\""
+   ],
+   [
+    "medium",
+    "Nothing changes under the pointer",
+    "button.tab \"All\""
+   ],
+   [
+    "medium",
+    "Nothing changes under the pointer",
+    "button.dots \"⋯\""
+   ],
+   [
+    "medium",
+    "Opens with no animation",
+    "button.dots \"⋯\""
+   ],
+   [
+    "low",
+    "`transition: all` animates things nobody chose",
+    "div.stat \"Today $1,284+12%\""
+   ],
+   [
+    "low",
+    "Never stops moving (`pulse`)",
+    "span.pulse"
+   ],
+   [
+    "low",
+    "5 different radii",
+    "whole page"
+   ],
+   [
+    "low",
+    "The page doesn’t say its language",
+    "html"
+   ],
+   [
+    "low",
+    "iPhones zoom in when these fields are tapped",
+    "input.search \"Search orders\""
+   ]
+  ],
+  "after": {
+   "high": 0,
+   "medium": 0,
+   "low": 0
+  }
+ },
+ "checkout": {
+  "before": {
+   "high": 11,
+   "medium": 4,
+   "low": 2
+  },
+  "found": [
+   [
+    "high",
+    "Text at 2.2:1, needs 4.5:1",
+    "small \"Any three days in a month\""
+   ],
+   [
+    "high",
+    "Text at 2.8:1, needs 4.5:1",
+    "button.code \"Have a code?\""
+   ],
+   [
+    "high",
+    "No label (a placeholder goes away as you type)",
+    "input#name \"Name on card\""
+   ],
+   [
+    "high",
+    "No label (a placeholder goes away as you type)",
+    "input#card \"Card number\""
+   ],
+   [
+    "high",
+    "No label (a placeholder goes away as you type)",
+    "input \"MM / YY\""
+   ],
+   [
+    "high",
+    "No label (a placeholder goes away as you type)",
+    "input \"CVC\""
+   ],
+   [
+    "high",
+    "Can be clicked but not reached with the keyboard",
+    "div.plan \"3 days Any three days in a month\""
+   ],
+   [
+    "high",
+    "Nothing shows that it has the focus",
+    "input#name \"Name on card\""
+   ],
+   [
+    "high",
+    "Nothing shows that it has the focus",
+    "button#pay \"Pay $149\""
+   ],
+   [
+    "high",
+    "Nothing shows that it has the focus",
+    "button.code \"Have a code?\""
+   ],
+   [
+    "high",
+    "Scrolls sideways at 390px, by 107px",
+    "span#b \"$149\""
+   ],
+   [
+    "medium",
+    "Takes 800ms to answer",
+    "button#pay \"Pay $149\""
+   ],
+   [
+    "medium",
+    "Animates `width`, which lays the page out on every frame",
+    "button#pay \"Pay $149\""
+   ],
+   [
+    "medium",
+    "Nothing changes under the pointer",
+    "button.code \"Have a code?\""
+   ],
+   [
+    "medium",
+    "Opens with no animation",
+    "button.code \"Have a code?\""
+   ],
+   [
+    "low",
+    "The page doesn’t say its language",
+    "html"
+   ],
+   [
+    "low",
+    "iPhones zoom in when these fields are tapped",
+    "input#name \"Name on card\", input#card \"Card number\", input \"MM / YY\""
+   ]
+  ],
+  "after": {
+   "high": 0,
+   "medium": 0,
+   "low": 0
+  }
+ }
+}

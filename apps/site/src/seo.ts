@@ -128,6 +128,13 @@ export function seoHead(opts: { site: string; repo: string; page: SeoPage; route
 
 /** Questions a docs page answers on the page itself (its FAQ section prints these same pairs). */
 export const PAGE_FAQ: Record<string, [string, string][]> = {
+  polish: [
+    ['Does it only work with uispace?', 'No. It works on any framework and any styling, and keeps the look you have. It suggests a uispace component only when a control would have to be rebuilt anyway, and asks first.'],
+    ['Will it change my design?', 'It doesn’t redesign. Colours, layout, type and words stay, apart from what a finding needs, such as a grey that is too pale to read. You see the list and choose before anything is changed.'],
+    ['What does it need?', 'Your app running on your computer, Chrome, and Playwright or Puppeteer in the project. If neither is there, it asks before adding `playwright-core`. Without a browser it reviews the code instead, and says that nothing was measured.'],
+    ['Is it safe to run on my app?', 'The script hovers, focuses, and opens menus and dialogs that say they are one. It never submits a form or presses other buttons. It writes its report and pictures to a `.polish` folder and sends nothing anywhere.'],
+    ['Which agents can use it?', 'Any agent that reads the Agent Skills format and can run a command, such as Claude Code, Cursor and Codex.'],
+  ],
   sound: [
     ['How do I add sound to uispace components?', 'Install `@uispace/sound` and call `createSound()` once in the browser. Your components don’t change: it reads the attributes they already set and plays a cue for each action.'],
     ['Does it work in React, Vue, Svelte, Solid and Angular?', 'Yes, and with Web Components. It listens to the page, not to a framework, so the same call gives the same sounds in all six.'],

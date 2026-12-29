@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Checkout</title>
+<style>
+@font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(/fonts/geist.woff2) format('woff2')}
+:root{--brand:#3b5bdb;--tint:#edf0fd;--line:#dfe4f0;--muted:#5a6484;--float:none}
+
+*{box-sizing:border-box}
+:root{--fast:150ms;--out:cubic-bezier(.2,.8,.2,1)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:not([role=switch]):active{scale:.98}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn,.btn-plain,.icon,.trigger{transition:background-color var(--fast),border-color var(--fast),color var(--fast),scale var(--fast)}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation-duration:1ms!important;transition-duration:1ms!important}}
+body{margin:0;font-family:Geist,sans-serif;background:#f4f6fb;color:#1a2340}
+.wrap{max-width:860px;margin:0 auto;padding:28px 24px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px}
+@media (max-width:700px){.wrap{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:24px;margin:0;grid-column:1/-1}
+.panel{background:#fff;border-radius:14px;padding:22px;box-shadow:0 1px 4px rgb(20 30 80/.1)}
+h2,legend{font-size:16px;font-weight:700;margin:0 0 12px;padding:0}
+fieldset{border:0;margin:0 0 22px;padding:0;min-width:0}
+.plans{display:grid;gap:10px}
+.plan{border:1px solid var(--line);border-radius:10px;padding:13px 15px;display:flex;justify-content:space-between;cursor:pointer;font-size:14px;transition:background-color var(--fast),border-color var(--fast)}
+.plan:hover{background:#f8f9fe}
+.plan:has(:checked){background:var(--tint);border-color:rgb(59 91 219/.4)}
+.plan:has(:focus-visible){outline:2px solid var(--brand);outline-offset:2px}
+.plan small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+b,.num{font-variant-numeric:tabular-nums}
+.f label{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
+input:not([type=radio]){width:100%;border:1px solid #838db0;border-radius:10px;padding:10px 12px;font:16px Geist;color:inherit;transition:border-color var(--fast)}
+input:not([type=radio])::placeholder{color:#6a7494}
+input:not([type=radio]):focus-visible{border-color:var(--brand);outline:3px solid rgb(59 91 219/.2);outline-offset:0}
+input[aria-invalid=true]{border-color:#c02f2f}
+input[aria-invalid=true]:focus-visible{border-color:#c02f2f;outline-color:rgb(192 47 47/.18)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:#b32626;font-size:13px;margin:0;min-height:28px;padding-top:4px}
+.pay{position:relative;width:100%;height:46px;border:0;border-radius:10px;background:var(--brand);color:#fff;font-weight:600;font-size:16px;transition:background-color var(--fast),scale var(--fast)}
+.pay:hover{background:#2f4ac0}
+.pay[data-state=paid]{background:#22723f}
+.pay span{display:inline-flex;align-items:center;gap:8px;transition:opacity 150ms,translate 200ms var(--out)}
+.pay span.in{opacity:0;translate:0 6px}
+.spin{width:16px;height:16px;border:2px solid rgb(255 255 255/.35);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{rotate:1turn}}
+.sum .l{display:flex;justify-content:space-between;font-size:14px;padding:7px 0;color:var(--muted)}
+.sum .t{border-top:1px solid var(--line);margin-top:8px;padding-top:13px;font-weight:700;color:#1a2340;font-size:16px}
+.code{background:none;border:0;color:#3049b8;font-size:13px;font-weight:500;padding:8px;margin:0 -8px;border-radius:10px;transition:background-color var(--fast)}
+.code:hover{background:var(--tint)}
+.fold{display:grid;grid-template-rows:0fr;visibility:hidden;margin:0 -4px;transition:grid-template-rows 220ms var(--out),visibility 220ms}
+.fold.open{grid-template-rows:1fr;visibility:visible}
+.fold>div{overflow:hidden;min-height:0}
+.coupon{display:flex;gap:6px;padding:4px}
+.sum .coupon input{flex:1;min-width:0;padding:7px 10px}
+.coupon button{border:1px solid var(--line);background:#fff;border-radius:10px;font-size:14px;font-weight:500;padding:7px 13px;transition:background-color var(--fast),scale var(--fast)}
+.coupon button:hover{background:var(--tint)}
+.sum .err{padding:0 4px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Checkout</h1>
+  <form class="panel" id="form" novalidate>
+    <fieldset><legend>Choose a pass</legend>
+      <div class="plans">
+        <label class="plan"><input class="sr" type="radio" name="pass" value="89"><span>3 days<small>Any three days in a month</small></span><b>$89</b></label>
+        <label class="plan"><input class="sr" type="radio" name="pass" value="149" checked><span>7 days<small>Any seven days in a month</small></span><b>$149</b></label>
+        <label class="plan"><input class="sr" type="radio" name="pass" value="239"><span>15 days<small>Travel every day if you like</small></span><b>$239</b></label>
+      </div>
+    </fieldset>
+    <h2>Payment</h2>
+    <div class="f"><label for="name">Name on card</label><input id="name" autocomplete="cc-name" aria-describedby="name-e"><p class="err" id="name-e"></p></div>
+    <div class="f"><label for="card">Card number</label><input id="card" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" aria-describedby="card-e"><p class="err" id="card-e"></p></div>
+    <div class="two"><div class="f"><label for="exp">Expires</label><input id="exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" aria-describedby="exp-e"><p class="err" id="exp-e"></p></div><div class="f"><label for="cvc">CVC</label><input id="cvc" inputmode="numeric" autocomplete="cc-csc" placeholder="3 digits" aria-describedby="cvc-e"><p class="err" id="cvc-e"></p></div></div>
+    <button class="pay" id="pay"><span>Pay $149</span></button>
+    <p class="sr" role="status"></p>
+  </form>
+  <section class="panel sum" style="align-self:start">
+    <h2>Summary</h2>
+    <div class="l"><span>Northbound pass</span><span class="num" id="a">$149</span></div>
+    <div class="l"><span>Seat bookings</span><span class="num">$0</span></div>
+    <button type="button" class="code" aria-expanded="false" aria-controls="fold">Have a code?</button>
+    <div class="fold" id="fold"><div><form class="coupon" novalidate><input aria-label="Discount code" placeholder="Code" aria-describedby="code-e"><button>Apply</button></form><p class="err" id="code-e" role="status"></p></div></div>
+    <div class="l t"><span>Total</span><span class="num" id="b">$149</span></div>
+  </section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s)
+const pay = $('#pay')
+// The words change in place: the button keeps its size.
+function says(html, state = '') {
+  pay.dataset.state = state
+  const s = Object.assign(document.createElement('span'), { innerHTML: html, className: 'in' })
+  pay.replaceChildren(s)
+  s.offsetWidth
+  s.className = ''
+}
+document.querySelectorAll('[name=pass]').forEach((r) => { r.onchange = () => { $('#a').textContent = $('#b').textContent = '$' + r.value; if (!pay.ariaBusy) says('Pay $' + r.value) } })
+const digits = (v) => v.replace(/\D/g, '')
+const tests = {
+  name: (v) => v.trim() ? '' : 'Enter the name as it is on the card.',
+  card: (v) => { const n = digits(v).length; return !n ? 'Enter your card number.' : n < 16 ? `A card number has 16 digits. This has ${n}.` : '' },
+  exp: (v) => /^(0[1-9]|1[0-2])\d\d$/.test(digits(v)) ? '' : 'Month and year, like 04 / 29.',
+  cvc: (v) => digits(v).length >= 3 ? '' : 'The 3 digits on the back.',
+}
+const check = (id) => { const f = $('#' + id), e = tests[id](f.value); $(`#${id}-e`).textContent = e; f.setAttribute('aria-invalid', !!e); return !e }
+for (const id in tests) {
+  const f = $('#' + id)
+  f.onblur = () => { if (f.value) check(id) }
+  f.oninput = () => {
+    if (id === 'card' && f.selectionStart === f.value.length) f.value = digits(f.value).slice(0, 16).replace(/(.{4})(?=.)/g, '$1 ')
+    if (f.ariaInvalid === 'true') check(id)
+  }
+}
+$('#form').onsubmit = (e) => {
+  e.preventDefault()
+  if (pay.ariaBusy || pay.dataset.state === 'paid') return
+  const bad = Object.keys(tests).filter((id) => !check(id))
+  if (bad.length) return $('#' + bad[0]).focus()
+  pay.ariaBusy = 'true'
+  says('<i class="spin"></i>Paying…')
+  $('#form [role=status]').textContent = 'Paying'
+  setTimeout(() => { pay.ariaBusy = null; says('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Paid', 'paid'); $('#form [role=status]').textContent = 'Payment received' }, 1500)
+}
+$('.code').onclick = () => { const open = $('.fold').classList.toggle('open'); $('.code').ariaExpanded = open; if (open) $('.coupon input').focus() }
+$('.coupon').onsubmit = (e) => { e.preventDefault(); const v = $('.coupon input').value.trim(); $('#code-e').textContent = v ? `“${v}” isn’t a code we know.` : 'Enter a code first.' }
+</script>
+</body>
+</html>

@@ -36,6 +36,7 @@ export type Route =
   | { page: 'server-rendering' }
   | { page: 'themes' }
   | { page: 'skill' }
+  | { page: 'polish' }
   | { page: 'agents' }
   | { page: 'accessibility' }
   | { page: 'compatibility' }
@@ -89,7 +90,7 @@ export function parse(path: string, search = ''): Route {
 export const sheetName = (path: string) => plainPath(path).replace(/^\/preview\/([\w-]+?)(?:--[\w-]+)?\/?$/, '/c/$1/').replace(/^\/+|\/+$/g, '').replace(/\//g, '-') || 'home'
 
 /** The Docs pages with no data of their own in the route, by their path segment. */
-export const DOC_PAGES = ['introduction', 'getting-started', 'philosophy', 'styling', 'css-frameworks', 'animation', 'composition', 'customization', 'core-functions', 'map-functions', 'scene-functions', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'agents', 'accessibility', 'changelog', 'compatibility', 'package-sizes', 'cli', 'dark-mode', 'sound', 'utilities', 'forms', 'registry', 'llms-txt'] as const
+export const DOC_PAGES = ['introduction', 'getting-started', 'philosophy', 'styling', 'css-frameworks', 'animation', 'composition', 'customization', 'core-functions', 'map-functions', 'scene-functions', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'polish', 'agents', 'accessibility', 'changelog', 'compatibility', 'package-sizes', 'cli', 'dark-mode', 'sound', 'utilities', 'forms', 'registry', 'llms-txt'] as const
 
 export const href = {
   browse: (kind?: Kind) => (kind ? `/browse/${kind}/` : '/'),
@@ -194,6 +195,8 @@ export async function meta(catalog: Entry[], route: Route): Promise<{ title: str
       return { title: 'Agents | uispace', description: 'Make an interface built with uispace operable by AI agents: one bridge for UI SDK primitives and uispace components, three tools, confirm, secret and hidden marks, and WebMCP.' }
     case 'skill':
       return { title: 'Agent skill | uispace', description: 'A SKILL.md that teaches Claude Code and other agents to find, add and restyle uispace components in your framework.' }
+    case 'polish':
+      return { title: 'Polish skill: fix an unfinished UI with your agent | uispace', description: 'A free agent skill that measures your running app for missing focus, abrupt motion, layout jumps, weak contrast and mismatched styles, then fixes what you pick. Any framework.' }
     case 'package-sizes':
       return { title: 'Package sizes | uispace', description: 'How big the uispace packages are to install, what each component adds to your bundle once tree-shaken, and the engines React, Vue, Svelte, Solid, Angular and Web Components apps share.' }
     case 'compatibility':
@@ -700,6 +703,7 @@ const DOCS: Partial<Record<Route['page'], () => Promise<Body>>> = {
   themes: async () => (await import('./docs-pages')).themes,
   accessibility: async () => (await import('./docs-pages')).accessibility,
   skill: async () => { const [m, text] = await Promise.all([import('./docs-pages'), import('../data/skill.json')]); return () => m.skill(text.default.text) },
+  polish: async () => (await import('./docs-polish')).polish,
   changelog: async () => (await import('./docs-changelog')).changelog,
   compatibility: async () => (await import('./docs-measured')).compatibility,
   'package-sizes': async () => (await import('./docs-measured')).packageSizes,

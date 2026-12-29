@@ -74,6 +74,7 @@ The uispace docs as Markdown, for the release this package came from (${version}
 ## Skills
 
 - [uispace](../skills/uispace/SKILL.md): finds, adds and restyles uispace components, and makes an interface agent-ready.
+- [uispace-polish](../skills/uispace-polish/SKILL.md): measures a running page for what feels unfinished, then fixes it. Works on any app.
 `
 const pointer = (pkg) => `# @uispace/${pkg} docs
 

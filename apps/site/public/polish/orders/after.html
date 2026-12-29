@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Orders</title>
+<style>
+@font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(/fonts/geist.woff2) format('woff2')}
+:root{--brand:#b04a20;--tint:#faeee6;--line:#eee3d9;--muted:#7d6759;--float:0 10px 28px rgb(80 40 10/.15)}
+
+*{box-sizing:border-box}
+:root{--fast:150ms;--out:cubic-bezier(.2,.8,.2,1)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:not([role=switch]):active{scale:.98}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn,.btn-plain,.icon,.trigger{transition:background-color var(--fast),border-color var(--fast),color var(--fast),scale var(--fast)}
+.menu{position:absolute;right:0;top:calc(100% + 4px);width:150px;padding:4px;z-index:5;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--float);transform-origin:top right;display:none;opacity:0;scale:.97;translate:0 -4px;transition:opacity 160ms var(--out),scale 160ms var(--out),translate 160ms var(--out),display 160ms allow-discrete}
+.menu.open{display:block;opacity:1;scale:1;translate:0 0;@starting-style{opacity:0;scale:.97;translate:0 -4px}}
+.menu button{display:block;width:100%;padding:8px 10px;border:0;border-radius:6px;background:none;font-size:13px;text-align:left}
+.menu button:is(:hover,:focus-visible){background:var(--tint);outline:none}
+.menu button[aria-checked=true]{background:var(--tint);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,::before,::after,::backdrop{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}
+
+body{margin:0;font-family:Geist,sans-serif;background:#fbf7f3;color:#33241c}
+.wrap{max-width:900px;margin:0 auto;padding:26px 24px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+h1{font-size:25px;margin:0}
+.search{padding:9px 12px;border:1px solid #a08b7c;border-radius:10px;font:14px Geist;width:220px;background:#fff;color:inherit;transition:border-color var(--fast)}
+.search::placeholder{color:var(--muted)}
+.search:focus-visible{border-color:var(--brand);outline:3px solid rgb(176 74 32/.2);outline-offset:0}
+.stats{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:20px}
+.stat{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat p{margin:0;font-size:13px;color:var(--muted)}
+.stat b{font-size:25px;font-variant-numeric:tabular-nums}
+.stat i{font-style:normal;font-size:13px;color:#2c7a4b;margin-left:6px}
+.tabs{display:flex;gap:4px;margin-bottom:12px;position:relative}
+.tab{padding:8px 13px;border:0;border-radius:10px;background:none;font-size:14px;font-weight:500;color:var(--muted);transition:color var(--fast),background-color var(--fast),scale var(--fast)}
+.tab:hover{background:#f5ece4;color:#33241c}
+.tab[aria-pressed=true]{color:#9a3f19;background:none}
+.mark{position:absolute;top:0;left:0;height:100%;border-radius:10px;background:var(--tint);transition:translate 240ms var(--out),width 240ms var(--out);z-index:-1}
+.tabs{isolation:isolate}
+.table{background:#fff;border:1px solid var(--line);border-radius:14px;min-height:361px}
+.tr{display:grid;grid-template-columns:70px 1fr 130px 104px 70px 32px;gap:8px;align-items:center;min-height:52px;padding:9px 16px;border-bottom:1px solid #f4ece4;font-size:14px;transition:background-color var(--fast)}
+.tr:last-child{border-bottom:0}
+.tr:not(.h):hover{background:#fdfaf7}
+.tr.h{font-size:13px;color:var(--muted);min-height:44px}
+.num{font-variant-numeric:tabular-nums}
+.badge{padding:3px 9px;border-radius:20px;font-size:13px;width:fit-content}
+.paid{background:#dcf5e5;color:#1f6b3d}.wait{background:#fdf0cf;color:#7a5300}.back{background:#fbdcdc;color:#a02c2c}
+.icon{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:10px;background:none;color:var(--muted)}
+.icon:hover,.icon[aria-expanded=true]{background:var(--tint);color:#33241c}
+.has-menu{position:relative}
+.bone{height:12px;border-radius:10px;background:#f3eae2}
+.none{padding:56px 16px;text-align:center;font-size:14px;color:var(--muted)}
+.none b{display:block;color:#33241c;margin-bottom:4px}
+.none button{margin-top:12px;padding:8px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;color:#33241c}
+.none button:hover{background:var(--tint)}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2c7a4b;margin-right:7px}
+@media (max-width:640px){.search{width:100%;font-size:16px}.tr{grid-template-columns:1fr auto 32px}.tr.h,.tr>:nth-child(1),.tr>:nth-child(3){display:none}.tr>.badge{grid-column:2;grid-row:1}.tr>.total{grid-column:1;grid-row:2;color:var(--muted)}.tr>.has-menu{grid-column:3;grid-row:1}.table{min-height:0}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="head"><h1>Orders</h1><input class="search" type="search" aria-label="Search orders" placeholder="Name, item or number"></div>
+  <div class="stats">
+    <div class="stat"><p>Today</p><b>$1,284</b><i>+12%</i></div>
+    <div class="stat"><p>Orders</p><b>38</b><i>+4</i></div>
+    <div class="stat"><p><span class="live"></span>In the shop now</p><b>17</b></div>
+  </div>
+  <div class="tabs" role="group" aria-label="Status"><span class="mark"></span><button type="button" class="tab" aria-pressed="true">All</button><button type="button" class="tab" aria-pressed="false">Paid</button><button type="button" class="tab" aria-pressed="false">Pending</button><button type="button" class="tab" aria-pressed="false">Refunded</button></div>
+  <div class="table" id="table" aria-busy="true"></div>
+  <p class="sr" role="status"></p>
+</main>
+<script>
+// One menu for the page: arrows move, Escape and a press outside close it, the focus goes back.
+let shut = null
+function menu(button) {
+  const m = button.nextElementSibling
+  const items = [...m.querySelectorAll('button')]
+  const close = (back) => { m.classList.remove('open'); button.setAttribute('aria-expanded', 'false'); shut = null; if (back) button.focus() }
+  button.onclick = () => {
+    if (m.classList.contains('open')) return close(true)
+    shut?.(false)
+    m.classList.add('open')
+    button.setAttribute('aria-expanded', 'true')
+    ;(m.querySelector('[aria-checked=true]') ?? items[0]).focus()
+    shut = close
+  }
+  m.onkeydown = (e) => {
+    const at = items.indexOf(document.activeElement)
+    const to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: items.length - 1 }[e.key]
+    if (to !== undefined) { e.preventDefault(); items.at(to % items.length).focus() }
+    if (e.key === 'Escape') close(true)
+    if (e.key === 'Tab') close(false)
+  }
+  return close
+}
+addEventListener('pointerdown', (e) => { if (shut && !e.target.closest('.has-menu')) shut(false) })
+
+const orders = [['#4821', 'Lena Fischer', 'Speckled mug, 2', 'Paid', '$64'], ['#4820', 'Omar Haddad', 'Serving bowl', 'Pending', '$88'], ['#4819', 'Priya Nair', 'Dinner plates, 6', 'Paid', '$216'], ['#4818', 'Marc Dubois', 'Bud vase', 'Refunded', '$42'], ['#4817', 'Aiko Mori', 'Teapot', 'Paid', '$120'], ['#4816', 'Sam Okafor', 'Espresso cups, 4', 'Pending', '$96']]
+const cls = { Paid: 'paid', Pending: 'wait', Refunded: 'back' }
+const $ = (s) => document.querySelector(s)
+const table = $('#table'), search = $('.search')
+const head = '<div class="tr h"><span>Order</span><span>Customer</span><span>Items</span><span>Status</span><span>Total</span><span></span></div>'
+// The same rows, empty, while the orders come: nothing moves when they do.
+table.innerHTML = head + '<div class="tr"><div class="bone"></div><div class="bone" style="width:55%"></div><div class="bone"></div><div class="bone"></div><div class="bone"></div></div>'.repeat(6)
+let filter = 'All', ready = false
+const plain = (s) => { const d = document.createElement('i'); d.textContent = s; return d.innerHTML }
+function draw() {
+  if (!ready) return
+  const query = search.value.trim()
+  const list = orders.filter((o) => (filter === 'All' || o[3] === filter) && o.join(' ').toLowerCase().includes(query.toLowerCase()))
+  table.removeAttribute('aria-busy')
+  table.innerHTML = list.length
+    ? head + list.map((o) => `<div class="tr"><span class="num">${o[0]}</span><span>${o[1]}</span><span>${o[2]}</span><span class="badge ${cls[o[3]]}">${o[3]}</span><span class="num total">${o[4]}</span><span class="has-menu"><button type="button" class="icon" aria-label="Actions for order ${o[0]}" aria-haspopup="menu" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></svg></button><div class="menu" role="menu"><button type="button" role="menuitem" tabindex="-1">View</button><button type="button" role="menuitem" tabindex="-1">Send receipt</button><button type="button" role="menuitem" tabindex="-1">Refund</button></div></span></div>`).join('')
+    : `<div class="none"><b>No orders match</b>${query ? `Nothing for “${plain(query)}”${filter === 'All' ? '' : ' in ' + filter.toLowerCase()}.` : `None are ${filter.toLowerCase()} right now.`}<br><button type="button">Show all orders</button></div>`
+  table.querySelectorAll('.icon').forEach((b) => { const close = menu(b); b.nextElementSibling.querySelectorAll('button').forEach((i) => { i.onclick = () => close(true) }) })
+  const all = table.querySelector('.none button')
+  if (all) all.onclick = () => { search.value = ''; choose($('.tab')); search.focus() }
+  $('[role=status]').textContent = `${list.length} order${list.length === 1 ? '' : 's'}`
+}
+const mark = $('.mark')
+const slide = (t) => { mark.style.width = t.offsetWidth + 'px'; mark.style.translate = t.offsetLeft + 'px 0' }
+function choose(t) {
+  document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-pressed', x === t))
+  slide(t)
+  filter = t.textContent
+  draw()
+}
+document.querySelectorAll('.tab').forEach((t) => { t.onclick = () => choose(t) })
+document.fonts.ready.then(() => { mark.style.transition = 'none'; slide($('.tab')); mark.offsetWidth; mark.style.transition = '' })
+search.oninput = draw
+setTimeout(() => { ready = true; draw() }, 700)
+</script>
+</body>
+</html>
