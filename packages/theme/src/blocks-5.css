@@ -993,7 +993,7 @@
     & button:hover { background: var(--ui-muted); }
     & button[aria-current] { background: var(--us-selected-bg); }
     & button > span:first-child { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--ui-border); font-size: 0.75rem; font-weight: 600; }
-    & button[data-done] > span:first-child { border-color: transparent; background: oklch(0.62 0.15 150); color: #fff; font-size: 0; }
+    & button[data-done] > span:first-child { border-color: transparent; background: var(--us-primary-deep); color: #fff; font-size: 0; }
     & button[data-done] > span:first-child::before { content: "✓"; font-size: 0.75rem; }
     & button > span:last-child { display: grid; gap: 1px; }
     & small { color: var(--ui-muted-foreground); font-size: 0.75rem; }

@@ -45,7 +45,7 @@
     height: 16px;
     margin-inline-end: 0;
     border-radius: 50%;
-    background: var(--us-ink-ok);
+    background: var(--us-primary-ink);
     scale: 0;
     opacity: 0;
     transition: scale var(--us-spring-bouncy-duration) var(--us-spring-bouncy), opacity 120ms ease, width var(--us-spring-snappy-duration) var(--us-spring-snappy), margin var(--us-spring-snappy-duration) var(--us-spring-snappy);

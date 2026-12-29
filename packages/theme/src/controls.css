@@ -440,6 +440,13 @@
     translate: calc((2.375rem - 2px - 4px - 1rem) * -1) 0;
   }
 
+  /* Autofilled, Chrome paints the input itself pale blue, square inside our rounded field, with
+     !important. A transition that never gets going is the one thing that holds that colour off, so
+     the field keeps its own. */
+  :is(input, textarea, select):autofill {
+    transition: background-color 0s 600000s, color 0s 600000s !important;
+  }
+
   /* Checkbox and radio: raised when off, filled when on, the mark pops in. */
   :is([data-slot="checkbox"], [data-slot="radio"]) {
     border-color: color-mix(in oklab, var(--ui-border) 45%, var(--us-control-edge));

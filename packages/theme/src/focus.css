@@ -73,6 +73,31 @@
     }
   }
 
+  /* The same, for fields whose edge a component or UI SDK sets with a rule of its own weight. A new
+     field goes in one of these two lists and gets no focus style of its own: the first is for a
+     field with its own edge, the second for a box that draws the edge round a bare input. */
+  :is(
+    [data-slot="token-input-editor"], [data-slot="native-select-field"], [data-slot="shortcut-list-search"], [data-slot="order-summary-code"],
+    [data-slot="signup-steps-field"] input, [data-slot="not-found-search"] input, [data-slot="footer-newsletter-form"] input, [data-slot="sidebar-search"] input,
+    [data-slot="contact-split-form"] :is(input, textarea), [data-slot="settings-profile-field"] :is(input, textarea),
+    [data-slot="image-annotator-write"] textarea, [data-slot="emoji-picker-search"], [data-slot="cta-email-input"]
+  ):focus-visible,
+  :is(
+    [data-slot="careers-list-search"], [data-slot="hero-search-form"], [data-slot="hero-waitlist-form"], [data-slot="invite-form-box"],
+    [data-slot="number-scrubber-field"], [data-slot="gradient-editor-swatch"], [data-slot="expanding-search"], [data-slot="pdf-viewer-search"]
+  ):has(input:focus-visible),
+  [data-slot="otp-input-slot"][data-active] {
+    border-color: var(--us-focus);
+    outline: 3px solid var(--us-focus-soft);
+    outline-offset: 0;
+    animation: us-focus-field 240ms ease-out;
+
+    &:is([data-invalid], [data-bad], [aria-invalid]:not([aria-invalid="false"]), :has([aria-invalid]:not([aria-invalid="false"]))) {
+      border-color: var(--us-focus-invalid);
+      outline-color: color-mix(in oklab, var(--us-focus-invalid) 24%, transparent);
+    }
+  }
+
   /* Inside a field wrapper, the wrapper carries the focus. */
   :where([data-slot="input-group"], [data-slot="password-input"], [data-slot="number-input-group"], [data-slot="token-input-host"], [data-slot="date-input"], [data-slot="time-input"], [data-slot="prompt-input"], [data-slot="chat-form"], [data-slot="faq-search-field"], [data-slot="integrations-grid-field"], [data-slot="masked-input"], [data-slot="phone-input"])
     :is(input, textarea):focus-visible {
@@ -97,6 +122,33 @@
 
   :where([aria-invalid="true"], [data-invalid]):is(input, textarea, [data-slot]):focus-visible {
     outline-color: color-mix(in oklab, var(--us-focus-invalid) 24%, transparent);
+  }
+
+  /* A palette's field runs edge to edge in its popup and always has the focus: the caret says so. */
+  [data-slot="command-input"]:focus-visible {
+    outline: none;
+    animation: none;
+  }
+
+  /* One ring each, where UI SDK draws a second: on the thumb you see, and on a row's own label
+     (the item also holds the rows under it). */
+  [data-slot="slider-thumb"]:has(:focus-visible) {
+    outline: 2px solid var(--us-focus);
+    outline-offset: 2px;
+    animation: us-focus-in 220ms cubic-bezier(0.2, 0.9, 0.3, 1.25);
+
+    & > :focus-visible { outline: none; }
+  }
+
+  [data-slot="tree-item"]:focus-visible {
+    outline: none;
+    animation: none;
+
+    & > [data-slot="tree-label"], & > :not([data-slot]) > [data-slot="tree-label"] {
+      outline: 2px solid var(--us-focus);
+      outline-offset: -2px;
+      animation: us-focus-in-inset 220ms cubic-bezier(0.2, 0.9, 0.3, 1.25);
+    }
   }
 
   /* Hidden radios: the visible chip or card carries the ring. */

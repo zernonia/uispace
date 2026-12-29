@@ -2337,12 +2337,10 @@
   }
 
   [data-slot="editable-input"] {
-    border: 1px solid var(--ui-ring-border);
+    border: 1px solid var(--ui-input);
     background: var(--ui-background);
     color: var(--ui-foreground);
-    box-shadow: 0 0 0 3px var(--ui-ring);
     outline: none;
-    animation: us-fade 150ms ease both;
   }
 
   /* Angle slider */

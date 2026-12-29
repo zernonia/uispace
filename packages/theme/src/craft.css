@@ -454,11 +454,6 @@
 
     &:hover { border-color: color-mix(in oklab, var(--ui-border) 60%, var(--ui-muted-foreground)); }
 
-    &:focus-within {
-      border-color: var(--ui-ring-border);
-      outline: 3px solid var(--ui-ring);
-    }
-
     [data-ruler] > & {
       justify-content: center;
       width: auto;
@@ -753,7 +748,6 @@
       max-height: 9em;
 
       &::placeholder { color: var(--ui-muted-foreground); }
-      &:focus { outline: 3px solid var(--ui-ring); border-color: var(--ui-ring-border); }
       @media (pointer: coarse) { font-size: 16px; }
     }
   }
@@ -1338,8 +1332,6 @@
     border: 1px solid var(--ui-input);
     border-radius: var(--ui-radius);
     background: var(--us-raised);
-
-    &:focus-within { border-color: var(--ui-ring-border); outline: 3px solid var(--ui-ring); }
 
     & [type="color"] {
       width: 28px;

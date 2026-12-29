@@ -51,6 +51,8 @@
     /* Text in a colour, dark enough (light) or light enough (dark) to read at 4.5:1 on the page
        and on the tinted fills below: the accent, and the status greens, ambers and reds. */
     --us-primary-ink: light-dark(color-mix(in oklab, var(--ui-primary) 74%, black), color-mix(in oklab, var(--ui-primary) 72%, white));
+    /* The primary as a fill for white words and marks, however light the colour chosen is. */
+    --us-primary-deep: oklch(from var(--ui-primary) min(l, 0.54) c h);
     --us-ink-ok: light-dark(oklch(0.47 0.13 155), oklch(0.8 0.15 155));
     --us-ink-warn: light-dark(oklch(0.5 0.12 65), oklch(0.83 0.14 75));
     --us-ink-danger: light-dark(oklch(0.5 0.19 25), oklch(0.76 0.16 23));

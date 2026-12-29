@@ -789,10 +789,9 @@
       color: rgb(255 255 255 / 0.5);
     }
 
-    &:focus {
-      border-color: rgb(255 255 255 / 0.6);
-      box-shadow: 0 0 0 3px rgb(255 255 255 / 0.15);
-    }
+    /* On a dark panel the shared focus style is drawn in white. */
+    --us-focus: rgb(255 255 255 / 0.6);
+    --us-focus-soft: rgb(255 255 255 / 0.18);
 
     &[aria-invalid="true"] {
       border-color: oklch(0.7 0.18 25);

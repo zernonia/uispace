@@ -7,7 +7,7 @@ export interface UserTheme { hue: number | null; chroma: number; radius: number 
 const KEY = 'us-user-theme'
 const DEFAULT: UserTheme = { hue: null, chroma: 1, radius: null, font: null }
 
-export const SWATCHES: [string, number | null][] = [['Indigo (default)', null], ['Blue', 250], ['Sky', 225], ['Teal', 190], ['Green', 150], ['Lime', 125], ['Amber', 70], ['Orange', 45], ['Rose', 15], ['Pink', 350], ['Violet', 305], ['Neutral', -1]]
+export const SWATCHES: [string, number | null][] = [['Default', null], ['Blue', 250], ['Sky', 225], ['Teal', 190], ['Green', 150], ['Lime', 125], ['Amber', 70], ['Orange', 45], ['Rose', 15], ['Pink', 350], ['Violet', 305], ['Neutral', -1]]
 export const FONTS: [string, string | null][] = [['Inter', null], ['System', 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'], ['Serif', 'ui-serif, "New York", Charter, Georgia, serif'], ['Rounded', 'ui-rounded, "SF Pro Rounded", "Nunito", ui-sans-serif, system-ui, sans-serif'], ['Mono', 'ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace']]
 
 function load(): UserTheme {
@@ -76,12 +76,26 @@ export function setupThemePanel(root: HTMLElement, opts: { toast: (s: string) =>
     sync()
     opts.onChange?.()
   }
+  // With no accent picked, the previews follow the chosen framework: the first swatch and the
+  // sliders show that colour, not a fixed one.
+  const pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+  const followed = () => {
+    const css = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()
+    if (!pen || !css) return { hue: 277, chroma: 1 }
+    pen.fillStyle = css
+    pen.fillRect(0, 0, 1, 1)
+    const [r, g, b] = [...pen.getImageData(0, 0, 1, 1).data].map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4))
+    const l = Math.cbrt(0.4122 * r + 0.5363 * g + 0.0815 * b), m = Math.cbrt(0.2119 * r + 0.6807 * g + 0.1074 * b), s = Math.cbrt(0.0883 * r + 0.2817 * g + 0.63 * b)
+    const x = 1.978 * l - 2.4286 * m + 0.4506 * s, y = 0.0259 * l + 0.7828 * m - 0.8087 * s
+    return { hue: Math.round((Math.atan2(y, x) * 180) / Math.PI + 360) % 360, chroma: Math.min(1.2, Math.max(0.3, Math.hypot(x, y) / 0.2)) }
+  }
   const sync = () => {
+    const own = followed()
     for (const b of panel.querySelectorAll<HTMLElement>('[data-hue]')) b.setAttribute('aria-pressed', String((b.dataset.hue === '' ? null : Number(b.dataset.hue)) === theme.hue))
     for (const b of panel.querySelectorAll<HTMLElement>('[data-font]')) b.setAttribute('aria-pressed', String((b.dataset.font || null) === theme.font))
     const hue = panel.querySelector<HTMLInputElement>('[data-hue-range]')!
-    if (theme.hue !== null && theme.hue >= 0) hue.value = String(theme.hue)
-    panel.querySelector<HTMLInputElement>('[data-chroma]')!.value = String(theme.chroma)
+    if (theme.hue === null || theme.hue >= 0) hue.value = String(theme.hue ?? own.hue)
+    panel.querySelector<HTMLInputElement>('[data-chroma]')!.value = String(theme.hue === null ? own.chroma : theme.chroma)
     panel.querySelector<HTMLInputElement>('[data-radius]')!.value = String(theme.radius ?? 10)
     panel.querySelector('[data-radius-out]')!.textContent = theme.radius === null ? 'default' : `${theme.radius}px`
     button.toggleAttribute('data-active', themeVars().length > 0)
@@ -90,7 +104,7 @@ export function setupThemePanel(root: HTMLElement, opts: { toast: (s: string) =>
     <header class="tp-head"><strong>${icon('palette')}Theme</strong><button type="button" class="tp-reset" data-tp-reset>${icon('reset')}Reset</button></header>
     <p class="tp-lede">Applies to every preview on the site. Copy the CSS to use it in your app.</p>
     <div class="tp-field"><span class="tp-label">Accent</span>
-      <div class="tp-swatches" role="group" aria-label="Accent colour">${SWATCHES.map(([n, h]) => `<button type="button" data-hue="${h ?? ''}" aria-label="${n}" title="${n}" style="--h:${h === null ? 277 : h < 0 ? 275 : h};${h !== null && h < 0 ? '--c:0.01' : ''}"></button>`).join('')}</div>
+      <div class="tp-swatches" role="group" aria-label="Accent colour">${SWATCHES.map(([n, h]) => `<button type="button" data-hue="${h ?? ''}" aria-label="${n}" title="${h === null ? 'Default: follows the framework' : n}" style="${h === null ? 'background:var(--accent)' : `--h:${h < 0 ? 275 : h};${h < 0 ? '--c:0.01' : ''}`}"></button>`).join('')}</div>
       <label class="tp-range"><span>Hue</span><input type="range" min="0" max="360" step="1" value="${theme.hue !== null && theme.hue >= 0 ? theme.hue : 277}" data-hue-range aria-label="Accent hue"></label>
       <label class="tp-range"><span>Vivid</span><input type="range" min="0.3" max="1.2" step="0.05" value="${theme.chroma}" data-chroma aria-label="Accent strength"></label>
     </div>
@@ -98,12 +112,16 @@ export function setupThemePanel(root: HTMLElement, opts: { toast: (s: string) =>
     <div class="tp-field"><span class="tp-label">Font</span><div class="tp-fonts" role="group" aria-label="Font">${FONTS.map(([n, f]) => `<button type="button" data-font="${f ? f.replace(/"/g, '&quot;') : ''}" style="font-family:${f ? f.replace(/"/g, "'") : 'Inter, sans-serif'}">${n}</button>`).join('')}</div></div>
     <button type="button" class="tp-copy" data-slot="button" data-variant="solid" data-tp-copy>${icon('copy')}Copy theme CSS</button>`
   sync()
+  new MutationObserver(sync).observe(document.documentElement, { attributeFilter: ['data-fw', 'data-theme'] })
   panel.addEventListener('input', (e) => {
     const t = e.target as HTMLInputElement
-    if (t.dataset.hueRange !== undefined) theme.hue = Number(t.value)
+    if (t.dataset.hueRange !== undefined) {
+      if (theme.hue === null) theme.chroma = followed().chroma
+      theme.hue = Number(t.value)
+    }
     else if (t.dataset.chroma !== undefined) {
       theme.chroma = Number(t.value)
-      if (theme.hue === null) theme.hue = 277
+      if (theme.hue === null) theme.hue = followed().hue
     } else if (t.dataset.radius !== undefined) theme.radius = Number(t.value)
     else return
     save()

@@ -2317,7 +2317,7 @@
     }
 
     & .markedContent { display: contents; }
-    & ::selection { background: oklch(0.6 0.18 255 / 0.3); }
+    & ::selection { background: color-mix(in oklab, var(--ui-primary) 30%, transparent); }
   }
 
   [data-slot="pdf-viewer-wait"] {
@@ -2383,11 +2383,6 @@
   :is([data-slot="rich-text-content"], [data-slot="rich-text-address"], [data-slot="pdf-viewer-find"]):focus-visible {
     outline: none;
     animation: none;
-  }
-
-  [data-slot="pdf-viewer-search"]:has([data-slot="pdf-viewer-find"]:focus-visible) {
-    border-color: var(--us-focus);
-    outline: 3px solid var(--us-focus-soft);
   }
 
   [data-slot="pdf-viewer-view"]:focus-visible {

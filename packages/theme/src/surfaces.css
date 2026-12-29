@@ -60,6 +60,11 @@
     }
   }
 
+  /* The open row of a tree, in the same tint. */
+  [data-slot="tree-label"]:is([data-selected], [data-current]) {
+    background: var(--us-selected-bg);
+  }
+
   /* The chosen row of a listbox stays tinted, so the choice can be seen when nothing is hovered. */
   [data-slot="listbox-item"][data-selected] {
     background: var(--us-selected-bg);
