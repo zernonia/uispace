@@ -3,6 +3,18 @@
   "date": "2026-12-29",
   "notes": [
    {
+    "text": "Option cards: a soft border in the primary colour when picked",
+    "kind": "improved",
+    "pro": false,
+    "commit": "acb1eac"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "ea1f7b2"
+   },
+   {
     "text": "Checkbox and radio: one flat shape when on, with the mark in the middle",
     "kind": "improved",
     "pro": false,
