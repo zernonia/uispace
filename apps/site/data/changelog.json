@@ -3,6 +3,18 @@
   "date": "2026-12-29",
   "notes": [
    {
+    "text": "Site: one framework picker on screen at a time",
+    "kind": "improved",
+    "pro": false,
+    "commit": "2f25684"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "33045ad"
+   },
+   {
     "text": "Sidebar: one copied before 0.7 still opens when an item with pages is pressed as an icon",
     "kind": "improved",
     "pro": false,
