@@ -28,3 +28,18 @@ test.skipIf(!existsSync('apps/site/dist/_fw/kanban.json'))('the built heads name
   expect(heads.vue).toContain('<link rel="canonical" href="https://uispace.dev/vue/kanban/">')
   expect(new Set(Object.values(heads).map((h) => /<title>(.*?)<\/title>/.exec(h)[1])).size).toBe(6)
 })
+
+test('what is not there is said for now, never for a year', async () => {
+  const { default: worker } = await import('../../apps/site/worker.ts')
+  const kept = { 'cache-control': 'public, max-age=31536000, immutable' }
+  const ASSETS = { fetch: async (r) => { const p = new URL(r.url).pathname; return p === '/404' ? new Response('<h1>Page not found</h1>') : p === '/assets/a.js' ? new Response('ok', { headers: kept }) : new Response(null, { status: 404, headers: kept }) } }
+  const get = (path) => worker.fetch(new Request(`https://uispace.dev${path}`), { ASSETS })
+  const gone = await get('/assets/b.js')
+  expect([gone.status, gone.headers.get('cache-control'), await gone.text()]).toEqual([404, 'no-store', 'Not found'])
+  for (const path of ['/nope/', '/vue/nope/']) {
+    const page = await get(path)
+    expect([page.status, page.headers.get('cache-control')]).toEqual([404, 'no-store'])
+    expect(await page.text()).toContain('Page not found')
+  }
+  expect((await get('/assets/a.js')).headers.get('cache-control')).toContain('immutable')
+})

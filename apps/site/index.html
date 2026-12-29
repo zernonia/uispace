@@ -12,6 +12,32 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script>
+  // A script or stylesheet that didn't come: just after a deploy a new file can be missing for a
+  // moment, and an old tab asks for files that are gone. Ask for it again, past the browser's
+  // cache, until it is there; then load the page once more. At most once a minute.
+  {
+    let busy = false
+    const again = async (first) => {
+      if (busy) return
+      let last = 0
+      try { last = +sessionStorage.getItem('us-again') } catch {}
+      if (Date.now() - last < 60000) return
+      busy = true
+      const bad = new Set(first ? [first] : [])
+      for (let i = 0; i < 6; i++) {
+        for (const e of performance.getEntriesByType('resource')) if (e.responseStatus >= 400 && e.name.startsWith(location.origin + '/assets/')) bad.add(e.name)
+        const ok = await Promise.all([...bad].map((u) => fetch(u, { cache: 'reload' }).then((r) => r.ok, () => false)))
+        if (ok.every(Boolean)) break
+        await new Promise((r) => setTimeout(r, 1500 * (i + 1)))
+      }
+      try { sessionStorage.setItem('us-again', Date.now()) } catch { return }
+      location.reload()
+    }
+    addEventListener('vite:preloadError', (e) => again(/https?:\S+\/assets\/[^\s'"]+/.exec(e.payload?.message)?.[0]))
+    addEventListener('error', (e) => { const u = e.target?.src || e.target?.href; if (typeof u === 'string' && u.startsWith(location.origin + '/assets/')) again(u) }, true)
+  }
+</script>
+<script>
   // Every remembered choice before first paint, so nothing flickers. They live in cookies
   // (src/cookies.ts); an older visit's localStorage value still counts until the app moves it.
   try {

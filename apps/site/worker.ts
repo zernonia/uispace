@@ -181,14 +181,23 @@ async function mcp(request: Request, env: Env) {
   return Response.json(batch ? replies : replies[0], { headers: CORS })
 }
 
+/** Nothing at this address. Said for now only: for a moment after a deploy a new file can be
+ *  missing where it is asked for, and _headers would have the browser keep that answer for a year. */
+async function missing(request: Request, env: Env) {
+  const headers = { 'cache-control': 'no-store' }
+  if (/^\/(assets|fonts|shots|anatomy|demo|og)\//.test(new URL(request.url).pathname)) return new Response('Not found', { status: 404, headers })
+  const page = await env.ASSETS.fetch(new Request(new URL('/404', request.url)))
+  return new Response(request.method === 'HEAD' ? null : page.body, { status: 404, headers: { ...headers, 'content-type': 'text/html; charset=utf-8' } })
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(request.url)
     if (pathname === '/mcp' || pathname === '/mcp/') return mcp(request, env)
     if (pathname === '/api/picks') return picks(request, env)
     const at = fwPage(pathname)
-    if (at && (request.method === 'GET' || request.method === 'HEAD')) return serveFwPage(request, env.ASSETS, at)
-    return env.ASSETS.fetch(request)
+    const got = at && (request.method === 'GET' || request.method === 'HEAD') ? await serveFwPage(request, env.ASSETS, at) : await env.ASSETS.fetch(request)
+    return got.status === 404 ? missing(request, env) : got
   },
 }
 
