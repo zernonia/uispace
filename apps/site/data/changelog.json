@@ -3,6 +3,18 @@
   "date": "2026-12-30",
   "notes": [
    {
+    "text": "Card and share pictures with the new focus, selection and primary colours",
+    "kind": "improved",
+    "pro": false,
+    "commit": "495e87c"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "f545e20"
+   },
+   {
     "text": "Site: a file missing for a moment after a deploy is asked for again, and never remembered as missing",
     "kind": "improved",
     "pro": false,
