@@ -3,6 +3,18 @@
   "date": "2026-12-29",
   "notes": [
    {
+    "text": "Selected cards, ticked checkboxes and radios are flat: no white line along the top",
+    "kind": "improved",
+    "pro": false,
+    "commit": "6cb80be"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "a89123e"
+   },
+   {
     "text": "Inset sidebar demo: the ground is tinted",
     "kind": "improved",
     "pro": false,
