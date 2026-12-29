@@ -14,6 +14,20 @@ type Day = { date: string; notes: { text: string; kind: 'new' | 'improved' | 'fi
 type Release = { version: string; date: string; summary: string; upgrade: [string, string][]; highlights: string[] }
 export const RELEASES: Release[] = [
   {
+    version: '0.7.1',
+    date: '2026-12-29',
+    summary: 'One focus look for every field, and your primary colour where a fixed one had been.',
+    upgrade: [
+      ['Update the theme', 'Everything here is in `@uispace/theme`. Nothing in your code has to change.'],
+    ],
+    highlights: [
+      'Focus: every text field turns its border to your primary colour and grows the same soft ring, with the same animation. The OTP input, token input, native select, search boxes and many forms in blocks had their own.',
+      'Slider thumbs and tree rows show one focus ring, not two.',
+      'Your primary colour is now used in file upload, the call-to-action and announcement banners, the selected row of a tree, mentions in notifications, and the ticks for finished, copied and added.',
+      'Fixed: a field filled in by Chrome’s autofill keeps its own background and rounded corners.',
+    ],
+  },
+  {
     version: '0.7.0',
     date: '2026-12-29',
     summary: 'A sidebar you can build a whole app around, and flatter, cleaner form controls.',
