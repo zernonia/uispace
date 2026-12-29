@@ -3,6 +3,18 @@
   "date": "2026-12-29",
   "notes": [
    {
+    "text": "Tree focus leaves the JSON viewer's rows alone",
+    "kind": "improved",
+    "pro": false,
+    "commit": "57520c6"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "79f638b"
+   },
+   {
     "text": "One focus look for every field, the primary colour where a fixed blue stood, autofill keeps the field's shape, and the theme panel shows the framework's colour",
     "kind": "fixed",
     "pro": false,
