@@ -124,6 +124,12 @@
     outline-color: color-mix(in oklab, var(--us-focus-invalid) 24%, transparent);
   }
 
+  /* The search card arrives with its field focused: it keeps its own entrance, so that nothing
+     plays again when focus leaves. */
+  [data-slot="pdf-viewer-search"][data-slot]:has(input:focus-visible):has(input) {
+    animation: us-event-in 180ms ease backwards;
+  }
+
   /* A palette's field runs edge to edge in its popup and always has the focus: the caret says so. */
   [data-slot="command-input"]:focus-visible {
     outline: none;
