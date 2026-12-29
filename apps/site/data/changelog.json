@@ -3,6 +3,18 @@
   "date": "2026-12-30",
   "notes": [
    {
+    "text": "Theme studio: room for the previews at every width",
+    "kind": "improved",
+    "pro": false,
+    "commit": "30e8362"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "199d9ba"
+   },
+   {
     "text": "Share pictures for the theme studio and the polish skill",
     "kind": "improved",
     "pro": false,
