@@ -3,6 +3,18 @@
   "date": "2026-12-29",
   "notes": [
    {
+    "text": "Checkbox and radio: one flat shape when on, with the mark in the middle",
+    "kind": "improved",
+    "pro": false,
+    "commit": "a11570b"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "961f869"
+   },
+   {
     "text": "Selected cards, ticked checkboxes and radios are flat: no white line along the top",
     "kind": "improved",
     "pro": false,
