@@ -1,7 +1,37 @@
 [
  {
+  "date": "2026-12-30",
+  "notes": [
+   {
+    "text": "Share pictures for the theme studio and the polish skill",
+    "kind": "improved",
+    "pro": false,
+    "commit": "5246ad2"
+   },
+   {
+    "text": "Theme studio: a whole theme from a colour, a logo or a preset, and corners that follow --ui-radius",
+    "kind": "improved",
+    "pro": false,
+    "commit": "4fc9ecd"
+   },
+   {
+    "text": "The polish skill: an agent measures what feels unfinished in any app and fixes it, with three live before and after screens",
+    "kind": "fixed",
+    "pro": false,
+    "commit": "1011ab3"
+   }
+  ],
+  "added": []
+ },
+ {
   "date": "2026-12-29",
   "notes": [
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "275570f"
+   },
    {
     "text": "Release v0.7.1",
     "kind": "improved",
