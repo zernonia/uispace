@@ -444,7 +444,7 @@
   :is([data-slot="checkbox"], [data-slot="radio"]) {
     border-color: color-mix(in oklab, var(--ui-border) 45%, var(--us-control-edge));
     background: var(--us-raised);
-    box-shadow: var(--us-inset), var(--us-shadow-sm);
+    box-shadow: var(--us-shadow-sm);
     transition: background-color 160ms ease, border-color 160ms ease, scale var(--us-spring-snappy-duration) var(--us-spring-snappy);
 
     &:active:not([data-disabled]) {
@@ -452,14 +452,23 @@
     }
 
     &:is([data-checked], [data-indeterminate]) {
-      border-color: color-mix(in oklab, var(--ui-primary) 80%, black);
+      /* One flat shape: a darker edge round it would read as a ring. */
+      border-color: var(--ui-primary);
       background: var(--ui-primary);
-      box-shadow: var(--us-shadow-sm);
+      box-shadow: none;
     }
   }
 
   [data-slot="checkbox"] {
     border-radius: calc(var(--ui-radius) * 0.5);
+  }
+
+  /* The mark fits inside the box's border, so it sits in the middle. */
+  [data-slot="checkbox-indicator"] > svg {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    stroke-width: 3;
   }
 
   /* An indicator may hold a tick and a minus (a "select all" box): it shows the minus while mixed
