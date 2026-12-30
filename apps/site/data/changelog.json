@@ -3,6 +3,24 @@
   "date": "2026-12-30",
   "notes": [
    {
+    "text": "Links inside the docs' own text work on component pages",
+    "kind": "improved",
+    "pro": false,
+    "commit": "74c7cf1"
+   },
+   {
+    "text": "README: 436 components, not 388",
+    "kind": "improved",
+    "pro": false,
+    "commit": "fcfd720"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "9a3d236"
+   },
+   {
     "text": "Compatibility: 0.7.1 installed from npm in eight fresh and existing projects",
     "kind": "improved",
     "pro": false,
