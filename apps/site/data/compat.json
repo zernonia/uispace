@@ -1,7 +1,7 @@
 {
   "npm": {
-    "checked": "2026-12-27",
-    "uispace": "0.4.0",
+    "checked": "2026-12-30",
+    "uispace": "0.7.1",
     "packages": "npm",
     "registry": "https://uispace.dev/r",
     "packageManager": "npm",
@@ -35,7 +35,7 @@
           {
             "step": "Create with shadcn init",
             "ok": true,
-            "seconds": 51.6
+            "seconds": 32.6
           },
           {
             "step": "Use the package manager",
@@ -50,7 +50,7 @@
           {
             "step": "shadcn add @uispace/…",
             "ok": true,
-            "seconds": 10.5
+            "seconds": 10.6
           },
           {
             "step": "Local packages",
@@ -65,9 +65,16 @@
           {
             "step": "Build",
             "ok": true,
-            "seconds": 14.3
+            "seconds": 14.1
           }
         ],
+        "plugin": {
+          "ok": true,
+          "css": [
+            198,
+            31.1
+          ]
+        },
         "render": {
           "status": 200,
           "mounted": 9,
@@ -92,7 +99,7 @@
           {
             "step": "Create with shadcn init",
             "ok": true,
-            "seconds": 20.8
+            "seconds": 10.7
           },
           {
             "step": "Use the package manager",
@@ -102,7 +109,7 @@
           {
             "step": "Existing: shadcn add button card",
             "ok": true,
-            "seconds": 2
+            "seconds": 2.8
           },
           {
             "step": "Add the uispace registry",
@@ -112,7 +119,7 @@
           {
             "step": "shadcn add @uispace/…",
             "ok": true,
-            "seconds": 6.3
+            "seconds": 6.9
           },
           {
             "step": "Local packages",
@@ -127,9 +134,16 @@
           {
             "step": "Type-check and build",
             "ok": true,
-            "seconds": 6
+            "seconds": 9
           }
         ],
+        "plugin": {
+          "ok": true,
+          "css": [
+            189.3,
+            29.6
+          ]
+        },
         "render": {
           "status": 200,
           "mounted": 9,
@@ -154,7 +168,7 @@
           {
             "step": "Create with shadcn-vue init",
             "ok": true,
-            "seconds": 27.2
+            "seconds": 55.2
           },
           {
             "step": "Use the package manager",
@@ -169,7 +183,7 @@
           {
             "step": "shadcn-vue add @uispace/…",
             "ok": true,
-            "seconds": 11.6
+            "seconds": 12.2
           },
           {
             "step": "Local packages",
@@ -184,9 +198,16 @@
           {
             "step": "Type-check and build",
             "ok": true,
-            "seconds": 7.2
+            "seconds": 7.3
           }
         ],
+        "plugin": {
+          "ok": true,
+          "css": [
+            185.9,
+            27.1
+          ]
+        },
         "render": {
           "status": 200,
           "mounted": 9,
@@ -211,7 +232,7 @@
           {
             "step": "Create with shadcn-vue init",
             "ok": true,
-            "seconds": 49.6
+            "seconds": 55.3
           },
           {
             "step": "Use the package manager",
@@ -221,7 +242,7 @@
           {
             "step": "Existing: shadcn-vue add button card",
             "ok": true,
-            "seconds": 4.3
+            "seconds": 4.1
           },
           {
             "step": "Add the uispace registry",
@@ -231,7 +252,7 @@
           {
             "step": "shadcn-vue add @uispace/…",
             "ok": true,
-            "seconds": 8.7
+            "seconds": 10.2
           },
           {
             "step": "Local packages",
@@ -246,9 +267,16 @@
           {
             "step": "Build",
             "ok": true,
-            "seconds": 18.3
+            "seconds": 18.6
           }
         ],
+        "plugin": {
+          "ok": true,
+          "css": [
+            189.2,
+            29.9
+          ]
+        },
         "render": {
           "status": 200,
           "mounted": 9,
@@ -266,7 +294,7 @@
         "ok": true,
         "versions": {
           "@sveltejs/kit": "3.7.0",
-          "svelte": "5.63.0",
+          "svelte": "5.63.1",
           "typescript": "6.0.3"
         },
         "workarounds": [
@@ -277,27 +305,27 @@
           {
             "step": "Create with sv create",
             "ok": true,
-            "seconds": 6.1
+            "seconds": 8.5
           },
           {
             "step": "Workaround: $lib paths and alias",
             "ok": true,
-            "seconds": 1.1
+            "seconds": 1
           },
           {
             "step": "Existing: shadcn-svelte init",
             "ok": true,
-            "seconds": 9.2
+            "seconds": 10.4
           },
           {
             "step": "Existing: shadcn-svelte add button card",
             "ok": true,
-            "seconds": 3.6
+            "seconds": 3.8
           },
           {
             "step": "shadcn-svelte add <url>…",
             "ok": true,
-            "seconds": 23.4
+            "seconds": 25.6
           },
           {
             "step": "Local packages",
@@ -307,19 +335,26 @@
           {
             "step": "Write the page",
             "ok": true,
-            "seconds": 0.5
+            "seconds": 0.4
           },
           {
             "step": "svelte-check",
             "ok": true,
-            "seconds": 4.6
+            "seconds": 4.4
           },
           {
             "step": "Build",
             "ok": true,
-            "seconds": 5.9
+            "seconds": 7.1
           }
         ],
+        "plugin": {
+          "ok": true,
+          "css": [
+            189.9,
+            30.5
+          ]
+        },
         "render": {
           "status": 200,
           "mounted": 9,
@@ -344,17 +379,17 @@
           {
             "step": "Create with create-vite",
             "ok": true,
-            "seconds": 0.7
+            "seconds": 0.6
           },
           {
             "step": "Install",
             "ok": true,
-            "seconds": 7.9
+            "seconds": 6.9
           },
           {
             "step": "Files and packages from the registry JSON",
             "ok": true,
-            "seconds": 2.2
+            "seconds": 2.7
           },
           {
             "step": "@import the theme in CSS",
@@ -372,6 +407,13 @@
             "seconds": 3.1
           }
         ],
+        "plugin": {
+          "ok": true,
+          "css": [
+            176.9,
+            23.3
+          ]
+        },
         "render": {
           "status": 200,
           "mounted": 9,
@@ -398,12 +440,12 @@
           {
             "step": "Create with ng new",
             "ok": true,
-            "seconds": 22.2
+            "seconds": 27.3
           },
           {
             "step": "Files and packages from the registry JSON",
             "ok": true,
-            "seconds": 4.2
+            "seconds": 3.3
           },
           {
             "step": "@import the theme in CSS",
@@ -418,9 +460,16 @@
           {
             "step": "Build",
             "ok": true,
-            "seconds": 9.1
+            "seconds": 9.7
           }
         ],
+        "plugin": {
+          "ok": true,
+          "css": [
+            173.5,
+            23.1
+          ]
+        },
         "render": {
           "status": 200,
           "mounted": 9,
@@ -449,12 +498,12 @@
           {
             "step": "Install",
             "ok": true,
-            "seconds": 2.2
+            "seconds": 8.2
           },
           {
             "step": "Files and packages from the registry JSON",
             "ok": true,
-            "seconds": 2
+            "seconds": 5.3
           },
           {
             "step": "@import the theme in CSS",
@@ -469,9 +518,16 @@
           {
             "step": "Type-check and build",
             "ok": true,
-            "seconds": 2
+            "seconds": 1.9
           }
         ],
+        "plugin": {
+          "ok": true,
+          "css": [
+            177.5,
+            23.8
+          ]
+        },
         "render": {
           "status": 200,
           "mounted": 9,
