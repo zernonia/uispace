@@ -6,7 +6,7 @@ The `@uispace/*` packages are published to npm with **trusted publishing**: GitH
 flowchart LR
   A["pnpm release 0.2.0<br/>(your machine)"] -->|"bumps 11 packages,<br/>tags v0.2.0, pushes"| B["GitHub<br/>release.yml"]
   B -->|"waits for you in the<br/>npm environment"| C["Approve<br/>(optional)"]
-  C --> D["build → pack → npm publish"]
+  C --> D["check → pack → npm publish"]
   D -->|"OIDC: repo + workflow + environment"| E["npm<br/>@uispace/*"]
 ```
 
@@ -41,7 +41,7 @@ pnpm sweep && pnpm sweep --set=blocks,templates --fw=react,angular,web   # a rea
 pnpm release patch           # or minor, major, or an exact version like 0.2.0
 ```
 
-That bumps all 11 `package.json` files to the same version, commits `Release v0.1.1`, tags `v0.1.1` and pushes. The tag starts the **Release** workflow; follow it in the Actions tab. It checks the tag matches every package version, builds, and publishes only versions that aren't on npm yet, so re-running a failed release is safe.
+That bumps all 11 `package.json` files to the same version, commits `Release v0.1.1`, tags `v0.1.1` and pushes. The tag starts the **Release** workflow; follow it in the Actions tab. It checks the tag matches every package version, runs `pnpm check` (build, types, tree-shaking and the tests that need no browser), and publishes only versions that aren't on npm yet, so re-running a failed release is safe.
 
 - **Dry run on GitHub:** Actions → Release → Run workflow (dry run is on by default).
 - **Dry run locally:** `pnpm release:check` (also runs `pnpm check:shake`, which fails if a package stops tree-shaking).

@@ -1,6 +1,7 @@
 # Publishes @uispace/* to npm with trusted publishing (OIDC): no npm token is stored anywhere.
 # Starts only from a version tag pushed by `pnpm release <version>` (or by hand from the Actions tab).
-# This is the release job only; there is no CI on pushes or pull requests.
+# It publishes only what passes `pnpm check` (types, tree-shaking, the tests that need no browser). The
+# browser tests run on every push (ci.yml), and in full on your machine before a release (RELEASING.md).
 #
 # One-time setup (see RELEASING.md): publish 0.1.0 locally, then `pnpm trust` links each package
 # to this file, the zernonia/uispace repo and the `npm` environment.
@@ -61,7 +62,8 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm build
+      - name: Build and check
+        run: pnpm check
 
       - name: Publish
         run: node scripts/publish.mjs ${{ (github.event_name == 'workflow_dispatch' && inputs.dry-run) && '--dry-run' || '' }}

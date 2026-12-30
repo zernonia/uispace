@@ -8,6 +8,7 @@
     "typecheck": "pnpm -r --filter \"./packages/**\" run typecheck",
     "dev": "pnpm --filter playground dev",
     "build:playground": "pnpm --filter playground build",
+    "check": "pnpm build && pnpm typecheck && node scripts/check-shake.mjs && vitest run controllers docs-functions theme-studio",
     "test:e2e": "vitest run",
     "test": "pnpm build && pnpm build:playground && pnpm test:e2e",
     "examples": "node scripts/extract-examples.mjs",
