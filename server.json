@@ -1,0 +1,11 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.zernonia/uispace",
+  "title": "uispace components",
+  "description": "Find and add animated UI components for React, Vue, Svelte, Solid, Angular and Web Components.",
+  "version": "1.0.0",
+  "websiteUrl": "https://uispace.dev/agents/",
+  "repository": { "url": "https://github.com/zernonia/uispace", "source": "github" },
+  "icons": [{ "src": "https://uispace.dev/favicon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] }],
+  "remotes": [{ "type": "streamable-http", "url": "https://uispace.dev/mcp" }]
+}
