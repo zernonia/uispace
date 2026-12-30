@@ -1,7 +1,31 @@
 [
  {
+  "date": "2026-12-31",
+  "notes": [
+   {
+    "text": "Share pictures for the two skill pages",
+    "kind": "improved",
+    "pro": false,
+    "commit": "495bfb6"
+   },
+   {
+    "text": "Two new agent skills: why a style isn't applied, and moving a component to another framework",
+    "kind": "improved",
+    "pro": false,
+    "commit": "0898bf8"
+   }
+  ],
+  "added": []
+ },
+ {
   "date": "2026-12-30",
   "notes": [
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "56c4920"
+   },
    {
     "text": "Fixes: agents ask before pressing what a person approves and never read secrets; uploads, new keys and authenticator codes are real; data grid undo keeps newer rows",
     "kind": "fixed",
