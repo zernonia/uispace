@@ -135,6 +135,20 @@ export const PAGE_FAQ: Record<string, [string, string][]> = {
     ['Is it safe to run on my app?', 'The script hovers, focuses, and opens menus and dialogs that say they are one. It never submits a form or presses other buttons. It writes its report and pictures to a `.polish` folder and sends nothing anywhere.'],
     ['Which agents can use it?', 'Any agent that reads the Agent Skills format and can run a command, such as Claude Code, Cursor and Codex.'],
   ],
+  'port-skill': [
+    ['Which frameworks can it move a component between?', 'React, Vue, Svelte, Solid, Angular and Web Components, in any direction. It reads the version in your `package.json` first, since Solid 1 and 2, or Svelte 4 and 5, are written differently.'],
+    ['How does it prove that the port is right?', 'It turns what the original does into checks with a real mouse and keyboard, runs them on the original, then runs the same ones on the port and compares a picture of both. You see how many pass on each side.'],
+    ['Can it turn a screenshot into a component?', 'No. It starts from the source of a component that works, because there is nothing to check a picture against.'],
+    ['What does it need?', 'Both versions running in a page, Chrome, and Playwright or Puppeteer in the project. If neither is there, it asks before adding `playwright-core`.'],
+    ['Do I need it for uispace components?', 'No. Every uispace component already comes in all six frameworks. It is for the ones you wrote, or found elsewhere.'],
+  ],
+  'css-skill': [
+    ['Why are my Tailwind classes not working?', 'Most often because another stylesheet is in no cascade layer. Tailwind 4 keeps its classes in `@layer utilities`, and a rule outside layers beats every rule inside one, however simple it is. Put the other stylesheet in a layer too.'],
+    ['Does it only work with Tailwind?', 'No. It reads what the browser matched, so it works with plain CSS, CSS Modules, Sass, UnoCSS, Bootstrap, MUI and the rest.'],
+    ['Does it change my page?', 'The scripts only read. Your agent makes the fix in your code, and the second script then lists every element whose style is different.'],
+    ['What does it need?', 'Your app running on your computer, Chrome, and Playwright or Puppeteer in the project. If neither is there, it asks before adding `playwright-core`.'],
+    ['What can’t it see?', 'Styles inside a shadow root or an iframe, and a fault that only Safari or Firefox has.'],
+  ],
   sound: [
     ['How do I add sound to uispace components?', 'Install `@uispace/sound` and call `createSound()` once in the browser. Your components don’t change: it reads the attributes they already set and plays a cue for each action.'],
     ['Does it work in React, Vue, Svelte, Solid and Angular?', 'Yes, and with Web Components. It listens to the page, not to a framework, so the same call gives the same sounds in all six.'],

@@ -20,16 +20,17 @@ export default defineConfig({
   plugins: [
     lucideAngular(),
     angularJitSignals(/registry\/(pro\/)?generated\/angular\/.*\.ts$/),
+    angularJitSignals(/playground\/src\/port\/angular\/.*\.ts$/),
     vue(),
-    react({ include: [/src\/(motion|gestures|components|animated|utils|forms|guides)\/react\/.*\.tsx$/, /registry\/(pro\/)?generated\/react\/.*\.tsx$/] }),
+    react({ include: [/src\/(motion|gestures|components|animated|utils|forms|guides|port)\/react\/.*\.tsx$/, /registry\/(pro\/)?generated\/react\/.*\.tsx$/] }),
     svelte(),
     // @ui-sdk/solid ships JSX (.jsx in dist), so Solid's compiler must see it too.
-    solid({ include: [/apps\/playground\/src\/(motion|gestures|components|animated|utils|forms|guides)\/solid\//, /registry\/(pro\/)?generated\/solid\/.*\.tsx$/, /@ui-sdk\/solid\/dist\/.*\.jsx$/, /@formisch\/solid\/dist\/.*\.jsx$/], exclude: [] }),
+    solid({ include: [/apps\/playground\/src\/(motion|gestures|components|animated|utils|forms|guides|port)\/solid\//, /registry\/(pro\/)?generated\/solid\/.*\.tsx$/, /@ui-sdk\/solid\/dist\/.*\.jsx$/, /@formisch\/solid\/dist\/.*\.jsx$/], exclude: [] }),
   ],
   build: {
     target: 'es2022',
     assetsInlineLimit: 0,
     chunkSizeWarningLimit: 4000,
-    rollupOptions: { input: { index: 'index.html', gestures: 'gestures.html', components: 'components.html', utils: 'utils.html' } },
+    rollupOptions: { input: { index: 'index.html', gestures: 'gestures.html', components: 'components.html', utils: 'utils.html', port: 'port.html' } },
   },
 })

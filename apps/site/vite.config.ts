@@ -186,7 +186,7 @@ function site(): Plugin {
       const own = pageCss(readFileSync(join(out, link[1]), 'utf8'))
       const src = (...names: string[]) => names.reduce((w, n) => wordsOf(readFileSync(here(`src/${n}.ts`), 'utf8'), w), new Set<string>())
       const everywhere = src('app', 'icons', 'sponsors', 'palette', 'theme-panel', 'site-sound', 'fit', 'anatomy', 'not-found', 'catalog')
-      const EXTRA: Record<string, string[]> = { detail: ['customize', 'live'], preview: ['customize', 'live'], browse: ['render', 'hero-picks'], utilities: ['utilities'], util: ['utilities'], sound: ['sound-demo'], polish: ['polish-demo'], 'theme-studio': ['studio'], agents: ['agents-demo'], 'getting-started': ['getting-started'], 'map-functions': ['own-demos'], 'scene-functions': ['own-demos'] }
+      const EXTRA: Record<string, string[]> = { detail: ['customize', 'live'], preview: ['customize', 'live'], browse: ['render', 'hero-picks'], utilities: ['utilities'], util: ['utilities'], sound: ['sound-demo'], polish: ['polish-demo'], 'port-skill': ['skill-demos'], 'css-skill': ['skill-demos'], 'theme-studio': ['studio'], agents: ['agents-demo'], 'getting-started': ['getting-started'], 'map-functions': ['own-demos'], 'scene-functions': ['own-demos'] }
       const sheets = new Map<string, string>()
       const sheet = (route: Route, path: string, body: string, side: string) => {
         const key = sheetName(path)
@@ -302,11 +302,13 @@ function site(): Plugin {
       mkdirSync(join(out, 'skill', 'references'), { recursive: true })
       for (const [f, data] of refs) writeFileSync(join(out, 'skill', 'references', f), data)
       writeFileSync(join(out, 'skill', 'uispace.skill'), zip([['uispace/SKILL.md', skillMd], ...refs.map(([f, data]) => [`uispace/references/${f}`, data] as [string, Buffer])]))
-      // The polish skill, with its script: every file served as it is, and all of it zipped.
-      const polishDir = here('../../skills/uispace-polish')
-      const polishFiles = ['SKILL.md', ...['references', 'scripts'].flatMap((d) => readdirSync(join(polishDir, d)).map((f) => `${d}/${f}`))]
-      for (const f of polishFiles) { mkdirSync(dirname(join(out, 'skill/uispace-polish', f)), { recursive: true }); writeFileSync(join(out, 'skill/uispace-polish', f), readFileSync(join(polishDir, f))) }
-      writeFileSync(join(out, 'skill', 'uispace-polish.skill'), zip(polishFiles.map((f) => [`uispace-polish/${f}`, readFileSync(join(polishDir, f))] as [string, Buffer])))
+      // The skills that come with scripts: every file served as it is, and all of a skill zipped.
+      for (const name of ['uispace-polish', 'uispace-port', 'uispace-css']) {
+        const dir = here(`../../skills/${name}`)
+        const files = ['SKILL.md', ...['references', 'scripts'].filter((d) => existsSync(join(dir, d))).flatMap((d) => readdirSync(join(dir, d)).map((f) => `${d}/${f}`))]
+        for (const f of files) { mkdirSync(dirname(join(out, 'skill', name, f)), { recursive: true }); writeFileSync(join(out, 'skill', name, f), readFileSync(join(dir, f))) }
+        writeFileSync(join(out, 'skill', `${name}.skill`), zip(files.map((f) => [`${name}/${f}`, readFileSync(join(dir, f))] as [string, Buffer])))
+      }
       // Search and answer engines are welcome, by name, so a crawler that looks for its own rule
       // finds one. /preview/ holds the bare demos the pages frame, which aren't pages to land on.
       const AI = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'meta-externalagent', 'Bytespider', 'Amazonbot', 'DuckAssistBot', 'MistralAI-User']

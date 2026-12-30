@@ -1,0 +1,1068 @@
+{
+ "css": {
+  "why": {
+   "broken": {
+    "main": [
+     {
+      "asked": {
+       "rule": "width: 100%",
+       "by": ".w-full",
+       "file": "shop.css:25",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "max-width: 21rem",
+       "by": ".max-w-sm",
+       "file": "shop.css:26",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "border-radius: 1rem",
+       "by": ".rounded-2xl",
+       "file": "shop.css:28",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "background-color: var(--color-card)",
+       "by": ".bg-card",
+       "file": "shop.css:33",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "padding: calc(var(--spacing) * 6)",
+       "by": ".p-6",
+       "file": "shop.css:35",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "padding: 0",
+       "by": "*",
+       "file": "reset.css:2",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     },
+     {
+      "asked": {
+       "rule": "box-shadow: 0 12px 24px -8px rgb(0 0 0 / 0.18)",
+       "by": ".shadow-lg",
+       "file": "shop.css:49",
+       "layer": "utilities"
+      },
+      "won": true
+     }
+    ],
+    "h1": [
+     {
+      "asked": {
+       "rule": "margin-bottom: calc(var(--spacing) * 2)",
+       "by": ".mb-2",
+       "file": "shop.css:39",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "margin: 0",
+       "by": "*",
+       "file": "reset.css:2",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     },
+     {
+      "asked": {
+       "rule": "font-size: 1.25rem",
+       "by": ".text-xl",
+       "file": "shop.css:41",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "line-height: 1.4",
+       "by": ".text-xl",
+       "file": "shop.css:41",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "font-weight: 700",
+       "by": ".font-bold",
+       "file": "shop.css:42",
+       "layer": "utilities"
+      },
+      "won": true
+     }
+    ],
+    "main > p": [
+     {
+      "asked": {
+       "rule": "margin-bottom: calc(var(--spacing) * 6)",
+       "by": ".mb-6",
+       "file": "shop.css:40",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "margin: 0",
+       "by": "*",
+       "file": "reset.css:2",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     },
+     {
+      "asked": {
+       "rule": "color: var(--color-quiet)",
+       "by": ".text-quiet",
+       "file": "shop.css:45",
+       "layer": "utilities"
+      },
+      "won": true
+     }
+    ],
+    "#buy": [
+     {
+      "asked": {
+       "rule": "font-weight: 600",
+       "by": ".font-semibold",
+       "file": "shop.css:43",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "font: inherit",
+       "by": "button",
+       "file": "reset.css:3",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     },
+     {
+      "asked": {
+       "rule": "color: #fff",
+       "by": ".text-white",
+       "file": "shop.css:46",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "border-radius: 999px",
+       "by": ".rounded-full",
+       "file": "shop.css:29",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "border-radius: 0",
+       "by": "button",
+       "file": "reset.css:3",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     },
+     {
+      "asked": {
+       "rule": "background-color: var(--color-brand)",
+       "by": ".bg-brand",
+       "file": "shop.css:34",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "background: none",
+       "by": "button",
+       "file": "reset.css:3",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     },
+     {
+      "asked": {
+       "rule": "padding-inline: calc(var(--spacing) * 6)",
+       "by": ".px-6",
+       "file": "shop.css:36",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "padding: 0",
+       "by": "*",
+       "file": "reset.css:2",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     },
+     {
+      "asked": {
+       "rule": "padding-block: calc(var(--spacing) * 3)",
+       "by": ".py-3",
+       "file": "shop.css:37",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "padding: 0",
+       "by": "*",
+       "file": "reset.css:2",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     }
+    ],
+    "#save": [
+     {
+      "asked": {
+       "rule": "border-radius: 999px",
+       "by": ".rounded-full",
+       "file": "shop.css:29",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "border-radius: 0",
+       "by": "button",
+       "file": "reset.css:3",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     },
+     {
+      "asked": {
+       "rule": "border-width: 1px",
+       "by": ".border",
+       "file": "shop.css:30",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "border: 0",
+       "by": "button",
+       "file": "reset.css:3",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     },
+     {
+      "asked": {
+       "rule": "border-style: solid",
+       "by": ".border",
+       "file": "shop.css:30",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "border: 0",
+       "by": "button",
+       "file": "reset.css:3",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     },
+     {
+      "asked": {
+       "rule": "border-color: var(--color-line)",
+       "by": ".border-line",
+       "file": "shop.css:31",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "border: 0",
+       "by": "button",
+       "file": "reset.css:3",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     },
+     {
+      "asked": {
+       "rule": "padding-inline: calc(var(--spacing) * 6)",
+       "by": ".px-6",
+       "file": "shop.css:36",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "padding: 0",
+       "by": "*",
+       "file": "reset.css:2",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     },
+     {
+      "asked": {
+       "rule": "padding-block: calc(var(--spacing) * 3)",
+       "by": ".py-3",
+       "file": "shop.css:37",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "padding: 0",
+       "by": "*",
+       "file": "reset.css:2",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     }
+    ],
+    "a": [
+     {
+      "asked": {
+       "rule": "display: inline-block",
+       "by": ".inline-block",
+       "file": "shop.css:23",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "margin-top: calc(var(--spacing) * 6)",
+       "by": ".mt-6",
+       "file": "shop.css:38",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "margin: 0",
+       "by": "*",
+       "file": "reset.css:2",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     },
+     {
+      "asked": {
+       "rule": "color: var(--color-link)",
+       "by": ".text-link",
+       "file": "shop.css:47",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "color: inherit",
+       "by": "a",
+       "file": "reset.css:4",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     },
+     {
+      "asked": {
+       "rule": "text-decoration-line: underline",
+       "by": ".underline",
+       "file": "shop.css:48",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "text-decoration: none",
+       "by": "a",
+       "file": "reset.css:4",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     }
+    ]
+   },
+   "important": {
+    "main": [
+     {
+      "asked": {
+       "rule": "width: 100%",
+       "by": ".w-full",
+       "file": "shop.css:25",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "max-width: 21rem",
+       "by": ".max-w-sm",
+       "file": "shop.css:26",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "border-radius: 1rem",
+       "by": ".rounded-2xl",
+       "file": "shop.css:28",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "background-color: var(--color-card)",
+       "by": ".bg-card",
+       "file": "shop.css:33",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "padding: calc(var(--spacing) * 6)",
+       "by": ".p-6",
+       "file": "shop.css:35",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "padding: 0",
+       "by": "*",
+       "file": "reset.css:2",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     },
+     {
+      "asked": {
+       "rule": "box-shadow: 0 12px 24px -8px rgb(0 0 0 / 0.18)",
+       "by": ".shadow-lg",
+       "file": "shop.css:49",
+       "layer": "utilities"
+      },
+      "won": true
+     }
+    ],
+    "h1": [
+     {
+      "asked": {
+       "rule": "margin-bottom: calc(var(--spacing) * 2)",
+       "by": ".mb-2",
+       "file": "shop.css:39",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "margin: 0",
+       "by": "*",
+       "file": "reset.css:2",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     },
+     {
+      "asked": {
+       "rule": "font-size: 1.25rem",
+       "by": ".text-xl",
+       "file": "shop.css:41",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "line-height: 1.4",
+       "by": ".text-xl",
+       "file": "shop.css:41",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "font-weight: 700",
+       "by": ".font-bold",
+       "file": "shop.css:42",
+       "layer": "utilities"
+      },
+      "won": true
+     }
+    ],
+    "main > p": [
+     {
+      "asked": {
+       "rule": "margin-bottom: calc(var(--spacing) * 6)",
+       "by": ".mb-6",
+       "file": "shop.css:40",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "margin: 0",
+       "by": "*",
+       "file": "reset.css:2",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     },
+     {
+      "asked": {
+       "rule": "color: var(--color-quiet)",
+       "by": ".text-quiet",
+       "file": "shop.css:45",
+       "layer": "utilities"
+      },
+      "won": true
+     }
+    ],
+    "#buy": [
+     {
+      "asked": {
+       "rule": "font-weight: 600",
+       "by": ".font-semibold",
+       "file": "shop.css:43",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "font: inherit",
+       "by": "button",
+       "file": "reset.css:3",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     },
+     {
+      "asked": {
+       "rule": "color: #fff",
+       "by": ".text-white",
+       "file": "shop.css:46",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "padding-inline: calc(var(--spacing) * 6) !important",
+       "by": ".px-6!",
+       "file": "shop.css:50",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "padding-block: calc(var(--spacing) * 3) !important",
+       "by": ".py-3!",
+       "file": "shop.css:51",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "background-color: var(--color-brand) !important",
+       "by": ".bg-brand!",
+       "file": "shop.css:52",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "border-radius: 999px !important",
+       "by": ".rounded-full!",
+       "file": "shop.css:53",
+       "layer": "utilities"
+      },
+      "won": true
+     }
+    ],
+    "#save": [
+     {
+      "asked": {
+       "rule": "border-radius: 999px",
+       "by": ".rounded-full",
+       "file": "shop.css:29",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "border-radius: 0",
+       "by": "button",
+       "file": "reset.css:3",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     },
+     {
+      "asked": {
+       "rule": "border-width: 1px",
+       "by": ".border",
+       "file": "shop.css:30",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "border: 0",
+       "by": "button",
+       "file": "reset.css:3",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     },
+     {
+      "asked": {
+       "rule": "border-style: solid",
+       "by": ".border",
+       "file": "shop.css:30",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "border: 0",
+       "by": "button",
+       "file": "reset.css:3",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     },
+     {
+      "asked": {
+       "rule": "border-color: var(--color-line)",
+       "by": ".border-line",
+       "file": "shop.css:31",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "border: 0",
+       "by": "button",
+       "file": "reset.css:3",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     },
+     {
+      "asked": {
+       "rule": "padding-inline: calc(var(--spacing) * 6)",
+       "by": ".px-6",
+       "file": "shop.css:36",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "padding: 0",
+       "by": "*",
+       "file": "reset.css:2",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     },
+     {
+      "asked": {
+       "rule": "padding-block: calc(var(--spacing) * 3)",
+       "by": ".py-3",
+       "file": "shop.css:37",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "padding: 0",
+       "by": "*",
+       "file": "reset.css:2",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     }
+    ],
+    "a": [
+     {
+      "asked": {
+       "rule": "display: inline-block",
+       "by": ".inline-block",
+       "file": "shop.css:23",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "margin-top: calc(var(--spacing) * 6)",
+       "by": ".mt-6",
+       "file": "shop.css:38",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "margin: 0",
+       "by": "*",
+       "file": "reset.css:2",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     },
+     {
+      "asked": {
+       "rule": "color: var(--color-link)",
+       "by": ".text-link",
+       "file": "shop.css:47",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "color: inherit",
+       "by": "a",
+       "file": "reset.css:4",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     },
+     {
+      "asked": {
+       "rule": "text-decoration-line: underline",
+       "by": ".underline",
+       "file": "shop.css:48",
+       "layer": "utilities"
+      },
+      "by": {
+       "rule": "text-decoration: none",
+       "by": "a",
+       "file": "reset.css:4",
+       "layer": ""
+      },
+      "because": "the winner is in no layer, and yours is in “utilities”: a rule outside layers beats every rule inside one, however specific"
+     }
+    ]
+   },
+   "fixed": {
+    "main": [
+     {
+      "asked": {
+       "rule": "padding: calc(var(--spacing) * 6)",
+       "by": ".p-6",
+       "file": "shop.css:35",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "width: 100%",
+       "by": ".w-full",
+       "file": "shop.css:25",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "max-width: 21rem",
+       "by": ".max-w-sm",
+       "file": "shop.css:26",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "border-radius: 1rem",
+       "by": ".rounded-2xl",
+       "file": "shop.css:28",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "background-color: var(--color-card)",
+       "by": ".bg-card",
+       "file": "shop.css:33",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "box-shadow: 0 12px 24px -8px rgb(0 0 0 / 0.18)",
+       "by": ".shadow-lg",
+       "file": "shop.css:49",
+       "layer": "utilities"
+      },
+      "won": true
+     }
+    ],
+    "h1": [
+     {
+      "asked": {
+       "rule": "margin-bottom: calc(var(--spacing) * 2)",
+       "by": ".mb-2",
+       "file": "shop.css:39",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "font-size: 1.25rem",
+       "by": ".text-xl",
+       "file": "shop.css:41",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "line-height: 1.4",
+       "by": ".text-xl",
+       "file": "shop.css:41",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "font-weight: 700",
+       "by": ".font-bold",
+       "file": "shop.css:42",
+       "layer": "utilities"
+      },
+      "won": true
+     }
+    ],
+    "main > p": [
+     {
+      "asked": {
+       "rule": "margin-bottom: calc(var(--spacing) * 6)",
+       "by": ".mb-6",
+       "file": "shop.css:40",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "color: var(--color-quiet)",
+       "by": ".text-quiet",
+       "file": "shop.css:45",
+       "layer": "utilities"
+      },
+      "won": true
+     }
+    ],
+    "#buy": [
+     {
+      "asked": {
+       "rule": "padding-block: calc(var(--spacing) * 3)",
+       "by": ".py-3",
+       "file": "shop.css:37",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "padding-inline: calc(var(--spacing) * 6)",
+       "by": ".px-6",
+       "file": "shop.css:36",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "font-weight: 600",
+       "by": ".font-semibold",
+       "file": "shop.css:43",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "color: #fff",
+       "by": ".text-white",
+       "file": "shop.css:46",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "background-color: var(--color-brand)",
+       "by": ".bg-brand",
+       "file": "shop.css:34",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "border-radius: 999px",
+       "by": ".rounded-full",
+       "file": "shop.css:29",
+       "layer": "utilities"
+      },
+      "won": true
+     }
+    ],
+    "#save": [
+     {
+      "asked": {
+       "rule": "padding-block: calc(var(--spacing) * 3)",
+       "by": ".py-3",
+       "file": "shop.css:37",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "padding-inline: calc(var(--spacing) * 6)",
+       "by": ".px-6",
+       "file": "shop.css:36",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "border-color: var(--color-line)",
+       "by": ".border-line",
+       "file": "shop.css:31",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "border-style: solid",
+       "by": ".border",
+       "file": "shop.css:30",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "border-width: 1px",
+       "by": ".border",
+       "file": "shop.css:30",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "border-radius: 999px",
+       "by": ".rounded-full",
+       "file": "shop.css:29",
+       "layer": "utilities"
+      },
+      "won": true
+     }
+    ],
+    "a": [
+     {
+      "asked": {
+       "rule": "margin-top: calc(var(--spacing) * 6)",
+       "by": ".mt-6",
+       "file": "shop.css:38",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "color: var(--color-link)",
+       "by": ".text-link",
+       "file": "shop.css:47",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "text-decoration-line: underline",
+       "by": ".underline",
+       "file": "shop.css:48",
+       "layer": "utilities"
+      },
+      "won": true
+     },
+     {
+      "asked": {
+       "rule": "display: inline-block",
+       "by": ".inline-block",
+       "file": "shop.css:23",
+       "layer": "utilities"
+      },
+      "won": true
+     }
+    ]
+   }
+  },
+  "still": "24 elements compared.\n\nNo style changed.",
+  "after": "24 elements compared.\n\nStyles changed on 7 elements:\n  body.grid.min-h-screen\n    grid-template-columns: 1200px → 1152px\n    grid-template-rows: 800px → 752px\n    padding-bottom: 0px → 24px\n    padding-left: 0px → 24px\n    padding-right: 0px → 24px\n    padding-top: 0px → 24px\n  main.w-full.max-w-sm\n    padding-bottom: 0px → 24px\n    padding-left: 0px → 24px\n    padding-right: 0px → 24px\n    padding-top: 0px → 24px\n  h1.mb-2.text-xl “Speckled mug”\n    margin-bottom: 0px → 8px\n  p.mb-6.text-quiet “Stoneware, 350 ml. Made ”\n    margin-bottom: 0px → 24px\n  button.rounded-full.bg-brand “Add to basket”\n    background-color: rgba(0, 0, 0, 0) → rgb(4, 120, 87)\n    border-bottom-left-radius: 0px → 999px\n    border-bottom-right-radius: 0px → 999px\n    border-top-left-radius: 0px → 999px\n    border-top-right-radius: 0px → 999px\n    font-weight: 400 → 600\n    and 4 more\n  button.rounded-full.border “Save”\n    border-bottom-color: rgb(28, 25, 23) → rgb(214, 211, 209)\n    border-bottom-left-radius: 0px → 999px\n    border-bottom-right-radius: 0px → 999px\n    border-bottom-style: none → solid\n    border-bottom-width: 0px → 1px\n    border-left-color: rgb(28, 25, 23) → rgb(214, 211, 209)\n    and 14 more\n  a.mt-6.inline-block “Care instructions”\n    border-bottom-color: rgb(28, 25, 23) → rgb(4, 120, 87)\n    border-left-color: rgb(28, 25, 23) → rgb(4, 120, 87)\n    border-right-color: rgb(28, 25, 23) → rgb(4, 120, 87)\n    border-top-color: rgb(28, 25, 23) → rgb(4, 120, 87)\n    caret-color: rgb(28, 25, 23) → rgb(4, 120, 87)\n    color: rgb(28, 25, 23) → rgb(4, 120, 87)\n    and 8 more\n  button.rounded-full.bg-brand “Add to basket”\n    background-color: rgba(0, 0, 0, 0) → rgb(11, 125, 92)\n    border-bottom-left-radius: 0px → 999px\n    border-bottom-right-radius: 0px → 999px\n    border-top-left-radius: 0px → 999px\n    border-top-right-radius: 0px → 999px\n    font-weight: 400 → 600\n    and 4 more\n  button.rounded-full.border “Save”\n    border-bottom-color: rgb(245, 245, 244) → rgb(87, 83, 78)\n    border-bottom-left-radius: 0px → 999px\n    border-bottom-right-radius: 0px → 999px\n    border-bottom-style: none → solid\n    border-bottom-width: 0px → 1px\n    border-left-color: rgb(245, 245, 244) → rgb(87, 83, 78)\n    and 14 more\n  a.mt-6.inline-block “Care instructions”\n    border-bottom-color: rgb(245, 245, 244) → rgb(110, 231, 183)\n    border-left-color: rgb(245, 245, 244) → rgb(110, 231, 183)\n    border-right-color: rgb(245, 245, 244) → rgb(110, 231, 183)\n    border-top-color: rgb(245, 245, 244) → rgb(110, 231, 183)\n    caret-color: rgb(245, 245, 244) → rgb(110, 231, 183)\n    color: rgb(245, 245, 244) → rgb(110, 231, 183)\n    and 8 more\n  body.grid.min-h-screen\n    grid-template-columns: 390px → 342px\n    grid-template-rows: 844px → 796px\n    padding-bottom: 0px → 24px\n    padding-left: 0px → 24px\n    padding-right: 0px → 24px\n    padding-top: 0px → 24px\n\n1 more only changed size, because of what is in them."
+ },
+ "port": {
+  "checks": [
+   "It starts at the number it is given",
+   "A press on + adds one, a press on − takes it off",
+   "It stops at the end, and says nothing there",
+   "One event for each change, with the new number",
+   "Holding + keeps counting, and letting go stops it",
+   "Sliding off the button stops it",
+   "Arrows, Page Up and Down, Home and End",
+   "Other keys change nothing",
+   "A new number from outside shows",
+   "It stays put when its owner says no",
+   "A new limit from outside counts at once",
+   "A prop left out has its default, and so has one that is undefined",
+   "Its buttons go when told",
+   "A screen reader hears its name, its number and its limits",
+   "At the end its button says it is off, and only that one",
+   "Taken away while held, it goes quietly",
+   "Two on a page leave each other alone"
+  ],
+  "passed": {
+   "react": {
+    "passed": 17,
+    "same": true
+   },
+   "vue": {
+    "passed": 17,
+    "same": true
+   },
+   "svelte": {
+    "passed": 17,
+    "same": true
+   },
+   "solid": {
+    "passed": 17,
+    "same": true
+   },
+   "angular": {
+    "passed": 17,
+    "same": true
+   },
+   "web": {
+    "passed": 17,
+    "same": true
+   },
+   "solid-first": {
+    "passed": 3,
+    "same": false
+   },
+   "angular-first": {
+    "passed": 16,
+    "same": true
+   }
+  },
+  "failed": {
+   "react": [],
+   "vue": [],
+   "svelte": [],
+   "solid": [],
+   "angular": [],
+   "web": [],
+   "solid-first": [
+    "A press on + adds one, a press on − takes it off",
+    "It stops at the end, and says nothing there",
+    "One event for each change, with the new number",
+    "Holding + keeps counting, and letting go stops it",
+    "Sliding off the button stops it",
+    "Arrows, Page Up and Down, Home and End",
+    "A new number from outside shows",
+    "It stays put when its owner says no",
+    "A new limit from outside counts at once",
+    "A prop left out has its default, and so has one that is undefined",
+    "A screen reader hears its name, its number and its limits",
+    "At the end its button says it is off, and only that one",
+    "Taken away while held, it goes quietly",
+    "Two on a page leave each other alone"
+   ],
+   "angular-first": [
+    "A prop left out has its default, and so has one that is undefined"
+   ]
+  }
+ }
+}

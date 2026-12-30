@@ -1,0 +1,54 @@
+/* What Tailwind 4 writes for this card: its order of layers, then one rule for each class used. */
+@layer theme, base, components, utilities;
+@layer theme {
+  :root {
+    --spacing: 0.25rem;
+    --color-ground: light-dark(#f5f5f4, #1c1a19);
+    --color-card: light-dark(#fff, #292524);
+    --color-ink: light-dark(#1c1917, #f5f5f4);
+    --color-quiet: light-dark(#57534e, #c4bfba);
+    --color-line: light-dark(#d6d3d1, #57534e);
+    --color-brand: light-dark(#047857, #0b7d5c);
+    --color-link: light-dark(#047857, #6ee7b7);
+  }
+}
+@layer base {
+  html { color-scheme: light dark; font: 16px/1.5 Geist, system-ui, sans-serif; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+}
+@layer utilities {
+  .min-h-screen { min-height: 100vh; }
+  .grid { display: grid; }
+  .flex { display: flex; }
+  .inline-block { display: inline-block; }
+  .place-items-center { place-items: center; }
+  .w-full { width: 100%; }
+  .max-w-sm { max-width: 21rem; }
+  .gap-3 { gap: calc(var(--spacing) * 3); }
+  .rounded-2xl { border-radius: 1rem; }
+  .rounded-full { border-radius: 999px; }
+  .border { border-width: 1px; border-style: solid; }
+  .border-line { border-color: var(--color-line); }
+  .bg-ground { background-color: var(--color-ground); }
+  .bg-card { background-color: var(--color-card); }
+  .bg-brand { background-color: var(--color-brand); }
+  .p-6 { padding: calc(var(--spacing) * 6); }
+  .px-6 { padding-inline: calc(var(--spacing) * 6); }
+  .py-3 { padding-block: calc(var(--spacing) * 3); }
+  .mt-6 { margin-top: calc(var(--spacing) * 6); }
+  .mb-2 { margin-bottom: calc(var(--spacing) * 2); }
+  .mb-6 { margin-bottom: calc(var(--spacing) * 6); }
+  .text-xl { font-size: 1.25rem; line-height: 1.4; }
+  .font-bold { font-weight: 700; }
+  .font-semibold { font-weight: 600; }
+  .text-ink { color: var(--color-ink); }
+  .text-quiet { color: var(--color-quiet); }
+  .text-white { color: #fff; }
+  .text-link { color: var(--color-link); }
+  .underline { text-decoration-line: underline; }
+  .shadow-lg { box-shadow: 0 12px 24px -8px rgb(0 0 0 / 0.18); }
+  .px-6\! { padding-inline: calc(var(--spacing) * 6) !important; }
+  .py-3\! { padding-block: calc(var(--spacing) * 3) !important; }
+  .bg-brand\! { background-color: var(--color-brand) !important; }
+  .rounded-full\! { border-radius: 999px !important; }
+}

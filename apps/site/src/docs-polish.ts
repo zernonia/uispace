@@ -109,6 +109,6 @@ export function polish() {
     <p class="dp-p">Read it before you run it: <a href="/skill/uispace-polish/SKILL.md">SKILL.md</a>, its notes on <a href="/skill/uispace-polish/references/motion.md">motion</a>, <a href="/skill/uispace-polish/references/states.md">states</a>, <a href="/skill/uispace-polish/references/consistency.md">consistency</a> and <a href="/skill/uispace-polish/references/access.md">access</a>, and the <a href="/skill/uispace-polish/scripts/measure.mjs">script</a>.</p>
     ${h2('faq', 'Questions', 'questions')}
     ${faqList(PAGE_FAQ.polish)}
-    ${next([['Agent skill', '/skill/', 'browse', 'Teach your agent to add uispace components'], ['Animation', '/animation/', 'animated', 'The springs these rules come from']])}
+    ${next([['Agent skill', '/skill/', 'browse', 'Teach your agent to add uispace components'], ['CSS skill', '/css-skill/', 'layers', 'Find out why a style doesn’t apply'], ['Port skill', '/port-skill/', 'puzzle', 'Move a component to another framework']])}
   </div>`
 }

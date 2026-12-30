@@ -1,7 +1,7 @@
 {
   "name": "uispace",
-  "description": "Official uispace agent skills: polish any interface (focus, motion, contrast, consistency), and find, add and restyle uispace components in React, Vue, Svelte, Solid, Angular or Web Components, and make the interface operable by AI agents (agent bridge, WebMCP).",
-  "version": "0.2.0",
+  "description": "Official uispace agent skills: polish any interface (focus, motion, contrast, consistency), find out why a style isn't applied and fix it, move a component to another framework and prove it behaves the same, and find, add and restyle uispace components in React, Vue, Svelte, Solid, Angular or Web Components, ready for AI agents (agent bridge, WebMCP).",
+  "version": "0.3.0",
   "author": {
     "name": "zernonia",
     "url": "https://github.com/zernonia"
@@ -15,6 +15,9 @@
     "uispace",
     "ui-sdk",
     "agents",
-    "webmcp"
+    "webmcp",
+    "css",
+    "tailwind",
+    "port"
   ]
 }

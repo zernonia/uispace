@@ -103,7 +103,7 @@ See [Themes and modes](https://uispace.dev/themes/) and [Styling](https://uispac
 ## Built for AI agents
 
 - **MCP server:** `claude mcp add --transport http uispace https://uispace.dev/mcp` gives an agent `search_components`, `get_component` and `get_setup`.
-- **Agent skill:** [`skills/uispace`](skills/uispace/SKILL.md) teaches an agent to find, add and restyle components. This repo is also a Claude Code plugin.
+- **Agent skill:** [`skills/uispace`](skills/uispace/SKILL.md) teaches an agent to find, add and restyle components. Three more work on any app, uispace or not: [`uispace-polish`](https://uispace.dev/polish/) finds and fixes what feels unfinished, [`uispace-css`](https://uispace.dev/css-skill/) says why a style isn't applied, and [`uispace-port`](https://uispace.dev/port-skill/) moves a component to another framework and proves it behaves the same. This repo is also a Claude Code plugin.
 - **Docs for models:** [`llms.txt`](https://uispace.dev/llms.txt), a Markdown twin of every page, and the docs for your installed version in `node_modules/@uispace/core/docs/`.
 - **Agent bridge:** `createAgent` from `@uispace/<framework>/agent` lets an agent read and operate the components in your app, with WebMCP tools and confirmation for sensitive actions. See [Agents](https://uispace.dev/agents/).
 
@@ -160,7 +160,7 @@ Two rules matter most:
 | `apps/playground` | Every component running in all six frameworks; the tests drive it |
 | `apps/site` | [uispace.dev](https://uispace.dev) |
 | `tests/e2e` | Browser tests (Vitest) |
-| `skills/` | The agent skill |
+| `skills/` | The agent skills |
 
 [CLAUDE.md](CLAUDE.md) holds the detailed conventions (for people as much as for agents), and [RELEASING.md](RELEASING.md) explains how packages are published.
 

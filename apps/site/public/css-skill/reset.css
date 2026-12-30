@@ -1,0 +1,4 @@
+/* An old reset, from before the project had Tailwind. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+button { background: none; border: 0; border-radius: 0; font: inherit; }
+a { color: inherit; text-decoration: none; }

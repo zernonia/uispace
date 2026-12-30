@@ -870,7 +870,7 @@ function enhance(route: Route) {
   const notFound = !!$('.nf', view)
   if (route.page === 'detail' && !notFound) enhanceDetail($('.detail', view)!)
   if (route.page === 'browse') enhanceBrowse($('.browse', view)!)
-  if (['installation', 'ai', 'introduction', 'philosophy', 'getting-started', 'styling', 'css-frameworks', 'animation', 'composition', 'customization', 'core-functions', 'map-functions', 'scene-functions', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'theme-studio', 'skill', 'polish', 'agents', 'accessibility', 'changelog', 'compatibility', 'package-sizes', 'cli', 'dark-mode', 'sound', 'utilities', 'util', 'forms', 'guides', 'guide', 'registry', 'llms-txt', 'for', 'compare'].includes(route.page)) {
+  if (['installation', 'ai', 'introduction', 'philosophy', 'getting-started', 'styling', 'css-frameworks', 'animation', 'composition', 'customization', 'core-functions', 'map-functions', 'scene-functions', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'theme-studio', 'skill', 'polish', 'port-skill', 'css-skill', 'agents', 'accessibility', 'changelog', 'compatibility', 'package-sizes', 'cli', 'dark-mode', 'sound', 'utilities', 'util', 'forms', 'guides', 'guide', 'registry', 'llms-txt', 'for', 'compare'].includes(route.page)) {
     enhanceSnippets(view)
     wireToc(view)
   }
@@ -880,6 +880,8 @@ function enhance(route: Route) {
   if (route.page === 'map-functions' || route.page === 'scene-functions') void import('./own-demos').then((m) => { if ($('[data-own]', view)) stopOwn ??= m.mountOwnDemos(view) })
   if (route.page === 'theme-studio') void import('./studio').then((m) => { if (!$('[data-ts]', view)) return; studio ??= m.mountStudio(view, { mount: (el, slug, bucket) => mountInto(el, slug, fw, bucket), toast }); onStageFw = studio.refill })
   if (route.page === 'polish') void import('./polish-demo').then((m) => { if ($('[data-pol]', view)) m.mountPolish(view) })
+  if (route.page === 'port-skill') void import('./skill-demos').then((m) => { const el = $('[data-port]', view); if (el) stopOwn ??= m.mountPort(el) })
+  if (route.page === 'css-skill') void import('./skill-demos').then((m) => { const el = $('[data-why]', view); if (el) m.mountWhy(el) })
   if (route.page === 'agents') void import('./agents-demo').then((m) => m.mountAgentsDemo(view, (el) => mountInto(el, 'rating-summary', fw, stageMounts)))
   if (route.page === 'getting-started') void import('./getting-started').then((m) => (stopGettingStarted = m.mountGettingStarted(view)))
   if (route.page === 'utilities' || route.page === 'util') void import('./utilities').then((m) => (stopUtilities = m.mountUtilities(view)))

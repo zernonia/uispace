@@ -86,6 +86,8 @@ export function sidebar(catalog: Entry[], route: Route) {
         ${doc('Agents', '/agents/', route.page === 'agents', 'bot')}
         ${doc('Agent skill', '/skill/', route.page === 'skill', 'browse')}
         ${doc('Polish skill', '/polish/', route.page === 'polish', 'sparkles')}
+        ${doc('CSS skill', '/css-skill/', route.page === 'css-skill', 'layers')}
+        ${doc('Port skill', '/port-skill/', route.page === 'port-skill', 'puzzle')}
       </div>
     </div>
   </nav>

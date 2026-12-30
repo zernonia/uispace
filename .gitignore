@@ -12,3 +12,5 @@ apps/playground/.check
 # Written by scripts/package-docs.mjs at build
 packages/*/docs
 packages/*/skills
+.port/
+.css-same/
