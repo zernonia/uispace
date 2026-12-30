@@ -3,6 +3,24 @@
   "date": "2026-12-30",
   "notes": [
    {
+    "text": "Fixes: agents ask before pressing what a person approves and never read secrets; uploads, new keys and authenticator codes are real; data grid undo keeps newer rows",
+    "kind": "fixed",
+    "pro": false,
+    "commit": "928abe2"
+   },
+   {
+    "text": "server.json and a workflow for the MCP Registry",
+    "kind": "improved",
+    "pro": false,
+    "commit": "97eb960"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "9e84d32"
+   },
+   {
     "text": "Links inside the docs' own text work on component pages",
     "kind": "improved",
     "pro": false,

@@ -7542,7 +7542,9 @@
   "setters": [
    "setHeading",
    "setSubheading",
+   "setSend",
    "setOnOpen",
+   "setOnAdd",
    "setFiles",
    "setOnUpload"
   ],
@@ -7551,11 +7553,6 @@
     "name": "select",
     "sig": "(id: string, path: string) => void",
     "text": "Show a file’s details: pass its id and its path."
-   },
-   {
-    "name": "upload",
-    "sig": "(name: string) => void",
-    "text": "Adds a file by name and shows it uploading."
    }
   ],
   "state": [
@@ -7567,6 +7564,11 @@
    {
     "name": "subheading",
     "type": "string",
+    "text": ""
+   },
+   {
+    "name": "send",
+    "type": "SendFile | undefined",
     "text": ""
    },
    {
@@ -7629,6 +7631,8 @@
   "create": "createFileUpload",
   "from": "@uispace/core/file-upload",
   "setters": [
+   "setSend",
+   "setOnAdd",
    "setOnUpload",
    "setUpload",
    "setAccept",
@@ -18838,7 +18842,8 @@
    "setGroups",
    "setOnSave",
    "setIssuer",
-   "setAccount"
+   "setAccount",
+   "setSecret"
   ],
   "actions": [
    {
@@ -20712,7 +20717,7 @@
   "actions": [
    {
     "name": "copy",
-    "sig": "() => void",
+    "sig": "() => Promise<void>",
     "text": "Copy the answer’s markdown."
    },
    {
