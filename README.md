@@ -18,7 +18,7 @@
 
 # uispace
 
-**Animated UI for every framework.** 388 components, blocks, charts, maps and page templates for **React, Vue, Svelte, Solid, Angular and Web Components**. You copy them into your project and they are yours to change.
+**Animated UI for every framework.** 436 components, blocks, charts, maps and page templates for **React, Vue, Svelte, Solid, Angular and Web Components**. You copy them into your project and they are yours to change.
 
 <p align="center">
   <a href="https://uispace.dev/c/swipe-deck/"><img src=".github/media/swipe-deck.gif" alt="A swipe deck: photo cards thrown to the side with a spring" width="49%"></a>
