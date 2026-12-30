@@ -1,6 +1,6 @@
 // Generated from registry/settings-security/settings-security.spec.mjs: edit the spec, then run `pnpm generate`.
 // Security settings: a new password (Save waits for a strong one), an authenticator QR code and sign-in preferences.
-// <us-settings-security>: set `heading`, `subheading`, `groups`, `issuer`, `account` as properties, listen for "save" (the event's detail).
+// <us-settings-security>: set `heading`, `subheading`, `groups`, `issuer`, `account`, `secret` as properties, listen for "save" (the event's detail).
 import { createSettingsSecurity, type SettingsGroup } from '@uispace/core/blocks/settings-security'
 import { attr, text, toggle } from '@uispace/web/render'
 import { definePasswordStrength } from './password-strength'
@@ -15,6 +15,7 @@ export class SettingsSecurityElement extends HTMLElement {
     groups: [] as SettingsGroup[],
     issuer: undefined,
     account: undefined,
+    secret: undefined,
     onSave: (detail) => this.dispatchEvent(new CustomEvent('save', { detail })),
   })
   #unsubscribe?: () => void
@@ -60,6 +61,13 @@ export class SettingsSecurityElement extends HTMLElement {
     this.#controller.setAccount(value)
   }
 
+  #secret?: string
+  get secret(): string | undefined { return this.#secret }
+  set secret(value: string | undefined) {
+    this.#secret = value
+    this.#controller.setSecret(value)
+  }
+
   connectedCallback() {
     if (this.#unsubscribe) return
     definePasswordStrength()
@@ -100,7 +108,7 @@ export class SettingsSecurityElement extends HTMLElement {
     n8.setAttribute('data-slot', "settings-security-password")
     const n9 = document.createElement('us-password-strength') as any
     n9.label = "New password"
-    n9.addEventListener('score', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.score($event.score, $event.strong) })
+    n9.addEventListener('score', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.score($event.score, $event.strong, $event.value) })
     n8.append(n9)
     const n10 = document.createElement('div')
     n10.setAttribute('data-slot', "block-actions")
@@ -118,27 +126,35 @@ export class SettingsSecurityElement extends HTMLElement {
     n10.append(n13)
     n8.append(n10)
     n7.append(n8)
-    const n15 = document.createElement('article')
-    n15.setAttribute('data-slot', "block-panel")
-    n15.setAttribute('data-panel', "twofactor")
-    const n16 = document.createElement('header')
-    n16.setAttribute('data-slot', "block-panel-head")
-    const n17 = document.createElement('h3')
-    const n18 = document.createTextNode("Authenticator app")
-    n17.append(n18)
-    n16.append(n17)
-    n15.append(n16)
-    const n19 = document.createElement('us-qr-code') as any
-    n19.label = "Scan to add the account"
-    n15.append(n19)
-    const n20 = document.createElement('p')
-    n20.setAttribute('data-slot', "block-note")
-    const n21 = document.createTextNode('')
-    n20.append(n21)
-    n15.append(n20)
+    const n15 = document.createComment('if')
+    const n15show = toggle(n15, () => {
+      const n16 = document.createElement('article')
+      n16.setAttribute('data-slot', "block-panel")
+      n16.setAttribute('data-panel', "twofactor")
+      n16.setAttribute('data-agent-secret', "")
+      const n17 = document.createElement('header')
+      n17.setAttribute('data-slot', "block-panel-head")
+      const n18 = document.createElement('h3')
+      const n19 = document.createTextNode("Authenticator app")
+      n18.append(n19)
+      n17.append(n18)
+      n16.append(n17)
+      const n20 = document.createElement('us-qr-code') as any
+      n20.label = "Scan to add the account"
+      n16.append(n20)
+      const n21 = document.createElement('p')
+      n21.setAttribute('data-slot', "block-note")
+      const n22 = document.createTextNode('')
+      n21.append(n22)
+      n16.append(n21)
+      return { nodes: [n16], update: () => {
+        if (n20.value !== (state.otp)) n20.value = state.otp
+        n22.data = text(state.account)
+      } }
+    }, undefined)
     n7.append(n15)
-    const n22 = document.createElement('us-settings-list') as any
-    n7.append(n22)
+    const n23 = document.createElement('us-settings-list') as any
+    n7.append(n23)
     n0.append(n7)
     const update = () => {
       state = controller.getState()
@@ -149,15 +165,14 @@ export class SettingsSecurityElement extends HTMLElement {
       n13.toggleAttribute('disabled', Boolean(!state.strong))
       attr(n13, 'data-saved', state.saved ? '' : undefined)
       n14.data = text(state.saveLabel)
-      if (n19.value !== (state.otp)) n19.value = state.otp
-      n21.data = text(state.account)
-      if (n22.groups !== (state.groups)) n22.groups = state.groups
+      n15show(Boolean(state.otp))
+      if (n23.groups !== (state.groups)) n23.groups = state.groups
     }
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
     this.#update = update
-    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-security', controller: controller, agent: {'actions':{'save':'Save the new password. It must be strong first.'}} })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-security', controller: controller, agent: {'actions':{'save':'Save the new password. It must be strong first.'},'secret':['otp']} })
     controller.mount(root)
   }
 

@@ -31,7 +31,7 @@ import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
                   </button>
                 }
               </div>
-              <button type="button" data-slot="checkout-summary-place" [attr.data-busy]="state().busy ? '' : undefined" (click)="controller.place()">{{ state().button }}</button>
+              <button type="button" data-slot="checkout-summary-place" data-agent-confirm="Place the order with the chosen delivery." [attr.data-busy]="state().busy ? '' : undefined" (click)="controller.place()">{{ state().button }}</button>
             </div>
           } @else {
             <div data-slot="checkout-summary-done" role="status">

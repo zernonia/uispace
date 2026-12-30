@@ -81,7 +81,7 @@
       <div>
         <small>Pay online</small>
         <Clipboard value={view.link} />
-        <button type="button" data-slot="button" disabled={view.paid} onclick={() => controller.pay()}>{view.paidLabel}</button>
+        <button type="button" data-slot="button" data-agent-confirm="Mark the invoice as paid." disabled={view.paid} onclick={() => controller.pay()}>{view.paidLabel}</button>
       </div>
     </footer>
   </article>

@@ -48,7 +48,7 @@ export function InviteForm(props: InviteFormProps) {
             <button key={r.id} type="button" aria-pressed={r.on ? 'true' : 'false'} onClick={() => controller.setRoleTo(r.id)}>{r.label}</button>
           ))}
         </div>
-        <button type="button" data-slot="button" data-variant="solid" disabled={!state.canSend} onClick={() => controller.send()}>{state.sendLabel}</button>
+        <button type="button" data-slot="button" data-variant="solid" data-agent-confirm="Send the invitations." disabled={!state.canSend} onClick={() => controller.send()}>{state.sendLabel}</button>
       </div>
       {state.anySent ? (
         <ul data-slot="invite-form-sent">

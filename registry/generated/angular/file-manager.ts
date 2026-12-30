@@ -2,7 +2,7 @@
 // A file manager: the tree, details of the file picked, and an upload area whose files join an Uploads folder.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { createFileManager, type FileNode } from '@uispace/core/blocks/file-manager'
+import { createFileManager, type FileNode, type SendFile } from '@uispace/core/blocks/file-manager'
 import { FileTree } from './file-tree'
 import { DataList } from './data-list'
 import { FileUpload } from './file-upload'
@@ -38,7 +38,7 @@ import { FileUpload } from './file-upload'
           </article>
           <article data-slot="block-panel" data-panel="upload">
             <header data-slot="block-panel-head"><h3>Upload</h3></header>
-            <us-file-upload hint="Anything up to 10 MB" (upload)="controller.upload($event.name)"></us-file-upload>
+            <us-file-upload hint="Anything up to 10 MB" [send]="state().send" (add)="controller.added($event.file)" (upload)="controller.upload($event)"></us-file-upload>
           </article>
         </div>
       </div>
@@ -49,7 +49,9 @@ export class FileManager {
   readonly heading = input<string>()
   readonly subheading = input<string>()
   readonly files = input.required<FileNode[]>()
-  readonly upload = output<{ name: string }>()
+  readonly send = input<SendFile>()
+  readonly add = output<{ file: File }>()
+  readonly upload = output<{ name: string; file: File; result: unknown }>()
   readonly open = output<{ id: string; path: string }>()
   /** The class on <us-file-manager>, added to the root element's (the host lays out as display: contents). */
   readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
@@ -58,6 +60,8 @@ export class FileManager {
     heading: undefined,
     subheading: undefined,
     files: [] as FileNode[],
+    send: undefined,
+    onAdd: (event) => this.add.emit(event),
     onUpload: (event) => this.upload.emit(event),
     onOpen: (event) => this.open.emit(event),
   })
@@ -69,6 +73,7 @@ export class FileManager {
     effect(() => this.controller.setHeading(this.heading()))
     effect(() => this.controller.setSubheading(this.subheading()))
     effect(() => this.controller.setFiles(this.files()))
+    effect(() => this.controller.setSend(this.send()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="file-manager"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'file-manager', controller: this.controller, agent: {'actions':{'select':'Show a file’s details: pass its id and its path.'}} })

@@ -46,7 +46,7 @@
     <h3>{view.heading}</h3>
     <span data-slot="agent-run-count" aria-live="polite">{view.summary}</span>
     {#if view.running}
-      <button type="button" data-slot="agent-run-stop" onclick={() => controller.stop()}>Stop</button>
+      <button type="button" data-slot="agent-run-stop" data-agent-confirm="Stop this run?" onclick={() => controller.stop()}>Stop</button>
     {/if}
   </header>
   <ol data-slot="agent-run-steps">

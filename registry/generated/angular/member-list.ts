@@ -29,12 +29,12 @@ import { createMemberList, type Member } from '@uispace/core/member-list'
               <small>{{ m.email }}</small>
             </span>
             @if (m.editable) {
-              <button type="button" data-slot="member-list-role" [attr.data-role]="m.role" [attr.aria-label]="'Role for ' + m.name + ': ' + m.roleLabel + '. Change'" (click)="controller.cycle(m.id)"><span>{{ m.roleLabel }}</span></button>
+              <button type="button" data-slot="member-list-role" data-agent-confirm="Change this person’s role." [attr.data-role]="m.role" [attr.aria-label]="'Role for ' + m.name + ': ' + m.roleLabel + '. Change'" (click)="controller.cycle(m.id)"><span>{{ m.roleLabel }}</span></button>
             } @else {
               <span data-slot="member-list-badge" [attr.data-role]="m.role">{{ m.role }}</span>
             }
             @if (m.editable) {
-              <button type="button" data-slot="member-list-remove" [attr.aria-label]="'Remove ' + m.name" (click)="controller.remove(m.id)">Remove</button>
+              <button type="button" data-slot="member-list-remove" data-agent-confirm="Remove this person from the team." [attr.aria-label]="'Remove ' + m.name" (click)="controller.remove(m.id)">Remove</button>
             } @else {
               <span></span>
             }
@@ -70,7 +70,7 @@ export class MemberList {
     effect(() => this.controller.setMembers(this.members()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="member-list"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'member-list', controller: this.controller, agent: {'actions':{'setRole':'Give a member (by id) a role, by its name.','remove':'Remove a member by id. It can be undone for a few seconds.','undo':'Bring back the member just removed.'}} })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'member-list', controller: this.controller, agent: {'actions':{'setRole':'Give a member (by id) a role, by its name.','remove':'Remove a member by id. It can be undone for a few seconds.','undo':'Bring back the member just removed.'},'confirm':{'setRole':'Change this person’s role.','remove':'Remove this person from the team.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

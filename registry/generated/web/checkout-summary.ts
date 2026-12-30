@@ -133,6 +133,7 @@ export class CheckoutSummaryElement extends HTMLElement {
       const n25 = document.createElement('button')
       n25.setAttribute('type', "button")
       n25.setAttribute('data-slot', "checkout-summary-place")
+      n25.setAttribute('data-agent-confirm', "Place the order with the chosen delivery.")
       n25.addEventListener('click', () => controller.place())
       const n26 = document.createTextNode('')
       n25.append(n26)

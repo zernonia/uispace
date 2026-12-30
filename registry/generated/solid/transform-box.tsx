@@ -83,7 +83,7 @@ export function TransformBox(props: TransformBoxProps) {
               <path d="M10 4h10v10H10z"></path>
             </svg>
           </button>
-          <button type="button" data-slot="transform-box-button" aria-label="Delete" title="Delete" onClick={() => controller.remove()}>
+          <button type="button" data-slot="transform-box-button" aria-label="Delete" title="Delete" data-agent-confirm="Delete the selected item." onClick={() => controller.remove()}>
             <svg viewBox="0 0 24 24" aria-hidden="true" data-icon="">
               <path d="M3 6h18"></path>
               <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path>

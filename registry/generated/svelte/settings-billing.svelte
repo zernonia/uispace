@@ -86,7 +86,7 @@
               </Radio>
             {/each}
           </RadioGroup>
-          <button type="button" data-slot="button" data-variant="solid" disabled={view.same} onclick={() => controller.confirm()}>Switch plan</button>
+          <button type="button" data-slot="button" data-variant="solid" data-agent-confirm="Change the subscription to the chosen plan." disabled={view.same} onclick={() => controller.confirm()}>Switch plan</button>
         </div>
       {/if}
     </div>

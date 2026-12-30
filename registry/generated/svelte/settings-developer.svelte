@@ -14,7 +14,7 @@
     usage: Usage[]
     endpoint?: string
     plan?: string
-    onrotate?: (event: { value: string }) => void
+    onrotate?: (event: { previous: string }) => void
     class?: string
   } = $props()
 
@@ -38,7 +38,7 @@
   $effect(() => controller.setEndpoint(endpoint))
   $effect(() => controller.setPlan(plan))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-developer', controller: controller, agent: {'actions':[]} })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-developer', controller: controller, agent: {'actions':[],'secret':['key','code']} })
     controller.mount(root)
     return () => {
       unsubscribe()
@@ -52,8 +52,8 @@
     <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   {/if}
   <div data-slot="settings-developer-grid">
-    <div data-slot="settings-developer-key">
-      <ApiKey name="Production" value={view.key} onrotate={($event) => controller.rotate($event.value)} />
+    <div data-slot="settings-developer-key" data-agent-secret="">
+      <ApiKey name="Production" value={view.key} onrotate={($event) => controller.rotate($event.previous)} />
       <CodeBlock filename="request.sh" code={view.code} />
     </div>
     <UsageMeter items={view.usage} plan={view.plan} />

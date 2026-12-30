@@ -141,6 +141,7 @@ export class ClipTimelineElement extends HTMLElement {
     n18.setAttribute('type', "button")
     n18.setAttribute('data-slot', "clip-timeline-tool")
     n18.setAttribute('aria-label', "Delete clip")
+    n18.setAttribute('data-agent-confirm', "Delete this clip?")
     n18.addEventListener('click', () => controller.remove())
     const n19 = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
     n19.setAttribute('viewBox', "0 0 16 16")

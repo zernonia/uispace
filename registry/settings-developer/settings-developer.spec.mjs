@@ -19,21 +19,21 @@ export default defineComponent({
     { name: 'plan', type: 'string', sync: 'setPlan', optional: true },
   ],
   events: [
-    { name: 'rotate', type: '{ value: string }', option: 'onRotate' },
+    { name: 'rotate', type: '{ previous: string }', option: 'onRotate' },
   ],
   slots: [],
   // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
-  agent: { actions: [] },
+  agent: { actions: [], secret: ['key', 'code'] },
   mount: 'root',
   template: section('settings-developer', [
     head(),
     el('div', { 'data-slot': 'settings-developer-grid' }, [
-      el('div', { 'data-slot': 'settings-developer-key' }, [
-        use(ApiKey, { ':value': 'state.key', name: 'Production', '@rotate': 'controller.rotate($event.value)' }),
+      el('div', { 'data-slot': 'settings-developer-key', 'data-agent-secret': '' }, [
+        use(ApiKey, { ':value': 'state.key', name: 'Production', '@rotate': 'controller.rotate($event.previous)' }),
         use(CodeBlock, { ':code': 'state.code', filename: 'request.sh' }),
       ]),
       use(UsageMeter, { ':items': 'state.usage', ':plan': 'state.plan' }),
     ]),
   ]),
-  demo: { imports: ['usage'], props: { heading: "'Developers'", subheading: "'Keys, limits and a request to start from.'", apiKey: "'uv_live_8f2c1a9e4b7d3f60'", usage: 'usage' }, events: { rotate: "'Rotated the key'" } },
+  demo: { imports: ['usage', 'keyFromServer'], state: { key: "'uv_live_8f2c1a9e4b7d3f60'" }, sets: { rotate: ['key', 'keyFromServer(e.previous)'] }, props: { heading: "'Developers'", subheading: "'Keys, limits and a request to start from.'", apiKey: 'key', usage: 'usage' }, events: { rotate: "'Rotated the key'" } },
 })

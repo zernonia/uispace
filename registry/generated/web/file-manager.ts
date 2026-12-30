@@ -1,7 +1,7 @@
 // Generated from registry/file-manager/file-manager.spec.mjs: edit the spec, then run `pnpm generate`.
 // A file manager: the tree, details of the file picked, and an upload area whose files join an Uploads folder.
-// <us-file-manager>: set `heading`, `subheading`, `files` as properties, listen for "upload", "open" (the event's detail).
-import { createFileManager, type FileNode } from '@uispace/core/blocks/file-manager'
+// <us-file-manager>: set `heading`, `subheading`, `files`, `send` as properties, listen for "add", "upload", "open" (the event's detail).
+import { createFileManager, type FileNode, type SendFile } from '@uispace/core/blocks/file-manager'
 import { attr, text, toggle } from '@uispace/web/render'
 import { defineFileTree } from './file-tree'
 import { defineDataList } from './data-list'
@@ -13,6 +13,8 @@ export class FileManagerElement extends HTMLElement {
     heading: undefined,
     subheading: undefined,
     files: [] as FileNode[],
+    send: undefined,
+    onAdd: (detail) => this.dispatchEvent(new CustomEvent('add', { detail })),
     onUpload: (detail) => this.dispatchEvent(new CustomEvent('upload', { detail })),
     onOpen: (detail) => this.dispatchEvent(new CustomEvent('open', { detail })),
   })
@@ -43,6 +45,13 @@ export class FileManagerElement extends HTMLElement {
   set files(value: FileNode[]) {
     this.#files = value
     this.#controller.setFiles(value)
+  }
+
+  #send?: SendFile
+  get send(): SendFile | undefined { return this.#send }
+  set send(value: SendFile | undefined) {
+    this.#send = value
+    this.#controller.setSend(value)
   }
 
   connectedCallback() {
@@ -140,7 +149,8 @@ export class FileManagerElement extends HTMLElement {
     n24.append(n25)
     const n28 = document.createElement('us-file-upload') as any
     n28.hint = "Anything up to 10 MB"
-    n28.addEventListener('upload', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.upload($event.name) })
+    n28.addEventListener('add', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.added($event.file) })
+    n28.addEventListener('upload', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.upload($event) })
     n24.append(n28)
     n15.append(n24)
     n7.append(n15)
@@ -153,6 +163,7 @@ export class FileManagerElement extends HTMLElement {
       n13.data = text(state.count)
       if (n14.items !== (state.files)) n14.items = state.files
       n20show(Boolean(state.picked))
+      if (n28.send !== (state.send)) n28.send = state.send
     }
     update()
     this.replaceChildren(n0)

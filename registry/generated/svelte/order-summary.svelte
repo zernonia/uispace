@@ -92,5 +92,5 @@
     <div><dt>Shipping</dt><dd>{view.shipping}</dd></div>
     <div data-slot="order-summary-total"><dt>Total</dt><dd aria-live="polite">{view.total}</dd></div>
   </dl>
-  <button type="button" data-slot="button" data-variant="solid" data-size="lg" disabled={view.empty} onclick={() => controller.checkout()}>Check out</button>
+  <button type="button" data-slot="button" data-variant="solid" data-size="lg" data-agent-confirm="Check out with the order as it is." disabled={view.empty} onclick={() => controller.checkout()}>Check out</button>
 </section>

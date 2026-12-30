@@ -24,7 +24,7 @@ export function MemberList(props: MemberListProps) {
 
   createEffect(() => props.members, (value) => controller.setMembers(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'member-list', controller: controller, agent: {'actions':{'setRole':'Give a member (by id) a role, by its name.','remove':'Remove a member by id. It can be undone for a few seconds.','undo':'Bring back the member just removed.'}} })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'member-list', controller: controller, agent: {'actions':{'setRole':'Give a member (by id) a role, by its name.','remove':'Remove a member by id. It can be undone for a few seconds.','undo':'Bring back the member just removed.'},'confirm':{'setRole':'Change this person’s role.','remove':'Remove this person from the team.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()
@@ -55,10 +55,10 @@ export function MemberList(props: MemberListProps) {
                 <small>{m$().email}</small>
               </span>
               <Show when={m$().editable} fallback={<span data-slot="member-list-badge" data-role={m$().role}>{m$().role}</span>}>
-                <button type="button" data-slot="member-list-role" data-role={m$().role} aria-label={'Role for ' + m$().name + ': ' + m$().roleLabel + '. Change'} onClick={() => controller.cycle(m$().id)}><span>{m$().roleLabel}</span></button>
+                <button type="button" data-slot="member-list-role" data-agent-confirm="Change this person’s role." data-role={m$().role} aria-label={'Role for ' + m$().name + ': ' + m$().roleLabel + '. Change'} onClick={() => controller.cycle(m$().id)}><span>{m$().roleLabel}</span></button>
               </Show>
               <Show when={m$().editable} fallback={<span></span>}>
-                <button type="button" data-slot="member-list-remove" aria-label={'Remove ' + m$().name} onClick={() => controller.remove(m$().id)}>Remove</button>
+                <button type="button" data-slot="member-list-remove" data-agent-confirm="Remove this person from the team." aria-label={'Remove ' + m$().name} onClick={() => controller.remove(m$().id)}>Remove</button>
               </Show>
             </li>
           )}

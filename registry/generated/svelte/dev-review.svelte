@@ -53,8 +53,8 @@
   <div data-slot="dev-review-bar" data-verdict={view.verdict}>
     <p aria-live="polite">{view.verdictText}</p>
     <div data-slot="block-actions">
-      <button type="button" data-slot="button" data-variant="outline" aria-pressed={view.changes ? 'true' : 'false'} onclick={() => controller.review('changes')}>Request changes</button>
-      <button type="button" data-slot="button" aria-pressed={view.approved ? 'true' : 'false'} onclick={() => controller.review('approved')}>Approve</button>
+      <button type="button" data-slot="button" data-variant="outline" data-agent-confirm="Give a verdict on the change." aria-pressed={view.changes ? 'true' : 'false'} onclick={() => controller.review('changes')}>Request changes</button>
+      <button type="button" data-slot="button" data-agent-confirm="Give a verdict on the change." aria-pressed={view.approved ? 'true' : 'false'} onclick={() => controller.review('approved')}>Approve</button>
     </div>
   </div>
   <div data-slot="dev-review-grid">

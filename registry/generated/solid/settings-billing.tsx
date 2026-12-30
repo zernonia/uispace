@@ -88,7 +88,7 @@ export function SettingsBilling(props: SettingsBillingProps) {
                   )}
                 </For>
               </RadioGroup>
-              <button type="button" data-slot="button" data-variant="solid" disabled={state().same} onClick={() => controller.confirm()}>Switch plan</button>
+              <button type="button" data-slot="button" data-variant="solid" data-agent-confirm="Change the subscription to the chosen plan." disabled={state().same} onClick={() => controller.confirm()}>Switch plan</button>
             </div>
           </Show>
         </div>

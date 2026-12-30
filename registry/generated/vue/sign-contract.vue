@@ -8,7 +8,7 @@ import Steps from './steps.vue'
 import SignaturePad from './signature-pad.vue'
 
 const props = defineProps<{ heading?: string; subheading?: string; title: string; terms?: string[]; signer?: string }>()
-const emit = defineEmits<{ sign: [event: { name: string }] }>()
+const emit = defineEmits<{ sign: [event: { name: string; signature: string }] }>()
 
 const controller = createSignContract({
   heading: props.heading,
@@ -48,11 +48,11 @@ onBeforeUnmount(() => {
       <Steps :items="state.steps" :current="state.current" />
       <ol data-slot="sign-contract-terms"><li v-for="t in state.terms" :key="t.id">{{ t.t }}</li></ol>
       <div data-slot="sign-contract-pad" :data-signed="state.signed ? '' : undefined">
-        <SignaturePad @change="controller.drawn($event.empty)" />
+        <SignaturePad @change="controller.drawn($event.empty, $event.dataUrl)" />
         <small>Sign as {{ state.signer }}</small>
       </div>
       <div data-slot="block-actions">
-        <button type="button" data-slot="button" data-variant="solid" :disabled="!state.canSign" @click="controller.sign()">{{ state.signed ? 'Signed' : 'Sign' }}</button>
+        <button type="button" data-slot="button" data-variant="solid" data-agent-confirm="Sign the contract with the signature on the pad." :disabled="!state.canSign" @click="controller.sign()">{{ state.signed ? 'Signed' : 'Sign' }}</button>
       </div>
     </article>
   </section>

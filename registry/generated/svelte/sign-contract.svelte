@@ -13,7 +13,7 @@
     title: string
     terms?: string[]
     signer?: string
-    onsign?: (event: { name: string }) => void
+    onsign?: (event: { name: string; signature: string }) => void
     class?: string
   } = $props()
 
@@ -60,11 +60,11 @@
       {/each}
     </ol>
     <div data-slot="sign-contract-pad" data-signed={view.signed ? '' : undefined}>
-      <SignaturePad onchange={($event) => controller.drawn($event.empty)} />
+      <SignaturePad onchange={($event) => controller.drawn($event.empty, $event.dataUrl)} />
       <small>Sign as {view.signer}</small>
     </div>
     <div data-slot="block-actions">
-      <button type="button" data-slot="button" data-variant="solid" disabled={!view.canSign} onclick={() => controller.sign()}>{view.signed ? 'Signed' : 'Sign'}</button>
+      <button type="button" data-slot="button" data-variant="solid" data-agent-confirm="Sign the contract with the signature on the pad." disabled={!view.canSign} onclick={() => controller.sign()}>{view.signed ? 'Signed' : 'Sign'}</button>
     </div>
   </article>
 </section>

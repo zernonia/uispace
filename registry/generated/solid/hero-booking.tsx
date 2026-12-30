@@ -120,7 +120,7 @@ export function HeroBooking(props: HeroBookingProps) {
             </RadioGroup>
           </div>
           <div data-slot="hero-booking-go">
-            <button type="button" data-slot="button" data-variant="solid" data-size="lg" disabled={state().none} onClick={() => controller.book()}>
+            <button type="button" data-slot="button" data-variant="solid" data-size="lg" data-agent-confirm="Book this?" disabled={state().none} onClick={() => controller.book()}>
               <span>{state().action}</span>
               <Show when={state().price}>
                 <span data-slot="hero-booking-price">{state().price}</span>

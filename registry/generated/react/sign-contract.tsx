@@ -13,7 +13,7 @@ export interface SignContractProps {
   title: string
   terms?: string[]
   signer?: string
-  onSign?: (event: { name: string }) => void
+  onSign?: (event: { name: string; signature: string }) => void
 
   /** Added to the root element's classes. */
   className?: string
@@ -56,11 +56,11 @@ export function SignContract(props: SignContractProps) {
           ))}
         </ol>
         <div data-slot="sign-contract-pad" data-signed={state.signed ? '' : undefined}>
-          <SignaturePad onChange={($event) => controller.drawn($event.empty)} />
+          <SignaturePad onChange={($event) => controller.drawn($event.empty, $event.dataUrl)} />
           <small>{'Sign as '}{state.signer}</small>
         </div>
         <div data-slot="block-actions">
-          <button type="button" data-slot="button" data-variant="solid" disabled={!state.canSign} onClick={() => controller.sign()}>{state.signed ? 'Signed' : 'Sign'}</button>
+          <button type="button" data-slot="button" data-variant="solid" data-agent-confirm="Sign the contract with the signature on the pad." disabled={!state.canSign} onClick={() => controller.sign()}>{state.signed ? 'Signed' : 'Sign'}</button>
         </div>
       </article>
     </section>

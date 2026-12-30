@@ -40,7 +40,7 @@ onBeforeUnmount(() => {
       </svg>
       <h3>{{ state.heading }}</h3>
       <span data-slot="agent-run-count" aria-live="polite">{{ state.summary }}</span>
-      <button v-if="state.running" type="button" data-slot="agent-run-stop" @click="controller.stop()">Stop</button>
+      <button v-if="state.running" type="button" data-slot="agent-run-stop" data-agent-confirm="Stop this run?" @click="controller.stop()">Stop</button>
     </header>
     <ol data-slot="agent-run-steps">
       <li v-for="r in state.rows" :key="r.id" data-slot="agent-run-step" :data-status="r.status" :data-shut="r.shut ? '' : undefined" :inert="r.shut ? true : undefined" :style="{ '--depth': r.depth }">

@@ -630,7 +630,7 @@
     background: linear-gradient(90deg, var(--ui-primary) var(--pct), var(--us-track) var(--pct));
     transition: opacity 400ms ease 300ms;
 
-    [data-status="done"] > & {
+    :is([data-status="done"], [data-status="ready"]) > & {
       opacity: 0;
     }
 

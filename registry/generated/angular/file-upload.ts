@@ -1,8 +1,8 @@
 // Generated from registry/file-upload/file-upload.spec.mjs: edit the spec, then run `pnpm generate`.
-// A drop zone that lifts and glows as files are dragged over it; each dropped or chosen file uploads with its own progress bar and ends in a tick.
+// A drop zone that lifts and glows as files are dragged over it; each dropped or chosen file goes up with its own progress bar and ends in a tick.
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
-import { createFileUpload } from '@uispace/core/file-upload'
+import { createFileUpload, type SendFile } from '@uispace/core/file-upload'
 
 @Component({
   selector: 'us-file-upload',
@@ -41,7 +41,9 @@ export class FileUpload {
   readonly accept = input<string>()
   readonly maxMb = input<number>()
   readonly hint = input<string>()
-  readonly upload = output<{ name: string }>()
+  readonly send = input<SendFile>()
+  readonly add = output<{ file: File }>()
+  readonly upload = output<{ name: string; file: File; result: unknown }>()
   /** The class on <us-file-upload>, added to the root element's (the host lays out as display: contents). */
   readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
@@ -49,6 +51,8 @@ export class FileUpload {
     accept: undefined,
     maxMb: undefined,
     hint: undefined,
+    send: undefined,
+    onAdd: (event) => this.add.emit(event),
     onUpload: (event) => this.upload.emit(event),
   })
   protected readonly state = signal(this.controller.getState())
@@ -59,6 +63,7 @@ export class FileUpload {
     effect(() => this.controller.setAccept(this.accept()))
     effect(() => this.controller.setMaxMb(this.maxMb()))
     effect(() => this.controller.setHint(this.hint()))
+    effect(() => this.controller.setSend(this.send()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="file-upload"]')!
       Reflect.set(el, Symbol.for('uispace'), { name: 'file-upload', controller: this.controller, agent: {'actions':{'remove':'Remove a file from the list: pass its id.'}} })

@@ -53,3 +53,11 @@ const lost = new Set<string>()
 export const shakySend: SendFile = (file, info) => (lost.has(info.id) ? pretendSend(file, info) : new Promise((_, fail) => { lost.add(info.id); info.progress(0.4); setTimeout(() => fail(new Error('The connection dropped')), 900) }))
 
 export const newYear: number = /* @__PURE__ */ (() => { const d = new Date(); return new Date(d.getFullYear() + 1, 0, 1).getTime() })()
+
+/** Stands in for your server, which makes the new key: same start, new characters. */
+export const keyFromServer = (previous: string): string => {
+  const at = previous.lastIndexOf('_') + 1
+  return previous.slice(0, at) + Array.from({ length: previous.length - at }, () => 'abcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random() * 31)]).join('')
+}
+/** An authenticator secret for the demo: yours comes from your server, one an account. */
+export const demoSecret = 'JBSWY3DPEHPK3PXP'

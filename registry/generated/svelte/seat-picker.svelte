@@ -133,7 +133,7 @@
         <small>{view.totalLabel}</small>
         <NumberTicker value={view.total} format={view.format} />
       </p>
-      <button type="button" data-slot="button" data-variant="solid" disabled={view.none} onclick={() => controller.book()}>{view.cta}</button>
+      <button type="button" data-slot="button" data-variant="solid" data-agent-confirm="Book these seats." disabled={view.none} onclick={() => controller.book()}>{view.cta}</button>
       <span data-slot="sr-only" role="status">{view.said}</span>
     </aside>
   </div>

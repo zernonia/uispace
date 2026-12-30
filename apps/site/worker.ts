@@ -17,7 +17,7 @@ type Json = Record<string, any>
 interface Item { slug: string; title: string; description: string; kind: string; category?: string; blocks?: string[]; pro: boolean; docs: string }
 
 const FRAMEWORKS = ['react', 'vue', 'svelte', 'solid', 'angular', 'web']
-const KINDS = ['primitive', 'ui', 'block', 'template', 'chart', 'animated', 'three', 'webgl']
+const KINDS = ['primitive', 'ui', 'block', 'template', 'chart', 'map', 'animated', 'three', 'webgl']
 const VERSION = '1.0.0'
 const PROTOCOLS = ['2025-06-18', '2025-03-26', '2024-11-05']
 
@@ -32,12 +32,12 @@ const TOOLS = [
   {
     name: 'search_components',
     title: 'Search uispace',
-    description: 'Find uispace components, page blocks, charts and full-page templates by what they do. Returns slugs to pass to get_component. Leave the query empty to list everything of a kind.',
+    description: 'Find uispace components, page blocks, charts, maps and full-page templates by what they do. Returns slugs to pass to get_component. Leave the query empty to list everything of a kind.',
     inputSchema: {
       type: 'object',
       properties: {
         query: { type: 'string', description: 'Words to match against names and descriptions, e.g. "pricing slider", "testimonial", "drag to dismiss".' },
-        kind: { type: 'string', enum: KINDS, description: 'Only this kind: primitive, ui, block, template, chart, animated (motion), three or webgl.' },
+        kind: { type: 'string', enum: KINDS, description: 'Only this kind: primitive, ui, block, template, chart, map, animated (motion), three or webgl.' },
         limit: { type: 'number', description: 'Most results to return (default 20).' },
       },
     },
@@ -69,7 +69,7 @@ const TOOLS = [
   },
 ]
 
-const INSTRUCTIONS = 'uispace is a motion-first component library for React, Vue, Svelte, Solid, Angular and Web Components. Use search_components to find a component, block, chart or page template, then get_component with the project\'s framework to get its files. Write each file at the path given, install the listed packages, and import \'@uispace/theme\' once. Templates list the blocks they use: fetch each block too.'
+const INSTRUCTIONS = 'uispace is one set of components, blocks, charts, maps and page templates for React, Vue, Svelte, Solid, Angular and Web Components. Use search_components to find one, then get_component with the project\'s framework to get its files. Write each file at the path given, install the listed packages, and import \'@uispace/theme\' once. Templates list the blocks they use: fetch each block too.'
 
 async function asset<T>(env: Env, origin: string, path: string): Promise<T | null> {
   const res = await env.ASSETS.fetch(new Request(new URL(path, origin)))

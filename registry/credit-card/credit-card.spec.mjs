@@ -19,6 +19,8 @@ export default defineComponent({
     actions: {
       flip: 'Turn the card over, to the security code or back.',
     },
+    // Never read out to an agent.
+    secret: ['number', 'expiry', 'cvc'],
   },
   mount: 'root',
   template: el('div', { 'data-slot': 'credit-card', ref: 'root', ':data-flipped': "state.flipped ? '' : undefined", ':data-brand': 'state.brand' }, [

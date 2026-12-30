@@ -33,7 +33,7 @@ import { createPasswordStrength } from '@uispace/core/password-strength'
 export class PasswordStrength {
   readonly label = input<string>()
   readonly minLength = input<number>()
-  readonly score = output<{ score: number; strong: boolean }>()
+  readonly score = output<{ score: number; strong: boolean; value: string }>()
   /** The class on <us-password-strength>, added to the root element's (the host lays out as display: contents). */
   readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 

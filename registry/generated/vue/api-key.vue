@@ -5,7 +5,7 @@ import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'v
 import { createApiKey } from '@uispace/core/api-key'
 
 const props = defineProps<{ value: string; name?: string; created?: string; keyPrefix?: string }>()
-const emit = defineEmits<{ rotate: [event: { value: string }]; copy: [event: { value: string }] }>()
+const emit = defineEmits<{ rotate: [event: { previous: string }]; copy: [event: { value: string }] }>()
 
 const controller = createApiKey({
   value: props.value,
@@ -24,7 +24,7 @@ watch(() => props.name, (value) => controller.setName(value))
 watch(() => props.created, (value) => controller.setCreated(value))
 watch(() => props.keyPrefix, (value) => controller.setKeyPrefix(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'api-key', controller: controller, agent: {'actions':{'reveal':'Show or mask the key.','copy':'Copy the key to the clipboard.','rotate':'Replace the API key with a new one. The old key stops being shown.'},'confirm':{'rotate':'Replace the API key with a new one.'}} })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'api-key', controller: controller, agent: {'actions':{'reveal':'Show or mask the key.','copy':'Copy the key to the clipboard.','rotate':'Replace the API key with a new one. The old key stops being shown.'},'confirm':{'rotate':'Replace the API key with a new one.'},'secret':['display']} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {
@@ -44,6 +44,6 @@ onBeforeUnmount(() => {
       <button type="button" data-slot="api-key-reveal" :aria-label="state.toggle" :aria-pressed="state.shown ? 'true' : 'false'" @click="controller.reveal()"></button>
       <button type="button" data-slot="api-key-copy" :data-copied="state.copied ? '' : undefined" @click="controller.copy()"><span aria-live="polite">{{ state.copyLabel }}</span></button>
     </div>
-    <button type="button" data-slot="api-key-rotate" @click="controller.rotate()">Roll a new key</button>
+    <button type="button" data-slot="api-key-rotate" data-agent-confirm="Replace the API key with a new one." @click="controller.rotate()">Roll a new key</button>
   </div>
 </template>

@@ -1,19 +1,19 @@
-// Developer settings: the API key (rotating it updates the example request), usage against the
+// Developer settings: the API key (rotating it asks your app for a new one, and the example request
+// follows), usage against the
 // plan, and a first request to copy.
 import { define } from '../define'
 import type { Usage } from '../components/usage-meter'
 export type { Usage }
 
-type Options = { heading?: string; subheading?: string; apiKey: string; usage: Usage[]; endpoint?: string; plan?: string; onRotate?: (e: { value: string }) => void }
+type Options = { heading?: string; subheading?: string; apiKey: string; usage: Usage[]; endpoint?: string; plan?: string; onRotate?: (e: { previous: string }) => void }
 
 export function createSettingsDeveloper(options: Options) {
   return define(options, {
     props: ['heading', 'subheading', 'apiKey', 'usage', 'endpoint', 'plan'],
     defaults: { endpoint: 'https://api.example.com/v1/projects', plan: 'Pro plan' },
-    local: { key: '' },
     reveal: 0.15,
-    view: (p, l) => {
-      const key = l.key || p.apiKey || ''
+    view: (p) => {
+      const key = p.apiKey || ''
       return {
         heading: p.heading ?? '', subheading: p.subheading ?? '',
         key,
@@ -23,9 +23,8 @@ export function createSettingsDeveloper(options: Options) {
       }
     },
     actions: (ctx) => ({
-      rotate(value: string) {
-        ctx.update({ key: value })
-        ctx.emit('rotate', { value })
+      rotate(previous: string) {
+        ctx.emit('rotate', { previous })
       },
     }),
   })

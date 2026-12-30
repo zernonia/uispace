@@ -8,7 +8,7 @@ export default {
   'diff-viewer': { setModeTo: 'One column or two.' },
   'dynamic-island': { fold: 'Goes back to the small shape.', follow: 'Forgets what was pressed and follows the `expanded` prop again.' },
   'emoji-picker': { hover: 'Highlights an emoji, as the pointer does.' },
-  'file-manager': { upload: 'Adds a file by name and shows it uploading.' },
+  'file-manager': { added: false, upload: false },
   'file-upload': { browse: 'Opens the system’s file dialog. Call it from a click.', add: 'Adds files, as if they had been dropped.' },
   'flow-canvas': { setViewport: 'Moves the view: `x`, `y` and `zoom`.' },
   'hero-answer': { replay: 'Types the answer again.' },

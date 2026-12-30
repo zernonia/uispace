@@ -17,7 +17,7 @@ import { createAgentRun, type AgentStep, type AgentQueued } from '@uispace/core/
         <h3>{{ state().heading }}</h3>
         <span data-slot="agent-run-count" aria-live="polite">{{ state().summary }}</span>
         @if (state().running) {
-          <button type="button" data-slot="agent-run-stop" (click)="controller.stop()">Stop</button>
+          <button type="button" data-slot="agent-run-stop" data-agent-confirm="Stop this run?" (click)="controller.stop()">Stop</button>
         }
       </header>
       <ol data-slot="agent-run-steps">

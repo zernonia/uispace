@@ -25,7 +25,7 @@ import { createInviteForm } from '@uispace/core/invite-form'
             <button type="button" [attr.aria-pressed]="r.on ? 'true' : 'false'" (click)="controller.setRoleTo(r.id)">{{ r.label }}</button>
           }
         </div>
-        <button type="button" data-slot="button" data-variant="solid" [disabled]="!state().canSend" (click)="controller.send()">{{ state().sendLabel }}</button>
+        <button type="button" data-slot="button" data-variant="solid" data-agent-confirm="Send the invitations." [disabled]="!state().canSend" (click)="controller.send()">{{ state().sendLabel }}</button>
       </div>
       @if (state().anySent) {
         <ul data-slot="invite-form-sent">

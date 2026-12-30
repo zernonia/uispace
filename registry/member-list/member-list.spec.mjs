@@ -12,7 +12,7 @@ export default defineComponent({
   ],
   slots: [],
   // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
-  agent: {"actions": {"setRole": "Give a member (by id) a role, by its name.", "remove": "Remove a member by id. It can be undone for a few seconds.", "undo": "Bring back the member just removed."}},
+  agent: {"actions": {"setRole": "Give a member (by id) a role, by its name.", "remove": "Remove a member by id. It can be undone for a few seconds.", "undo": "Bring back the member just removed."}, "confirm": {"setRole": "Change this person’s role.", "remove": "Remove this person from the team."}},
   mount: 'root',
   template: el('section', { 'data-slot': 'member-list', ref: 'root' }, [
     el('header', { 'data-slot': 'member-list-head' }, [el('h3', {}, ['Members']), el('small', {}, [text('state.count')])]),
@@ -21,7 +21,7 @@ export default defineComponent({
         el('span', { 'data-slot': 'member-list-avatar', '--hue': 'm.hue', 'aria-hidden': 'true' }, [when('m.avatar', el('img', { 'data-slot': 'member-list-photo', ':src': 'm.avatar', alt: '', draggable: 'false', decoding: 'async' })), text('m.initials')]),
         el('span', { 'data-slot': 'member-list-who' }, [el('b', {}, [text('m.name'), when('m.you', el('small', {}, [' (you)']))]), el('small', {}, [text('m.email')])]),
         when('m.editable',
-          el('button', { type: 'button', 'data-slot': 'member-list-role', ':data-role': 'm.role', ':aria-label': "'Role for ' + m.name + ': ' + m.roleLabel + '. Change'", '@click': 'controller.cycle(m.id)' }, [el('span', {}, [text('m.roleLabel')])]),
+          el('button', { type: 'button', 'data-slot': 'member-list-role', 'data-agent-confirm': 'Change this person’s role.', ':data-role': 'm.role', ':aria-label': "'Role for ' + m.name + ': ' + m.roleLabel + '. Change'", '@click': 'controller.cycle(m.id)' }, [el('span', {}, [text('m.roleLabel')])]),
           el('span', { 'data-slot': 'member-list-badge', ':data-role': 'm.role' }, [text('m.role')])),
         when('m.editable', el('button', { type: 'button', 'data-slot': 'member-list-remove', ':aria-label': "'Remove ' + m.name", '@click': 'controller.remove(m.id)' }, ['Remove']), el('span')),
       ])),

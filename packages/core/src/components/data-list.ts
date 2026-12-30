@@ -1,5 +1,6 @@
 // Data list: label and value pairs (a description list) for details panels, with an
 // optional copy button on values marked copyable.
+import { copyText } from '../copy'
 import { store } from '../store'
 
 export interface DataEntry { id: string; label: string; value: string; copyable?: boolean; tone?: 'ok' | 'warn' | 'danger' }
@@ -24,10 +25,7 @@ export function createDataList(options: { items: DataEntry[]; orientation?: 'hor
     async copy(id: string) {
       const item = items.find((i) => i.id === id)
       if (!item) return
-      try {
-        await navigator.clipboard.writeText(item.value)
-      } catch {}
-      copied = id
+      copied = (await copyText(item.value)) ? id : null
       s.set({ rows: rows() })
       clearTimeout(timer)
       timer = window.setTimeout(() => {

@@ -65,7 +65,7 @@
           <path d="M5.500 5 2.500 8l3 3M10.500 5l3 3-3 3"></path>
         </svg>
       </button>
-      <button type="button" data-slot="clip-timeline-tool" aria-label="Delete clip" disabled={!view.picked} onclick={() => controller.remove()}>
+      <button type="button" data-slot="clip-timeline-tool" aria-label="Delete clip" data-agent-confirm="Delete this clip?" disabled={!view.picked} onclick={() => controller.remove()}>
         <svg viewBox="0 0 16 16" aria-hidden="true">
           <path d="M3 4.500h10M6.500 4.500V3h3v1.500M4.500 4.500l.6 8.500h5.800l.6-8.500"></path>
         </svg>

@@ -55,7 +55,7 @@ export function InviteForm(props: InviteFormProps) {
             )}
           </For>
         </div>
-        <button type="button" data-slot="button" data-variant="solid" disabled={!state().canSend} onClick={() => controller.send()}>{state().sendLabel}</button>
+        <button type="button" data-slot="button" data-variant="solid" data-agent-confirm="Send the invitations." disabled={!state().canSend} onClick={() => controller.send()}>{state().sendLabel}</button>
       </div>
       <Show when={state().anySent}>
         <ul data-slot="invite-form-sent">

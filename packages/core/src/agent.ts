@@ -12,14 +12,16 @@
 //
 // The same three marks as UI SDK apply to uispace components: `data-agent-confirm="what it
 // does"` (a person must approve), `data-agent-secret` (never read) and `data-agent-hidden`. A spec
-// can also name actions a person approves (`agent.confirm`): refunds, payments, deletes.
+// can also name actions a person approves (`agent.confirm`): refunds, payments, deletes. They are
+// asked about however the agent gets there: by the action's name, or by pressing the button that runs
+// it. And it can name the parts of its state an agent never reads (`agent.secret`): a card number, a key.
 import { agentTools as sdkTools, createAgent as createSdkAgent, type AgentAction, type AgentComponent, type AgentStep } from '@ui-sdk/core/agent'
 
 export type { AgentAction, AgentComponent, AgentStep }
 export type Allow = (step: AgentAction, context: { signal: AbortSignal }) => boolean | Promise<boolean>
 
 type Controller = Record<string, unknown> & { getState?: () => unknown }
-type Mark = { name: string; controller: Controller; agent?: { label?: string; actions?: Record<string, string> | string[]; confirm?: Record<string, string> } }
+type Mark = { name: string; controller: Controller; agent?: { label?: string; actions?: Record<string, string> | string[]; confirm?: Record<string, string>; secret?: string[] } }
 type Found = { el: HTMLElement; mark: Mark; ref: string }
 type Sdk = ReturnType<typeof createSdkAgent>
 type ActInput = { steps: AgentStep[] }
@@ -27,26 +29,38 @@ type ActResult = Awaited<ReturnType<Sdk['act']>>
 type Run = (input: ActInput, extra: Allow | null, signal?: AbortSignal) => Promise<ActResult>
 
 const LIFECYCLE = ['getState', 'subscribe', 'set', 'mount', 'setOptions', 'destroy']
-const internals = /* @__PURE__ */ new WeakMap<object, { run: Run; query: (input: Parameters<Sdk['query']>[0]) => ReturnType<Sdk['query']> }>()
+const internals = /* @__PURE__ */ new WeakMap<object, { run: Run; query: (input: Parameters<Sdk['query']>[0], extra: Allow | null) => ReturnType<Sdk['query']> }>()
 
 const fold = (s: string) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim()
 const textOf = (el: Element | null | undefined) => (el?.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 80)
 
-/** What a controller's state says, cut down to what a model can read: no functions, nodes or huge lists. */
-function prune(value: unknown, depth = 0): unknown {
+const HIDDEN = '[redacted]'
+// Fields the browser fills with a password, a code or a card: secret whatever their type is just now.
+const PRIVATE = /(?:^|\s)(?:current-password|new-password|one-time-code|cc-number|cc-csc|cc-exp(?:-month|-year)?)(?:\s|$)/
+// A password field turned to text by its "show" button is still one.
+const passwords = /* @__PURE__ */ new WeakSet<Element>()
+const isPrivate = (el: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement) => {
+  if (el.type === 'password') passwords.add(el)
+  return passwords.has(el) || PRIVATE.test(el.getAttribute('autocomplete') ?? '') || !!el.closest('[data-agent-secret]')
+}
+
+/** What a controller's state says, cut down to what a model can read: no functions, nodes or huge
+ *  lists, and nothing that repeats one of `hide`, what its secret fields hold. */
+function prune(value: unknown, hide: string[] = [], depth = 0): unknown {
   if (value == null || typeof value === 'number' || typeof value === 'boolean') return value
+  if (typeof value === 'string' && hide.some((h) => value.includes(h))) return HIDDEN
   if (typeof value === 'string') return value.length > 200 ? `${value.slice(0, 200)}…` : value
   if (typeof value === 'function' || typeof value === 'symbol') return undefined
   if (value instanceof Date) return value.toISOString()
   if (typeof Node !== 'undefined' && value instanceof Node) return undefined
   if (depth > 3) return undefined
   if (Array.isArray(value)) {
-    const list = value.slice(0, 30).map((v) => prune(v, depth + 1)).filter((v) => v !== undefined)
+    const list = value.slice(0, 30).map((v) => prune(v, hide, depth + 1)).filter((v) => v !== undefined)
     return value.length > 30 ? [...list, `… ${value.length - 30} more`] : list
   }
   const out: Record<string, unknown> = {}
   for (const [k, v] of Object.entries(value as object).slice(0, 40)) {
-    const p = prune(v, depth + 1)
+    const p = prune(v, hide, depth + 1)
     if (p !== undefined) out[k] = p
   }
   return out
@@ -78,6 +92,17 @@ export function createAgent(options: { allow?: Allow; timeout?: number } = {}) {
     // Without an `allow`, a step a person must make isn't made.
     const base = options.allow ? await options.allow(step, context) : !step.confirm
     return base && (extra ? await extra(step, context) : true)
+  }
+  // One call at a time: `extra` belongs to the call that is running, and a second one that started
+  // meanwhile would run under the first one's `allow`, or under none once the first is done.
+  let last: Promise<unknown> = Promise.resolve()
+  const inTurn = <T,>(more: Allow | null, job: () => Promise<T>): Promise<T> => {
+    const turn = last.then(async () => {
+      extra = more
+      try { return await job() } finally { extra = null }
+    })
+    last = turn.catch(() => {})
+    return turn
   }
   const sdk = createSdkAgent({ allow: decide, timeout: options.timeout })
 
@@ -115,7 +140,12 @@ export function createAgent(options: { allow?: Allow; timeout?: number } = {}) {
     const secret = !!f.el.closest('[data-agent-secret]')
     const confirm = f.el.closest('[data-agent-confirm]')?.getAttribute('data-agent-confirm') || undefined
     const buttons = [...new Set(buttonsOf(f).map(nameOf).filter(Boolean))]
-    const fields = fieldsOf(f).map((x) => ({ label: fieldName(x), value: secret || (x as HTMLInputElement).type === 'password' || x.closest('[data-agent-secret]') ? '[redacted]' : x.value })).filter((x) => x.label)
+    const all = fieldsOf(f)
+    const fields = all.map((x) => ({ label: fieldName(x), value: secret || isPrivate(x) ? HIDDEN : x.value })).filter((x) => x.label)
+    // A short value (one digit typed so far) is in too many words to look for.
+    const hide = all.filter((x) => isPrivate(x) && x.value.length > 2).map((x) => x.value)
+    const state = secret ? HIDDEN : prune(f.mark.controller.getState?.(), hide)
+    if (state && typeof state === 'object') for (const key of f.mark.agent?.secret ?? []) if (key in state) (state as Record<string, unknown>)[key] = HIDDEN
     const given = f.mark.agent?.actions
     const needs = f.mark.agent?.confirm
     // An action the spec says a person approves says so, where the model reads what it does.
@@ -124,7 +154,7 @@ export function createAgent(options: { allow?: Allow; timeout?: number } = {}) {
       ref: f.ref,
       component: f.mark.name,
       label: labelOf(f),
-      state: secret ? '[redacted]' : prune(f.mark.controller.getState?.()),
+      state,
       ...(buttons.length ? { buttons: buttons.slice(0, 24), ...(buttons.length > 24 ? { more: buttons.length - 24 } : {}) } : {}),
       ...(fields.length ? { fields: fields.slice(0, 24) } : {}),
       ...(about && !Array.isArray(about) ? { about } : {}),
@@ -151,6 +181,22 @@ export function createAgent(options: { allow?: Allow; timeout?: number } = {}) {
   }
 
   const settle = () => new Promise<void>((r) => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(() => setTimeout(r, 0)) : setTimeout(r, 0)))
+
+  /** Holds back the actions a person approves, of every component `target` is in, until `release`. */
+  const hold = (target: Element) => {
+    const calls: { confirm: string; run: () => unknown }[] = []
+    const undo: (() => void)[] = []
+    for (const { el, mark: { controller, agent } } of found()) {
+      if (!el.contains(target)) continue
+      for (const [name, confirm] of Object.entries(agent?.confirm ?? {})) {
+        const fn = controller[name]
+        if (typeof fn !== 'function') continue
+        controller[name] = (...a: unknown[]) => { calls.push({ confirm, run: () => fn(...a) }) }
+        undo.push(() => { controller[name] = fn })
+      }
+    }
+    return { calls, release: () => undo.forEach((f) => f()) }
+  }
 
   async function runOurs(f: Found, step: AgentStep, signal: AbortSignal) {
     const args = step.args ?? []
@@ -186,62 +232,71 @@ export function createAgent(options: { allow?: Allow; timeout?: number } = {}) {
     // (a refund, a payment, a delete): calling the controller must not be a way round the button.
     const confirm = target.closest('[data-agent-confirm]')?.getAttribute('data-agent-confirm') || (step.action !== 'press' && step.action !== 'fill' ? f.mark.agent?.confirm?.[step.action] : undefined) || undefined
     const asked: AgentAction = { ref: f.ref, component: f.mark.name, label: labelOf(f), action: step.action, args, ...(confirm ? { confirm } : {}) }
-    if (!(await decide(asked, { signal }))) throw new Error(confirm ? `Needs a person: ${confirm}` : 'Refused')
-    if (signal.aborted) throw new Error('Cancelled')
-    const result = await call()
+    const ask = async (step: AgentAction) => {
+      if (!(await decide(step, { signal }))) throw new Error(step.confirm ? `Needs a person: ${step.confirm}` : 'Refused')
+      if (signal.aborted) throw new Error('Cancelled')
+    }
+    await ask(asked)
+    // The generated buttons of such an action carry the mark. One copied in before they did, or
+    // written by hand, is caught as it calls the controller: held, asked about, then run.
+    const held = step.action === 'press' && !confirm ? hold(target) : null
+    let result: unknown
+    try { result = await call() } finally { held?.release() }
+    for (const h of held?.calls ?? []) {
+      await ask({ ...asked, confirm: h.confirm })
+      await h.run()
+    }
     await settle()
     return prune(result)
   }
 
-  const run: Run = async (input, more, signal) => {
+  const run: Run = (input, more, signal) => inTurn(more, () => steps(input, signal))
+  const steps = async (input: ActInput, signal?: AbortSignal): Promise<ActResult> => {
     if (!input || !Array.isArray(input.steps)) return { ok: false, appeared: [], values: {}, steps: [], error: { step: 0, message: '`steps` must be a list of { ref, action, args? }' } }
+    if (signal?.aborted) return { ok: false, appeared: [], values: {}, steps: [], error: { step: 0, message: 'Cancelled' } }
     const abort = new AbortController()
     signal?.addEventListener('abort', () => abort.abort(), { once: true })
     const result: ActResult = { ok: true, appeared: [], values: {}, steps: [] }
     const before = new Set(found().map((f) => f.ref))
     let batch: { step: AgentStep; at: number }[] = []
-    extra = more
-    try {
-      // UI SDK's steps go to it in runs, in order with ours.
-      const flush = async () => {
-        if (!batch.length) return true
-        const sent = batch
-        batch = []
-        const r = await sdk.act({ steps: sent.map((b) => b.step) }, { signal: abort.signal })
-        result.appeared.push(...r.appeared)
-        Object.assign(result.values, r.values)
-        if (r.open) result.open = r.open
-        result.steps.push(...r.steps.map((s) => ({ ...s, step: sent[s.step]?.at ?? s.step })))
-        if (!r.ok) result.error = r.error ? { step: sent[r.error.step]?.at ?? r.error.step, message: r.error.message } : { step: sent[0].at, message: 'Failed' }
-        return r.ok
-      }
-      for (let at = 0; at < input.steps.length; at++) {
-        const step = input.steps[at]
-        if (!step || typeof step.ref !== 'string' || typeof step.action !== 'string') { result.error = { step: at, message: 'A step is { ref, action, args? }' }; break }
-        const ours = resolve(step.ref, found())
-        if (ours === undefined) { batch.push({ step, at }); continue }
-        if (!(await flush())) break
-        if (ours === null) { result.error = { step: at, message: `No uispace component has the ref "${step.ref}"` }; break }
-        try {
-          const value = await runOurs(ours, step, abort.signal)
-          const after = describe(ours)
-          result.values[ours.ref] = after.state
-          result.steps.push({ step: at, ref: ours.ref, ...(value !== undefined ? { result: value } : {}) })
-        } catch (thrown) {
-          result.error = { step: at, message: thrown instanceof Error ? thrown.message : String(thrown) }
-          break
-        }
-      }
-      if (!result.error) await flush()
-    } finally {
-      extra = null
+    // UI SDK's steps go to it in runs, in order with ours.
+    const flush = async () => {
+      if (!batch.length) return true
+      const sent = batch
+      batch = []
+      const r = await sdk.act({ steps: sent.map((b) => b.step) }, { signal: abort.signal })
+      result.appeared.push(...r.appeared)
+      Object.assign(result.values, r.values)
+      if (r.open) result.open = r.open
+      result.steps.push(...r.steps.map((s) => ({ ...s, step: sent[s.step]?.at ?? s.step })))
+      if (!r.ok) result.error = r.error ? { step: sent[r.error.step]?.at ?? r.error.step, message: r.error.message } : { step: sent[0].at, message: 'Failed' }
+      return r.ok
     }
+    for (let at = 0; at < input.steps.length; at++) {
+      const step = input.steps[at]
+      if (!step || typeof step.ref !== 'string' || typeof step.action !== 'string') { result.error = { step: at, message: 'A step is { ref, action, args? }' }; break }
+      const ours = resolve(step.ref, found())
+      if (ours === undefined) { batch.push({ step, at }); continue }
+      if (!(await flush())) break
+      if (ours === null) { result.error = { step: at, message: `No uispace component has the ref "${step.ref}"` }; break }
+      try {
+        const value = await runOurs(ours, step, abort.signal)
+        const after = describe(ours)
+        result.values[ours.ref] = after.state
+        result.steps.push({ step: at, ref: ours.ref, ...(value !== undefined ? { result: value } : {}) })
+      } catch (thrown) {
+        result.error = { step: at, message: thrown instanceof Error ? thrown.message : String(thrown) }
+        break
+      }
+    }
+    if (!result.error) await flush()
     result.appeared.push(...found().filter((f) => !before.has(f.ref)).map(describe))
     result.ok = !result.error
     return result
   }
 
-  const query: Sdk['query'] = async (input) => {
+  const query: Sdk['query'] = (input) => inTurn(null, () => find(input))
+  const find = async (input: Parameters<Sdk['query']>[0]): Promise<Awaited<ReturnType<Sdk['query']>>> => {
     const words = fold(input?.text ?? '')
     const ours = input?.within
       ? []
@@ -266,7 +321,7 @@ export function createAgent(options: { allow?: Allow; timeout?: number } = {}) {
     /** Every change to a UI SDK component, from a person or an agent. */
     subscribe: sdk.subscribe,
   }
-  internals.set(agent, { run, query })
+  internals.set(agent, { run, query: (input, more) => inTurn(more, () => find(input)) })
   return agent
 }
 
@@ -310,7 +365,7 @@ export function registerTools(agent: ReturnType<typeof createAgent>, { allow }: 
           execute: async (input: never, ctx) => {
             try {
               if (tool.name === 'snapshot') return agent.snapshot()
-              if (tool.name === 'query') return await inner.query(input)
+              if (tool.name === 'query') return await inner.query(input, allow)
               return await inner.run(input, allow, ctx?.signal)
             } catch (thrown) {
               const message = thrown instanceof Error ? thrown.message : String(thrown)

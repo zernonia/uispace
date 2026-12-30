@@ -71,7 +71,7 @@ import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
               </li>
             }
           </ul>
-          <button type="button" data-slot="button" data-variant="solid" (click)="controller.send()">{{ state().cta }}</button>
+          <button type="button" data-slot="button" data-variant="solid" data-agent-confirm="Send this quote request." (click)="controller.send()">{{ state().cta }}</button>
           @if (state().note) {
             <small data-slot="quote-calculator-note">{{ state().note }}</small>
           }

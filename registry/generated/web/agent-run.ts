@@ -88,6 +88,7 @@ export class AgentRunElement extends HTMLElement {
       const n10 = document.createElement('button')
       n10.setAttribute('type', "button")
       n10.setAttribute('data-slot', "agent-run-stop")
+      n10.setAttribute('data-agent-confirm', "Stop this run?")
       n10.addEventListener('click', () => controller.stop())
       const n11 = document.createTextNode("Stop")
       n10.append(n11)

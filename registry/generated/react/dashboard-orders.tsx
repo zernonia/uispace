@@ -86,7 +86,7 @@ export function DashboardOrders(props: DashboardOrdersProps) {
                       ))}
                     </ul>
                     {o.canRefund ? (
-                      <button type="button" data-slot="button" data-variant="outline" data-size="sm" onClick={() => controller.refund(o.id)}>Refund</button>
+                      <button type="button" data-slot="button" data-variant="outline" data-size="sm" data-agent-confirm="Refund an order." onClick={() => controller.refund(o.id)}>Refund</button>
                     ) : null}
                   </div>
                 </div>

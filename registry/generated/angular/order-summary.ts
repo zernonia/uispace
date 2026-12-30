@@ -62,7 +62,7 @@ import { createOrderSummary, type OrderLine } from '@uispace/core/order-summary'
           <dd aria-live="polite">{{ state().total }}</dd>
         </div>
       </dl>
-      <button type="button" data-slot="button" data-variant="solid" data-size="lg" [disabled]="state().empty" (click)="controller.checkout()">Check out</button>
+      <button type="button" data-slot="button" data-variant="solid" data-size="lg" data-agent-confirm="Check out with the order as it is." [disabled]="state().empty" (click)="controller.checkout()">Check out</button>
     </section>
   `,
 })

@@ -60,8 +60,9 @@ const agent = createAgent({
    - `data-agent-confirm="Removes the member from the team"` on anything an agent must not do
      alone (delete, pay, send). It covers the element and everything inside it; without an
      `allow` that says yes, the step fails with "Needs a person".
-   - `data-agent-secret` on a region whose values an agent may fill but never read. Password
-     fields are already secret.
+   - `data-agent-secret` on a region whose values an agent may fill but never read. Password,
+     one-time code and card fields (by `type` or `autocomplete`) are already secret, and so is any state
+     that repeats what they hold.
    - `data-agent-hidden` on a region an agent shouldn't see at all.
 5. **Say what your own component's actions do.** In a uispace spec, the `agent` key names the
    actions an agent may call and what each does; without it, the controller's public methods
@@ -72,10 +73,12 @@ const agent = createAgent({
    ```
 
    `confirm` beside `actions` names the ones a person approves first; they go through `allow`
-   like an element marked `data-agent-confirm`, and are refused when there is no `allow`:
+   like an element marked `data-agent-confirm`, and are refused when there is no `allow`. The button
+   that runs one asks too (`pnpm generate` marks it). `secret` lists the parts of the state that are never
+   read:
 
    ```js
-   agent: { actions: { refund: 'Refund an order: pass the order id.' }, confirm: { refund: 'Refund an order.' } },
+   agent: { actions: { refund: 'Refund an order: pass the order id.' }, confirm: { refund: 'Refund an order.' }, secret: ['cardNumber'] },
    ```
 
    The components that ship with uispace already describe their actions, and mark refunds,

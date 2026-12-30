@@ -58,6 +58,7 @@ export class DeployPipelineElement extends HTMLElement {
     n4.setAttribute('data-slot', "button")
     n4.setAttribute('data-variant', "solid")
     n4.setAttribute('data-size', "sm")
+    n4.setAttribute('data-agent-confirm', "Run the deploy pipeline.")
     n4.addEventListener('click', () => controller.deploy())
     const n5 = document.createTextNode('')
     n4.append(n5)

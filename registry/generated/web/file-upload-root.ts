@@ -1,7 +1,7 @@
 // Generated from registry/file-upload/file-upload.spec.mjs: edit the spec, then run `pnpm generate`.
-// The file upload as parts: holds the files and their uploads, and reports each one done (`upload`). Without a Dropzone, files can be dropped anywhere inside it.
-// <us-file-upload-root>: set `accept`, `maxMb`, `hint` as properties, listen for "upload" (the event's detail); children fill the content.
-import { createFileUpload } from '@uispace/core/file-upload'
+// The file upload as parts: holds the files and their uploads, hands over each one (`add`) and reports each one sent (`upload`). Without a Dropzone, files can be dropped anywhere inside it.
+// <us-file-upload-root>: set `accept`, `maxMb`, `hint`, `send` as properties, listen for "add", "upload" (the event's detail); children fill the content.
+import { createFileUpload, type SendFile } from '@uispace/core/file-upload'
 import { attr, slotted } from '@uispace/web/render'
 
 export class FileUploadRootElement extends HTMLElement {
@@ -11,6 +11,8 @@ export class FileUploadRootElement extends HTMLElement {
     accept: undefined,
     maxMb: undefined,
     hint: undefined,
+    send: undefined,
+    onAdd: (detail) => this.dispatchEvent(new CustomEvent('add', { detail })),
     onUpload: (detail) => this.dispatchEvent(new CustomEvent('upload', { detail })),
   })
   #unsubscribe?: () => void
@@ -43,6 +45,13 @@ export class FileUploadRootElement extends HTMLElement {
   set hint(value: string | undefined) {
     this.#hint = value
     this.#controller.setHint(value)
+  }
+
+  #send?: SendFile
+  get send(): SendFile | undefined { return this.#send }
+  set send(value: SendFile | undefined) {
+    this.#send = value
+    this.#controller.setSend(value)
   }
 
   connectedCallback() {

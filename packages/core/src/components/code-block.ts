@@ -1,5 +1,6 @@
 // Code block: code with a file name, line numbers, highlighted lines and a copy button
 // (the icon becomes a check). Long blocks collapse with "Show more".
+import { copyText } from '../copy'
 import { store } from '../store'
 
 export interface CodeLine { n: number; text: string; marked: boolean }
@@ -49,15 +50,9 @@ export function createCodeBlock(options: { code: string; filename?: string; high
       s.set(build())
     },
     async copy() {
-      let ok = false
-      try {
-        await navigator.clipboard.writeText(opts.code ?? '')
-        ok = true
-      } catch {
-        ok = false
-      }
+      const ok = await copyText(opts.code ?? '')
       clearTimeout(timer)
-      s.set({ copied: true })
+      s.set({ copied: ok })
       if (ok) opts.onCopy?.({ code: opts.code ?? '' })
       timer = window.setTimeout(() => s.set({ copied: false }), 1500)
     },

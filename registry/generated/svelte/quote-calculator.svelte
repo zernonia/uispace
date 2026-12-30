@@ -112,7 +112,7 @@
           </li>
         {/each}
       </ul>
-      <button type="button" data-slot="button" data-variant="solid" onclick={() => controller.send()}>{view.cta}</button>
+      <button type="button" data-slot="button" data-variant="solid" data-agent-confirm="Send this quote request." onclick={() => controller.send()}>{view.cta}</button>
       {#if view.note}
         <small data-slot="quote-calculator-note">{view.note}</small>
       {/if}

@@ -114,7 +114,7 @@
         </RadioGroup>
       </div>
       <div data-slot="hero-booking-go">
-        <button type="button" data-slot="button" data-variant="solid" data-size="lg" disabled={view.none} onclick={() => controller.book()}>
+        <button type="button" data-slot="button" data-variant="solid" data-size="lg" data-agent-confirm="Book this?" disabled={view.none} onclick={() => controller.book()}>
           <span>{view.action}</span>
           {#if view.price}
             <span data-slot="hero-booking-price">{view.price}</span>

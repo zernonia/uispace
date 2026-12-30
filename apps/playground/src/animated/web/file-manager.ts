@@ -1,7 +1,7 @@
 // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
 import { defineFileManager, type FileManagerElement } from '@registry/web/file-manager'
 import { log } from '../../components/web/log'
-import { fileNodes } from '../items'
+import { fileNodes, pretendSend } from '../items'
 
 export function mount(root: HTMLElement) {
   defineFileManager()
@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.heading = 'Files'
     el.subheading = 'Your project, and anything you drop in.'
     el.files = fileNodes
+    el.send = pretendSend
   }
   apply()
 

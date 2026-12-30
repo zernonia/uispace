@@ -17,7 +17,7 @@ export default {
     v('other-day', 'Another day', 'Without `now`, no time line is drawn: for any day that isn’t today.', { imports: ['agendaFriday'], props: { events: 'agendaFriday', day: "'Friday, 13 March'", now: null } }),
   ],
   'api-key': [
-    v('test', 'Test key', 'A test-mode key with its own prefix, so it is easy to tell apart.', { props: { value: "'sk_test_4eC39HqLyjWDarjtT1zdp7dc'", name: "'Test key'", keyPrefix: "'sk_test_'", created: "'Created today · never used'" } }),
+    v('test', 'Test key', 'A test-mode key with its own prefix, so it is easy to tell apart.', { state: { key: "'sk_test_4eC39HqLyjWDarjtT1zdp7dc'" }, props: { name: "'Test key'", keyPrefix: "'sk_test_'", created: "'Created today · never used'" } }),
   ],
   'browser-tabs': [
     v('many', 'Many tabs', 'Tabs shrink to share the strip as more open.', { imports: ['browserTabsMany'], props: { tabs: 'browserTabsMany' } }),

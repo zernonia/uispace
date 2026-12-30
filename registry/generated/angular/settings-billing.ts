@@ -49,7 +49,7 @@ import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
                   </button>
                 }
               </div>
-              <button type="button" data-slot="button" data-variant="solid" [disabled]="state().same" (click)="controller.confirm()">Switch plan</button>
+              <button type="button" data-slot="button" data-variant="solid" data-agent-confirm="Change the subscription to the chosen plan." [disabled]="state().same" (click)="controller.confirm()">Switch plan</button>
             </div>
           }
         </div>

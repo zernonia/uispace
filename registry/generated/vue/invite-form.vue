@@ -42,7 +42,7 @@ onBeforeUnmount(() => {
       <div data-slot="invite-form-roles" role="group" aria-label="Role">
         <button v-for="r in state.roles" :key="r.id" type="button" :aria-pressed="r.on ? 'true' : 'false'" @click="controller.setRoleTo(r.id)">{{ r.label }}</button>
       </div>
-      <button type="button" data-slot="button" data-variant="solid" :disabled="!state.canSend" @click="controller.send()">{{ state.sendLabel }}</button>
+      <button type="button" data-slot="button" data-variant="solid" data-agent-confirm="Send the invitations." :disabled="!state.canSend" @click="controller.send()">{{ state.sendLabel }}</button>
     </div>
     <ul v-if="state.anySent" data-slot="invite-form-sent">
       <li v-for="s in state.sent" :key="s.id" :style="{ '--i': s.i }">

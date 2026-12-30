@@ -62,7 +62,7 @@ import { Tabs, TabsIndicator, TabsList, TabsTab } from '@ui-sdk/angular/tabs'
                       }
                     </ul>
                     @if (o.canRefund) {
-                      <button type="button" data-slot="button" data-variant="outline" data-size="sm" (click)="controller.refund(o.id)">Refund</button>
+                      <button type="button" data-slot="button" data-variant="outline" data-size="sm" data-agent-confirm="Refund an order." (click)="controller.refund(o.id)">Refund</button>
                     }
                   </div>
                 </div>

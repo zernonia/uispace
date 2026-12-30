@@ -48,7 +48,7 @@ import { CreditCard } from './credit-card'
             @if (state().error) {
               <p data-slot="ticket-checkout-error" role="alert">{{ state().error }}</p>
             }
-            <button type="submit" data-slot="button" data-variant="solid" [disabled]="state().paid">{{ state().payLabel }}</button>
+            <button type="submit" data-slot="button" data-variant="solid" data-agent-confirm="Pay for the ticket with the card details in the form." [disabled]="state().paid">{{ state().payLabel }}</button>
           </form>
         </article>
         <div data-slot="ticket-checkout-stage" aria-live="polite">
@@ -101,7 +101,7 @@ export class TicketCheckout {
     effect(() => this.controller.setSeat(this.seat()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="ticket-checkout"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'ticket-checkout', controller: this.controller, agent: {'actions':{'pay':'Pay for the ticket with the card details in the form.'},'confirm':{'pay':'Pay for the ticket with the card details in the form.'}} })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'ticket-checkout', controller: this.controller, agent: {'actions':{'pay':'Pay for the ticket with the card details in the form.'},'confirm':{'pay':'Pay for the ticket with the card details in the form.'},'secret':['number','expiry','cvc']} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

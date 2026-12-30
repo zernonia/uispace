@@ -13,7 +13,7 @@ export interface SettingsDeveloperProps {
   usage: Usage[]
   endpoint?: string
   plan?: string
-  onRotate?: (event: { value: string }) => void
+  onRotate?: (event: { previous: string }) => void
 
   /** Added to the root element's classes. */
   class?: string
@@ -40,7 +40,7 @@ export function SettingsDeveloper(props: SettingsDeveloperProps) {
   createEffect(() => props.endpoint, (value) => controller.setEndpoint(value))
   createEffect(() => props.plan, (value) => controller.setPlan(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-developer', controller: controller, agent: {'actions':[]} })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-developer', controller: controller, agent: {'actions':[],'secret':['key','code']} })
     controller.mount(root)
     return () => {
       unsubscribe()
@@ -54,8 +54,8 @@ export function SettingsDeveloper(props: SettingsDeveloperProps) {
         <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
       </Show>
       <div data-slot="settings-developer-grid">
-        <div data-slot="settings-developer-key">
-          <ApiKey name="Production" value={state().key} onRotate={($event) => controller.rotate($event.value)} />
+        <div data-slot="settings-developer-key" data-agent-secret="">
+          <ApiKey name="Production" value={state().key} onRotate={($event) => controller.rotate($event.previous)} />
           <CodeBlock filename="request.sh" code={state().code} />
         </div>
         <UsageMeter items={state().usage} plan={state().plan} />

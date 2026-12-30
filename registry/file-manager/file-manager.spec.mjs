@@ -9,14 +9,17 @@ export default defineComponent({
   slug: 'file-manager',
   block: 'Application',
   description: 'A file manager: the tree, details of the file picked, and an upload area whose files join an Uploads folder.',
-  controller: { create: 'createFileManager', from: '@uispace/core/blocks/file-manager', types: ['FileNode'] },
+  controller: { create: 'createFileManager', from: '@uispace/core/blocks/file-manager', types: ['FileNode', 'SendFile'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },
     { name: 'files', type: 'FileNode[]', sync: 'setFiles' },
+    // Sends one file, as in the file upload. Without it files are listed, not sent.
+    { name: 'send', type: 'SendFile', sync: 'setSend', optional: true },
   ],
   events: [
-    { name: 'upload', type: '{ name: string }', option: 'onUpload' },
+    { name: 'add', type: '{ file: File }', option: 'onAdd' },
+    { name: 'upload', type: '{ name: string; file: File; result: unknown }', option: 'onUpload' },
     { name: 'open', type: '{ id: string; path: string }', option: 'onOpen' },
   ],
   slots: [],
@@ -35,9 +38,9 @@ export default defineComponent({
         panel('details', 'Details', [
           when('state.picked', use(DataList, { ':items': 'state.details' }), el('p', { 'data-slot': 'block-note' }, ['Pick a file to see its details.'])),
         ]),
-        panel('upload', 'Upload', [use(FileUpload, { hint: 'Anything up to 10 MB', '@upload': 'controller.upload($event.name)' })]),
+        panel('upload', 'Upload', [use(FileUpload, { hint: 'Anything up to 10 MB', ':send': 'state.send', '@add': 'controller.added($event.file)', '@upload': 'controller.upload($event)' })]),
       ]),
     ]),
   ]),
-  demo: { imports: ['fileNodes'], props: { heading: "'Files'", subheading: "'Your project, and anything you drop in.'", files: 'fileNodes' }, events: { upload: '`Uploaded ${e.name}`', open: '`Opened ${e.path}`' } },
+  demo: { imports: ['fileNodes', 'pretendSend'], props: { heading: "'Files'", subheading: "'Your project, and anything you drop in.'", files: 'fileNodes', send: 'pretendSend' }, events: { upload: '`Uploaded ${e.name}`', open: '`Opened ${e.path}`' } },
 })

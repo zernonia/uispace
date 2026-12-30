@@ -106,6 +106,7 @@ export class ApiKeyElement extends HTMLElement {
     const n14 = document.createElement('button')
     n14.setAttribute('type', "button")
     n14.setAttribute('data-slot', "api-key-rotate")
+    n14.setAttribute('data-agent-confirm', "Replace the API key with a new one.")
     n14.addEventListener('click', () => controller.rotate())
     const n15 = document.createTextNode("Roll a new key")
     n14.append(n15)
@@ -127,7 +128,7 @@ export class ApiKeyElement extends HTMLElement {
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
     this.#update = update
-    Reflect.set(root, Symbol.for('uispace'), { name: 'api-key', controller: controller, agent: {'actions':{'reveal':'Show or mask the key.','copy':'Copy the key to the clipboard.','rotate':'Replace the API key with a new one. The old key stops being shown.'},'confirm':{'rotate':'Replace the API key with a new one.'}} })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'api-key', controller: controller, agent: {'actions':{'reveal':'Show or mask the key.','copy':'Copy the key to the clipboard.','rotate':'Replace the API key with a new one. The old key stops being shown.'},'confirm':{'rotate':'Replace the API key with a new one.'},'secret':['display']} })
     root.addEventListener('copy', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })
     controller.mount(root)
   }

@@ -98,6 +98,7 @@ export class MemberListElement extends HTMLElement {
         const n22 = document.createElement('button')
         n22.setAttribute('type', "button")
         n22.setAttribute('data-slot', "member-list-role")
+        n22.setAttribute('data-agent-confirm', "Change this person’s role.")
         n22.addEventListener('click', () => controller.cycle(m.id))
         const n23 = document.createElement('span')
         const n24 = document.createTextNode('')
@@ -124,6 +125,7 @@ export class MemberListElement extends HTMLElement {
         const n28 = document.createElement('button')
         n28.setAttribute('type', "button")
         n28.setAttribute('data-slot', "member-list-remove")
+        n28.setAttribute('data-agent-confirm', "Remove this person from the team.")
         n28.addEventListener('click', () => controller.remove(m.id))
         const n29 = document.createTextNode("Remove")
         n28.append(n29)
@@ -187,7 +189,7 @@ export class MemberListElement extends HTMLElement {
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
     this.#update = update
-    Reflect.set(root, Symbol.for('uispace'), { name: 'member-list', controller: controller, agent: {'actions':{'setRole':'Give a member (by id) a role, by its name.','remove':'Remove a member by id. It can be undone for a few seconds.','undo':'Bring back the member just removed.'}} })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'member-list', controller: controller, agent: {'actions':{'setRole':'Give a member (by id) a role, by its name.','remove':'Remove a member by id. It can be undone for a few seconds.','undo':'Bring back the member just removed.'},'confirm':{'setRole':'Change this person’s role.','remove':'Remove this person from the team.'}} })
     controller.mount(root)
   }
 

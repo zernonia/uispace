@@ -45,8 +45,8 @@
       "label": "Everything in the root",
       "pkg": "@uispace/core",
       "code": "import * as all from '@uispace/core'",
-      "bytes": 202042,
-      "gzip": 70373,
+      "bytes": 202044,
+      "gzip": 70407,
       "whole": true
     },
     {
@@ -139,8 +139,8 @@
     }
   ],
   "theme": {
-    "bytes": 928019,
-    "gzip": 155588,
+    "bytes": 928044,
+    "gzip": 155599,
     "files": [
       {
         "file": "blocks-4.css",
@@ -149,8 +149,8 @@
       },
       {
         "file": "ui-4.css",
-        "bytes": 84514,
-        "gzip": 15709
+        "bytes": 84539,
+        "gzip": 15723
       },
       {
         "file": "ui.css",
@@ -329,13 +329,13 @@
       "name": "@uispace/core",
       "version": "0.7.1",
       "description": "Framework-free motion and gesture core for uispace.",
-      "packed": 839006,
-      "unpacked": 3589865,
-      "files": 748,
+      "packed": 842159,
+      "unpacked": 3599501,
+      "files": 751,
       "parts": {
-        "code": 1937505,
-        "docs": 1541905,
-        "skill": 60428,
+        "code": 1944983,
+        "docs": 1543804,
+        "skill": 60687,
         "other": 50027
       },
       "dependencies": [
@@ -356,11 +356,11 @@
       "name": "@uispace/theme",
       "version": "0.7.1",
       "description": "uispace's soft, tactile theme for UI SDK components in every framework, with spring motion built in.",
-      "packed": 385030,
-      "unpacked": 2525684,
+      "packed": 385059,
+      "unpacked": 2525740,
       "files": 45,
       "parts": {
-        "code": 2501832,
+        "code": 2501888,
         "docs": 0,
         "skill": 0,
         "other": 23852
@@ -397,7 +397,7 @@
       "name": "@uispace/maps",
       "version": "0.7.1",
       "description": "uispace maps: drawn world maps (d3-geo) and tile maps (MapLibre), and the blocks built on them.",
-      "packed": 33664,
+      "packed": 33662,
       "unpacked": 144486,
       "files": 49,
       "parts": {

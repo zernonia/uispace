@@ -53,7 +53,8 @@ function read(col: GridColumn, text: string): GridValue {
 
 export function createDataGrid(options: Options) {
   let hold!: Ctx<Options, Local>
-  const past: { rows: GridRow[]; changes: GridChange[] }[] = []
+  // What each edit changed, not the rows as they were: rows that came from outside since then stay.
+  const past: GridChange[][] = []
   const future: typeof past = []
   const formats = new Map<string, Intl.NumberFormat>()
   const show = (col: GridColumn, v: GridValue) => {
@@ -137,7 +138,7 @@ export function createDataGrid(options: Options) {
           flash[`${row}/${col.id}`] = tick
         }
         if (!changes.length) return 0
-        past.push({ rows: l.rows, changes })
+        past.push(changes)
         if (past.length > 100) past.shift()
         future.length = 0
         ctx.update({ flash: edits.length > 1 ? flash : {} })
@@ -147,8 +148,20 @@ export function createDataGrid(options: Options) {
       const step = (a: typeof past, b: typeof past, word: string) => {
         const was = a.pop()
         if (!was) return
-        b.push({ rows: ctx.local().rows, changes: was.changes })
-        write(was.rows, was.changes.map((c) => (word === 'Undone' ? { ...c, from: c.to, to: c.from } : c)), word)
+        const p = ctx.props(), key = p.rowKey ?? 'id', rows = [...ctx.local().rows], at = new Map(rows.map((row, i) => [keyOf(p, row, i), i])), done: GridChange[] = []
+        // A paste can reach one cell twice: going back, the first value is the last one written.
+        for (const c of word === 'Undone' ? was.map((c) => ({ ...c, from: c.to, to: c.from })).reverse() : was) {
+          // An edit to the key itself: the row goes by what is there now.
+          const i = at.get(c.column === key ? String(c.from) : c.row)
+          // A row that has gone meanwhile has nothing to put back.
+          if (i === undefined) continue
+          done.push({ ...c, from: rows[i][c.column] })
+          rows[i] = { ...rows[i], [c.column]: c.to }
+          at.set(keyOf(p, rows[i], i), i)
+        }
+        b.push(was)
+        if (done.length) write(rows, done, word)
+        else ctx.update({ said: '' })
       }
       const area = () => { const l = ctx.local(), s = range(l); if (!s) return []; const cols = colsOf(ctx.props(), l), out: { r: number; col: GridColumn }[][] = []; for (let r = s.r0; r <= s.r1; r++) out.push(cols.slice(s.c0, s.c1 + 1).map((col) => ({ r, col }))); return out }
       return {
@@ -171,7 +184,16 @@ export function createDataGrid(options: Options) {
         },
         undo() { step(past, future, 'Undone') },
         redo() { step(future, past, 'Redone') },
-        onRows(rows: GridRow[]) { const l = ctx.local(); if (rows !== l.rows) ctx.update({ rows, order: rows.length === l.rows.length && l.order ? l.order : order(rows, l.sort), edit: null }) },
+        onRows(rows: GridRow[]) {
+          const l = ctx.local(), p = ctx.props(), key = p.rowKey ?? 'id'
+          if (rows === l.rows) return
+          // The same rows in the same places (an edit handed back) keep their order, so a row doesn't
+          // jump away as its sorted column is typed in. Others are sorted afresh.
+          const same = rows.length === l.rows.length && rows.every((row, i) => row[key] !== undefined && keyOf(p, row, i) === keyOf(p, l.rows[i], i))
+          // Rows with no key are known by their place only: what was undone could land on another row.
+          if (!same && rows.some((row) => row[key] === undefined)) past.length = future.length = 0
+          ctx.update({ rows, order: same && l.order ? l.order : order(rows, l.sort), edit: null })
+        },
         onApply: apply, onArea: area,
       }
     },

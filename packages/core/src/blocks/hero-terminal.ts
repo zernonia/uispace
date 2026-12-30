@@ -1,5 +1,6 @@
 // Hero with a terminal: the install command types itself out when the section comes into view,
 // and a copy button copies it, ticking to "Copied" for a moment.
+import { copyText } from '../copy'
 import { store } from '../store'
 import { onVisible } from './reveal'
 
@@ -46,14 +47,12 @@ export function createHeroTerminal(options: Options) {
     setPrimary: (v: string | undefined) => s.set({ primary: v ?? 'Get started' }),
     async copy() {
       const command = s.getState().command
-      try {
-        await navigator.clipboard?.writeText(command)
-      } catch {}
+      const ok = await copyText(command)
       clearTimeout(reset)
-      s.set({ copied: true, typed: command, done: true })
+      s.set({ copied: ok, typed: command, done: true })
       clearInterval(timer)
       reset = setTimeout(() => s.set({ copied: false }), 1600)
-      opts.onCopy?.({ command })
+      if (ok) opts.onCopy?.({ command })
     },
     start() {
       opts.onStart?.({ command: s.getState().command })

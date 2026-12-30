@@ -14,7 +14,8 @@ function dayList(field: string): number[] | null {
   const out = new Set<number>()
   for (const part of field.split(',')) {
     const m = /^(\d)(?:-(\d))?$/.exec(part)
-    if (!m || Number(m[1]) > 7 || Number(m[2] ?? 0) > 7) return null
+    // 5-1 is no range in cron: it isn't a rule to show, rather than a week with no days.
+    if (!m || Number(m[1]) > 7 || Number(m[2] ?? 0) > 7 || Number(m[2] ?? m[1]) < Number(m[1])) return null
     for (let d = Number(m[1]); d <= Number(m[2] ?? m[1]); d++) out.add(d % 7)
   }
   return [...out].sort()

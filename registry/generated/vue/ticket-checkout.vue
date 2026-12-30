@@ -33,7 +33,7 @@ watch(() => props.price, (value) => controller.setPrice(value))
 watch(() => props.currency, (value) => controller.setCurrency(value))
 watch(() => props.seat, (value) => controller.setSeat(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'ticket-checkout', controller: controller, agent: {'actions':{'pay':'Pay for the ticket with the card details in the form.'},'confirm':{'pay':'Pay for the ticket with the card details in the form.'}} })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'ticket-checkout', controller: controller, agent: {'actions':{'pay':'Pay for the ticket with the card details in the form.'},'confirm':{'pay':'Pay for the ticket with the card details in the form.'},'secret':['number','expiry','cvc']} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {
@@ -73,7 +73,7 @@ onBeforeUnmount(() => {
             </label>
           </div>
           <p v-if="state.error" data-slot="ticket-checkout-error" role="alert">{{ state.error }}</p>
-          <button type="submit" data-slot="button" data-variant="solid" :disabled="state.paid">{{ state.payLabel }}</button>
+          <button type="submit" data-slot="button" data-variant="solid" data-agent-confirm="Pay for the ticket with the card details in the form." :disabled="state.paid">{{ state.payLabel }}</button>
         </form>
       </article>
       <div data-slot="ticket-checkout-stage" aria-live="polite">

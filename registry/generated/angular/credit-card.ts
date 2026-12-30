@@ -58,7 +58,7 @@ export class CreditCard {
     effect(() => this.controller.setFlipped(this.flipped()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="credit-card"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'credit-card', controller: this.controller, agent: {'actions':{'flip':'Turn the card over, to the security code or back.'}} })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'credit-card', controller: this.controller, agent: {'actions':{'flip':'Turn the card over, to the security code or back.'},'secret':['number','expiry','cvc']} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

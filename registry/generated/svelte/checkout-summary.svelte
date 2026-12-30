@@ -60,7 +60,7 @@
               </Radio>
             {/each}
           </RadioGroup>
-          <button type="button" data-slot="checkout-summary-place" data-busy={view.busy ? '' : undefined} onclick={() => controller.place()}>{view.button}</button>
+          <button type="button" data-slot="checkout-summary-place" data-agent-confirm="Place the order with the chosen delivery." data-busy={view.busy ? '' : undefined} onclick={() => controller.place()}>{view.button}</button>
         </div>
       {:else}
         <div data-slot="checkout-summary-done" role="status">

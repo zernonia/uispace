@@ -21,17 +21,19 @@ import { SettingsList } from './settings-list'
       }
       <div data-slot="settings-security-grid">
         <div data-slot="settings-security-password">
-          <us-password-strength label="New password" (score)="controller.score($event.score, $event.strong)"></us-password-strength>
+          <us-password-strength label="New password" (score)="controller.score($event.score, $event.strong, $event.value)"></us-password-strength>
           <div data-slot="block-actions">
             <small>{{ state().hint }}</small>
             <button type="button" data-slot="button" data-variant="solid" [disabled]="!state().strong" [attr.data-saved]="state().saved ? '' : undefined" (click)="controller.save()">{{ state().saveLabel }}</button>
           </div>
         </div>
-        <article data-slot="block-panel" data-panel="twofactor">
-          <header data-slot="block-panel-head"><h3>Authenticator app</h3></header>
-          <us-qr-code label="Scan to add the account" [value]="state().otp"></us-qr-code>
-          <p data-slot="block-note">{{ state().account }}</p>
-        </article>
+        @if (state().otp) {
+          <article data-slot="block-panel" data-panel="twofactor" data-agent-secret>
+            <header data-slot="block-panel-head"><h3>Authenticator app</h3></header>
+            <us-qr-code label="Scan to add the account" [value]="state().otp"></us-qr-code>
+            <p data-slot="block-note">{{ state().account }}</p>
+          </article>
+        }
         <us-settings-list [groups]="state().groups"></us-settings-list>
       </div>
     </section>
@@ -43,7 +45,8 @@ export class SettingsSecurity {
   readonly groups = input.required<SettingsGroup[]>()
   readonly issuer = input<string>()
   readonly account = input<string>()
-  readonly save = output<{ score: number }>()
+  readonly secret = input<string>()
+  readonly save = output<{ password: string; score: number }>()
   /** The class on <us-settings-security>, added to the root element's (the host lays out as display: contents). */
   readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 
@@ -53,6 +56,7 @@ export class SettingsSecurity {
     groups: [] as SettingsGroup[],
     issuer: undefined,
     account: undefined,
+    secret: undefined,
     onSave: (event) => this.save.emit(event),
   })
   protected readonly state = signal(this.controller.getState())
@@ -65,9 +69,10 @@ export class SettingsSecurity {
     effect(() => this.controller.setGroups(this.groups()))
     effect(() => this.controller.setIssuer(this.issuer()))
     effect(() => this.controller.setAccount(this.account()))
+    effect(() => this.controller.setSecret(this.secret()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="settings-security"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'settings-security', controller: this.controller, agent: {'actions':{'save':'Save the new password. It must be strong first.'}} })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'settings-security', controller: this.controller, agent: {'actions':{'save':'Save the new password. It must be strong first.'},'secret':['otp']} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

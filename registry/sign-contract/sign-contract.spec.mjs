@@ -18,7 +18,7 @@ export default defineComponent({
     { name: 'signer', type: 'string', sync: 'setSigner', optional: true },
   ],
   events: [
-    { name: 'sign', type: '{ name: string }', option: 'onSign' },
+    { name: 'sign', type: '{ name: string; signature: string }', option: 'onSign' },
   ],
   slots: [],
   // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
@@ -36,7 +36,7 @@ export default defineComponent({
       el('header', {}, [el('h3', {}, [text('state.title')]), use(Status, { ':status': 'state.status', ':label': 'state.statusLabel' })]),
       use(Steps, { ':items': 'state.steps', ':current': 'state.current' }),
       el('ol', { 'data-slot': 'sign-contract-terms' }, [each('t', 'state.terms', 't.id', el('li', {}, [text('t.t')]))]),
-      el('div', { 'data-slot': 'sign-contract-pad', ':data-signed': "state.signed ? '' : undefined" }, [use(SignaturePad, { '@change': 'controller.drawn($event.empty)' }), el('small', {}, ['Sign as ', text('state.signer')])]),
+      el('div', { 'data-slot': 'sign-contract-pad', ':data-signed': "state.signed ? '' : undefined" }, [use(SignaturePad, { '@change': 'controller.drawn($event.empty, $event.dataUrl)' }), el('small', {}, ['Sign as ', text('state.signer')])]),
       el('div', { 'data-slot': 'block-actions' }, [el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'solid', ':disabled': '!state.canSign', '@click': 'controller.sign()' }, [text("state.signed ? 'Signed' : 'Sign'")])]),
     ]),
   ]),

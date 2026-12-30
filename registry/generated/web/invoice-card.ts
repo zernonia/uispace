@@ -189,6 +189,7 @@ export class InvoiceCardElement extends HTMLElement {
     const n32 = document.createElement('button')
     n32.setAttribute('type', "button")
     n32.setAttribute('data-slot', "button")
+    n32.setAttribute('data-agent-confirm', "Mark the invoice as paid.")
     n32.addEventListener('click', () => controller.pay())
     const n33 = document.createTextNode('')
     n32.append(n33)

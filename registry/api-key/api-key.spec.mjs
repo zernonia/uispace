@@ -13,7 +13,7 @@ export default defineComponent({
     { name: 'keyPrefix', type: 'string', sync: 'setKeyPrefix', optional: true },
   ],
   events: [
-    { name: 'rotate', type: '{ value: string }', option: 'onRotate' },
+    { name: 'rotate', type: '{ previous: string }', option: 'onRotate' },
     { name: 'copy', type: '{ value: string }', option: 'onCopy' },
   ],
   slots: [],
@@ -26,6 +26,8 @@ export default defineComponent({
     },
     // A person approves these first.
     confirm: { rotate: 'Replace the API key with a new one.' },
+    // Never read out to an agent, even once it is shown.
+    secret: ['display'],
   },
   mount: 'root',
   template: el('div', { 'data-slot': 'api-key', ref: 'root', ':data-rolling': "state.rolling ? '' : undefined" }, [
@@ -37,5 +39,5 @@ export default defineComponent({
     ]),
     el('button', { type: 'button', 'data-slot': 'api-key-rotate', '@click': 'controller.rotate()' }, ['Roll a new key']),
   ]),
-  demo: { props: { value: "'sk_live_51Hq8Xk2mVZr7TbN4cWp9eLdQ'", name: "'Production key'", created: "'Created 12 Mar 2026 · used 2 minutes ago'" }, events: { rotate: "'Rolled a new key'", copy: "'Copied the key'" } },
+  demo: { imports: ['keyFromServer'], state: { key: "'sk_live_51Hq8Xk2mVZr7TbN4cWp9eLdQ'" }, sets: { rotate: ['key', 'keyFromServer(e.previous)'] }, props: { value: 'key', name: "'Production key'", created: "'Created 12 Mar 2026 · used 2 minutes ago'" }, events: { rotate: "'Rolled a new key'", copy: "'Copied the key'" } },
 })

@@ -43,7 +43,7 @@ export function AgentRun(props: AgentRunProps) {
         <h3>{state.heading}</h3>
         <span data-slot="agent-run-count" aria-live="polite">{state.summary}</span>
         {state.running ? (
-          <button type="button" data-slot="agent-run-stop" onClick={() => controller.stop()}>Stop</button>
+          <button type="button" data-slot="agent-run-stop" data-agent-confirm="Stop this run?" onClick={() => controller.stop()}>Stop</button>
         ) : null}
       </header>
       <ol data-slot="agent-run-steps">

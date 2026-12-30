@@ -126,6 +126,7 @@ export class ReleaseChecklistElement extends HTMLElement {
     n20.setAttribute('type', "button")
     n20.setAttribute('data-slot', "button")
     n20.setAttribute('data-variant', "solid")
+    n20.setAttribute('data-agent-confirm', "Release.")
     n20.addEventListener('click', () => controller.release())
     const n21 = document.createTextNode('')
     n20.append(n21)

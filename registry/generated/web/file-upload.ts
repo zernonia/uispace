@@ -1,7 +1,7 @@
 // Generated from registry/file-upload/file-upload.spec.mjs: edit the spec, then run `pnpm generate`.
-// A drop zone that lifts and glows as files are dragged over it; each dropped or chosen file uploads with its own progress bar and ends in a tick.
-// <us-file-upload>: set `accept`, `maxMb`, `hint` as properties, listen for "upload" (the event's detail).
-import { createFileUpload } from '@uispace/core/file-upload'
+// A drop zone that lifts and glows as files are dragged over it; each dropped or chosen file goes up with its own progress bar and ends in a tick.
+// <us-file-upload>: set `accept`, `maxMb`, `hint`, `send` as properties, listen for "add", "upload" (the event's detail).
+import { createFileUpload, type SendFile } from '@uispace/core/file-upload'
 import { attr, keyed, text, toggle } from '@uispace/web/render'
 
 export class FileUploadElement extends HTMLElement {
@@ -10,6 +10,8 @@ export class FileUploadElement extends HTMLElement {
     accept: undefined,
     maxMb: undefined,
     hint: undefined,
+    send: undefined,
+    onAdd: (detail) => this.dispatchEvent(new CustomEvent('add', { detail })),
     onUpload: (detail) => this.dispatchEvent(new CustomEvent('upload', { detail })),
   })
   #unsubscribe?: () => void
@@ -39,6 +41,13 @@ export class FileUploadElement extends HTMLElement {
   set hint(value: string | undefined) {
     this.#hint = value
     this.#controller.setHint(value)
+  }
+
+  #send?: SendFile
+  get send(): SendFile | undefined { return this.#send }
+  set send(value: SendFile | undefined) {
+    this.#send = value
+    this.#controller.setSend(value)
   }
 
   connectedCallback() {

@@ -376,6 +376,7 @@ export class SeatPickerElement extends HTMLElement {
     n62.setAttribute('type', "button")
     n62.setAttribute('data-slot', "button")
     n62.setAttribute('data-variant', "solid")
+    n62.setAttribute('data-agent-confirm', "Book these seats.")
     n62.addEventListener('click', () => controller.book())
     const n63 = document.createTextNode('')
     n62.append(n63)

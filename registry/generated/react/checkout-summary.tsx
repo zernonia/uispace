@@ -57,7 +57,7 @@ export function CheckoutSummary(props: CheckoutSummaryProps) {
                   </Radio>
                 ))}
               </RadioGroup>
-              <button type="button" data-slot="checkout-summary-place" data-busy={state.busy ? '' : undefined} onClick={() => controller.place()}>{state.button}</button>
+              <button type="button" data-slot="checkout-summary-place" data-agent-confirm="Place the order with the chosen delivery." data-busy={state.busy ? '' : undefined} onClick={() => controller.place()}>{state.button}</button>
             </div>
           ) : (
             <div data-slot="checkout-summary-done" role="status">

@@ -44,8 +44,8 @@ onBeforeUnmount(() => {
     <div data-slot="dev-review-bar" :data-verdict="state.verdict">
       <p aria-live="polite">{{ state.verdictText }}</p>
       <div data-slot="block-actions">
-        <button type="button" data-slot="button" data-variant="outline" :aria-pressed="state.changes ? 'true' : 'false'" @click="controller.review('changes')">Request changes</button>
-        <button type="button" data-slot="button" :aria-pressed="state.approved ? 'true' : 'false'" @click="controller.review('approved')">Approve</button>
+        <button type="button" data-slot="button" data-variant="outline" data-agent-confirm="Give a verdict on the change." :aria-pressed="state.changes ? 'true' : 'false'" @click="controller.review('changes')">Request changes</button>
+        <button type="button" data-slot="button" data-agent-confirm="Give a verdict on the change." :aria-pressed="state.approved ? 'true' : 'false'" @click="controller.review('approved')">Approve</button>
       </div>
     </div>
     <div data-slot="dev-review-grid">

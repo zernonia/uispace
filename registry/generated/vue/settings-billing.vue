@@ -72,7 +72,7 @@ onBeforeUnmount(() => {
               <em v-if="x.current">Current</em>
             </Radio>
           </RadioGroup>
-          <button type="button" data-slot="button" data-variant="solid" :disabled="state.same" @click="controller.confirm()">Switch plan</button>
+          <button type="button" data-slot="button" data-variant="solid" data-agent-confirm="Change the subscription to the chosen plan." :disabled="state.same" @click="controller.confirm()">Switch plan</button>
         </div>
       </div>
       <div v-for="c in state.card" :key="c.id" data-slot="settings-billing-card">

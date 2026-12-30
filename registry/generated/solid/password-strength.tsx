@@ -6,7 +6,7 @@ import { createPasswordStrength } from '@uispace/core/password-strength'
 export interface PasswordStrengthProps {
   label?: string
   minLength?: number
-  onScore?: (event: { score: number; strong: boolean }) => void
+  onScore?: (event: { score: number; strong: boolean; value: string }) => void
 
   /** Added to the root element's classes. */
   class?: string

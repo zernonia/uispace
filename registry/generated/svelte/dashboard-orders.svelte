@@ -88,7 +88,7 @@
                   {/each}
                 </ul>
                 {#if o.canRefund}
-                  <button type="button" data-slot="button" data-variant="outline" data-size="sm" onclick={() => controller.refund(o.id)}>Refund</button>
+                  <button type="button" data-slot="button" data-variant="outline" data-size="sm" data-agent-confirm="Refund an order." onclick={() => controller.refund(o.id)}>Refund</button>
                 {/if}
               </div>
             </div>

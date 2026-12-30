@@ -30,7 +30,7 @@
   $effect(() => controller.setCvc(cvc))
   $effect(() => controller.setFlipped(flipped))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'credit-card', controller: controller, agent: {'actions':{'flip':'Turn the card over, to the security code or back.'}} })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'credit-card', controller: controller, agent: {'actions':{'flip':'Turn the card over, to the security code or back.'},'secret':['number','expiry','cvc']} })
     controller.mount(root)
     return () => {
       unsubscribe()

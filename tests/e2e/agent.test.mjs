@@ -16,6 +16,8 @@ import.meta.glob([
   '../../registry/rating-summary/rating-summary.spec.mjs',
   '../../registry/invite-form/invite-form.spec.mjs',
   '../../registry/member-list/member-list.spec.mjs',
+  '../../registry/{login-card,ticket-checkout,credit-card,api-key,settings-developer,settings-security}/*.spec.mjs',
+  '../../scripts/generate.mjs',
 ])
 
 let b
@@ -81,7 +83,19 @@ for (const fw of FRAMEWORKS) {
     assert.equal(r.ok, false)
     assert.match(r.error.message, /Needs a person: Send the invitations/)
     assert.match(JSON.stringify((await one('invite-form')).state), /ada@example\.com/)
+    // Nor is pressing its button, whether the button says so or (copied in before it did) not.
+    const sent = async () => (await one('invite-form')).state.sent.length
+    for (const marked of [true, false]) {
+      if (!marked) await b.page.$eval('#invite-form [data-agent-confirm]', (e) => e.removeAttribute('data-agent-confirm'))
+      r = await act([{ ref: invite.ref, action: 'press', args: ['Send invite'] }])
+      assert.equal(r.ok, false, `pressing Send, marked: ${marked}`)
+      assert.match(r.error.message, /Needs a person: Send the invitations/)
+      assert.equal(await sent(), 0)
+    }
     await b.page.evaluate(() => { window.__allow = true })
+    r = await act([{ ref: invite.ref, action: 'press', args: ['Send invite'] }])
+    assert.equal(r.ok, true, JSON.stringify(r.error))
+    assert.equal(await sent(), 1, 'sent once, when a person said yes')
 
     // Marked for a person: refused until `allow` says yes, and `allow` is told what it does.
     const members = await one('member-list')
@@ -131,7 +145,49 @@ for (const fw of FRAMEWORKS) {
     r = await viaMcp('act', { steps: [{ ref: rating.ref, action: 'filter', args: [3] }] })
     assert.equal(r.ok, true, JSON.stringify(r.error))
     assert.equal((await one('rating-summary')).state.rows[2].on, true)
+    // Two calls at once: the page's own waits its turn, and doesn't take the browser agent's `allow` away.
+    const both = await b.page.evaluate(async (ref) => {
+      window.__mcp.length = 0
+      const asked = []
+      window.__registerTools(window.__agent, { allow: async (s) => { asked.push(s.args[0]); await new Promise((r) => setTimeout(r, 60)); return s.args[0] === 5 } })
+      const slow = window.__mcp.find((t) => t.name === 'act').execute({ steps: [{ ref, action: 'filter', args: [5] }, { ref, action: 'filter', args: [2] }] })
+      await new Promise((r) => setTimeout(r, 10))
+      const own = await window.__agent.act({ steps: [{ ref, action: 'filter', args: [4] }] })
+      return { slow: await slow, own, asked }
+    }, rating.ref)
+    assert.deepEqual([both.slow.ok, both.slow.error?.step, both.asked], [false, 1, [5, 2]], JSON.stringify(both.slow))
+    assert.equal(both.own.ok, true, 'and the page’s own is not asked by it')
 
+    assert.deepEqual(b.errors, [])
+  })
+
+  test(`${fw}: an agent never reads a password, a card or a key`, async () => {
+    b.errors.length = 0
+    await b.page.goto(b.url(`components.html?fw=${fw}&agent&c=login-card,ticket-checkout,api-key,settings-developer,settings-security`))
+    await b.page.waitForSelector('body[data-ready]')
+    await wait(400)
+    const all = () => b.page.evaluate(() => JSON.stringify(window.__agent.snapshot()))
+    const one = async (name) => JSON.parse(await all()).find((c) => c.component === name)
+    const act = (steps) => b.page.evaluate((steps) => window.__agent.act({ steps }), steps)
+    await b.page.type('#login-card input[name=password]', 'hunter2-secret')
+    await b.page.type('#ticket-checkout input[name=number]', '4242424242424242')
+    await b.page.type('#ticket-checkout input[name=expiry]', '1229')
+    await b.page.type('#ticket-checkout input[name=cvc]', '987')
+    // Shown to the person, by the agent itself: still not read.
+    for (const [name, action] of [['login-card', 'toggleReveal'], ['api-key', 'reveal']]) {
+      const r = await act([{ ref: (await one(name)).ref, action }])
+      assert.equal(r.ok, true, JSON.stringify(r.error))
+    }
+    assert.equal(await b.page.$eval('#login-card input[name=password]', (e) => e.type), 'text')
+    const text = await all()
+    for (const secret of ['hunter2-secret', '4242 4242', '4242424242424242', '12/29', '987', 'sk_live_51Hq8Xk2', 'uv_live_8f2c1a9e', 'otpauth:']) assert.ok(!text.includes(secret), `${secret} is in the snapshot`)
+    const pay = await one('ticket-checkout')
+    assert.deepEqual([pay.state.number, pay.state.cvc, pay.fields.find((f) => f.label === 'CVC').value], ['[redacted]', '[redacted]', '[redacted]'])
+    assert.ok(pay.state.event, 'the rest of it is read')
+    // Its form is sent by a submit button, which asks too.
+    await b.page.evaluate(() => { window.__allow = false })
+    const r = await act([{ ref: pay.ref, action: 'press', args: [pay.buttons.find((x) => /^Pay/.test(x))] }])
+    assert.match(r.error?.message ?? '', /Needs a person: Pay for the ticket/)
     assert.deepEqual(b.errors, [])
   })
 }

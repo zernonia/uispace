@@ -283,6 +283,7 @@ export class OrderSummaryElement extends HTMLElement {
     n67.setAttribute('data-slot', "button")
     n67.setAttribute('data-variant', "solid")
     n67.setAttribute('data-size', "lg")
+    n67.setAttribute('data-agent-confirm', "Check out with the order as it is.")
     n67.addEventListener('click', () => controller.checkout())
     const n68 = document.createTextNode("Check out")
     n67.append(n68)

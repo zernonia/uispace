@@ -3,12 +3,14 @@
 // in order, renamed, edited, cut, stopped, tried again and brought back.
 import { bindDrag } from '@ui-sdk/core'
 import { store } from '../store'
+import { accepts, KINDS, kindOf } from './accepts'
 import { masonry } from './masonry'
 import { clock, createCapture, type CaptureKind } from './media-capture'
 import { canCut, cutFilm, isPhoto, mainColour, measureMedia, soundShape, type MediaFacts } from './media-film'
 import type { SendFile } from './media-send'
 import type { PhotoEdits, PhotoResult, PhotoWords } from './photo-editor'
 
+export { accepts } from './accepts'
 export { postFile, putFile, tusFile, UploadError, type SendFile } from './media-send'
 export { cutFilm, measureMedia, soundShape, type MediaFacts } from './media-film'
 export type { CaptureKind, CaptureView } from './media-capture'
@@ -128,13 +130,6 @@ let made = 0
 
 /** Bytes as people write them. */
 export const fileSize = (b: number, locale?: string) => { const [v, u] = b >= 1e9 ? [b / 1e9, 'GB'] : b >= 1e6 ? [b / 1e6, 'MB'] : [Math.max(1, Math.round(b / 1e3)), 'KB']; return `${v.toLocaleString(locale ?? 'en', { maximumFractionDigits: 1 })} ${u}` }
-/** Whether a file fits an `accept` list: `image/*`, `.pdf`, `video/mp4`. */
-export function accepts(accept: string | undefined, file: { name: string; type: string }): boolean {
-  const list = (accept ?? '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean)
-  return !list.length || list.some((a) => (a.startsWith('.') ? file.name.toLowerCase().endsWith(a) : a.endsWith('/*') ? file.type.startsWith(a.slice(0, -1)) : file.type === a))
-}
-const KINDS: Record<string, string> = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', avif: 'image/avif', gif: 'image/gif', svg: 'image/svg+xml', mp4: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm', mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav', ogg: 'audio/ogg', pdf: 'application/pdf', txt: 'text/plain', md: 'text/markdown', csv: 'text/csv', json: 'application/json' }
-const kindOf = (f: { name: string; type: string }) => f.type || (KINDS[f.name.split('.').pop()?.toLowerCase() ?? ''] ?? '')
 const isFilm = (t: string) => t.startsWith('video/'), isSound = (t: string) => t.startsWith('audio/'), isText = (t: string) => t.startsWith('text/') || t === 'application/json'
 const extOf = (type: string, was: string) => (type === 'image/png' ? '.png' : type === 'image/webp' ? '.webp' : type === 'image/jpeg' ? (/\.jpe?g$/i.exec(was)?.[0] ?? '.jpg') : type === 'video/mp4' ? '.mp4' : type === 'video/webm' ? '.webm' : (/\.\w+$/.exec(was)?.[0] ?? Object.entries(KINDS).find(([, t]) => t === type)?.[0].replace(/^/, '.') ?? ''))
 const base = (n: string) => n.replace(/\.[^.]+$/, '')

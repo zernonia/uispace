@@ -43,7 +43,7 @@
   $effect(() => controller.setCurrency(currency))
   $effect(() => controller.setSeat(seat))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'ticket-checkout', controller: controller, agent: {'actions':{'pay':'Pay for the ticket with the card details in the form.'},'confirm':{'pay':'Pay for the ticket with the card details in the form.'}} })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'ticket-checkout', controller: controller, agent: {'actions':{'pay':'Pay for the ticket with the card details in the form.'},'confirm':{'pay':'Pay for the ticket with the card details in the form.'},'secret':['number','expiry','cvc']} })
     controller.mount(root)
     return () => {
       unsubscribe()
@@ -86,7 +86,7 @@
         {#if view.error}
           <p data-slot="ticket-checkout-error" role="alert">{view.error}</p>
         {/if}
-        <button type="submit" data-slot="button" data-variant="solid" disabled={view.paid}>{view.payLabel}</button>
+        <button type="submit" data-slot="button" data-variant="solid" data-agent-confirm="Pay for the ticket with the card details in the form." disabled={view.paid}>{view.payLabel}</button>
       </form>
     </article>
     <div data-slot="ticket-checkout-stage" aria-live="polite">

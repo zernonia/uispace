@@ -9,7 +9,7 @@ export interface ApiKeyProps {
   name?: string
   created?: string
   keyPrefix?: string
-  onRotate?: (event: { value: string }) => void
+  onRotate?: (event: { previous: string }) => void
   onCopy?: (event: { value: string }) => void
 
   /** Added to the root element's classes. */
@@ -30,7 +30,7 @@ export function ApiKey(props: ApiKeyProps) {
   useEffect(() => controller.setCreated(props.created), [controller, props.created])
   useEffect(() => controller.setKeyPrefix(props.keyPrefix), [controller, props.keyPrefix])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'api-key', controller: controller, agent: {'actions':{'reveal':'Show or mask the key.','copy':'Copy the key to the clipboard.','rotate':'Replace the API key with a new one. The old key stops being shown.'},'confirm':{'rotate':'Replace the API key with a new one.'}} })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'api-key', controller: controller, agent: {'actions':{'reveal':'Show or mask the key.','copy':'Copy the key to the clipboard.','rotate':'Replace the API key with a new one. The old key stops being shown.'},'confirm':{'rotate':'Replace the API key with a new one.'},'secret':['display']} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])
@@ -48,7 +48,7 @@ export function ApiKey(props: ApiKeyProps) {
         <button type="button" data-slot="api-key-reveal" aria-label={state.toggle} aria-pressed={state.shown ? 'true' : 'false'} onClick={() => controller.reveal()}></button>
         <button type="button" data-slot="api-key-copy" data-copied={state.copied ? '' : undefined} onClick={() => controller.copy()}><span aria-live="polite">{state.copyLabel}</span></button>
       </div>
-      <button type="button" data-slot="api-key-rotate" onClick={() => controller.rotate()}>Roll a new key</button>
+      <button type="button" data-slot="api-key-rotate" data-agent-confirm="Replace the API key with a new one." onClick={() => controller.rotate()}>Roll a new key</button>
     </div>
   )
 }

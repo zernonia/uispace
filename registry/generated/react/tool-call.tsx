@@ -69,9 +69,9 @@ export function ToolCall(props: ToolCallProps) {
       </div>
       <div data-slot="tool-call-ask" data-show={state.ask ? '' : undefined} inert={state.ask ? undefined : true}>
         <div>
-          <button type="button" data-slot="tool-call-allow" onClick={() => controller.approve(false)}>Allow once</button>
+          <button type="button" data-slot="tool-call-allow" data-agent-confirm="Let this tool run?" onClick={() => controller.approve(false)}>Allow once</button>
           {state.always ? (
-            <button type="button" data-slot="tool-call-always" onClick={() => controller.approve(true)}>Always allow</button>
+            <button type="button" data-slot="tool-call-always" data-agent-confirm="Let this tool run?" onClick={() => controller.approve(true)}>Always allow</button>
           ) : null}
           <button type="button" data-slot="tool-call-deny" onClick={() => controller.deny()}>Deny</button>
         </div>

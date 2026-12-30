@@ -263,6 +263,14 @@ for (const fw of FRAMEWORKS) {
     await visit('api-key')
     await tap('#api-key [data-slot=api-key-reveal]')
     assert.equal(await attr('#api-key [data-slot=api-key-reveal]', 'aria-pressed'), 'true')
+    // Rolling asks for a new key, and settles on the one the app hands back.
+    const key = await textOf('#api-key [data-slot=api-key-value]')
+    await tap('#api-key [data-slot=api-key-rotate]')
+    await wait(1400)
+    assert.equal(await attr('#api-key [data-slot=api-key]', 'data-rolling'), null)
+    const rolled = await textOf('#api-key [data-slot=api-key-value]')
+    assert.notEqual(rolled, key)
+    assert.match(rolled, /^sk_live_[a-z0-9]{25}$/)
 
     await visit('member-list')
     const role = await attr('#member-list [data-slot=member-list-role]', 'aria-label', 1)

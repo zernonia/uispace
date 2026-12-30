@@ -23,15 +23,20 @@ const LIST = when('state.any', el('ul', { 'data-slot': 'file-upload-list', 'aria
 export default defineComponent({
   name: 'FileUpload',
   slug: 'file-upload',
-  description: 'A drop zone that lifts and glows as files are dragged over it; each dropped or chosen file uploads with its own progress bar and ends in a tick.',
-  controller: { create: 'createFileUpload', from: '@uispace/core/file-upload', types: [] },
+  description: 'A drop zone that lifts and glows as files are dragged over it; each dropped or chosen file goes up with its own progress bar and ends in a tick.',
+  controller: { create: 'createFileUpload', from: '@uispace/core/file-upload', types: ['SendFile'] },
   props: [
     { name: 'accept', type: 'string', sync: 'setAccept', optional: true },
     // Files larger than this are refused.
     { name: 'maxMb', type: 'number', sync: 'setMaxMb', optional: true },
     { name: 'hint', type: 'string', sync: 'setHint', optional: true },
+    // Sends one file, and says how far it is. Without it files are listed, not sent.
+    { name: 'send', type: 'SendFile', sync: 'setSend', optional: true },
   ],
-  events: [{ name: 'upload', type: '{ name: string }', option: 'onUpload' }],
+  events: [
+    { name: 'add', type: '{ file: File }', option: 'onAdd' },
+    { name: 'upload', type: '{ name: string; file: File; result: unknown }', option: 'onUpload' },
+  ],
   slots: [],
   // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
   agent: {
@@ -42,7 +47,7 @@ export default defineComponent({
   mount: 'root',
   template: ROOT([ZONE([...PROMPT, INPUT]), LIST]),
   parts: {
-    description: 'The file upload as parts: holds the files and their uploads, and reports each one done (`upload`). Without a Dropzone, files can be dropped anywhere inside it.',
+    description: 'The file upload as parts: holds the files and their uploads, hands over each one (`add`) and reports each one sent (`upload`). Without a Dropzone, files can be dropped anywhere inside it.',
     example: [{ part: 'Dropzone', children: [{ part: 'Trigger', text: 'Choose files' }] }, 'List'],
     root: ROOT([slot('default'), INPUT]),
     list: [
@@ -51,5 +56,5 @@ export default defineComponent({
       { name: 'List', description: 'The files, each with its progress, its status and a remove button.', template: LIST },
     ],
   },
-  demo: { props: { accept: "'image/*,.pdf'", maxMb: '5' }, events: { upload: '`Uploaded ${e.name}`' } },
+  demo: { imports: ['pretendSend'], props: { accept: "'image/*,.pdf'", maxMb: '5', send: 'pretendSend' }, events: { upload: '`Uploaded ${e.name}`' } },
 })

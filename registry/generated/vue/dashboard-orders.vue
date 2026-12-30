@@ -75,7 +75,7 @@ onBeforeUnmount(() => {
             <div role="cell">
               <small>{{ o.count }}</small>
               <ul><li v-for="it in o.list" :key="it.id">{{ it.t }}</li></ul>
-              <button v-if="o.canRefund" type="button" data-slot="button" data-variant="outline" data-size="sm" @click="controller.refund(o.id)">Refund</button>
+              <button v-if="o.canRefund" type="button" data-slot="button" data-variant="outline" data-size="sm" data-agent-confirm="Refund an order." @click="controller.refund(o.id)">Refund</button>
             </div>
           </div>
         </div>

@@ -2,6 +2,28 @@
 
 Release notes for the uispace packages. The day-by-day log is on the site: https://uispace.dev/changelog/
 
+## Next
+
+Agents ask before they press, uploads and keys are real, and undo leaves other people's rows alone.
+
+### Upgrading from 0.7.1
+
+1. **Update core**, then add these again if you copied them in: file upload, file manager, API key, developer settings, security settings, sign contract, ticket checkout and member list.
+2. **File upload and file manager** send nothing until you pass `send` (`postFile('/upload')` from `@uispace/core/media-upload`, or your own). They used to act as if they had. Without `send`, files are listed as added and the new `add` event hands you each one.
+3. **API key and developer settings** no longer make a key in the browser. On `rotate`, get one from your server and pass it as `value` (`apiKey` in the block). The event now holds the key being replaced, as `previous`.
+4. **Security settings** need `secret`, the authenticator secret your server made for the account; without it there is no QR code. If you shipped the block, the code it drew was the same for everyone: have those people set up their authenticator again. `save` now holds the new `password`.
+
+### Highlights
+
+- Fixed: an agent that presses a button for something a person approves (pay, refund, send, delete, sign) is asked, as it was when it called the action by name. Copies you added earlier are covered once core is updated, except the pay button of ticket checkout.
+- Fixed: passwords, one-time codes, card details and API keys are never in what an agent reads, even while shown.
+- Fixed: two agent calls at once no longer share, or lose, each other's `allow`.
+- Fixed: undo in the data grid puts back only the cells it changed, so rows that arrived since stay. New rows are sorted by the column you chose.
+- Fixed: copy buttons say "Copied" only when it was, and copy on pages without the Clipboard API.
+- Fixed: the password strength event follows `minLength`, and carries the password as `value`.
+- Sign contract hands over the signature as a picture.
+- The MCP server can search maps.
+
 ## 0.7.1 (30 December 2026)
 
 One focus look for every field, your primary colour where a fixed one had been, and corners that follow one number.

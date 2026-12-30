@@ -30,6 +30,8 @@ export default defineComponent({
     },
     // A person approves these first.
     confirm: { pay: 'Pay for the ticket with the card details in the form.' },
+    // Never read out to an agent.
+    secret: ['number', 'expiry', 'cvc'],
   },
   mount: 'root',
   template: section('ticket-checkout', [
@@ -45,7 +47,7 @@ export default defineComponent({
             el('label', {}, ['CVC', el('input', { 'data-slot': 'input', name: 'cvc', inputmode: 'numeric', autocomplete: 'cc-csc', placeholder: '123', ':disabled': 'state.paid' })]),
           ]),
           when('state.error', el('p', { 'data-slot': 'ticket-checkout-error', role: 'alert' }, [text('state.error')])),
-          el('button', { type: 'submit', 'data-slot': 'button', 'data-variant': 'solid', ':disabled': 'state.paid' }, [text('state.payLabel')]),
+          el('button', { type: 'submit', 'data-slot': 'button', 'data-variant': 'solid', 'data-agent-confirm': 'Pay for the ticket with the card details in the form.', ':disabled': 'state.paid' }, [text('state.payLabel')]),
         ]),
       ]),
       el('div', { 'data-slot': 'ticket-checkout-stage', 'aria-live': 'polite' }, [

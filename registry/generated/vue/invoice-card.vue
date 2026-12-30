@@ -67,7 +67,7 @@ onBeforeUnmount(() => {
         <div>
           <small>Pay online</small>
           <Clipboard :value="state.link" />
-          <button type="button" data-slot="button" :disabled="state.paid" @click="controller.pay()">{{ state.paidLabel }}</button>
+          <button type="button" data-slot="button" data-agent-confirm="Mark the invoice as paid." :disabled="state.paid" @click="controller.pay()">{{ state.paidLabel }}</button>
         </div>
       </footer>
     </article>

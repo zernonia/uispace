@@ -45,7 +45,7 @@ export function TicketCheckout(props: TicketCheckoutProps) {
   createEffect(() => props.currency, (value) => controller.setCurrency(value))
   createEffect(() => props.seat, (value) => controller.setSeat(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'ticket-checkout', controller: controller, agent: {'actions':{'pay':'Pay for the ticket with the card details in the form.'},'confirm':{'pay':'Pay for the ticket with the card details in the form.'}} })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'ticket-checkout', controller: controller, agent: {'actions':{'pay':'Pay for the ticket with the card details in the form.'},'confirm':{'pay':'Pay for the ticket with the card details in the form.'},'secret':['number','expiry','cvc']} })
     controller.mount(root)
     return () => {
       unsubscribe()
@@ -88,7 +88,7 @@ export function TicketCheckout(props: TicketCheckoutProps) {
             <Show when={state().error}>
               <p data-slot="ticket-checkout-error" role="alert">{state().error}</p>
             </Show>
-            <button type="submit" data-slot="button" data-variant="solid" disabled={state().paid}>{state().payLabel}</button>
+            <button type="submit" data-slot="button" data-variant="solid" data-agent-confirm="Pay for the ticket with the card details in the form." disabled={state().paid}>{state().payLabel}</button>
           </form>
         </article>
         <div data-slot="ticket-checkout-stage" aria-live="polite">

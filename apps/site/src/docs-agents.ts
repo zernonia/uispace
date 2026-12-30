@@ -99,7 +99,7 @@ expect(result.ok, result.error?.message).toBe(true)`
     <p class="dp-p">Three attributes, the same three as UI SDK’s, on any element. They cover everything inside it.</p>
     <div class="ag-marks">
       <div class="ag-mark"><code>data-agent-confirm="…"</code><p>An agent must not do it alone: delete, pay, send. The step waits for your <code>allow</code>, which gets the sentence to show the person; without one it fails with “Needs a person”.</p></div>
-      <div class="ag-mark"><code>data-agent-secret</code><p>May be filled, never read: its state and values come back as <code>[redacted]</code>. Password fields already are.</p></div>
+      <div class="ag-mark"><code>data-agent-secret</code><p>May be filled, never read: its state and values come back as <code>[redacted]</code>. Password, one-time code and card fields already are, even once shown.</p></div>
       <div class="ag-mark"><code>data-agent-hidden</code><p>Not listed at all, like recovery codes.</p></div>
     </div>
     ${snippet(marks, 'settings.tsx')}
@@ -108,7 +108,7 @@ expect(result.ok, result.error?.message).toBe(true)`
     <p class="dp-p"><a href="https://developer.chrome.com/docs/ai/webmcp" rel="noopener">WebMCP</a> lets a page hand tools to the browser’s own agent. <code>registerTools(agent, { allow })</code> registers the bridge’s three tools with <code>document.modelContext</code> where the browser has it, and does nothing where it doesn’t. <code>act</code> is marked consequential and everything is marked as holding page text, so the browser treats it with care. This site does the same with tools of its own: a browser agent here can <code>search_components</code>, <code>get_component</code>, <code>open_page</code>, <code>set_framework</code> and <code>set_theme</code>.</p>
 
     <h2 class="doc-h2">${icon('puzzle')}Say what your own component does</h2>
-    <p class="dp-p">A uispace component offers its controller’s public methods by name, never its prop setters, which belong to your app. A spec’s <code>agent</code> key narrows that to the actions an agent may call and says what each does; the agent sees it as <code>about</code> in the snapshot. Every component with actions of its own has them described this way. <code>confirm</code> names the actions a person approves first (a refund, a payment, a delete, a deploy): they go through <code>allow</code> like a marked element, so calling the action is no way round the button.</p>
+    <p class="dp-p">A uispace component offers its controller’s public methods by name, never its prop setters, which belong to your app. A spec’s <code>agent</code> key narrows that to the actions an agent may call and says what each does; the agent sees it as <code>about</code> in the snapshot. Every component with actions of its own has them described this way. <code>confirm</code> names the actions a person approves first (a refund, a payment, a delete, a deploy): they go through <code>allow</code> like a marked element, whether the agent calls the action or presses its button. <code>secret</code> names parts of the state it never reads, such as a card number.</p>
     ${snippet(spec, 'spec.mjs')}
 
     <h2 class="doc-h2">${icon('check')}Prove it with a test</h2>

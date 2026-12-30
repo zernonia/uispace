@@ -125,7 +125,7 @@ export class SignContractElement extends HTMLElement {
     const n17 = document.createElement('div')
     n17.setAttribute('data-slot', "sign-contract-pad")
     const n18 = document.createElement('us-signature-pad') as any
-    n18.addEventListener('change', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.drawn($event.empty) })
+    n18.addEventListener('change', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.drawn($event.empty, $event.dataUrl) })
     n17.append(n18)
     const n19 = document.createElement('small')
     const n20 = document.createTextNode("Sign as ")
@@ -140,6 +140,7 @@ export class SignContractElement extends HTMLElement {
     n23.setAttribute('type', "button")
     n23.setAttribute('data-slot', "button")
     n23.setAttribute('data-variant', "solid")
+    n23.setAttribute('data-agent-confirm', "Sign the contract with the signature on the pad.")
     n23.addEventListener('click', () => controller.sign())
     const n24 = document.createTextNode('')
     n23.append(n24)

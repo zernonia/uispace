@@ -2,16 +2,18 @@
   // Generated from registry/file-manager/file-manager.spec.mjs: edit the spec, then run `pnpm generate`.
   // A file manager: the tree, details of the file picked, and an upload area whose files join an Uploads folder.
   import { onMount, untrack } from 'svelte'
-  import { createFileManager, type FileNode } from '@uispace/core/blocks/file-manager'
+  import { createFileManager, type FileNode, type SendFile } from '@uispace/core/blocks/file-manager'
   import FileTree from './file-tree.svelte'
   import DataList from './data-list.svelte'
   import FileUpload from './file-upload.svelte'
 
-  let { heading, subheading, files, onupload, onopen, class: className }: {
+  let { heading, subheading, files, send, onadd, onupload, onopen, class: className }: {
     heading?: string
     subheading?: string
     files: FileNode[]
-    onupload?: (event: { name: string }) => void
+    send?: SendFile
+    onadd?: (event: { file: File }) => void
+    onupload?: (event: { name: string; file: File; result: unknown }) => void
     onopen?: (event: { id: string; path: string }) => void
     class?: string
   } = $props()
@@ -20,6 +22,8 @@
     heading: untrack(() => heading),
     subheading: untrack(() => subheading),
     files: untrack(() => files),
+    send: untrack(() => send),
+    onAdd: (event) => onadd?.(event),
     onUpload: (event) => onupload?.(event),
     onOpen: (event) => onopen?.(event),
   })
@@ -30,6 +34,7 @@
   $effect(() => controller.setHeading(heading))
   $effect(() => controller.setSubheading(subheading))
   $effect(() => controller.setFiles(files))
+  $effect(() => controller.setSend(send))
   onMount(() => {
     Reflect.set(root, Symbol.for('uispace'), { name: 'file-manager', controller: controller, agent: {'actions':{'select':'Show a file’s details: pass its id and its path.'}} })
     controller.mount(root)
@@ -63,7 +68,7 @@
       </article>
       <article data-slot="block-panel" data-panel="upload">
         <header data-slot="block-panel-head"><h3>Upload</h3></header>
-        <FileUpload hint="Anything up to 10 MB" onupload={($event) => controller.upload($event.name)} />
+        <FileUpload hint="Anything up to 10 MB" send={view.send} onadd={($event) => controller.added($event.file)} onupload={($event) => controller.upload($event)} />
       </article>
     </div>
   </div>

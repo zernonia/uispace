@@ -9,7 +9,7 @@
     name?: string
     created?: string
     keyPrefix?: string
-    onrotate?: (event: { value: string }) => void
+    onrotate?: (event: { previous: string }) => void
     oncopy?: (event: { value: string }) => void
     class?: string
   } = $props()
@@ -31,7 +31,7 @@
   $effect(() => controller.setCreated(created))
   $effect(() => controller.setKeyPrefix(keyPrefix))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'api-key', controller: controller, agent: {'actions':{'reveal':'Show or mask the key.','copy':'Copy the key to the clipboard.','rotate':'Replace the API key with a new one. The old key stops being shown.'},'confirm':{'rotate':'Replace the API key with a new one.'}} })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'api-key', controller: controller, agent: {'actions':{'reveal':'Show or mask the key.','copy':'Copy the key to the clipboard.','rotate':'Replace the API key with a new one. The old key stops being shown.'},'confirm':{'rotate':'Replace the API key with a new one.'},'secret':['display']} })
     controller.mount(root)
     return () => {
       unsubscribe()
@@ -52,5 +52,5 @@
     <button type="button" data-slot="api-key-reveal" aria-label={view.toggle} aria-pressed={view.shown ? 'true' : 'false'} onclick={() => controller.reveal()}></button>
     <button type="button" data-slot="api-key-copy" data-copied={view.copied ? '' : undefined} onclick={() => controller.copy()}><span aria-live="polite">{view.copyLabel}</span></button>
   </div>
-  <button type="button" data-slot="api-key-rotate" onclick={() => controller.rotate()}>Roll a new key</button>
+  <button type="button" data-slot="api-key-rotate" data-agent-confirm="Replace the API key with a new one." onclick={() => controller.rotate()}>Roll a new key</button>
 </div>

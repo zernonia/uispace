@@ -108,7 +108,7 @@ onBeforeUnmount(() => {
           <small>{{ state.totalLabel }}</small>
           <NumberTicker :value="state.total" :format="state.format" />
         </p>
-        <button type="button" data-slot="button" data-variant="solid" :disabled="state.none" @click="controller.book()">{{ state.cta }}</button>
+        <button type="button" data-slot="button" data-variant="solid" data-agent-confirm="Book these seats." :disabled="state.none" @click="controller.book()">{{ state.cta }}</button>
         <span data-slot="sr-only" role="status">{{ state.said }}</span>
       </aside>
     </div>

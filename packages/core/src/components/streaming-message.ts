@@ -1,6 +1,7 @@
 // Streaming message: an answer that writes itself in word by word, as markdown, at a steady pace
 // however unevenly the text arrives. Then copy it, rate it, try again, or go back to the last one.
 // The markdown is drawn with DOM calls, never as HTML, so an answer can't smuggle in markup.
+import { copyText } from '../copy'
 import { store } from '../store'
 
 type Options = {
@@ -193,9 +194,8 @@ export function createStreamingMessage(options: Options) {
     setSpeed(speed: number | undefined) { opts = { ...opts, speed } },
     setWriteIn(writeIn: boolean | undefined) { opts = { ...opts, writeIn } },
     /** Copy the answer’s markdown. */
-    copy() {
-      void navigator.clipboard?.writeText(answer()).catch(() => {})
-      s.set({ copied: true })
+    async copy() {
+      s.set({ copied: await copyText(answer()) })
       clearTimeout(copied)
       copied = setTimeout(() => s.set({ copied: false }), 1600)
     },

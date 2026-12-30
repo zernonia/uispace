@@ -106,9 +106,10 @@ export class SettingsDeveloperElement extends HTMLElement {
     n7.setAttribute('data-slot', "settings-developer-grid")
     const n8 = document.createElement('div')
     n8.setAttribute('data-slot', "settings-developer-key")
+    n8.setAttribute('data-agent-secret', "")
     const n9 = document.createElement('us-api-key') as any
     n9.name = "Production"
-    n9.addEventListener('rotate', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.rotate($event.value) })
+    n9.addEventListener('rotate', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.rotate($event.previous) })
     n8.append(n9)
     const n10 = document.createElement('us-code-block') as any
     n10.filename = "request.sh"
@@ -131,7 +132,7 @@ export class SettingsDeveloperElement extends HTMLElement {
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
     this.#update = update
-    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-developer', controller: controller, agent: {'actions':[]} })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-developer', controller: controller, agent: {'actions':[],'secret':['key','code']} })
     controller.mount(root)
   }
 

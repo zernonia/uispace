@@ -8,7 +8,7 @@ import CodeBlock from './code-block.vue'
 import UsageMeter from './usage-meter.vue'
 
 const props = defineProps<{ heading?: string; subheading?: string; apiKey: string; usage: Usage[]; endpoint?: string; plan?: string }>()
-const emit = defineEmits<{ rotate: [event: { value: string }] }>()
+const emit = defineEmits<{ rotate: [event: { previous: string }] }>()
 
 const controller = createSettingsDeveloper({
   heading: props.heading,
@@ -30,7 +30,7 @@ watch(() => props.usage, (value) => controller.setUsage(value))
 watch(() => props.endpoint, (value) => controller.setEndpoint(value))
 watch(() => props.plan, (value) => controller.setPlan(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'settings-developer', controller: controller, agent: {'actions':[]} })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'settings-developer', controller: controller, agent: {'actions':[],'secret':['key','code']} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {
@@ -43,8 +43,8 @@ onBeforeUnmount(() => {
   <section data-slot="settings-developer" data-block="" data-us="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header v-if="state.heading" data-slot="block-head"><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></header>
     <div data-slot="settings-developer-grid">
-      <div data-slot="settings-developer-key">
-        <ApiKey name="Production" :value="state.key" @rotate="controller.rotate($event.value)" />
+      <div data-slot="settings-developer-key" data-agent-secret="">
+        <ApiKey name="Production" :value="state.key" @rotate="controller.rotate($event.previous)" />
         <CodeBlock filename="request.sh" :code="state.code" />
       </div>
       <UsageMeter :items="state.usage" :plan="state.plan" />

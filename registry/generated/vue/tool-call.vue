@@ -60,8 +60,8 @@ onBeforeUnmount(() => {
     </div>
     <div data-slot="tool-call-ask" :data-show="state.ask ? '' : undefined" :inert="state.ask ? undefined : true">
       <div>
-        <button type="button" data-slot="tool-call-allow" @click="controller.approve(false)">Allow once</button>
-        <button v-if="state.always" type="button" data-slot="tool-call-always" @click="controller.approve(true)">Always allow</button>
+        <button type="button" data-slot="tool-call-allow" data-agent-confirm="Let this tool run?" @click="controller.approve(false)">Allow once</button>
+        <button v-if="state.always" type="button" data-slot="tool-call-always" data-agent-confirm="Let this tool run?" @click="controller.approve(true)">Always allow</button>
         <button type="button" data-slot="tool-call-deny" @click="controller.deny()">Deny</button>
       </div>
     </div>

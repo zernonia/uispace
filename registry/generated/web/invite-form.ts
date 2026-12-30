@@ -108,6 +108,7 @@ export class InviteFormElement extends HTMLElement {
     n15.setAttribute('type', "button")
     n15.setAttribute('data-slot', "button")
     n15.setAttribute('data-variant', "solid")
+    n15.setAttribute('data-agent-confirm', "Send the invitations.")
     n15.addEventListener('click', () => controller.send())
     const n16 = document.createTextNode('')
     n15.append(n16)

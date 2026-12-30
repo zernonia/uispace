@@ -1,7 +1,7 @@
 // Generated from registry/file-manager/file-manager.spec.mjs: edit the spec, then run `pnpm generate`.
 // A file manager: the tree, details of the file picked, and an upload area whose files join an Uploads folder.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
-import { createFileManager, type FileNode } from '@uispace/core/blocks/file-manager'
+import { createFileManager, type FileNode, type SendFile } from '@uispace/core/blocks/file-manager'
 import { FileTree } from './file-tree'
 import { DataList } from './data-list'
 import { FileUpload } from './file-upload'
@@ -10,7 +10,9 @@ export interface FileManagerProps {
   heading?: string
   subheading?: string
   files: FileNode[]
-  onUpload?: (event: { name: string }) => void
+  send?: SendFile
+  onAdd?: (event: { file: File }) => void
+  onUpload?: (event: { name: string; file: File; result: unknown }) => void
   onOpen?: (event: { id: string; path: string }) => void
 
   /** Added to the root element's classes. */
@@ -22,6 +24,8 @@ export function FileManager(props: FileManagerProps) {
     heading: props.heading,
     subheading: props.subheading,
     files: props.files,
+    send: props.send,
+    onAdd: (event) => props.onAdd?.(event),
     onUpload: (event) => props.onUpload?.(event),
     onOpen: (event) => props.onOpen?.(event),
   })
@@ -32,6 +36,7 @@ export function FileManager(props: FileManagerProps) {
   createEffect(() => props.heading, (value) => controller.setHeading(value))
   createEffect(() => props.subheading, (value) => controller.setSubheading(value))
   createEffect(() => props.files, (value) => controller.setFiles(value))
+  createEffect(() => props.send, (value) => controller.setSend(value))
   onSettled(() => {
     Reflect.set(root, Symbol.for('uispace'), { name: 'file-manager', controller: controller, agent: {'actions':{'select':'Show a file’s details: pass its id and its path.'}} })
     controller.mount(root)
@@ -63,7 +68,7 @@ export function FileManager(props: FileManagerProps) {
           </article>
           <article data-slot="block-panel" data-panel="upload">
             <header data-slot="block-panel-head"><h3>Upload</h3></header>
-            <FileUpload hint="Anything up to 10 MB" onUpload={($event) => controller.upload($event.name)} />
+            <FileUpload hint="Anything up to 10 MB" send={state().send} onAdd={($event) => controller.added($event.file)} onUpload={($event) => controller.upload($event)} />
           </article>
         </div>
       </div>

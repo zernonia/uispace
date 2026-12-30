@@ -32,7 +32,7 @@ onBeforeUnmount(() => {
   <section data-slot="deploy-pipeline" data-us="" ref="root" :data-running="state.running ? '' : undefined" :data-failed="state.failed ? '' : undefined" :data-done="state.done ? '' : undefined">
     <header data-slot="deploy-pipeline-head">
       <p aria-live="polite">{{ state.summary }}</p>
-      <button type="button" data-slot="button" data-variant="solid" data-size="sm" :disabled="state.running" @click="controller.deploy()">{{ state.action }}</button>
+      <button type="button" data-slot="button" data-variant="solid" data-size="sm" data-agent-confirm="Run the deploy pipeline." :disabled="state.running" @click="controller.deploy()">{{ state.action }}</button>
     </header>
     <ol data-slot="deploy-pipeline-stages">
       <li v-for="s in state.stages" :key="s.id" data-slot="deploy-pipeline-stage" :data-status="s.status" :aria-label="s.label" :style="{ '--i': s.i }">

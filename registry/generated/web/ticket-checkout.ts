@@ -211,6 +211,7 @@ export class TicketCheckoutElement extends HTMLElement {
     n38.setAttribute('type', "submit")
     n38.setAttribute('data-slot', "button")
     n38.setAttribute('data-variant', "solid")
+    n38.setAttribute('data-agent-confirm', "Pay for the ticket with the card details in the form.")
     const n39 = document.createTextNode('')
     n38.append(n39)
     n12.append(n38)
@@ -265,7 +266,7 @@ export class TicketCheckoutElement extends HTMLElement {
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
     this.#update = update
-    Reflect.set(root, Symbol.for('uispace'), { name: 'ticket-checkout', controller: controller, agent: {'actions':{'pay':'Pay for the ticket with the card details in the form.'},'confirm':{'pay':'Pay for the ticket with the card details in the form.'}} })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'ticket-checkout', controller: controller, agent: {'actions':{'pay':'Pay for the ticket with the card details in the form.'},'confirm':{'pay':'Pay for the ticket with the card details in the form.'},'secret':['number','expiry','cvc']} })
     controller.mount(root)
   }
 

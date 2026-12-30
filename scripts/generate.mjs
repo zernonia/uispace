@@ -22,6 +22,28 @@ const mark = (el, spec, self = 'controller') => {
 // component's data. A component that has such an event keeps the browser's one inside its root.
 const BUBBLING = new Set(['change', 'input', 'select', 'submit', 'reset', 'copy', 'cut', 'paste', 'drop', 'click'])
 const contain = (el, spec, n) => (spec.events ?? []).filter((e) => BUBBLING.has(e.name.toLowerCase())).map((e) => `\n${' '.repeat(n)}${el}.addEventListener('${e.name.toLowerCase()}', (e: Event) => { if (!(e instanceof CustomEvent)) e.stopPropagation() })`).join('')
+// What runs an action a person approves (a spec's `agent.confirm`) says so in the markup, so an
+// agent that presses it is asked just as one that calls the action by name is. A button that gets there
+// another way (a form's submit, a listener in `mount`) carries its own `data-agent-confirm` in the spec.
+const CALLS = /\bcontroller\.(\w+)\(/g
+function approved(node, confirm) {
+  if (Array.isArray(node)) return node.map((n) => approved(n, confirm))
+  if (!node || typeof node !== 'object' || !node.t) return node
+  const out = { ...node }
+  for (const k of ['children', 'then', 'else', 'fallback', 'body']) if (out[k]) out[k] = approved(out[k], confirm)
+  if ((node.t === 'el' || node.t === 'prim') && !('data-agent-confirm' in node.props)) {
+    const handlers = Object.entries(node.props).filter(([k]) => k === '@click' || (node.t === 'prim' && k === '@select')).map(([, v]) => v).join(';')
+    const name = [...handlers.matchAll(CALLS)].map((m) => m[1]).find((n) => confirm[n])
+    if (name) out.props = { ...node.props, 'data-agent-confirm': confirm[name] }
+  }
+  return out
+}
+const withMarks = (spec) => {
+  const confirm = spec.agent?.confirm
+  if (!confirm) return spec
+  const parts = spec.parts && { ...spec.parts, root: approved(spec.parts.root, confirm), list: spec.parts.list.map((p) => ({ ...p, template: approved(p.template, confirm) })) }
+  return { ...spec, template: approved(spec.template, confirm), ...(parts ? { parts } : {}) }
+}
 const VOID = new Set(['img', 'input', 'br', 'hr', 'source', 'meta', 'link', 'area', 'col', 'embed', 'track', 'wbr'])
 // HTML attributes React spells differently.
 // SVG elements: the Web Components output must create them in the SVG namespace.
@@ -1019,7 +1041,7 @@ for (const [base, target] of [[registry, out], [join(registry, 'pro'), join(regi
   if (!existsSync(base)) continue
   const slugs = readdirSync(base, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(join(base, d.name, `${d.name}.spec.mjs`))).map((d) => d.name)
   for (const slug of slugs) {
-    const spec = (await import(pathToFileURL(join(base, slug, `${slug}.spec.mjs`)).href)).default
+    const spec = withMarks((await import(pathToFileURL(join(base, slug, `${slug}.spec.mjs`)).href)).default)
     spec.source = relative(root, join(base, slug, `${slug}.spec.mjs`))
     for (const [fw, [emit, ext]] of Object.entries(EMITTERS)) {
       mkdirSync(join(target, fw), { recursive: true })

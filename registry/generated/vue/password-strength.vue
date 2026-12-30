@@ -5,7 +5,7 @@ import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'v
 import { createPasswordStrength } from '@uispace/core/password-strength'
 
 const props = defineProps<{ label?: string; minLength?: number }>()
-const emit = defineEmits<{ score: [event: { score: number; strong: boolean }] }>()
+const emit = defineEmits<{ score: [event: { score: number; strong: boolean; value: string }] }>()
 
 const controller = createPasswordStrength({
   label: props.label,

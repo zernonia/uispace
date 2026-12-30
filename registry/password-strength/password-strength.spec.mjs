@@ -9,7 +9,7 @@ export default defineComponent({
     { name: 'label', type: 'string', sync: 'setLabel', optional: true },
     { name: 'minLength', type: 'number', sync: 'setMinLength', optional: true },
   ],
-  events: [{ name: 'score', type: '{ score: number; strong: boolean }', option: 'onScore' }],
+  events: [{ name: 'score', type: '{ score: number; strong: boolean; value: string }', option: 'onScore' }],
   slots: [],
   // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
   agent: {

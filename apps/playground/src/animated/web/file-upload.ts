@@ -1,6 +1,7 @@
 // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
 import { defineFileUpload, type FileUploadElement } from '@registry/web/file-upload'
 import { log } from '../../components/web/log'
+import { pretendSend } from '../items'
 
 export function mount(root: HTMLElement) {
   defineFileUpload()
@@ -9,6 +10,7 @@ export function mount(root: HTMLElement) {
   const apply = () => {
     el.accept = 'image/*,.pdf'
     el.maxMb = 5
+    el.send = pretendSend
   }
   apply()
 

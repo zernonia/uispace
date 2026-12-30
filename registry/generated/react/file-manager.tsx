@@ -2,7 +2,7 @@
 // Generated from registry/file-manager/file-manager.spec.mjs: edit the spec, then run `pnpm generate`.
 // A file manager: the tree, details of the file picked, and an upload area whose files join an Uploads folder.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createFileManager, type FileNode } from '@uispace/core/blocks/file-manager'
+import { createFileManager, type FileNode, type SendFile } from '@uispace/core/blocks/file-manager'
 import { FileTree } from './file-tree'
 import { DataList } from './data-list'
 import { FileUpload } from './file-upload'
@@ -11,7 +11,9 @@ export interface FileManagerProps {
   heading?: string
   subheading?: string
   files: FileNode[]
-  onUpload?: (event: { name: string }) => void
+  send?: SendFile
+  onAdd?: (event: { file: File }) => void
+  onUpload?: (event: { name: string; file: File; result: unknown }) => void
   onOpen?: (event: { id: string; path: string }) => void
 
   /** Added to the root element's classes. */
@@ -19,17 +21,18 @@ export interface FileManagerProps {
 }
 
 export function FileManager(props: FileManagerProps) {
-  const [controller] = useState(() => createFileManager({ heading: props.heading, subheading: props.subheading, files: props.files }))
+  const [controller] = useState(() => createFileManager({ heading: props.heading, subheading: props.subheading, files: props.files, send: props.send }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['section']>(null)
 
   // Latest handlers on every render, so callers can pass inline functions.
   useEffect(() => {
-    controller.setOptions({ onUpload: props.onUpload, onOpen: props.onOpen })
+    controller.setOptions({ onAdd: props.onAdd, onUpload: props.onUpload, onOpen: props.onOpen })
   })
   useEffect(() => controller.setHeading(props.heading), [controller, props.heading])
   useEffect(() => controller.setSubheading(props.subheading), [controller, props.subheading])
   useEffect(() => controller.setFiles(props.files), [controller, props.files])
+  useEffect(() => controller.setSend(props.send), [controller, props.send])
   useEffect(() => {
     Reflect.set(root.current!, Symbol.for('uispace'), { name: 'file-manager', controller: controller, agent: {'actions':{'select':'Show a file’s details: pass its id and its path.'}} })
     controller.mount(root.current!)
@@ -60,7 +63,7 @@ export function FileManager(props: FileManagerProps) {
           </article>
           <article data-slot="block-panel" data-panel="upload">
             <header data-slot="block-panel-head"><h3>Upload</h3></header>
-            <FileUpload hint="Anything up to 10 MB" onUpload={($event) => controller.upload($event.name)} />
+            <FileUpload hint="Anything up to 10 MB" send={state.send} onAdd={($event) => controller.added($event.file)} onUpload={($event) => controller.upload($event)} />
           </article>
         </div>
       </div>

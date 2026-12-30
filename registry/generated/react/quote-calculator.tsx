@@ -103,7 +103,7 @@ export function QuoteCalculator(props: QuoteCalculatorProps) {
               </li>
             ))}
           </ul>
-          <button type="button" data-slot="button" data-variant="solid" onClick={() => controller.send()}>{state.cta}</button>
+          <button type="button" data-slot="button" data-variant="solid" data-agent-confirm="Send this quote request." onClick={() => controller.send()}>{state.cta}</button>
           {state.note ? (
             <small data-slot="quote-calculator-note">{state.note}</small>
           ) : null}

@@ -87,7 +87,7 @@ onBeforeUnmount(() => {
             <b>{{ l.money }}</b>
           </li>
         </ul>
-        <button type="button" data-slot="button" data-variant="solid" @click="controller.send()">{{ state.cta }}</button>
+        <button type="button" data-slot="button" data-variant="solid" data-agent-confirm="Send this quote request." @click="controller.send()">{{ state.cta }}</button>
         <small v-if="state.note" data-slot="quote-calculator-note">{{ state.note }}</small>
       </aside>
     </div>

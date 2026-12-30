@@ -77,9 +77,9 @@
   </div>
   <div data-slot="tool-call-ask" data-show={view.ask ? '' : undefined} inert={view.ask ? undefined : true}>
     <div>
-      <button type="button" data-slot="tool-call-allow" onclick={() => controller.approve(false)}>Allow once</button>
+      <button type="button" data-slot="tool-call-allow" data-agent-confirm="Let this tool run?" onclick={() => controller.approve(false)}>Allow once</button>
       {#if view.always}
-        <button type="button" data-slot="tool-call-always" onclick={() => controller.approve(true)}>Always allow</button>
+        <button type="button" data-slot="tool-call-always" data-agent-confirm="Let this tool run?" onclick={() => controller.approve(true)}>Always allow</button>
       {/if}
       <button type="button" data-slot="tool-call-deny" onclick={() => controller.deny()}>Deny</button>
     </div>

@@ -1,14 +1,16 @@
 <script lang="ts">
   // Generated from registry/file-upload/file-upload.spec.mjs: edit the spec, then run `pnpm generate`.
-  // A drop zone that lifts and glows as files are dragged over it; each dropped or chosen file uploads with its own progress bar and ends in a tick.
+  // A drop zone that lifts and glows as files are dragged over it; each dropped or chosen file goes up with its own progress bar and ends in a tick.
   import { onMount, untrack } from 'svelte'
-  import { createFileUpload } from '@uispace/core/file-upload'
+  import { createFileUpload, type SendFile } from '@uispace/core/file-upload'
 
-  let { accept, maxMb, hint, onupload, class: className }: {
+  let { accept, maxMb, hint, send, onadd, onupload, class: className }: {
     accept?: string
     maxMb?: number
     hint?: string
-    onupload?: (event: { name: string }) => void
+    send?: SendFile
+    onadd?: (event: { file: File }) => void
+    onupload?: (event: { name: string; file: File; result: unknown }) => void
     class?: string
   } = $props()
 
@@ -16,6 +18,8 @@
     accept: untrack(() => accept),
     maxMb: untrack(() => maxMb),
     hint: untrack(() => hint),
+    send: untrack(() => send),
+    onAdd: (event) => onadd?.(event),
     onUpload: (event) => onupload?.(event),
   })
   let view = $state.raw(controller.getState())
@@ -25,6 +29,7 @@
   $effect(() => controller.setAccept(accept))
   $effect(() => controller.setMaxMb(maxMb))
   $effect(() => controller.setHint(hint))
+  $effect(() => controller.setSend(send))
   onMount(() => {
     Reflect.set(root, Symbol.for('uispace'), { name: 'file-upload', controller: controller, agent: {'actions':{'remove':'Remove a file from the list: pass its id.'}} })
     controller.mount(root)

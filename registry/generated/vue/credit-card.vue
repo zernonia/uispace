@@ -24,7 +24,7 @@ watch(() => props.expiry, (value) => controller.setExpiry(value))
 watch(() => props.cvc, (value) => controller.setCvc(value))
 watch(() => props.flipped, (value) => controller.setFlipped(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'credit-card', controller: controller, agent: {'actions':{'flip':'Turn the card over, to the security code or back.'}} })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'credit-card', controller: controller, agent: {'actions':{'flip':'Turn the card over, to the security code or back.'},'secret':['number','expiry','cvc']} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

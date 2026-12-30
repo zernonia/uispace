@@ -7,7 +7,7 @@
   let { label, minLength, onscore, class: className }: {
     label?: string
     minLength?: number
-    onscore?: (event: { score: number; strong: boolean }) => void
+    onscore?: (event: { score: number; strong: boolean; value: string }) => void
     class?: string
   } = $props()
 

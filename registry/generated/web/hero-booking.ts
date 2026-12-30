@@ -275,6 +275,7 @@ export class HeroBookingElement extends HTMLElement {
     n41.setAttribute('data-slot', "button")
     n41.setAttribute('data-variant', "solid")
     n41.setAttribute('data-size', "lg")
+    n41.setAttribute('data-agent-confirm', "Book this?")
     n41.addEventListener('click', () => controller.book())
     const n42 = document.createElement('span')
     const n43 = document.createTextNode('')

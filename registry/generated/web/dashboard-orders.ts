@@ -233,6 +233,7 @@ export class DashboardOrdersElement extends HTMLElement {
           n59.setAttribute('data-slot', "button")
           n59.setAttribute('data-variant', "outline")
           n59.setAttribute('data-size', "sm")
+          n59.setAttribute('data-agent-confirm', "Refund an order.")
           n59.addEventListener('click', () => controller.refund(o.id))
           const n60 = document.createTextNode("Refund")
           n59.append(n60)

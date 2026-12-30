@@ -76,6 +76,6 @@ onBeforeUnmount(() => {
       <div><dt>Shipping</dt><dd>{{ state.shipping }}</dd></div>
       <div data-slot="order-summary-total"><dt>Total</dt><dd aria-live="polite">{{ state.total }}</dd></div>
     </dl>
-    <button type="button" data-slot="button" data-variant="solid" data-size="lg" :disabled="state.empty" @click="controller.checkout()">Check out</button>
+    <button type="button" data-slot="button" data-variant="solid" data-size="lg" data-agent-confirm="Check out with the order as it is." :disabled="state.empty" @click="controller.checkout()">Check out</button>
   </section>
 </template>

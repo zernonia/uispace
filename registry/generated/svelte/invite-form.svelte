@@ -49,7 +49,7 @@
         <button type="button" aria-pressed={r.on ? 'true' : 'false'} onclick={() => controller.setRoleTo(r.id)}>{r.label}</button>
       {/each}
     </div>
-    <button type="button" data-slot="button" data-variant="solid" disabled={!view.canSend} onclick={() => controller.send()}>{view.sendLabel}</button>
+    <button type="button" data-slot="button" data-variant="solid" data-agent-confirm="Send the invitations." disabled={!view.canSend} onclick={() => controller.send()}>{view.sendLabel}</button>
   </div>
   {#if view.anySent}
     <ul data-slot="invite-form-sent">

@@ -208,6 +208,7 @@ export class TransformBoxElement extends HTMLElement {
       n29.setAttribute('data-slot', "transform-box-button")
       n29.setAttribute('aria-label', "Delete")
       n29.setAttribute('title', "Delete")
+      n29.setAttribute('data-agent-confirm', "Delete the selected item.")
       n29.addEventListener('click', () => controller.remove())
       const n30 = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
       n30.setAttribute('viewBox', "0 0 24 24")

@@ -31,11 +31,11 @@ import { SignaturePad } from './signature-pad'
           }
         </ol>
         <div data-slot="sign-contract-pad" [attr.data-signed]="state().signed ? '' : undefined">
-          <us-signature-pad (change)="controller.drawn($event.empty)"></us-signature-pad>
+          <us-signature-pad (change)="controller.drawn($event.empty, $event.dataUrl)"></us-signature-pad>
           <small>Sign as {{ state().signer }}</small>
         </div>
         <div data-slot="block-actions">
-          <button type="button" data-slot="button" data-variant="solid" [disabled]="!state().canSign" (click)="controller.sign()">{{ state().signed ? 'Signed' : 'Sign' }}</button>
+          <button type="button" data-slot="button" data-variant="solid" data-agent-confirm="Sign the contract with the signature on the pad." [disabled]="!state().canSign" (click)="controller.sign()">{{ state().signed ? 'Signed' : 'Sign' }}</button>
         </div>
       </article>
     </section>
@@ -47,7 +47,7 @@ export class SignContract {
   readonly title = input.required<string>()
   readonly terms = input<string[]>()
   readonly signer = input<string>()
-  readonly sign = output<{ name: string }>()
+  readonly sign = output<{ name: string; signature: string }>()
   /** The class on <us-sign-contract>, added to the root element's (the host lays out as display: contents). */
   readonly hostClass = input<string | undefined>(undefined, { alias: 'class' })
 

@@ -315,6 +315,7 @@ export class QuoteCalculatorElement extends HTMLElement {
     n59.setAttribute('type', "button")
     n59.setAttribute('data-slot', "button")
     n59.setAttribute('data-variant', "solid")
+    n59.setAttribute('data-agent-confirm', "Send this quote request.")
     n59.addEventListener('click', () => controller.send())
     const n60 = document.createTextNode('')
     n59.append(n60)

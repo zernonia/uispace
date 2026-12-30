@@ -58,7 +58,7 @@ import { Radio, RadioGroup } from '@ui-sdk/angular/radio'
             </div>
           </div>
           <div data-slot="hero-booking-go">
-            <button type="button" data-slot="button" data-variant="solid" data-size="lg" [disabled]="state().none" (click)="controller.book()">
+            <button type="button" data-slot="button" data-variant="solid" data-size="lg" data-agent-confirm="Book this?" [disabled]="state().none" (click)="controller.book()">
               <span>{{ state().action }}</span>
               @if (state().price) {
                 <span data-slot="hero-booking-price">{{ state().price }}</span>

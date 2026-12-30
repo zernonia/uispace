@@ -196,6 +196,7 @@ export class SettingsBillingElement extends HTMLElement {
       n39.setAttribute('type', "button")
       n39.setAttribute('data-slot', "button")
       n39.setAttribute('data-variant', "solid")
+      n39.setAttribute('data-agent-confirm', "Change the subscription to the chosen plan.")
       n39.addEventListener('click', () => controller.confirm())
       const n40 = document.createTextNode("Switch plan")
       n39.append(n40)

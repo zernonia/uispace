@@ -53,7 +53,7 @@ onBeforeUnmount(() => {
                 <span>{{ d.money }}</span>
               </Radio>
             </RadioGroup>
-            <button type="button" data-slot="checkout-summary-place" :data-busy="state.busy ? '' : undefined" @click="controller.place()">{{ state.button }}</button>
+            <button type="button" data-slot="checkout-summary-place" data-agent-confirm="Place the order with the chosen delivery." :data-busy="state.busy ? '' : undefined" @click="controller.place()">{{ state.button }}</button>
           </div>
         </template>
         <template v-else>
