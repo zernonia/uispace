@@ -391,6 +391,7 @@ function inline(text: string, catalog: Entry[]) {
       return c ? `<a href="${href.detail(slug)}">${esc(c.title)}</a>` : slug
     })
     .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" rel="noopener">$1</a>')
+    .replace(/\[([^\]]+)\]\((\/[^)]*)\)/g, '<a href="$2">$1</a>')
 }
 
 const FWS = ['react', 'vue', 'svelte', 'solid', 'angular', 'web']
