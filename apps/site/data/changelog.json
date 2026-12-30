@@ -3,6 +3,18 @@
   "date": "2026-12-30",
   "notes": [
    {
+    "text": "Compatibility: 0.7.1 installed from npm in eight fresh and existing projects",
+    "kind": "improved",
+    "pro": false,
+    "commit": "e30c9fe"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "c4f0e23"
+   },
+   {
     "text": "Card and share pictures with the new focus, selection and primary colours",
     "kind": "improved",
     "pro": false,
