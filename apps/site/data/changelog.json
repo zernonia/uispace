@@ -3,6 +3,18 @@
   "date": "2026-12-31",
   "notes": [
    {
+    "text": "The audio player's demo keeps its layout in Angular and Web Components",
+    "kind": "improved",
+    "pro": false,
+    "commit": "686a965"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "1bcc9ce"
+   },
+   {
     "text": "Compatibility: 0.8.0 installed from npm in eight fresh and existing projects, with npm, pnpm, Yarn and Bun",
     "kind": "improved",
     "pro": false,
