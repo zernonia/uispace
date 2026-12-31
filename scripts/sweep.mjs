@@ -118,6 +118,8 @@ const survey = () => {
       return h && (e.contains(h) || h.closest('label')?.contains(e))
     })
     if (!hit) {
+      // Mostly scrolled out: what shows is an edge, which a part of its own may cover (a grid's pin).
+      if (!inView(e, r.left + r.width / 2, r.top + r.height / 2)) continue
       const over = document.elementFromPoint(...points[0])
       // Behind an open modal, or behind its own neighbour in a stack: as meant.
       const stacked = e.dataset.slot && over?.closest(`[data-slot="${e.dataset.slot}"]`)
