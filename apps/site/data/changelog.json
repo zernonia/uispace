@@ -3,6 +3,18 @@
   "date": "2026-12-31",
   "notes": [
    {
+    "text": "The photo pile's throw test throws again on a busy machine",
+    "kind": "improved",
+    "pro": false,
+    "commit": "82e81a7"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "418b1d1"
+   },
+   {
     "text": "The audio player's demo keeps its layout in Angular and Web Components",
     "kind": "improved",
     "pro": false,
