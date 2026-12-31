@@ -3,6 +3,18 @@
   "date": "2026-12-31",
   "notes": [
    {
+    "text": "Compatibility: 0.8.0 installed from npm in eight fresh and existing projects, with npm, pnpm, Yarn and Bun",
+    "kind": "improved",
+    "pro": false,
+    "commit": "d734166"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "51ada6b"
+   },
+   {
     "text": "Refresh site data",
     "kind": "improved",
     "pro": false,
