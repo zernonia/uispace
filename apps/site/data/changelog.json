@@ -3,6 +3,24 @@
   "date": "2026-12-31",
   "notes": [
    {
+    "text": "Release v0.8.0",
+    "kind": "improved",
+    "pro": false,
+    "commit": "c0b064d"
+   },
+   {
+    "text": "Sweep: a control mostly scrolled out isn't called blocked",
+    "kind": "improved",
+    "pro": false,
+    "commit": "356d5a1"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "f195a2f"
+   },
+   {
     "text": "The countdown test holds on 31 December too, when there are no days left",
     "kind": "improved",
     "pro": false,
