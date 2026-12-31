@@ -14,6 +14,29 @@ type Day = { date: string; notes: { text: string; kind: 'new' | 'improved' | 'fi
 type Release = { version: string; date: string; summary: string; upgrade: [string, string][]; highlights: string[] }
 export const RELEASES: Release[] = [
   {
+    version: '0.8.0',
+    date: '2026-12-31',
+    summary: 'Agents ask before they press, uploads and keys are real, undo leaves other people’s rows alone, and two new skills for your agent.',
+    upgrade: [
+      ['Update core, theme and maps together', 'Then add these again if you copied them in: file upload, file manager, API key, developer settings, security settings, sign contract, ticket checkout and member list.'],
+      ['File upload and file manager need `send`', 'They send nothing until you pass it (`postFile("/upload")` from `@uispace/core/media-upload`, or your own). They used to act as if they had. Without `send`, files are listed as added and the new `add` event hands you each one.'],
+      ['API key and developer settings need your server', 'They no longer make a key in the browser. On `rotate`, get one from your server and pass it as `value` (`apiKey` in the block). The event now holds the key being replaced, as `previous`.'],
+      ['Security settings need `secret`', 'It is the authenticator secret your server made for the account; without it there is no QR code. If you shipped the block, the code it drew was the same for everyone: have those people set up their authenticator again. `save` now holds the new `password`.'],
+    ],
+    highlights: [
+      'Fixed: an agent that presses a button for something a person approves (pay, refund, send, delete, sign) is asked, as it was when it called the action by name. Copies you added earlier are covered once core is updated, except the pay button of ticket checkout.',
+      'Fixed: passwords, one-time codes, card details and API keys are never in what an agent reads, even while shown.',
+      'Fixed: two agent calls at once no longer share, or lose, each other’s `allow`.',
+      'Fixed: undo in the data grid puts back only the cells it changed, so rows that arrived since stay. New rows are sorted by the column you chose.',
+      'Fixed: copy buttons say "Copied" only when it was, and copy on pages without the Clipboard API.',
+      'Fixed: the password strength event follows `minLength`, and carries the password as `value`.',
+      'Sign contract hands over the signature as a picture.',
+      'The MCP server can search maps.',
+      'Fixed: a street map in a browser with WebGL off says so, and the page goes on. It used to throw, which in Solid stopped everything after it.',
+      'New on the site, for your agent: the CSS skill finds why a style isn’t applied, and the Port skill moves a component to another framework and checks that it behaves the same.',
+    ],
+  },
+  {
     version: '0.7.1',
     date: '2026-12-30',
     summary: 'One focus look for every field, your primary colour where a fixed one had been, and corners that follow one number.',

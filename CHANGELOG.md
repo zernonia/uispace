@@ -2,13 +2,13 @@
 
 Release notes for the uispace packages. The day-by-day log is on the site: https://uispace.dev/changelog/
 
-## Next
+## 0.8.0 (31 December 2026)
 
-Agents ask before they press, uploads and keys are real, and undo leaves other people's rows alone.
+Agents ask before they press, uploads and keys are real, undo leaves other people's rows alone, and two new skills for your agent.
 
 ### Upgrading from 0.7.1
 
-1. **Update core**, then add these again if you copied them in: file upload, file manager, API key, developer settings, security settings, sign contract, ticket checkout and member list.
+1. **Update core, theme and maps together**, then add these again if you copied them in: file upload, file manager, API key, developer settings, security settings, sign contract, ticket checkout and member list.
 2. **File upload and file manager** send nothing until you pass `send` (`postFile('/upload')` from `@uispace/core/media-upload`, or your own). They used to act as if they had. Without `send`, files are listed as added and the new `add` event hands you each one.
 3. **API key and developer settings** no longer make a key in the browser. On `rotate`, get one from your server and pass it as `value` (`apiKey` in the block). The event now holds the key being replaced, as `previous`.
 4. **Security settings** need `secret`, the authenticator secret your server made for the account; without it there is no QR code. If you shipped the block, the code it drew was the same for everyone: have those people set up their authenticator again. `save` now holds the new `password`.
@@ -23,6 +23,8 @@ Agents ask before they press, uploads and keys are real, and undo leaves other p
 - Fixed: the password strength event follows `minLength`, and carries the password as `value`.
 - Sign contract hands over the signature as a picture.
 - The MCP server can search maps.
+- Fixed: a street map in a browser with WebGL off says so, and the page goes on. It used to throw, which in Solid stopped everything after it.
+- New on the site, for your agent: the [CSS skill](https://uispace.dev/css-skill/) finds why a style isn't applied, and the [Port skill](https://uispace.dev/port-skill/) moves a component to another framework and checks that it behaves the same.
 
 ## 0.7.1 (30 December 2026)
 
