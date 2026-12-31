@@ -2,6 +2,10 @@
 
 Release notes for the uispace packages. The day-by-day log is on the site: https://uispace.dev/changelog/
 
+## Next
+
+- Fixed: when a person approves an agent's step, it runs only if the component is still what they were shown. If it changed while they decided (someone else was added, another row was chosen), the step stops and says so, and the agent asks again. Thanks to @joinwell52-AI for the question that led here ([#2](https://github.com/zernonia/uispace/issues/2)).
+
 ## 0.8.0 (31 December 2026)
 
 Agents ask before they press, uploads and keys are real, undo leaves other people's rows alone, and two new skills for your agent.

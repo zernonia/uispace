@@ -57,7 +57,8 @@ if (params.has('agent')) {
   const w = window as unknown as Record<string, unknown>
   w.__allow = true
   w.__asked = []
-  w.__agent = createAgent({ allow: (step) => { (w.__asked as unknown[]).push(step); return !step.confirm || w.__allow === true } })
+  // __meanwhile: what happens while the person decides.
+  w.__agent = createAgent({ allow: async (step) => { (w.__asked as unknown[]).push(step); await (w.__meanwhile as ((step: unknown) => unknown) | undefined)?.(step); return !step.confirm || w.__allow === true } })
   w.__agentTools = agentTools
   w.__registerTools = registerTools
 }

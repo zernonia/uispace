@@ -39,7 +39,7 @@
   $effect(() => controller.setSnap(snap))
   $effect(() => controller.setLabel(label))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'clip-timeline', controller: controller, agent: {'actions':{'toggle':'Play or pause.','seek':'Move the playhead: pass the seconds.','split':'Cut the chosen clip at the playhead.','remove':'Delete the chosen clip.','toggleSnap':'Snap to other clips, or move freely.','zoomBy':'Zoom: pass 2 for twice as close, 0.5 for half.'},'confirm':{'remove':'Delete this clip?'}} })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'clip-timeline', controller: controller, agent: {'actions':{'toggle':'Play or pause.','seek':'Move the playhead: pass the seconds.','split':'Cut the chosen clip at the playhead.','remove':'Delete the chosen clip.','toggleSnap':'Snap to other clips, or move freely.','zoomBy':'Zoom: pass 2 for twice as close, 0.5 for half.'},'confirm':{'remove':'Delete this clip?'},'live':['clock','now','said','head','canSplit','playing','marks']} })
     controller.mount(root)
     return () => {
       unsubscribe()

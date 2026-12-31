@@ -15,13 +15,18 @@
 // can also name actions a person approves (`agent.confirm`): refunds, payments, deletes. They are
 // asked about however the agent gets there: by the action's name, or by pressing the button that runs
 // it. And it can name the parts of its state an agent never reads (`agent.secret`): a card number, a key.
+//
+// A yes is for what the person was shown. If the component changes while they decide (another row is
+// chosen, a price arrives), the step doesn't run and says so. Parts that move by themselves, like a
+// playhead, are named in `agent.live` and don't count. What only your app knows (a record's revision)
+// is for `allow` to compare.
 import { agentTools as sdkTools, createAgent as createSdkAgent, type AgentAction, type AgentComponent, type AgentStep } from '@ui-sdk/core/agent'
 
 export type { AgentAction, AgentComponent, AgentStep }
 export type Allow = (step: AgentAction, context: { signal: AbortSignal }) => boolean | Promise<boolean>
 
 type Controller = Record<string, unknown> & { getState?: () => unknown }
-type Mark = { name: string; controller: Controller; agent?: { label?: string; actions?: Record<string, string> | string[]; confirm?: Record<string, string>; secret?: string[] } }
+type Mark = { name: string; controller: Controller; agent?: { label?: string; actions?: Record<string, string> | string[]; confirm?: Record<string, string>; secret?: string[]; live?: string[] } }
 type Found = { el: HTMLElement; mark: Mark; ref: string }
 type Sdk = ReturnType<typeof createSdkAgent>
 type ActInput = { steps: AgentStep[] }
@@ -66,6 +71,22 @@ function prune(value: unknown, hide: string[] = [], depth = 0): unknown {
   return out
 }
 
+/** All a value says, as text, to tell later whether it is still the same. Never shown to anyone.
+ *  Measured lengths are left out: a dialog that hides the page's scrollbar moves them. */
+const trace = (value: unknown) => {
+  const seen = new WeakSet<object>()
+  return JSON.stringify(value, (_, v) => {
+    if (typeof v === 'bigint') return String(v)
+    if (typeof v === 'string') return /^-?[\d.]+px$/.test(v) ? undefined : v
+    if (!v || typeof v !== 'object') return v
+    // Nodes, and what a framework draws with (a React element, a Vue vnode), aren't data.
+    if (seen.has(v) || v instanceof Node || '$$typeof' in v || '__v_isVNode' in v) return undefined
+    seen.add(v)
+    if (v instanceof Map || v instanceof Set) return [...v]
+    return v instanceof File ? [v.name, v.size, v.lastModified] : v
+  })
+}
+
 const nameOf = (el: Element) => {
   const by = el.getAttribute('aria-labelledby')
   const named = by ? by.split(/\s+/).map((id) => textOf(el.ownerDocument.getElementById(id))).join(' ').trim() : ''
@@ -104,7 +125,21 @@ export function createAgent(options: { allow?: Allow; timeout?: number } = {}) {
     last = turn.catch(() => {})
     return turn
   }
-  const sdk = createSdkAgent({ allow: decide, timeout: options.timeout })
+  const stale = (name: string, action: string) => new Error(`${name} changed while the person was deciding, so "${action}" didn't run. Take a new snapshot, check it is still what they want, and ask again.`)
+  const sdk = createSdkAgent({
+    allow: async (step, context) => {
+      if (!step.confirm) return decide(step, context)
+      const now = () => {
+        const c = sdk.snapshot().find((x) => x.ref === step.ref) as Record<string, unknown> | undefined
+        return c && trace([c.label, c.value, c.checked, c.pressed])
+      }
+      const before = now()
+      const yes = await decide(step, context)
+      if (yes && now() !== before) throw stale(step.label ?? step.component, step.action)
+      return yes
+    },
+    timeout: options.timeout,
+  })
 
   const found = (): Found[] => {
     if (typeof document === 'undefined') return []
@@ -182,6 +217,20 @@ export function createAgent(options: { allow?: Allow; timeout?: number } = {}) {
 
   const settle = () => new Promise<void>((r) => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(() => setTimeout(r, 0)) : setTimeout(r, 0)))
 
+  /** What a person is shown when asked about `target`: the state of every component it is in, the
+   *  fields beside it, its name and the sentence on it. */
+  const shown = (f: Found, target: Element) => {
+    const states: unknown[] = []
+    for (let el: Element | null = target; el; el = el.parentElement) {
+      const mark = (el as unknown as Record<symbol, Mark | undefined>)[KEY]
+      const state = mark?.controller.getState?.()
+      const live = mark?.agent?.live ?? []
+      if (mark) states.push(mark.name, state && typeof state === 'object' ? Object.entries(state).filter(([k]) => !live.includes(k)) : state)
+    }
+    const fields = f.mark.agent?.live ? [] : [...f.el.querySelectorAll<HTMLInputElement>('input, textarea, select')].map((x) => [x.value, x.checked])
+    return trace(states) + JSON.stringify([fields, labelOf(f), target === f.el ? '' : nameOf(target), target.closest('[data-agent-confirm]')?.getAttribute('data-agent-confirm')])
+  }
+
   /** Holds back the actions a person approves, of every component `target` is in, until `release`. */
   const hold = (target: Element) => {
     const calls: { confirm: string; run: () => unknown }[] = []
@@ -232,18 +281,22 @@ export function createAgent(options: { allow?: Allow; timeout?: number } = {}) {
     // (a refund, a payment, a delete): calling the controller must not be a way round the button.
     const confirm = target.closest('[data-agent-confirm]')?.getAttribute('data-agent-confirm') || (step.action !== 'press' && step.action !== 'fill' ? f.mark.agent?.confirm?.[step.action] : undefined) || undefined
     const asked: AgentAction = { ref: f.ref, component: f.mark.name, label: labelOf(f), action: step.action, args, ...(confirm ? { confirm } : {}) }
-    const ask = async (step: AgentAction) => {
+    const ask = async (step: AgentAction, on: Element) => {
+      const before = step.confirm ? shown(f, on) : ''
       if (!(await decide(step, { signal }))) throw new Error(step.confirm ? `Needs a person: ${step.confirm}` : 'Refused')
       if (signal.aborted) throw new Error('Cancelled')
+      // They said yes to what was there then.
+      if (!on.isConnected || (on as HTMLButtonElement).disabled || (step.confirm && shown(f, on) !== before)) throw stale(step.label ?? f.mark.name, step.action)
     }
-    await ask(asked)
+    await ask(asked, target)
     // The generated buttons of such an action carry the mark. One copied in before they did, or
     // written by hand, is caught as it calls the controller: held, asked about, then run.
     const held = step.action === 'press' && !confirm ? hold(target) : null
     let result: unknown
     try { result = await call() } finally { held?.release() }
+    if (held?.calls.length) await settle()
     for (const h of held?.calls ?? []) {
-      await ask({ ...asked, confirm: h.confirm })
+      await ask({ ...asked, confirm: h.confirm }, f.el)
       await h.run()
     }
     await settle()

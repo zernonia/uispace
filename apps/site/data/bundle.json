@@ -329,13 +329,13 @@
       "name": "@uispace/core",
       "version": "0.8.0",
       "description": "Framework-free motion and gesture core for uispace.",
-      "packed": 859326,
-      "unpacked": 3651905,
+      "packed": 860764,
+      "unpacked": 3657333,
       "files": 759,
       "parts": {
-        "code": 1944983,
-        "docs": 1544015,
-        "skill": 112880,
+        "code": 1947449,
+        "docs": 1545496,
+        "skill": 114361,
         "other": 50027
       },
       "dependencies": [

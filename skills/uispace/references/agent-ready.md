@@ -60,6 +60,9 @@ const agent = createAgent({
    - `data-agent-confirm="Removes the member from the team"` on anything an agent must not do
      alone (delete, pay, send). It covers the element and everything inside it; without an
      `allow` that says yes, the step fails with "Needs a person".
+     A yes counts only for what the person was shown: if the component changes while they decide,
+     the step doesn't run, and its error says to look again and ask again. See
+     [While a person decides](#while-a-person-decides).
    - `data-agent-secret` on a region whose values an agent may fill but never read. Password,
      one-time code and card fields (by `type` or `autocomplete`) are already secret, and so is any state
      that repeats what they hold.
@@ -75,14 +78,42 @@ const agent = createAgent({
    `confirm` beside `actions` names the ones a person approves first; they go through `allow`
    like an element marked `data-agent-confirm`, and are refused when there is no `allow`. The button
    that runs one asks too (`pnpm generate` marks it). `secret` lists the parts of the state that are never
-   read:
+   read. `live` lists the parts that move by themselves (a playhead, a progress bar), which may
+   change while a person decides:
 
    ```js
-   agent: { actions: { refund: 'Refund an order: pass the order id.' }, confirm: { refund: 'Refund an order.' }, secret: ['cardNumber'] },
+   agent: { actions: { refund: 'Refund an order: pass the order id.' }, confirm: { refund: 'Refund an order.' }, secret: ['cardNumber'], live: ['clock'] },
    ```
 
    The components that ship with uispace already describe their actions, and mark refunds,
    payments, deletes, deploys, signing, key rotation and team changes for a person.
+
+## While a person decides
+
+Calls from agents run one at a time, but the person can still use the page while your question is
+open, and so can their colleagues. For a step with `confirm`, the bridge compares the component
+before and after `allow`: its state, the fields inside it, its name, the button and the sentence.
+If any of it changed, or the button is gone, the step fails with "changed while the person was
+deciding" and nothing runs.
+
+It can't see what only your app knows: a record's revision, a balance on the server. Compare that
+in `allow`, and throw to say why:
+
+```ts
+const agent = createAgent({
+  allow: async (step, { signal }) => {
+    if (!step.confirm) return true
+    const { id, revision } = currentInvoice()
+    const yes = await askThePerson(step.confirm, { signal })
+    const now = currentInvoice()
+    if (now.id !== id || now.revision !== revision) throw new Error("The invoice changed. Read it again and ask again.")
+    return yes
+  },
+})
+```
+
+Send the same revision with the request, so the server refuses an old one too: only it sees a
+change that hasn't reached this page yet.
 
 ## Prove it with a test
 

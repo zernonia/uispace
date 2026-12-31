@@ -27,6 +27,16 @@ registerTools(agent, { allow: (step) => !step.confirm })`
 <aside data-agent-hidden>     <!-- an agent doesn't see it at all -->
   <RecoveryCodes />
 </aside>`
+  const revision = `const agent = createAgent({
+  allow: async (step, { signal }) => {
+    if (!step.confirm) return true
+    const { id, revision } = currentInvoice()
+    const yes = await askThePerson(step.confirm, { signal })
+    const now = currentInvoice()
+    if (now.id !== id || now.revision !== revision) throw new Error('The invoice changed. Read it again and ask again.')
+    return yes
+  },
+})`
   const spec = `// registry/dashboard-orders/dashboard-orders.spec.mjs
 agent: {
   actions: {
@@ -104,11 +114,16 @@ expect(result.ok, result.error?.message).toBe(true)`
     </div>
     ${snippet(marks, 'settings.tsx')}
 
+    <h2 class="doc-h2">${icon('clock')}While a person decides</h2>
+    <p class="dp-p">Calls from agents run one at a time, but people can still use the page while your question is open. A yes counts only for what the person was shown: the bridge compares the component before and after <code>allow</code> (its state, its fields, its name, the button and the sentence), and if something changed, or the button is gone, the step fails with “changed while the person was deciding” and nothing runs. The agent looks again and asks again.</p>
+    <p class="dp-p">What only your app knows, like a record’s revision, you compare in <code>allow</code>. Throw to say why. Send the same revision with the request too, so your server refuses an old one.</p>
+    ${snippet(revision, 'agent.ts')}
+
     <h2 class="doc-h2">${icon('globe')}WebMCP</h2>
     <p class="dp-p"><a href="https://developer.chrome.com/docs/ai/webmcp" rel="noopener">WebMCP</a> lets a page hand tools to the browser’s own agent. <code>registerTools(agent, { allow })</code> registers the bridge’s three tools with <code>document.modelContext</code> where the browser has it, and does nothing where it doesn’t. <code>act</code> is marked consequential and everything is marked as holding page text, so the browser treats it with care. This site does the same with tools of its own: a browser agent here can <code>search_components</code>, <code>get_component</code>, <code>open_page</code>, <code>set_framework</code> and <code>set_theme</code>.</p>
 
     <h2 class="doc-h2">${icon('puzzle')}Say what your own component does</h2>
-    <p class="dp-p">A uispace component offers its controller’s public methods by name, never its prop setters, which belong to your app. A spec’s <code>agent</code> key narrows that to the actions an agent may call and says what each does; the agent sees it as <code>about</code> in the snapshot. Every component with actions of its own has them described this way. <code>confirm</code> names the actions a person approves first (a refund, a payment, a delete, a deploy): they go through <code>allow</code> like a marked element, whether the agent calls the action or presses its button. <code>secret</code> names parts of the state it never reads, such as a card number.</p>
+    <p class="dp-p">A uispace component offers its controller’s public methods by name, never its prop setters, which belong to your app. A spec’s <code>agent</code> key narrows that to the actions an agent may call and says what each does; the agent sees it as <code>about</code> in the snapshot. Every component with actions of its own has them described this way. <code>confirm</code> names the actions a person approves first (a refund, a payment, a delete, a deploy): they go through <code>allow</code> like a marked element, whether the agent calls the action or presses its button. <code>secret</code> names parts of the state it never reads, such as a card number, and <code>live</code> the parts that move by themselves, such as a playhead, which may change while a person decides.</p>
     ${snippet(spec, 'spec.mjs')}
 
     <h2 class="doc-h2">${icon('check')}Prove it with a test</h2>

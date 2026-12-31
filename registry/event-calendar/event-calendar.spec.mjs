@@ -37,6 +37,7 @@ export default defineComponent({
       remove: 'Remove an event: pass its id.',
     },
     confirm: { remove: 'Remove this event from the calendar?' },
+    live: ['line'],
   },
   mount: 'root',
   template: el('section', { 'data-slot': 'event-calendar', ref: 'root', ':data-view': 'state.view', ':data-dragging': "state.dragging ? '' : undefined", ':aria-label': 'state.title', '--cols': 'state.cols', '--weeks': 'state.weeks', '--span': 'state.span' }, [

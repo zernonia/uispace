@@ -23,7 +23,7 @@ export default defineComponent({
     { name: 'select', type: '{ clip: TimelineClip | null }', option: 'onSelect' },
   ],
   slots: [],
-  agent: { actions: { toggle: 'Play or pause.', seek: 'Move the playhead: pass the seconds.', split: 'Cut the chosen clip at the playhead.', remove: 'Delete the chosen clip.', toggleSnap: 'Snap to other clips, or move freely.', zoomBy: 'Zoom: pass 2 for twice as close, 0.5 for half.' }, confirm: { remove: 'Delete this clip?' } },
+  agent: { actions: { toggle: 'Play or pause.', seek: 'Move the playhead: pass the seconds.', split: 'Cut the chosen clip at the playhead.', remove: 'Delete the chosen clip.', toggleSnap: 'Snap to other clips, or move freely.', zoomBy: 'Zoom: pass 2 for twice as close, 0.5 for half.' }, confirm: { remove: 'Delete this clip?' }, live: ['clock', 'now', 'said', 'head', 'canSplit', 'playing', 'marks'] },
   mount: 'root',
   template: el('section', { 'data-slot': 'clip-timeline', ref: 'root', ':aria-label': 'state.label', ':data-playing': "state.playing ? '' : undefined" }, [
     el('header', { 'data-slot': 'clip-timeline-bar' }, [

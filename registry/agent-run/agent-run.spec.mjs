@@ -18,6 +18,7 @@ export default defineComponent({
   agent: {
     actions: { toggle: 'Show or fold the steps inside a step: pass its id.', stop: 'Ask the run to stop.', unqueue: 'Take a waiting message out of the queue: pass its id.' },
     confirm: { stop: 'Stop this run?' },
+    live: ['rows', 'part', 'summary', 'queue', 'queued'],
   },
   mount: 'root',
   template: el('section', { 'data-slot': 'agent-run', ref: 'root', ':data-running': "state.running ? '' : undefined" }, [

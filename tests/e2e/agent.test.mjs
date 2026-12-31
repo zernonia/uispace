@@ -16,7 +16,7 @@ import.meta.glob([
   '../../registry/rating-summary/rating-summary.spec.mjs',
   '../../registry/invite-form/invite-form.spec.mjs',
   '../../registry/member-list/member-list.spec.mjs',
-  '../../registry/{login-card,ticket-checkout,credit-card,api-key,settings-developer,settings-security}/*.spec.mjs',
+  '../../registry/{login-card,ticket-checkout,credit-card,api-key,settings-developer,settings-security,dashboard-orders,clip-timeline}/*.spec.mjs',
   '../../scripts/generate.mjs',
 ])
 
@@ -188,6 +188,73 @@ for (const fw of FRAMEWORKS) {
     await b.page.evaluate(() => { window.__allow = false })
     const r = await act([{ ref: pay.ref, action: 'press', args: [pay.buttons.find((x) => /^Pay/.test(x))] }])
     assert.match(r.error?.message ?? '', /Needs a person: Pay for the ticket/)
+    assert.deepEqual(b.errors, [])
+  })
+
+  test(`${fw}: a yes counts only for what the person was shown`, async () => {
+    b.errors.length = 0
+    await b.page.setViewport({ width: 1300, height: 900 })
+    await b.page.goto(b.url(`components.html?fw=${fw}&agent&c=invite-form,member-list,clip-timeline,switch`))
+    await b.page.waitForSelector('body[data-ready]')
+    await wait(400)
+    const one = async (name) => (await b.page.evaluate(() => window.__agent.snapshot())).find((c) => c.component === name)
+    // `meanwhile` runs in the page while the person decides; then they say yes.
+    const act = (step, meanwhile) => b.page.evaluate(async (step, body) => {
+      window.__meanwhile = body ? new Function('step', `return (async () => { if (step.confirm) { ${body} } })()`) : undefined
+      window.__allow = true
+      return window.__agent.act({ steps: [step] })
+    }, step, meanwhile)
+    const later = 'await new Promise((r) => setTimeout(r, 120));'
+    const changed = (r, name) => { assert.equal(r.ok, false, `${name} ran anyway`); assert.match(r.error.message, /changed while the person was deciding, so ".+" didn't run/, name) }
+
+    // By the action's name, and by its button, marked or (an older copy) not.
+    const invite = await one('invite-form')
+    await act({ ref: invite.ref, action: 'add', args: ['ada@example.com'] })
+    const sent = async () => (await one('invite-form')).state.sent.length
+    const addOne = (who) => `document.querySelector('#invite-form [data-slot=invite-form]')[Symbol.for('uispace')].controller.add('${who}@example.com'); ${later}`
+    changed(await act({ ref: invite.ref, action: 'send' }, addOne('bob')), 'the action')
+    changed(await act({ ref: invite.ref, action: 'press', args: ['Send'] }, addOne('cy')), 'the button')
+    await b.page.$eval('#invite-form [data-agent-confirm]', (e) => e.removeAttribute('data-agent-confirm'))
+    changed(await act({ ref: invite.ref, action: 'press', args: ['Send'] }, addOne('di')), 'the unmarked button')
+    assert.equal(await sent(), 0)
+    // Nothing changed, however long it took: it runs. So it does when only the page's width moved.
+    const r = await act({ ref: invite.ref, action: 'press', args: ['Send'] }, `document.documentElement.style.paddingRight = '15px'; ${later}`)
+    assert.equal(r.ok, true, JSON.stringify(r.error))
+    assert.ok((await sent()) >= 1)
+    await b.page.evaluate(() => { document.documentElement.style.paddingRight = '' })
+
+    // Gone from the page while they decided.
+    const members = await one('member-list')
+    const id = JSON.stringify(members.state).match(/"id":"([^"]+)"/)[1]
+    changed(await act({ ref: members.ref, action: 'remove', args: [id] }, `document.querySelector('#member-list .frame').style.display = 'none'; document.querySelector('#member-list [data-slot=member-list]').setAttribute('data-agent-confirm', 'Something else')`), 'another sentence')
+
+    // What moves by itself doesn't count (`agent.live`): a clip is deleted while the film plays on.
+    const film = await one('clip-timeline')
+    const clips = async () => { await wait(300); return b.page.$$eval('#clip-timeline [data-slot=clip-timeline-clip]', (l) => l.length) }
+    await b.page.click('#clip-timeline [data-slot=clip-timeline-clip]')
+    const had = await clips()
+    await act({ ref: film.ref, action: 'toggle' })
+    const cut = await act({ ref: film.ref, action: 'remove' }, 'await new Promise((r) => setTimeout(r, 400));')
+    assert.equal(cut.ok, true, JSON.stringify(cut.error))
+    assert.equal(await clips(), had - 1)
+    // Another clip chosen meanwhile is another question.
+    await b.page.click('#clip-timeline [data-slot=clip-timeline-clip]')
+    const other = await act({ ref: film.ref, action: 'remove' }, `const c = [...document.querySelectorAll('#clip-timeline [data-slot=clip-timeline-clip]')].at(-1), r = c.getBoundingClientRect(), o = { bubbles: true, pointerId: 1, isPrimary: true, button: 0, clientX: r.x + r.width / 2, clientY: r.y + 5 }; c.dispatchEvent(new PointerEvent('pointerdown', { ...o, buttons: 1 })); c.dispatchEvent(new PointerEvent('pointerup', o)); c.click(); ${later}`)
+    changed(other, 'another clip')
+    assert.equal(await clips(), had - 1)
+
+    // UI SDK's own primitives too (where the page shares one copy of its core).
+    if (fw === 'react') {
+      const sw = (await b.page.evaluate(() => window.__agent.snapshot())).find((c) => c.component === 'switch')
+      const on = () => b.page.$eval('#switch [role=switch]', (e) => e.getAttribute('aria-checked'))
+      await b.page.$eval('#switch .frame', (e) => e.setAttribute('data-agent-confirm', 'Turns it over'))
+      const was = await on()
+      changed(await act({ ref: sw.ref, action: 'setChecked', args: [was !== 'true'] }, `document.querySelector('#switch [role=switch]').click(); ${later}`), 'a switch')
+      assert.notEqual(await on(), was, 'only the person turned it')
+      const again = await act({ ref: sw.ref, action: 'setChecked', args: [was === 'true'] }, later)
+      assert.equal(again.ok, true, JSON.stringify(again.error))
+      assert.equal(await on(), was)
+    }
     assert.deepEqual(b.errors, [])
   })
 }
