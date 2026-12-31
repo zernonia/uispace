@@ -9,6 +9,7 @@ import { ctx, FRAMEWORKS } from './shared.mjs'
 import.meta.glob([
   '../../packages/maps/src/map-kit.ts',
   '../../packages/maps/src/tile-kit.ts',
+  '../../packages/maps/src/tile-safe.ts',
   '../../packages/maps/src/choropleth-map.ts',
   '../../registry/choropleth-map/choropleth-map.spec.mjs',
   '../../packages/maps/src/flow-map.ts',
@@ -234,3 +235,31 @@ for (const fw of FRAMEWORKS) {
     assert.deepEqual(b.errors, [])
   })
 }
+
+// MapLibre throws without WebGL; in Solid that used to stop everything after the map from working.
+test('without WebGL a tile map says so, and the page goes on', async () => {
+  const off = await startBrowser({ webgl: false })
+  try {
+    for (const fw of FRAMEWORKS) for (const c of ['tile-map', 'route-map', 'cluster-map', 'geojson-map', 'heatmap-map']) {
+      off.errors.length = 0
+      await off.page.goto(off.url(`components.html?fw=${fw}&c=${c}`))
+      await off.page.waitForSelector('body[data-ready]', { timeout: 90000 })
+      await wait(600) // the note fades in as the map would
+      const r = await off.page.$eval(`#${c}`, (e) => ({
+        failed: e.hasAttribute('data-error'),
+        note: e.querySelector('[data-no-map] > p')?.checkVisibility({ opacityProperty: true }) && e.querySelector('[data-no-map] > p').textContent,
+        buttons: [...e.querySelectorAll('[data-slot$="-map-controls"]')].filter((x) => x.checkVisibility()).length,
+      }))
+      assert.deepEqual(r, { failed: false, note: 'This map needs WebGL, which is off in this browser.', buttons: 0 }, `${fw}: ${c}`)
+      if (c === 'route-map') {
+        await off.page.$$eval('#route-map [data-slot=route-map-route]', (l) => l[1].scrollIntoView({ block: 'center' }))
+        await (await off.page.$$('#route-map [data-slot=route-map-route]'))[1].click()
+        await wait(200)
+        assert.equal(await off.page.$$eval('#route-map [data-slot=route-map-route]', (l) => l[1].getAttribute('aria-pressed')), 'true', `${fw}: the routes still answer`)
+      }
+      assert.deepEqual(off.errors, [], `${fw}: ${c}`)
+    }
+  } finally {
+    await off.close()
+  }
+})

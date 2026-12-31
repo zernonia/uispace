@@ -4,7 +4,8 @@
 import type { Map as MapLibre, MapMouseEvent } from 'maplibre-gl'
 import { store } from '@uispace/core/store'
 import { reducedMotion } from '@uispace/core/chart-kit'
-import { openMap, setSource, setLayer, themeColor, ATTRIBUTION, reportMap, atCenter, atZoom, type LngLat, type Viewport, type MapInstance } from './tile-kit'
+import { setSource, setLayer, themeColor, ATTRIBUTION, reportMap, atCenter, atZoom, type LngLat, type Viewport, type MapInstance } from './tile-kit'
+import { tryOpenMap } from './tile-safe'
 
 export type { LngLat, Viewport, MapInstance } from './tile-kit'
 /** A GeoJSON FeatureCollection. Each feature's properties may carry `id`, `name`, `kind` and `detail`. */
@@ -60,7 +61,7 @@ export function createGeojsonMap(options: Options) {
   let tip: { x: string; y: string; label: string; kind: string } | null = null
   let card: { x: string; y: string; below: boolean } | null = null
   let ready = false
-  let view: ReturnType<typeof openMap> | null = null
+  let view: ReturnType<typeof tryOpenMap> = null
   let unkey = () => {}
 
   const read = (data: MapFeatureCollection | undefined) => {
@@ -139,7 +140,8 @@ export function createGeojsonMap(options: Options) {
     mount(el?: HTMLElement) {
       const box = el?.querySelector('[data-slot="geojson-map-canvas"]') as HTMLElement | null
       if (!box) return
-      view = openMap(box, { center: opts.center, zoom: opts.zoom ?? 11, mapStyle: opts.mapStyle, onStyle: paint, onMove: place })
+      view = tryOpenMap(box, { center: opts.center, zoom: opts.zoom ?? 11, mapStyle: opts.mapStyle, onStyle: paint, onMove: place })
+      if (!view) return
       const map = view.map
       reportMap(map, () => opts)
       map.once('idle', () => { ready = true; refresh() })

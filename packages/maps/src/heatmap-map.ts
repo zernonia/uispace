@@ -5,7 +5,8 @@ import type { Map as MapLibre } from 'maplibre-gl'
 import { store } from '@uispace/core/store'
 import { formatter } from '@uispace/core/chart-scale'
 import { reducedMotion } from '@uispace/core/chart-kit'
-import { openMap, setSource, setLayer, themeColor, ATTRIBUTION, reportMap, atCenter, atZoom, type LngLat, type Viewport, type MapInstance } from './tile-kit'
+import { setSource, setLayer, themeColor, ATTRIBUTION, reportMap, atCenter, atZoom, type LngLat, type Viewport, type MapInstance } from './tile-kit'
+import { tryOpenMap } from './tile-safe'
 import type { MapPoint } from './flow-map'
 
 export type { LngLat, Viewport, MapInstance } from './tile-kit'
@@ -37,7 +38,7 @@ export function createHeatmapMap(options: Options) {
   let open = ''
   let zoom = options.zoom ?? (options.globe ? 1.7 : 1.2)
   let card: { x: string; y: string; below: boolean } | null = null
-  let view: ReturnType<typeof openMap> | null = null
+  let view: ReturnType<typeof tryOpenMap> = null
   let unkey = () => {}
 
   const range = () => {
@@ -116,7 +117,8 @@ export function createHeatmapMap(options: Options) {
     mount(el?: HTMLElement) {
       const box = el?.querySelector('[data-slot="heatmap-map-canvas"]') as HTMLElement | null
       if (!box) return
-      view = openMap(box, { center: opts.center ?? [150, 15], zoom, mapStyle: opts.mapStyle, onStyle: paint, onMove: place })
+      view = tryOpenMap(box, { center: opts.center ?? [150, 15], zoom, mapStyle: opts.mapStyle, onStyle: paint, onMove: place })
+      if (!view) return
       const map = view.map
       reportMap(map, () => opts)
       map.once('idle', () => { ready = true; refresh() })

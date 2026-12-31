@@ -41,6 +41,11 @@ jobs:
     name: Browser tests of what changed
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    # Four machines share the test files: a change that touches everything takes one of them close to an hour.
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
     permissions:
       contents: read
     steps:
@@ -64,4 +69,4 @@ jobs:
           BEFORE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           git cat-file -e "$BEFORE^{commit}" 2>/dev/null || BEFORE=HEAD~1
-          npx vitest run --project browser --changed "$BEFORE" --passWithNoTests
+          npx vitest run --project browser --changed "$BEFORE" --shard ${{ matrix.part }}/4 --passWithNoTests

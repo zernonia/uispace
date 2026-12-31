@@ -12,7 +12,8 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 
 export const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 
-export async function startBrowser() {
+/** `webgl: false` is a browser with WebGL turned off, as on a locked-down or remote desktop. */
+export async function startBrowser({ webgl = true } = {}) {
   const server = createServer(async (req, res) => {
     try {
       const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '')
@@ -40,7 +41,9 @@ export async function startBrowser() {
   const browser = await puppeteer.launch({
     executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome',
     // A camera and a microphone that aren't there: a moving picture and a beep, allowed without asking.
-    args: ['--no-sandbox', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--autoplay-policy=no-user-gesture-required'],
+    args: ['--no-sandbox', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--autoplay-policy=no-user-gesture-required',
+      // Without a graphics card (GitHub's machines) Chrome only draws WebGL when told it may do so in software.
+      webgl ? '--enable-unsafe-swiftshader' : '--disable-3d-apis'],
     // A page with every component on it can be busy for minutes on a slow machine (3 by default).
     protocolTimeout: 900_000,
   })

@@ -139,8 +139,8 @@
     }
   ],
   "theme": {
-    "bytes": 928044,
-    "gzip": 155599,
+    "bytes": 928396,
+    "gzip": 155674,
     "files": [
       {
         "file": "blocks-4.css",
@@ -213,6 +213,11 @@
         "gzip": 4563
       },
       {
+        "file": "maps.css",
+        "bytes": 21666,
+        "gzip": 4477
+      },
+      {
         "file": "motion-2.css",
         "bytes": 16460,
         "gzip": 4411
@@ -221,11 +226,6 @@
         "file": "sidebar.css",
         "bytes": 21552,
         "gzip": 4409
-      },
-      {
-        "file": "maps.css",
-        "bytes": 21314,
-        "gzip": 4379
       },
       {
         "file": "data.css",
@@ -329,13 +329,13 @@
       "name": "@uispace/core",
       "version": "0.7.1",
       "description": "Framework-free motion and gesture core for uispace.",
-      "packed": 842159,
-      "unpacked": 3599501,
-      "files": 751,
+      "packed": 859327,
+      "unpacked": 3651905,
+      "files": 759,
       "parts": {
         "code": 1944983,
-        "docs": 1543804,
-        "skill": 60687,
+        "docs": 1544015,
+        "skill": 112880,
         "other": 50027
       },
       "dependencies": [
@@ -356,11 +356,11 @@
       "name": "@uispace/theme",
       "version": "0.7.1",
       "description": "uispace's soft, tactile theme for UI SDK components in every framework, with spring motion built in.",
-      "packed": 385059,
-      "unpacked": 2525740,
+      "packed": 385318,
+      "unpacked": 2527009,
       "files": 45,
       "parts": {
-        "code": 2501888,
+        "code": 2503157,
         "docs": 0,
         "skill": 0,
         "other": 23852
@@ -397,11 +397,11 @@
       "name": "@uispace/maps",
       "version": "0.7.1",
       "description": "uispace maps: drawn world maps (d3-geo) and tile maps (MapLibre), and the blocks built on them.",
-      "packed": 33662,
-      "unpacked": 144486,
-      "files": 49,
+      "packed": 33949,
+      "unpacked": 145379,
+      "files": 50,
       "parts": {
-        "code": 138070,
+        "code": 138963,
         "docs": 0,
         "skill": 0,
         "other": 6416

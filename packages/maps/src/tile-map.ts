@@ -6,7 +6,8 @@ import { maplibre } from './maplibre'
 import type { Map as MapLibre } from 'maplibre-gl'
 import { store } from '@uispace/core/store'
 import { reducedMotion } from '@uispace/core/chart-kit'
-import { openMap, ATTRIBUTION, type LngLat } from './tile-kit'
+import { ATTRIBUTION, type LngLat } from './tile-kit'
+import { tryOpenMap } from './tile-safe'
 import { reportMap, atCenter, atZoom, type Viewport, type MapInstance } from './tile-kit'
 
 export type { LngLat, Viewport, MapInstance } from './tile-kit'
@@ -30,7 +31,7 @@ export function createTileMap(options: Options) {
   let bearing = 0
   let zoom = options.zoom ?? 12
   let card: { x: string; y: string; below: boolean } | null = null
-  let view: ReturnType<typeof openMap> | null = null
+  let view: ReturnType<typeof tryOpenMap> = null
   let pins = new Map<string, Marker>()
   let stops: (() => void)[] = []
 
@@ -104,12 +105,13 @@ export function createTileMap(options: Options) {
       const box = el?.querySelector('[data-slot="tile-map-canvas"]') as HTMLElement | null
       if (!box) return
       const start = markers.find((m) => m.id === selected)
-      view = openMap(box, {
+      view = tryOpenMap(box, {
         center: opts.center ?? (start ? [start.lng, start.lat] : markers[0] ? [markers[0].lng, markers[0].lat] : undefined),
         zoom: opts.zoom ?? 12,
         mapStyle: opts.mapStyle,
         onMove: place,
       })
+      if (!view) return
       const map = view.map
       reportMap(map, () => opts)
       // Shown once the first tiles are in (the canvas fades in then).

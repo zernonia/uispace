@@ -8,7 +8,8 @@ import type { Map as MapLibre } from 'maplibre-gl'
 import { store } from '@uispace/core/store'
 import { formatter } from '@uispace/core/chart-scale'
 import { reducedMotion } from '@uispace/core/chart-kit'
-import { openMap, setSource, setLayer, themeColor, ATTRIBUTION, type LngLat } from './tile-kit'
+import { setSource, setLayer, themeColor, ATTRIBUTION, type LngLat } from './tile-kit'
+import { tryOpenMap } from './tile-safe'
 import { reportMap, atCenter, atZoom, type Viewport, type MapInstance } from './tile-kit'
 import type { MapPoint } from './flow-map'
 
@@ -35,7 +36,7 @@ export function createClusterMap(options: Options) {
   let ready = false
   let open = ''
   let card: { x: string; y: string; below: boolean } | null = null
-  let view: ReturnType<typeof openMap> | null = null
+  let view: ReturnType<typeof tryOpenMap> = null
   let bubbles = new Map<number, Marker>()
   let unkey = () => {}
 
@@ -127,7 +128,8 @@ export function createClusterMap(options: Options) {
     mount(el?: HTMLElement) {
       const box = el?.querySelector('[data-slot="cluster-map-canvas"]') as HTMLElement | null
       if (!box) return
-      view = openMap(box, { center: opts.center ?? [150, 10], zoom: opts.zoom ?? 1.4, mapStyle: opts.mapStyle, onStyle: paint, onMove: place })
+      view = tryOpenMap(box, { center: opts.center ?? [150, 10], zoom: opts.zoom ?? 1.4, mapStyle: opts.mapStyle, onStyle: paint, onMove: place })
+      if (!view) return
       const map = view.map
       reportMap(map, () => opts)
       map.on('render', sync)

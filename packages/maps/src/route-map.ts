@@ -8,7 +8,8 @@ import type { Map as MapLibre } from 'maplibre-gl'
 import { animate } from 'animejs'
 import { store } from '@uispace/core/store'
 import { reducedMotion } from '@uispace/core/chart-kit'
-import { openMap, setSource, setLayer, themeColor, ATTRIBUTION, type LngLat } from './tile-kit'
+import { setSource, setLayer, themeColor, ATTRIBUTION, type LngLat } from './tile-kit'
+import { tryOpenMap } from './tile-safe'
 import { reportMap, type Viewport, type MapInstance } from './tile-kit'
 import type { MapMarker } from './tile-map'
 
@@ -48,7 +49,7 @@ export function createRouteMap(options: Options) {
   // When the trip last ended: a press meant for Pause can land just after, on Play again.
   let arrived = -Infinity
   let ready = false
-  let view: ReturnType<typeof openMap> | null = null
+  let view: ReturnType<typeof tryOpenMap> = null
   let vehicle: Marker | null = null
   let pins: Marker[] = []
   let run: { pause(): void } | null = null
@@ -156,7 +157,7 @@ export function createRouteMap(options: Options) {
       const box = el?.querySelector('[data-slot="route-map-canvas"]') as HTMLElement | null
       if (!box) return
       const first = route()?.coords[0]
-      view = openMap(box, {
+      view = tryOpenMap(box, {
         center: first,
         zoom: 13,
         mapStyle: opts.mapStyle,
@@ -166,6 +167,7 @@ export function createRouteMap(options: Options) {
         },
         onMove: () => move(),
       })
+      if (!view) return
       const map = view.map
       reportMap(map, () => opts)
       const v = document.createElement('div')
