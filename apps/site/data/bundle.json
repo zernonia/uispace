@@ -329,7 +329,7 @@
       "name": "@uispace/core",
       "version": "0.8.0",
       "description": "Framework-free motion and gesture core for uispace.",
-      "packed": 859332,
+      "packed": 859326,
       "unpacked": 3651905,
       "files": 759,
       "parts": {
@@ -397,7 +397,7 @@
       "name": "@uispace/maps",
       "version": "0.8.0",
       "description": "uispace maps: drawn world maps (d3-geo) and tile maps (MapLibre), and the blocks built on them.",
-      "packed": 33949,
+      "packed": 33956,
       "unpacked": 145379,
       "files": 50,
       "parts": {

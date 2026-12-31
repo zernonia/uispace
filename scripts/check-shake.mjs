@@ -104,7 +104,8 @@ console.log(`  @uispace/theme, all of it: ${(css.length / 1024).toFixed(0)} kB, 
 // Each package as npm serves it (npm pack --dry-run: the tarball and what it unpacks to).
 console.log('\nPackages on npm (pack --dry-run)')
 const pkgs = packages.map((p) => {
-  const [r] = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], { cwd: join(root, p.dir), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }))
+  // A list up to npm 11, an object by package name from npm 12.
+  const [r] = Object.values(JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], { cwd: join(root, p.dir), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })))
   const j = p.json
   const optional = Object.entries(j.peerDependenciesMeta ?? {}).filter(([, v]) => v.optional).map(([k]) => k)
   console.log(`  ${p.name.padEnd(18)} ${(r.size / 1024).toFixed(0).padStart(5)} kB packed ${(r.unpackedSize / 1024).toFixed(0).padStart(6)} kB unpacked ${String(r.entryCount).padStart(5)} files`)

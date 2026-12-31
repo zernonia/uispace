@@ -30,6 +30,8 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
+      # The npm a release runs with, so a new one that breaks a script is found here first.
+      - run: npm install -g npm@latest && npm --version
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - name: Generated files are what `pnpm generate` writes
