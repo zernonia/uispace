@@ -271,7 +271,8 @@ for (const fw of FRAMEWORKS) {
 
     await visit('flip-counter--countdown', 1500)
     const left = await p.evaluate(() => { const s = Math.ceil((new Date(new Date().getFullYear() + 1, 0, 1) - Date.now()) / 1000); return s })
-    const [d, h, m, s] = (await p.$$eval(S('flip-counter-group'), (l) => l.map((g) => [...g.querySelectorAll('[data-slot="flip-counter-top"]')].map((e) => e.dataset.char).join('')))).map(Number)
+    // Days go once there are none left, so on 31 December there are three groups.
+    const [s, m, h, d = 0] = (await p.$$eval(S('flip-counter-group'), (l) => l.map((g) => [...g.querySelectorAll('[data-slot="flip-counter-top"]')].map((e) => e.dataset.char).join('')))).map(Number).reverse()
     assert.ok(Math.abs(d * 86400 + h * 3600 + m * 60 + s - left) <= 2, 'it says what is left')
     clean('countdown')
   })
