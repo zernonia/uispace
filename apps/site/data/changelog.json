@@ -3,6 +3,18 @@
   "date": "2026-12-31",
   "notes": [
    {
+    "text": "The masonry test watches the tiles travel instead of looking once",
+    "kind": "improved",
+    "pro": false,
+    "commit": "b547d28"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "be58d97"
+   },
+   {
     "text": "Agent bridge: a yes counts only for what the person was shown",
     "kind": "improved",
     "pro": false,
