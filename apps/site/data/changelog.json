@@ -3,6 +3,18 @@
   "date": "2026-12-31",
   "notes": [
    {
+    "text": "Agent bridge: a yes counts only for what the person was shown",
+    "kind": "improved",
+    "pro": false,
+    "commit": "e8231e7"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "7e61bbb"
+   },
+   {
     "text": "The photo pile's throw test throws again on a busy machine",
     "kind": "improved",
     "pro": false,
