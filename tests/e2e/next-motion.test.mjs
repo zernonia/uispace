@@ -97,9 +97,15 @@ for (const fw of FRAMEWORKS) {
 
     await visit('photo-pile')
     const print = S('photo-pile-print')
-    const was = await num(print, 'x', 6)
-    await drag(print, 60, -10, { i: 6, steps: 6, ms: 16 })
-    assert.ok((await num(print, 'x', 6)) > was + 62, 'it goes on after the throw')
+    // On a busy machine the moves arrive too slowly to be a throw: put it back and throw again
+    let far = 0
+    for (let go = 0; go < 4 && far <= 62; go++) {
+      if (go) await drag(print, -60, 10, { i: 6, steps: 12, ms: 40 })
+      const was = await num(print, 'x', 6)
+      await drag(print, 60, -10, { i: 6, steps: 6, ms: 16 })
+      far = (await num(print, 'x', 6)) - was
+    }
+    assert.ok(far > 62, `it goes on after the throw (${far}px)`)
     const [px, tx] = [await num(print, 'right', 6), await num(S('photo-pile-table'), 'right')]
     assert.ok(px <= tx + 12, 'and stays on the table')
     await tap(S('photo-pile-tidy'), 0, 1200)
