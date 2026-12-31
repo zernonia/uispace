@@ -3,6 +3,12 @@
   "date": "2026-12-31",
   "notes": [
    {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "45673d8"
+   },
+   {
     "text": "Release v0.8.0",
     "kind": "improved",
     "pro": false,
