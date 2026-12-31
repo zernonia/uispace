@@ -81,9 +81,10 @@ for (const fw of FRAMEWORKS) {
 
     await tapText('#masonry button', 'Notes', 1200)
     assert.equal((await tidy(14, 'filtered')).length, 3)
-    await tapText('#masonry button', 'Everything', 90)
-    assert.ok((await boxes()).some((t) => t.going), 'they travel')
-    await wait(1200)
+    // Watched in the page: on a busy machine a look from here comes after they have arrived.
+    await p.$eval(S('masonry'), (wall, item) => { window.__went = 0; new MutationObserver((l) => l.forEach((m) => { if (m.target.matches(item) && m.target.style.translate) window.__went++ })).observe(wall, { attributes: true, attributeFilter: ['style'], subtree: true }) }, item)
+    await tapText('#masonry button', 'Everything', 1300)
+    assert.ok((await p.evaluate(() => window.__went)) > 2, 'they travel')
     assert.equal((await tidy(14, 'all back')).length, 12)
     assert.equal(await count(`${item}[data-enter]`), 0)
     clean('masonry')
