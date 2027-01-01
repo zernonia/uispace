@@ -14,6 +14,20 @@ type Day = { date: string; notes: { text: string; kind: 'new' | 'improved' | 'fi
 type Release = { version: string; date: string; summary: string; upgrade: [string, string][]; highlights: string[] }
 export const RELEASES: Release[] = [
   {
+    version: '0.8.1',
+    date: '2027-01-01',
+    summary: 'A person’s yes to an agent counts only for what they were shown.',
+    upgrade: [
+      ['Update core', 'That is the whole fix, for copies you added earlier too.'],
+      ['Add three again if you copied them in', 'Agent run, clip timeline and event calendar now name the parts that move by themselves. An older copy is safe, but an agent can be told to ask again while a run or a clip is playing.'],
+    ],
+    highlights: [
+      'Fixed: when a person approves an agent’s step, it runs only if the component is still what they were shown. If it changed while they decided, or the button is gone, the step stops and says so, and the agent asks again.',
+      'New: `live` in a component’s `agent` names state that moves by itself, such as a playhead, so it doesn’t count as a change.',
+      'Docs: how to compare a record’s revision in `allow`, for what only your app knows.',
+    ],
+  },
+  {
     version: '0.8.0',
     date: '2026-12-31',
     summary: 'Agents ask before they press, uploads and keys are real, undo leaves other people’s rows alone, and two new skills for your agent.',

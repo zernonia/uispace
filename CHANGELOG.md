@@ -2,9 +2,20 @@
 
 Release notes for the uispace packages. The day-by-day log is on the site: https://uispace.dev/changelog/
 
-## Next
+## 0.8.1 (1 January 2027)
 
-- Fixed: when a person approves an agent's step, it runs only if the component is still what they were shown. If it changed while they decided (someone else was added, another row was chosen), the step stops and says so, and the agent asks again. Thanks to @joinwell52-AI for the question that led here ([#2](https://github.com/zernonia/uispace/issues/2)).
+A person's yes to an agent counts only for what they were shown.
+
+### Upgrading from 0.8.0
+
+1. **Update core.** That is the whole fix, for copies you added earlier too.
+2. If you copied in agent run, clip timeline or event calendar, add them again. They now name the parts that move by themselves. An older copy is safe, but an agent can be told to ask again while a run or a clip is playing.
+
+### Highlights
+
+- Fixed: when a person approves an agent's step, it runs only if the component is still what they were shown. If it changed while they decided (someone else was added, another row was chosen), or the button is gone, the step stops and says so, and the agent asks again. Thanks to @joinwell52-AI for the question that led here ([#2](https://github.com/zernonia/uispace/issues/2)).
+- New: `live` in a component's `agent` names state that moves by itself, such as a playhead, so it doesn't count as a change.
+- Docs: how to compare a record's revision in `allow`, for what only your app knows: [While a person decides](https://uispace.dev/agents/).
 
 ## 0.8.0 (31 December 2026)
 

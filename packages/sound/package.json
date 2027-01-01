@@ -1,6 +1,6 @@
 {
   "name": "@uispace/sound",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Sound for uispace components: one call, every framework, no audio files.",
   "license": "MIT",
   "author": "zernonia",
