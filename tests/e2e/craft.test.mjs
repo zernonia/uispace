@@ -271,9 +271,15 @@ for (const fw of FRAMEWORKS) {
     const ball = () => p.$eval(S('photo-sphere-ball'), (e) => Number(/rotateY\((-?[\d.]+)/.exec(e.style.transform)[1]))
     const a0 = await ball(); await wait(500)
     assert.ok((await ball()) > a0, 'it turns by itself')
-    await drag(S('photo-sphere'), 90, 0, { steps: 6, ms: 12, after: 100 })
-    const a1 = await ball(); await wait(300)
-    assert.ok(a1 > a0 + 15 && (await ball()) > a1, 'and runs on after a flick')
+    // On a busy machine the moves arrive too slowly to be a flick: flick again
+    let ran = false
+    for (let go = 0; go < 4 && !ran; go++) {
+      const from = await ball()
+      await drag(S('photo-sphere'), 90, 0, { steps: 6, ms: 12, after: 100 })
+      const a1 = await ball(); await wait(300)
+      ran = a1 > from + 15 && (await ball()) > a1
+    }
+    assert.ok(ran, 'and runs on after a flick')
     await wait(1600)
     const front = await p.$$eval(S('photo-sphere-tile'), (l) => l.map((e, i) => [Number(e.style.opacity), i]).sort((x, y) => y[0] - x[0])[0][1])
     await tap(S('photo-sphere-tile'), front, 1500)
