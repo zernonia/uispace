@@ -1,7 +1,31 @@
 [
  {
+  "date": "2027-01-01",
+  "notes": [
+   {
+    "text": "Release v0.8.1",
+    "kind": "improved",
+    "pro": false,
+    "commit": "37b1881"
+   },
+   {
+    "text": "The photo sphere's flick test flicks again on a busy machine",
+    "kind": "improved",
+    "pro": false,
+    "commit": "3f534a8"
+   }
+  ],
+  "added": []
+ },
+ {
   "date": "2026-12-31",
   "notes": [
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "824c5ec"
+   },
    {
     "text": "The masonry test watches the tiles travel instead of looking once",
     "kind": "improved",
